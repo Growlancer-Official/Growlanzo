@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **771 files** across 12 groups.
+Total tracked structure: **775 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -15,10 +15,10 @@ Total tracked structure: **771 files** across 12 groups.
 | Client libraries & services | 72 |
 | Edge functions | 35 |
 | Edge shared modules | 12 |
-| Database migrations | 337 |
+| Database migrations | 340 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 91 |
-| Operational scripts | 49 |
+| Operational scripts | 50 |
 | CI / deploy workflows | 4 |
 
 ## Pages (97)
@@ -340,7 +340,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (337)
+## Database migrations (340)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -681,6 +681,9 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271127000000_fix_messages_contract_membership.sql`
 - `supabase/migrations/20271128000000_launch_referral_caps_custom_project_and_verification.sql`
 - `supabase/migrations/20271128000001_fix_monthly_earning_cap_flag_kind.sql`
+- `supabase/migrations/20271128000002_kyc_bonus_per_referral_not_per_lifetime.sql`
+- `supabase/migrations/20271128000003_team_project_status_concurrency.sql`
+- `supabase/migrations/20271128000004_restrict_referral_and_role_suggestion_rpcs.sql`
 
 ## Archived migrations (not applied) (6)
 
@@ -789,7 +792,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/typographyFonts.test.ts`
 - `src/test/waitlistPage.test.tsx`
 
-## Operational scripts (49)
+## Operational scripts (50)
 
 Build, preflight, security audit and the E2E harnesses. Nothing here is imported by the app.
 
@@ -833,6 +836,7 @@ Build, preflight, security audit and the E2E harnesses. Nothing here is imported
 - `scripts/e2e/respan-gateway-smoke.mjs`
 - `scripts/e2e/route-smoke.mjs`
 - `scripts/e2e/run-all.mjs`
+- `scripts/e2e/scale-150-suite.mjs`
 - `scripts/e2e/surface-audit.mjs`
 - `scripts/e2e/with-env.mjs`
 - `scripts/founder-preflight.mjs`
