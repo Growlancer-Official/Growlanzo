@@ -544,29 +544,48 @@ async function phaseCoins() {
   const C = await resolveTokens(state.clients, 6);
   const codeOf = async (u) => (await row(`/rest/v1/profiles_private?select=referral_code&id=eq.${u.id}`, u.token))?.referral_code;
   const claim = (u, c) => rpc('process_referral', { p_referral_code: c, p_new_user_id: u.id, p_new_user_email: u.email }, u.token);
+  // Fresh-user offset: one run consumes ~44 freelancer slots and a few clients,
+  // so --coin-offset=N re-runs the whole phase on untouched accounts without
+  // re-seeding (and without the auth rate limit).
+  const OFF = Number((process.argv.find((a) => a.startsWith('--coin-offset=')) || '--coin-offset=0').split('=')[1]) || 0;
+  const fAt = (i) => F[(i + OFF) % F.length];
+  const cAt = (i) => C[(i + OFF * 3) % C.length];
+
+  // Deterministic re-runs: wipe coin/referral state for exactly the accounts
+  // this phase is about to use, so assertions start from zero every time.
+  const usedF = [0, 1, 2, 50, 60, 61, 70, 71, ...Array.from({ length: 41 }, (_, k) => 3 + k)];
+  const usedC = [0, 1, 2, 3, 10];
+  const resetIds = [...new Set([...usedF.map((i) => fAt(i).id), ...usedC.map((i) => cAt(i).id)])];
+  for (const id of resetIds) {
+    await admin(`/rest/v1/grow_coin_ledger?user_id=eq.${id}`, { method: 'DELETE' });
+    await admin(`/rest/v1/grow_coin_review_flags?user_id=eq.${id}`, { method: 'DELETE' });
+    await admin(`/rest/v1/referral_stats?user_id=eq.${id}`, { method: 'DELETE' });
+    await admin(`/rest/v1/identity_verifications?user_id=eq.${id}`, { method: 'DELETE' });
+    await admin(`/rest/v1/referrals?or=(referrer_id.eq.${id},referred_user_id.eq.${id})`, { method: 'DELETE' });
+  }
 
   // Criteria gate on two fresh accounts.
-  const [gateRef, gateReferee] = [F[0], F[1]];
+  const [gateRef, gateReferee] = [fAt(0), fAt(1)];
   const gateCode = await codeOf(gateRef);
   const claimed = await claim(gateReferee, gateCode);
   check('referral recorded between two real accounts', claimed.json?.success === true, claimed.json);
   check('referral alone pays 0 to both sides', (await coinTotal(gateReferee.id)) === 0 && (await coinTotal(gateRef.id)) === 0);
-  const g = await openContract({ client: C[0], freelancer: gateReferee, amount: 1200, title: 'TEST E2E — coins criteria gate' });
-  await seedWallet(C[0], 300000);
-  await rpc('fund_escrow_from_wallet', { p_contract_id: g.contractId, p_milestone_indices: null }, C[0].token);
+  const g = await openContract({ client: cAt(0), freelancer: gateReferee, amount: 1200, title: 'TEST E2E — coins criteria gate' });
+  await seedWallet(cAt(0), 300000);
+  await rpc('fund_escrow_from_wallet', { p_contract_id: g.contractId, p_milestone_indices: null }, cAt(0).token);
   check('funded but not delivered pays nothing', (await coinTotal(gateReferee.id)) === 0 && (await coinTotal(gateRef.id)) === 0);
   await rpc('mark_contract_delivered', { p_contract_id: g.contractId }, gateReferee.token);
   check('delivered but not released pays nothing', (await coinTotal(gateReferee.id)) === 0 && (await coinTotal(gateRef.id)) === 0);
-  await rpc('release_escrow', { p_contract_id: g.contractId, p_client_id: C[0].id }, C[0].token);
+  await rpc('release_escrow', { p_contract_id: g.contractId, p_client_id: cAt(0).id }, cAt(0).token);
   await until(() => coinTotal(gateReferee.id), (v) => v > 0);
   check('release pays the referee 5 and the referrer 5', (await coinTotal(gateReferee.id)) === 5 && (await coinTotal(gateRef.id)) === 5,
 
     { referee: await coinTotal(gateReferee.id), referrer: await coinTotal(gateRef.id) });
 
   // 30 KYC referrals (cap-safe) then project rewards to the exact 199 ceiling.
-  const capRef = F[2];
+  const capRef = fAt(2);
   const capCode = await codeOf(capRef);
-  const kycRefs = F.slice(3, 33);
+  const kycRefs = Array.from({ length: 30 }, (_, k) => fAt(3 + k));
   const claims = await mapLimit(kycRefs, 8, (u) => claim(u, capCode));
   check('30 referrals accepted (no invitation cap)', claims.every((r) => r.json?.success === true), claims.filter((r) => r.json?.success !== true).slice(0, 2));
   await mapLimit(kycRefs, 8, async (u) => {
@@ -582,15 +601,15 @@ async function phaseCoins() {
   check('every KYC referee got their own 5 coins', (await mapLimit(kycRefs, 8, (u) => coinTotal(u.id))).every((v) => v === 5));
 
   // 11 project-completion awards: 9×5 + 4 = 199, then nothing.
-  const projectRefs = F.slice(33, 44);
+  const projectRefs = Array.from({ length: 11 }, (_, k) => fAt(33 + k));
   const pClaims = await mapLimit(projectRefs, 8, (u) => claim(u, capCode));
   check('11 more referrals accepted for the project path', pClaims.every((r) => r.json?.success === true));
-  await seedWallet(C[1], 400000);
+  await seedWallet(cAt(1), 400000);
   const capContracts = await mapLimit(projectRefs, 4, async (u, i) => {
-    const c = await openContract({ client: C[1], freelancer: u, amount: 1000, title: `TEST E2E — cap path ${i + 1}` });
-    await rpc('fund_escrow_from_wallet', { p_contract_id: c.contractId, p_milestone_indices: null }, C[1].token);
+    const c = await openContract({ client: cAt(1), freelancer: u, amount: 1000, title: `TEST E2E — cap path ${i + 1}` });
+    await rpc('fund_escrow_from_wallet', { p_contract_id: c.contractId, p_milestone_indices: null }, cAt(1).token);
     await rpc('mark_contract_delivered', { p_contract_id: c.contractId }, u.token);
-    await rpc('release_escrow', { p_contract_id: c.contractId, p_client_id: C[1].id }, C[1].token);
+    await rpc('release_escrow', { p_contract_id: c.contractId, p_client_id: cAt(1).id }, cAt(1).token);
     return c;
   });
   const capped = await until(() => coinTotal(capRef.id), (v) => v >= 199, 30, 300);
@@ -602,21 +621,21 @@ async function phaseCoins() {
   note(`cap contracts settled: ${capContracts.length}, referrer total: ${capped}`);
 
   // Client cap 100.
-  const cCapRef = C[2]; const cCapReferee = C[3];
+  const cCapRef = cAt(2); const cCapReferee = cAt(3);
   const ccCode = await codeOf(cCapRef);
   check('client-to-client referral recorded', (await claim(cCapReferee, ccCode)).json?.success === true);
   await seedCoins(cCapRef.id, 96);
   await seedWallet(cCapReferee, 200000);
-  const cc = await openContract({ client: cCapReferee, freelancer: F[50], amount: 1000, title: 'TEST E2E — client cap 100' });
+  const cc = await openContract({ client: cCapReferee, freelancer: fAt(50), amount: 1000, title: 'TEST E2E — client cap 100' });
   await rpc('fund_escrow_from_wallet', { p_contract_id: cc.contractId, p_milestone_indices: null }, cCapReferee.token);
-  await rpc('mark_contract_delivered', { p_contract_id: cc.contractId }, F[50].token);
+  await rpc('mark_contract_delivered', { p_contract_id: cc.contractId }, fAt(50).token);
   await rpc('release_escrow', { p_contract_id: cc.contractId, p_client_id: cCapReferee.id }, cCapReferee.token);
   const cTotal = await until(() => coinTotal(cCapRef.id), (v) => v >= 100);
   check('client cap stops at exactly 100', cTotal === 100, cTotal);
   check('the referred client keeps their full 5 coins', (await coinTotal(cCapReferee.id)) === 5);
 
   // KYC gate negative: pending and dev_mode pay 0.
-  const gate2Ref = F[60]; const gate2Referee = F[61];
+  const gate2Ref = fAt(60); const gate2Referee = fAt(61);
   const g2Code = await codeOf(gate2Ref);
   await claim(gate2Referee, g2Code);
   const rowKyc = await admin('/rest/v1/identity_verifications', {
@@ -631,7 +650,7 @@ async function phaseCoins() {
   check('dev-mode verification pays nobody', dev.json?.success === false && (await coinTotal(gate2Ref.id)) === 0);
 
   // Premium 199 + custom project 100.
-  const premiumUser = F[70];
+  const premiumUser = fAt(70);
   await seedCoins(premiumUser.id, 199);
   const premium = await rpc('redeem_grow_coins_for_premium', { p_idempotency_key: crypto.randomUUID() }, premiumUser.token);
   const sub = await adminRow(`/rest/v1/subscriptions?select=status,subscription_end_date&user_id=eq.${premiumUser.id}&status=eq.active`);
@@ -642,7 +661,7 @@ async function phaseCoins() {
   await adminRpc('sync_profile_pro_flag', { v_user_id: premiumUser.id });
   check('expired Premium clears the PRO flag', (await row(`/rest/v1/profiles?select=is_pro&id=eq.${premiumUser.id}`, premiumUser.token))?.is_pro === false);
 
-  const customClient = C[10];
+  const customClient = cAt(10);
   await seedCoins(customClient.id, 100);
   const redeem = await rpc('redeem_grow_coins_for_custom_project', { p_idempotency_key: crypto.randomUUID() }, customClient.token);
   const customProj = await rpc('create_custom_project_with_reward', {
@@ -655,7 +674,7 @@ async function phaseCoins() {
     p_category: 'Development', p_skills: [], p_deadline: null, p_experience_level: 'intermediate', p_industry: null, p_visibility: 'public',
   }, customClient.token);
   check('the same 100-coin credit cannot post a second project', reuse.json?.success === false, reuse.json);
-  check('a freelancer cannot redeem the client custom-project reward', (await rpc('redeem_grow_coins_for_custom_project', { p_idempotency_key: crypto.randomUUID() }, F[71].token)).json?.success === false);
+  check('a freelancer cannot redeem the client custom-project reward', (await rpc('redeem_grow_coins_for_custom_project', { p_idempotency_key: crypto.randomUUID() }, fAt(71).token)).json?.success === false);
 
   state.coins = { capRefId: capRef.id, premiumUserId: premiumUser.id, customProjectId: customProj.json?.project_id };
   saveState(state);
