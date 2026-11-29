@@ -90,28 +90,23 @@ describe('the server submission surface is closed', () => {
   });
 });
 
-describe('the two green marks stay distinct and truthful', () => {
-  const VERIFIED_BADGE = read('src/components/VerifiedBadge.tsx');
-  const PUBLIC_PROFILE = read('src/pages/PublicFreelancerProfilePage.tsx');
-  const SEARCH = read('src/pages/FreelancersSearchPage.tsx');
+describe('the only badge in the product is PRO', () => {
+  const PERSONAL_PAGES = [
+    'src/pages/PublicFreelancerProfilePage.tsx',
+    'src/pages/FreelancersSearchPage.tsx',
+    'src/pages/ClientFreelancerSearchPage.tsx',
+    'src/pages/ClientProposalsPage.tsx',
+    'src/pages/ClientMatchesPage.tsx',
+    'src/pages/ClientContractsPage.tsx',
+    'src/pages/dashboard/OverviewPage.tsx',
+    'src/pages/dashboard/ProfessionalProfilePage.tsx',
+  ];
 
-  it('the account-verified badge exists and is a round green check', () => {
-    expect(fs.existsSync(path.join(ROOT, 'src/components/VerifiedBadge.tsx'))).toBe(true);
-    expect(VERIFIED_BADGE).toMatch(/rounded-full/);
-    expect(VERIFIED_BADGE).toMatch(/bg-emerald-500/);
-    expect(VERIFIED_BADGE).toContain('Account verified');
-  });
-
-  it('the verified badge never claims KYC or ID verification', () => {
-    expect(VERIFIED_BADGE).toMatch(/not a KYC\/ID check/i);
-    expect(VERIFIED_BADGE).not.toMatch(/KYC verified/i);
-    expect(VERIFIED_BADGE).not.toMatch(/identity document/i);
-  });
-
-  it('it is driven by verification_status, never by is_pro', () => {
-    expect(VERIFIED_BADGE).toMatch(/verification_status/);
-    expect(PUBLIC_PROFILE).toContain("verification_status === 'verified' && <VerifiedBadge");
-    expect(SEARCH).toContain("verification_status === 'verified' && <VerifiedBadge");
+  it('no verification badge component exists or is rendered anywhere', () => {
+    expect(fs.existsSync(path.join(ROOT, 'src/components/VerifiedBadge.tsx'))).toBe(false);
+    for (const file of PERSONAL_PAGES) {
+      expect(read(file), `${file} renders a verification badge`).not.toContain('VerifiedBadge');
+    }
   });
 
   it('PRO badge shows PRO and is described as subscription-driven', () => {

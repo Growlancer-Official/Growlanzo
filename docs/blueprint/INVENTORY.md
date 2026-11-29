@@ -4,24 +4,24 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **782 files** across 12 groups.
+Total tracked structure: **783 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
-| Pages | 97 |
+| Pages | 98 |
 | Layouts | 4 |
-| Components | 55 |
+| Components | 54 |
 | Context & hooks | 10 |
 | Client libraries & services | 72 |
 | Edge functions | 35 |
 | Edge shared modules | 12 |
-| Database migrations | 346 |
+| Database migrations | 347 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 91 |
 | Operational scripts | 50 |
 | CI / deploy workflows | 4 |
 
-## Pages (97)
+## Pages (98)
 
 Every route renders one of these. Page files are lazy-loaded from `src/app/App.tsx` unless noted there.
 
@@ -50,6 +50,7 @@ Every route renders one of these. Page files are lazy-loaded from `src/app/App.t
 - `src/pages/AuthCallbackPage.tsx`
 - `src/pages/CategoriesPage.tsx`
 - `src/pages/CertificateVerifyPage.tsx`
+- `src/pages/client/ClientAnalyticsPage.tsx`
 - `src/pages/ClientAIAssistantPage.tsx`
 - `src/pages/ClientContestCreatePage.tsx`
 - `src/pages/ClientContestsPage.tsx`
@@ -132,7 +133,7 @@ The four shells: public, freelancer dashboard, client dashboard, admin console.
 - `src/layouts/DashboardLayout.tsx`
 - `src/layouts/MainLayout.tsx`
 
-## Components (55)
+## Components (54)
 
 Shared UI. Feature-specific components live next to their page instead.
 
@@ -189,7 +190,6 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/SubscriptionPayPalPayment.tsx`
 - `src/components/TipNote.tsx`
 - `src/components/Toast.tsx`
-- `src/components/VerifiedBadge.tsx`
 - `src/components/VerifyNowHeaderButton.tsx`
 
 ## Context & hooks (10)
@@ -341,7 +341,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (346)
+## Database migrations (347)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -691,6 +691,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271128000008_fix_ai_budget_single_row.sql`
 - `supabase/migrations/20271128000009_verification_sync_selftest.sql`
 - `supabase/migrations/20271128000010_verification_sync_preserve_bypass_flag.sql`
+- `supabase/migrations/20271129000000_client_premium_199_and_included_custom_project.sql`
 
 ## Archived migrations (not applied) (6)
 

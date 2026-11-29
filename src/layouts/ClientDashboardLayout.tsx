@@ -2,7 +2,9 @@ import { Suspense } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import {
+  BarChart3,
   Bot,
+  Crown,
   LayoutGrid,
   PlusCircle,
   FolderKanban,
@@ -38,6 +40,8 @@ import { GrowCoinBadge } from '../components/GrowCoinBadge';
 import { resolveDashboardSection } from '../lib/dashboardSection';
 import { isDeferredRoute } from '../lib/featureFlags';
 import { BrandLogo } from '../components/BrandLogo';
+import { ProBadge } from '../components/ProBadge';
+import { useProStatus } from '../hooks/useProStatus';
 
 // ─── Sidebar Link Groups with Section Headers ───────────────────────────
 interface SidebarLink {
@@ -83,6 +87,8 @@ const sidebarGroups: SidebarGroup[] = [
     label: 'GROWTH',
     links: [
       { id: 'referrals', path: '/client/referrals', icon: Gift, label: 'Refer & Hire' },
+      { id: 'analytics', path: '/client/analytics', icon: BarChart3, label: 'Analytics' },
+      { id: 'premium', path: '/client/premium', icon: Crown, label: 'Premium' },
     ],
   },
 ];
@@ -112,6 +118,9 @@ const supportLinks: SidebarLink[] = [
 export function ClientDashboardLayout() {
   const location = useLocation();
   const navigate = useNavigate();
+  // Real-time Premium status: the badge and the sidebar mark appear the second
+  // a subscription becomes active, without a page refresh.
+  const { isPro } = useProStatus();
   const { logout, user } = useAuth();
   const currentPath = location.pathname;
   // Header section name — resolved from the real route, never a hardcoded guess.
@@ -653,7 +662,8 @@ export function ClientDashboardLayout() {
               <div className="text-left hidden lg:block">
                 <p className="text-sm font-bold leading-tight truncate max-w-[120px] flex items-center gap-1.5">
                   <span className="truncate">{user?.name || 'Client'}</span>
-                                  </p>
+                  {isPro && <ProBadge size="xs" />}
+                </p>
                 {clientStats && clientStats.rating > 0 && (
                   <div className="flex items-center gap-1 mt-0.5">
                     <span className="text-[10px] text-emerald-600">★</span>

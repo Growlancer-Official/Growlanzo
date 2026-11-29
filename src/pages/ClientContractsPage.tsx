@@ -7,7 +7,6 @@ import { ACTIVE_STATUSES, PENDING_STATUSES } from '../lib/contractStatuses';
 import { AlertCircle, Calendar, Clock, FileText, Handshake, IndianRupee, Laptop, User, Users,  } from 'lucide-react';
 import { InfoTip } from '../components/InfoTip';
 import { ProBadge } from '../components/ProBadge';
-import { VerifiedBadge } from '../components/VerifiedBadge';
 import { PageSkeleton } from '../components/PageSkeleton';
 
 interface Contract {
@@ -274,7 +273,6 @@ export function ClientContractsPage() {
                       <h3 className="font-display font-bold text-slate-900">
                         <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                           {contract.freelancer?.name || 'Unknown Freelancer'}
-                                                    {contract.freelancer?.verification_status === 'verified' && <VerifiedBadge size="xs" />}
                                                     {contract.freelancer?.is_pro && <ProBadge size="xs" />}
                         </span>
                       </h3>

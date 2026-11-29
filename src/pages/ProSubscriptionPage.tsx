@@ -22,6 +22,8 @@ import { useToast } from '../components/Toast';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { PageSkeleton } from '../components/PageSkeleton';
 import { InfoTip } from '../components/InfoTip';
+import { useGrowCoinBalance } from '../hooks/useGrowCoinBalance';
+import { GROW_COIN, newCoinRequestKey, redeemGrowCoinsForPremium } from '../lib/growCoins';
 import {
   isProSubscription,
   subscriptionService,
@@ -90,8 +92,64 @@ const UNLOCKS = [
   },
 ];
 
+const CLIENT_UNLOCKS = [
+  {
+    icon: Gem,
+    title: 'Advanced hiring analytics',
+    text: 'Spend and hiring trends against the previous period, your proposal-to-hire funnel, top categories and rating split — updated live. Basic analytics stays free for every client.',
+  },
+  {
+    icon: MessageSquare,
+    title: 'Unlimited AI assistant',
+    text: 'No monthly cap on AI assistant messages for planning briefs and shortlisting talent. Standard fair-use rate limits still protect the service.',
+  },
+  {
+    icon: Sparkles,
+    title: 'AI writing — 100 generations/day',
+    text: 'AI-written project titles and briefs, raised to 100 generations per day. Free clients get 5 per day.',
+  },
+  {
+    icon: CheckCircle,
+    title: 'Custom projects included',
+    text: 'Posting a custom project normally costs 100 Grow Coins. On Premium it is included — no coins are charged.',
+  },
+  {
+    icon: RefreshCw,
+    title: 'Premium badge',
+    text: 'A visible Premium badge on your account. A signal of support — never a ranking or matching boost.',
+  },
+];
+
+const CLIENT_FAQ_ITEMS = [
+  {
+    q: 'What does Client Premium include?',
+    a: 'Client Premium is ₹199/month, flat — one plan, everything paid for clients: unlimited AI assistant messages, AI writing for project posts at 100 generations per day, advanced hiring analytics, custom project posting included, and the Premium badge. It never changes how freelancers see or rank your projects.',
+  },
+  {
+    q: 'How do I pay with Grow Coins?',
+    a: 'One Grow Coin is worth ₹1, so one month costs 199 coins — exactly the ₹199 price with no extra charge. Redeem from the plan card (or the Refer & Hire page) and Premium activates the moment the coins leave your balance.',
+  },
+  {
+    q: 'Is the custom-project fee extra on top?',
+    a: 'No. A custom project normally needs a 100-coin credit. While your Client Premium is active, that credit is issued for 0 coins, so you pay nothing extra.',
+  },
+  {
+    q: 'Does Premium boost my projects or hide freelancers from me?',
+    a: 'No. Matching, ranking and visibility are 100% merit-based for freelancers and identical for every client. Premium only adds AI, analytics and the included custom project.',
+  },
+  {
+    q: 'Can I cancel anytime?',
+    a: 'Yes — one click, no lock-in. You keep Premium until the end of the current billing period.',
+  },
+];
+
 export function ProSubscriptionPage() {
   const { user } = useAuth();
+  // The same page serves both roles: the plan row, the copy and the coin price
+  // are chosen from the signed-in account's role, never from a URL parameter.
+  const isClientRole = user?.role === 'client';
+  const { state: coinState, refresh: refreshCoins } = useGrowCoinBalance(user?.id);
+  const [redeemingCoins, setRedeemingCoins] = useState(false);
   const [subscription, setSubscription] = useState<SubscriptionWithPlan | null>(null);
   const [plans, setPlans] = useState<AIPlan[]>([]);
   const [loading, setLoading] = useState(true);
@@ -112,7 +170,7 @@ export function ProSubscriptionPage() {
     const fetchData = async () => {
       try {
         const [plansResult, subResult] = await Promise.all([
-          subscriptionService.getPlans('freelancer'),
+          subscriptionService.getPlans(isClientRole ? 'client' : 'freelancer'),
           subscriptionService.getCurrentSubscription(user.id),
         ]);
 
@@ -137,7 +195,7 @@ export function ProSubscriptionPage() {
     });
 
     return unsubscribe;
-  }, [user]);
+  }, [user, isClientRole]);
 
   const isPro = isProSubscription(subscription);
 
@@ -208,13 +266,33 @@ export function ProSubscriptionPage() {
     setLoading(false);
   };
 
+  /** Pay a month with Grow Coins — 1 coin = ₹1, so 199 coins, no extra charge. */
+  const handleCoinRedeem = async () => {
+    setRedeemingCoins(true);
+    try {
+      const result = await redeemGrowCoinsForPremium(newCoinRequestKey());
+      toast.success(
+        'Premium activated',
+        `${result?.coins ?? GROW_COIN.premiumCost} Grow Coins paid for one month of Premium.`
+      );
+      await Promise.all([refreshSubscription(), refreshCoins()]);
+    } catch (error) {
+      toast.error('Could not redeem coins', error instanceof Error ? error.message : 'Please try again.');
+    } finally {
+      setRedeemingCoins(false);
+    }
+  };
+
+  const unlocks = isClientRole ? CLIENT_UNLOCKS : UNLOCKS;
+  const faqItems = isClientRole ? CLIENT_FAQ_ITEMS : FAQ_ITEMS;
+
   const selectedPlan = plans.find((p) => p.id === selectedPlanId);
 
   // ONE paid tier: premium_monthly (₹199/month) carries every paid feature —
   // advanced analytics included. There is no second tier, so there is no ladder
   // to render and nothing held back for a costlier plan. Explicit ID checks +
   // is_active guards so stray seed rows never leak into the UI.
-  const TIER_IDS = ['premium_monthly'] as const;
+  const TIER_IDS: readonly string[] = isClientRole ? ['client_premium_monthly'] : ['premium_monthly'];
   const tierPlans = TIER_IDS.map((id) => plans.find((p) => p.id === id && p.price > 0 && p.is_active)).filter(
     (p): p is AIPlan => Boolean(p),
   );
@@ -232,13 +310,20 @@ export function ProSubscriptionPage() {
   // message quota, not a writing quota. Analytics is NOT tiered: the dashboard is
   // free for every freelancer, so it can never appear as a Premium unlock.
   const allFeatures = [
-    { key: 'ai_writing', label: 'AI Writing', getValue: (p: AIPlan) => (p.price > 0 ? '100/day' : '5/day') },
+    { key: 'ai_writing', label: isClientRole ? 'AI Project Writing' : 'AI Writing', getValue: (p: AIPlan) => (p.price > 0 ? '100/day' : '5/day') },
     { key: 'ai_messages', label: 'AI Assistant', getValue: (p: AIPlan) => (p.ai_messages_limit >= 1000 ? 'Unlimited' : `${p.ai_messages_limit}/mo`) },
-    { key: 'packages', label: '3-Tier Service Packages', getValue: () => 'Included — free for everyone' },
-    { key: 'matching', label: 'AI Matching & Ranking', getValue: () => 'Merit-based — same for all' },
-    { key: 'analytics', label: 'Analytics', getValue: () => 'Included — free for everyone' },
+    ...(isClientRole
+      ? [
+          { key: 'custom_project', label: 'Custom Project Posting', getValue: (p: AIPlan) => (p.price > 0 ? 'Included — 0 coins' : '100 coins') },
+          { key: 'hiring', label: 'Freelancer Matching & Ranking', getValue: () => 'Merit-based — same for all' },
+        ]
+      : [
+          { key: 'packages', label: '3-Tier Service Packages', getValue: () => 'Included — free for everyone' },
+          { key: 'matching', label: 'AI Matching & Ranking', getValue: () => 'Merit-based — same for all' },
+        ]),
+    { key: 'analytics', label: 'Basic Analytics', getValue: () => 'Included — free for everyone' },
     { key: 'advanced_analytics', label: 'Advanced Analytics', getValue: (p: AIPlan) => (p.price > 0 ? 'Trends, funnel & categories' : 'Not included') },
-    { key: 'badge', label: 'Profile Badge', getValue: (p: AIPlan) => (p.price > 0 ? 'Pro badge' : '—') },
+    { key: 'badge', label: 'Account Badge', getValue: (p: AIPlan) => (p.price > 0 ? 'Premium badge' : '—') },
     { key: 'support', label: 'Support', getValue: () => 'In-app AI support & email' },
   ];
 
@@ -258,7 +343,11 @@ export function ProSubscriptionPage() {
             Premium
             <InfoTip title="Growlanzo Premium" text="One plan, ₹199/month, everything included. Premium removes the monthly cap on AI assistant messages, raises AI writing to 100 generations per day, adds advanced analytics (earnings and view trends, the full proposal funnel, your rating split and your top paying categories) and a Premium badge. There is no higher tier. It never affects your packages, visibility, ranking or matching — those stay merit-based and free for everyone." />
           </h1>
-          <p className="text-slate-500 mt-0.5 text-sm">One plan — ₹199/month. Everything paid is included.</p>
+          <p className="text-slate-500 mt-0.5 text-sm">
+            {isClientRole
+              ? 'One plan — ₹199/month for clients. AI, advanced analytics and custom projects included.'
+              : 'One plan — ₹199/month. Everything paid is included.'}
+          </p>
         </div>
       </div>
 
@@ -393,6 +482,26 @@ export function ProSubscriptionPage() {
                   )}
                 </div>
 
+                {/* Grow Coins — 1 coin = ₹1, so 199 coins for a month, no extra charge */}
+                {!isCurrentPlan && (
+                  <div className="mt-3">
+                    <button
+                      type="button"
+                      onClick={() => void handleCoinRedeem()}
+                      disabled={redeemingCoins || coinState.available < GROW_COIN.premiumCost}
+                      className="w-full py-2.5 rounded-xl font-bold text-sm transition-all border-2 border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    >
+                      {redeemingCoins
+                        ? 'Redeeming…'
+                        : `Pay with ${GROW_COIN.premiumCost} Grow Coins`}
+                    </button>
+                    <p className="mt-1.5 text-[11px] text-slate-500 text-center">
+                      {coinState.available} coins available · 1 coin = ₹1 · no extra charge
+                      {coinState.available < GROW_COIN.premiumCost && ' · earn coins from referrals'}
+                    </p>
+                  </div>
+                )}
+
                 {/* Trust Badges */}
                 <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <span className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
@@ -422,7 +531,7 @@ export function ProSubscriptionPage() {
             on this platform is merit-based.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {UNLOCKS.map(({ icon: Icon, title, text }) => (
+            {unlocks.map(({ icon: Icon, title, text }) => (
               <div key={title} className="p-4 rounded-xl bg-white border border-slate-200">
                 <div className="h-9 w-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
                   <Icon className="w-4 h-4" />
@@ -474,7 +583,7 @@ export function ProSubscriptionPage() {
           Everything you need to know about Growlanzo Premium — honest answers, no fine print.
         </p>
         <div className="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
-          {FAQ_ITEMS.map((item, idx) => {
+          {faqItems.map((item, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div key={item.q}>
@@ -528,7 +637,7 @@ export function ProSubscriptionPage() {
               planId={selectedPlan.id}
               planName={selectedPlan.name}
               planPrice={selectedPlan.price}
-              role="freelancer"
+              role={isClientRole ? 'client' : 'freelancer'}
               onSuccess={() => void refreshSubscription()}
               onCancel={() => setShowPayPal(false)}
             />

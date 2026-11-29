@@ -1,5 +1,3 @@
-import { BadgeCheck } from 'lucide-react';
-
 interface ProBadgeProps {
   size?: 'xs' | 'sm' | 'md';
   className?: string;
@@ -8,22 +6,51 @@ interface ProBadgeProps {
 }
 
 /**
- * The one green badge in the product: PREMIUM / PRO.
+ * The only badge in the product: PREMIUM / PRO.
  *
- * Branding decision (Nov 2026): the green check badge no longer means
- * "verified". Verification is Coming Soon, so no verification badge is shown
- * anywhere. The same green badge treatment now belongs exclusively to an
- * ACTIVE Premium subscription, and reads "PRO".
+ * There is NO verification badge. Account checks (name, email, phone) are shown
+ * inside account settings, never as a mark next to a name — the green mark next
+ * to a name means one thing only: an ACTIVE Premium subscription.
  *
  * Visibility is decided by the caller from live subscription state
  * (`useProStatus` / `isProSubscription`) or the server-synced
  * `profiles.is_pro` flag — never from `verification_status`.
  */
+
+/** 12-bump rosette (the brand's Premium seal) with a check punched into it. */
+function RosetteCheck({ className }: { className?: string }) {
+  const points = Array.from({ length: 24 }, (_, i) => {
+    const angle = (Math.PI * 2 * i) / 24 - Math.PI / 2;
+    const radius = i % 2 === 0 ? 10.4 : 8.2;
+    return `${(12 + radius * Math.cos(angle)).toFixed(2)},${(12 + radius * Math.sin(angle)).toFixed(2)}`;
+  }).join(' ');
+
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+      <polygon
+        points={points}
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      <polyline
+        points="7.8,12.3 10.7,15.1 16.3,9.3"
+        fill="none"
+        stroke="#059669"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function ProBadge({ size = 'sm', className = '', placement = 'top' }: ProBadgeProps) {
   const sizes = {
-    xs: { pill: 'text-[10px] px-1.5 py-0.5 gap-0.5', icon: 'w-3 h-3', label: 'text-[10px]', tooltip: 'text-xs px-2 py-1' },
+    xs: { pill: 'text-[10px] px-1.5 py-0.5 gap-1', icon: 'w-3 h-3', label: 'text-[10px]', tooltip: 'text-xs px-2 py-1' },
     sm: { pill: 'text-xs px-2 py-0.5 gap-1', icon: 'w-3.5 h-3.5', label: 'text-[10px]', tooltip: 'text-xs px-2.5 py-1' },
-    md: { pill: 'text-xs px-2.5 py-1 gap-1', icon: 'w-4 h-4', label: 'text-xs', tooltip: 'text-xs px-3 py-1.5' },
+    md: { pill: 'text-xs px-2.5 py-1 gap-1.5', icon: 'w-4 h-4', label: 'text-xs', tooltip: 'text-xs px-3 py-1.5' },
   }[size];
 
   const below = placement === 'bottom';
@@ -32,7 +59,7 @@ export function ProBadge({ size = 'sm', className = '', placement = 'top' }: Pro
 
   return (
     <span className={base} role="img" aria-label="Growlanzo Premium member">
-      <BadgeCheck className={`${sizes.icon} fill-white/20`} strokeWidth={2.5} />
+      <RosetteCheck className={`${sizes.icon} text-white`} />
       <span className={`${sizes.label} leading-none`}>PRO</span>
 
       {/* Right-anchored only in sticky-header placement so it cannot overflow

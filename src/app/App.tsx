@@ -99,6 +99,7 @@ const WalletPage = lazy(() => import('@pages/dashboard/WalletPage').then(m => ({
 const ProfessionalProfilePage = lazy(() => import('@pages/dashboard/ProfessionalProfilePage').then(m => ({ default: m.ProfessionalProfilePage })));
 const ReferralsPage = lazy(() => import('@pages/ReferralsPage').then(m => ({ default: m.ReferralsPage })));
 const ProSubscriptionPage = lazy(() => import('@pages/ProSubscriptionPage').then(m => ({ default: m.ProSubscriptionPage })));
+const ClientAnalyticsPage = lazy(() => import('@pages/client/ClientAnalyticsPage').then(m => ({ default: m.ClientAnalyticsPage })));
 const ServicesPage = lazy(() => import('@pages/dashboard/ServicesPage').then(m => ({ default: m.ServicesPage })));
 const CreateServicePage = lazy(() => import('@pages/dashboard/CreateServicePage').then(m => ({ default: m.CreateServicePage })));
 const AIAssistantPage = lazy(() => import('@pages/dashboard/AIAssistantPage').then(m => ({ default: m.AIAssistantPage })));
@@ -417,7 +418,11 @@ function App() {
                 <Route path="team-projects" element={<ClientTeamProjectsPage />} />
                 <Route path="team-projects/create" element={<ClientPostTeamProjectPage />} />
                 <Route path="team-projects/:teamProjectId" element={<ClientTeamProjectDetailPage />} />
-                {/* Clients are 100% free — no subscription. Old links redirect to the free AI assistant. */}
+                {/* Client Premium — ₹199/month, the same single price as the
+                    freelancer plan. Old AI-only subscription links redirect to
+                    the free AI assistant. */}
+                <Route path="premium" element={<ProSubscriptionPage />} />
+                <Route path="analytics" element={<ClientAnalyticsPage />} />
                 <Route path="ai-subscription" element={<Navigate to="/client/ai-assistant" replace />} />
                 <Route path="ai-assistant" element={<ClientAIAssistantPage />} />
                 <Route path="find-talent" element={<ClientFreelancerSearchPage />} />

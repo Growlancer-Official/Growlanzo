@@ -140,7 +140,10 @@ describe('plan claims are truthful', () => {
     expect(helpers).not.toContain('premium_advanced_monthly');
 
     const page = read('src/pages/ProSubscriptionPage.tsx');
-    expect(page).toContain("const TIER_IDS = ['premium_monthly'] as const;");
+    // One paid price, one paid plan PER ROLE: freelancers buy premium_monthly,
+    // clients buy client_premium_monthly — both ₹199, neither costlier.
+    expect(page).toContain("isClientRole ? ['client_premium_monthly'] : ['premium_monthly']");
+    expect(page).toContain("getPlans(isClientRole ? 'client' : 'freelancer')");
     expect(page).not.toContain('₹299');
     expect(page).not.toContain('₹499');
 
