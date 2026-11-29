@@ -279,6 +279,14 @@ Deno.serve(async (req: Request) => {
     );
 
     if (!response.ok) {
+      // Platform daily AI budget spent — a retry message, not a failure message.
+      if (response.status === 503) {
+        const budget = await response.json().catch(() => null);
+        return json(503, {
+          error: budget?.error || 'AI is handling a lot of requests right now. Please try again in a little while.',
+          code: 'ai_budget_exceeded',
+        });
+      }
       console.error('[ai-writer] AI call failed:', response.status, await response.text().catch(() => ''));
       return json(502, { error: 'AI generation failed. Please try again.' });
     }

@@ -451,6 +451,17 @@ Deno.serve(async (req: Request) => {
       const aiResponse = await callAI(openAIMessages, { stream: true, priority: isPriority });
 
       if (!aiResponse.ok) {
+        // Platform daily AI budget spent — say so plainly instead of a gateway error.
+        if (aiResponse.status === 503) {
+          const budget = await aiResponse.json().catch(() => null);
+          return new Response(
+            JSON.stringify({
+              error: budget?.error || 'AI is handling a lot of requests right now. Please try again in a little while.',
+              code: 'ai_budget_exceeded',
+            }),
+            { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
         const errText = await aiResponse.text();
         return new Response(JSON.stringify({ error: `AI gateway error: ${errText.slice(0, 300)}` }), {
           status: 500,
@@ -555,10 +566,18 @@ Deno.serve(async (req: Request) => {
       const data = await aiResponse.json().catch(() => ({}));
 
       if (!aiResponse.ok) {
+        const budgetSpent = aiResponse.status === 503;
         return new Response(
-          JSON.stringify({ error: data?.error?.message || 'AI gateway error' }),
+          JSON.stringify(
+            budgetSpent
+              ? {
+                  error: data?.error || 'AI is handling a lot of requests right now. Please try again in a little while.',
+                  code: 'ai_budget_exceeded',
+                }
+              : { error: data?.error?.message || data?.error || 'AI gateway error' }
+          ),
           {
-            status: 500,
+            status: budgetSpent ? 503 : 500,
             headers: { ...corsHeaders, 'Content-Type': 'application/json' },
           }
         );
