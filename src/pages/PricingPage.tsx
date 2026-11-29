@@ -418,6 +418,9 @@ export function PricingPage() {
                 Yes — <strong>clients get AI features free for lifetime</strong>: AI freelancer
                 matching and the AI assistant. A fair-use daily cap (100 requests/day) simply
                 protects against bots and abuse; it resets every day and never asks you to upgrade.
+                An <strong>optional ₹199/month Client Premium</strong> adds higher AI writing volume,
+                advanced hiring analytics and custom project posting included — the free basics never
+                disappear.
               </p>
             </div>
           </div>
