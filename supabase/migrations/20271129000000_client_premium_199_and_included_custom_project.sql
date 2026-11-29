@@ -345,9 +345,8 @@ $function$;
 REVOKE ALL ON FUNCTION public.redeem_grow_coins_for_custom_project(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.redeem_grow_coins_for_custom_project(uuid) TO authenticated;
 
-COMMIT;
-
--- Assertions ─────────────────────────────────────────────────────────────────
+-- Assertions (inside the same transaction, so a failure leaves nothing behind)
+-- ─────────────────────────────────────────────────────────────────────────────
 DO $assert$
 DECLARE
   v_client RECORD;
@@ -365,8 +364,10 @@ BEGIN
       (SELECT count(*) FROM public.subscription_plans WHERE price > 0 AND is_active);
   END IF;
 
-  IF EXISTS (SELECT 1 FROM public.subscription_plans WHERE price > 0 AND price <> 199) THEN
-    RAISE EXCEPTION 'a paid plan is priced other than ₹199';
+  -- Retired rows keep their historical prices on purpose; only PLANS A USER CAN
+  -- STILL BUY have to obey the single ₹199 price.
+  IF EXISTS (SELECT 1 FROM public.subscription_plans WHERE price > 0 AND is_active AND price <> 199) THEN
+    RAISE EXCEPTION 'an active paid plan is priced other than ₹199';
   END IF;
 
   PERFORM 1 FROM public.custom_project_rewards WHERE coins < 0;
@@ -375,3 +376,5 @@ BEGIN
   END IF;
 END
 $assert$;
+
+COMMIT;
