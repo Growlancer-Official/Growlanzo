@@ -39,6 +39,10 @@ BEGIN
     RAISE EXCEPTION 'verification sync self-test failed: public mirror is % after verify', v_mirror;
   END IF;
 
+  -- The sync trigger restores a caller's bypass flag to its previous value,
+  -- which is 'false' here because this block set it, so re-arm it for the
+  -- revert just as an operator would before a second admin write.
+  PERFORM set_config('app.bypass_privilege_check', 'true', true);
   UPDATE public.profiles SET verification_status = 'unverified' WHERE id = v_user;
 
   SELECT verification_status INTO v_mirror
