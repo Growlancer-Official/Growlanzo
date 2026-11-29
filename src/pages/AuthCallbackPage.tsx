@@ -19,6 +19,7 @@ import {
   type SecondAccountCandidate,
 } from '../lib/secondAccountGuard';
 import { recordBrowserAccount } from '../lib/browserIdentity';
+import { detectForeignProviderSignIn } from '../lib/oauthProviderGuard';
 import { useAuth } from '../context/AuthContext';
 import { CheckCircle2, Loader2, XCircle, MapPin, ArrowRight, AlertTriangle, LogIn } from 'lucide-react';
 import { CountrySelect } from '../components/CountrySelect';
@@ -515,6 +516,35 @@ export function AuthCallbackPage() {
         }
 
         if (cancelled) return;
+
+        // ── 5d. 🔒 OAuth provider lock ──
+        // An account belongs to the provider it was created with. Supabase Auth
+        // links identities that share a VERIFIED email automatically (no hosted
+        // toggle exists to disable that), so a LinkedIn account tapped with
+        // "Continue with GitHub" arrives here already carrying a second identity
+        // and a valid session. We end that session BEFORE any profile read, role
+        // correction or welcome mail, and say which provider the account is on —
+        // never a silent sign-in into an account the person did not choose.
+        if (sessionFound && authUser && isProviderOAuth) {
+          // The token exchange normally carries the identity list; when it does
+          // not, read it from the user endpoint rather than assuming one
+          // identity (an empty list would silently allow a linked provider in).
+          let signInIdentities = authUser.identities ?? [];
+          if (signInIdentities.length === 0) {
+            const { data: fullUser } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+            signInIdentities = fullUser?.user?.identities ?? [];
+          }
+          const foreign = detectForeignProviderSignIn(signInIdentities);
+          if (foreign) {
+            devLog('[AuthCallback] Provider lock — account created with', foreign.primaryProvider, 'but signed in with', foreign.usedProvider);
+            await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+            clearSupabaseAuthStorage();
+            clearOAuthAttempt();
+            setMismatch({ kind: 'already_exists', existingProvider: foreign.primaryProvider });
+            setStatus('provider_mismatch');
+            return;
+          }
+        }
 
         // ── 6. Handle specific actions ──
         if (detectedAction === 'recovery') {
@@ -1092,7 +1122,7 @@ export function AuthCallbackPage() {
             : `We could not read an email address from ${providerDisplayName(mismatch.attemptedProvider)}`,
         message:
           mismatch.kind === 'already_exists'
-            ? `You already have an account — it was created with ${providerDisplayName(mismatch.existingProvider)}, so that is where your profile, contracts and payouts live. Sign in with ${providerDisplayName(mismatch.existingProvider)} and you go straight back to your dashboard. No second account was created, and nothing on your account changed.`
+            ? `You already have an account — it was created with ${providerDisplayName(mismatch.existingProvider)}, so that is where your profile, contracts and payouts live. Sign in with ${providerDisplayName(mismatch.existingProvider)} and you go straight back to your dashboard. Signing in with a different provider is switched off on Growlanzo, so no one can reach your account through another login. No second account was created, and nothing on your account changed.`
             : `${providerDisplayName(mismatch.attemptedProvider)} did not share an email address with Growlanzo, so we cannot create your account or send you anything there. Make your email visible in your ${providerDisplayName(mismatch.attemptedProvider)} account settings, then try again — or continue with the other provider if that is where your account is.`,
         retryProvider:
           mismatch.kind === 'already_exists'
