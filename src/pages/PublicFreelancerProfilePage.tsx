@@ -516,7 +516,7 @@ export function PublicFreelancerProfilePage() {
               </div>
               {profile.verification_status === 'verified' && (
                 <div className="absolute -bottom-1.5 -right-1.5">
-                  <VerifiedBadge size="md" className="shadow-lg" />
+                  <VerifiedBadge size="md" tone="inverse" className="shadow-lg" />
                 </div>
               )}
             </div>
@@ -525,7 +525,7 @@ export function PublicFreelancerProfilePage() {
             <div className="text-center sm:text-left flex-1">
               <h1 className="font-display text-3xl sm:text-4xl font-bold flex items-center gap-3.5 flex-wrap justify-center sm:justify-start">
                 {displayName}
-                {profile.verification_status === 'verified' && <VerifiedBadge size="md" />}
+                {profile.verification_status === 'verified' && <VerifiedBadge size="sm" tone="inverse" />}
                                 {isProFreelancer && <ProBadge size="md" />}
               </h1>
               {profile.title && (

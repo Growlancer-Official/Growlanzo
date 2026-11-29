@@ -5,6 +5,9 @@ interface VerifiedBadgeProps {
   className?: string;
   /** Tooltip side: 'top' (default) in-content, 'bottom' inside sticky headers. */
   placement?: 'top' | 'bottom';
+  /** 'default' = green circle on light surfaces. 'inverse' = white circle with a
+   *  green check, for the emerald profile hero where green-on-green disappears. */
+  tone?: 'default' | 'inverse';
 }
 
 /**
@@ -22,7 +25,7 @@ interface VerifiedBadgeProps {
  * Visibility is decided by the caller from `verification_status === 'verified'`
  * — never from `is_pro`.
  */
-export function VerifiedBadge({ size = 'sm', className = '', placement = 'top' }: VerifiedBadgeProps) {
+export function VerifiedBadge({ size = 'sm', className = '', placement = 'top', tone = 'default' }: VerifiedBadgeProps) {
   const sizes = {
     xs: { circle: 'w-4 h-4', icon: 'w-2.5 h-2.5', tooltip: 'text-xs px-2 py-1' },
     sm: { circle: 'w-5 h-5', icon: 'w-3 h-3', tooltip: 'text-xs px-2.5 py-1' },
@@ -30,10 +33,13 @@ export function VerifiedBadge({ size = 'sm', className = '', placement = 'top' }
   }[size];
 
   const below = placement === 'bottom';
+  const skin = tone === 'inverse'
+    ? 'bg-white text-emerald-600 ring-2 ring-white/60'
+    : 'bg-emerald-500 text-white ring-2 ring-white';
 
   return (
     <span
-      className={`relative group inline-flex items-center justify-center shrink-0 rounded-full bg-emerald-500 text-white ring-2 ring-white shadow-sm ${sizes.circle} ${className}`}
+      className={`relative group inline-flex items-center justify-center shrink-0 rounded-full shadow-sm ${skin} ${sizes.circle} ${className}`}
       role="img"
       aria-label="Account verified: name, email and phone confirmed"
     >
