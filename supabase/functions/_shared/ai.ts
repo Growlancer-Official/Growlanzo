@@ -72,6 +72,92 @@ export interface AICallOptions {
 }
 
 /**
+ * Platform-wide daily AI ceiling. Per-user limits exist in every function, but
+ * nothing capped the TOTAL spend: a signup wave or a retry loop could stack
+ * per-user allowances indefinitely. Every AI request now reserves one slot in
+ * the database (public.consume_ai_request) BEFORE the provider is called.
+ *
+ * Overridable with the AI_DAILY_REQUEST_BUDGET secret. Keep this number in the
+ * same ballpark as ai_request_budget's default so a missing secret cannot
+ * silently raise the ceiling.
+ */
+export const AI_DAILY_REQUEST_BUDGET = Number(Deno.env.get('AI_DAILY_REQUEST_BUDGET') || '2000');
+
+/** Local per-isolate fallback used when the budget RPC is unreachable, so a
+ *  runaway loop inside one worker still stops even with the database down. */
+let localBudgetDay = new Date().toISOString().slice(0, 10);
+let localBudgetCount = 0;
+
+/**
+ * Reserve one slot of the platform AI budget.
+ *
+ * Returns false when the platform has spent its daily allowance. The database
+ * counter is authoritative and atomic; if the RPC cannot be reached we fall
+ * back to a per-isolate counter of the same size, which bounds the damage of a
+ * hot loop without taking every AI feature down with a transient RPC error.
+ */
+export async function checkAIBudget(): Promise<boolean> {
+  const today = new Date().toISOString().slice(0, 10);
+  if (today !== localBudgetDay) {
+    localBudgetDay = today;
+    localBudgetCount = 0;
+  }
+  localBudgetCount += 1;
+
+  const supabaseUrl = (Deno.env.get('SUPABASE_URL') || '').replace(/\/+$/, '');
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
+  if (!supabaseUrl || !serviceKey) {
+    // Local gateway smoke / self-hosted dev: no database to count against.
+    console.warn('[ai] budget guard running on the local fallback (no service role configured)');
+    return localBudgetCount <= AI_DAILY_REQUEST_BUDGET;
+  }
+
+  try {
+    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_ai_request`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
+      },
+      body: JSON.stringify({ p_daily_limit: AI_DAILY_REQUEST_BUDGET }),
+      signal: AbortSignal.timeout(4000),
+    });
+
+    if (!response.ok) {
+      console.error('[ai] budget RPC unavailable, using local fallback:', response.status);
+      return localBudgetCount <= AI_DAILY_REQUEST_BUDGET;
+    }
+
+    const rows = await response.json();
+    const row = Array.isArray(rows) ? rows[0] : rows;
+    if (typeof row?.allowed !== 'boolean') {
+      console.error('[ai] budget RPC returned an unexpected shape, using local fallback');
+      return localBudgetCount <= AI_DAILY_REQUEST_BUDGET;
+    }
+    if (!row.allowed) {
+      console.error(`[ai] platform daily AI budget reached (${row.used}/${row.daily_limit}) — request refused`);
+    }
+    return row.allowed;
+  } catch (error) {
+    console.error('[ai] budget check failed, using local fallback:', (error as Error)?.message || error);
+    return localBudgetCount <= AI_DAILY_REQUEST_BUDGET;
+  }
+}
+
+/** Friendly 503 used by callers when the platform budget is exhausted, so the
+ *  UI shows "busy, try again shortly" instead of a generic generation error. */
+export function aiBudgetExceededResponse(): Response {
+  return new Response(
+    JSON.stringify({
+      error: 'AI is handling a lot of requests right now. Please try again in a little while.',
+      code: 'ai_budget_exceeded',
+    }),
+    { status: 503, headers: { 'Content-Type': 'application/json' } }
+  );
+}
+
+/**
  * Call the OpenAI-compatible chat completions endpoint.
  *
  * Latency matters more than a huge ceiling here: chat replies are short, so the
@@ -84,6 +170,11 @@ export async function callAI(
   options: AICallOptions = {}
 ): Promise<Response> {
   const priority = options.priority === true;
+
+  // Cost guard first: no slot, no provider call.
+  if (!(await checkAIBudget())) {
+    return aiBudgetExceededResponse();
+  }
 
   const body: Record<string, unknown> = {
     model: options.model || (priority ? AI_PRIORITY_MODEL : AI_MODEL),

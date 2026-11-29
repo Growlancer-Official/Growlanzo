@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   Award,
-  BadgeCheck,
   Briefcase,
   Calendar,
   CheckCircle,
@@ -26,6 +25,7 @@ import { portfolioService } from '../lib/portfolio';
 import { reviewService } from '../lib/reviews';
 import { useToast } from '../components/Toast';
 import { ProBadge } from '../components/ProBadge';
+import { VerifiedBadge } from '../components/VerifiedBadge';
 import { InfoTip } from '../components/InfoTip';
 import { invitesService } from '../lib/dataService';
 import { useAuth } from '../context/AuthContext';
@@ -514,9 +514,9 @@ export function PublicFreelancerProfilePage() {
                   />
                 )}
               </div>
-              {isProFreelancer && (
-                <div className="absolute -bottom-2 -right-2 w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-lg">
-                  <BadgeCheck className="w-6 h-6 text-blue-600" />
+              {profile.verification_status === 'verified' && (
+                <div className="absolute -bottom-1.5 -right-1.5">
+                  <VerifiedBadge size="md" className="shadow-lg" />
                 </div>
               )}
             </div>
@@ -525,6 +525,7 @@ export function PublicFreelancerProfilePage() {
             <div className="text-center sm:text-left flex-1">
               <h1 className="font-display text-3xl sm:text-4xl font-bold flex items-center gap-3.5 flex-wrap justify-center sm:justify-start">
                 {displayName}
+                {profile.verification_status === 'verified' && <VerifiedBadge size="md" />}
                                 {isProFreelancer && <ProBadge size="md" />}
               </h1>
               {profile.title && (

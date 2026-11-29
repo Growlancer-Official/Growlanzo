@@ -1,5 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.7';
-import { AI_API_KEY, AI_MODEL, AI_BASE_URL } from '../_shared/ai.ts';
+import { AI_API_KEY, AI_MODEL, AI_BASE_URL, checkAIBudget } from '../_shared/ai.ts';
 import { getCorsHeaders } from '../_shared/cors.ts'
 
 const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -135,6 +135,12 @@ async function aiSemanticBoost(
   candidates: FreelancerCandidate[]
 ): Promise<Map<string, { ai_score: number; reason: string }> | null> {
   if (!AI_API_KEY || candidates.length === 0) return null;
+  // Platform-wide daily budget. When it is spent the semantic pass is skipped
+  // and deterministic scores are used — matching never stops working.
+  if (!(await checkAIBudget())) {
+    console.warn('[ai-matching] platform AI budget reached — using deterministic scores only');
+    return null;
+  }
 
   const candidatePayload = candidates.map((c) => ({
     id: c.id.slice(0, 8),
@@ -186,7 +192,9 @@ ${JSON.stringify(candidatePayload)}`;
           { role: 'user', content: userPrompt },
         ],
         temperature: 0.3,
-        max_tokens: 4096,
+        // 25 candidates × a short score + one-line reason fits comfortably;
+        // 4096 let a confused model ramble (and bill) past the useful output.
+        max_tokens: 1500,
       }),
       signal: controller.signal,
     });

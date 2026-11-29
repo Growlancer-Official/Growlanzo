@@ -14,8 +14,9 @@ import { requireKycForAction } from '../lib/kycGate';
  *   2. no dashboard header nags a user to "verify now";
  *   3. the server submission RPCs are revoked from app roles, so a direct API
  *      call cannot start or complete verification;
- *   4. no green "verified" badge exists anywhere — the green badge is the
- *      Premium PRO badge, driven by active subscription state only.
+ *   4. the round green check is the ACCOUNT-verified badge (name + email +
+ *      phone) and reads `verification_status`; the green PRO pill stays
+ *      subscription-only. Neither is a KYC claim.
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
@@ -89,17 +90,28 @@ describe('the server submission surface is closed', () => {
   });
 });
 
-describe('the green badge is Premium only', () => {
-  it('the old verified badge component is gone and nothing imports it', () => {
-    expect(fs.existsSync(path.join(ROOT, 'src/components/VerifiedBadge.tsx'))).toBe(false);
-    const grep = fs
-      .readdirSync(path.join(ROOT, 'src'), { recursive: true, encoding: 'utf8' })
-      .filter((f) => /\.(ts|tsx)$/.test(f))
-      .filter((f) => !f.startsWith('test'));
-    for (const file of grep) {
-      const content = fs.readFileSync(path.join(ROOT, 'src', file), 'utf8');
-      expect(content, `${file} still references VerifiedBadge`).not.toContain('VerifiedBadge');
-    }
+describe('the two green marks stay distinct and truthful', () => {
+  const VERIFIED_BADGE = read('src/components/VerifiedBadge.tsx');
+  const PUBLIC_PROFILE = read('src/pages/PublicFreelancerProfilePage.tsx');
+  const SEARCH = read('src/pages/FreelancersSearchPage.tsx');
+
+  it('the account-verified badge exists and is a round green check', () => {
+    expect(fs.existsSync(path.join(ROOT, 'src/components/VerifiedBadge.tsx'))).toBe(true);
+    expect(VERIFIED_BADGE).toMatch(/rounded-full/);
+    expect(VERIFIED_BADGE).toMatch(/bg-emerald-500/);
+    expect(VERIFIED_BADGE).toContain('Account verified');
+  });
+
+  it('the verified badge never claims KYC or ID verification', () => {
+    expect(VERIFIED_BADGE).toMatch(/not a KYC\/ID check/i);
+    expect(VERIFIED_BADGE).not.toMatch(/KYC verified/i);
+    expect(VERIFIED_BADGE).not.toMatch(/identity document/i);
+  });
+
+  it('it is driven by verification_status, never by is_pro', () => {
+    expect(VERIFIED_BADGE).toMatch(/verification_status/);
+    expect(PUBLIC_PROFILE).toContain("verification_status === 'verified' && <VerifiedBadge");
+    expect(SEARCH).toContain("verification_status === 'verified' && <VerifiedBadge");
   });
 
   it('PRO badge shows PRO and is described as subscription-driven', () => {

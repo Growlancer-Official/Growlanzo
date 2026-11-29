@@ -4,18 +4,18 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **776 files** across 12 groups.
+Total tracked structure: **779 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
 | Pages | 97 |
 | Layouts | 4 |
-| Components | 54 |
+| Components | 55 |
 | Context & hooks | 10 |
 | Client libraries & services | 72 |
 | Edge functions | 35 |
 | Edge shared modules | 12 |
-| Database migrations | 341 |
+| Database migrations | 343 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 91 |
 | Operational scripts | 50 |
@@ -132,7 +132,7 @@ The four shells: public, freelancer dashboard, client dashboard, admin console.
 - `src/layouts/DashboardLayout.tsx`
 - `src/layouts/MainLayout.tsx`
 
-## Components (54)
+## Components (55)
 
 Shared UI. Feature-specific components live next to their page instead.
 
@@ -189,6 +189,7 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/SubscriptionPayPalPayment.tsx`
 - `src/components/TipNote.tsx`
 - `src/components/Toast.tsx`
+- `src/components/VerifiedBadge.tsx`
 - `src/components/VerifyNowHeaderButton.tsx`
 
 ## Context & hooks (10)
@@ -340,7 +341,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (341)
+## Database migrations (343)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -685,6 +686,8 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271128000003_team_project_status_concurrency.sql`
 - `supabase/migrations/20271128000004_restrict_referral_and_role_suggestion_rpcs.sql`
 - `supabase/migrations/20271128000005_fix_referral_earnings_guard_regression.sql`
+- `supabase/migrations/20271128000006_sync_account_verification_to_public_profile.sql`
+- `supabase/migrations/20271128000007_ai_global_daily_request_budget.sql`
 
 ## Archived migrations (not applied) (6)
 
