@@ -753,12 +753,19 @@ async function phaseTeam() {
       if (!walletBefore.has(f.id)) walletBefore.set(f.id, await walletOf(f));
     }
     const clientBefore = await walletOf(client);
+    // Each seat is a real client+freelancer handshake; a transient RPC failure
+    // is retried the way the UI would, and the error body is kept for triage.
+    const attempt = async (fn, ok) => { let last; for (let i = 0; i < 3; i++) { last = await fn(); if (ok(last)) return last; await sleep(400); } return last; };
     const released = await mapLimit(hires, 4, async (h) => {
       const f = plan.find((p) => p.role.id === h.roleId).freelancer;
-      const fund = await rpc('fund_escrow_from_wallet', { p_contract_id: h.contractId, p_milestone_indices: null }, client.token);
-      const deliver = await rpc('mark_contract_delivered', { p_contract_id: h.contractId }, f.token);
-      const release = await rpc('release_escrow', { p_contract_id: h.contractId, p_client_id: client.id }, client.token);
-      return { fund: fund.json?.success, deliver: deliver.json?.success !== false, release: release.json === true || release.json?.success === true };
+      const fund = await attempt(() => rpc('fund_escrow_from_wallet', { p_contract_id: h.contractId, p_milestone_indices: null }, client.token), (r) => r.json?.success === true);
+      const deliver = await attempt(() => rpc('mark_contract_delivered', { p_contract_id: h.contractId }, f.token), (r) => r.json?.success !== false);
+      const release = await attempt(() => rpc('release_escrow', { p_contract_id: h.contractId, p_client_id: client.id }, client.token), (r) => r.json === true || r.json?.success === true);
+      return {
+        fund: fund.json?.success === true, deliver: deliver.json?.success !== false,
+        release: release.json === true || release.json?.success === true,
+        err: { fund: fund.json, deliver: deliver.json, release: release.json },
+      };
     });
     check(`team ${t + 1}: all 10 seats funded/delivered/released`, released.every((r) => r.fund && r.deliver && r.release), released.filter((r) => !r.fund || !r.deliver || !r.release).slice(0, 2));
     const clientAfter = await walletOf(client);
