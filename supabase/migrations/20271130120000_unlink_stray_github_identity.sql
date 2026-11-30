@@ -60,14 +60,17 @@ BEGIN
    WHERE id = v_identity_id
      AND user_id = v_user_id;
 
+  -- The lateral join is deliberate: a bare subquery has no FROM, so
+  -- `raw_app_meta_data` would be an out-of-scope column reference and the whole
+  -- migration aborts with SQLSTATE 42703 (measured on run 46389590828).
   SELECT coalesce(jsonb_agg(p), '[]'::jsonb)
     INTO v_providers
-    FROM (
-      SELECT jsonb_array_elements_text(
-               coalesce(raw_app_meta_data -> 'providers', '[]'::jsonb)
-             ) AS p
-    ) s
-   WHERE p <> 'github';
+    FROM auth.users u
+    CROSS JOIN LATERAL jsonb_array_elements_text(
+      coalesce(u.raw_app_meta_data -> 'providers', '[]'::jsonb)
+    ) AS p
+   WHERE u.id = v_user_id
+     AND p <> 'github';
 
   UPDATE auth.users
      SET raw_app_meta_data = jsonb_set(
