@@ -48,8 +48,14 @@ const FORBIDDEN: Array<{ label: string; re: RegExp }> = [
   { label: 'unlimited AI writing', re: /\bunlimited\s+(?:ai[-\s]?generated\s+|ai\s+)?writing\b/i },
   { label: 'writing declared unlimited', re: /\bwriting\b[^.\n]{0,60}?[—–:-]\s*unlimited\b/i },
   { label: 'priority AI responses', re: /priority\s+ai\s+responses?/i },
-  { label: 'priority support', re: /priority\s+(human\s+)?support/i },
+  // 'priority support' is no longer banned outright: it now exists for real
+  // (20271130000000 — server-side ticket escalation + priority AI lane). The
+  // shipped-behaviour test below fails if the claim outlives the code.
   { label: '24/7 priority', re: /24\/7\s*priority/i },
+  { label: '24/7 human support', re: /24\/7\s+(human|live)\s+support/i },
+  // "Priority support 24/7" — a permanent round-the-clock human promise we
+  // cannot keep. Any 24/7 claim attached to support/priority is the same lie.
+  { label: 'round-the-clock support promise', re: /\b24\/7\b[^.\n]{0,25}\b(support|priority)\b|\b(priority|live|human)\s+support\b[^.\n]{0,25}\b24\/7\b/i },
   // The advanced analytics CLAIM is checked against real code below rather than
   // banned outright — but the free dashboard can still never be sold as paid.
   { label: 'free dashboard sold as paid', re: /analytics\s+dashboard[^.\n]{0,40}(premium|pro\b|paid|unlock)/i },
@@ -129,6 +135,38 @@ describe('plan claims are truthful', () => {
     // And the simple dashboard must remain reachable without a subscription.
     expect(page).toContain('analyticsService.getFreelancerAnalytics(');
     expect(page).toContain('Advanced analytics is a Premium feature');
+  });
+
+  it('the 14-day no-card trial and priority support are backed by shipped code', () => {
+    const migration = read('supabase/migrations/20271130000000_14_day_trial_and_support_tiers.sql');
+    // Trial: both role plans carry 14 days and the plan row is the input the
+    // server-side RPC reads (create_user_subscription), so copy cannot drift.
+    expect(migration).toMatch(/SET trial_days = 14/);
+    expect(migration).toContain("'premium_monthly'");
+    expect(migration).toContain("'client_premium_monthly'");
+    expect(migration).toContain('14-day free trial');
+    expect(read('supabase/migrations/20270102000000_subscription_state_hardening.sql')).toContain(
+      'v_plan.trial_days > 0'
+    );
+
+    // Support tiers: the database, not the browser, decides priority.
+    expect(migration).toContain('FUNCTION public.apply_support_tier()');
+    expect(migration).toContain('user_has_active_pro(v_caller)');
+    expect(migration).toContain('FUNCTION public.my_support_tier()');
+    expect(migration).toMatch(/NEW\.priority := 'high'/);
+    // The old rule that free users could not file a ticket at all is gone.
+    expect(migration).toContain('DROP FUNCTION IF EXISTS public.enforce_freelancer_support_tier()');
+
+    const tickets = read('src/pages/dashboard/SupportTicketsPage.tsx');
+    expect(tickets).toContain('Priority support active');
+    expect(tickets).not.toContain('ticketSupportLocked');
+
+    // Every surface that sells the tiers must mention both of them.
+    for (const rel of ['src/pages/ProSubscriptionPage.tsx', 'src/pages/PricingPage.tsx']) {
+      const text = read(rel);
+      expect(text.toLowerCase()).toContain('priority support');
+      expect(text.toLowerCase()).toContain('basic support');
+    }
   });
 
   it('the single ₹199 plan unlocks advanced analytics and no costlier tier exists', () => {

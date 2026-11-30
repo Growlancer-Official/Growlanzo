@@ -55,8 +55,8 @@ export function FeaturesPage() {
     },
     {
       icon: Users,
-      title: 'Verified Portfolios',
-      description: 'Each onboarding profile requires GitHub or PenTool authentication, ensuring qualifications are authentic.',
+      title: 'Portfolio & Reputation',
+      description: 'Your profile, service packages and real client reviews build the record clients actually hire on — merit-based for everyone.',
       color: 'from-teal-400 to-emerald-500',
       badge: 'Trust'
     }
@@ -127,7 +127,7 @@ export function FeaturesPage() {
           <div className="absolute bottom-0 left-0 w-84 h-84 bg-indigo-500/10 rounded-full blur-3xl -ml-20 -mb-20"></div>
 
           <div className="relative space-y-3 text-center">
-            <h2 className="font-display text-3xl font-black tracking-tight leading-tight">Ready to unlock verified hiring?</h2>
+            <h2 className="font-display text-3xl font-black tracking-tight leading-tight">Ready to hire on merit?</h2>
             <p className="text-slate-300 text-xs max-w-md mx-auto leading-relaxed">
               Create a free account to join the state-of-the-art real-time collaboration canvas.
             </p>

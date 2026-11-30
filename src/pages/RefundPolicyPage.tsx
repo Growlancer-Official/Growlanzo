@@ -42,9 +42,9 @@ export function RefundPolicyPage() {
     },
     {
       icon: LifeBuoy,
-      title: 'Subscription / Pro Plan',
+      title: 'Premium Subscription & 14-Day Trial',
       description:
-        'Free trials are free — you are never charged during a trial. Paid Pro plans can be cancelled anytime; you keep Pro benefits until the end of the paid period. Refunds for paid periods are issued only if the service is unavailable due to a Growlanzo fault.',
+        'Every new account gets one 14-day Premium trial with no credit card and no payment method on file — nothing can be charged during or after it. When the trial ends, the account simply returns to the free plan. Paid Premium plans can be cancelled anytime; you keep Premium until the end of the paid period. Refunds for paid periods are issued only if the service is unavailable due to a Growlanzo fault.',
     },
   ];
 

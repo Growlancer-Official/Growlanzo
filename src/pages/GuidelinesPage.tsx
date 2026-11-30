@@ -10,7 +10,7 @@ export function GuidelinesPage() {
     'Review delivered work within the auto-release window (default 72h)',
     'Provide constructive, objective, and respectful reviews',
     'Respond to messages and coordination requests promptly — ideally within 24 hours',
-    'Take Growlanzo skill assessments to earn verified badges and build trust',
+    'Deliver on time and collect real client reviews — that track record is what builds trust',
   ];
 
   const donts = [

@@ -181,11 +181,14 @@ export default function SupportTicketsPage() {
   }
 
   const isFreelancer = user?.role === 'freelancer';
-  // Free freelancers get IN-APP support only: the AI assistant and the Help
-  // Center. Priority tickets are a Premium benefit, and the database enforces
-  // the same rule on insert (20270306_support_tier_derive_role), so this is the
-  // visible half of one decision — not a client-side gate that can be bypassed.
-  const ticketSupportLocked = isFreelancer && !isPro;
+  // Support tiers (20271130000000): EVERY account can open a ticket — free
+  // plans get basic support, Premium gets priority. The database decides the
+  // tier on insert (trg_apply_support_tier): a Pro ticket is escalated to
+  // 'high', and a free ticket can never self-claim 'high'/'urgent'. The form
+  // below only mirrors a rule the server already enforces.
+  const priorityOptions = isPro
+    ? PRIORITIES
+    : PRIORITIES.filter((p) => p.value === 'low' || p.value === 'normal');
 
   return (
     <div className="space-y-4">
@@ -205,70 +208,77 @@ export default function SupportTicketsPage() {
             </p>
           </div>
         </div>
-        {ticketSupportLocked ? (
-          <Link
-            to="/dashboard/ai-assistant"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-semibold text-sm rounded-xl hover:bg-emerald-700 transition-all"
-          >
-            <Bot className="w-4 h-4" />
-            Ask the AI assistant
-          </Link>
-        ) : (
-          <button
-            onClick={() => setShowForm(!showForm)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-semibold text-sm rounded-xl hover:bg-emerald-700 transition-all"
-          >
-            <Plus className="w-4 h-4" />
-            New Ticket
-          </button>
-        )}
+        <button
+          onClick={() => setShowForm(!showForm)}
+          className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-semibold text-sm rounded-xl hover:bg-emerald-700 transition-all"
+        >
+          <Plus className="w-4 h-4" />
+          New Ticket
+        </button>
       </div>
 
-      {/* Free plan: say what IS included, instead of a form that the database
-          would refuse. Pro is never upsold as a requirement for working — only
-          for ticket support. */}
-      {ticketSupportLocked && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
-              <LifeBuoy className="w-5 h-5 text-emerald-600" />
-            </div>
-            <div>
-              <h2 className="font-display font-bold text-slate-900">
-                In-app support is included on the free plan
-              </h2>
-              <p className="text-sm text-slate-600 mt-1 max-w-2xl">
-                Ask the AI assistant — it answers immediately and can see your contracts, milestones and
-                wallet. The Help Center covers the rest. Priority support tickets are part of Freelancer
-                Premium (₹199/month).
+      {/* Support tier — basic is included for everyone, Premium is priority.
+          Both the tier and the response target come from the server
+          (my_support_tier + trg_apply_support_tier), not from a client flag. */}
+      <div
+        className={`rounded-xl border p-4 ${isPro ? 'border-amber-200 bg-amber-50' : 'border-slate-200 bg-white'}`}
+      >
+        <div className="flex flex-col sm:flex-row sm:items-start gap-3">
+          <div
+            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+              isPro ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-600'
+            }`}
+          >
+            <Headphones className="w-5 h-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display font-bold text-slate-900 flex flex-wrap items-center gap-2">
+              {isPro ? 'Priority support' : 'Basic support'}
+              <span
+                className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                  isPro ? 'bg-amber-200 text-amber-900' : 'bg-slate-100 text-slate-600'
+                }`}
+              >
+                {isPro ? 'Premium included' : 'Free plan'}
+              </span>
+            </h2>
+            <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+              {isPro
+                ? 'Tickets you open are escalated in the queue and answered through the faster AI lane. First-response target: within 12 business hours.'
+                : 'Tickets, the AI assistant, the Help Center and email are all included on the free plan. First-response target: within 2 business days.'}
+            </p>
+            {isPro ? (
+              <p className="text-xs text-amber-800 mt-2">
+                You can still mark a ticket Urgent yourself — we never downgrade your choice.
               </p>
+            ) : (
               <div className="flex flex-wrap items-center gap-2 mt-3">
                 <Link
                   to="/dashboard/ai-assistant"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-semibold text-sm rounded-xl hover:bg-emerald-700 transition-all"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-600 text-white font-semibold text-xs rounded-lg hover:bg-emerald-700 transition-all"
                 >
-                  <Bot className="w-4 h-4" /> Ask the AI assistant
+                  <Bot className="w-3.5 h-3.5" /> Ask the AI assistant
                 </Link>
                 <Link
                   to="/dashboard/help-center"
-                  className="inline-flex items-center gap-2 px-4 py-2 border border-slate-200 text-slate-700 font-medium text-sm rounded-xl hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 border border-slate-200 text-slate-700 font-medium text-xs rounded-lg hover:bg-slate-50 transition-colors"
                 >
-                  <HelpCircle className="w-4 h-4" /> Open Help Center
+                  <HelpCircle className="w-3.5 h-3.5" /> Help Center
                 </Link>
                 <Link
                   to="/dashboard/pro"
-                  className="inline-flex items-center gap-2 px-4 py-2 border border-slate-200 text-slate-700 font-medium text-sm rounded-xl hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 border border-amber-300 bg-amber-50 text-amber-900 font-semibold text-xs rounded-lg hover:bg-amber-100 transition-colors"
                 >
-                  See Premium
+                  Get priority support
                 </Link>
               </div>
-            </div>
+            )}
           </div>
         </div>
-      )}
+      </div>
 
       {/* Create Form */}
-      {showForm && !ticketSupportLocked && (
+      {showForm && (
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-display text-lg font-bold text-slate-900">Create Support Ticket</h2>
@@ -323,10 +333,15 @@ export default function SupportTicketsPage() {
                     onChange={(e) => setPriority(e.target.value as TicketPriority)}
                     className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   >
-                    {PRIORITIES.map((p) => (
+                    {priorityOptions.map((p) => (
                       <option key={p.value} value={p.value}>{p.label}</option>
                     ))}
                   </select>
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    {isPro
+                      ? 'High is applied automatically for Premium; Urgent is yours to choose.'
+                      : 'Free plan tickets are handled in the normal queue. High/Urgent handling is part of Priority support.'}
+                  </p>
                 </div>
               </div>
 
@@ -376,20 +391,16 @@ export default function SupportTicketsPage() {
           </div>
           <h3 className="font-display text-lg font-bold text-slate-900 mb-1">No tickets yet</h3>
           <p className="text-slate-500 text-xs mb-4 max-w-sm mx-auto">
-            {ticketSupportLocked
-              ? "Nothing filed here — on the free plan, questions are answered in the AI assistant and the Help Center, both included."
-              : isFreelancer
-                ? "You haven't submitted any support tickets. If you need help, click 'New Ticket' above."
-                : "You haven't submitted any support tickets. We're here to help — just click 'New Ticket'."}
+            {isFreelancer
+              ? "You haven't submitted any support tickets. Basic support is included on the free plan — click 'New Ticket' above if you need help."
+              : "You haven't submitted any support tickets. We're here to help — just click 'New Ticket'."}
           </p>
-          {!ticketSupportLocked && (
-            <button
-              onClick={() => setShowForm(true)}
-              className="inline-flex items-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all"
-            >
-              <Plus className="w-4 h-4" /> Create Your First Ticket
-            </button>
-          )}
+          <button
+            onClick={() => setShowForm(true)}
+            className="inline-flex items-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all"
+          >
+            <Plus className="w-4 h-4" /> Create Your First Ticket
+          </button>
         </div>
       ) : (
         <div className="space-y-3">

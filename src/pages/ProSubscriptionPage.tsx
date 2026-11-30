@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import {
   ArrowRight,
+  Check,
   CheckCircle,
   ChevronDown,
   CreditCard,
   Crown,
   Gem,
+  Headphones,
   Loader2,
   MessageSquare,
   RefreshCw,
@@ -42,7 +44,11 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Can I subscribe or cancel later?',
-    a: 'Yes — subscribe from this page whenever you want and cancel just as easily. Nothing about your free freelancer account changes while you decide.',
+    a: 'Yes — subscribe from this page whenever you want and cancel just as easily, including in the middle of a trial. Nothing about your free freelancer account changes while you decide, and cancelling never deletes your work or profile.',
+  },
+  {
+    q: 'What is the support difference between Free and Premium?',
+    a: 'Free includes basic support for life: support tickets, the in-app AI assistant, the Help Center and email, with a first-response target of 2 business days. Premium adds priority support: your tickets are escalated in the queue, ride the faster AI lane, and carry a 12-business-hour first-response target. Both tiers reach a real person; priority is about queue position and speed, not about getting an answer at all.',
   },
   {
     q: 'Does Premium boost my ranking or visibility?',
@@ -53,8 +59,8 @@ const FAQ_ITEMS = [
     a: 'Yes — cancel from this page with one click. No contracts, no lock-in. You keep Premium access until the end of your current billing period, and you can renew whenever you like.',
   },
   {
-    q: 'How does the free trial work?',
-    a: 'New freelancers get one free trial of Pro — no payment needed to start. After the trial ends (or if you have already used it), upgrading to Pro or Premium is handled securely via Razorpay.',
+    q: 'How does the 14-day free trial work?',
+    a: 'Every new account gets one 14-day Premium trial with no credit card and no payment method on file. All Premium features are unlocked for the full 14 days. When the trial ends it simply stops — the account drops back to the free plan, nothing is charged, and no subscription is created behind your back. You can cancel the trial at any time from this page.',
   },
   {
     q: 'Are there any hidden fees?',
@@ -82,13 +88,18 @@ const UNLOCKS = [
   },
   {
     icon: CheckCircle,
-    title: 'Premium Badge',
-    text: 'A visible Premium badge on your profile. A signal of support — never a ranking boost.',
+    title: 'PRO badge everywhere',
+    text: 'The green PRO badge appears next to your name on your profile, in search results, proposals, contracts and reviews — so clients see the same credibility signal everywhere. It is never a ranking boost.',
+  },
+  {
+    icon: Headphones,
+    title: 'Priority support',
+    text: 'Your support tickets jump the queue, use the faster AI lane and carry a 12-business-hour first-response target. Basic support (tickets, AI, Help Center, email) stays free for everyone.',
   },
   {
     icon: RefreshCw,
-    title: 'One free trial',
-    text: 'Every new freelancer gets one free trial of Premium — no payment needed to start.',
+    title: '14-day free trial',
+    text: 'One 14-day trial per account, with no card and no payment method required. It ends on its own — nothing is charged.',
   },
 ];
 
@@ -114,9 +125,19 @@ const CLIENT_UNLOCKS = [
     text: 'Posting a custom project normally costs 100 Grow Coins. On Premium it is included — no coins are charged.',
   },
   {
+    icon: CheckCircle,
+    title: 'PRO badge everywhere',
+    text: 'The green PRO badge appears next to your name on your account, project posts and conversations. It is never a ranking or matching boost.',
+  },
+  {
+    icon: Headphones,
+    title: 'Priority support',
+    text: 'Your support tickets jump the queue, use the faster AI lane and carry a 12-business-hour first-response target. Basic support (tickets, AI, Help Center, email) stays free for every client.',
+  },
+  {
     icon: RefreshCw,
-    title: 'Premium badge',
-    text: 'A visible Premium badge on your account. A signal of support — never a ranking or matching boost.',
+    title: '14-day free trial',
+    text: 'One 14-day trial per account, with no card and no payment method required. Cancel anytime; it ends by itself and nothing is charged.',
   },
 ];
 
@@ -139,7 +160,15 @@ const CLIENT_FAQ_ITEMS = [
   },
   {
     q: 'Can I cancel anytime?',
-    a: 'Yes — one click, no lock-in. You keep Premium until the end of the current billing period.',
+    a: 'Yes — one click, no lock-in, including during the free trial. You keep Premium until the end of the current period (or the end of the trial), then the account returns to the free plan automatically.',
+  },
+  {
+    q: 'How does the 14-day free trial work?',
+    a: 'Every new client account gets one 14-day Client Premium trial with no credit card. Everything paid — unlimited AI assistant, AI project writing, advanced hiring analytics, priority support, the PRO badge and custom project posting included — is unlocked for the 14 days. When it ends, nothing is charged and the account drops back to the free plan.',
+  },
+  {
+    q: 'What support do I get on the free plan?',
+    a: 'Basic support is free for life: support tickets, the in-app AI assistant, the Help Center and email, with a first-response target of 2 business days. Client Premium adds priority support: escalated tickets, the faster AI lane and a 12-business-hour first-response target.',
   },
 ];
 
@@ -209,7 +238,10 @@ export function ProSubscriptionPage() {
         try {
           const result = await subscriptionService.subscribeToPlan(user.id, planId);
           if (result.success) {
-            toast.success('Trial started', 'Your free Pro trial is now active. Enjoy Pro features!');
+            toast.success(
+              `Trial started`,
+              `Your 14-day Premium trial is active. Nothing will be charged — it ends on its own and you can cancel anytime.`
+            );
             setSubscription(result.subscription ?? null);
             setTrialUsed(true);
           } else {
@@ -303,28 +335,131 @@ export function ProSubscriptionPage() {
   // For comparison table: Free vs Premium
   const freePlan = plans.find((p) => p.price === 0);
 
-  // Build comparison rows from plan features.
+  // Comparison matrix, grouped by what the user is trying to decide.
   // RANKING/MATCHING/VISIBILITY ARE NEVER TIERED — merit-based for everyone.
-  // Writing has its own cap (ai-writer PRO_DAILY_LIMIT = 100/day vs FREE 5/day) —
-  // it must never be inferred from ai_messages_limit, and the assistant cap is a
-  // message quota, not a writing quota. Analytics is NOT tiered: the dashboard is
-  // free for every freelancer, so it can never appear as a Premium unlock.
-  const allFeatures = [
-    { key: 'ai_writing', label: isClientRole ? 'AI Project Writing' : 'AI Writing', getValue: (p: AIPlan) => (p.price > 0 ? '100/day' : '5/day') },
-    { key: 'ai_messages', label: 'AI Assistant', getValue: (p: AIPlan) => (p.ai_messages_limit >= 1000 ? 'Unlimited' : `${p.ai_messages_limit}/mo`) },
-    ...(isClientRole
-      ? [
-          { key: 'custom_project', label: 'Custom Project Posting', getValue: (p: AIPlan) => (p.price > 0 ? 'Included — 0 coins' : '100 coins') },
-          { key: 'hiring', label: 'Freelancer Matching & Ranking', getValue: () => 'Merit-based — same for all' },
-        ]
-      : [
-          { key: 'packages', label: '3-Tier Service Packages', getValue: () => 'Included — free for everyone' },
-          { key: 'matching', label: 'AI Matching & Ranking', getValue: () => 'Merit-based — same for all' },
-        ]),
-    { key: 'analytics', label: 'Basic Analytics', getValue: () => 'Included — free for everyone' },
-    { key: 'advanced_analytics', label: 'Advanced Analytics', getValue: (p: AIPlan) => (p.price > 0 ? 'Trends, funnel & categories' : 'Not included') },
-    { key: 'badge', label: 'Account Badge', getValue: (p: AIPlan) => (p.price > 0 ? 'Premium badge' : '—') },
-    { key: 'support', label: 'Support', getValue: () => 'In-app AI support & email' },
+  // Writing has its own cap (ai-writer PRO_DAILY_LIMIT = 100/day vs FREE 5/day).
+  // Basic analytics stays free for every account; advanced analytics is the
+  // only analytics difference. Support has two real tiers (basic/priority).
+  const trialDays = proPlan?.trial_days ?? 14;
+  const comparisonGroups: Array<{
+    group: string;
+    hint: string;
+    rows: Array<{ key: string; label: string; free: string; premium: string; freeOk?: boolean; premiumOk?: boolean }>;
+  }> = [
+    {
+      group: 'AI & productivity',
+      hint: 'The paid capacity difference — nothing else about your account changes.',
+      rows: [
+        {
+          key: 'ai_writing',
+          label: isClientRole ? 'AI project writing' : 'AI writing (titles, briefs, proposals)',
+          free: '5 generations/day',
+          premium: '100 generations/day',
+          freeOk: true,
+          premiumOk: true,
+        },
+        {
+          key: 'ai_messages',
+          label: 'AI assistant messages',
+          free: freePlan && freePlan.ai_messages_limit < 1000 ? `${freePlan.ai_messages_limit}/month` : 'Fair-use cap',
+          premium: proPlan && proPlan.ai_messages_limit >= 1000 ? 'Unlimited' : 'Unlimited',
+          freeOk: true,
+          premiumOk: true,
+        },
+        ...(isClientRole
+          ? [
+              {
+                key: 'custom_project',
+                label: 'Custom project posting',
+                free: '100 Grow Coins',
+                premium: 'Included — 0 coins',
+                freeOk: true,
+                premiumOk: true,
+              },
+            ]
+          : []),
+      ],
+    },
+    {
+      group: 'Analytics',
+      hint: 'The simple dashboard is free forever; trends and funnels are the paid layer.',
+      rows: [
+        {
+          key: 'analytics',
+          label: isClientRole ? 'Hiring dashboard' : 'Earnings dashboard',
+          free: 'Included — free for everyone',
+          premium: 'Included',
+          freeOk: true,
+          premiumOk: true,
+        },
+        {
+          key: 'advanced_analytics',
+          label: 'Advanced analytics',
+          free: 'Not included',
+          premium: isClientRole ? 'Spend trends, funnel, categories, ratings' : 'Earnings trends, funnel, categories, ratings',
+          freeOk: false,
+          premiumOk: true,
+        },
+      ],
+    },
+    {
+      group: 'Support',
+      hint: 'Everyone reaches a real person. Priority is about queue position and speed.',
+      rows: [
+        {
+          key: 'support_tickets',
+          label: 'Support tickets, email & AI assistant',
+          free: 'Included — basic support',
+          premium: 'Included',
+          freeOk: true,
+          premiumOk: true,
+        },
+        {
+          key: 'support_priority',
+          label: 'Priority support',
+          free: 'Standard queue — 2 business days',
+          premium: 'Escalated queue — 12 business hours',
+          freeOk: false,
+          premiumOk: true,
+        },
+      ],
+    },
+    {
+      group: 'Trust & credibility',
+      hint: 'The badge is a support seal, never a ranking boost.',
+      rows: [
+        {
+          key: 'badge',
+          label: 'PRO badge next to your name',
+          free: '—',
+          premium: 'Profile, search, proposals, contracts',
+          freeOk: false,
+          premiumOk: true,
+        },
+        {
+          key: 'trial',
+          label: 'Free trial',
+          free: `${trialDays} days of Premium — no card`,
+          premium: `${trialDays} days, then ₹${proPlan?.price ?? 199}/month`,
+          freeOk: true,
+          premiumOk: true,
+        },
+      ],
+    },
+    {
+      group: 'Free for everyone — never tiered',
+      hint: 'These are identical with or without Premium, by design.',
+      rows: [
+        { key: 'commission', label: 'Platform commission', free: 'Flat 5% on release', premium: 'Flat 5% — unchanged', freeOk: true, premiumOk: true },
+        ...(isClientRole
+          ? [{ key: 'matching', label: 'Freelancer matching & ranking', free: 'Merit-based', premium: 'Merit-based — identical', freeOk: true, premiumOk: true }]
+          : [
+              { key: 'packages', label: '3-tier service packages', free: 'Included', premium: 'Included', freeOk: true, premiumOk: true },
+              { key: 'matching', label: 'AI matching & ranking', free: 'Merit-based', premium: 'Merit-based — identical', freeOk: true, premiumOk: true },
+            ]),
+        { key: 'escrow', label: 'Escrow, disputes & workspace', free: 'Included', premium: 'Included', freeOk: true, premiumOk: true },
+      ],
+    },
   ];
 
   if (loading) {
@@ -345,8 +480,8 @@ export function ProSubscriptionPage() {
           </h1>
           <p className="text-slate-500 mt-0.5 text-sm">
             {isClientRole
-              ? 'One plan — ₹199/month for clients. AI, advanced analytics and custom projects included.'
-              : 'One plan — ₹199/month. Everything paid is included.'}
+              ? 'One plan — ₹199/month for clients. Try everything free for 14 days, no card needed.'
+              : 'One plan — ₹199/month. Try everything free for 14 days, no card needed.'}
           </p>
         </div>
       </div>
@@ -374,6 +509,18 @@ export function ProSubscriptionPage() {
           </div>
         </div>
       )}
+
+      {/* Trial strip — the promise above the price, not hidden in the FAQ. */}
+      <div className="rounded-xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <span className="inline-flex items-center gap-2 font-bold text-emerald-800 text-sm">
+          <Sparkles className="w-4 h-4" />
+          14 days free — no card required
+        </span>
+        <span className="text-xs text-emerald-700 sm:border-l sm:border-emerald-200 sm:pl-4">
+          One trial per account for freelancers and clients. It ends by itself, nothing is charged, and you can
+          cancel anytime.
+        </span>
+      </div>
 
       {/* Plan + Benefits: 2-col dashboard layout */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
@@ -415,7 +562,7 @@ export function ProSubscriptionPage() {
                 </div>
                 {plan.trial_days > 0 && !isCurrentPlan && (
                   <p className="text-xs text-emerald-600 font-semibold mt-1.5">
-                    {plan.trial_days}-day free trial for new freelancers
+                    {plan.trial_days}-day free trial · no card required
                   </p>
                 )}
 
@@ -456,7 +603,7 @@ export function ProSubscriptionPage() {
                         </>
                       ) : (
                         <>
-                          Start Free Trial
+                          Start {plan.trial_days}-day free trial
                           <ArrowRight className="w-4 h-4" />
                         </>
                       )}
@@ -513,6 +660,10 @@ export function ProSubscriptionPage() {
                     Cancel Anytime
                   </span>
                   <span className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
+                    <ShieldCheck className="text-emerald-500 w-3.5 h-3.5" />
+                    No Card Needed
+                  </span>
+                  <span className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
                     <CreditCard className="text-emerald-500 w-3.5 h-3.5" />
                     UPI / Cards
                   </span>
@@ -544,35 +695,57 @@ export function ProSubscriptionPage() {
         </div>
       </div>
 
-      {/* Plan Comparison Table */}
+      {/* Plan Comparison Matrix — grouped so the difference is readable. */}
       <section>
-        <h2 className="font-display text-lg font-bold text-slate-900 mb-3">Compare Free and Premium</h2>
-        <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto shadow-sm">
-          <table className="w-full border-collapse text-left">
-            <thead className="bg-slate-50">
-              <tr className="border-b border-slate-100 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">
-                <th className="px-2.5 sm:px-4 py-3">Feature</th>
-                <th className="px-2.5 sm:px-4 py-3">Free</th>
-                <th className="px-2.5 sm:px-4 py-3 text-emerald-600">Premium</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {allFeatures.map((feature) => (
-                <tr key={feature.key} className="text-xs sm:text-sm">
-                  <td className="px-2.5 sm:px-4 py-3 font-medium text-slate-700">{feature.label}</td>
-                  <td className="px-2.5 sm:px-4 py-3 text-slate-500">
-                    {freePlan ? feature.getValue(freePlan) : '—'}
-                  </td>
-                  <td className="px-2.5 sm:px-4 py-3 font-semibold text-emerald-700">
-                    {proPlan ? feature.getValue(proPlan) : '—'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-3">
+          <div>
+            <h2 className="font-display text-lg font-bold text-slate-900">Compare Free and Premium</h2>
+            <p className="text-sm text-slate-500">Exactly what changes, grouped by the decision you are making.</p>
+          </div>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+            Premium column = everything paid
+          </p>
         </div>
-        <p className="mt-2 text-[11px] text-slate-400 sm:hidden">
-          Both columns fit on this screen — no sideways scrolling needed.
+        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+          <div className="grid grid-cols-[1fr] sm:grid-cols-[1.4fr_1fr_1fr] bg-slate-50 border-b border-slate-200 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span>Feature</span>
+            <span className="hidden sm:block">Free</span>
+            <span className="hidden sm:block text-emerald-600">Premium</span>
+          </div>
+
+          {comparisonGroups.map((group) => (
+            <div key={group.group}>
+              <div className="px-4 pt-4 pb-2 bg-white">
+                <h3 className="text-sm font-bold text-slate-900">{group.group}</h3>
+                <p className="text-[11px] text-slate-500">{group.hint}</p>
+              </div>
+              {group.rows.map((row) => (
+                <div
+                  key={row.key}
+                  className="grid grid-cols-1 sm:grid-cols-[1.4fr_1fr_1fr] gap-1 sm:gap-0 px-4 py-2.5 border-t border-slate-100 text-xs sm:text-sm"
+                >
+                  <span className="font-medium text-slate-700">{row.label}</span>
+                  <span className="flex items-start gap-1.5 text-slate-500">
+                    {row.freeOk === true && <Check className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />}
+                    {row.freeOk === false && <X className="w-3.5 h-3.5 text-slate-300 shrink-0 mt-0.5" />}
+                    <span className="sm:hidden font-semibold text-slate-400 not-italic">Free:</span>
+                    {row.free}
+                  </span>
+                  <span className="flex items-start gap-1.5 font-semibold text-emerald-700">
+                    {row.premiumOk === true && <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />}
+                    {row.premiumOk === false && <X className="w-3.5 h-3.5 text-slate-300 shrink-0 mt-0.5" />}
+                    <span className="sm:hidden font-semibold text-emerald-600">Premium:</span>
+                    {row.premium}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-[11px] text-slate-400">
+          Ranking, matching and visibility are merit-based for every account and never affected by a
+          subscription. The PRO badge marks an active Premium subscription only — it is not a verification
+          mark and never a ranking boost.
         </p>
       </section>
 
@@ -615,7 +788,11 @@ export function ProSubscriptionPage() {
         onClose={() => setShowCancelConfirm(false)}
         onConfirm={handleCancel}
         title="Cancel Subscription"
-        message="Are you sure you want to cancel your subscription? You will lose access to Pro features at the end of your billing period."
+        message={
+          subscription?.status === 'trial'
+            ? 'Cancel this Premium trial? You keep Premium until the trial ends, then the account returns to the free plan. Nothing is charged either way.'
+            : 'Are you sure you want to cancel your subscription? You will lose access to Premium features at the end of your billing period.'
+        }
         confirmLabel={cancelling ? 'Cancelling...' : 'Cancel Subscription'}
         variant="warning"
         loading={cancelling}

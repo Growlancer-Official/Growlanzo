@@ -7,6 +7,7 @@ import { packageCount, serviceFromPrice } from '../lib/servicePricing';
 import { useCategories } from '../hooks/useCategories';
 import { useToast } from '../components/Toast';
 import { TipNote } from '../components/TipNote';
+import { ProBadge } from '../components/ProBadge';
 import { safeLower } from '../utils/date';
 
 interface ServiceResult {
@@ -28,10 +29,11 @@ interface ServiceResult {
   status: string;
   created_at: string;
   freelancer?: {
-    full_name: string | null;
+    name: string | null;
     avatar: string | null;
     seller_level: string | null;
     rating: number | null;
+    is_pro: boolean | null;
   } | null;
 }
 
@@ -54,7 +56,7 @@ export function ServicesCatalogPage() {
         .from('services')
         .select(`
           *,
-          freelancer:profiles!services_freelancer_id_fkey(name, avatar, rating)
+          freelancer:profiles!services_freelancer_id_fkey(name, avatar, rating, is_pro)
         `)
         // `status` is the source of truth (matches ServiceDetailPage). The old
         // `active`-only filter listed services the freelancer had DEACTIVATED,
@@ -256,11 +258,12 @@ export function ServicesCatalogPage() {
                           <img src={service.freelancer.avatar} alt="" className="w-full h-full object-cover" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-[10px] font-bold text-slate-400">
-                            {(service.freelancer?.full_name || 'U')[0]}
+                            {(service.freelancer?.name || 'U')[0]}
                           </div>
                         )}
                       </div>
-                      <span className="text-xs text-slate-500 truncate">{service.freelancer?.full_name || 'Freelancer'}</span>
+                      <span className="text-xs text-slate-500 truncate">{service.freelancer?.name || 'Freelancer'}</span>
+                      {service.freelancer?.is_pro && <ProBadge size="xs" />}
                       {service.freelancer?.seller_level && service.freelancer.seller_level.includes('top_rated') && (
                         <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400 flex-shrink-0" />
                       )}

@@ -31,6 +31,7 @@ export interface ReviewWithProfiles extends Review {
     id: string;
     name: string;
     avatar: string | null;
+    is_pro?: boolean | null;
   } | null;
   reviewee?: {
     id: string;
@@ -108,8 +109,8 @@ export const reviewService = {
         .from('reviews')
         .select(`
           *,
-          reviewer:profiles!reviewer_id(id, name, avatar),
-          reviewee:profiles!reviewee_id(id, name, avatar)
+          reviewer:profiles!reviewer_id(id, name, avatar, is_pro),
+          reviewee:profiles!reviewee_id(id, name, avatar, is_pro)
         `)
         .eq('contest_id', contestId)
         .order('created_at', { ascending: false });
@@ -135,8 +136,8 @@ export const reviewService = {
         .from('reviews')
         .select(`
           *,
-          reviewer:profiles!reviewer_id(id, name, avatar),
-          reviewee:profiles!reviewee_id(id, name, avatar),
+          reviewer:profiles!reviewer_id(id, name, avatar, is_pro),
+          reviewee:profiles!reviewee_id(id, name, avatar, is_pro),
           contract:contracts!contract_id(
             id,
             project:projects(title)
@@ -169,7 +170,7 @@ export const reviewService = {
         .from('reviews')
         .select(`
           *,
-          reviewer:profiles!reviewer_id(id, name, avatar)
+          reviewer:profiles!reviewer_id(id, name, avatar, is_pro)
         `)
         .eq('reviewee_id', userId)
         .order('created_at', { ascending: false })

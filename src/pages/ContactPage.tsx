@@ -163,6 +163,22 @@ export function ContactPage() {
                 </div>
               </div>
 
+              {/* Two real support tiers — free basic for everyone, priority on Premium. */}
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+                <p className="text-xs font-bold text-slate-900">Support tiers</p>
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <strong className="text-slate-700">Basic — free for every account:</strong> tickets, the AI
+                  assistant, the Help Center and email. First-response target 2 business days.
+                </p>
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <strong className="text-slate-700">Priority — with Premium:</strong> tickets are escalated in the
+                  queue and use the faster AI lane. First-response target 12 business hours.
+                </p>
+                <Link to="/pricing" className="inline-block text-[11px] font-bold text-emerald-700 hover:text-emerald-800">
+                  Compare Free and Premium →
+                </Link>
+              </div>
+
               <div className="flex items-start gap-3 opacity-70">
                 <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
                   <Phone className="w-4 h-4 text-slate-400" />

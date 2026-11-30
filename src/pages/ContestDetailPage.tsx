@@ -9,6 +9,7 @@ import { contestService, type Contest, type ContestSubmission, type ContestComme
 import { reviewService, type ReviewWithProfiles } from '../lib/reviews';
 import { ReviewModal } from '../components/ReviewModal';
 import { TipNote } from '../components/TipNote';
+import { ProBadge } from '../components/ProBadge';
 
 export function ContestDetailPage() {
   const { contestId } = useParams<{ contestId: string }>();
@@ -724,7 +725,10 @@ export function ContestDetailPage() {
                           {submission.freelancer?.name?.charAt(0) || 'F'}
                         </div>
                         <div>
-                          <p className="font-semibold text-slate-900">{submission.freelancer?.name || 'Freelancer'}</p>
+                          <p className="font-semibold text-slate-900 flex items-center gap-1.5">
+                            {submission.freelancer?.name || 'Freelancer'}
+                            {submission.freelancer?.is_pro && <ProBadge size="xs" />}
+                          </p>
                           <p className="text-sm text-slate-500">
                             {new Date(submission.created_at).toLocaleDateString()}
                           </p>

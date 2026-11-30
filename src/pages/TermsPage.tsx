@@ -271,20 +271,25 @@ const termsSections: Section[] = [
     },
     {
       id: 'verified-badge',
-      title: '12. Identity Verification & Verified Badge',
+      title: '12. Account Checks, the PRO Badge, Premium & Support',
       icon: ShieldCheck,
       content: (
         <>
           <p className="text-slate-600 leading-relaxed mb-2">
-            Growlanzo offers identity verification to strengthen trust between freelancers and clients. The platform's <strong>Verified badge</strong> indicates that a user has completed Growlanzo's verification process and is in good standing.
+            <strong>There is no verified badge on Growlanzo.</strong> Account checks — full name, confirmed email and confirmed phone number — are shown inside your account settings and used for platform safety. They are never displayed as a public mark next to your name.
+          </p>
+          <p className="text-slate-600 leading-relaxed mb-2">
+            The only public badge is the green <strong>PRO badge</strong>, and it means one thing only: an active Premium subscription. It is not a government-issued identity certification, not a KYC or background check, not a creditworthiness assessment, and not a representation of professional qualifications. You may not describe it as any of those.
           </p>
           <ul className="list-disc pl-5 text-slate-600 space-y-4 mb-2 text-sm">
-            <li><strong>Badge Meaning:</strong> The Verified badge reflects your verification status on the Growlanzo platform. It is not a government-issued identity certification, a creditworthiness assessment, or a representation of professional qualifications. You may not represent it as such.</li>
-            <li><strong>Automated Verification & Development Mode:</strong> Verification is processed automatically by Growlanzo. During the platform's pre-launch / development phase, verification may be performed through Growlanzo's development verification mode, which runs automated platform checks rather than a third-party identity verification provider. Verification records from this mode are internally labelled as such.</li>
-            <li><strong>Accurate Information Required:</strong> You agree to provide accurate, current, and complete identity information. Submitting false, fabricated, or another person's identity documents is a violation of these Terms and may result in account suspension, permanent ban, or legal action.</li>
-            <li><strong>One Identity Per Account:</strong> Each verified identity may be used on only one Growlanzo account. Attempting to verify the same identity on multiple accounts is prohibited; such attempts may be rejected or result in account action.</li>
-            <li><strong>Badge Can Be Removed:</strong> Growlanzo may remove, suspend, or reset a Verified badge at any time if we reasonably believe verification information is inaccurate, fraudulent, or in breach of these Terms. If your badge is removed, you may be able to re-verify by submitting accurate information again.</li>
-            <li><strong>Consent & Data Use:</strong> By submitting verification information you consent to its processing as described in our <Link to="/privacy" className="text-emerald-600 hover:text-emerald-700 font-medium underline underline-offset-2">Privacy Policy</Link>, including automated processing and, where applicable, sharing with third-party verification providers solely for verification purposes.</li>
+            <li><strong>Premium plans:</strong> one optional plan per role (freelancer or client) at <strong>₹199/month</strong>, flat. It unlocks AI capacity, advanced analytics, priority support and the PRO badge. It never changes commission, ranking, matching or visibility, which stay merit-based and identical for every account.</li>
+            <li><strong>14-day free trial, no card:</strong> every new account gets one Premium trial of 14 days with no credit card and no payment method on file. All Premium features are available for the full period. When the trial ends it expires on its own: nothing is charged, no paid subscription starts, and the account returns to the free plan.</li>
+            <li><strong>One trial per account:</strong> a trial is granted once per account/email, ever. Creating additional accounts to obtain further trials is prohibited and may result in account action.</li>
+            <li><strong>Cancellation:</strong> you may cancel at any time, including during the trial, from the Premium page. You keep Premium until the end of the current period (or the trial end). Paid periods are not automatically charged again by Growlanzo: renewal happens when you choose to renew.</li>
+            <li><strong>Support tiers:</strong> <strong>basic support</strong> is included free for every account — support tickets, the in-app AI assistant, the Help Center and email, with a first-response target of 2 business days. <strong>Priority support</strong> is part of Premium: tickets are escalated in the queue, use the faster AI lane and carry a 12-business-hour first-response target. These are targets, not guaranteed response times, and they do not limit your statutory grievance rights described in Section 15.</li>
+            <li><strong>Badge removal:</strong> the PRO badge disappears automatically when the subscription or trial ends or is cancelled. Growlanzo may also suspend a subscription for fraud, chargeback abuse or breach of these Terms.</li>
+            <li><strong>Accurate information:</strong> you agree to provide accurate, current and complete account information. Submitting false or another person's information is a violation of these Terms and may result in account suspension, permanent ban, or legal action.</li>
+            <li><strong>Data use:</strong> account and payment data are processed as described in our <Link to="/privacy" className="text-emerald-600 hover:text-emerald-700 font-medium underline underline-offset-2">Privacy Policy</Link>.</li>
           </ul>
         </>
       ),

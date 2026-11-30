@@ -113,10 +113,12 @@ export function EscrowPolicyPage() {
             </p>
           </div>
           <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
-            <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Freelancer Premium: {formatCurrency(199)}/month</h3>
+            <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Premium (freelancer or client): {formatCurrency(199)}/month</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Optional, no lock-in, cancel anytime. It unlocks only <strong>AI tools and analytics</strong> —
+              Optional, no lock-in, cancel anytime, with a <strong>14-day free trial that needs no card</strong>.
+              It unlocks only <strong>AI capacity, advanced analytics, priority support and the PRO badge</strong> —
               building packages, getting work, and your ranking are identical with or without it.
+              Basic support (tickets, AI assistant, Help Center, email) is free for everyone, every day.
               Everyone competes on merit; nobody pays for visibility.
             </p>
           </div>
@@ -142,7 +144,8 @@ export function EscrowPolicyPage() {
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Only the <strong>5% commission when work is successfully released</strong>. No listing fee,
               no hidden charge, no forced subscription. Premium ({formatCurrency(199)}/month) is
-              optional and only unlocks AI tools and analytics — never ranking or visibility.
+              optional and only unlocks AI capacity, advanced analytics, priority support and the PRO
+              badge — never ranking or visibility.
             </p>
           </div>
         </div>

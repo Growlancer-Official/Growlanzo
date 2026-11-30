@@ -37,6 +37,15 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                 <span className="text-xs font-medium text-slate-600">India-First</span>
               </div>
             </div>
+
+            {/* Honest plan facts, where every visitor can see them. */}
+            <p className="mt-4 text-xs text-slate-500 leading-relaxed max-w-sm">
+              <Link to="/pricing" className="font-semibold text-emerald-700 hover:text-emerald-800">
+                14-day Premium trial — no card required
+              </Link>{' '}
+              for freelancers and clients. Basic support (tickets, AI assistant, email) is free for
+              everyone; Premium adds priority support. The PRO badge means an active subscription only.
+            </p>
           </div>
 
           {/* Product Links */}

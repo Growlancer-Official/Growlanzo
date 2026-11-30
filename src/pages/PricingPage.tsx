@@ -57,7 +57,8 @@ export function PricingPage() {
           </h1>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             One flat 5% commission, deducted from each freelancer payout. Nothing is added to what clients pay, and one optional
-            Premium plan ({formatCurrency(199)}/month) for AI + productivity tools. No hidden fees, no pay-to-win.
+            Premium plan ({formatCurrency(199)}/month) for AI + productivity tools. Every new account — freelancer or client —
+            starts with a <strong>14-day Premium trial, no card required</strong>. No hidden fees, no pay-to-win.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto mt-8">
@@ -138,6 +139,43 @@ export function PricingPage() {
                 Posting a project and inviting freelancers costs {formatCurrency(0)}. You only pay when you hire.
               </p>
             </div>
+
+            {/* Optional Client Premium — the same ₹199 price, worded for hiring. */}
+            <div className="mt-4 rounded-xl p-4 bg-white border border-slate-200 shadow-sm">
+              <div className="flex items-center gap-2 mb-1">
+                <Crown className="w-4 h-4 text-emerald-600" />
+                <h3 className="font-display text-lg font-bold text-slate-900">Client Premium — optional</h3>
+              </div>
+              <p className="text-xs text-slate-600 mb-3">
+                Everything paid for clients in one plan at <strong>{formatCurrency(199)}/month</strong>, after a
+                <strong> 14-day free trial with no card</strong>. Cancel anytime.
+              </p>
+              <ul className="space-y-2">
+                {[
+                  'Unlimited AI assistant messages (free clients keep a fair-use cap)',
+                  'AI writing for project posts — 100 generations per day (free: 5)',
+                  'Advanced hiring analytics — spend trends, proposal funnel, categories, ratings',
+                  'Custom project posting included — no 100-coin credit needed',
+                  'Priority support — escalated tickets, 12-business-hour first-response target',
+                  'PRO badge on your account — a support seal, never a ranking boost',
+                ].map((line) => (
+                  <li key={line} className="flex items-start gap-2 text-xs text-slate-600">
+                    <Check className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[11px] text-slate-500">
+                Free clients keep the platform, escrow, matching and basic analytics — and basic support with a
+                2-business-day first-response target — for life.
+              </p>
+              <Link
+                to="/client/premium"
+                className="mt-3 block w-full py-2.5 rounded-xl font-bold text-center text-sm bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
+              >
+                Start 14-day free trial
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -157,7 +195,8 @@ export function PricingPage() {
               Join free, keep 95% of every payment, and build services with <strong>3 package
               tiers (Basic / Standard / Premium)</strong> — completely free for every freelancer.
               Upgrade to <strong>Premium ({formatCurrency(199)}/month, optional)</strong> for higher AI writing
-              limits, unlimited AI assistant messages and a Premium badge. Packages, visibility and matching stay
+              limits, unlimited AI assistant messages, advanced analytics, priority support and the PRO badge —
+              after a <strong>14-day free trial with no card</strong>. Packages, visibility and matching stay
               <strong> merit-based and identical</strong> — never a commission on your earnings.
             </p>
           </div>
@@ -206,15 +245,17 @@ export function PricingPage() {
                     <span className="font-display text-4xl font-bold">{formatCurrency(199)}</span>
                     <span className="text-sm font-bold text-slate-400">/month</span>
                   </div>
+                  <p className="text-sm text-emerald-600 font-medium mt-1">14-day free trial · no card required</p>
                 </div>
                 <ul className="space-y-2 mb-3 flex-1">
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Unlimited AI assistant messages</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI writing — 100 generations per day</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI-powered project matching</span></li>
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Premium badge on your public profile</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">PRO badge next to your name everywhere</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Priority support — escalated tickets, 12-business-hour target</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Cancel anytime — no lock-in</span></li>
                 </ul>
-                <Link to="/dashboard/pro" className="block w-full py-3 rounded-xl font-bold text-center bg-emerald-500 text-slate-900 hover:bg-emerald-400 transition-colors">Try Premium Free</Link>
+                <Link to="/dashboard/pro" className="block w-full py-3 rounded-xl font-bold text-center bg-emerald-500 text-slate-900 hover:bg-emerald-400 transition-colors">Start 14-day free trial</Link>
               </div>
             </div>
           </>
@@ -260,7 +301,7 @@ export function PricingPage() {
                       </div>
                       {plan.trial_days > 0 && (
                         <p className="text-sm text-emerald-600 font-medium mt-1">
-                          {plan.trial_days}-day free trial
+                          {plan.trial_days}-day free trial · no card required
                         </p>
                       )}
                       {isFree && (
@@ -302,7 +343,11 @@ export function PricingPage() {
                         <>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
-                            <span className="text-sm text-slate-300">Premium badge on your public profile</span>
+                            <span className="text-sm text-slate-300">PRO badge next to your name everywhere</span>
+                          </li>
+                          <li className="flex items-start gap-3">
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
+                            <span className="text-sm text-slate-300">Priority support — escalated tickets, 12-business-hour target</span>
                           </li>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
@@ -325,7 +370,7 @@ export function PricingPage() {
                           : 'bg-slate-900 text-white hover:bg-slate-800'
                       }`}
                     >
-                      {isFree ? 'Start Free — No Card' : `Try ${plan.name} Free`}
+                      {isFree ? 'Start Free — No Card' : `Start ${plan.trial_days > 0 ? `${plan.trial_days}-day ` : ''}free trial`}
                     </Link>
                   </div>
                 );
@@ -396,10 +441,28 @@ export function PricingPage() {
             <div className="bg-white rounded-xl p-3 border border-slate-200">
               <h3 className="font-bold text-slate-900 mb-1">Is the Premium plan worth it for me?</h3>
               <p className="text-sm text-slate-600">
-                Premium is optional and purely about extra AI capacity: AI writing up to 100
-                generations per day, no monthly cap on AI assistant messages, and a Premium badge.
-                It does <strong>not</strong> boost your ranking or visibility — matches are
+                Premium is optional and purely about extra capacity: AI writing up to 100
+                generations per day, no monthly cap on AI assistant messages, advanced analytics,
+                priority support and the PRO badge. It does <strong>not</strong> boost your ranking or visibility — matches are
                 merit-based for everyone. Cancel anytime, no lock-in.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl p-3 border border-slate-200">
+              <h3 className="font-bold text-slate-900 mb-1">How does the 14-day free trial work?</h3>
+              <p className="text-sm text-slate-600">
+                Every new account — freelancer or client — gets one 14-day Premium trial with
+                <strong> no credit card and no payment method on file</strong>. All Premium features are unlocked for the
+                full 14 days. When it ends, nothing is charged: the account simply returns to the free plan. You can cancel
+                during the trial at any time.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl p-3 border border-slate-200">
+              <h3 className="font-bold text-slate-900 mb-1">What is the difference between basic and priority support?</h3>
+              <p className="text-sm text-slate-600">
+                <strong>Basic support is free for life</strong> and includes support tickets, the in-app AI assistant,
+                the Help Center and email — with a first-response target of 2 business days. <strong>Priority support</strong>{' '}
+                is part of Premium: your tickets are escalated in the queue, ride the faster AI lane and carry a
+                12-business-hour first-response target. Both are real human-backed queues; priority is about speed, not access.
               </p>
             </div>
             <div className="bg-white rounded-xl p-3 border border-slate-200">
@@ -452,7 +515,8 @@ export function PricingPage() {
                 <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />
                 <p className="text-sm text-slate-600">
                   <strong className="text-slate-900">Optional Premium {formatCurrency(199)}/month</strong> —
-                  freelancers who want extra AI capacity. Purely optional, no lock-in.
+                  freelancers and clients who want extra AI capacity, advanced analytics and priority support.
+                  Purely optional, 14-day free trial with no card, no lock-in.
                 </p>
               </li>
               <li className="flex items-start gap-3">

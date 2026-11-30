@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import {ArrowLeft, BookOpen, ChevronDown, CreditCard, FileText, HelpCircle, LifeBuoy, MessageSquare, Search, Users, } from 'lucide-react';
+import {ArrowLeft, BookOpen, ChevronDown, CreditCard, Crown, FileText, HelpCircle, LifeBuoy, MessageSquare, Search, Users, } from 'lucide-react';
 import { InfoTip } from '../components/InfoTip';
 import { BrandLogo } from '../components/BrandLogo';
 
@@ -69,7 +69,22 @@ const faqs: FAQ[] = [
   {
     category: 'For Freelancers',
     question: 'How do I level up my profile to attract more clients?',
-    answer: 'Completing onboarding 100%, listing accurate skill tags, maintaining on-time task delivery ratios, responding quickly to messages, and securing 5-star ratings directly boosts your AI match score. You can also subscribe to Pro tier to receive verified expert badges.',
+    answer: 'Completing onboarding 100%, listing accurate skill tags, maintaining on-time task delivery ratios, responding quickly to messages, and securing 5-star ratings directly boost how clients see your profile. Matching and ranking are merit-based for everyone — a subscription never changes them. Premium only adds AI capacity, advanced analytics, priority support and the PRO badge.',
+  },
+  {
+    category: 'Premium & Support',
+    question: 'Is there a free trial, and does it need a credit card?',
+    answer: 'Yes, and no. Every new account — freelancer or client — gets one 14-day Premium trial with no credit card and no payment method on file. All Premium features are unlocked for the full 14 days. When the trial ends, nothing is charged: the account returns to the free plan automatically. You can cancel during the trial at any time from the Premium page.',
+  },
+  {
+    category: 'Premium & Support',
+    question: 'What is the difference between basic and priority support?',
+    answer: 'Basic support is free for life and available to everyone: support tickets, the in-app AI assistant, the Help Center and email, with a first-response target of 2 business days. Premium adds priority support: tickets are escalated in the queue, use the faster AI lane and carry a 12-business-hour first-response target. Both reach a real person — priority changes queue position and speed, not whether you get help.',
+  },
+  {
+    category: 'Premium & Support',
+    question: 'What does the green PRO badge mean?',
+    answer: 'The PRO badge means an active Premium subscription — nothing else. It is not a verification badge, not a KYC check, and never a ranking or visibility boost. It appears next to the user’s name on their profile, in search results, proposals, contracts and reviews, and it disappears automatically when the subscription or trial ends.',
   },
 ];
 
@@ -84,6 +99,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
     { name: 'Project Management', icon: FileText, desc: 'Canvases, workspaces, and matching' },
     { name: 'Payments & Escrow', icon: CreditCard, desc: 'Secure escrow protection and releases' },
     { name: 'For Freelancers', icon: Users, desc: 'Bidding, proposals, and success guidelines' },
+    { name: 'Premium & Support', icon: Crown, desc: 'Trial, plans, the PRO badge and support tiers' },
   ];
 
   // Filter FAQs based on active category and search keyword

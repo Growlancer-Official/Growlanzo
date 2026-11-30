@@ -46,6 +46,7 @@ export interface ContestSubmission {
   freelancer?: {
     name: string;
     avatar: string | null;
+    is_pro?: boolean | null;
   };
   vote_count?: number;
   has_voted?: boolean;
@@ -213,7 +214,7 @@ export const contestService = {
   async getContestSubmissions(contestId: string): Promise<ContestSubmission[]> {
     const { data, error } = await supabase
       .from('contest_submissions')
-      .select('*, freelancer:profiles!contest_submissions_freelancer_id_fkey(name, avatar)')
+      .select('*, freelancer:profiles!contest_submissions_freelancer_id_fkey(name, avatar, is_pro)')
       .eq('contest_id', contestId)
       .order('created_at', { ascending: false });
 

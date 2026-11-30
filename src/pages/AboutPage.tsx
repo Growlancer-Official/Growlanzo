@@ -83,7 +83,7 @@ export function AboutPage() {
     {
       icon: Users,
       title: 'Active Community',
-      desc: 'Growlanzo treats freelancers and clients as mutual stakeholders. Symmetrical platform fees and verified expert badges empower sustainable careers.',
+      desc: 'Growlanzo treats freelancers and clients as mutual stakeholders: one transparent 5% commission, escrow on every contract and merit-based matching give both sides a fair shot.',
       color: 'from-orange-500/10 to-amber-500/10',
       iconColor: 'text-orange-600 bg-orange-100',
     },

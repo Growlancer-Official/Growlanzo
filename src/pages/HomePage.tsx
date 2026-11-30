@@ -13,6 +13,7 @@ import { useCountries } from '../hooks/useCountries';
 import { useAboutPageMetrics } from '../hooks/useAboutPageMetrics';
 import { CategoriesSection as CategoriesSectionComponent } from '../components/CategoriesSection';
 import { PlatformReviewsSection } from '../components/PlatformReviewsSection';
+import { ProBadge } from '../components/ProBadge';
 import { supabase } from '../lib/supabase';
 import { serviceFromPrice } from '../lib/servicePricing';
 import { validateEmail } from '../utils/validation';
@@ -238,7 +239,7 @@ interface LiveService {
   price: number;
   packages?: unknown;
   created_at: string;
-  freelancer?: { name: string | null; avatar: string | null } | null;
+  freelancer?: { name: string | null; avatar: string | null; is_pro: boolean | null } | null;
 }
 
 function timeAgo(iso: string): string {
@@ -264,7 +265,7 @@ function LiveServicesSection() {
       try {
         const { data } = await supabase
           .from('services')
-          .select('id, title, category, image_url, price, packages, created_at, freelancer:profiles!services_freelancer_id_fkey(name, avatar)')
+          .select('id, title, category, image_url, price, packages, created_at, freelancer:profiles!services_freelancer_id_fkey(name, avatar, is_pro)')
           // `status` is the source of truth (matches ServiceDetailPage) — the
           // old `active`-only filter listed services the freelancer had
           // deactivated, because the dashboard toggle writes only `status`.
@@ -400,6 +401,7 @@ function LiveServicesSection() {
                       <span className="text-xs text-slate-500 font-sans font-medium truncate">
                         {service.freelancer?.name || 'Freelancer'}
                       </span>
+                      {service.freelancer?.is_pro && <ProBadge size="xs" />}
                     </span>
                     <span className="flex items-center gap-1 text-xs text-slate-400 shrink-0">
                       <Clock3 className="w-3.5 h-3.5" />

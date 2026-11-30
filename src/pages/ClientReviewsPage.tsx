@@ -5,10 +5,11 @@ import { InfoTip } from '../components/InfoTip';
 import { useAuth } from '../context/AuthContext';
 import { supabase, realtimeChannels } from '../lib/supabase';
 import { reviewService } from '../lib/reviews';
+import { ProBadge } from '../components/ProBadge';
 
 interface ReviewData {
   id: string;
-  reviewer?: { name?: string; avatar?: string } | null;
+  reviewer?: { name?: string; avatar?: string; is_pro?: boolean | null } | null;
   communication_rating: number;
   quality_rating: number;
   timeliness_rating: number;
@@ -164,7 +165,10 @@ export function ClientReviewsPage() {
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-2">
                     <div>
-                      <p className="font-semibold text-slate-900">{review.reviewer?.name || 'Freelancer'}</p>
+                      <p className="font-semibold text-slate-900 flex items-center gap-1.5">
+                        {review.reviewer?.name || 'Freelancer'}
+                        {review.reviewer?.is_pro && <ProBadge size="xs" />}
+                      </p>
                       <RatingStars rating={review.overall_rating} />
                     </div>
                     <span className="text-xs text-slate-400">{new Date(review.created_at).toLocaleDateString()}</span>
