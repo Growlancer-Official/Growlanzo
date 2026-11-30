@@ -180,14 +180,15 @@ BEGIN
       (SELECT count(*) FROM public.subscription_plans WHERE price > 0 AND is_active);
   END IF;
 
+  IF (SELECT count(*) FROM public.subscription_plans
+       WHERE id IN ('premium_monthly', 'client_premium_monthly')) <> 2 THEN
+    RAISE EXCEPTION 'both role plans must exist before the trial update';
+  END IF;
+
   IF EXISTS (
     SELECT 1 FROM public.subscription_plans
      WHERE id IN ('premium_monthly', 'client_premium_monthly')
        AND (trial_days <> 14 OR is_active IS NOT TRUE)
-  ) OR NOT EXISTS (
-    SELECT 1 FROM public.subscription_plans
-     WHERE id IN ('premium_monthly', 'client_premium_monthly')
-     GROUP BY true HAVING count(*) = 2
   ) THEN
     RAISE EXCEPTION 'both role plans must be active with a 14-day trial';
   END IF;
