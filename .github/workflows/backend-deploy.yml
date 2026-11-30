@@ -292,20 +292,38 @@ jobs:
           SUPABASE_DB_URL: ${{ env.SUPABASE_DB_URL_RESOLVED }}
         run: node /tmp/driftcheck.mjs post
 
+      # Transient edge-API failures must not cost the whole deploy, and must not
+      # skip the two pentests below (they only run once this step succeeds).
+      # Measured 2026-11-30 (runs 46362727364, 46363057279): drift check, db push
+      # and verify were all green, then `functions deploy
+      # subscription-billing-cron` died on a Cloudflare `502 origin_bad_gateway`
+      # from the deploy API — a retryable platform error with nothing wrong in
+      # the source. Retry each function up to MAX_ATTEMPTS with a growing pause.
+      # A real bundling/type error still fails every attempt and still exits 1,
+      # so this can delay a red deploy but can never make one green.
       - name: Deploy all edge functions from repo source
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
           set -e
+          MAX_ATTEMPTS=3
           failed=0
           for dir in supabase/functions/*/; do
             name=$(basename "$dir")
             if [ "$name" = "_shared" ]; then continue; fi
             echo "::group::deploy $name"
-            if ! supabase functions deploy "$name" --project-ref "$SUPABASE_PROJECT_REF"; then
-              echo "::error::functions deploy failed: $name"
-              failed=1
-            fi
+            attempt=1
+            until supabase functions deploy "$name" --project-ref "$SUPABASE_PROJECT_REF"; do
+              if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
+                echo "::error::functions deploy failed: $name (after $MAX_ATTEMPTS attempts)"
+                failed=1
+                break
+              fi
+              pause=$((attempt * 15))
+              echo "::warning::deploy of $name failed on attempt $attempt — retrying in ${pause}s"
+              sleep "$pause"
+              attempt=$((attempt + 1))
+            done
             echo "::endgroup::"
           done
           exit $failed
