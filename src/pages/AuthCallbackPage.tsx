@@ -1122,7 +1122,7 @@ export function AuthCallbackPage() {
             : `We could not read an email address from ${providerDisplayName(mismatch.attemptedProvider)}`,
         message:
           mismatch.kind === 'already_exists'
-            ? `You already have an account — it was created with ${providerDisplayName(mismatch.existingProvider)}, so that is where your profile, contracts and payouts live. Sign in with ${providerDisplayName(mismatch.existingProvider)} and you go straight back to your dashboard. Signing in with a different provider is switched off on Growlanzo, so no one can reach your account through another login. No second account was created, and nothing on your account changed.`
+            ? `You already have an account — it was created with ${providerDisplayName(mismatch.existingProvider)}, so that is where your profile, contracts and payouts live. Sign in with ${providerDisplayName(mismatch.existingProvider)} and you go straight back to your dashboard. Signing in with a different provider is switched off on Growlanzo, so it cannot open your account. No second account was created, and your profile, contracts and payouts are untouched. If the other provider left a sign-in attached in the background, it stays switched off here — support can remove it on request.`
             : `${providerDisplayName(mismatch.attemptedProvider)} did not share an email address with Growlanzo, so we cannot create your account or send you anything there. Make your email visible in your ${providerDisplayName(mismatch.attemptedProvider)} account settings, then try again — or continue with the other provider if that is where your account is.`,
         retryProvider:
           mismatch.kind === 'already_exists'

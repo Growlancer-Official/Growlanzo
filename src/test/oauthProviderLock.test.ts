@@ -146,6 +146,11 @@ describe('the callback enforces the lock before anything else happens', () => {
 
   it('tells the visitor that other providers are switched off, not that they were hacked', () => {
     expect(CALLBACK).toContain('Signing in with a different provider is switched off on Growlanzo');
-    expect(CALLBACK).toContain('No second account was created, and nothing on your account changed.');
+    expect(CALLBACK).toContain('No second account was created');
+    expect(CALLBACK).toContain('your profile, contracts and payouts are untouched');
+    // GoTrue attaches the second identity BEFORE this page runs, so the screen
+    // must never claim the account was untouched — that sentence was false in
+    // the auto-link path and is now locked out.
+    expect(CALLBACK).not.toContain('nothing on your account changed');
   });
 });
