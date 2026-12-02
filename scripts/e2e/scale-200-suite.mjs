@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// GROWLANZO — 200-USER END-TO-END SUITE (phased, resumable)
+// GROWLANZO — 300-USER END-TO-END SUITE (phased, resumable)
 //
-// Seeds 200 disposable, confirmed accounts (100 freelancers + 100 clients) on
+// Seeds 300 disposable, confirmed accounts (100 freelancers + 200 clients) on
 // the LINKED Supabase project, then drives the real marketplace with real
 // JWTs, the same RPCs and the same RLS the app uses:
 //
@@ -40,10 +40,11 @@ if (!URL || !ANON || !SERVICE) {
 
 const DOMAIN = 'growlancer-test.com';
 const PW = 'Test@1234';
-const PREFIX = 's200';
+const PREFIX = 's300';
 const FREELANCERS = 100;
-const CLIENTS = 100;
-const STATE_FILE = path.join('artifacts', 'scale-200-state.json');
+const CLIENTS = 200;
+const TOTAL = FREELANCERS + CLIENTS;
+const STATE_FILE = path.join('artifacts', 'scale-300-state.json');
 const phaseArg = (process.argv.find((a) => a.startsWith('--phase=')) || '--phase=all').split('=')[1];
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTVWXYZ';
 const code = () => {
@@ -291,11 +292,11 @@ async function phaseSeed() {
 
   state = { target: URL, createdAt: new Date().toISOString(), freelancers, clients };
   saveState(state);
-  check('200 accounts created (100 freelancers + 100 clients)', freelancers.length === 100 && clients.length === 100, { f: freelancers.length, c: clients.length });
+  check(`${TOTAL} accounts created (${FREELANCERS} freelancers + ${CLIENTS} clients)`, freelancers.length === FREELANCERS && clients.length === CLIENTS, { f: freelancers.length, c: clients.length });
 
   const authNow = (await listAuthUsers()).filter((u) => new RegExp(`^${PREFIX}\\.`, 'i').test(u.email || ''));
-  check('all 200 auth rows exist and are confirmed',
-    authNow.length === 200 && authNow.every((u) => !!u.email_confirmed_at), { n: authNow.length });
+  check(`all ${TOTAL} auth rows exist and are confirmed`,
+    authNow.length === TOTAL && authNow.every((u) => !!u.email_confirmed_at), { n: authNow.length });
   // GoTrue's admin LIST omits `identities` (verified: every listed row has none),
   // so identity proof has to come from the single-user GET on a sample, plus a
   // real password grant — the same exchange the app performs.
@@ -310,19 +311,19 @@ async function phaseSeed() {
 
   const ids = authNow.map((u) => u.id);
   const profCount = (await adminRows(`/rest/v1/profiles?select=id&id=in.(${ids.join(',')})`)).length;
-  check('all 200 profiles exist', profCount === 200, profCount);
+  check(`all ${TOTAL} profiles exist`, profCount === TOTAL, profCount);
   const fpRows = await adminRows(`/rest/v1/freelancer_profiles?select=user_id,skills&user_id=in.(${freelancers.map((f) => f.id).join(',')})`);
-  check('all 100 freelancer profiles carry skills', fpRows.length === 100 && fpRows.every((r) => (r.skills || []).length >= 2), fpRows.length);
+  check(`all ${FREELANCERS} freelancer profiles carry skills`, fpRows.length === 100 && fpRows.every((r) => (r.skills || []).length >= 2), fpRows.length);
   const wallets = await adminRows(`/rest/v1/wallets?select=user_id&user_id=in.(${ids.join(',')})`);
-  check('all 200 wallets exist', wallets.length === 200, wallets.length);
+  check(`all ${TOTAL} wallets exist`, wallets.length === TOTAL, wallets.length);
 
   const codes = await adminRows(`/rest/v1/profiles_private?select=referral_code&id=in.(${ids.join(',')})`);
   const codeList = codes.map((c) => c.referral_code);
   check('every account has a unique GRW-XXXX-XXXX referral code',
-    codeList.length === 200 && new Set(codeList).size === 200 && codeList.every((c) => /^GRW-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c || '')), codeList.slice(0, 5));
+    codeList.length === TOTAL && new Set(codeList).size === TOTAL && codeList.every((c) => /^GRW-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c || '')), codeList.slice(0, 5));
 
   const anonProfiles = await api('/rest/v1/profiles?select=id&id=in.(' + ids.join(',') + ')', null);
-  check('public profiles are readable signed-out (browse works)', anonProfiles.status === 200 && (anonProfiles.json || []).length >= 200, { status: anonProfiles.status, n: (anonProfiles.json || []).length });
+  check('public profiles are readable signed-out (browse works)', anonProfiles.status === 200 && (anonProfiles.json || []).length >= TOTAL, { status: anonProfiles.status, n: (anonProfiles.json || []).length });
   const priv = await api('/rest/v1/profiles_private?select=email&id=eq.' + ids[0], null);
   check('anonymous cannot read profiles_private', priv.status === 401 || (priv.json || []).length === 0, { status: priv.status });
 }
@@ -619,7 +620,7 @@ async function phaseSecurity() {
 // PHASE 4 — cleanup: delete all 200 and prove nothing remains
 // ═══════════════════════════════════════════════════════════════════════════
 async function phaseCleanup() {
-  console.log('\n══ cleanup — delete all 200 accounts and prove nothing remains ══');
+  console.log(`\n══ cleanup — delete all ${TOTAL} accounts and prove nothing remains ══`);
   const users = (await listAuthUsers()).filter((u) => new RegExp(`^${PREFIX}\\.`, 'i').test(u.email || ''));
   console.log(`deleting ${users.length} account(s)…`);
   let deleted = 0;
