@@ -84,9 +84,28 @@ function supported(identities: readonly SignInIdentity[]): { provider: OAuthProv
 /**
  * Returns the mismatch when the provider that just signed in is not the one the
  * account was created with. `null` means "let this session through".
+ *
+ * `usedProviderHint` is the provider the browser says it just used (the value
+ * written immediately before leaving for the provider page). It is the truthful
+ * answer to "which provider just authenticated", and it is REQUIRED here
+ * because GoTrue does not maintain `identity.last_sign_in_at` per sign-in:
+ *
+ *   measured against the live project 2026-12-02 — created an email user,
+ *   signed in with a password grant, re-read the admin user: `auth.users.
+ *   last_sign_in_at` advanced, `auth.identities.last_sign_in_at` did not move
+ *   (it stays at the identity's creation time). So sorting identities by it
+ *   really answers "which identity was created most recently" — and after
+ *   Supabase's automatic link that is the OTHER provider. That made the lock
+ *   block the account's own provider forever (tap LinkedIn → "your account is
+ *   on LinkedIn"), which is the live "LinkedIn se account nahi ban raha,
+ *   already exists" report.
+ *
+ * The timestamp stays only as a fallback for a callback opened without the
+ * breadcrumb (a direct hit on /auth/callback, a different browser).
  */
 export function detectForeignProviderSignIn(
-  identities: readonly SignInIdentity[] | null | undefined
+  identities: readonly SignInIdentity[] | null | undefined,
+  usedProviderHint?: OAuthProvider | null
 ): ForeignProviderSignIn | null {
   if (!Array.isArray(identities) || identities.length < 2) return null;
 
@@ -100,12 +119,22 @@ export function detectForeignProviderSignIn(
   dated.sort((a, b) => a.created - b.created || a.provider.localeCompare(b.provider));
   const primary = dated[0];
 
-  // Used = the identity with the newest sign-in. `last_sign_in_at` is written
-  // by GoTrue on every successful sign-in of that identity.
-  const usedRows = rows.filter((row) => Number.isFinite(row.used));
-  if (usedRows.length < 1) return null;
-  usedRows.sort((a, b) => b.used - a.used || a.provider.localeCompare(b.provider));
-  const used = usedRows[0];
+  // Used = the provider that just authenticated. The hint wins when it names an
+  // identity this account actually has; otherwise fall back to the newest
+  // timestamp (best effort, and never a reason to block on its own).
+  const hinted =
+    usedProviderHint && isSupportedOAuthProvider(usedProviderHint)
+      ? rows.find((row) => row.provider === usedProviderHint)
+      : undefined;
+  let used: { provider: OAuthProvider; created: number; used: number };
+  if (hinted) {
+    used = hinted;
+  } else {
+    const usedRows = rows.filter((row) => Number.isFinite(row.used));
+    if (usedRows.length < 1) return null;
+    usedRows.sort((a, b) => b.used - a.used || a.provider.localeCompare(b.provider));
+    used = usedRows[0];
+  }
 
   if (primary.provider === used.provider) return null;
   return { primaryProvider: primary.provider, usedProvider: used.provider };

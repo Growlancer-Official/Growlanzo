@@ -19,7 +19,10 @@ import {
   type SecondAccountCandidate,
 } from '../lib/secondAccountGuard';
 import { recordBrowserAccount } from '../lib/browserIdentity';
-import { detectForeignProviderSignIn } from '../lib/oauthProviderGuard';
+import {
+  detectForeignProviderSignIn,
+  isSupportedOAuthProvider,
+} from '../lib/oauthProviderGuard';
 import { useAuth } from '../context/AuthContext';
 import { CheckCircle2, Loader2, XCircle, MapPin, ArrowRight, AlertTriangle, LogIn } from 'lucide-react';
 import { CountrySelect } from '../components/CountrySelect';
@@ -60,12 +63,17 @@ type CallbackStatus =
  *    an account, and the identity it just tried did NOT match it — so the
  *    account lives on the OTHER provider, named here with certainty (no lookup,
  *    no email enumeration, no second account created).
+ *  - email_exists: GoTrue rejected the SIGN-UP because the email already has an
+ *    account, but this error arrives before the app can read any identity, so
+ *    it does NOT prove which provider created it. Both providers are offered
+ *    instead of naming one that was never verified.
  *  - email_hidden: the provider handed us no usable address, so nothing can be
  *    matched or set up at all (GitHub gives "<id>+<uuid>@users.noreply.github.com"
  *    when the address is private).
  */
 type ProviderMismatch =
   | { kind: 'already_exists'; existingProvider: OAuthProvider }
+  | { kind: 'email_exists'; attemptedProvider: OAuthProvider | null }
   | { kind: 'email_hidden'; attemptedProvider: OAuthProvider };
 
 /**
@@ -162,35 +170,51 @@ export function AuthCallbackPage() {
         } else if (error) {
           setStatus('error');
           const rawDescription = errorDescription?.replace(/\+/g, ' ') || '';
+          const rawErrorCode = (
+            searchParams.get('error_code') ||
+            hashParams.get('error_code') ||
+            ''
+          ).toLowerCase();
           // 🆕 Friendly duplicate-email message: the GitHub/LinkedIn account's
           // email is already used on Growlanzo — log in with the original
           // method instead of creating a second account.
-          if (/already registered|already exists|already.*in use|duplicate/i.test(rawDescription)) {
-            // 🔁 PROVIDER MISMATCH. Accounts can only be created with GitHub or
-            // LinkedIn, so a duplicate-email rejection on THIS provider proves
-            // the account was made on the other one. Name it and take the person
-            // there in one click, instead of a generic "use the original method".
+          //
+          // GoTrue reports this as error_code `email_exists` / `user_already_exists`
+          // with the prose "A user with this email address has already been
+          // registered". Matching only the prose missed that exact sentence —
+          // /already registered/ does not match "already BEEN registered" — so a
+          // real duplicate fell through to the generic "sign-in failed" card,
+          // which named no provider and offered no way forward. The stable code
+          // is checked first; the prose stays for older GoTrue versions and for
+          // providers that return the duplicate in their own words.
+          const isDuplicateEmail =
+            rawErrorCode === 'email_exists' ||
+            rawErrorCode === 'user_already_exists' ||
+            rawErrorCode === 'identity_already_exists' ||
+            /already (been )?registered|already exists|already.*in use|duplicate|already has an account/i.test(
+              rawDescription
+            );
+          if (isDuplicateEmail) {
             const attemptedRaw =
               (searchParams.get('provider') as OAuthProvider | null) ||
+              (hashParams.get('provider') as OAuthProvider | null) ||
               (readOAuthAttempt()?.provider as OAuthProvider | undefined) ||
               (localStorage.getItem('growlancer_oauth_provider') as OAuthProvider | null);
             const attempted =
               attemptedRaw === 'github' || attemptedRaw === 'linkedin_oidc' ? attemptedRaw : null;
-            if (attempted) {
-              devLog('[AuthCallback] provider mismatch — account exists on the other provider', {
-                attempted,
-                existing: alternateProvider(attempted),
-              });
-              // The failed attempt is answered; its breadcrumb must not survive
-              // to stack an "unfinished sign-in" notice on top of this screen.
-              clearOAuthAttempt();
-              setMismatch({ kind: 'already_exists', existingProvider: alternateProvider(attempted) });
-              setStatus('provider_mismatch');
-              return;
-            }
-            setErrorMessage(
-              'This email is already used professionally on Growlanzo. Continue with the provider the account was created with — or contact support if you previously signed up with email.'
-            );
+            devLog('[AuthCallback] duplicate email — account already exists', {
+              attempted,
+              error_code: rawErrorCode || null,
+            });
+            // The failed attempt is answered; its breadcrumb must not survive
+            // to stack an "unfinished sign-in" notice on top of this screen.
+            clearOAuthAttempt();
+            // This error is thrown by GoTrue BEFORE the app can read identities,
+            // so it does not prove which provider created the account. Offer
+            // both providers rather than naming one we have not verified.
+            setMismatch({ kind: 'email_exists', attemptedProvider: attempted });
+            setStatus('provider_mismatch');
+            return;
           } else {
             // Provider / GoTrue codes → the next action the user should take.
             // The provider is taken from the URL first, then the breadcrumb
@@ -534,7 +558,17 @@ export function AuthCallbackPage() {
             const { data: fullUser } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
             signInIdentities = fullUser?.user?.identities ?? [];
           }
-          const foreign = detectForeignProviderSignIn(signInIdentities);
+          // WHICH provider just authenticated. `identity.last_sign_in_at` is
+          // not updated per sign-in by GoTrue (measured live 2026-12-02), so it
+          // cannot answer this — the provider written immediately before the
+          // redirect can. Without it, an account whose identities were ever
+          // auto-linked was blocked from its OWN provider forever.
+          const attemptedProviderRaw = (readOAuthAttempt()?.provider ??
+            localStorage.getItem('growlancer_oauth_provider')) as OAuthProvider | null;
+          const usedProviderHint = isSupportedOAuthProvider(attemptedProviderRaw)
+            ? attemptedProviderRaw
+            : null;
+          const foreign = detectForeignProviderSignIn(signInIdentities, usedProviderHint);
           if (foreign) {
             devLog('[AuthCallback] Provider lock — account created with', foreign.primaryProvider, 'but signed in with', foreign.usedProvider);
             await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
@@ -1119,11 +1153,15 @@ export function AuthCallbackPage() {
         title:
           mismatch.kind === 'already_exists'
             ? `Your Growlanzo account is on ${providerDisplayName(mismatch.existingProvider)}`
-            : `We could not read an email address from ${providerDisplayName(mismatch.attemptedProvider)}`,
+            : mismatch.kind === 'email_exists'
+              ? 'This email already has a Growlanzo account'
+              : `We could not read an email address from ${providerDisplayName(mismatch.attemptedProvider)}`,
         message:
           mismatch.kind === 'already_exists'
             ? `You already have an account — it was created with ${providerDisplayName(mismatch.existingProvider)}, so that is where your profile, contracts and payouts live. Sign in with ${providerDisplayName(mismatch.existingProvider)} and you go straight back to your dashboard. Signing in with a different provider is switched off on Growlanzo, so it cannot open your account. No second account was created, and your profile, contracts and payouts are untouched. If the other provider left a sign-in attached in the background, it stays switched off here — support can remove it on request.`
-            : `${providerDisplayName(mismatch.attemptedProvider)} did not share an email address with Growlanzo, so we cannot create your account or send you anything there. Make your email visible in your ${providerDisplayName(mismatch.attemptedProvider)} account settings, then try again — or continue with the other provider if that is where your account is.`,
+            : mismatch.kind === 'email_exists'
+              ? `One email address is one Growlanzo account, and ${mismatch.attemptedProvider ? providerDisplayName(mismatch.attemptedProvider) + ' just reported an address that already has one' : 'this address already has one'}, so a second account cannot be created on it. Continue with the provider you first signed up with — GitHub or LinkedIn — and you go straight to your dashboard with your profile, contracts and payouts. Nothing was changed and no second account was created. If you meant to start a brand-new account, sign in with a provider whose account uses a different email address.`
+              : `${providerDisplayName(mismatch.attemptedProvider)} did not share an email address with Growlanzo, so we cannot create your account or send you anything there. Make your email visible in your ${providerDisplayName(mismatch.attemptedProvider)} account settings, then try again — or continue with the other provider if that is where your account is.`,
         retryProvider:
           mismatch.kind === 'already_exists'
             ? mismatch.existingProvider
@@ -1132,6 +1170,12 @@ export function AuthCallbackPage() {
           mismatch.kind === 'already_exists'
             ? `Continue with ${providerDisplayName(mismatch.existingProvider)}`
             : `Continue with ${providerDisplayName(alternateProvider(mismatch.attemptedProvider))}`,
+        // Which providers to offer as buttons. The duplicate-email case cannot
+        // prove where the account lives, so it offers both.
+        options:
+          mismatch.kind === 'email_exists'
+            ? (['github', 'linkedin_oidc'] as OAuthProvider[])
+            : null,
       }
     : null;
 
@@ -1289,13 +1333,26 @@ export function AuthCallbackPage() {
               </h2>
               <p className="text-sm text-slate-500 mb-6">{mismatchView.message}</p>
 
-              <button
-                onClick={() => void handleMismatchRetry(mismatchView.retryProvider)}
-                className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
-              >
-                <LogIn className="w-4 h-4" />
-                {mismatchView.retryLabel}
-              </button>
+              {mismatchView.options ? (
+                mismatchView.options.map((provider) => (
+                  <button
+                    key={provider}
+                    onClick={() => void handleMismatchRetry(provider)}
+                    className="w-full mb-2 inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    Continue with {providerDisplayName(provider)}
+                  </button>
+                ))
+              ) : (
+                <button
+                  onClick={() => void handleMismatchRetry(mismatchView.retryProvider)}
+                  className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+                >
+                  <LogIn className="w-4 h-4" />
+                  {mismatchView.retryLabel}
+                </button>
+              )}
               <button
                 onClick={() => safeNavigate(() => navigate('/', { replace: true }))}
                 className="mt-3 inline-flex items-center justify-center h-10 px-6 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors"

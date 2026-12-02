@@ -206,6 +206,25 @@ export function describeOAuthFailure(input: {
     };
   }
 
+  // The address already belongs to an account (GoTrue `email_exists` /
+  // `user_already_exists`, prose "A user with this email address has already
+  // been registered"). The callback answers this before this mapper runs; this
+  // branch is the safety net so the raw server sentence can never reach a
+  // screen without a way forward.
+  if (
+    rawCode === 'email_exists' ||
+    rawCode === 'user_already_exists' ||
+    rawCode === 'identity_already_exists' ||
+    haystack.includes('already been registered') ||
+    haystack.includes('already registered')
+  ) {
+    return {
+      title: 'This email already has a Growlanzo account',
+      message: `An account already exists for this email, so ${provider} cannot create a second one on it. Sign in with the provider you first used — GitHub or LinkedIn — to reach that account and its dashboard. Nothing was changed. If you meant to start a fresh account, use a ${provider} login with a different email address.`,
+      retryable: true,
+    };
+  }
+
   // Replayed / mismatched state — the classic "opened the link twice" case.
   if (haystack.includes('bad_oauth_state') || haystack.includes('state') || haystack.includes('invalid_request')) {
     return {

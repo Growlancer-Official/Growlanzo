@@ -115,7 +115,11 @@ describe('the callback enforces the lock before anything else happens', () => {
 
   it('imports and uses the guard', () => {
     expect(CALLBACK).toContain("from '../lib/oauthProviderGuard'");
-    expect(CALLBACK).toContain('detectForeignProviderSignIn(signInIdentities)');
+    expect(CALLBACK).toContain('detectForeignProviderSignIn(signInIdentities, usedProviderHint)');
+    // The provider that actually authenticated comes from the breadcrumb, NOT
+    // from identity.last_sign_in_at (which GoTrue never updates per sign-in).
+    expect(CALLBACK).toContain("readOAuthAttempt()?.provider ??");
+    expect(CALLBACK).toContain("localStorage.getItem('growlancer_oauth_provider')");
     // An empty identity list must be re-read from /user, never trusted as
     // "one identity" (that would fail open on the exact case this fixes).
     expect(CALLBACK).toContain("signInIdentities = fullUser?.user?.identities ?? []");
@@ -125,14 +129,14 @@ describe('the callback enforces the lock before anything else happens', () => {
     expect(CALLBACK).toMatch(/setMismatch\(\{ kind: 'already_exists', existingProvider: foreign\.primaryProvider \}\)/);
     expect(CALLBACK).toMatch(/setStatus\('provider_mismatch'\)/);
     // A local sign-out is what actually makes the lock real for this browser.
-    const guardIndex = CALLBACK.indexOf('detectForeignProviderSignIn(signInIdentities)');
+    const guardIndex = CALLBACK.indexOf('detectForeignProviderSignIn(signInIdentities, usedProviderHint)');
     const signOutIndex = CALLBACK.indexOf("signOut({ scope: 'local' })", guardIndex);
     expect(guardIndex).toBeGreaterThan(-1);
     expect(signOutIndex).toBeGreaterThan(guardIndex);
   });
 
   it('runs before profile creation, role correction and the welcome emails', () => {
-    const guardIndex = CALLBACK.indexOf('detectForeignProviderSignIn(signInIdentities)');
+    const guardIndex = CALLBACK.indexOf('detectForeignProviderSignIn(signInIdentities, usedProviderHint)');
     for (const later of [
       'let profile = authUser?.id ? await fetchUserProfile',
       'detectSecondAccount(authUser.email)',
@@ -152,5 +156,54 @@ describe('the callback enforces the lock before anything else happens', () => {
     // must never claim the account was untouched — that sentence was false in
     // the auto-link path and is now locked out.
     expect(CALLBACK).not.toContain('nothing on your account changed');
+  });
+});
+
+describe('the lock trusts the provider that actually signed in', () => {
+  // Live case (2026-12-02): mirankhan1542@gmail.com carries linkedin_oidc
+  // (created 2026-10-14) plus a github identity auto-linked on 2026-11-30.
+  // `identity.last_sign_in_at` is never updated by GoTrue, so it always points
+  // at the newer identity — the GitHub link — no matter which provider the
+  // person just used. Tapping LinkedIn therefore hit "your account is already
+  // on LinkedIn" and could never get in.
+  const linkedinPrimary = {
+    provider: 'linkedin_oidc',
+    created_at: '2026-10-14T13:00:20.602491Z',
+    last_sign_in_at: '2026-10-14T13:00:20.602415Z',
+  };
+  const githubLinkedLater = {
+    provider: 'github',
+    created_at: '2026-11-30T10:42:17.570308Z',
+    last_sign_in_at: '2026-11-30T10:42:17.570213Z',
+  };
+
+  it('lets the primary provider through even though the link looks newer', () => {
+    expect(
+      detectForeignProviderSignIn([linkedinPrimary, githubLinkedLater], 'linkedin_oidc')
+    ).toBeNull();
+  });
+
+  it('still blocks the provider that was auto-linked', () => {
+    expect(
+      detectForeignProviderSignIn([linkedinPrimary, githubLinkedLater], 'github')
+    ).toEqual({ primaryProvider: 'linkedin_oidc', usedProvider: 'github' });
+  });
+
+  it('ignores a hint for a provider this account does not have', () => {
+    // A stray breadcrumb must not invent a provider, nor block on nothing.
+    expect(
+      detectForeignProviderSignIn([githubLinkedLater], 'linkedin_oidc')
+    ).toBeNull();
+    const allowed = detectForeignProviderSignIn(
+      [{ ...linkedinPrimary, provider: 'linkedin_oidc' }, githubLinkedLater],
+      'google' as never
+    );
+    expect(allowed).toEqual({ primaryProvider: 'linkedin_oidc', usedProvider: 'github' });
+  });
+
+  it('keeps the timestamp fallback for a callback without a breadcrumb', () => {
+    expect(
+      detectForeignProviderSignIn([linkedinPrimary, githubLinkedLater], null)
+    ).toEqual({ primaryProvider: 'linkedin_oidc', usedProvider: 'github' });
   });
 });

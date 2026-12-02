@@ -9,7 +9,11 @@ import {
   LOGOUT_NOTICE_MAX_AGE_MS,
   LOGOUT_NOTICE_COPY,
 } from '../lib/logoutNotice';
-import { alternateProvider, providerDisplayName } from '../lib/oauthDiagnostics';
+import {
+  alternateProvider,
+  describeOAuthFailure,
+  providerDisplayName,
+} from '../lib/oauthDiagnostics';
 
 /**
  * The industry-level auth guarantees a founder asked for, in one place:
@@ -183,5 +187,39 @@ describe('a new account hears about it in real time', () => {
     expect(EMAIL_FUNCTION).toContain('baseEmailHtml(');
     expect(EMAIL_FUNCTION).toContain("import { sendLoggedEmail } from '../_shared/emailService.ts'");
     expect(EMAIL_FUNCTION).not.toMatch(/from '\.\.\/_shared\/brevo\.ts'/);
+  });
+});
+
+describe('a duplicate email is answered, not reported as a failed sign-in', () => {
+  it('detects the GoTrue code, not only the prose', () => {
+    // Live report: "LinkedIn se account nahi ban raha, already exists ka msg".
+    // GoTrue sends error_code=email_exists with "A user with this email
+    // address has already BEEN registered". The old matcher only looked for
+    // /already registered/, which that sentence does not contain — so the
+    // person got a generic "sign-in failed" card with no provider and no way
+    // forward instead of the account-exists screen.
+    expect(CALLBACK).toContain("rawErrorCode === 'email_exists'");
+    expect(CALLBACK).toContain("rawErrorCode === 'user_already_exists'");
+    expect(CALLBACK).toMatch(/already \(been \)\?registered/);
+  });
+
+  it('offers both providers because the error proves neither', () => {
+    // This rejection arrives before the app can read identities, so naming one
+    // provider would be a guess. Both buttons are the honest answer.
+    expect(CALLBACK).toContain("kind: 'email_exists'");
+    expect(CALLBACK).toContain("(['github', 'linkedin_oidc'] as OAuthProvider[])");
+    expect(CALLBACK).toContain('This email already has a Growlanzo account');
+    expect(CALLBACK).toContain('One email address is one Growlanzo account');
+  });
+
+  it('the mapper never lets the raw server sentence through', () => {
+    const copy = describeOAuthFailure({
+      provider: 'linkedin_oidc',
+      errorCode: 'email_exists',
+      description: 'A user with this email address has already been registered',
+    });
+    expect(copy.title).toBe('This email already has a Growlanzo account');
+    expect(copy.message).toMatch(/GitHub or LinkedIn/);
+    expect(copy.retryable).toBe(true);
   });
 });
