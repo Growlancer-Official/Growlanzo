@@ -229,8 +229,19 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
             <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-100 p-3">
               <ShieldCheck className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
               <p className="text-xs text-slate-500 leading-relaxed">
-                Growlanzo uses GitHub and LinkedIn for secure sign-in — we never see or store your
-                password, and we never post anything to your accounts.
+                {TESTING_EMAIL_PASSWORD ? (
+                  <>
+                    Growlanzo signs you in with GitHub or LinkedIn — for those we never see or
+                    store a password, and we never post anything to your accounts. The email form
+                    below is a temporary test path: that password goes straight to Supabase Auth,
+                    which keeps only a hash, and the Growlanzo app never stores it.
+                  </>
+                ) : (
+                  <>
+                    Growlanzo uses GitHub and LinkedIn for secure sign-in — we never see or store
+                    your password, and we never post anything to your accounts.
+                  </>
+                )}
               </p>
             </div>
 
