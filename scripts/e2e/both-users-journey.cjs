@@ -224,7 +224,7 @@ async function setWallet(userId, balance) {
   await admin('/rest/v1/wallets?on_conflict=user_id', {
     method: 'POST',
     prefer: 'resolution=merge-duplicates,return=minimal',
-    body: { user_id: userId, balance, escrow_balance: 0, currency: 'INR' },
+    body: { user_id: userId, balance, escrow_balance: 0, pending_balance: 0, currency: 'INR' },
   });
 }
 const walletOf = async (userId) =>
@@ -1209,6 +1209,475 @@ async function extras(browser) {
   }
 }
 
+// ── FEATURES: the remaining product surfaces, each one DB-verified ─────────
+// Every function below is safe to re-run: it creates a fresh uniquely named
+// row (or resumes the one recorded in state) and asserts the database, not the
+// toast. None of them moves money.
+
+async function featureSettings(browser) {
+  const N = 'settings';
+  clearScenario(N);
+  const email = `${PREFIX}.c001@${DOMAIN}`;
+  const account = await ensureAccount(email, 'client', 'Nova Retail Studio');
+  const session = await sessionFor(email, true);
+  const { context, page } = await newPage(browser, session);
+  const stamp = `Nova Retail Studio E2E ${Date.now().toString(36)}`;
+  try {
+    await bootAuthed(page, '/client/settings');
+    await page.getByRole('heading', { name: /Company Profile/i }).first().waitFor({ timeout: 20000 }).catch(() => {});
+    const business = page.getByRole('button', { name: /^Business$/i }).first();
+    if (await business.count()) await business.click().catch(() => {});
+    await page.getByPlaceholder('Your company name').fill(stamp);
+    await page.getByPlaceholder('https://yourcompany.com').fill('https://nova-retail.test');
+    await page.getByRole('button', { name: /Save Changes/i }).first().click();
+    const saved = await page.getByText('Company profile saved successfully!').waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
+    const rows = await pollUntil(async () => {
+      const r = await adminRows(`/rest/v1/client_profiles?select=id,user_id,company_name,account_type,website&user_id=eq.${account.id}`);
+      return r[0]?.company_name === stamp ? r : null;
+    }, { timeout: 20000 });
+    record(N, 'client saves the company profile form to client_profiles', saved && !!rows, rows || 'no matching row');
+    record(N, 'the saved company is a business account with the website', !!rows && rows[0].account_type === 'business' && rows[0].website === 'https://nova-retail.test', rows?.[0] || null);
+
+    // Second save must UPDATE the same row. The historical bug inserted a new
+    // row every save and then failed on the unique user_id constraint.
+    const stamp2 = `${stamp} v2`;
+    await page.getByPlaceholder('Your company name').fill(stamp2);
+    await page.getByRole('button', { name: /Save Changes/i }).first().click();
+    const updated = await pollUntil(async () => {
+      const r = await adminRows(`/rest/v1/client_profiles?select=id,company_name&user_id=eq.${account.id}`);
+      return r[0]?.company_name === stamp2 ? r : null;
+    }, { timeout: 20000 });
+    record(N, 'saving twice updates one row (no duplicate user_id)', !!updated && updated.length === 1, updated || 'no update');
+  } finally {
+    await context.close().catch(() => {});
+  }
+}
+
+async function featureService(browser) {
+  const N = 'service';
+  clearScenario(N);
+  STATE.service = STATE.service || {};
+  const email = `${PREFIX}.f001@${DOMAIN}`;
+  const account = await ensureAccount(email, 'freelancer', 'Aarav Mehta', {
+    title: 'Full Stack Developer',
+    skills: ['React', 'TypeScript', 'Web Development'],
+    categories: ['Development'],
+  });
+  const session = await sessionFor(email, true);
+  const { context, page } = await newPage(browser, session);
+  const title = `E2E React landing page ${Date.now().toString(36)}`;
+  try {
+    await bootAuthed(page, '/dashboard/services/create');
+    await page.getByPlaceholder(/I will build a professional React website/i).fill(title);
+    await page
+      .getByPlaceholder(/Describe your service in detail/i)
+      .fill('A production-ready React + TypeScript landing page with responsive layout, accessible components, SEO basics and a handover call. Automated end-to-end check of the service editor, safe to delete.');
+    const category = page.locator('select').first();
+    await category.selectOption({ index: 1 }).catch(() => {});
+    const prices = page.locator('input[placeholder="e.g. 500"]');
+    const n = await prices.count();
+    if (n >= 3) {
+      await prices.nth(0).fill('1500');
+      await prices.nth(1).fill('3000');
+      await prices.nth(2).fill('6000');
+    }
+    record(N, 'service form offers all three package prices', n === 3, { priceInputs: n });
+    await page.getByRole('button', { name: /Publish Service/i }).click();
+    const created = await pollUntil(async () => {
+      const r = await adminRows(`/rest/v1/services?select=id,title,status,price,packages,freelancer_id&freelancer_id=eq.${account.id}&title=eq.${encodeURIComponent(title)}`);
+      return r[0] || null;
+    }, { timeout: 25000 });
+    STATE.service.id = created?.id || null;
+    saveState(STATE);
+    record(N, 'publishing the service form creates an active service row', !!created && created.status === 'active', created ? { id: created.id, price: created.price } : 'no row');
+    record(
+      N,
+      'the published service keeps its three real package prices',
+      !!created && Array.isArray(created.packages) && created.packages.length === 3 && Number(created.packages[0].price) === 1500,
+      created?.packages || null,
+    );
+    // The editor navigates to the services list; the new card must be there.
+    await page.getByText(title).first().waitFor({ timeout: 20000 }).catch(() => {});
+    const listed = await page.evaluate((t) => document.body.innerText.includes(t), title).catch(() => false);
+    record(N, 'the new service is listed on My Services', listed, { title });
+  } finally {
+    await context.close().catch(() => {});
+  }
+}
+
+async function featurePortfolio(browser) {
+  const N = 'portfolio';
+  clearScenario(N);
+  const email = `${PREFIX}.f001@${DOMAIN}`;
+  const account = await ensureAccount(email, 'freelancer', 'Aarav Mehta', {
+    title: 'Full Stack Developer',
+    skills: ['React', 'TypeScript', 'Web Development'],
+    categories: ['Development'],
+  });
+  const session = await sessionFor(email, true);
+  const { context, page } = await newPage(browser, session);
+  const title = `E2E Portfolio Case ${Date.now().toString(36)}`;
+  try {
+    await bootAuthed(page, '/dashboard/portfolio');
+    const add = page.getByRole('button', { name: /Add Project|Add Your First Project/i }).first();
+    await add.waitFor({ timeout: 20000 });
+    await add.click();
+    await page.getByPlaceholder('e.g. E-commerce Dashboard Redesign').fill(title);
+    await page
+      .getByPlaceholder(/Describe the project, your role/i)
+      .fill('Redesigned a marketplace checkout; owned the React implementation and Supabase data layer. Automated end-to-end portfolio check.');
+    await page.getByRole('button', { name: /Add to Portfolio/i }).click();
+    const created = await pollUntil(async () => {
+      const r = await adminRows(`/rest/v1/portfolio_items?select=id,title,user_id,description&user_id=eq.${account.id}&title=eq.${encodeURIComponent(title)}`);
+      return r[0] || null;
+    }, { timeout: 20000 });
+    record(N, 'adding a portfolio project through the form creates the row', !!created && created.user_id === account.id, created ? { id: created.id } : 'no row');
+    await page.getByText(title).first().waitFor({ timeout: 15000 }).catch(() => {});
+    const listed = await page.evaluate((t) => document.body.innerText.includes(t), title).catch(() => false);
+    record(N, 'the portfolio item is listed on the page immediately', listed, { title });
+  } finally {
+    await context.close().catch(() => {});
+  }
+}
+
+async function featureWithdrawal(browser) {
+  const N = 'withdrawal';
+  clearScenario(N);
+  const email = `${PREFIX}.f001@${DOMAIN}`;
+  const account = await ensureAccount(email, 'freelancer', 'Aarav Mehta', {
+    title: 'Full Stack Developer',
+    skills: ['React', 'TypeScript', 'Web Development'],
+    categories: ['Development'],
+  });
+  // A wallet balance is a fixture; every withdrawal assertion below is about a
+  // real guard (amount validation / KYC gate), never a fake payout success.
+  await setWallet(account.id, 5000);
+  // The withdrawal function rate-limits 10 calls/hour per user (every GET and
+  // POST counts), so a re-run of this scenario can trip its own limiter. Clear
+  // only THIS disposable test account's counter for the current window.
+  const windowStart = new Date(Math.floor(Date.now() / 3600000) * 3600000).toISOString();
+  await admin(`/rest/v1/rate_limits?identifier=eq.${account.id}&route=eq.withdrawal&window_start=eq.${encodeURIComponent(windowStart)}`, {
+    method: 'DELETE',
+    prefer: 'return=minimal',
+  }).catch(() => {});
+  const before = (await adminRows(`/rest/v1/withdrawals?select=id,amount,status&user_id=eq.${account.id}`)).length;
+  const session = await sessionFor(email, true);
+  const { context, page } = await newPage(browser, session);
+  try {
+    // 1) Payout method — a real insert through the form (reuse one on a re-run
+    // so the timed confirm step below has the whole call budget).
+    await bootAuthed(page, '/dashboard/wallet');
+    await page.getByRole('button', { name: /^Payout Methods$/ }).first().click();
+    let method = (await adminRows(`/rest/v1/payout_methods?select=id,type,upi_id,user_id&user_id=eq.${account.id}&type=eq.upi&limit=1`))[0] || null;
+    if (method) {
+      record(N, 'an existing UPI payout method is reused for the withdrawal', true, { id: method.id });
+    } else {
+      await page.getByRole('button', { name: /Add Method/i }).first().click();
+      const upi = `e2e${Date.now().toString(36)}@upi`;
+      await page.getByPlaceholder('username@upi').first().fill(upi);
+      await page.getByRole('button', { name: /Save Method/i }).click();
+      method = await pollUntil(async () => {
+        const r = await adminRows(`/rest/v1/payout_methods?select=id,type,upi_id,user_id&user_id=eq.${account.id}&upi_id=eq.${encodeURIComponent(upi)}`);
+        return r[0] || null;
+      }, { timeout: 20000 });
+      record(N, 'saving a UPI payout method creates the payout_methods row', !!method, method ? { id: method.id, type: method.type } : 'no row');
+    }
+
+    // 2) Withdraw form: an amount above the balance is refused, no row.
+    await page.getByRole('button', { name: /^Withdraw$/ }).first().click();
+    const amount = page.locator('input[type="number"]').first();
+    await amount.fill('999999');
+    if (method) {
+      const radio = page.locator('input[type="radio"]').first();
+      if (await radio.count()) await radio.check().catch(() => {});
+    }
+    await page.getByRole('button', { name: /Review Withdrawal/i }).click().catch(() => {});
+    const refused = await page.getByText(/Amount exceeds available balance/i).first().waitFor({ timeout: 8000 }).then(() => true).catch(() => false);
+    record(N, 'the withdraw form refuses an amount above the available balance', refused, { textFound: refused });
+
+    // 3) A valid amount reaches review. KYC is deliberately OFF in this Beta
+    // (featureFlags.KYC_REQUIRED_FOR_ACTIONS = false), so a real withdrawal row
+    // is written; what must hold is the server-side fee math, the funds hold,
+    // and — with no payout provider configured — that it never reports
+    // "completed" or silently disappears.
+    await amount.fill('100');
+    await page.getByRole('button', { name: /Review Withdrawal/i }).click();
+    const reviewed = await page.getByText(/Confirm Withdrawal/i).first().waitFor({ timeout: 10000 }).then(() => true).catch(() => false);
+    record(N, 'a valid amount reaches the review step', reviewed);
+    if (!reviewed) return;
+    const startIso = new Date().toISOString();
+    await page.getByRole('button', { name: /Confirm Withdrawal/i }).click();
+    // Scope to rows created by THIS submission — an earlier cancelled run must
+    // never satisfy the assertion.
+    const written = await pollUntil(async () => {
+      const r = await adminRows(`/rest/v1/withdrawals?select=id,amount,fee,net_amount,status,failure_reason,method,created_at&user_id=eq.${account.id}&created_at=gte.${encodeURIComponent(startIso)}&order=created_at.desc&limit=1`);
+      return r[0] || null;
+    }, { timeout: 60000 });
+    const pageErr = await page
+      .evaluate(() => {
+        const toast = Array.from(document.querySelectorAll('[data-sonner-toast], [role="status"], [role="alert"]'))
+          .map((n) => n.innerText)
+          .join(' | ');
+        const t = `${document.body.innerText} ${toast}`;
+        const m = t.match(/(Failed[^.\n]{0,160}|Amount exceeds[^.\n]{0,80}|Please select[^.\n]{0,80}|not configured[^.\n]{0,120}|error[^.\n]{0,80})/i);
+        return m ? m[0] : '';
+      })
+      .catch(() => '');
+    if (!written) {
+      record(N, 'confirming a withdrawal never silently no-ops', !!pageErr, { pageErr });
+      record(N, 'a rejected withdrawal moves no money', (await adminRows(`/rest/v1/wallets?select=balance,pending_balance&user_id=eq.${account.id}`))[0]?.balance === 5000, pageErr);
+      return;
+    }
+    record(N, 'confirming writes a withdrawal row with the 2% fee and net amount', Number(written.fee) === 2 && Number(written.net_amount) === 98, written);
+    record(N, 'no payout provider is configured here, so the row is not reported completed', written.status !== 'completed', { status: written.status, reason: written.failure_reason });
+    const w = (await adminRows(`/rest/v1/wallets?select=balance,pending_balance&user_id=eq.${account.id}`))[0];
+    record(N, 'the requested amount is held in pending_balance, not left in available', !!w && Number(w.pending_balance) >= 100 && Number(w.balance) <= 4900, w || null);
+
+    // 4) A held withdrawal must be recoverable by its owner: the owner-guarded
+    // cancel RPC returns the held funds.
+    if (written && ['pending', 'processing'].includes(String(written.status))) {
+      const cancelled = await rpc('cancel_withdrawal', { p_withdrawal_id: written.id, p_user_id: account.id }, session.access_token);
+      const after = (await adminRows(`/rest/v1/withdrawals?select=id,status&id=eq.${written.id}`))[0];
+      const w2 = (await adminRows(`/rest/v1/wallets?select=balance,pending_balance&user_id=eq.${account.id}`))[0];
+      record(N, 'cancelling the withdrawal restores the available balance', cancelled.status < 300 && after?.status === 'cancelled' && Number(w2.balance) === 5000 && Number(w2.pending_balance) === 0, { http: cancelled.status, after, wallet: w2 });
+    } else if (written) {
+      const w2 = (await adminRows(`/rest/v1/wallets?select=balance,pending_balance&user_id=eq.${account.id}`))[0];
+      record(N, 'a failed withdrawal already returned the funds by itself', Number(w2.balance) === 5000 && Number(w2.pending_balance) === 0, { status: written.status, wallet: w2 });
+    }
+  } finally {
+    await context.close().catch(() => {});
+  }
+}
+
+// Client raises a dispute on a funded contract through the real modal, then
+// both sides read it back. Shared by the fresh and the resumed fixture path.
+async function raiseDisputeUi(cPage, fPage, contractId) {
+  const N = 'dispute';
+  await bootAuthed(cPage, `/client/workspace/${contractId}`);
+  // The contract actions live on the Milestones & Escrow tab (Chat is default).
+  const escrowTab = cPage.getByRole('button', { name: /Milestones & Escrow/i }).first();
+  if (await escrowTab.waitFor({ state: 'visible', timeout: 20000 }).then(() => true).catch(() => false)) {
+    await escrowTab.click();
+    await cPage.waitForTimeout(900);
+  }
+  const btn = cPage.getByRole('button', { name: /Raise Dispute/i }).first();
+  const visible = await btn.waitFor({ state: 'visible', timeout: 25000 }).then(() => true).catch(() => false);
+  record(N, 'the funded contract offers Raise Dispute to the client', visible);
+  if (!visible) return;
+  await btn.click();
+  await cPage.getByRole('heading', { name: /Raise a Dispute/i }).waitFor({ timeout: 10000 }).catch(() => {});
+  const reasonSelect = cPage.locator('.fixed select').first();
+  await reasonSelect.selectOption('poor_quality').catch(() => {});
+  const reasonValue = await reasonSelect.inputValue().catch(() => '');
+  record(N, 'the dispute modal accepts the reason', reasonValue === 'poor_quality', { reasonValue });
+  await cPage.getByPlaceholder('Provide details about the issue...').fill('Automated end-to-end check of the dispute flow. Work does not meet the agreed scope.');
+  const submit = cPage.getByRole('button', { name: /Submit Dispute/i });
+  await submit.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+  await submit.click({ timeout: 15000 }).catch(() => {});
+  const dispute = await pollUntil(async () => {
+    const r = await adminRows(`/rest/v1/disputes?select=*&contract_id=eq.${contractId}`);
+    return r[0] || null;
+  }, { timeout: 20000 });
+  record(N, 'submitting the dispute modal writes a disputes row for the contract', !!dispute, dispute ? { id: dispute.id, status: dispute.status, reason: dispute.reason } : 'no row');
+  const contractAfter = (await adminRows(`/rest/v1/contracts?select=id,status&id=eq.${contractId}`))[0];
+  record(N, 'the contract moves to disputed and escrow stays frozen', contractAfter?.status === 'disputed', contractAfter || null);
+
+  // The freelancer reads the case on their disputes page; the client sees the
+  // contract itself flagged, which is where a client's dispute state lives.
+  await bootAuthed(fPage, '/dashboard/disputes');
+  const ff = await pageFacts(fPage);
+  record(N, 'the freelancer sees the open dispute on their disputes page', ff.session && ff.mainLen > 120 && /dispute|poor quality|in review|open/i.test(ff.body), { h1: ff.h1, len: ff.mainLen });
+  await bootAuthed(cPage, `/client/workspace/${contractId}`);
+  const cf = await pageFacts(cPage);
+  record(N, 'the client contract shows the dispute state after raising it', cf.mainLen > 200 && /dispute/i.test(cf.body), { url: cf.url, h1: cf.h1 });
+}
+
+async function featureDispute(browser) {
+  const N = 'dispute';
+  clearScenario(N);
+  const client = await ensureAccount(`${PREFIX}.c001@${DOMAIN}`, 'client', 'Nova Retail Studio');
+  const freelancer = await ensureAccount(`${PREFIX}.f001@${DOMAIN}`, 'freelancer', 'Aarav Mehta', {
+    title: 'Full Stack Developer',
+    skills: ['React', 'TypeScript', 'Web Development'],
+    categories: ['Development'],
+  });
+  await setWallet(client.id, 100000);
+  const cSession = await sessionFor(client.email, true);
+  const fSession = await sessionFor(freelancer.email, true);
+
+  // Dedicated contract so the completed market contract is never disturbed.
+  // Reuse the active one from an earlier call instead of stacking fixtures.
+  STATE.dispute = STATE.dispute || {};
+  const savedId = STATE.dispute.contractId;
+  if (savedId) {
+    const saved = (await adminRows(`/rest/v1/contracts?select=id,status,escrow_funded&id=eq.${savedId}`))[0];
+    if (saved && saved.escrow_funded && saved.status === 'active') {
+      record(N, 'an active dispute fixture contract is reused', true, saved);
+      const open = await newPage(browser, await sessionFor(client.email, true));
+      const openF = await newPage(browser, await sessionFor(freelancer.email, true));
+      try {
+        await raiseDisputeUi(open.page, openF.page, savedId);
+      } finally {
+        await Promise.all([open.context.close().catch(() => {}), openF.context.close().catch(() => {})]);
+      }
+      return;
+    }
+  }
+  const title = `E2E Dispute Contract ${Date.now().toString(36)}`;
+  const project = await admin('/rest/v1/projects', {
+    method: 'POST',
+    prefer: 'return=representation',
+    body: {
+      client_id: client.id,
+      title,
+      description: 'Disposable contract used to prove the dispute flow end to end.',
+      budget_min: 5000,
+      budget_max: 5000,
+      category: 'Web Development',
+      status: 'open',
+    },
+  });
+  const projectId = project.json?.[0]?.id;
+  record(N, 'dispute fixture project created', !!projectId, projectId || project.json);
+  if (!projectId) return;
+  const prop = await admin('/rest/v1/proposals', {
+    method: 'POST',
+    prefer: 'return=representation',
+    body: { project_id: projectId, freelancer_id: freelancer.id, message: 'Ready to start on this dispute-flow fixture.', proposed_rate: 5000, estimated_duration: 7 },
+  });
+  const proposalId = prop.json?.[0]?.id;
+  record(N, 'dispute fixture proposal created', !!proposalId, proposalId || prop.json);
+  const made = await rpc(
+    'create_contract_with_escrow',
+    { p_project_id: projectId, p_freelancer_id: freelancer.id, p_proposal_id: proposalId, p_amount: 5000, p_client_id: client.id },
+    cSession.access_token,
+  );
+  const contractId = typeof made.json === 'string' ? made.json : made.json?.contract_id || made.json?.id;
+  record(N, 'dispute fixture contract created', !!contractId, contractId || made.json);
+  if (!contractId) return;
+  await rpc('fund_escrow_from_wallet', { p_contract_id: contractId, p_milestone_indices: null }, cSession.access_token);
+  await rpc('mark_freelancer_started', { p_contract_id: contractId }, fSession.access_token);
+  const funded = (await adminRows(`/rest/v1/contracts?select=id,status,escrow_funded&id=eq.${contractId}`))[0];
+  record(N, 'escrow is funded before a dispute can be raised', !!funded?.escrow_funded, funded || null);
+
+  STATE.dispute = { contractId };
+  saveState(STATE);
+  const c = await newPage(browser, cSession);
+  const f = await newPage(browser, fSession);
+  try {
+    await raiseDisputeUi(c.page, f.page, contractId);
+  } finally {
+    await Promise.all([c.context.close().catch(() => {}), f.context.close().catch(() => {})]);
+  }
+}
+
+async function adminSurfaces(browser) {
+  const N = 'admin';
+  clearScenario(N);
+  const email = `e2e.admin@${DOMAIN}`;
+  const users = await listAuthUsers();
+  let adminUser = users.find((u) => (u.email || '').toLowerCase() === email);
+  if (!adminUser) {
+    const created = await admin('/auth/v1/admin/users', {
+      method: 'POST',
+      body: { email, password: PW, email_confirm: true, user_metadata: { name: 'E2E Admin', role: 'client' } },
+    });
+    adminUser = created.json?.id ? { id: created.json.id, email } : null;
+    if (adminUser) {
+      await adminRpc('create_user_profile', { p_id: adminUser.id, p_email: email, p_name: 'E2E Admin', p_role: 'client', p_referral_code: code() });
+    }
+  } else {
+    await admin(`/auth/v1/admin/users/${adminUser.id}`, { method: 'PUT', body: { password: PW, email_confirm: true } });
+  }
+  record(N, 'an admin test account exists in auth', !!adminUser, adminUser ? adminUser.id : 'missing');
+  if (!adminUser) return;
+  // Grant the server-side admin flag exactly where AdminAuthGuard reads it.
+  await admin(`/rest/v1/profiles?id=eq.${adminUser.id}`, { method: 'PATCH', prefer: 'return=minimal', body: { role: 'admin' } });
+  const priv = (await adminRows(`/rest/v1/profiles_private?select=id,email,is_admin&id=eq.${adminUser.id}`))[0];
+  if (!priv) {
+    await admin('/rest/v1/profiles_private', { method: 'POST', prefer: 'return=minimal', body: { id: adminUser.id, email, is_admin: true } });
+  } else if (priv.is_admin !== true) {
+    await admin(`/rest/v1/profiles_private?id=eq.${adminUser.id}`, { method: 'PATCH', prefer: 'return=minimal', body: { is_admin: true } });
+  }
+  const priv2 = (await adminRows(`/rest/v1/profiles_private?select=id,email,is_admin&id=eq.${adminUser.id}`))[0];
+  record(N, 'the account carries is_admin in profiles_private (server-side flag)', priv2?.is_admin === true, priv2 || null);
+
+  const session = await sessionFor(email, true);
+  const a = await newPage(browser, session);
+  // A normal client must NOT get into /admin.
+  const client = await ensureAccount(`${PREFIX}.c001@${DOMAIN}`, 'client', 'Nova Retail Studio');
+  const cSession = await sessionFor(client.email, true);
+  const c = await newPage(browser, cSession);
+  try {
+    await boot(a.page, '/admin');
+    const dash = await pageFacts(a.page);
+    const authed = dash.mainLen > 200 && !/your admin email/i.test(dash.body);
+    record(N, 'the admin account loads the admin dashboard', authed, { url: dash.url, h1: dash.h1, len: dash.mainLen });
+    if (!authed) return;
+
+    let userPage = null;
+    for (const [route, name] of [
+      ['/admin/users', 'users'],
+      ['/admin/contracts', 'contracts'],
+      ['/admin/withdrawals', 'withdrawals'],
+      ['/admin/disputes', 'disputes'],
+      ['/admin/data-isolation', 'data isolation'],
+    ]) {
+      await boot(a.page, route);
+      if (route === '/admin/users') {
+        // The table streams in after the shell — wait for real account rows.
+        await a.page.waitForFunction(() => document.body.innerText.includes('@'), { timeout: 20000 }).catch(() => {});
+      }
+      const f = await pageFacts(a.page);
+      if (route === '/admin/users') userPage = f;
+      record(N, `admin ${name} page renders with real data`, f.mainLen > 250 && !/Authenticating\.\.\./.test(f.body), { url: f.url, h1: f.h1, len: f.mainLen });
+    }
+    record(N, 'the admin users page shows the live account list', !!userPage && /@growlancer-test\.com|growlancer\.com/i.test(userPage.body), { len: userPage?.mainLen ?? 0 });
+
+    await boot(c.page, '/admin');
+    const gotLogin = await c.page.getByPlaceholder(/your admin email/i).waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
+    const cf = await pageFacts(c.page);
+    record(N, 'a normal client is stopped at the admin login screen', gotLogin && /admin/i.test(cf.body), { gotLogin, url: cf.url, h1: cf.h1, len: cf.mainLen });
+  } finally {
+    await Promise.all([a.context.close().catch(() => {}), c.context.close().catch(() => {})]);
+  }
+}
+
+async function roleGuards(browser) {
+  const N = 'roleguard';
+  clearScenario(N);
+  const client = await ensureAccount(`${PREFIX}.c001@${DOMAIN}`, 'client', 'Nova Retail Studio');
+  const freelancer = await ensureAccount(`${PREFIX}.f001@${DOMAIN}`, 'freelancer', 'Aarav Mehta', {
+    title: 'Full Stack Developer',
+    skills: ['React', 'TypeScript', 'Web Development'],
+    categories: ['Development'],
+  });
+  const c = await newPage(browser, await sessionFor(client.email, true));
+  const f = await newPage(browser, await sessionFor(freelancer.email, true));
+  const anon = await browser.newContext({ viewport: { width: 1400, height: 950 }, locale: 'en-IN' });
+  const p = await anon.newPage();
+  try {
+    // A client in a freelancer URL is sent to the client dashboard.
+    await bootAuthed(c.page, '/dashboard/feed');
+    const cf = await pageFacts(c.page);
+    record(N, 'a client opening a freelancer route lands in the client area', cf.url.startsWith('/client'), { url: cf.url, h1: cf.h1 });
+    // A freelancer in a client URL is sent to the freelancer dashboard.
+    await bootAuthed(f.page, '/client/settings');
+    const ff = await pageFacts(f.page);
+    record(N, 'a freelancer opening a client route lands in the freelancer area', ff.url.startsWith('/dashboard'), { url: ff.url, h1: ff.h1 });
+    // Signed-out visitors never see a protected page.
+    await boot(p, '/dashboard/wallet');
+    const pf = await pageFacts(p);
+    record(N, 'a signed-out visitor is redirected away from the wallet', !pf.url.startsWith('/dashboard'), { url: pf.url, h1: pf.h1 });
+    await boot(p, '/admin/users');
+    const gotLogin = await p.getByPlaceholder(/your admin email/i).waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
+    const af = await pageFacts(p);
+    record(N, 'a signed-out visitor gets the admin login, never admin data', gotLogin && !/User Management/i.test(af.body), { gotLogin, url: af.url, h1: af.h1 });
+  } finally {
+    await Promise.all([c.context.close().catch(() => {}), f.context.close().catch(() => {}), anon.close().catch(() => {})]);
+  }
+}
+
 module.exports = {
   market,
   surfaces,
@@ -1216,6 +1685,13 @@ module.exports = {
   teamUi,
   referral,
   extras,
+  featureSettings,
+  featureService,
+  featurePortfolio,
+  featureWithdrawal,
+  featureDispute,
+  adminSurfaces,
+  roleGuards,
   cleanup,
   STATE,
   BASE,
