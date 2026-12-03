@@ -47,6 +47,11 @@ tests/e2e-artifacts/
 .env.e2e
 screenshots/
 
+# Exception: the investor pitch pack ships curated product screenshots on purpose
+# (product UI only — no session logs, no tokens, no JWTs).
+!investor-pitch-deck/screenshots/
+!investor-pitch-deck/screenshots/*.png
+
 # Packaged release archives (built artefacts, not source) — never commit.
 release/
 
