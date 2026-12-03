@@ -1023,7 +1023,7 @@ export function ProfessionalProfilePage() {
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Professional Info</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">Base Rate ({currencySymbol()})</label>
+                        <label className="block text-sm font-medium text-slate-700 mb-2">Starting Budget per Project ({currencySymbol()})</label>
                         <div className="relative">
                           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">{currencySymbol()}</span>
                           <input
@@ -1040,9 +1040,9 @@ export function ProfessionalProfilePage() {
                               const parsed = raw === '' ? 0 : parseFloat(raw);
                               setFormData({ ...formData, hourly_rate: Number.isFinite(parsed) && parsed >= 0 ? parsed : 0 });
                             }}
-                            className="w-full pl-8 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="50" />
+                            className="w-full pl-8 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="15000" />
                         </div>
-                        <p className="text-xs text-slate-400 mt-1.5">Your standard rate — the starting point clients see on your profile</p>
+                        <p className="text-xs text-slate-400 mt-1.5">One fixed price per project — the "from" price clients see on your profile. Growlanzo has no hourly billing.</p>
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">Years of Experience</label>
@@ -1175,7 +1175,7 @@ export function ProfessionalProfilePage() {
                       <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-slate-500">Professional Info</h3>
                       <div className="space-y-1.5">
                         <div><span className="text-xs text-slate-400">Title</span><p className="font-medium">{formData.title || 'Not set'}</p></div>
-                        <div><span className="text-xs text-slate-400">Base Rate</span><p className="font-medium">{formData.hourly_rate ? formatCurrency(Number(formData.hourly_rate)) : 'Not set'}</p></div>
+                        <div><span className="text-xs text-slate-400">Starting Budget</span><p className="font-medium">{formData.hourly_rate ? `${formatCurrency(Number(formData.hourly_rate))} / project` : 'Not set'}</p></div>
                         <div><span className="text-xs text-slate-400">Experience</span><p className="font-medium">{formData.experience ? `${formData.experience} years` : 'Not set'}</p></div>
                         <div><span className="text-xs text-slate-400">Location</span><p className="font-medium">{formData.location || 'Not set'}</p></div>
                         <div><span className="text-xs text-slate-400">Portfolio</span><p className="font-medium">{formData.portfolio_url ? <a href={formData.portfolio_url} target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:underline">{formData.portfolio_url}</a> : 'Not set'}</p></div>

@@ -68,7 +68,7 @@ export function freelancerProfileCompletion(input: FreelancerCompletionInput): P
     { label: 'Full name', done: hasText(input.name) },
     { label: 'Professional title', done: hasText(input.title) },
     { label: 'Bio', done: hasText(input.bio) },
-    { label: 'Base rate', done: hasNumber(input.hourly_rate) },
+    { label: 'Starting budget', done: hasNumber(input.hourly_rate) },
     { label: 'Skills', done: hasList(input.skills) },
     { label: 'Languages', done: hasList(input.languages) },
     { label: 'Location', done: hasText(input.location) },

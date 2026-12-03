@@ -427,8 +427,8 @@ export function ClientMatchesPage() {
                   <IndianRupee className="w-4 h-4" />
                   {match.freelancer.hourly_rate > 0 ? (
                     <span>
-                      {formatCurrency(match.freelancer.hourly_rate)}
-                      <span className="text-xs text-slate-400">/hr</span>
+                      From {formatCurrency(match.freelancer.hourly_rate)}
+                      <span className="text-xs text-slate-400"> / project</span>
                     </span>
                   ) : (match.freelancer.starting_rate || 0) > 0 ? (
                     <span title="Starting price from this freelancer's published services">

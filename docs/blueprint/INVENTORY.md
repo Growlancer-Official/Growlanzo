@@ -4,13 +4,13 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **788 files** across 12 groups.
+Total tracked structure: **789 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
 | Pages | 98 |
 | Layouts | 4 |
-| Components | 54 |
+| Components | 55 |
 | Context & hooks | 10 |
 | Client libraries & services | 73 |
 | Edge functions | 35 |
@@ -133,7 +133,7 @@ The four shells: public, freelancer dashboard, client dashboard, admin console.
 - `src/layouts/DashboardLayout.tsx`
 - `src/layouts/MainLayout.tsx`
 
-## Components (54)
+## Components (55)
 
 Shared UI. Feature-specific components live next to their page instead.
 
@@ -160,6 +160,7 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/GrowCoinBadge.tsx`
 - `src/components/GrowCoinIcon.tsx`
 - `src/components/ImageUpload.tsx`
+- `src/components/IndiaValueSection.tsx`
 - `src/components/IndustrySelect.tsx`
 - `src/components/InfoTip.tsx`
 - `src/components/LayoutSkeleton.tsx`

@@ -462,3 +462,23 @@
 - **Role guards (4/4):** client → `/dashboard/feed` lands on `/client`; freelancer → `/client/settings` lands on `/dashboard`; signed-out `/dashboard/wallet` goes home; signed-out `/admin/users` gets only the admin login.
 - **Harness fixes, not product bugs:** proposal fixtures had to follow the live schema (`proposed_rate`, `message`, integer `estimated_duration`, and `p_proposal_id` must exist or PostgREST drops the argument); the dispute actions live behind the escrow tab; admin page assertions must wait for the streamed table; `setWallet` now also resets `pending_balance` so a re-run starts from a clean ledger.
 - **Not covered here:** a live payout (provider URL unconfigured — the row stays `pending` and is cancelled/refunded by the harness), the KYC screen itself (flag off), and a real 1920×1080 screenshot re-shoot (still pending the owner's call).
+
+### (60) 2026-12-03 · Fixed-budget model copy + India-first value section
+
+- **Product language now matches the money model.** The freelancer profile field
+  is "Starting Budget per Project" (still stored in the legacy `hourly_rate`
+  column so every existing matching/release RPC keeps working — no schema or
+  money change). Search filters/sort, profile view, public profile, client
+  search, matches, proposals and team suggestions all read "From ₹X / project"
+  and no longer say "/hr". Time tracking is no longer advertised.
+- **New `IndiaValueSection`** on the homepage: freelancer and client value
+  cards plus a global-platform-vs-Growlanzo comparison (USD conversion, hourly
+  bidding, foreign payouts vs INR end to end, flat 5% withheld from payout, ₹0
+  to post, bank/UPI). Only product facts — no invented competitor statistics.
+- **Live deck seed/capture harnesses** (`scripts/e2e/pitch-deck-seed.*`,
+  `pitch-deck-capture.cjs`) create distinct presentation accounts and drive the
+  real proposal → escrow → release RPCs so each deck section shows different
+  numbers.
+- **Gates:** typecheck 0, lint 0 errors (1 pre-existing warning), build 0,
+  `npm test` 1008/1010 with the one new failure (dark-surface token) fixed and
+  re-run green, docs map regenerated.

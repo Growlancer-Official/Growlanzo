@@ -420,7 +420,7 @@ export function ClientFreelancerSearchPage() {
               )}
               <div className="flex items-center justify-between pt-3 border-t border-slate-100">
                 <span className="flex items-center gap-1 text-xs text-slate-500">{f.location && <><MapPin className="w-4 h-4" />{f.location}</>}</span>
-                {f.hourly_rate && <span className="text-xl font-bold text-emerald-600">{formatCurrency(Number(f.hourly_rate))}</span>}
+                {f.hourly_rate && <span className="text-sm text-slate-500">From <span className="text-xl font-bold text-emerald-600">{formatCurrency(Number(f.hourly_rate))}</span> / project</span>}
               </div>
               <div className="flex items-center gap-3 mt-4">
                 <button

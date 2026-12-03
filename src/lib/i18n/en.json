@@ -159,7 +159,7 @@
     "available": "Available",
     "busy": "Busy",
     "unavailable": "Unavailable",
-    "hourlyRate": "Base Rate",
+    "hourlyRate": "Starting Budget",
     "fixedRate": "Fixed Rate",
     "serviceTitle": "Service Title",
     "serviceDescription": "Service Description",

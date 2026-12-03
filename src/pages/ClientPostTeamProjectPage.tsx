@@ -501,7 +501,7 @@ export function ClientPostTeamProjectPage() {
                           </div>
                         </div>
                         {s.hourly_rate > 0 && (
-                          <span className="text-xs font-medium text-slate-600 shrink-0">{formatCurrency(s.hourly_rate)}/hr</span>
+                          <span className="text-xs font-medium text-slate-600 shrink-0">From {formatCurrency(s.hourly_rate)} / project</span>
                         )}
                       </div>
                     ))}

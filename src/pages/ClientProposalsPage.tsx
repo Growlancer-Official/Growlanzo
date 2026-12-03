@@ -401,12 +401,13 @@ export function ClientProposalsPage() {
                       <div className="flex items-center gap-1">
                         <IndianRupee className="w-4 h-4" />
                         <span>
-                          {formatCurrency((() => {
+                          From {formatCurrency((() => {
                             const fp = Array.isArray(proposal.freelancer?.freelancer_profiles) 
                               ? proposal.freelancer.freelancer_profiles[0] 
                               : proposal.freelancer?.freelancer_profiles;
                             return fp?.hourly_rate || 0;
                           })())}
+                          <span className="text-xs text-slate-400"> / project</span>
                         </span>
                       </div>
                     </div>

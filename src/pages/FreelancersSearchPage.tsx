@@ -284,7 +284,7 @@ export function FreelancersSearchPage() {
 
               {/* Min Rate */}
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Min Base Rate ({currencySymbol()})</label>
+                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Min Starting Budget ({currencySymbol()})</label>
                 <input
                   type="number"
                   value={minRate}
@@ -296,7 +296,7 @@ export function FreelancersSearchPage() {
 
               {/* Max Rate */}
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Max Base Rate ({currencySymbol()})</label>
+                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Max Starting Budget ({currencySymbol()})</label>
                 <input
                   type="number"
                   value={maxRate}
@@ -381,8 +381,8 @@ export function FreelancersSearchPage() {
               className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               <option value="rating">Sort by Rating</option>
-              <option value="rate_low">Base Rate: Low to High</option>
-              <option value="rate_high">Base Rate: High to Low</option>
+              <option value="rate_low">Starting Budget: Low to High</option>
+              <option value="rate_high">Starting Budget: High to Low</option>
               <option value="newest">Newest</option>
             </select>
           </div>
@@ -486,8 +486,8 @@ export function FreelancersSearchPage() {
                       )}
                     </div>
                     {freelancer.hourly_rate && (
-                      <span className="text-lg font-bold text-emerald-600">
-                        {formatCurrency(Number(freelancer.hourly_rate))}
+                      <span className="text-sm text-slate-500">
+                        From <span className="text-lg font-bold text-emerald-600">{formatCurrency(Number(freelancer.hourly_rate))}</span> / project
                       </span>
                     )}
                   </div>
