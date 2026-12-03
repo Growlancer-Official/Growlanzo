@@ -62,15 +62,18 @@ async function withPage(browser, email, fn) {
 }
 
 async function publicShots(browser, deck) {
-  J = deck;
+  J = Object.assign({ BASE: deck.BASE }, deck._internals);
   const context = await browser.newContext({ viewport: VIEWPORT, locale: 'en-IN' });
   const page = await context.newPage();
   const out = [];
   try {
     await visit(page, '/', { auth: false });
     out.push(await shot(page, 1, 'homepage'));
-    await page.locator('#why-growlanzo').scrollIntoViewIfNeeded().catch(() => {});
-    await page.waitForTimeout(700);
+    await page.evaluate(() => {
+      const el = document.getElementById('why-growlanzo');
+      if (el) window.scrollTo(0, el.offsetTop - 84);
+    });
+    await page.waitForTimeout(800);
     out.push(await shot(page, 2, 'india-value'));
     await visit(page, '/freelancers', { auth: false });
     out.push(await shot(page, 3, 'browse-freelancers'));
@@ -83,7 +86,7 @@ async function publicShots(browser, deck) {
 }
 
 async function clientShots(browser, deck) {
-  J = deck;
+  J = Object.assign({ BASE: deck.BASE }, deck._internals);
   const st = state();
   const checkoutId = st.projects.find((p) => p.key === 'checkout')?.projectId;
   const checkoutTitle = st.projects.find((p) => p.key === 'checkout')?.title;
@@ -117,7 +120,7 @@ async function clientShots(browser, deck) {
 }
 
 async function freelancerShots(browser, deck) {
-  J = deck;
+  J = Object.assign({ BASE: deck.BASE }, deck._internals);
   const st = state();
   const released = st.projects.find((p) => p.key === 'checkout');
   return withPage(browser, F1, async (page) => {
@@ -145,7 +148,7 @@ async function freelancerShots(browser, deck) {
 }
 
 async function secondClientShots(browser, deck) {
-  J = deck;
+  J = Object.assign({ BASE: deck.BASE }, deck._internals);
   return withPage(browser, C2, async (page) => {
     const out = [];
     await visit(page, '/client/matches');
@@ -155,7 +158,7 @@ async function secondClientShots(browser, deck) {
 }
 
 async function freelancerTwoShots(browser, deck) {
-  J = deck;
+  J = Object.assign({ BASE: deck.BASE }, deck._internals);
   return withPage(browser, F2, async (page) => {
     const out = [];
     await visit(page, '/dashboard');

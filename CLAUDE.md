@@ -482,3 +482,12 @@
 - **Gates:** typecheck 0, lint 0 errors (1 pre-existing warning), build 0,
   `npm test` 1008/1010 with the one new failure (dark-surface token) fixed and
   re-run green, docs map regenerated.
+
+**Deck v2 (live, 2026-12-03):** `investor-pitch-deck/screenshots-v2/` — 22 fresh
+1600×900 captures of production, seeded by `scripts/e2e/pitch-deck-seed.cjs`
+(`deck.*@growlanzo.test`, real proposal → escrow → release RPCs). Verified DB
+side: ₹58,000 escrow released → freelancer ₹55,100 + `platform_revenue` ₹2,900;
+₹18,000 second contract funded and active; AI match scores 98/74/63/57 with
+different starting budgets (₹18k/₹15k/₹12k/₹22k). The first profile patch was
+rejected by the trust-column trigger (rating/reputation/verification), which is
+correct behaviour — the seed no longer writes those.

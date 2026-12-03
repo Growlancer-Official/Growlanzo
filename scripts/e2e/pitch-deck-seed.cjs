@@ -175,14 +175,13 @@ async function seed(J) {
         categories: ['Web Development'],
         experience: f.exp,
         hourly_rate: f.budget,
-        rating: f.rating,
-        total_reviews: f.reviews,
+        // rating / total_reviews / reputation_score / verification_status are
+        // server-owned trust columns (a trigger refuses self-modification even
+        // for the service role) — never seeded here.
         completion_rate: 92 + (f.reviews % 7),
-        reputation_score: 88 + (f.reviews % 11),
         availability: true,
         location: f.location,
         languages: ['English', 'Hindi'],
-        verification_status: 'verified',
         updated_at: new Date().toISOString(),
       },
     });
@@ -253,6 +252,13 @@ async function seed(J) {
     let contractId = null;
     let contractAmount = null;
     if (p.flow !== 'proposals' && chosen) {
+      const already = await I.adminRows(`/rest/v1/contracts?select=id&project_id=eq.${projectId}&limit=1`);
+      if (already.length) {
+        contractId = already[0].id;
+        contractAmount = Number(chosen.proposed_rate);
+        out.projects.push({ key: p.key, projectId, title: p.title, budget: p.budget, contractId, contractAmount, flow: p.flow, proposals: proposals.length, matchScores: [], matchesFor: 0, reused: true });
+        continue;
+      }
       // The server takes the authoritative amount from the proposal (a client
       // cannot send its own price), so the contract amount is the accepted bid.
       const contract = await rpc(sessions[p.client].access_token, 'create_contract_with_escrow', {
