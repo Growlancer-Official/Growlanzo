@@ -73,7 +73,9 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
       }
     };
 
-    const checkAdminStatus = async (userId?: string) => {
+    let refreshStarted = false;
+
+    const checkAdminStatus = async (userId?: string, attempt = 0): Promise<void> => {
       try {
         if (!userId) {
           const authResult = await supabase.auth.getSession();
@@ -145,20 +147,52 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
           if (!cancelled) { setAuthorized(false); setChecking(false); }
         }
       } catch {
-        // A network/RLS hiccup must not sign an admin out of the console; only
-        // an explicit "not admin" answer does that (handled above).
-        if (!cancelled && !hasStoredAuthToken()) { setAuthorized(false); setChecking(false); clearAdminSession(); }
+        // A transient network/RLS failure must not hang the console on
+        // "Authenticating...": retry twice, then fall back to the login form.
+        if (cancelled) return;
+        if (attempt < 2 && hasStoredAuthToken()) {
+          window.setTimeout(() => { if (!cancelled) void checkAdminStatus(userId, attempt + 1); }, 1200);
+          return;
+        }
+        setAuthorized(false);
+        setChecking(false);
+        clearAdminSession();
       }
+    };
+
+    // Hard reloads can hand back a stored token before the session is usable.
+    // Refresh it once instead of waiting forever for an event that already fired.
+    const resolveStoredSession = async (): Promise<void> => {
+      if (refreshStarted) return;
+      refreshStarted = true;
+      try {
+        const { data } = await supabase.auth.refreshSession();
+        if (cancelled) return;
+        if (data.session?.user) {
+          await checkAdminStatus(data.session.user.id);
+          return;
+        }
+      } catch {
+        // fall through to the signed-out state
+      }
+      if (cancelled) return;
+      setAuthorized(false);
+      setChecking(false);
+      clearAdminSession();
     };
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
         if (session?.user) {
           void checkAdminStatus(session.user.id);
-        } else if (event === 'INITIAL_SESSION' && !hasStoredAuthToken() && !cancelled) {
-          setAuthorized(false);
-          setChecking(false);
-          clearAdminSession();
+        } else if (event === 'INITIAL_SESSION' && !cancelled) {
+          if (hasStoredAuthToken()) {
+            void resolveStoredSession();
+          } else {
+            setAuthorized(false);
+            setChecking(false);
+            clearAdminSession();
+          }
         }
       } else if (event === 'SIGNED_OUT') {
         if (!cancelled) { setAuthorized(false); setChecking(false); clearAdminSession(); }
@@ -172,7 +206,9 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
       if (cancelled) return;
       if (data.session?.user) {
         await checkAdminStatus(data.session.user.id);
-      } else if (!hasStoredAuthToken()) {
+      } else if (hasStoredAuthToken()) {
+        await resolveStoredSession();
+      } else {
         setAuthorized(false);
         setChecking(false);
         clearAdminSession();
