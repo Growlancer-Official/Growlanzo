@@ -544,3 +544,29 @@ correct behaviour — the seed no longer writes those.
   filename said `growlancer-invoices`. Both now use Growlanzo.
 - **Gates:** typecheck 0, lint 0 errors (1 pre-existing warning), build 0,
   docs map refreshed. Deployed: frontend Vercel + Supabase functions from `main`.
+
+### (63) 2026-12-04 · Live reviews test, both directions + platform reviews (real-time verified)
+
+- **Contract reviews submitted through the real UI** on completed contract
+  `8ffe8123` (deck accounts): client 5★ → freelancer, freelancer 5★ → client.
+  DB confirms two `reviews` rows with the correct reviewer/reviewee and the
+  reputation trigger updated `freelancer_profiles.rating` to 5.00 with
+  `total_reviews = 1`, `reputation_score = 40.00` (5★ × 8; other score inputs
+  are still zero), and `profiles.rating` for the client to 5.00 / 1.
+- **Platform reviews published from both roles** on the homepage form; the
+  server-derived `role` came back `client` / `freelancer`, `status = published`,
+  one row per user (`platform_reviews_one_per_user`). A signed-out homepage
+  tab opened **before** submission showed both reviews and "5.0 / 5 from 1
+  published review" **without a reload** — the `postgres_changes` subscription
+  on `platform_reviews` works live.
+- **Fixed two rendering bugs the test exposed:**
+  - `ClientReviewsPage` read `overall_rating` / `review_text`, but the table
+    stores `rating` / `comment` — every received review rendered 0 stars with a
+    hidden comment and blank sub-ratings.
+  - `PublicFreelancerProfilePage` read only `review_text`, so the review body
+    never appeared (stars were already fixed earlier); now reads `comment` with
+    a legacy fallback, and both pages only print sub-ratings that exist instead
+    of `Quality: /5`.
+  - Profile header also pluralised "(1 reviews)" → "(1 review)".
+- Files: `src/pages/ClientReviewsPage.tsx`, `src/pages/PublicFreelancerProfilePage.tsx`.
+  Gates: typecheck 0, lint 0 errors (1 pre-existing warning), build 0.

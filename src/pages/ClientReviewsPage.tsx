@@ -14,8 +14,11 @@ interface ReviewData {
   quality_rating: number;
   timeliness_rating: number;
   professionalism_rating: number;
-  overall_rating: number;
-  review_text: string | null;
+  // The reviews table stores the overall score in `rating` and the written
+  // review in `comment`; reading `overall_rating` / `review_text` rendered an
+  // empty star row and hid every comment.
+  rating: number;
+  comment: string | null;
   created_at: string;
 }
 
@@ -127,8 +130,11 @@ export function ClientReviewsPage() {
             { label: 'Timeliness', key: 'timeliness_rating' },
             { label: 'Professionalism', key: 'professionalism_rating' },
           ].map((dim) => {
-            const avg = reviews.length > 0
-              ? reviews.reduce((sum, r) => sum + ((r as any)[dim.key] || 0), 0) / reviews.length
+            const scores = reviews
+              .map((r) => (r as any)[dim.key])
+              .filter((v): v is number => typeof v === 'number' && v > 0);
+            const avg = scores.length > 0
+              ? scores.reduce((sum, v) => sum + v, 0) / scores.length
               : 0;
             return (
               <div key={dim.key} className="text-center">
@@ -169,18 +175,22 @@ export function ClientReviewsPage() {
                         {review.reviewer?.name || 'Freelancer'}
                         {review.reviewer?.is_pro && <ProBadge size="xs" />}
                       </p>
-                      <RatingStars rating={review.overall_rating} />
+                      <RatingStars rating={review.rating ?? 0} />
                     </div>
                     <span className="text-xs text-slate-400">{new Date(review.created_at).toLocaleDateString()}</span>
                   </div>
-                  {review.review_text && (
-                    <p className="text-sm text-slate-600 mb-3">{review.review_text}</p>
+                  {review.comment && (
+                    <p className="text-sm text-slate-600 mb-3">{review.comment}</p>
                   )}
-                  <div className="flex items-center gap-3 text-xs text-slate-400">
-                    <span>Quality: {review.quality_rating}/5</span>
-                    <span>Communication: {review.communication_rating}/5</span>
-                    <span>Timeliness: {review.timeliness_rating}/5</span>
-                    <span>Professionalism: {review.professionalism_rating}/5</span>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+                    {[
+                      { label: 'Quality', value: review.quality_rating },
+                      { label: 'Communication', value: review.communication_rating },
+                      { label: 'Timeliness', value: review.timeliness_rating },
+                      { label: 'Professionalism', value: review.professionalism_rating },
+                    ].filter((d) => d.value > 0).map((d) => (
+                      <span key={d.label}>{d.label}: {d.value}/5</span>
+                    ))}
                   </div>
                   <button onClick={() => { setReplyModal(review.id); setReplyText(''); }} className="mt-3 text-xs text-emerald-600 font-medium hover:text-emerald-700 flex items-center gap-1">
                     <MessageSquare className="w-4 h-4" /> Reply

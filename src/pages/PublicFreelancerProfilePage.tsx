@@ -78,7 +78,10 @@ interface ReviewData {
   quality_rating: number;
   timeliness_rating: number;
   professionalism_rating: number;
-  review_text: string | null;
+  // Written review lives in `comment`; `review_text` is legacy and no longer
+  // selected, but kept optional so older cached payloads still render.
+  comment?: string | null;
+  review_text?: string | null;
   created_at: string;
 }
 
@@ -558,7 +561,7 @@ export function PublicFreelancerProfilePage() {
                 <div className="flex items-center justify-center sm:justify-start gap-3 mt-3">
                   <RatingStars rating={averageRating} />
                   <span className="text-white/90 font-medium">{formatRating(averageRating)}</span>
-                  <span className="text-white/60">({totalReviews} reviews)</span>
+                  <span className="text-white/60">({totalReviews} review{totalReviews === 1 ? '' : 's'})</span>
                   <InfoTip
                     text="Ratings come only from completed contracts — clients rate quality, communication, timeliness and professionalism. New reviews appear here in real time."
                     title="Ratings & Reviews"
@@ -788,14 +791,18 @@ export function PublicFreelancerProfilePage() {
                           </span>
                         </div>
                         <RatingStars rating={review.rating ?? review.overall_rating ?? 0} size="sm" />
-                        {review.review_text && (
-                          <p className="text-sm text-slate-600 mt-2">{review.review_text}</p>
+                        {(review.comment || review.review_text) && (
+                          <p className="text-sm text-slate-600 mt-2">{review.comment || review.review_text}</p>
                         )}
-                        <div className="flex gap-3 mt-2 text-xs text-slate-400">
-                          <span>Quality: {review.quality_rating}/5</span>
-                          <span>Communication: {review.communication_rating}/5</span>
-                          <span>Timeliness: {review.timeliness_rating}/5</span>
-                          <span>Professionalism: {review.professionalism_rating}/5</span>
+                        <div className="flex flex-wrap gap-3 mt-2 text-xs text-slate-400">
+                          {[
+                            { label: 'Quality', value: review.quality_rating },
+                            { label: 'Communication', value: review.communication_rating },
+                            { label: 'Timeliness', value: review.timeliness_rating },
+                            { label: 'Professionalism', value: review.professionalism_rating },
+                          ].filter((d) => d.value > 0).map((d) => (
+                            <span key={d.label}>{d.label}: {d.value}/5</span>
+                          ))}
                         </div>
                       </div>
                     </div>
