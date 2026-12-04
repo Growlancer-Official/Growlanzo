@@ -506,7 +506,7 @@ correct behaviour — the seed no longer writes those.
   `scripts/e2e/pitch-deck-compose.cjs` (side-by-side client/freelancer panels
   with real stat strips), `pitch-deck-messages.cjs` (real contract threads) and
   `pitch-deck-inspect.cjs` (DB read-back). `investor-pitch-deck/screenshots-v3/`
-  holds 23 live captures plus 10 composites.
+  holds 30 live captures plus 10 composites.
 - **Data-filled, not loading screens:** every image is a settled page with real
   rows — ₹58,000 released / ₹2,900 fee / ₹55,100 net, client ₹3,00,000 wallet
   and ₹76,000 spent, freelancer ₹60,100 available, AI scores 98/74/63/57 and
