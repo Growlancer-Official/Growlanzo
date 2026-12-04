@@ -120,16 +120,22 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
         // Check admin status — first by ID, then fallback to email (handles ID mismatch)
         let profile: ProfileAdminRow | null = null;
 
-        const { data: pubProfile } = await supabase
+        const { data: pubProfile, error: pubErr } = await supabase
           .from('profiles')
           .select('id, name, role')
           .eq('id', userId)
           .maybeSingle();
-        const { data: privProfile } = await supabase
+        const { data: privProfile, error: privErr } = await supabase
           .from('profiles_private')
           .select('id, email, is_admin')
           .eq('id', userId)
           .maybeSingle();
+        // A failed/aborted read during a reload is NOT proof of "not an admin".
+        // Treat it as transient (retry, then keep any cached session) instead of
+        // signing the console out on a 401/network blip.
+        if (pubErr || privErr) {
+          throw new Error(pubErr?.message || privErr?.message || 'Admin profile read failed');
+        }
         const profileById = pubProfile && privProfile ? { ...pubProfile, email: privProfile.email, is_admin: privProfile.is_admin } : null;
 
         if (profileById) {
@@ -145,11 +151,12 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
           const { data: sessionData } = await supabase.auth.getSession();
           const userEmail = sessionData.session?.user?.email;
           if (userEmail) {
-            const { data: privByEmail } = await supabase
+            const { data: privByEmail, error: emailErr } = await supabase
               .from('profiles_private')
               .select('id, is_admin')
               .eq('email', userEmail)
               .maybeSingle();
+            if (emailErr) throw new Error(emailErr.message || 'Admin lookup by email failed');
           const profileByEmail = privByEmail ? { ...privByEmail, email: userEmail, name: '', role: '' as const } : null;
 
             if (profileByEmail) {
@@ -166,6 +173,7 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
 
         if (isAdmin && profile) {
           granted = true;
+          window.clearTimeout(pendingTimer);
           const adminSession: AdminSession = {
             id: profile.id,
             email: profile.email || '',
@@ -173,8 +181,12 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
           };
           saveAdminSession(adminSession);
           if (!cancelled) { setAuthorized(true); setChecking(false); }
-        } else {
+        } else if (profile) {
+          // A real profile row that is not an admin — this is a definitive answer.
           forceSignOut();
+        } else {
+          // No row and no error: likely still restoring; never hang on it.
+          softSignOut();
         }
       } catch {
         // Retry twice, then stop blocking the console on "Authenticating...".
