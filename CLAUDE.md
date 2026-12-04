@@ -619,3 +619,18 @@ verification runs. **Still open:** a hard reload or deep link on `/admin/*`
 lands on the login form — Supabase's token is cleared on that fresh admin
 document (client/freelancer sessions survive reload, so it is admin-specific);
 SPA navigation from the sidebar works. Needs deeper instrumentation next run.
+
+**Admin real-time + withdrawal verification (2026-12-04).** Admin hard reload and
+  deep link on `/admin/finance` and `/admin/withdrawals` now preserve the session
+  (verified in production). Manual commission withdrawal of ₹100 was submitted
+  end to end: RazorpayX not configured → row queued as `pending`, balance
+  reserved (available ₹2,900 → ₹2,800), history shows the row live after refresh.
+  Queued test row cleaned up; balance restored to ₹2,900 / 0 withdrawn.
+  Edge function now short-circuits to the queued path when RazorpayX env vars are
+  missing (no hanging API calls) and `razorpayFetch` has a 15 s timeout. Added
+  migration `20270128000001_enable_realtime_admin_finance.sql` to publish
+  `admin_withdrawals`, `platform_revenue`, `invoices` to Realtime (apply via
+  `npm run deploy:backend`). Bank/UPI addition path is unchanged and ready for
+  when RazorpayX is activated.
+  Verified locally: typecheck 0, lint 0 errors (1 pre-existing warning), tests
+  1009 passed (1 skipped), build 0.

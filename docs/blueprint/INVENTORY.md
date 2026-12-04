@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **792 files** across 12 groups.
+Total tracked structure: **793 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -15,7 +15,7 @@ Total tracked structure: **792 files** across 12 groups.
 | Client libraries & services | 74 |
 | Edge functions | 35 |
 | Edge shared modules | 14 |
-| Database migrations | 349 |
+| Database migrations | 350 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 92 |
 | Operational scripts | 51 |
@@ -346,7 +346,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (349)
+## Database migrations (350)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -646,6 +646,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20270126000000_provision_client_storage_buckets.sql`
 - `supabase/migrations/20270127000000_fix_admin_credentials_rls_and_realtime.sql`
 - `supabase/migrations/20270128000000_restore_release_escrow_service_role_detection.sql`
+- `supabase/migrations/20270128000001_enable_realtime_admin_finance.sql`
 - `supabase/migrations/20270129000000_grow_coin_referral_rewards.sql`
 - `supabase/migrations/20270130000000_restore_null_safe_money_guards.sql`
 - `supabase/migrations/20270201000000_professional_referral_codes.sql`

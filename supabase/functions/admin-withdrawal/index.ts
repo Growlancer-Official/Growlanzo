@@ -52,21 +52,28 @@ function getRazorpayBasicAuth(): string {
 }
 
 async function razorpayFetch(path: string, options: RequestInit = {}): Promise<any> {
-  const response = await fetch(`${RAZORPAY_API_URL}${path}`, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: getRazorpayBasicAuth(),
-      ...(options.headers || {}),
-    },
-  });
-  const body = await response.text();
-  if (!response.ok) {
-    let errorMsg = `Razorpay API error (${response.status})`;
-    try { const err = JSON.parse(body); errorMsg = err.error?.description || err.error?.reason || errorMsg; } catch { /* ignore */ }
-    throw new Error(errorMsg);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(`${RAZORPAY_API_URL}${path}`, {
+      ...options,
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: getRazorpayBasicAuth(),
+        ...(options.headers || {}),
+      },
+    });
+    const body = await response.text();
+    if (!response.ok) {
+      let errorMsg = `Razorpay API error (${response.status})`;
+      try { const err = JSON.parse(body); errorMsg = err.error?.description || err.error?.reason || errorMsg; } catch { /* ignore */ }
+      throw new Error(errorMsg);
+    }
+    return JSON.parse(body);
+  } finally {
+    clearTimeout(timeout);
   }
-  return JSON.parse(body);
 }
 
 /** Create (or reuse) the RazorpayX contact for this admin. */
@@ -186,6 +193,21 @@ Deno.serve(async (req) => {
         return new Response(JSON.stringify({ error: msg }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
       }
       const withdrawal = Array.isArray(booked) ? booked[0] : booked
+
+      // ── If RazorpayX is not configured yet, queue and return ────────────
+      if (!RAZORPAY_KEY_ID || !RAZORPAY_KEY_SECRET || !RAZORPAY_ACCOUNT_NUMBER) {
+        await supabaseAdmin.rpc('finalize_admin_withdrawal', {
+          p_withdrawal_id: withdrawal.id,
+          p_status: 'pending',
+          p_failure_reason: 'Queued — payout service not configured yet.',
+        });
+        return new Response(JSON.stringify({
+          success: true,
+          queued: true,
+          withdrawal: { id: withdrawal.id, amount: withdrawal.amount, status: 'pending', method: wdMethod },
+          message: 'Withdrawal queued. It will be processed once the payout service is configured.',
+        }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+      }
 
       // ── RazorpayX fund account + payout ────────────────────────────────
       let providerPayoutId: string | null = null

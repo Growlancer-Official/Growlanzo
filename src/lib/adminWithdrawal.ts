@@ -130,7 +130,11 @@ export const adminWithdrawalService = {
     const channel = supabase
       .channel(uniqueChannelName('admin-withdrawals-live'))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'admin_withdrawals' }, () => onUpdate())
-      .subscribe();
+      .subscribe((status, err) => {
+        if (status !== 'SUBSCRIBED') {
+          console.warn('admin-withdrawals realtime status:', status, err);
+        }
+      });
     return () => { channel.unsubscribe(); };
   },
 };
