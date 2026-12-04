@@ -581,7 +581,7 @@ export function ClientPaymentsPage() {
               <div className="mt-4 p-3 bg-slate-50 rounded-xl">
                 <p className="text-xs text-slate-500 flex items-center gap-3">
                   <Shield className="w-4 h-4 text-emerald-600 shrink-0" />
-                  Payments are processed securely by Razorpay. Wallet funds never expire and can be used to fund escrow on any contract.
+                  Payments are processed securely by Razorpay. Razorpay&apos;s standard fee (2% + 18% GST) is absorbed by Growlanzo — the amount you pay stays the agreed budget. Wallet funds never expire and can be used to fund escrow on any contract.
                 </p>
               </div>
             </div>

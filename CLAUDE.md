@@ -570,3 +570,19 @@ correct behaviour — the seed no longer writes those.
   - Profile header also pluralised "(1 reviews)" → "(1 review)".
 - Files: `src/pages/ClientReviewsPage.tsx`, `src/pages/PublicFreelancerProfilePage.tsx`.
   Gates: typecheck 0, lint 0 errors (1 pre-existing warning), build 0.
+
+### (64) 2026-12-04 · Razorpay gateway fee disclosed transparently
+
+- **The real gateway cost is now stated, not hidden.** Razorpay's published
+  standard domestic rate is **2% + 18% GST on the transaction (≈2.36%)**;
+  Growlanzo absorbs it out of the 5% commission. Nothing changes for either
+  side: client still pays exactly the agreed amount, freelancer still keeps 95%.
+- Surfaces updated: pricing page "How the platform fee works" + a new FAQ entry
+  ("Who pays Razorpay's transaction fee?"), homepage client value point,
+  client payments Razorpay note, escrow checkout note under the pay button, and
+  the invoice PDF/HTML (a `PAYMENT GATEWAY (TRANSPARENCY)` block after the
+  payment record; rate is only claimed when the method is Razorpay).
+- **Verified:** local render of the real seeded invoice (₹58,000 · ₹2,900 fee ·
+  ₹55,100 net) shows the new block without overlap
+  (`artifacts/pitch-deck/invoice-preview.png`, 25,798 bytes). Typecheck 0,
+  lint 0 errors (1 pre-existing warning), build 0.

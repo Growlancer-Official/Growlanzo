@@ -275,8 +275,29 @@ export async function renderInvoicePdf(m: InvoiceModel): Promise<Uint8Array> {
   text(`Settled ${longDate(m.paidAt || m.issuedAt)} · Reference ${m.invoiceNumber}`, M + 12, py + 15, { size: 8.4, color: SOFT })
   rightText(`Downloaded ${timestamp(new Date())}`, W - M - 12, py + 46, { size: 7.6, color: SOFT })
 
+  // Gateway cost disclosure: the processor's real fee is shown, and it is clear
+  // that Growlanzo absorbs it instead of hiding it in the client total.
+  const gwTop = py - 26
+  page.drawText('PAYMENT GATEWAY (TRANSPARENCY)', { x: M, y: gwTop, size: 7.2, font: bold, color: SOFT })
+  const gatewayLines = /razorpay/i.test(m.paymentMethod)
+    ? [
+        'Processed by Razorpay. Razorpay charges a standard domestic fee of 2% + 18% GST on the transaction amount (about 2.36%).',
+        'Growlanzo absorbs this gateway cost: it is not added to the total billed to the client and not deducted from the freelancer payout.',
+      ]
+    : [
+        `Processed by ${m.paymentMethod}. Payment gateway fees are absorbed by Growlanzo.`,
+        'They are not added to the total billed to the client and not deducted from the freelancer payout.',
+      ]
+  let gy = gwTop - 13
+  gatewayLines.forEach((line) => {
+    for (const part of wrap(line, regular, 8.2, contentW)) {
+      text(part, M, gy, { size: 8.2, color: SOFT })
+      gy -= 11.5
+    }
+  })
+
   // Support / scope note keeps the page self-explanatory without inventing tax claims.
-  const supportTop = py - 34
+  const supportTop = gy - 10
   page.drawText('ABOUT THIS INVOICE', { x: M, y: supportTop, size: 7.2, font: bold, color: SOFT })
   const supportLines = [
     `Covers one escrow release for contract ${m.contractId ? m.contractId.slice(0, 8).toUpperCase() : '—'} — the agreed fixed project budget, not an hourly estimate.`,
@@ -344,6 +365,9 @@ export function renderInvoiceHtml(m: InvoiceModel): string {
   .pay{margin-top:18px;border:1px solid #d9f2dd;background:#f7fef8;border-radius:10px;padding:12px 14px}
   .pay b{display:block;font-size:13px;margin:3px 0}
   .pay span{font-size:11.5px;color:#64748b}
+  .gw{margin-top:12px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:10px;padding:11px 14px}
+  .gw span{font-size:9.5px;text-transform:uppercase;letter-spacing:.09em;color:#94a3b8;font-weight:700}
+  .gw p{margin-top:4px;font-size:11.5px;color:#64748b;line-height:1.5}
   .foot{padding:16px 38px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   @media print{body{background:#fff;padding:0}.sheet{box-shadow:none;border-radius:0;max-width:100%}}
 </style></head>
@@ -374,6 +398,7 @@ export function renderInvoiceHtml(m: InvoiceModel): string {
     </div>
     <p class="note">The client pays exactly the agreed amount. The 5% commission is not added at checkout.</p>
     <div class="pay"><span>PAYMENT RECORD</span><b>${esc(paid ? 'Paid in full' : m.status)} · ${esc(m.paymentMethod)}</b><span>Settled ${esc(longDate(m.paidAt || m.issuedAt))} · Reference ${esc(m.invoiceNumber)} · Downloaded ${esc(timestamp(new Date()))}</span></div>
+    <div class="gw"><span>PAYMENT GATEWAY (TRANSPARENCY)</span><p>${/razorpay/i.test(m.paymentMethod) ? 'Processed by Razorpay. Razorpay charges a standard domestic fee of 2% + 18% GST on the transaction amount (about 2.36%).' : `Processed by ${esc(m.paymentMethod)}. Payment gateway fees are absorbed by Growlanzo.`} Growlanzo absorbs this gateway cost: it is not added to the total billed to the client and not deducted from the freelancer payout.</p></div>
   </div>
   <div class="foot"><span><strong>Growlanzo</strong> · ${esc(BRAND.site)} · ${esc(BRAND.support)}</span><span>Computer-generated invoice · Amounts in ${esc(m.currency)}</span></div>
 </div></body></html>`

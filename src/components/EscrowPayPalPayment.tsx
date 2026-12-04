@@ -528,6 +528,9 @@ export function EscrowPayPalPayment({
             email: user?.email,
           }}
         />
+        <p className="mt-2 text-xs text-slate-500">
+          Razorpay&apos;s standard fee (2% + 18% GST) is paid by Growlanzo — you pay exactly the agreed escrow amount.
+        </p>
 
         {/* Secondary: PayPal — feature-flagged, Coming Soon until live credentials */}
         {PAYMENTS_CONFIG.paypalEnabled ? (

@@ -51,7 +51,7 @@ const CLIENT_POINTS = [
   {
     icon: Handshake,
     title: 'The agreed budget is the final bill',
-    body: 'The 5% commission comes out of the freelancer payout. Nothing is added at checkout — no service fee, no payment-gateway markup on top.',
+    body: 'The 5% commission comes out of the freelancer payout, so nothing is added at checkout — no service fee. Razorpay’s gateway fee (2% + 18% GST, about 2.36%) is absorbed by Growlanzo, not billed to you.',
   },
   {
     icon: ShieldCheck,

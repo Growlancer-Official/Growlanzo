@@ -89,7 +89,10 @@ export function PricingPage() {
             <em>only</em> when a payment succeeds — never upfront. Your money is held in
             Growlanzo Escrow until the work is delivered and approved, and it is auto-released to
             the freelancer only after that approval (or after the review window passes). Refunds on
-            unapproved work are processed through our fair dispute process.
+            unapproved work are processed through our fair dispute process. The payment gateway is
+            not free either: Razorpay charges a standard domestic fee of 2% + 18% GST (about 2.36%),
+            and <strong>Growlanzo pays that out of its 5%</strong> — it is never added to the client&apos;s
+            amount and never taken from the freelancer&apos;s payout.
           </TipNote>
 
           {/* Currency roadmap — India-first pricing today, global billing next. */}
@@ -455,6 +458,17 @@ export function PricingPage() {
                 milestone management, dispute resolution, and customer support. The fee is only
                 charged when a payment succeeds — posting, inviting, and browsing are free. There
                 is no listing fee and no hidden charge anywhere.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl p-3 border border-slate-200">
+              <h3 className="font-bold text-slate-900 mb-1">Who pays Razorpay&apos;s transaction fee?</h3>
+              <p className="text-sm text-slate-600">
+                <strong>Growlanzo does.</strong> Razorpay charges a standard domestic platform fee of
+                <strong> 2% + 18% GST</strong> on each successful payment (about 2.36% of the amount).
+                That is a real cost of collecting money, and it comes out of our 5% commission — it is
+                never added to the client&apos;s agreed budget and never deducted from the freelancer&apos;s
+                payout. Premium instruments (corporate cards, international cards) can carry a higher
+                Razorpay rate; Growlanzo still absorbs it.
               </p>
             </div>
             <div className="bg-white rounded-xl p-3 border border-slate-200">
