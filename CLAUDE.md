@@ -607,3 +607,15 @@ correct behaviour — the seed no longer writes those.
   failure toast when the admin session has expired). Admin invoice CSV filename
   is Growlanzo-branded.
 - Verified locally: typecheck 0, lint 0 errors (1 pre-existing warning), build 0.
+
+**Admin verification addendum (2026-12-04).** With real admin credentials the
+console was exercised end to end: login → overview (20 users) → Finance
+(`Invoices (1)`, GL-202612-001812, 5% ₹2,900, escrow/GMV cards) → per-invoice
+**PDF download works** (server-rendered `Growlanzo-Invoice-GL-202612-001812.pdf`)
+→ Withdrawals/Commission screen. Guard hardening shipped: signed-out `/admin`
+shows the login form immediately, a transient profile-read error is no longer
+treated as "not an admin", and a cached admin session paints the console while
+verification runs. **Still open:** a hard reload or deep link on `/admin/*`
+lands on the login form — Supabase's token is cleared on that fresh admin
+document (client/freelancer sessions survive reload, so it is admin-specific);
+SPA navigation from the sidebar works. Needs deeper instrumentation next run.
