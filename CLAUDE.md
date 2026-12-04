@@ -586,3 +586,24 @@ correct behaviour — the seed no longer writes those.
   ₹55,100 net) shows the new block without overlap
   (`artifacts/pitch-deck/invoice-preview.png`, 25,798 bytes). Typecheck 0,
   lint 0 errors (1 pre-existing warning), build 0.
+
+### (65) 2026-12-04 · Admin panel verified live; reload guard + admin invoice PDF
+
+- **Admin credentials finally available**, so the console was exercised on
+  production: login → overview (20 users) → Finance (`Invoices (1)`,
+  GL-202612-001812, 5% commission ₹2,900, GMV/escrow cards) → Withdrawals
+  (commission ₹2,900 withdrawn, ₹0 available, "Withdraw Commission").
+  REST as the admin returns the invoice, the platform_revenue split
+  (₹58,000 / ₹2,900 / ₹55,100, released) and the invoice PDF
+  (`200 application/pdf`, 25,757 bytes).
+- **Fixed: admin deep-link/reload signed the console out.** A hard reload starts
+  before supabase-js restores the persisted session, so `getSession()` briefly
+  answers null and `AdminAuthGuard` rendered the login form even with a valid
+  `sb-*-auth-token` in storage. The guard now listens for `INITIAL_SESSION` and
+  only declares "not signed in" when no stored token exists; a network/RLS
+  hiccup no longer clears the admin session either.
+- **New: per-invoice PDF download in admin Finance** (`PDF` button per row,
+  same server-rendered document as the client/freelancer download, spinner +
+  failure toast when the admin session has expired). Admin invoice CSV filename
+  is Growlanzo-branded.
+- Verified locally: typecheck 0, lint 0 errors (1 pre-existing warning), build 0.

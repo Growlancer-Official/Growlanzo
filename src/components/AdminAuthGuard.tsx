@@ -61,6 +61,18 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false;
 
+    // A hard reload starts before supabase-js has restored the persisted
+    // session: getSession() can answer null for a moment and the guard would
+    // flash the login form for an admin who is still signed in. Only give up
+    // when no stored token exists at all; otherwise wait for the auth event.
+    const hasStoredAuthToken = (): boolean => {
+      try {
+        return Object.keys(localStorage).some((k) => k.startsWith('sb-') && k.endsWith('-auth-token'));
+      } catch {
+        return false;
+      }
+    };
+
     const checkAdminStatus = async (userId?: string) => {
       try {
         if (!userId) {
@@ -133,19 +145,39 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
           if (!cancelled) { setAuthorized(false); setChecking(false); }
         }
       } catch {
-        if (!cancelled) { setAuthorized(false); setChecking(false); clearAdminSession(); }
+        // A network/RLS hiccup must not sign an admin out of the console; only
+        // an explicit "not admin" answer does that (handled above).
+        if (!cancelled && !hasStoredAuthToken()) { setAuthorized(false); setChecking(false); clearAdminSession(); }
       }
     };
 
-    checkAdminStatus();
-
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-        if (session?.user) checkAdminStatus(session.user.id);
+      if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+        if (session?.user) {
+          void checkAdminStatus(session.user.id);
+        } else if (event === 'INITIAL_SESSION' && !hasStoredAuthToken() && !cancelled) {
+          setAuthorized(false);
+          setChecking(false);
+          clearAdminSession();
+        }
       } else if (event === 'SIGNED_OUT') {
         if (!cancelled) { setAuthorized(false); setChecking(false); clearAdminSession(); }
       }
     });
+
+    // Resolve the session we may already have; keep "Authenticating..." while a
+    // stored token exists so the refresh/INITIAL_SESSION event can land.
+    void (async () => {
+      const { data } = await supabase.auth.getSession();
+      if (cancelled) return;
+      if (data.session?.user) {
+        await checkAdminStatus(data.session.user.id);
+      } else if (!hasStoredAuthToken()) {
+        setAuthorized(false);
+        setChecking(false);
+        clearAdminSession();
+      }
+    })();
 
     return () => { cancelled = true; subscription.unsubscribe(); };
   }, []);

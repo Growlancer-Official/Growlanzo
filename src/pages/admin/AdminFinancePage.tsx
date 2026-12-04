@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { supabase, realtimeChannels } from '../../lib/supabase';
 import { adminQuery } from '../../lib/adminDataProxy';
+import { downloadInvoicePdf } from '../../lib/invoiceDownload';
 import { useToast } from '../../components/Toast';
 
 interface FinanceStats {
@@ -52,6 +53,7 @@ export function AdminFinancePage() {
   const [invoices, setInvoices] = useState<InvoiceRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [downloadingInvoiceId, setDownloadingInvoiceId] = useState<string | null>(null);
   const toast = useToast();
 
   const fetchAll = useCallback(async () => {
@@ -115,6 +117,20 @@ export function AdminFinancePage() {
     a.click();
     URL.revokeObjectURL(url);
     toast.success('Invoices exported to CSV');
+  };
+
+  const downloadInvoice = async (inv: InvoiceRow) => {
+    setDownloadingInvoiceId(inv.id);
+    try {
+      const result = await downloadInvoicePdf(inv.id, inv.invoice_number);
+      if (!result.ok && !result.fallbackOpened) {
+        toast.error('Invoice download failed', 'Your admin session may have expired — sign in again.');
+      }
+    } catch (e) {
+      toast.error('Invoice download failed', e instanceof Error ? e.message : 'Please try again');
+    } finally {
+      setDownloadingInvoiceId(null);
+    }
   };
 
   const maxMonthlyVolume = Math.max(1, ...(stats?.monthly || []).map(m => Number(m.volume) || 0));
@@ -250,6 +266,7 @@ export function AdminFinancePage() {
                     <th className="py-2 pr-4 text-right">Fee (5%)</th>
                     <th className="py-2 pr-4 text-right">Freelancer Net</th>
                     <th className="py-2 pr-4">Status</th>
+                    <th className="py-2 pr-4 text-right">Invoice PDF</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -267,10 +284,23 @@ export function AdminFinancePage() {
                           {inv.status}
                         </span>
                       </td>
+                      <td className="py-2.5 text-right">
+                        <button
+                          onClick={() => void downloadInvoice(inv)}
+                          disabled={downloadingInvoiceId === inv.id}
+                          title={`Download ${inv.invoice_number} as PDF`}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-[10px] font-semibold text-slate-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-400 disabled:opacity-50"
+                        >
+                          {downloadingInvoiceId === inv.id
+                            ? <Loader2 className="h-3 w-3 animate-spin" />
+                            : <Download className="h-3 w-3" />}
+                          PDF
+                        </button>
+                      </td>
                     </tr>
                   ))}
                   {invoices.length === 0 && (
-                    <tr><td colSpan={8} className="py-8 text-center text-slate-500">No invoices yet — they are generated automatically when escrow is released.</td></tr>
+                    <tr><td colSpan={9} className="py-8 text-center text-slate-500">No invoices yet — they are generated automatically when escrow is released.</td></tr>
                   )}
                 </tbody>
               </table>
