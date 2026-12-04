@@ -218,7 +218,7 @@ export async function renderInvoicePdf(m: InvoiceModel): Promise<Uint8Array> {
 
   label('Payment to', M + colW, top)
   text(m.freelancerName, M + colW, top - 15, { size: 10.5, font: bold })
-  text(m.freelancerEmail || 'Freelancer account', M + colW, top - 28, { size: 8.6, color: SOFT })
+  text(m.freelancerEmail || 'Growlanzo verified freelancer', M + colW, top - 28, { size: 8.6, color: SOFT })
 
   label('Invoice details', M + colW * 2, top)
   const detailRows: Array<[string, string]> = [
@@ -360,7 +360,7 @@ export function renderInvoiceHtml(m: InvoiceModel): string {
   <div class="body">
     <div class="meta">
       <div><h4>Billed to</h4><p>${esc(m.clientCompany || m.clientName)}</p>${m.clientCompany ? `<small>${esc(m.clientName)}</small>` : ''}<small>${esc(m.clientEmail)}</small>${m.clientGst ? `<small>GSTIN ${esc(m.clientGst)}</small>` : ''}</div>
-      <div><h4>Payment to</h4><p>${esc(m.freelancerName)}</p><small>${esc(m.freelancerEmail)}</small></div>
+      <div><h4>Payment to</h4><p>${esc(m.freelancerName)}</p><small>${esc(m.freelancerEmail || 'Growlanzo verified freelancer')}</small></div>
       <div><h4>Invoice details</h4><p>${esc(longDate(m.issuedAt))}</p><small>Contract ${esc(m.contractId ? m.contractId.slice(0, 8).toUpperCase() : '—')}</small><small>Method ${esc(m.paymentMethod)}</small></div>
     </div>
     <table><thead><tr><th>Description</th><th class="num">Amount</th></tr></thead>
