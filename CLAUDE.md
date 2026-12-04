@@ -491,3 +491,31 @@ side: ₹58,000 escrow released → freelancer ₹55,100 + `platform_revenue` �
 different starting budgets (₹18k/₹15k/₹12k/₹22k). The first profile patch was
 rejected by the trust-column trigger (rating/reputation/verification), which is
 correct behaviour — the seed no longer writes those.
+
+### (61) 2026-12-04 · Both-role walkthrough (overview → logout) + professional live deck v3
+
+- **Walked both roles end to end on production**, not just captured pages:
+  client `/client` → post → AI matches → projects → proposals → contracts →
+  payments → workspace → notifications → settings → **Logout**; freelancer
+  `/dashboard` → feed → AI assistant → proposals → contracts → wallet →
+  workspace → notifications → profile → analytics → **Logout**. After each
+  logout the harness re-opened the protected route and confirmed the session
+  token was gone and the route bounced home (`signedOut: true` both roles).
+- **New harnesses:** `scripts/e2e/pitch-deck-capture-v3.cjs` (stage walk with a
+  data read-back per page into `artifacts/pitch-deck/walk-v3.json`),
+  `scripts/e2e/pitch-deck-compose.cjs` (side-by-side client/freelancer panels
+  with real stat strips), `pitch-deck-messages.cjs` (real contract threads) and
+  `pitch-deck-inspect.cjs` (DB read-back). `investor-pitch-deck/screenshots-v3/`
+  holds 23 live captures plus 10 composites.
+- **Data-filled, not loading screens:** every image is a settled page with real
+  rows — ₹58,000 released / ₹2,900 fee / ₹55,100 net, client ₹3,00,000 wallet
+  and ₹76,000 spent, freelancer ₹60,100 available, AI scores 98/74/63/57 and
+  98/62/49/46, 12 vs 9 unread notifications.
+- **Deck rebuilt** as a 22-slide Slides artifact (10 side-by-side visuals,
+  text proof slides, speaker notes): cover → problem → mirrored 7-step
+  workflow → step-by-step paired screens → AI merit slide → ledger proof →
+  architecture → trust invariants → admin finance (honest about missing admin
+  screenshots) → live vs owner-gated → roadmap → close.
+- **Not verified:** slide rendering in a live tab (no artifact tab answered
+  `render_artifact`; text checks show no overflow). Admin screenshots and a
+  real payout remain blocked on admin credentials and RazorpayX activation.
