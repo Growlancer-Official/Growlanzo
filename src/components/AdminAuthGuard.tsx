@@ -74,6 +74,9 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
     };
 
     let refreshStarted = false;
+    // Once any concurrent check has granted access, a slower retry/refresh path
+    // must never overwrite that with the login form.
+    let granted = false;
 
     const checkAdminStatus = async (userId?: string, attempt = 0): Promise<void> => {
       try {
@@ -135,6 +138,7 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
         }
 
         if (isAdmin && profile) {
+          granted = true;
           const adminSession: AdminSession = {
             id: profile.id,
             email: profile.email || '',
@@ -149,7 +153,7 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
       } catch {
         // A transient network/RLS failure must not hang the console on
         // "Authenticating...": retry twice, then fall back to the login form.
-        if (cancelled) return;
+        if (cancelled || granted) return;
         if (attempt < 2 && hasStoredAuthToken()) {
           window.setTimeout(() => { if (!cancelled) void checkAdminStatus(userId, attempt + 1); }, 1200);
           return;
@@ -163,7 +167,7 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
     // Hard reloads can hand back a stored token before the session is usable.
     // Refresh it once instead of waiting forever for an event that already fired.
     const resolveStoredSession = async (): Promise<void> => {
-      if (refreshStarted) return;
+      if (refreshStarted || granted) return;
       refreshStarted = true;
       try {
         const { data } = await supabase.auth.refreshSession();
@@ -175,7 +179,7 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
       } catch {
         // fall through to the signed-out state
       }
-      if (cancelled) return;
+      if (cancelled || granted) return;
       setAuthorized(false);
       setChecking(false);
       clearAdminSession();
