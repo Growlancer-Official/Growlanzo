@@ -69,7 +69,24 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
     // check proves the account is not an admin, or no token exists at all.
     const hasStoredAuthToken = (): boolean => {
       try {
-        return Object.keys(localStorage).some((k) => k.startsWith('sb-') && k.endsWith('-auth-token'));
+        // Supabase keeps an (empty) key after sign-out, so the key alone is not
+        // proof of a session — require an actual access/refresh token inside.
+        return Object.keys(localStorage).some((k) => {
+          if (!k.startsWith('sb-') || !k.endsWith('-auth-token')) return false;
+          const raw = localStorage.getItem(k);
+          if (!raw) return false;
+          try {
+            const parsed = JSON.parse(raw);
+            return Boolean(
+              parsed?.access_token ||
+              parsed?.refresh_token ||
+              parsed?.currentSession?.access_token ||
+              parsed?.session?.access_token,
+            );
+          } catch {
+            return false;
+          }
+        });
       } catch {
         return false;
       }
@@ -180,7 +197,7 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
 
     const waitForSessionRestore = (): void => {
       window.clearTimeout(pendingTimer);
-      pendingTimer = window.setTimeout(() => softSignOut(), 8000);
+      pendingTimer = window.setTimeout(() => softSignOut(), 4000);
     };
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
