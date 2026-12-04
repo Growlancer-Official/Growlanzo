@@ -60,11 +60,13 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
+    let granted = false;
+    let pendingTimer: number | undefined;
 
     // A hard reload starts before supabase-js has restored the persisted
-    // session: getSession() can answer null for a moment and the guard would
-    // flash the login form for an admin who is still signed in. Only give up
-    // when no stored token exists at all; otherwise wait for the auth event.
+    // session, so getSession() can answer null for a moment. The guard keeps
+    // the cached admin session for the first paint and only signs out when a
+    // check proves the account is not an admin, or no token exists at all.
     const hasStoredAuthToken = (): boolean => {
       try {
         return Object.keys(localStorage).some((k) => k.startsWith('sb-') && k.endsWith('-auth-token'));
@@ -73,10 +75,18 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
       }
     };
 
-    let refreshStarted = false;
-    // Once any concurrent check has granted access, a slower retry/refresh path
-    // must never overwrite that with the login form.
-    let granted = false;
+    const forceSignOut = (): void => {
+      if (cancelled) return;
+      setAuthorized(false);
+      setChecking(false);
+      clearAdminSession();
+    };
+
+    // Transient failures (offline, slow RLS) must not close a verified console.
+    const softSignOut = (): void => {
+      if (cancelled || granted) return;
+      forceSignOut();
+    };
 
     const checkAdminStatus = async (userId?: string, attempt = 0): Promise<void> => {
       try {
@@ -84,7 +94,7 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
           const authResult = await supabase.auth.getSession();
           const session = authResult.data?.session ?? null;
           if (!session?.user) {
-            if (!cancelled) { setAuthorized(false); setChecking(false); clearAdminSession(); }
+            softSignOut();
             return;
           }
           userId = session.user.id;
@@ -147,79 +157,63 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
           saveAdminSession(adminSession);
           if (!cancelled) { setAuthorized(true); setChecking(false); }
         } else {
-          clearAdminSession();
-          if (!cancelled) { setAuthorized(false); setChecking(false); }
+          forceSignOut();
         }
       } catch {
-        // A transient network/RLS failure must not hang the console on
-        // "Authenticating...": retry twice, then fall back to the login form.
+        // Retry twice, then stop blocking the console on "Authenticating...".
         if (cancelled || granted) return;
-        if (attempt < 2 && hasStoredAuthToken()) {
+        if (attempt < 2) {
           window.setTimeout(() => { if (!cancelled) void checkAdminStatus(userId, attempt + 1); }, 1200);
           return;
         }
-        setAuthorized(false);
-        setChecking(false);
-        clearAdminSession();
+        softSignOut();
       }
     };
 
-    // Hard reloads can hand back a stored token before the session is usable.
-    // Refresh it once instead of waiting forever for an event that already fired.
-    const resolveStoredSession = async (): Promise<void> => {
-      if (refreshStarted || granted) return;
-      refreshStarted = true;
-      try {
-        const { data } = await supabase.auth.refreshSession();
-        if (cancelled) return;
-        if (data.session?.user) {
-          await checkAdminStatus(data.session.user.id);
-          return;
-        }
-      } catch {
-        // fall through to the signed-out state
-      }
-      if (cancelled || granted) return;
-      setAuthorized(false);
+    // First paint: an admin who logged in before already has a verified cached
+    // session, so show the console immediately and re-verify in the background.
+    if (loadAdminSession()) {
+      granted = true;
+      setAuthorized(true);
       setChecking(false);
-      clearAdminSession();
+    }
+
+    const waitForSessionRestore = (): void => {
+      window.clearTimeout(pendingTimer);
+      pendingTimer = window.setTimeout(() => softSignOut(), 8000);
     };
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-        if (session?.user) {
-          void checkAdminStatus(session.user.id);
-        } else if (event === 'INITIAL_SESSION' && !cancelled) {
-          if (hasStoredAuthToken()) {
-            void resolveStoredSession();
-          } else {
-            setAuthorized(false);
-            setChecking(false);
-            clearAdminSession();
-          }
-        }
-      } else if (event === 'SIGNED_OUT') {
-        if (!cancelled) { setAuthorized(false); setChecking(false); clearAdminSession(); }
+      if (event === 'SIGNED_OUT') {
+        forceSignOut();
+        return;
+      }
+      if (session?.user) {
+        window.clearTimeout(pendingTimer);
+        void checkAdminStatus(session.user.id);
+        return;
+      }
+      if (event === 'INITIAL_SESSION') {
+        if (hasStoredAuthToken()) waitForSessionRestore();
+        else forceSignOut();
       }
     });
 
-    // Resolve the session we may already have; keep "Authenticating..." while a
-    // stored token exists so the refresh/INITIAL_SESSION event can land.
+    // Resolve the session we may already have; never refresh it manually — the
+    // client owns refresh-token rotation and a second refresh can revoke it.
     void (async () => {
       const { data } = await supabase.auth.getSession();
       if (cancelled) return;
       if (data.session?.user) {
+        window.clearTimeout(pendingTimer);
         await checkAdminStatus(data.session.user.id);
-      } else if (hasStoredAuthToken()) {
-        await resolveStoredSession();
-      } else {
-        setAuthorized(false);
-        setChecking(false);
-        clearAdminSession();
+        return;
       }
+      if (hasStoredAuthToken()) waitForSessionRestore();
+      else forceSignOut();
     })();
 
-    return () => { cancelled = true; subscription.unsubscribe(); };
+    return () => { cancelled = true; window.clearTimeout(pendingTimer); subscription.unsubscribe(); };
   }, []);
 
   if (checking || authorized === null) {
