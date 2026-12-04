@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **789 files** across 12 groups.
+Total tracked structure: **792 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -12,9 +12,9 @@ Total tracked structure: **789 files** across 12 groups.
 | Layouts | 4 |
 | Components | 55 |
 | Context & hooks | 10 |
-| Client libraries & services | 73 |
+| Client libraries & services | 74 |
 | Edge functions | 35 |
-| Edge shared modules | 12 |
+| Edge shared modules | 14 |
 | Database migrations | 349 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 92 |
@@ -208,7 +208,7 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/hooks/useProStatus.ts`
 - `src/hooks/useReferralsData.ts`
 
-## Client libraries & services (73)
+## Client libraries & services (74)
 
 All data access, business rules and formatting live here — pages call services, not Supabase directly (with few explicit exceptions).
 
@@ -245,6 +245,7 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/gst.ts`
 - `src/lib/internshipService.ts`
 - `src/lib/inviteService.ts`
+- `src/lib/invoiceDownload.ts`
 - `src/lib/kycGate.ts`
 - `src/lib/legalLastUpdated.ts`
 - `src/lib/logoutNotice.ts`
@@ -326,7 +327,7 @@ One directory per deployed function; `_shared` is imported, never deployed on it
 - `supabase/functions/twofa-management/index.ts`
 - `supabase/functions/withdrawal/index.ts`
 
-## Edge shared modules (12)
+## Edge shared modules (14)
 
 The runtime contract every function imports: CORS, site URL, auth, rate limits, email, money helpers.
 
@@ -339,6 +340,8 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/errors.ts`
 - `supabase/functions/_shared/exa.ts`
 - `supabase/functions/_shared/features.ts`
+- `supabase/functions/_shared/invoiceDocument.ts`
+- `supabase/functions/_shared/invoiceFonts.ts`
 - `supabase/functions/_shared/paypalGate.ts`
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`

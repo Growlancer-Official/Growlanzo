@@ -10,7 +10,7 @@ import {
   IndianRupee,
   Clock,
   CreditCard,
-  ExternalLink,
+  Download,
   Filter,
   Landmark,
   Loader2,
@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { InfoTip } from '../../components/InfoTip';
+import { downloadInvoicePdf } from '../../lib/invoiceDownload';
 import { GrowCoinIcon } from '../../components/GrowCoinIcon';
 import { useGrowCoinBalance } from '../../hooks/useGrowCoinBalance';
 import { formatCoinAmount, GROW_COIN } from '../../lib/growCoins';
@@ -149,6 +150,17 @@ export function WalletPage() {
   // ── Invoices state (auto-generated on escrow release) ──
   const [invoices, setInvoices] = useState<InvoiceRow[]>([]);
   const [invoicesLoading, setInvoicesLoading] = useState(false);
+  const [downloadingInvoiceId, setDownloadingInvoiceId] = useState<string | null>(null);
+
+  // Server-rendered PDF, same document the client can download.
+  const downloadInvoice = async (invoiceId: string, invoiceNumber?: string) => {
+    setDownloadingInvoiceId(invoiceId);
+    try {
+      await downloadInvoicePdf(invoiceId, invoiceNumber);
+    } finally {
+      setDownloadingInvoiceId(null);
+    }
+  };
 
   // ── Transaction history state ──
   const [transactions, setTransactions] = useState<TransactionRow[]>([]);
@@ -1784,19 +1796,13 @@ export function WalletPage() {
                       </span>
                     </div>
                     <button
-                      onClick={async () => {
-                        const { data: { session } } = await supabase.auth.getSession();
-                        if (!session) return;
-                        const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/invoice?id=${inv.id}`;
-                        const res = await fetch(url, { headers: { Authorization: `Bearer ${session.access_token}` } });
-                        if (!res.ok) return;
-                        const blob = await res.blob();
-                        const blobUrl = URL.createObjectURL(blob);
-                        window.open(blobUrl, '_blank');
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg transition-colors"
+                      onClick={() => void downloadInvoice(inv.id, inv.invoice_number)}
+                      disabled={downloadingInvoiceId === inv.id}
+                      aria-label={`Download invoice ${inv.invoice_number} as PDF`}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-60 disabled:cursor-wait rounded-lg transition-colors"
                     >
-                      <ExternalLink className="w-4 h-4" /> View
+                      {downloadingInvoiceId === inv.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                      {downloadingInvoiceId === inv.id ? 'Preparing…' : 'Download PDF'}
                     </button>
                   </div>
                 </div>

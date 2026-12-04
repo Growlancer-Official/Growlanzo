@@ -91,6 +91,25 @@ export function PricingPage() {
             the freelancer only after that approval (or after the review window passes). Refunds on
             unapproved work are processed through our fair dispute process.
           </TipNote>
+
+          {/* Currency roadmap — India-first pricing today, global billing next. */}
+          <div className="mt-4 max-w-3xl mx-auto rounded-xl bg-white ring-1 ring-slate-200/70 px-4 py-3 text-left">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 px-2.5 py-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> INR — live
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-700 px-2.5 py-1">
+                USD — coming soon
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 text-slate-600 px-2.5 py-1">
+                Multi-currency — next
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 mt-2">
+              All plans, contracts and invoices are billed in INR today. USD billing is coming soon,
+              with multi-currency after it — the flat 5% stays the same in every currency.
+            </p>
+          </div>
         </div>
       </section>
 

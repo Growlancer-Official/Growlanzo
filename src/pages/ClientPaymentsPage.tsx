@@ -12,6 +12,7 @@ import { withdrawalService } from '../lib/withdrawal';
 import { InfoTip } from '../components/InfoTip';
 import { PageSkeleton } from '../components/PageSkeleton';
 import { RazorpayCheckout } from '../components/RazorpayCheckout';
+import { downloadInvoicePdf } from '../lib/invoiceDownload';
 
 interface Transaction {
   id: string;
@@ -97,14 +98,15 @@ export function ClientPaymentsPage() {
     return () => { cancelled = true; void supabase.removeChannel(channel); };
   }, [user]);
 
-  const openInvoice = async (invoiceId: string) => {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session) return;
-    const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/invoice?id=${invoiceId}`;
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${session.access_token}` } });
-    if (!res.ok) return;
-    const blob = await res.blob();
-    window.open(URL.createObjectURL(blob), '_blank');
+  // Server-rendered PDF (branded, current timestamp, fee split from the ledger).
+  const [downloadingInvoiceId, setDownloadingInvoiceId] = useState<string | null>(null);
+  const downloadInvoice = async (invoiceId: string, invoiceNumber?: string) => {
+    setDownloadingInvoiceId(invoiceId);
+    try {
+      await downloadInvoicePdf(invoiceId, invoiceNumber);
+    } finally {
+      setDownloadingInvoiceId(null);
+    }
   };
 
   const fetchTransactions = useCallback(async () => {
@@ -1207,10 +1209,13 @@ export function ClientPaymentsPage() {
                     </span>
                   </div>
                   <button
-                    onClick={() => void openInvoice(inv.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg transition-colors"
+                    onClick={() => void downloadInvoice(inv.id, inv.invoice_number)}
+                    disabled={downloadingInvoiceId === inv.id}
+                    aria-label={`Download invoice ${inv.invoice_number} as PDF`}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-60 disabled:cursor-wait rounded-lg transition-colors"
                   >
-                    <Download className="w-4 h-4" /> View / PDF
+                    {downloadingInvoiceId === inv.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                    {downloadingInvoiceId === inv.id ? 'Preparing…' : 'Download PDF'}
                   </button>
                 </div>
               </div>

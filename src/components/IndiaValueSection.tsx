@@ -5,6 +5,7 @@ import {
   Banknote,
   BriefcaseBusiness,
   CheckCircle2,
+  Coins,
   Globe2,
   Handshake,
   Landmark,
@@ -41,8 +42,8 @@ const FREELANCER_POINTS = [
   },
   {
     icon: Receipt,
-    title: 'GST-ready invoice on every project',
-    body: 'Each released milestone produces a real invoice with the 5% platform fee shown separately, so your books stay clean.',
+    title: 'Branded invoice on every release',
+    body: 'Each released milestone produces a real Growlanzo invoice with the 5% fee shown separately — download it as a PDF whenever you need it.',
   },
 ];
 
@@ -145,6 +146,30 @@ export function IndiaValueSection() {
           <Fact label="Platform commission" value="Flat 5%" note="Withheld from the freelancer payout only" />
           <Fact label="Cost to post a project" value="₹0" note="AI matching included, no subscription needed" />
           <Fact label="Payout route" value="Bank / UPI" note="Settled in India, in rupees" />
+        </div>
+
+        {/* Currency roadmap — India-first today, global billing next. */}
+        <div className="mt-3 rounded-xl bg-white ring-1 ring-slate-200/70 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-500">
+              <Coins className="w-4 h-4 text-emerald-600" /> Currency roadmap
+            </p>
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 px-2.5 py-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> INR — live
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-700 px-2.5 py-1">
+                <Globe2 className="w-3.5 h-3.5" /> USD — coming soon
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 text-slate-600 px-2.5 py-1">
+                <Coins className="w-3.5 h-3.5" /> Multi-currency — next
+              </span>
+            </div>
+          </div>
+          <p className="text-xs text-slate-500 mt-2">
+            Every contract, wallet, invoice and payout is in rupees today. USD billing is coming next,
+            followed by multi-currency support — your existing INR history stays untouched.
+          </p>
         </div>
       </div>
     </section>
