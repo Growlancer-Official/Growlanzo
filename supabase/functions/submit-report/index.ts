@@ -10,7 +10,10 @@ import { sendEmail } from '../_shared/brevo.ts'
 import { getCorsHeaders } from '../_shared/cors.ts'
 import { SITE_URL } from '../_shared/site.ts'
 
-const REPORT_EMAIL = Deno.env.get('REPORT_EMAIL') ?? 'support@growlanzo.com'
+// Beta ops inbox. During the Beta every report/support notification lands in the
+// owner's monitored inbox; the address is never shown to a user (support is
+// handled in-app). Override with the REPORT_EMAIL secret without a code change.
+const REPORT_EMAIL = Deno.env.get('REPORT_EMAIL') ?? 'growlanzo.own@gmail.com'
 const APP_URL = SITE_URL
 
 // ─── HTML Escape Helper ──────────────────────────────────────────────────────

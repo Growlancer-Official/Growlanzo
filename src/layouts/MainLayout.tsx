@@ -1,5 +1,5 @@
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, LayoutDashboard, AlertTriangle, Briefcase, CircleDollarSign, HelpCircle, Info, LayoutGrid, Loader2, LogIn, Mail, Package, Trophy, UserPlus, Users, Zap } from 'lucide-react';
+import { Menu, X, LayoutDashboard, AlertTriangle, CircleDollarSign, HelpCircle, Info, LayoutGrid, Loader2, LogIn, Mail, Package, Trophy, UserPlus, Users, Zap } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { ROUTES } from '../routes';
 import { useAuth } from '../context/AuthContext';
@@ -166,7 +166,6 @@ export function MainLayout() {
               <Link to={ROUTES.ABOUT} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">About</Link>
               <Link to={ROUTES.CONTACT} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Contact</Link>
               <Link to={ROUTES.HELP_CENTER} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Help</Link>
-              {isFeatureEnabled('internships') && <Link to={ROUTES.INTERNSHIPS} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Internships</Link>}
               {/* Philosophy / Safety / Guidelines / Status live in the footer.
                   Keeping them in the bar too pushed the row past its track at
                   1280px, where the last link was clipped mid-word — that reads
@@ -266,12 +265,6 @@ export function MainLayout() {
               <Info className="w-4 h-4 text-slate-400" />
               About
             </Link>
-            {isFeatureEnabled('internships') && (
-              <Link to={ROUTES.INTERNSHIPS} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                <Briefcase className="w-4 h-4 text-slate-400" />
-                Internships
-              </Link>
-            )}
             <Link to={ROUTES.CONTACT} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
               <Mail className="w-4 h-4 text-slate-400" />
               Contact

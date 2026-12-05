@@ -101,9 +101,10 @@ describe('ai-ticket-responder edge function', () => {
 
   it('degrades honestly when the AI or secrets are unavailable', () => {
     expect(source).toContain('503');
-    // The AI failure path points the user at the monitored support inbox, never
-    // the private owner Gmail.
-    expect(source).toMatch(/support@growlanzo\.com/);
+    // The AI failure path keeps the user in the saved ticket and never exposes
+    // an external address (nor the private owner Gmail).
+    expect(source).toMatch(/saved in this ticket|try again in this ticket/);
+    expect(source).not.toMatch(/support@growlanzo\.com/);
     expect(source).not.toMatch(/growlanzo\.own@gmail\.com/);
     // Rate limiting fails closed — every call costs real gateway credits.
     expect(source).toContain('increment_rate_limit');
@@ -149,11 +150,10 @@ describe('SupportTicketsPage conversation flow', () => {
     expect(betweenAskAndResolve).not.toContain('resolve');
   });
 
-  it('keeps a working email fallback and marks other channels as coming soon', () => {
-    expect(page).toContain('mailto:support@growlanzo.com');
-    expect(page).not.toContain('mailto:growlanzo.own@gmail.com');
-    expect(page.toLowerCase()).toContain('coming soon');
-    // Email is the current human channel; phone/live-chat must not be claimed.
+  it('keeps human follow-up inside the same saved ticket, with no external address', () => {
+    expect(page).not.toContain('mailto:');
+    expect(page).toMatch(/reply here and the team follows up/i);
+    // No channel is claimed that does not exist.
     expect(page.toLowerCase()).not.toMatch(/call us|live chat now|24\/7 human/);
   });
 
@@ -191,10 +191,10 @@ describe('AI chat escalates unsolved issues into a saved ticket', () => {
     expect(chat).toContain('Continue in Support Tickets');
   });
 
-  it('never resolves the ticket from the chat and keeps an email fallback visible', () => {
+  it('never resolves the ticket from the chat and routes follow-up to the ticket thread', () => {
     expect(chat).not.toContain('resolveTicket');
-    expect(chat).toContain('mailto:support@growlanzo.com');
-    expect(chat).not.toContain('mailto:growlanzo.own@gmail.com');
+    expect(chat).not.toContain('mailto:');
+    expect(chat).toContain('supportTicketPath');
     expect(service).toContain('priority');
   });
 });

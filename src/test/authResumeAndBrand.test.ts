@@ -125,16 +125,19 @@ describe('the final brand email is the one users can actually reach', () => {
   // (spec §7) and is never a customer-facing From / contact link.
   const SUPPORT_EMAIL = 'support@growlanzo.com';
 
-  it('the footer, legal pages and report form all show the support inbox', () => {
+  it('the legal pages keep the support inbox and the footer stays in-app', () => {
+    // Beta: support is handled in-app, so the public footer advertises no
+    // mailbox at all. Legal/grievance pages still name the monitored inbox.
     for (const rel of [
-      'src/components/SiteFooter.tsx',
       'src/pages/TermsPage.tsx',
       'src/pages/PrivacyPage.tsx',
       'src/pages/CookiesPage.tsx',
-      'src/pages/ReportFeedbackPage.tsx',
     ]) {
       expect(readSource(rel), rel).toContain(SUPPORT_EMAIL);
     }
+    const footer = readSource('src/components/SiteFooter.tsx');
+    expect(footer).not.toContain('mailto:');
+    expect(footer.toLowerCase()).toContain('support runs inside the app');
   });
 
   it('the mail sender default is a verified domain sender, not the owner Gmail', () => {

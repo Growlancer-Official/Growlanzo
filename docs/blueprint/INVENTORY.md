@@ -4,24 +4,24 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **797 files** across 12 groups.
+Total tracked structure: **801 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
-| Pages | 99 |
+| Pages | 101 |
 | Layouts | 4 |
 | Components | 55 |
 | Context & hooks | 10 |
-| Client libraries & services | 75 |
+| Client libraries & services | 76 |
 | Edge functions | 36 |
 | Edge shared modules | 14 |
-| Database migrations | 351 |
+| Database migrations | 352 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 92 |
 | Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
-## Pages (99)
+## Pages (101)
 
 Every route renders one of these. Page files are lazy-loaded from `src/app/App.tsx` unless noted there.
 
@@ -79,6 +79,8 @@ Every route renders one of these. Page files are lazy-loaded from `src/app/App.t
 - `src/pages/dashboard/AnalyticsPage.tsx`
 - `src/pages/dashboard/ContestsDashboardPage.tsx`
 - `src/pages/dashboard/ContractsPage.tsx`
+- `src/pages/dashboard/CourseDetailPage.tsx`
+- `src/pages/dashboard/CoursesPage.tsx`
 - `src/pages/dashboard/CreateServicePage.tsx`
 - `src/pages/dashboard/DisputeResolutionPage.tsx`
 - `src/pages/dashboard/IdentityVerificationPage.tsx`
@@ -209,7 +211,7 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/hooks/useProStatus.ts`
 - `src/hooks/useReferralsData.ts`
 
-## Client libraries & services (75)
+## Client libraries & services (76)
 
 All data access, business rules and formatting live here — pages call services, not Supabase directly (with few explicit exceptions).
 
@@ -233,6 +235,7 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/contractMilestones.ts`
 - `src/lib/contractStatuses.ts`
 - `src/lib/countryWaitlist.ts`
+- `src/lib/courses.ts`
 - `src/lib/credentialVerification.ts`
 - `src/lib/currency.ts`
 - `src/lib/dashboardSection.ts`
@@ -349,7 +352,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (351)
+## Database migrations (352)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -704,6 +707,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271130120000_unlink_stray_github_identity.sql`
 - `supabase/migrations/20271205000000_super_admin_and_admin_team.sql`
 - `supabase/migrations/20271205000001_enable_realtime_admin_finance.sql`
+- `supabase/migrations/20271206000000_skill_courses.sql`
 
 ## Archived migrations (not applied) (6)
 

@@ -9,6 +9,7 @@ import {
   Clock,
   Eye,
   ExternalLink,
+  GraduationCap,
   Image as ImageIcon,
   IndianRupee,
   Loader2,
@@ -27,6 +28,7 @@ import { useToast } from '../components/Toast';
 import { ProBadge } from '../components/ProBadge';
 import { InfoTip } from '../components/InfoTip';
 import { invitesService } from '../lib/dataService';
+import { courseService, type CourseCompletion } from '../lib/courses';
 import { useAuth } from '../context/AuthContext';
 import { formatCurrency } from '../utils/date';
 import { isValidUuid } from '../utils/validation';
@@ -117,6 +119,7 @@ export function PublicFreelancerProfilePage() {
   const [portfolio, setPortfolio] = useState<PortfolioItem[]>([]);
   const [services, setServices] = useState<FreelancerService[]>([]);
   const [reviews, setReviews] = useState<ReviewData[]>([]);
+  const [courseCompletions, setCourseCompletions] = useState<CourseCompletion[]>([]);
   const [averageRating, setAverageRating] = useState(0);
   const [totalReviews, setTotalReviews] = useState(0);
   const [profileViews, setProfileViews] = useState(0);
@@ -223,7 +226,7 @@ export function PublicFreelancerProfilePage() {
         const profileIsPro = Boolean((profileData as unknown as FreelancerProfile).profile?.is_pro);
         setIsProFreelancer(isProSubscription(subRes.subscription) || profileIsPro);
 
-        const [portfolioItems, reviewsResult, servicesResult] = await Promise.all([
+        const [portfolioItems, reviewsResult, servicesResult, completedCourses] = await Promise.all([
           portfolioService.getByUser(userKey),
           reviewService.getUserReviews(userKey),
           supabase
@@ -235,6 +238,7 @@ export function PublicFreelancerProfilePage() {
             // deactivated (the dashboard toggle writes only `status`).
             .eq('status', 'active')
             .order('created_at', { ascending: false }),
+          courseService.getCompletions(userKey),
         ]);
 
         setPortfolio(portfolioItems as unknown as PortfolioItem[]);
@@ -242,6 +246,7 @@ export function PublicFreelancerProfilePage() {
         setAverageRating(reviewsResult.average_rating);
         setTotalReviews(reviewsResult.total_reviews);
         setServices((servicesResult.data || []) as unknown as FreelancerService[]);
+        setCourseCompletions(completedCourses);
       } catch (err) {
         toast.error('Error', 'Failed to load freelancer profile.');
       } finally {
@@ -837,6 +842,32 @@ export function PublicFreelancerProfilePage() {
                     </span>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* Completed courses — the public proof of a finished learning track. */}
+            {courseCompletions.length > 0 && (
+              <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+                <h2 className="text-lg font-semibold text-slate-900 mb-1 flex items-center gap-2">
+                  <GraduationCap className="w-5 h-5 text-emerald-600" /> Completed courses
+                </h2>
+                <p className="text-xs text-slate-500 mb-3">
+                  Structured, module-wise tracks completed on Growlanzo.
+                </p>
+                <ul className="space-y-2">
+                  {courseCompletions.map((completion) => (
+                    <li key={completion.id} className="flex items-start gap-2 rounded-lg bg-emerald-50/60 px-3 py-2">
+                      <CheckCircle className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-slate-900">{completion.course?.title || 'Course completed'}</p>
+                        <p className="text-[11px] text-slate-500">
+                          {completion.course?.category || 'Course'} · {completion.lessons_completed} lessons ·{' '}
+                          {new Date(completion.completed_at).toLocaleDateString()}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 

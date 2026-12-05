@@ -46,11 +46,11 @@ the default is OFF and only `FEATURE_<KEY>_ENABLED=true` turns it on.
 
 | Module | State | Server | UI | Data |
 | --- | --- | --- | --- | --- |
-| Internships / careers | **Disabled** | `internship-applications` returns **410** for every method before its first read | `/internships`, `/careers` render `FeatureUnavailablePage` | rows preserved; reachable only via authenticated `admin-data` `query` |
+| Internships / careers | **Withdrawn for the Beta** | `internship-applications` returns **410** for every method before its first read | navigation, footer, About CTA and the admin shell no longer link to them; `/internships`, `/careers` still render `FeatureUnavailablePage` for old links | rows preserved; reachable only via authenticated `admin-data` `query` |
 | Certificates / skill tests / badges | **Disabled** | `admin-data` public `verify_certificate` + `verify_credential_qr` return **410**; the route no longer reads any row | `/certificate`, `/verify-certificate*` render `FeatureUnavailablePage` | `skill_certifications` untouched |
 | In-house KYC submission, badges, auto-verification | **Disabled** | `kyc-submit` only reaches the development adapter with `KYC_DEV_MODE_ALLOWED=true`; otherwise a DB `mode='development'` is downgraded to `production` and an unconfigured provider resolves to `review`, never `verified` | `IdentityVerificationPage` still renders (provider-required checks must not be bypassed); badge/prompt removal is listed in §3 | existing `identity_verifications` rows preserved |
 | Subscription billing cron (saved-card renewal, trial conversion) | **Disabled** | `subscription-billing-cron` returns **503 `charged:false`** before any gateway call | `ProSubscriptionPage` still sells the one-off plan | subscriptions + payment history preserved; nothing is cancelled or downgraded |
-| Contests | **Not yet gated** — see §7 | Contest edge actions have no separate entrypoint | public `/contests` still routed | — |
+| Contests | **Live in the Beta** (2026-12-06) | Contest actions run through the existing escrow/razorpay RPCs (`fund_contest_prize_from_wallet`, `award_contest_prizes`) | public `/contests`, `/dashboard/contests`, `/client/contests` and `/client/contests/create` routed and advertised | real prize escrow only — no placeholder prizes |
 | Premium plan (one-off purchase) | **Retained** — see §7 | `razorpay` `subscription` order path | `ProSubscriptionPage` | — |
 | Grow Coins / referrals / rewards | **Retained** — see §7 | `grow_coin_*` RPCs | `/dashboard/referrals`, `/client/referrals` | — |
 | Standalone AI assistant add-on | Retained but not essential; it is already free and rate-limited | `ai-assistant` | dashboard routes | — |
@@ -75,22 +75,40 @@ Server-side closure is done and tested. The following UI references still point
 at deferred modules and must be removed before launch, in this order:
 
 1. `src/routes.ts` → `NAVIGATION.company` still contains `Careers` (`/careers`).
-2. `src/layouts/MainLayout.tsx` and the footer → remove internship/certificate links.
+2. ~~`src/layouts/MainLayout.tsx` and the footer → remove internship/certificate links.~~ **Done 2026-12-06** — header, mobile menu, footer, About CTA and the admin shell no longer reference internships.
 3. `src/pages/dashboard/IdentityVerificationPage.tsx` + `ClientSettingsPage.tsx`
    → remove any "verified identity" badge/prompt; keep the provider-required
    payment KYC path.
 4. `src/pages/dashboard/SkillCertificationsPage.tsx`, `SkillTestPage.tsx`,
    `src/pages/admin/AdminCertificatesPage.tsx`, `AdminInternshipsPage.tsx`
    → route to `FeatureUnavailablePage`; keep the pages for the later phase.
-5. `src/pages/ContestsPage.tsx`, `ContestDetailPage.tsx`, `ContestsDashboardPage.tsx`,
+5. ~~`src/pages/ContestsPage.tsx`, `ContestDetailPage.tsx`, `ContestsDashboardPage.tsx`,
    `ClientContestsPage.tsx`, `ClientContestCreatePage.tsx`
-   → gate behind a `contests` feature key (add it to `FeatureKey` + `DEFAULTS`).
+   → gate behind a `contests` feature key (add it to `FeatureKey` + `DEFAULTS`).~~
+   **Done 2026-12-06** — contests are enabled by default for the Beta; the switch
+   remains so a future incident can defer them with `VITE_FEATURE_CONTESTS_ENABLED=false`.
 6. Marketing copy in `HomePage.tsx` / `FeaturesPage.tsx` → delete internship,
    certificate and contest claims.
 7. `pages/prerenderUrls.ts` → keep the URLs (they render the honest page) but
    confirm no deferred URL is advertised in `sitemap`/`robots`.
 
 This checklist is intentionally not claimed as done.
+
+## 3.1 Beta learning and in-app support (2026-12-06)
+
+- **Courses.** `supabase/migrations/20271206000000_skill_courses.sql` adds a
+  curated, module-wise catalog (`skill_courses` → `skill_course_modules` →
+  `skill_course_lessons`), server-owned progress (`skill_course_enrollments`,
+  `skill_course_lesson_progress`) and a public achievement row
+  (`skill_course_completions`). `enroll_in_skill_course` and
+  `complete_course_lesson` are the only writers; a completion is counted by the
+  database, never posted by the client. The freelancer sees the tracks whose
+  `skill_keys` overlap their profile skills, and a finished course appears on
+  their public profile for clients.
+- **Support.** Every account gets in-app basic support (saved ticket + AI
+  assistant + Help Center); Premium escalates the same ticket and uses the
+  faster AI lane. No customer-facing surface points at an external mailbox, and
+  Beta report/ticket notifications are delivered to the monitored ops inbox.
 
 ---
 

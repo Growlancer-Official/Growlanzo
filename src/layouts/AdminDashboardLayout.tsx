@@ -15,7 +15,6 @@ import {
   Globe,
   Search,
   Award,
-  GraduationCap,
   Star,
   TrendingUp,
   Database,
@@ -53,13 +52,11 @@ const sidebarSections: SidebarItem[] = [
   { id: 'disputes', path: '/admin/disputes', icon: AlertOctagon, label: 'Disputes' },
   { id: 'subscriptions', path: '/admin/subscriptions', icon: Zap, label: 'Subscriptions' },
   { id: 'reports', path: '/admin/reports', icon: BarChart3, label: 'Reports' },
-  { id: 'internships', path: '/admin/internships', icon: Users, label: 'Internships' },
   { 
     id: 'certificates', 
     icon: Award, 
     label: 'Certificates',
     children: [
-      { path: '/admin/certificates', label: 'Internship Applicants', icon: GraduationCap },
       { path: '/admin/certificates?tab=certs', label: 'All Certificates', icon: Star },
     ],
   },
@@ -479,12 +476,6 @@ export function AdminDashboardLayout() {
             <BarChart3 className="w-5 h-5" />
             <span className="text-[10px] font-bold uppercase whitespace-nowrap">Reports</span>
           </Link>
-          {isFeatureEnabled('internships') && (
-            <Link to="/admin/internships" className={`flex flex-col items-center gap-0.5 px-2.5 py-2 rounded-lg shrink-0 ${isActive('/admin/internships') ? 'text-emerald-500 bg-emerald-500/5' : 'text-slate-400'}`}>
-              <Users className="w-5 h-5" />
-              <span className="text-[10px] font-bold uppercase whitespace-nowrap">Internships</span>
-            </Link>
-          )}
           {isFeatureEnabled('certificates') && (
             <Link to="/admin/certificates" className={`flex flex-col items-center gap-0.5 px-2.5 py-2 rounded-lg shrink-0 ${isActive('/admin/certificates') ? 'text-emerald-500 bg-emerald-500/5' : 'text-slate-400'}`}>
               <Award className="w-5 h-5" />

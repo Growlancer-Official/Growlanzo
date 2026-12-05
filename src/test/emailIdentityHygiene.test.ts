@@ -34,7 +34,6 @@ const PUBLIC_FRONTEND_SURFACES = [
 
 const CUSTOMER_FACING_BACKEND_FILES = [
   'supabase/functions/email-notifications/index.ts',
-  'supabase/functions/submit-report/index.ts',
   'supabase/functions/ai-ticket-responder/index.ts',
 ];
 
@@ -89,6 +88,9 @@ describe('email identity hygiene — private owner Gmail is not customer-facing'
       'supabase/functions/security-alert-notify/index.ts',
       'supabase/functions/internship-applications/index.ts',
       'supabase/functions/proposal-notifications/index.ts',
+      // Beta ops inbox: report/feedback notifications are delivered here and
+      // the address is never rendered in the product.
+      'supabase/functions/submit-report/index.ts',
     ];
 
     for (const rel of INTERNAL_ALERT_RECIPIENTS) {

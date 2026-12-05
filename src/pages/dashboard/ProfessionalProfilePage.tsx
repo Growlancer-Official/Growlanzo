@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { InfoTip } from '../../components/InfoTip';
 import { PageSkeleton } from '../../components/PageSkeleton';
 import { useAuth } from '../../context/AuthContext';
@@ -13,7 +14,7 @@ import { formatCurrency, currencySymbol } from '../../lib/currency';
 import { ReauthDialog } from '../../components/ReauthDialog';
 import { isReauthValid, verifyReauthBeforeAction, markReauthVerified } from '../../lib/reauth';
 import { EmailVerificationCard } from '../../components/EmailVerificationCard';
-import {AlertCircle, AlertTriangle, Bell, Briefcase, Camera, Check, CheckCircle2, Globe, Clock, Copy, CreditCard, IndianRupee, Edit2, Eye, EyeOff, Languages, Loader2, Lock, Info, Mail, MapPin, Monitor, QrCode, RefreshCw, Save, Settings, Shield, Star, Trash2, User, X, XCircle, } from 'lucide-react';
+import {AlertCircle, AlertTriangle, Bell, Briefcase, Camera, Check, CheckCircle2, Globe, Clock, Copy, CreditCard, GraduationCap, IndianRupee, Edit2, Eye, EyeOff, Languages, Loader2, Lock, Info, Mail, MapPin, Monitor, QrCode, RefreshCw, Save, Settings, Shield, Star, Trash2, User, X, XCircle, } from 'lucide-react';
 import { useCategories } from '../../hooks/useCategories';
 import { CategoryPicker } from '../../components/CategoryPicker';
 import { ProBadge } from '../../components/ProBadge';
@@ -22,6 +23,7 @@ import type { Tables } from '../../types/supabase';
 import type { PayoutMethod } from '../../lib/withdrawal';
 import { getNameChangeLock } from '../../lib/nameChangeLock';
 import { freelancerProfileCompletion } from '../../lib/profileCompletion';
+import { courseService, type CourseCompletion } from '../../lib/courses';
 
 
 
@@ -57,6 +59,9 @@ export function ProfessionalProfilePage() {
   // ── Profile state (from ProfilePage + FreelancerSettingsPage) ──
   const [profile, setProfile] = useState<Profile | null>(null);
   const [freelancerProfile, setFreelancerProfile] = useState<FreelancerProfile | null>(null);
+  // Read-only learning summary: completed tracks are public; in-progress count
+  // comes from the same server-owned enrollment table as the Courses page.
+  const [learning, setLearning] = useState<{ completed: CourseCompletion[]; active: number }>({ completed: [], active: 0 });
   const [isEditing, setIsEditing] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -282,6 +287,25 @@ export function ProfessionalProfilePage() {
       console.error('Error fetching profile:', error);
       setLoading(false);
     }
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (!user?.id) return;
+    let cancelled = false;
+    const loadLearning = async () => {
+      const [completed, state] = await Promise.all([
+        courseService.getCompletions(user.id),
+        courseService.getMyState(user.id),
+      ]);
+      if (cancelled) return;
+      const active = Object.entries(state.completedByCourse).filter(([courseId, done]) => {
+        const enrollment = state.enrollments[courseId];
+        return done > 0 && enrollment?.status !== 'completed';
+      }).length;
+      setLearning({ completed, active });
+    };
+    void loadLearning();
+    return () => { cancelled = true; };
   }, [user?.id]);
 
   // Pre-select saved categories ONCE both the profile and category list are loaded.
@@ -1228,6 +1252,41 @@ export function ProfessionalProfilePage() {
                       </div>
                       {formData.skills.length === 0 && (
                         <p className="text-xs text-slate-400 mt-2">Add skills to get better AI project matches</p>
+                      )}
+                    </div>
+                    <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm md:col-span-2">
+                      <div className="flex items-center justify-between gap-3 mb-3">
+                        <h3 className="font-bold text-slate-900 text-sm uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                          <GraduationCap className="w-4 h-4 text-emerald-600" /> Courses
+                        </h3>
+                        <Link to="/dashboard/courses" className="text-xs font-semibold text-emerald-700 hover:underline">
+                          Browse courses
+                        </Link>
+                      </div>
+                      {learning.completed.length === 0 && learning.active === 0 ? (
+                        <p className="text-sm text-slate-400">
+                          No courses yet. Skill-matched tracks appear on the Courses page, and a finished
+                          course is shown to clients on your public profile.
+                        </p>
+                      ) : (
+                        <div className="space-y-2">
+                          {learning.active > 0 && (
+                            <p className="text-xs text-slate-500">
+                              {learning.active} course{learning.active === 1 ? '' : 's'} in progress.
+                            </p>
+                          )}
+                          {learning.completed.map((completion) => (
+                            <div key={completion.id} className="flex items-start gap-2 rounded-lg bg-emerald-50 px-3 py-2">
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                              <div className="min-w-0">
+                                <p className="text-sm font-semibold text-slate-900">{completion.course?.title || 'Completed course'}</p>
+                                <p className="text-[11px] text-slate-500">
+                                  {completion.lessons_completed} lessons · visible to clients on your public profile
+                                </p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
                       )}
                     </div>
                     <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">

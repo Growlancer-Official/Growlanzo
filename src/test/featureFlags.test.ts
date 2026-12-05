@@ -15,10 +15,12 @@ import { isDeferredRoute, isFeatureEnabled } from '../lib/featureFlags';
  */
 
 describe('client feature switches', () => {
-  it('defaults every deferred module to OFF', () => {
+  it('ships contests and keeps internships/certificates OFF', () => {
+    // Contests are part of the Beta release. Internships and certificates stay
+    // withdrawn until their own legal/provider review is complete.
     expect(isFeatureEnabled('internships')).toBe(false);
     expect(isFeatureEnabled('certificates')).toBe(false);
-    expect(isFeatureEnabled('contests')).toBe(false);
+    expect(isFeatureEnabled('contests')).toBe(true);
   });
 
   it('treats every deferred URL as deferred by default', () => {
@@ -33,11 +35,6 @@ describe('client feature switches', () => {
       '/dashboard/certifications',
       '/dashboard/certifications/test-abc',
       '/admin/certificates',
-      '/contests',
-      '/contests/abc123',
-      '/dashboard/contests',
-      '/client/contests',
-      '/client/contests/create',
     ];
     for (const path of deferred) {
       expect(isDeferredRoute(path), `${path} must be deferred`).toBe(true);
@@ -66,6 +63,11 @@ describe('client feature switches', () => {
       '/client/projects',
       '/client/proposals',
       '/client/referrals',
+      '/contests',
+      '/contests/abc123',
+      '/dashboard/contests',
+      '/client/contests',
+      '/client/contests/create',
     ];
     for (const path of live) {
       expect(isDeferredRoute(path), `${path} must stay visible`).toBe(false);
@@ -73,7 +75,7 @@ describe('client feature switches', () => {
   });
 
   it('ignores query strings and hashes, and tolerates missing paths', () => {
-    expect(isDeferredRoute('/contests?tab=open')).toBe(true);
+    expect(isDeferredRoute('/contests?tab=open')).toBe(false);
     expect(isDeferredRoute('/client/contracts?tab=messages#thread')).toBe(false);
     expect(isDeferredRoute('/internships#roles')).toBe(true);
     expect(isDeferredRoute(null)).toBe(false);

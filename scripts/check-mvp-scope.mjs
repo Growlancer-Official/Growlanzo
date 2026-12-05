@@ -150,18 +150,26 @@ check('navigation does not advertise deferred modules', () => {
   const OVERVIEW = read('src/pages/dashboard/OverviewPage.tsx');
   for (const [name, src, needle] of [
     ['MainLayout contests', MAIN, "isFeatureEnabled('contests')"],
-    ['MainLayout internships', MAIN, "isFeatureEnabled('internships')"],
-    ['SiteFooter internships', FOOTER, "isFeatureEnabled('internships')"],
     ['DashboardLayout sidebar filter', DASH, 'isDeferredRoute'],
     ['ClientDashboardLayout sidebar filter', CLIENT_DASH, 'isDeferredRoute'],
     ['AdminDashboardLayout sidebar filter', ADMIN, 'isDeferredRoute'],
-    ['AdminDashboardLayout mobile bar', ADMIN, "isFeatureEnabled('internships')"],
-    ['AboutPage internships CTA', ABOUT, "isFeatureEnabled('internships')"],
     ['OverviewPage contests shortcut', OVERVIEW, "isFeatureEnabled('contests')"],
   ]) {
     if (!src.includes(needle)) throw new Error(`${name} still advertises a deferred module`);
   }
-  return 'header, footer, three sidebars, About CTA and dashboard shortcuts filter deferred modules';
+  // Internships are withdrawn from the Beta: the gated routes remain for old
+  // links, but nothing in navigation or a CTA may point at them.
+  for (const [name, src] of [
+    ['MainLayout', MAIN],
+    ['SiteFooter', FOOTER],
+    ['AdminDashboardLayout', ADMIN],
+    ['AboutPage', ABOUT],
+  ]) {
+    if (src.includes('ROUTES.INTERNSHIPS') || src.includes('"/internships"')) {
+      throw new Error(`${name} still links to internships`);
+    }
+  }
+  return 'header, footer, sidebars and dashboard shortcuts filter deferred modules';
 });
 
 check('subscription charges reserve the billing period first', () => {

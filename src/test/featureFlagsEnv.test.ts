@@ -17,8 +17,8 @@ afterEach(() => {
 });
 
 describe('feature flags read their env var', () => {
-  it('defaults to OFF when nothing is set (fail-closed)', () => {
-    expect(isFeatureEnabled('contests')).toBe(false);
+  it('keeps the fail-closed default for deferred modules and ships contests', () => {
+    expect(isFeatureEnabled('contests')).toBe(true);
     expect(isFeatureEnabled('internships')).toBe(false);
     expect(isFeatureEnabled('certificates')).toBe(false);
   });
@@ -43,8 +43,9 @@ describe('feature flags read their env var', () => {
   });
 
   it('a real env flip changes route gating, not just the getter', () => {
-    // The point of the flag: with contests enabled the route is no longer
-    // deferred, so the nav entry and the router agree with the server switch.
+    // The point of the flag: an explicit "false" defers the route, so the nav
+    // entry and the router agree with the switch.
+    vi.stubEnv('VITE_FEATURE_CONTESTS_ENABLED', 'false');
     expect(isDeferredRoute('/contests')).toBe(true);
     vi.stubEnv('VITE_FEATURE_CONTESTS_ENABLED', 'true');
     expect(isDeferredRoute('/contests')).toBe(false);

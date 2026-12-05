@@ -8,6 +8,7 @@ import {
   Bug,
   CheckCircle2,
   Clock,
+  Headphones,
   Loader2,
   Lock,
   Mail,
@@ -222,7 +223,7 @@ export function ReportFeedbackPage() {
                 </div>
                 <div>
                   <h2 className="font-bold text-slate-900 text-sm">Direct to Team</h2>
-                  <p className="text-xs text-slate-500">Sent to support@growlanzo.com</p>
+                  <p className="text-xs text-slate-500">Delivered straight to our team</p>
                 </div>
               </div>
             </div>
@@ -239,21 +240,15 @@ export function ReportFeedbackPage() {
               </div>
             </div>
 
-            {/* Direct email fallback */}
+            {/* Support stays in the product: a report becomes a saved ticket. */}
             <div className="bg-gradient-to-br from-emerald-50 to-white rounded-xl p-3 border border-emerald-100 shadow-sm">
               <h2 className="font-bold text-slate-900 text-sm mb-2 flex items-center gap-3">
-                <Mail className="w-4 h-4 text-emerald-600" /> Prefer email?
+                <Headphones className="w-4 h-4 text-emerald-600" /> Need a reply?
               </h2>
-              <p className="text-xs text-slate-500 mb-3">
-                You can always write to us directly — we read every message.
+              <p className="text-xs text-slate-500">
+                Open a support ticket from your dashboard. The conversation is saved and the team
+                follows up in the same thread, so you never wait on an external channel.
               </p>
-              <a
-                href="mailto:support@growlanzo.com"
-                className="inline-flex items-center gap-3 px-4 py-2 bg-white border border-emerald-200 text-emerald-700 rounded-xl text-sm font-semibold hover:bg-emerald-50 transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-                support@growlanzo.com
-              </a>
             </div>
           </div>
 

@@ -693,3 +693,22 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   difference the deck's notes call out: the overview sums `platform_fee` over
   every contract (₹19,850) while Finance shows realised commission on released
   escrow (₹11,800) — different questions, not a bug.
+
+**Beta learning, in-app support, contests live (2026-12-06).** Added the
+  skill-matched course system (`20271206000000_skill_courses.sql`): six curated
+  tracks, three modules each, authored lessons; progress and completion are
+  written only by `enroll_in_skill_course` / `complete_course_lesson`, and
+  `skill_course_completions` is publicly readable so a finished course appears
+  on the freelancer's public profile. New `/dashboard/courses` +
+  `/dashboard/courses/:slug` pages and a read-only Courses card on the profile.
+  Support is now in-app only: removed the footer mailbox and the email fallbacks
+  from the support surfaces (ticket replies continue in the same saved thread),
+  removed all internship navigation/CTAs (routes stay gated for old links), and
+  enabled contests by default for the Beta (`VITE_FEATURE_CONTESTS_ENABLED` +
+  `featureFlags` default). Beta ops routing: `submit-report` defaults to the
+  owner's monitored inbox as a recipient only; no address is rendered in the
+  product. Verified locally: typecheck, lint (0 errors), 1009 tests passed / 1
+  skipped, production build, `docs:map` current. **Not verified live:** this
+  cloud workspace holds an expired Supabase key (anon + service role both 401),
+  so the migration/seed and any browser run against production are unverified
+  here; Backend Deploy applies the migration on push.

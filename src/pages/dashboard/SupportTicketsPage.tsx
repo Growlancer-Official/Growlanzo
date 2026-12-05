@@ -4,7 +4,7 @@ import { PageSkeleton } from '../../components/PageSkeleton';
 import { useState, useEffect, useCallback } from 'react';
 import {
   Headphones, Plus, ChevronDown, ChevronUp, MessageSquare, Bot, HelpCircle,
-  Clock, CheckCircle2, AlertCircle, Send, LifeBuoy, Loader2, Mail,
+  Clock, CheckCircle2, AlertCircle, Send, LifeBuoy, Loader2,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useProStatus } from '../../hooks/useProStatus';
@@ -162,7 +162,7 @@ export default function SupportTicketsPage() {
     const answer = await ticketService.askAI(ticket);
     setThreadSending(false);
     if (!answer.success) {
-      setThreadError(answer.error || 'AI Support is temporarily unavailable. Email support@growlanzo.com for human help.');
+      setThreadError(answer.error || 'AI Support is temporarily unavailable. Reply below and our team will pick this ticket up here.');
       return;
     }
     await loadThread(ticket.id);
@@ -199,9 +199,9 @@ export default function SupportTicketsPage() {
             <Headphones className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Support Tickets <InfoTip title="How support works" text="Create an in-app ticket and Growlanzo AI will work through the issue with you. Your conversation stays saved and updates live; mark it resolved only after the solution works for you. If AI cannot safely handle it, email support@growlanzo.com. Other support channels are coming soon." /></h1>
+            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Support Tickets <InfoTip title="How support works" text="Create an in-app ticket and Growlanzo AI will work through the issue with you. Your conversation stays saved and updates live; if AI cannot safely handle something, reply in the same ticket and the team follows up there. Mark it resolved only after the solution works for you. Everything happens in this ticket — no external channel needed." /></h1>
             <p className="text-slate-500 text-xs">
-              In-app AI support · email fallback · other channels coming soon
+              In-app AI support · saved conversation · included on both plans
               {isPro && (
                 <span className="ml-2 font-semibold text-emerald-600">· Priority support active</span>
               )}
@@ -245,7 +245,7 @@ export default function SupportTicketsPage() {
             <p className="text-sm text-slate-600 mt-1 max-w-2xl">
               {isPro
                 ? 'Tickets you open are escalated in the queue and answered through the faster AI lane. First-response target: within 12 business hours.'
-                : 'Tickets, the AI assistant, the Help Center and email are all included on the free plan. First-response target: within 2 business days.'}
+                : 'Tickets, the AI assistant and the Help Center are all included on the free plan. First-response target: within 2 business days.'}
             </p>
             {isPro ? (
               <p className="text-xs text-amber-800 mt-2">
@@ -463,7 +463,7 @@ export default function SupportTicketsPage() {
                     {threadError && (
                       <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800 space-y-2">
                         <p>{threadError}</p>
-                        <a className="inline-flex items-center gap-1 underline font-semibold" href={`mailto:support@growlanzo.com?subject=${encodeURIComponent(`Support ticket ${ticket.id.slice(0, 8)}: ${ticket.subject}`)}`}><Mail className="w-3.5 h-3.5" /> Email support</a>
+                        <p className="text-xs">Your ticket is saved. Reply below and the team will continue here — you do not need to contact anyone outside the app.</p>
                       </div>
                     )}
                     <form onSubmit={(event) => { event.preventDefault(); void handleReply(ticket); }} className="space-y-2">
@@ -477,7 +477,7 @@ export default function SupportTicketsPage() {
                           <button type="button" onClick={() => void handleResolve(ticket)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-white"><CheckCircle2 className="w-4 h-4" /> My issue is resolved</button>
                         )}
                       </div>
-                      <p className="text-xs text-slate-500">AI cannot access or change your account, payment, or verification. For those issues, email is available now; other channels are coming soon.</p>
+                      <p className="text-xs text-slate-500">AI cannot access or change your account, payment, or verification. For those issues, reply here and the team follows up in this same ticket.</p>
                     </form>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
                       <span>Created: {new Date(ticket.created_at).toLocaleString()}</span>

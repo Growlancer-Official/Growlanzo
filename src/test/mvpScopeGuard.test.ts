@@ -156,18 +156,24 @@ describe('every deferred page is behind a switch in the router', () => {
     expect(ungated.map(([p]) => p), 'these pages are rendered without a switch').toEqual([]);
   });
 
-  it('does not advertise them in the header, footer or sidebars', () => {
+  it('advertises contests (shipped in the Beta) and never internships (withdrawn)', () => {
     expect(read('src/layouts/MainLayout.tsx')).toMatch(/isFeatureEnabled\('contests'\)/);
-    expect(read('src/layouts/MainLayout.tsx')).toMatch(/isFeatureEnabled\('internships'\)/);
-    expect(read('src/components/SiteFooter.tsx')).toMatch(/isFeatureEnabled\('internships'\)/);
     expect(read('src/layouts/DashboardLayout.tsx')).toMatch(/isDeferredRoute/);
     expect(read('src/layouts/ClientDashboardLayout.tsx')).toMatch(/isDeferredRoute/);
-    // The admin shell and in-page CTAs advertise the same modules — they are
-    // part of the same promise: navigation never links to what is not shipped.
     expect(read('src/layouts/AdminDashboardLayout.tsx')).toMatch(/isDeferredRoute/);
-    expect(read('src/layouts/AdminDashboardLayout.tsx')).toMatch(/isFeatureEnabled\('internships'\)/);
-    expect(read('src/pages/AboutPage.tsx')).toMatch(/isFeatureEnabled\('internships'\)/);
     expect(read('src/pages/dashboard/OverviewPage.tsx')).toMatch(/isFeatureEnabled\('contests'\)/);
+
+    // Internships were withdrawn from the Beta. The routes stay gated for old
+    // links, but no navigation or CTA may point at them.
+    for (const rel of [
+      'src/layouts/MainLayout.tsx',
+      'src/components/SiteFooter.tsx',
+      'src/layouts/AdminDashboardLayout.tsx',
+      'src/pages/AboutPage.tsx',
+    ]) {
+      const src = read(rel);
+      expect(src.includes("ROUTES.INTERNSHIPS") || src.includes('"/internships"'), rel).toBe(false);
+    }
   });
 });
 

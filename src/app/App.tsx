@@ -112,6 +112,8 @@ const SkillCertificationsPage = lazy(() => import('@pages/dashboard/SkillCertifi
 const SkillTestPage = lazy(() => import('@pages/dashboard/SkillTestPage').then(m => ({ default: m.SkillTestPage })));
 const TimeTrackingPage = lazy(() => import('@pages/dashboard/TimeTrackingPage').then(m => ({ default: m.TimeTrackingPage })));
 const ContestsDashboardPage = lazy(() => import('@pages/dashboard/ContestsDashboardPage').then(m => ({ default: m.ContestsDashboardPage })));
+const CoursesPage = lazy(() => import('@pages/dashboard/CoursesPage').then(m => ({ default: m.CoursesPage })));
+const CourseDetailPage = lazy(() => import('@pages/dashboard/CourseDetailPage').then(m => ({ default: m.CourseDetailPage })));
 
 
 // Dashboard Pages - Client
@@ -381,6 +383,10 @@ function App() {
                   path="contests"
                   element={CONTESTS_ENABLED ? <ContestsDashboardPage /> : <FeatureUnavailablePage />}
                 />
+                {/* Skill-matched courses: catalog, modules and completion are
+                    owned by Postgres (migration 20271206000000). */}
+                <Route path="courses" element={<CoursesPage />} />
+                <Route path="courses/:slug" element={<CourseDetailPage />} />
                 <Route path="help-center" element={<HelpCenterPage dashboard />} />
               </Route>
 

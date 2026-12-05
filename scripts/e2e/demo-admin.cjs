@@ -39,7 +39,7 @@ const H = { apikey: SERVICE, Authorization: `Bearer ${SERVICE}`, 'Content-Type':
 const STATE = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
 const EMAIL = 'demo.admin@growlanzo.com';
 const NAME = 'Growlanzo Ops';
-const PASSWORD = STATE.logins.c1.password;
+const demoPassword = STATE.logins.c1.password;
 
 async function rest(pathname, init = {}) {
   const r = await fetch(`${URL}/rest/v1/${pathname}`, { ...init, headers: { ...H, ...(init.headers || {}) } });
@@ -74,7 +74,7 @@ async function findAuthUser() {
     const r = await fetch(`${URL}/auth/v1/admin/users`, {
       method: 'POST',
       headers: H,
-      body: JSON.stringify({ email: EMAIL, password: PASSWORD, email_confirm: true, user_metadata: { name: NAME, role: 'admin' } }),
+      body: JSON.stringify({ email: EMAIL, password: demoPassword, email_confirm: true, user_metadata: { name: NAME, role: 'admin' } }),
     });
     const body = await r.json().catch(() => null);
     if (!r.ok || !body?.id) throw new Error(`create user → ${r.status} ${JSON.stringify(body).slice(0, 200)}`);
@@ -84,7 +84,7 @@ async function findAuthUser() {
     const r = await fetch(`${URL}/auth/v1/admin/users/${user.id}`, {
       method: 'PUT',
       headers: H,
-      body: JSON.stringify({ password: PASSWORD, email_confirm: true, user_metadata: { name: NAME, role: 'admin' } }),
+      body: JSON.stringify({ password: demoPassword, email_confirm: true, user_metadata: { name: NAME, role: 'admin' } }),
     });
     if (!r.ok) throw new Error(`update user → ${r.status}`);
     console.log('auth user exists', EMAIL);
@@ -119,14 +119,14 @@ async function findAuthUser() {
   const signIn = await fetch(`${URL}/auth/v1/token?grant_type=password`, {
     method: 'POST',
     headers: { apikey: ENV.VITE_SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: EMAIL, password: PASSWORD }),
+    body: JSON.stringify({ email: EMAIL, password: demoPassword }),
   });
   const session = await signIn.json().catch(() => null);
   if (!session?.access_token) throw new Error(`sign-in failed → ${signIn.status} ${JSON.stringify(session).slice(0, 160)}`);
   const check = await rest(`profiles_private?select=is_admin&id=eq.${id}`);
   console.log('signed in ok; is_admin =', check[0]?.is_admin);
 
-  STATE.logins.admin = { email: EMAIL, password: PASSWORD, id, name: NAME };
+  STATE.logins.admin = { email: EMAIL, password: demoPassword, id, name: NAME };
   STATE.ids.admin = id;
   fs.writeFileSync(STATE_FILE, JSON.stringify(STATE, null, 2));
   console.log('wrote logins.admin to', path.relative(ROOT, STATE_FILE));

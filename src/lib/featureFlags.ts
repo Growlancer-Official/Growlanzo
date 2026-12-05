@@ -8,7 +8,6 @@
  * available but the API answers 410" — never to "page hidden but API live".
  *
  * Enabling at runtime (staging only):
- *   VITE_FEATURE_CONTESTS_ENABLED=true
  *   VITE_FEATURE_INTERNSHIPS_ENABLED=true
  *   VITE_FEATURE_CERTIFICATES_ENABLED=true
  * and the matching `FEATURE_*_ENABLED=true` on the Supabase function side.
@@ -90,7 +89,10 @@ export type ClientFeature = 'internships' | 'certificates' | 'contests';
 const DEFAULTS: Record<ClientFeature, boolean> = {
   internships: false,
   certificates: false,
-  contests: false,
+  // Contests are part of the Beta release: real escrow-funded prizes, awarded
+  // through the existing contest RPCs. Internships and certificates stay
+  // deferred.
+  contests: true,
 };
 
 /**

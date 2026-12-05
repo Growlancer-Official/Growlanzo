@@ -25,6 +25,7 @@ import {
   Crown,
   Award,
   Trophy,
+  GraduationCap,
   HelpCircle,
   LifeBuoy,
   ShieldCheck,
@@ -87,6 +88,7 @@ const sidebarGroups: SidebarGroup[] = [
     label: 'GROWTH',
     links: [
       { id: 'analytics', path: '/dashboard/analytics', icon: BarChart3, label: 'Analytics' },
+      { id: 'courses', path: '/dashboard/courses', icon: GraduationCap, label: 'Courses' },
       { id: 'certifications', path: '/dashboard/certifications', icon: Award, label: 'Certifications' },
       { id: 'referrals', path: '/dashboard/referrals', icon: Share2, label: 'Referrals' },
       { id: 'pro', path: '/dashboard/pro', icon: Crown, label: 'Premium' },

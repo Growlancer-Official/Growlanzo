@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail, MapPin, ShieldCheck } from 'lucide-react';
-import { isFeatureEnabled } from '../lib/featureFlags';
+import { ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
 import { openConsentPreferences } from '../lib/consent';
 import { BrandLogo } from './BrandLogo';
 
@@ -43,8 +42,8 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
               <Link to="/pricing" className="font-semibold text-emerald-700 hover:text-emerald-800">
                 14-day Premium trial — no card required
               </Link>{' '}
-              for freelancers and clients. Basic support (tickets, AI assistant, email) is free for
-              everyone; Premium adds priority support. The PRO badge means an active subscription only.
+              for freelancers and clients. In-app support (saved tickets, AI assistant, Help Center) is
+              free for everyone; Premium adds priority support. The PRO badge means an active subscription only.
             </p>
           </div>
 
@@ -56,8 +55,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
               <li><Link to="/features" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Features</Link></li>
               <li><Link to="/categories" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Categories</Link></li>
               <li><Link to="/pricing" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Pricing</Link></li>
-              {/* Deferred for early access — not advertised in the footer. */}
-              {isFeatureEnabled('internships') && <li><Link to="/internships" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Internships</Link></li>}
+              <li><Link to="/contests" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Contests</Link></li>
             </ul>
           </div>
 
@@ -68,7 +66,6 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
               <li><Link to="/about" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">About</Link></li>
               <li><Link to="/philosophy" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Philosophy</Link></li>
               <li><Link to="/contact" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Contact</Link></li>
-              {isFeatureEnabled('internships') && <li><Link to="/careers" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Careers</Link></li>}
               <li><Link to="/freelancers" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Find Freelancers</Link></li>
             </ul>
           </div>
@@ -119,11 +116,9 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                 Built for clarity, speed, and trust. All rights reserved.
               </div>
               <div className="mt-1 text-xs text-slate-400">
-                Operated from India · Grievances:{' '}
-                <a href="mailto:support@growlanzo.com" className="text-slate-500 hover:text-emerald-600 transition-colors">
-                  support@growlanzo.com
-                </a>
-                {' '}— acknowledged within 24 hours, resolved within 15 days.
+                Operated from India · Support runs inside the app — every account can open a saved
+                ticket from its dashboard. Every issue is acknowledged within 24 hours and resolved
+                within 15 days.
               </div>
               <div className="mt-3 flex items-center gap-3">
                 {/* Follow Us on Social Media */}
@@ -162,13 +157,6 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
                   </svg>
-                </a>
-                <a
-                  href="mailto:support@growlanzo.com"
-                  aria-label="Email Growlanzo support"
-                  className="inline-flex items-center justify-center h-9 w-9 rounded-full ring-1 ring-slate-200 text-slate-500 hover:text-emerald-600 hover:ring-emerald-300 hover:bg-emerald-50 transition-all duration-200"
-                >
-                  <Mail className="w-4 h-4" />
                 </a>
               </div>
             </div>

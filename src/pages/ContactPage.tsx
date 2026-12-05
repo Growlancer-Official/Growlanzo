@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AIChatSupport } from '../components/AIChatSupport';
 import { useAuth } from '../context/AuthContext';
-import { ArrowLeft, Clock, Headphones, Mail, MessageSquare, Phone, Shield, Sparkles, Zap,  } from 'lucide-react';
+import { ArrowLeft, Clock, Headphones, MessageSquare, Phone, Shield, Sparkles, Zap,  } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 
 export function ContactPage() {
@@ -152,13 +152,13 @@ export function ContactPage() {
 
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4 text-indigo-600" />
+                  <Headphones className="w-4 h-4 text-indigo-600" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-slate-900">Email support</p>
+                  <p className="text-xs font-bold text-slate-900">Human follow-up in the same ticket</p>
                   <p className="text-[11px] text-slate-500 leading-relaxed">
-                    For account, payment or verification changes AI cannot make:{' '}
-                    <a className="font-semibold text-emerald-600 hover:text-emerald-700 underline" href="mailto:support@growlanzo.com">support@growlanzo.com</a>
+                    For account, payment or verification changes AI cannot make, reply in your support
+                    ticket and the team continues there. Nothing is handled outside the app.
                   </p>
                 </div>
               </div>
@@ -168,7 +168,7 @@ export function ContactPage() {
                 <p className="text-xs font-bold text-slate-900">Support tiers</p>
                 <p className="text-[11px] text-slate-500 leading-relaxed">
                   <strong className="text-slate-700">Basic — free for every account:</strong> tickets, the AI
-                  assistant, the Help Center and email. First-response target 2 business days.
+                  assistant and the Help Center. First-response target 2 business days.
                 </p>
                 <p className="text-[11px] text-slate-500 leading-relaxed">
                   <strong className="text-slate-700">Priority — with Premium:</strong> tickets are escalated in the
