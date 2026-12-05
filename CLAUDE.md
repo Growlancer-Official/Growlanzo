@@ -652,3 +652,26 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   lint 0, tests 1010 passed (1 skipped), build 0. Live create/revoke not
   exercised from this workspace — it holds no Supabase credentials; Backend
   Deploy applies the migration and deploys the function on push.
+
+**Live investor demo world + full surface audit (2026-12-05).** The production
+  database was almost empty (1 project, 1 contract, 0 services), so every
+  dashboard showed empty states. Added `scripts/e2e/demo-world.cjs`, an
+  idempotent seeder that builds one presentable two-sided marketplace through
+  the real RPCs: 2 client brands + 5 freelancers on `demo.*@growlanzo.com`,
+  12 projects, 17 proposals, 9 contracts (4 completed with released escrow,
+  1 active with funded milestones, messages, tasks, notes and time entries),
+  9 three-tier services, 11 portfolio items, 8 reviews, 1 six-role team project
+  (2 roles hired on their own contracts), notices, referrals + Grow Coins,
+  support threads, 2 resolved disputes and 1 past payout. Money moves only via
+  `create_contract_with_escrow` → `fund_escrow_from_wallet` → `mark_*` →
+  `release_escrow`; a re-run reuses every row and rewrites wallets to the
+  narrated balances (client ₹1.5L available / ₹1.43L in escrow, freelancer
+  ₹91,850 available after a ₹25,000 payout). Added
+  `scripts/e2e/demo-audit.cjs`, which signs in as both demo users and walks the
+  homepage plus every client and freelancer dashboard route, recording the
+  heading, row counts, rupee figures, empty-state copy and screenshots under
+  `artifacts/demo/shots/`. Measured: 5 public + 21 client + 21 freelancer
+  surfaces, 0 page errors, no unintended empty states. Verification badge stays
+  honestly absent (trust columns are trigger-protected; KYC is still the
+  documented dev-mode flow), and contests/certifications render their
+  early-access gate by design.

@@ -1700,5 +1700,5 @@ module.exports = {
   saveState,
   loadState,
   // helpers for one-off live diagnostics from the same code path the suite uses
-  _internals: { sessionFor, validSession, newPage, bootAuthed, pageFacts, admin, adminRows, listAuthUsers, setWallet, ensureAccount },
+  _internals: { sessionFor, validSession, newPage, bootAuthed, pageFacts, admin, adminRows, listAuthUsers, setWallet, ensureAccount, STORAGE_KEY },
 };
