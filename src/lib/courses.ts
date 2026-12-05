@@ -80,7 +80,9 @@ function normalize(value: string): string {
 
 /** True when the freelancer's skill list and the course's skill keys overlap. */
 export function courseMatchesSkills(course: SkillCourse, skills: string[]): boolean {
-  if (!skills || skills.length === 0) return true; // no skills yet → show everything
+  // No skills yet means no claimed match — the page still lists the full
+  // catalog, but the "matched" count must not pretend all six are for you.
+  if (!skills || skills.length === 0) return false;
   const mine = skills.map(normalize).filter(Boolean);
   return course.skill_keys.some((key) => {
     const k = normalize(key);
@@ -126,7 +128,10 @@ export const courseService = {
   async getCatalog(): Promise<SkillCourse[]> {
     const { data, error } = await db
       .from('skill_courses')
-      .select('*, skill_course_modules(*, skill_course_lessons(*))')
+      // Alias the embedded relations to the shape this module consumes. Without
+      // the alias PostgREST returns `skill_course_modules`, so `course.modules`
+      // was undefined and every card rendered "0 modules · 0 lessons".
+      .select('*, modules:skill_course_modules(*, lessons:skill_course_lessons(*))')
       .eq('is_published', true)
       .order('sort_order', { ascending: true });
 
@@ -140,7 +145,7 @@ export const courseService = {
   async getCourseBySlug(slug: string): Promise<SkillCourse | null> {
     const { data, error } = await db
       .from('skill_courses')
-      .select('*, skill_course_modules(*, skill_course_lessons(*))')
+      .select('*, modules:skill_course_modules(*, lessons:skill_course_lessons(*))')
       .eq('slug', slug)
       .eq('is_published', true)
       .maybeSingle();

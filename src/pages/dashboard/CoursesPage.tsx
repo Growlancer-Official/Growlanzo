@@ -43,7 +43,9 @@ export function CoursesPage() {
     const [catalog, ownState, profile] = await Promise.all([
       courseService.getCatalog(),
       courseService.getMyState(user.id),
-      supabase.from('profiles').select('skills').eq('id', user.id).maybeSingle(),
+      // Skills are stored on freelancer_profiles, not profiles (profiles has no
+      // `skills` column; selecting it returns 400 and silently emptied matching).
+      supabase.from('freelancer_profiles').select('skills').eq('user_id', user.id).maybeSingle(),
     ]);
     setCourses(catalog);
     setState(ownState);
