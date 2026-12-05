@@ -675,3 +675,21 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   honestly absent (trust columns are trigger-protected; KYC is still the
   documented dev-mode flow), and contests/certifications render their
   early-access gate by design.
+
+**Admin-side demo capture + single live deck (2026-12-05).** The deck now has to
+  show the operator console, so added `scripts/e2e/demo-admin.cjs`, which
+  creates the `demo.admin@growlanzo.com` account and grants admin through the
+  platform's own `admin_grant_sub_admin` SECURITY DEFINER RPC (the profile guard
+  trigger correctly refuses direct service-role writes to the privilege
+  columns). `scripts/e2e/deck-admin.cjs` signs in as that account and captures
+  the twelve admin surfaces (overview, users, projects, contracts, payments,
+  finance, withdrawals, disputes, support, verification, reports, team) into
+  `artifacts/deck-2026-12/screens/`. All twelve rendered signed in on
+  production with real rows: overview 10 recent users / 7 rupee figures,
+  users 25 rows, contracts 9, payments 15, finance 5. Deleted the superseded
+  `investor-pitch-deck/` screenshot set from the repo (screenshots-v2/v3) and
+  the old local deck artefacts; the two old deck documents were renamed
+  `OLD — …` because the artifact API has no delete. Known, documented
+  difference the deck's notes call out: the overview sums `platform_fee` over
+  every contract (₹19,850) while Finance shows realised commission on released
+  escrow (₹11,800) — different questions, not a bug.
