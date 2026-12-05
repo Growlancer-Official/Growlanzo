@@ -1,4 +1,4 @@
-import { Suspense, useState, useEffect, useRef, useCallback } from 'react';
+import { Suspense, useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -22,23 +22,28 @@ import {
   Inbox,
   LogOut,
   Mail,
+  UserPlus,
 } from 'lucide-react';
 import { AdminDashboardFallback } from '../components/LoadingSkeleton';
 import { NotificationsPanel } from '../components/NotificationsPanel';
 import { adminLogout, getAdminSession } from '../components/AdminAuthGuard';
 import { isDeferredRoute, isFeatureEnabled } from '../lib/featureFlags';
 import { BrandLogo } from '../components/BrandLogo';
+import { supabase } from '../lib/supabase';
 
 interface SidebarItem {
   id: string;
   path?: string;
   icon: React.ComponentType<{ className?: string }>;
   label: string;
+  /** Owner-only entry: hidden from sub-admins (the page gates again itself). */
+  superOnly?: boolean;
   children?: { path: string; label: string; icon: React.ComponentType<{ className?: string }> }[];
 }
 
 const sidebarSections: SidebarItem[] = [
   { id: 'overview', path: '/admin', icon: LayoutDashboard, label: 'Overview' },
+  { id: 'admin-team', path: '/admin/team', icon: UserPlus, label: 'Admin Signup', superOnly: true },
   { id: 'users', path: '/admin/users', icon: Users, label: 'Users' },
   { id: 'projects', path: '/admin/projects', icon: FolderKanban, label: 'Projects' },
   { id: 'contracts', path: '/admin/contracts', icon: Handshake, label: 'Contracts' },
@@ -93,6 +98,24 @@ export function AdminDashboardLayout() {
   const searchRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
+  // Owner-only navigation entries. The server re-checks this flag on every
+  // team mutation; the nav filter is only presentation.
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const { data } = await supabase.rpc('is_super_admin' as never);
+      if (!cancelled) setIsSuperAdmin(data === true);
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  const navSections = useMemo(
+    () => visibleSidebarSections.filter((section) => !section.superOnly || isSuperAdmin),
+    [isSuperAdmin],
+  );
+
   // Track expanded sections for slide-down submenus
   const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set());
 
@@ -107,7 +130,7 @@ export function AdminDashboardLayout() {
 
   // Auto-expand section if a sub-item is active
   useEffect(() => {
-    visibleSidebarSections.forEach(section => {
+    navSections.forEach(section => {
       if (section.children) {
         const isChildActive = section.children.some(child => {
           const childPath = child.path.split('?')[0];
@@ -125,7 +148,7 @@ export function AdminDashboardLayout() {
         }
       }
     });
-  }, [currentPath]);
+  }, [currentPath, navSections]);
 
   // Get admin session info (set by AdminAuthGuard before rendering)
   const [adminName, setAdminName] = useState('Admin');
@@ -148,7 +171,7 @@ export function AdminDashboardLayout() {
     const q = query.toLowerCase();
     const results: { label: string; path: string; icon: React.ReactNode }[] = [];
     
-    visibleSidebarSections.forEach(item => {
+    navSections.forEach(item => {
       const Icon = item.icon;
       // Check parent
       if (item.path && (item.label.toLowerCase().includes(q) || item.id.toLowerCase().includes(q))) {
@@ -218,7 +241,7 @@ export function AdminDashboardLayout() {
 
         {/* Navigation */}
         <nav className="flex-1 space-y-0.5 overflow-y-auto" style={{ scrollbarWidth: 'thin' }}>
-          {visibleSidebarSections.map((item) => {
+          {navSections.map((item) => {
             const hasChildren = item.children && item.children.length > 0;
             const isExpanded = expandedSections.has(item.id);
             
@@ -414,6 +437,12 @@ export function AdminDashboardLayout() {
             <LayoutDashboard className="w-5 h-5" />
             <span className="text-[10px] font-bold uppercase whitespace-nowrap">Dash</span>
           </Link>
+          {isSuperAdmin && (
+            <Link to="/admin/team" className={`flex flex-col items-center gap-0.5 px-2.5 py-2 rounded-lg shrink-0 ${isActive('/admin/team') ? 'text-emerald-500 bg-emerald-500/5' : 'text-slate-400'}`}>
+              <UserPlus className="w-5 h-5" />
+              <span className="text-[10px] font-bold uppercase whitespace-nowrap">Admins</span>
+            </Link>
+          )}
           <Link to="/admin/users" className={`flex flex-col items-center gap-0.5 px-2.5 py-2 rounded-lg shrink-0 ${isActive('/admin/users') ? 'text-emerald-500 bg-emerald-500/5' : 'text-slate-400'}`}>
             <Users className="w-5 h-5" />
             <span className="text-[10px] font-bold uppercase whitespace-nowrap">Users</span>

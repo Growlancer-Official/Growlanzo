@@ -634,3 +634,21 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   when RazorpayX is activated.
   Verified locally: typecheck 0, lint 0 errors (1 pre-existing warning), tests
   1009 passed (1 skipped), build 0.
+
+**Owner-only admin signup + sub-admins (2026-12-05).** The admin console now has
+  a real owner tier: `profiles_private.is_super_admin`. Only that account can
+  open `/admin/team` ("Admin Signup") and create sub-admins with an email and
+  password the owner chooses, or remove them. Sub-admins keep the full admin
+  surface (every existing `is_admin` gate is unchanged); they cannot add or
+  remove admins. Server-side enforcement lives in the `admin-team` edge function
+  (`auth.getUser()` → `is_admin` → `is_super_admin`) plus the
+  `admin_grant_sub_admin` / `admin_revoke_sub_admin` SECURITY DEFINER RPCs;
+  revoking restores the account's previous role instead of guessing. The roster
+  comes from the owner-only `admin_team_list()` RPC and refreshes live through
+  the `admin_team_events` Realtime signal table (one row per change), so the
+  profiles table is never broadcast. The guard trigger now also blocks
+  browser writes to `is_super_admin` and the membership columns. Migration:
+  `20271205000000_super_admin_and_admin_team.sql`. Verified locally: typecheck 0,
+  lint 0, tests 1010 passed (1 skipped), build 0. Live create/revoke not
+  exercised from this workspace — it holds no Supabase credentials; Backend
+  Deploy applies the migration and deploys the function on push.

@@ -158,6 +158,7 @@ const AdminSupportTicketsPage = lazy(() => import('@pages/admin/AdminSupportTick
 const AdminUserReportsPage = lazy(() => import('@pages/admin/AdminUserReportsPage').then(m => ({ default: m.AdminUserReportsPage })));
 const AdminWaitlistPage = lazy(() => import('@pages/admin/AdminWaitlistPage').then(m => ({ default: m.AdminWaitlistPage })));
 const AdminDataIsolationPage = lazy(() => import('@pages/admin/AdminDataIsolationPage').then(m => ({ default: m.AdminDataIsolationPage })));
+const AdminTeamPage = lazy(() => import('@pages/admin/AdminTeamPage').then(m => ({ default: m.AdminTeamPage })));
 
 // Onboarding
 const OnboardingPage = lazy(() => import('@pages/OnboardingPage').then(m => ({ default: m.OnboardingPage })));
@@ -471,6 +472,7 @@ function App() {
                 <Route path="user-reports" element={<AdminUserReportsPage />} />
                 <Route path="waitlist" element={<AdminWaitlistPage />} />
                 <Route path="data-isolation" element={<AdminDataIsolationPage />} />
+                <Route path="team" element={<AdminTeamPage />} />
               </Route>
 
               {/* Waitlist Route (public, no layout) */}

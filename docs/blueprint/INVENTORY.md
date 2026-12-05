@@ -4,24 +4,24 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **793 files** across 12 groups.
+Total tracked structure: **797 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
-| Pages | 98 |
+| Pages | 99 |
 | Layouts | 4 |
 | Components | 55 |
 | Context & hooks | 10 |
-| Client libraries & services | 74 |
-| Edge functions | 35 |
+| Client libraries & services | 75 |
+| Edge functions | 36 |
 | Edge shared modules | 14 |
-| Database migrations | 350 |
+| Database migrations | 351 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 92 |
 | Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
-## Pages (98)
+## Pages (99)
 
 Every route renders one of these. Page files are lazy-loaded from `src/app/App.tsx` unless noted there.
 
@@ -40,6 +40,7 @@ Every route renders one of these. Page files are lazy-loaded from `src/app/App.t
 - `src/pages/admin/AdminReportsPage.tsx`
 - `src/pages/admin/AdminSubscriptionsPage.tsx`
 - `src/pages/admin/AdminSupportTicketsPage.tsx`
+- `src/pages/admin/AdminTeamPage.tsx`
 - `src/pages/admin/AdminUserReportsPage.tsx`
 - `src/pages/admin/AdminUsersPage.tsx`
 - `src/pages/admin/AdminWaitlistPage.tsx`
@@ -208,12 +209,13 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/hooks/useProStatus.ts`
 - `src/hooks/useReferralsData.ts`
 
-## Client libraries & services (74)
+## Client libraries & services (75)
 
 All data access, business rules and formatting live here — pages call services, not Supabase directly (with few explicit exceptions).
 
 - `src/lib/adminDataProxy.ts`
 - `src/lib/adminProfileDirectory.ts`
+- `src/lib/adminTeam.ts`
 - `src/lib/adminWithdrawal.ts`
 - `src/lib/aiMatching.ts`
 - `src/lib/analyticsService.ts`
@@ -287,12 +289,13 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/withdrawal.ts`
 - `src/lib/workflowService.ts`
 
-## Edge functions (35)
+## Edge functions (36)
 
 One directory per deployed function; `_shared` is imported, never deployed on its own.
 
 - `supabase/functions/admin-data/index.ts`
 - `supabase/functions/admin-signup/index.ts`
+- `supabase/functions/admin-team/index.ts`
 - `supabase/functions/admin-withdrawal/index.ts`
 - `supabase/functions/ai-assistant/index.ts`
 - `supabase/functions/ai-matching/index.ts`
@@ -346,7 +349,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (350)
+## Database migrations (351)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -700,6 +703,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271129000000_client_premium_199_and_included_custom_project.sql`
 - `supabase/migrations/20271130000000_14_day_trial_and_support_tiers.sql`
 - `supabase/migrations/20271130120000_unlink_stray_github_identity.sql`
+- `supabase/migrations/20271205000000_super_admin_and_admin_team.sql`
 
 ## Archived migrations (not applied) (6)
 
