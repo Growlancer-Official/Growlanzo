@@ -628,7 +628,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   Queued test row cleaned up; balance restored to ₹2,900 / 0 withdrawn.
   Edge function now short-circuits to the queued path when RazorpayX env vars are
   missing (no hanging API calls) and `razorpayFetch` has a 15 s timeout. Added
-  migration `20270128000001_enable_realtime_admin_finance.sql` to publish
+  migration `20271205000001_enable_realtime_admin_finance.sql` to publish
   `admin_withdrawals`, `platform_revenue`, `invoices` to Realtime (apply via
   `npm run deploy:backend`). Bank/UPI addition path is unchanged and ready for
   when RazorpayX is activated.

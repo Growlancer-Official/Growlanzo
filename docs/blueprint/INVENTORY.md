@@ -649,7 +649,6 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20270126000000_provision_client_storage_buckets.sql`
 - `supabase/migrations/20270127000000_fix_admin_credentials_rls_and_realtime.sql`
 - `supabase/migrations/20270128000000_restore_release_escrow_service_role_detection.sql`
-- `supabase/migrations/20270128000001_enable_realtime_admin_finance.sql`
 - `supabase/migrations/20270129000000_grow_coin_referral_rewards.sql`
 - `supabase/migrations/20270130000000_restore_null_safe_money_guards.sql`
 - `supabase/migrations/20270201000000_professional_referral_codes.sql`
@@ -704,6 +703,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271130000000_14_day_trial_and_support_tiers.sql`
 - `supabase/migrations/20271130120000_unlink_stray_github_identity.sql`
 - `supabase/migrations/20271205000000_super_admin_and_admin_team.sql`
+- `supabase/migrations/20271205000001_enable_realtime_admin_finance.sql`
 
 ## Archived migrations (not applied) (6)
 
