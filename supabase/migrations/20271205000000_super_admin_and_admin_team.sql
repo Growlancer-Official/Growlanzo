@@ -327,6 +327,12 @@ $$;
 -- ─── 8. Seed the owner account ────────────────────────────────────────────
 -- The founder account is identified by its verified auth email. Single-admin
 -- installs (the current production database) fall back to "the only admin".
+--
+-- This migration is its own privileged writer: the trigger installed above
+-- blocks browser/authenticated writes to is_super_admin, so the seed must set
+-- the same bypass flag every server-side writer in this codebase uses.
+SELECT set_config('app.bypass_privilege_check', 'true', true);
+
 UPDATE public.profiles_private pp
    SET is_super_admin = true, updated_at = now()
   FROM auth.users u
