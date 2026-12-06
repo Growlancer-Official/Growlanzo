@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **810 files** across 12 groups.
+Total tracked structure: **812 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -12,10 +12,10 @@ Total tracked structure: **810 files** across 12 groups.
 | Layouts | 4 |
 | Components | 56 |
 | Context & hooks | 10 |
-| Client libraries & services | 77 |
+| Client libraries & services | 78 |
 | Edge functions | 37 |
 | Edge shared modules | 14 |
-| Database migrations | 355 |
+| Database migrations | 356 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 95 |
 | Operational scripts | 51 |
@@ -212,13 +212,14 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/hooks/useProStatus.ts`
 - `src/hooks/useReferralsData.ts`
 
-## Client libraries & services (77)
+## Client libraries & services (78)
 
 All data access, business rules and formatting live here — pages call services, not Supabase directly (with few explicit exceptions).
 
 - `src/lib/adminBootstrap.ts`
 - `src/lib/adminDataProxy.ts`
 - `src/lib/adminProfileDirectory.ts`
+- `src/lib/adminSignupFlow.ts`
 - `src/lib/adminTeam.ts`
 - `src/lib/adminWithdrawal.ts`
 - `src/lib/aiMatching.ts`
@@ -355,7 +356,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (355)
+## Database migrations (356)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -714,6 +715,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271206010000_contest_capacity_guard.sql`
 - `supabase/migrations/20271206020000_contest_fee_from_prize.sql`
 - `supabase/migrations/20271206030000_admin_secure_owner_setup.sql`
+- `supabase/migrations/20271206040000_admin_first_owner_signup.sql`
 
 ## Archived migrations (not applied) (6)
 

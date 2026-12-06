@@ -892,3 +892,23 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   `admin_reset_all_admins()` returned 0 remaining, all unused setup tokens were
   deleted, and exactly **one fresh 12-hour setup token** was minted for the
   founder. Current production state: **0 admins**, one unused setup token.
+
+**Admin signup + sub-admin form on /admin (2026-12-06, late).** The founder
+  reported that `/admin` still showed only the login form. The page is now a
+  two-tab auth screen: **Sign in** (owner and sub-admins) and **Sign up**
+  (owner account: name, email, password, confirm) with an **owner-only
+  sub-admin form** (name, email, password) directly below it. Both owner paths
+  are server-side: `admin-bootstrap` gained `action: 'status'` (does an owner
+  exist?) and a token-less first-run branch that is refused with 409 as soon as
+  an owner exists; `20271206040000_admin_first_owner_signup.sql` adds the
+  service-role-only `admin_claim_first_owner` RPC, which shares the
+  `growlanzo-owner-bootstrap` advisory lock and single-owner check with the
+  setup-token claim. After signup the new owner can add sub-admins without
+  leaving the page (`adminSignupFlow` session flag keeps the setup page in front
+  of the guard until "Open admin console"); the sub-admin call still goes
+  through `admin-team`, which re-checks `is_super_admin` server-side.
+  Verified: `npm run typecheck` 0, scoped `eslint` 0, `vitest run
+  src/test/adminSecureOwnerSetup.test.ts` **18 passed**, full `npm test`
+  1049 passed/1 failed before `docs:map` (only the stale-inventory assertion;
+  `npm run docs:map` then the projectMap test passed), `npm run build` 0.
+  Page not yet rendered in a browser from this workspace after the change.

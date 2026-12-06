@@ -1,6 +1,7 @@
 import { useEffect, useState, ReactNode } from 'react';
 import { supabase, clearSupabaseAuthStorage } from '../lib/supabase';
 import { AdminLoginPage } from '../pages/admin/AdminLoginPage';
+import { isAdminSignupFlowActive } from '../lib/adminSignupFlow';
 
 interface AdminSession {
   id: string;
@@ -228,6 +229,12 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
   }
 
   if (!authorized) return <AdminLoginPage />;
+
+  // New owner onboarding: the signup page clears this flag when the owner
+  // opens the console. Until then the account-setup page stays visible so the
+  // owner can add the first sub-admins without leaving the flow.
+  if (isAdminSignupFlowActive()) return <AdminLoginPage />;
+
   return <>{children}</>;
 }
 

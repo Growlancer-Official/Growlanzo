@@ -15,8 +15,10 @@ const ROOT = process.cwd();
 const read = (rel: string): string => fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
 
 const MIGRATION = read('supabase/migrations/20271206030000_admin_secure_owner_setup.sql');
+const FIRST_OWNER = read('supabase/migrations/20271206040000_admin_first_owner_signup.sql');
 const BOOTSTRAP = read('supabase/functions/admin-bootstrap/index.ts');
 const LOGIN = read('src/pages/admin/AdminLoginPage.tsx');
+const BOOTSTRAP_CLIENT = read('src/lib/adminBootstrap.ts');
 const GUARD = read('src/components/AdminAuthGuard.tsx');
 const SIGNUP = read('supabase/functions/admin-signup/index.ts');
 
@@ -96,10 +98,49 @@ describe('admin console authorization is server-side only', () => {
     expect(LOGIN).toContain('signInWithPassword');
   });
 
-  it('owner creation is only reachable through the setup link', () => {
+  it('the admin page offers sign in, sign up and an owner-only sub-admin form', () => {
     expect(LOGIN).toContain(".get('setup')");
     expect(LOGIN).toContain('createOwnerAccount');
     expect(LOGIN).toContain('Admin password');
+    expect(LOGIN).toContain("'Sign in'");
+    expect(LOGIN).toContain("'Sign up'");
+    expect(LOGIN).toContain('Sub-admin account');
+    expect(LOGIN).toContain('adminTeamService.create');
+  });
+
+  it('the setup page stays open for the new owner only through a session flag', () => {
+    expect(GUARD).toContain('isAdminSignupFlowActive');
+    expect(GUARD).toContain('if (isAdminSignupFlowActive()) return <AdminLoginPage />');
+  });
+});
+
+describe('first-run owner signup (no setup link needed)', () => {
+  it('claims the owner through a service-role-only RPC', () => {
+    expect(FIRST_OWNER).toContain('admin_claim_first_owner');
+    expect(FIRST_OWNER).toContain('REVOKE ALL ON FUNCTION public.admin_claim_first_owner(uuid, text) FROM PUBLIC, anon, authenticated');
+    expect(FIRST_OWNER).toContain('GRANT EXECUTE ON FUNCTION public.admin_claim_first_owner(uuid, text) TO service_role');
+  });
+
+  it('keeps the single-owner advisory lock and existence check', () => {
+    expect(FIRST_OWNER).toContain("pg_advisory_xact_lock(hashtext('growlanzo-owner-bootstrap'))");
+    expect(FIRST_OWNER).toContain("RETURN jsonb_build_object('success', false, 'error', 'An owner already exists')");
+    expect(FIRST_OWNER).toContain("set_config('app.bypass_privilege_check', 'true', true)");
+  });
+
+  it('refuses token-less signup as soon as an owner exists', () => {
+    expect(BOOTSTRAP).toContain('An owner account already exists');
+    expect(BOOTSTRAP).toContain('admin_claim_first_owner');
+    expect(BOOTSTRAP).toContain('admin_check_setup_token');
+    // The owner lookup happens before the account is created.
+    const guardAt = BOOTSTRAP.indexOf("eq('is_super_admin', true)");
+    const createAt = BOOTSTRAP.indexOf('admin.auth.admin.createUser');
+    expect(guardAt).toBeGreaterThan(-1);
+    expect(guardAt).toBeLessThan(createAt);
+  });
+
+  it('the client asks the server whether the signup form should open', () => {
+    expect(BOOTSTRAP_CLIENT).toContain("action: 'status'");
+    expect(BOOTSTRAP_CLIENT).toContain('fetchAdminSetupStatus');
   });
 });
 
