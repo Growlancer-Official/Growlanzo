@@ -731,3 +731,13 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   production build, `docs:map`/`docs:check`. Known drift flagged, not fixed here: the
   contest escrow RPCs exist in the production database but no repo migration defines
   them, so a fresh environment would not reproduce contests funding/awarding.
+
+**Contest lifecycle fix — close entries (2026-12-06).** Live check found the gap: the
+  owner judging panel only renders for `status = 'judging'`, and nothing in the UI ever
+  moved a contest out of `active`, so a funded prize could never be awarded. Added the
+  owner action "Close entries & start judging" on the contest page (enabled once the
+  prize is funded and at least one entry exists), which sets the status and reveals the
+  award panel. Verified end to end on production with a real contest: created
+  (₹500 + ₹200, ₹35 fee), funded from the client wallet (₹700 escrow, ₹35 platform fee),
+  demo freelancer submitted, entries closed, prizes awarded — winner wallet credited and
+  certificate issued, contest completed.

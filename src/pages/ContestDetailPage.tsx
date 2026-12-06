@@ -260,6 +260,20 @@ export function ContestDetailPage() {
     }
   };
 
+  /** Owner: stop accepting entries so the contest can be judged and paid out. */
+  const handleCloseEntries = async () => {
+    if (!user || !contestId) return;
+    setAwarding(true);
+    const ok = await contestService.updateContest(contestId, { status: 'judging' });
+    setAwarding(false);
+    if (ok) {
+      toast.success('Entries closed — pick the winners below.');
+      void fetchContestData();
+    } else {
+      toast.error('Could not close entries. Try again in a moment.');
+    }
+  };
+
   /** Toggle 1st/2nd/3rd selection for the owner judging panel. */
   const toggleAwardSelection = (submissionId: string, place: 'first' | 'second' | 'third') => {
     setAwardSelection(prev => ({ ...prev, [place]: prev[place] === submissionId ? null : submissionId }));
@@ -427,6 +441,36 @@ export function ContestDetailPage() {
                   >
                     {funding ? <Loader2 className="animate-spin w-5 h-5" /> : <><IndianRupee className="w-5 h-5" /> Fund Prize</>}
                   </button>
+                </div>
+              )}
+
+              {/* Close entries (owner, funded, still active) — without this the
+                  prize could never be awarded, because the judging panel only
+                  renders for the `judging` status. */}
+              {isOwner && contest.status === 'active' && contest.prize_funded && (
+                <div className="bg-white border border-slate-200 rounded-xl p-3">
+                  <h3 className="font-bold text-slate-900 flex items-center gap-3 mb-2">
+                    <Trophy className="w-4 h-4 text-emerald-600" />
+                    Ready to judge?
+                  </h3>
+                  <p className="text-sm text-slate-600 mb-3">
+                    Close entries to stop new submissions and pick the winners.
+                    {' '}{contest.submission_count} {contest.submission_count === 1 ? 'entry' : 'entries'} so far.
+                    The escrowed prize stays locked until you award it.
+                  </p>
+                  <button
+                    onClick={() => void handleCloseEntries()}
+                    disabled={awarding || contest.submission_count < 1}
+                    title={contest.submission_count < 1 ? 'Wait for at least one entry' : undefined}
+                    className="w-full py-3 bg-slate-900 text-white font-semibold rounded-xl hover:bg-slate-800 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {awarding ? 'Closing…' : 'Close entries & start judging'}
+                  </button>
+                  {contest.submission_count < 1 && (
+                    <p className="mt-2 text-xs text-slate-500">
+                      The button unlocks as soon as the first entry arrives.
+                    </p>
+                  )}
                 </div>
               )}
 

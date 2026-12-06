@@ -56,6 +56,15 @@ describe('contest overall categories', () => {
     }
   });
 
+  it('lets the owner close entries so a funded prize can actually be awarded', () => {
+    const page = read('src/pages/ContestDetailPage.tsx');
+    // The judging panel only renders for status === 'judging'; without an owner
+    // action the prize stayed in escrow forever.
+    expect(page).toContain("updateContest(contestId, { status: 'judging' })");
+    expect(page).toContain('Close entries & start judging');
+    expect(page).toContain("contest.status === 'judging' && contest.prize_funded");
+  });
+
   it('shows the fee and who pays it on the public board and contest page', () => {
     expect(read('src/pages/ContestsPage.tsx')).toContain('contestPlatformFee(contest)');
     expect(read('src/pages/ContestDetailPage.tsx')).toContain('Winners keep 100% of the prize');
