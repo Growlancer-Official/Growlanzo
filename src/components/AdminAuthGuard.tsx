@@ -51,8 +51,12 @@ interface ProfileAdminRow {
 }
 
 /**
- * AdminAuthGuard — Auth via Supabase session + profiles.role = 'admin'.
- * Shows login page if not authenticated, renders children if admin.
+ * AdminAuthGuard — server-side authorization only.
+ *
+ * Every console render is preceded by a Supabase session check plus a
+ * profiles_private.is_admin / profiles.role read under RLS. The localStorage
+ * copy of the admin session is display-only (the header name); it can never
+ * authorize the console. Shows the login page otherwise.
  */
 export function AdminAuthGuard({ children }: { children: ReactNode }) {
   const [authorized, setAuthorized] = useState<boolean | null>(null);
@@ -144,32 +148,7 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
 
         const isLegacyAdmin = profile?.is_admin === true;
         const hasAdminRole = profile?.role === 'admin';
-        let isAdmin = isLegacyAdmin || hasAdminRole;
-
-        // Fallback: check by email if not found by ID
-        if (!isAdmin) {
-          const { data: sessionData } = await supabase.auth.getSession();
-          const userEmail = sessionData.session?.user?.email;
-          if (userEmail) {
-            const { data: privByEmail, error: emailErr } = await supabase
-              .from('profiles_private')
-              .select('id, is_admin')
-              .eq('email', userEmail)
-              .maybeSingle();
-            if (emailErr) throw new Error(emailErr.message || 'Admin lookup by email failed');
-          const profileByEmail = privByEmail ? { ...privByEmail, email: userEmail, name: '', role: '' as const } : null;
-
-            if (profileByEmail) {
-              const emailProfile = profileByEmail as ProfileAdminRow;
-              const emailIsLegacyAdmin = emailProfile.is_admin === true;
-              const emailHasAdminRole = emailProfile.role === 'admin';
-              if (emailIsLegacyAdmin || emailHasAdminRole) {
-                profile = emailProfile;
-                isAdmin = true;
-              }
-            }
-          }
-        }
+        const isAdmin = isLegacyAdmin || hasAdminRole;
 
         if (isAdmin && profile) {
           granted = true;
@@ -198,14 +177,6 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
         softSignOut();
       }
     };
-
-    // First paint: an admin who logged in before already has a verified cached
-    // session, so show the console immediately and re-verify in the background.
-    if (loadAdminSession()) {
-      granted = true;
-      setAuthorized(true);
-      setChecking(false);
-    }
 
     const waitForSessionRestore = (): void => {
       window.clearTimeout(pendingTimer);

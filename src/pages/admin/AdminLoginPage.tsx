@@ -1,57 +1,101 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, Eye, EyeOff, Shield, Loader2, AlertCircle } from 'lucide-react';
+import { Lock, Eye, EyeOff, Shield, Loader2, AlertCircle, UserPlus, User, Mail } from 'lucide-react';
 import { supabase, clearSupabaseAuthStorage } from '../../lib/supabase';
+import { createOwnerAccount } from '../../lib/adminBootstrap';
 import { BrandLogo } from '../../components/BrandLogo';
 
 /**
- * AdminLoginPage — Real-time login via Supabase Auth.
- * Uses supabase.auth.signInWithPassword() for proper authentication.
- * Real-time redirect via onAuthStateChange in AdminAuthGuard.
+ * AdminLoginPage — real-time email + password authentication via Supabase Auth.
+ *
+ * Two modes, both fully server-side:
+ *   • normal: supabase.auth.signInWithPassword(); AdminAuthGuard reacts to the
+ *     auth-state change and renders the console.
+ *   • one-time owner setup: reached through a single-use setup link
+ *     (/admin?setup=…). Name, email and password are sent to the admin-bootstrap
+ *     edge function, which creates a confirmed account and grants the owner
+ *     tier only while no owner exists. No verification code is involved.
+ *
+ * There are no pre-set, shared or demo admin credentials anywhere in this page.
  */
 export function AdminLoginPage() {
   const navigate = useNavigate();
+
+  // The setup token comes from the one-time link the operator generated
+  // server-side. Read it once, during the first render (prerender-safe).
+  const [setupToken] = useState(() =>
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('setup') || ''
+      : '',
+  );
+  const isSetup = setupToken.length > 0;
+
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Auto-redirect if already logged in (real-time via auth state)
-  useEffect(() => {
-    let cancelled = false;
-    const checkSession = async () => {
-      try {
-        const result = await supabase.auth.getSession();
-        if (cancelled) return;
-        const session = result.data?.session ?? null;
-        if (session?.user) {
-          // Check if admin — use is_user_admin() RPC + profiles.role
-          const { data: privData } = await supabase
-            .from('profiles_private')
-            .select('is_admin')
-            .eq('id', session.user.id)
-            .maybeSingle();
-          const { data: pubData } = await supabase
-            .from('profiles')
-            .select('role')
-            .eq('id', session.user.id)
-            .maybeSingle();
-          
-          if (cancelled) return;
-          const isAdmin = privData?.is_admin === true || pubData?.role === 'admin';
-          
-          if (isAdmin) {
-            navigate('/admin', { replace: true });
-          }
-        }
-      } catch {
-        // Session check failed — silently ignore, user can try logging in
+  const handleSetup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    if (name.trim().length < 2) {
+      setError('Enter your full name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
+      setError('Enter a valid email address.');
+      return;
+    }
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
+    if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+      setError('Password must contain at least one letter and one number.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError('The two passwords do not match.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const created = await createOwnerAccount({
+        token: setupToken,
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        password,
+      });
+      if (!created.success) {
+        setError(created.error || 'Could not create the owner account.');
+        return;
       }
-    };
-    checkSession();
-    return () => { cancelled = true; };
-  }, [navigate]);
+
+      // Account exists and owns the console — sign in with the same password so
+      // the guard's real-time listener opens the dashboard.
+      const { error: authError } = await supabase.auth.signInWithPassword({
+        email: email.trim().toLowerCase(),
+        password,
+      });
+      if (authError) {
+        setError('Account created. Please sign in with your new credentials.');
+        window.history.replaceState({}, '', '/admin');
+        return;
+      }
+
+      window.history.replaceState({}, '', '/admin');
+      navigate('/admin', { replace: true });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Setup failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,7 +117,7 @@ export function AdminLoginPage() {
         if (authError.message.includes('Invalid login credentials')) {
           setError('Invalid email or password. Please try again.');
         } else if (authError.message.includes('Email not confirmed')) {
-          setError('Please verify your email first. Check your inbox.');
+          setError('This account is not confirmed. Ask the platform owner to recreate it.');
         } else {
           setError(authError.message);
         }
@@ -85,29 +129,27 @@ export function AdminLoginPage() {
         return;
       }
 
-      // Check admin status — profiles_private for is_admin, profiles for role
-      const { data: privData } = await supabase
+      // Confirm the account really is an admin before navigating. This read is
+      // server-side (RLS) and mirrors AdminAuthGuard; it only exists to give a
+      // clear message instead of silently bouncing off the guard.
+      const { data: priv } = await supabase
         .from('profiles_private')
         .select('is_admin')
         .eq('id', data.user.id)
         .maybeSingle();
-      const { data: pubData } = await supabase
+      const { data: pub } = await supabase
         .from('profiles')
         .select('role')
         .eq('id', data.user.id)
         .maybeSingle();
 
-      const isAdmin = privData?.is_admin === true || pubData?.role === 'admin';
-
-      if (!isAdmin) {
-        // Not an admin — sign out and show error
+      if (priv?.is_admin !== true && pub?.role !== 'admin') {
         await supabase.auth.signOut().catch(() => {});
         clearSupabaseAuthStorage();
-        setError('Access denied. This account does not have admin privileges.');
+        setError('This account does not have admin access.');
         return;
       }
 
-      // Real-time redirect happens via onAuthStateChange in AdminAuthGuard (< 1 sec)
       navigate('/admin', { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed. Please try again.');
@@ -130,9 +172,9 @@ export function AdminLoginPage() {
           <p className="text-slate-400 text-sm">Restricted Access — Authorized Personnel Only</p>
         </div>
 
-        {/* Login Form */}
-        <form 
-          onSubmit={handleLogin}
+        {/* Form */}
+        <form
+          onSubmit={isSetup ? handleSetup : handleLogin}
           className="p-8 rounded-[2rem]"
           style={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.05)' }}
         >
@@ -141,8 +183,14 @@ export function AdminLoginPage() {
               <Shield className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white">Admin Login</h2>
-              <p className="text-xs text-slate-500">Sign in with your admin account</p>
+              <h2 className="text-lg font-bold text-white">
+                {isSetup ? 'Create owner account' : 'Admin Login'}
+              </h2>
+              <p className="text-xs text-slate-500">
+                {isSetup
+                  ? 'One-time setup · email and password · no verification code'
+                  : 'Sign in with your admin email and password'}
+              </p>
             </div>
           </div>
 
@@ -154,34 +202,63 @@ export function AdminLoginPage() {
             </div>
           )}
 
+          {isSetup && (
+            <div className="mb-4">
+              <label htmlFor="admin-setup-name" className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
+                Full name
+              </label>
+              <div className="relative">
+                <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <input
+                  id="admin-setup-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your full name"
+                  autoComplete="name"
+                  autoFocus
+                  className="w-full pl-11 pr-4 py-3 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                />
+              </div>
+            </div>
+          )}
+
           {/* Email */}
           <div className="mb-4">
-            <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
+            <label htmlFor="admin-login-email" className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
               Admin Email
             </label>
-            <input                type="email"
+            <div className="relative">
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <input
+                id="admin-login-email"
+                type="email"
                 aria-label="Admin email"
                 value={email}
-              onChange={e => setEmail(e.target.value)}
-              placeholder="your admin email"
-              autoFocus
-              className="w-full px-4 py-3 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
-            />
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="your admin email"
+                autoComplete="email"
+                autoFocus={!isSetup}
+                className="w-full pl-11 pr-4 py-3 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+              />
+            </div>
           </div>
 
           {/* Password */}
-          <div className="mb-6">
-            <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
+          <div className={isSetup ? 'mb-4' : 'mb-6'}>
+            <label htmlFor="admin-login-password" className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
               Password
             </label>
             <div className="relative">
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <input
+                id="admin-login-password"
                 type={showPassword ? 'text' : 'password'}
                 aria-label="Admin password"
                 value={password}
-                onChange={e => setPassword(e.target.value)}
-                placeholder="Enter your admin password"
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={isSetup ? 'Min 8 chars, letters + numbers' : 'Enter your admin password'}
+                autoComplete={isSetup ? 'new-password' : 'current-password'}
                 className="w-full pl-11 pr-11 py-3 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
               />
               <button
@@ -195,6 +272,23 @@ export function AdminLoginPage() {
             </div>
           </div>
 
+          {isSetup && (
+            <div className="mb-6">
+              <label htmlFor="admin-setup-confirm" className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
+                Confirm password
+              </label>
+              <input
+                id="admin-setup-confirm"
+                type={showPassword ? 'text' : 'password'}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Repeat the password"
+                autoComplete="new-password"
+                className="w-full px-4 py-3 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+              />
+            </div>
+          )}
+
           {/* Submit */}
           <button
             type="submit"
@@ -202,7 +296,9 @@ export function AdminLoginPage() {
             className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl text-sm transition-all flex items-center justify-center gap-2"
           >
             {loading ? (
-              <><Loader2 className="w-4 h-4 animate-spin" /> Signing in...</>
+              <><Loader2 className="w-4 h-4 animate-spin" /> {isSetup ? 'Creating account...' : 'Signing in...'}</>
+            ) : isSetup ? (
+              <><UserPlus className="w-4 h-4" /> Create owner account</>
             ) : (
               <><Lock className="w-4 h-4" /> Access Admin Panel</>
             )}

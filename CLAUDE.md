@@ -824,3 +824,31 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   Not verifiable here, so not claimed: a real Razorpay test payment, email
   delivery (Brevo IP restriction), KYC provider flow, RazorpayX payouts — all
   owner-side (A1/A2/A4/A9).
+
+**Secure owner setup + admin credential reset (2026-12-06, late).** The admin
+  console no longer has any pre-set, shared or demo credentials. The owner is
+  created once through a **single-use setup link**: `admin_issue_setup_token()`
+  (service role only) mints a random token and stores only its SHA-256 hash with
+  an expiry; the `admin-bootstrap` edge function validates it, creates a
+  **confirmed** auth account from the typed name/email/password (no verification
+  code), then `admin_claim_owner_setup()` takes an advisory lock, refuses if an
+  owner already exists, grants `is_admin` + `is_super_admin` and burns the token
+  in one transaction. A failed grant deletes the new auth user. A partial unique
+  index (`profiles_private_single_super_admin`) makes a second owner impossible.
+  Sub-admins are unchanged: the owner creates/revokes them with email + password
+  from Admin Signup → Team (`admin-team`, owner-gated server-side).
+  Cleanup shipped with it: `admin_reset_all_admins()` (service role only) demotes
+  every existing admin so credentials can be rotated; the deprecated
+  `admin_credentials` table (email + password_hash) is dropped; and the old
+  secret-code `admin-signup` endpoint now returns **410** and no longer reads
+  `ADMIN_SIGNUP_SECRET`. `AdminAuthGuard` no longer authorizes from the
+  localStorage session cache or an email fallback — the console renders only
+  after a Supabase session + RLS profile read prove `is_admin`/`role='admin'`.
+  Migration: `20271206030000_admin_secure_owner_setup.sql`.
+  Verified locally: typecheck 0, lint 0 errors (1 pre-existing warning), 95 test
+  files / 1045 passed / 1 skipped (the only initial failure was the stale
+  inventory guard; after `docs:map` that test re-ran green), `docs:check` current,
+  build 0. Live: existing production admins were demoted through
+  `admin_reset_all_admins()`; the new owner account is created by the founder
+  from the one-time setup link — not by this workspace, which never sees the
+  password.

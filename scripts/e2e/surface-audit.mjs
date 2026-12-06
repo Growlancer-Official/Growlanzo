@@ -1041,7 +1041,7 @@ try {
     'refunds', 'refund_history', 'refund_requests', 'paypal_orders', 'paypal_transactions',
     'profiles_private', 'identity_verifications', 'kyc_provider_config', 'user_mfa_settings',
     'recovery_codes', 'push_tokens', 'notifications', 'notification_preferences',
-    'user_deletion_requests', 'deletion_failures', 'admin_credentials', 'admin_users',
+    'user_deletion_requests', 'deletion_failures', 'admin_users',
     'admin_withdrawals', 'dispute_internal_notes', 'security_alerts', 'client_errors',
     'fraud_events', 'workspace_activity_logs', 'workspace_members', 'workspace_notes',
     'contracts', 'contract_files', 'milestones', 'messages', 'support_tickets',
