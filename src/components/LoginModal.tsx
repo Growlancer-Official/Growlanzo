@@ -26,6 +26,7 @@ import { OAuthButtons } from './OAuthButtons';
 const TESTING_EMAIL_PASSWORD =
   import.meta.env.DEV ||
   (import.meta.env.VITE_ENABLE_EMAIL_PASSWORD_AUTH === 'true' &&
+    typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('test') === '1');
 
 interface LoginModalProps {
