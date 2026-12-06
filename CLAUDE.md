@@ -798,3 +798,29 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   four contest surfaces plus the client create page now state the same split, and
   `contestRevenueAndCategories.test.ts` pins both the math and the copy (no surface
   may promise 100% or "paid by the client on top" again).
+
+**Full verification harness run + storage privacy fix (2026-12-06, evening).**
+  Ran the repo's own gates against production, not a local build:
+  `route-smoke` 40/40 routes 200 with a real 404 control; `full-sweep` **85/85**
+  (auth, project, proposal, contract, escrow fund→release with exact 95/5 math,
+  invoice, idempotent release, reviews, dispute freeze, admin gate, clean
+  teardown); `pentest-privileges` **103 checks, 40 escape attempts, 0 failures**
+  (cross-client hire, cross-member escrow/milestone/refund/dispute all refused,
+  team-member isolation intact); `surface-audit` **110 checks, 0 failures**
+  (23 anon-RPC, 47 anon-table, 22 cross-user-table probes, wallet/escrow
+  invariants, drift monitor 0 findings). Confirmed by hand that anon cannot call
+  `award_contest_prizes`, `fund_contest_prize_from_wallet`,
+  `get_admin_commission_balance` (401), or `grant_admin_role` (admins-only), and
+  that `profiles_private` / `wallets` / `messages` / `support_tickets` return 0
+  rows to anon.
+  Storage finding fixed: the **public** `certificate_documents` bucket held 7 real
+  NDA / offer-letter / payment-receipt PDFs. Moved them to the private
+  `internship_documents` bucket under `legacy-docs/…`, repointed the 2
+  `internship_applications` rows that linked them, and deleted the originals —
+  old public URLs now return 400 and the bucket holds no documents. Remaining
+  buckets already correct (`verification-documents`, `internship_resumes`,
+  `contract-files`, `contest-submissions` private; avatars/logos/portfolio public
+  by design).
+  Not verifiable here, so not claimed: a real Razorpay test payment, email
+  delivery (Brevo IP restriction), KYC provider flow, RazorpayX payouts — all
+  owner-side (A1/A2/A4/A9).
