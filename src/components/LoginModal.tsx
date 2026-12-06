@@ -19,8 +19,14 @@ import { OAuthButtons } from './OAuthButtons';
 // explicitly opts in with VITE_ENABLE_EMAIL_PASSWORD_AUTH=true — the same flag
 // SignupModal already honours — so a hosted build can be tested end to end
 // without shipping password auth to real users by default.
+// Real visitors never see the temporary password form. A production build with
+// the testing flag also requires the explicit `?test=1` marker, so the demo
+// accounts stay usable for release checks without advertising a test backdoor on
+// every login screen.
 const TESTING_EMAIL_PASSWORD =
-  import.meta.env.DEV || import.meta.env.VITE_ENABLE_EMAIL_PASSWORD_AUTH === 'true';
+  import.meta.env.DEV ||
+  (import.meta.env.VITE_ENABLE_EMAIL_PASSWORD_AUTH === 'true' &&
+    new URLSearchParams(window.location.search).get('test') === '1');
 
 interface LoginModalProps {
   isOpen: boolean;

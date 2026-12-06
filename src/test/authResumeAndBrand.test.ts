@@ -50,10 +50,13 @@ describe('a signed-in visitor is never asked to sign in again', () => {
     // Both forms are temporary testing surfaces. They once drifted: signup
     // honoured VITE_ENABLE_EMAIL_PASSWORD_AUTH while login was DEV-only, so a
     // hosted build showed a signup form that could never be logged into.
-    const gate =
-      /import\.meta\.env\.DEV \|\| import\.meta\.env\.VITE_ENABLE_EMAIL_PASSWORD_AUTH === 'true'/;
+    const gate = /import\.meta\.env\.VITE_ENABLE_EMAIL_PASSWORD_AUTH === 'true'/;
     expect(LOGIN).toMatch(gate);
     expect(SIGNUP).toMatch(gate);
+    // And the hosted build additionally requires the explicit `?test=1` marker,
+    // so real visitors never see the temporary password form.
+    expect(LOGIN).toContain("get('test') === '1'");
+    expect(SIGNUP).toContain("get('test') === '1'");
   });
 
   it('login/signup entry points route through to the dashboard when authenticated', () => {

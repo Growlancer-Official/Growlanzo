@@ -776,3 +776,13 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   transfer cost at withdrawal (shown separately). So the freelancer keeps 95% and total
   platform take never exceeds 10%. Verified: typecheck, lint (0 errors), 94 test files,
   build, docs map.
+
+**Launch surface: temporary password form hidden from real visitors (2026-12-06).**
+  `VITE_ENABLE_EMAIL_PASSWORD_AUTH=true` is still set on Vercel (owner's testing
+  decision), which rendered the "Test login (temporary)" block on the public login and
+  signup modals. Both gates now also require an explicit `?test=1` query marker in a
+  hosted build, so real visitors see OAuth only while release checks keep working at
+  `/?modal=login&test=1`. DEV keeps the form unconditionally. Pinned in
+  `authResumeAndBrand.test.ts`. `npm run preflight` reports 0 blockers / 2 warnings
+  (both owner-side: A1 RazorpayX payouts, A2 one real payment), and the public live
+  state returns 25 members, 9 services, 8 reviews, ₹2,36,000 escrow.

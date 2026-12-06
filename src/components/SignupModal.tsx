@@ -26,7 +26,9 @@ interface SignupModalProps {
  * Vike replaces a bare env expression with `null` at build time.
  */
 const TESTING_EMAIL_PASSWORD =
-  import.meta.env.DEV || import.meta.env.VITE_ENABLE_EMAIL_PASSWORD_AUTH === 'true';
+  import.meta.env.DEV ||
+  (import.meta.env.VITE_ENABLE_EMAIL_PASSWORD_AUTH === 'true' &&
+    new URLSearchParams(window.location.search).get('test') === '1');
 
 /**
  * SignupModal — GitHub / LinkedIn sign-up only.
