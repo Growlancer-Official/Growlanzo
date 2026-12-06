@@ -5,7 +5,7 @@ import { InfoTip } from '../components/InfoTip';
 import { useToast } from '../components/Toast';
 import { currencySymbol } from '../lib/currency';
 import { useAuth } from '../context/AuthContext';
-import { contestService, CONTEST_CATEGORIES } from '../lib/contests';
+import { contestService, CONTEST_CATEGORIES, contestClientTotal, contestPlatformFee, contestPrizePool } from '../lib/contests';
 
 export function ClientContestCreatePage() {
   const navigate = useNavigate();
@@ -219,6 +219,39 @@ export function ClientContestCreatePage() {
                 />
               </div>
             </div>
+
+            {(() => {
+              const preview = {
+                prize_amount: parseFloat(formData.prize_amount) || 0,
+                second_prize: parseFloat(formData.second_prize) || 0,
+                third_prize: parseFloat(formData.third_prize) || 0,
+              };
+              return (
+                <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 mb-2">
+                    Prize split &amp; platform fee
+                  </p>
+                  <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                    <div>
+                      <dt className="text-slate-600">Prize pool (to freelancers)</dt>
+                      <dd className="font-bold text-slate-900">{currencySymbol()}{contestPrizePool(preview).toLocaleString()}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-slate-600">Platform fee (5%)</dt>
+                      <dd className="font-bold text-slate-900">{currencySymbol()}{contestPlatformFee(preview).toLocaleString()}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-slate-600">You fund in escrow</dt>
+                      <dd className="font-bold text-emerald-700">{currencySymbol()}{contestClientTotal(preview).toLocaleString()}</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-2 text-xs text-emerald-800">
+                    Winners receive the full prize — the fee is paid by you on top, once, when you fund the contest.
+                    Funded money sits in escrow until you award winners.
+                  </p>
+                </div>
+              );
+            })()}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>

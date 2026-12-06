@@ -1,20 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Clock, IndianRupee, Filter, Loader2, Search, Sparkles, Trophy, Users,  } from 'lucide-react';
-import { contestService, type Contest, CONTEST_CATEGORIES, getTimeRemaining } from '../lib/contests';
+import { ArrowRight, Clock, IndianRupee, Loader2, Search, Sparkles, Trophy, Users } from 'lucide-react';
+import { contestService, type Contest, CONTEST_GROUPS, contestPlatformFee, getTimeRemaining, type ContestGroupKey } from '../lib/contests';
 import { formatCurrency } from '../lib/currency';
 import { TipNote } from '../components/TipNote';
 import { safeLower } from '../utils/date';
 
-type ContestType = 'all' | 'design' | 'development' | 'writing' | 'marketing' | 'other';
+type ContestGroupFilter = 'all' | ContestGroupKey;
 
 export function ContestsPage() {
   const [contests, setContests] = useState<Contest[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [selectedType, setSelectedType] = useState<ContestType>('all');
-  const [showFilters, setShowFilters] = useState(false);
+  const [selectedGroup, setSelectedGroup] = useState<ContestGroupFilter>('all');
 
   useEffect(() => {
     fetchContests();
@@ -32,10 +30,9 @@ export function ContestsPage() {
       safeLower(contest.title).includes(safeLower(searchQuery)) ||
       safeLower(contest.description).includes(safeLower(searchQuery));
     
-    const matchesCategory = selectedCategory === 'all' || contest.category === selectedCategory;
-    const matchesType = selectedType === 'all' || contest.contest_type === selectedType;
-    
-    return matchesSearch && matchesCategory && matchesType;
+    const matchesGroup = selectedGroup === 'all' || contest.contest_type === selectedGroup;
+
+    return matchesSearch && matchesGroup;
   });
 
   const getContestTypeColor = (type: string) => {
@@ -107,66 +104,54 @@ export function ContestsPage() {
             </div>
             <div className="text-center">
               <p className="text-3xl font-extrabold text-emerald-600">
-                {CONTEST_CATEGORIES.length}
+                {CONTEST_GROUPS.length}
               </p>
-              <p className="text-sm text-slate-500 font-medium">Categories</p>
+              <p className="text-sm text-slate-500 font-medium">Overall categories</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Filters */}
+      {/* Overall category board */}
       <section className="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-4">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex gap-2 overflow-x-auto" role="tablist" aria-label="Contest categories">
             <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-3 px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-sm font-semibold transition-colors"
+              key="all"
+              role="tab"
+              aria-selected={selectedGroup === 'all'}
+              onClick={() => setSelectedGroup('all')}
+              className={`px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
+                selectedGroup === 'all'
+                  ? 'bg-emerald-600 text-white shadow-md'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
             >
-              <Filter className="w-4 h-4" />
-              Filters
-              <ChevronDown className={`w-4 h-4 transition-transform ${showFilters ? 'rotate-180' : ''}`} />
+              Overall ({contests.length})
             </button>
-
-            {/* Type Tabs */}
-            <div className="flex gap-3 overflow-x-auto">
-              {(['all', 'design', 'development', 'writing', 'marketing', 'other'] as ContestType[]).map((type) => (
+            {CONTEST_GROUPS.map((group) => {
+              const count = contests.filter((contest) => contest.contest_type === group.key).length;
+              return (
                 <button
-                  key={type}
-                  onClick={() => setSelectedType(type)}
+                  key={group.key}
+                  role="tab"
+                  aria-selected={selectedGroup === group.key}
+                  onClick={() => setSelectedGroup(group.key)}
                   className={`px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
-                    selectedType === type
+                    selectedGroup === group.key
                       ? 'bg-emerald-600 text-white shadow-md'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
-                  {type === 'all' ? 'All Types' : type.charAt(0).toUpperCase() + type.slice(1)}
+                  {group.label} ({count})
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
-
-          {/* Expanded Filters */}
-          {showFilters && (
-            <div className="mt-4 pt-4 border-t border-slate-200">
-              <div className="flex flex-wrap gap-3">
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                >
-                  <option value="all">All Categories</option>
-                  {CONTEST_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>{cat}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
-      {/* Contests Grid */}
+      {/* Contests by overall category */}
       <section className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-6">
         {loading ? (
           <div className="flex items-center justify-center py-10">
@@ -176,11 +161,23 @@ export function ContestsPage() {
           <div className="text-center py-10">
             <Trophy className="w-16 h-16 text-slate-300 mx-auto mb-2" />
             <h2 className="text-xl font-bold text-slate-900 mb-2">No contests found</h2>
-            <p className="text-slate-500">Try adjusting your filters or check back later for new contests.</p>
+            <p className="text-slate-500">Try another category or check back later for new contests.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {filteredContests.map((contest) => (
+          CONTEST_GROUPS.filter((group) => selectedGroup === 'all' || group.key === selectedGroup).map((group) => {
+            const items = filteredContests.filter((contest) => contest.contest_type === group.key);
+            if (items.length === 0) return null;
+            return (
+              <div key={group.key} className="mb-8 last:mb-0">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3">
+                  <h2 className="font-display text-xl font-bold text-slate-900">{group.label}</h2>
+                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full px-2 py-0.5">
+                    {items.length} {items.length === 1 ? 'contest' : 'contests'}
+                  </span>
+                  <p className="text-sm text-slate-500">{group.blurb}</p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {items.map((contest) => (
               <Link
                 key={contest.id}
                 to={`/contests/${contest.id}`}
@@ -244,10 +241,17 @@ export function ContestsPage() {
                       </div>
                     </div>
                   </div>
+                  <p className="mt-2 text-[11px] text-slate-400">
+                    Winner receives the full prize · {formatCurrency(contestPlatformFee(contest))} platform fee (5%) is
+                    paid by the client on top.
+                  </p>
                 </div>
               </Link>
-            ))}
-          </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })
         )}
       </section>
 

@@ -1,21 +1,20 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, IndianRupee, Trophy, Users, Search } from 'lucide-react';
-import { contestService, type Contest, getTimeRemaining } from '../../lib/contests';
+import { contestService, CONTEST_GROUPS, type Contest, type ContestGroupKey, getTimeRemaining } from '../../lib/contests';
 import { formatCurrency } from '../../lib/currency';
 import { InfoTip } from '../../components/InfoTip';
 import { EmptyState } from '../../components/EmptyState';
 import { PageSkeleton } from '../../components/PageSkeleton';
 import { safeLower } from '../../utils/date';
 
-type ContestType = 'all' | 'design' | 'development' | 'writing' | 'marketing' | 'other';
+type ContestGroupFilter = 'all' | ContestGroupKey;
 
 export function ContestsDashboardPage() {
   const [contests, setContests] = useState<Contest[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedType, setSelectedType] = useState<ContestType>('all');
-  const [selectedCategory, _setSelectedCategory] = useState<string>('all');
+  const [selectedGroup, setSelectedGroup] = useState<ContestGroupFilter>('all');
 
   useEffect(() => {
     fetchContests();
@@ -32,9 +31,8 @@ export function ContestsDashboardPage() {
     const matchesSearch = searchQuery === '' ||
       safeLower(contest.title).includes(safeLower(searchQuery)) ||
       safeLower(contest.description).includes(safeLower(searchQuery));
-    const matchesType = selectedType === 'all' || contest.contest_type === selectedType;
-    const matchesCategory = selectedCategory === 'all' || contest.category === selectedCategory;
-    return matchesSearch && matchesType && matchesCategory;
+    const matchesGroup = selectedGroup === 'all' || contest.contest_type === selectedGroup;
+    return matchesSearch && matchesGroup;
   });
 
   const getContestTypeColor = (type: string) => {
@@ -105,20 +103,37 @@ export function ContestsDashboardPage() {
             className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
-        <div className="flex gap-2 overflow-x-auto">
-          {(['all', 'design', 'development', 'writing', 'marketing', 'other'] as ContestType[]).map((type) => (
-            <button
-              key={type}
-              onClick={() => setSelectedType(type)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
-                selectedType === type
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
-            >
-              {type === 'all' ? 'All' : type.charAt(0).toUpperCase() + type.slice(1)}
-            </button>
-          ))}
+        <div className="flex gap-2 overflow-x-auto" role="tablist" aria-label="Contest categories">
+          <button
+            role="tab"
+            aria-selected={selectedGroup === 'all'}
+            onClick={() => setSelectedGroup('all')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
+              selectedGroup === 'all'
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+            }`}
+          >
+            Overall ({contests.length})
+          </button>
+          {CONTEST_GROUPS.map((group) => {
+            const count = contests.filter((contest) => contest.contest_type === group.key).length;
+            return (
+              <button
+                key={group.key}
+                role="tab"
+                aria-selected={selectedGroup === group.key}
+                onClick={() => setSelectedGroup(group.key)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
+                  selectedGroup === group.key
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+              >
+                {group.label} ({count})
+              </button>
+            );
+          })}
         </div>
       </div>
 

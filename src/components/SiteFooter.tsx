@@ -117,8 +117,8 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
               </div>
               <div className="mt-1 text-xs text-slate-400">
                 Operated from India · Support runs inside the app — every account can open a saved
-                ticket from its dashboard. Every issue is acknowledged within 24 hours and resolved
-                within 15 days.
+                ticket from its dashboard. The assistant replies in seconds, 24/7, and a human
+                follow-up lands on the same ticket.
               </div>
               <div className="mt-3 flex items-center gap-3">
                 {/* Follow Us on Social Media */}

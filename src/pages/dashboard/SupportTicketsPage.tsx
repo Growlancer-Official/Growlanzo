@@ -244,8 +244,8 @@ export default function SupportTicketsPage() {
             </h2>
             <p className="text-sm text-slate-600 mt-1 max-w-2xl">
               {isPro
-                ? 'Tickets you open are escalated in the queue and answered through the faster AI lane. First-response target: within 12 business hours.'
-                : 'Tickets, the AI assistant and the Help Center are all included on the free plan. First-response target: within 2 business days.'}
+                ? 'Priority lane: your ticket jumps the support queue. The AI assistant answers instantly, 24/7, and our team picks your ticket up first — usually within minutes during support hours.'
+                : 'Tickets, the AI assistant and the Help Center are included on every plan. The assistant answers in seconds, 24/7, and a human follow-up lands on the same ticket.'}
             </p>
             {isPro ? (
               <p className="text-xs text-amber-800 mt-2">

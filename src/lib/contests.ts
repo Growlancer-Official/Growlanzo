@@ -65,6 +65,70 @@ export interface ContestComment {
   };
 }
 
+// Contest revenue model (single source of truth for every contest surface).
+// The client funds the prize pool plus this fee on top; the winner receives the
+// full advertised prize. The fee is what makes contests a revenue line instead
+// of a free traffic feature, and it is never taken out of a freelancer's win.
+export const CONTEST_PLATFORM_FEE_RATE = 0.05;
+
+/** Total prize money that reaches freelancers (1st + 2nd + 3rd). */
+export function contestPrizePool(contest: Pick<Contest, 'prize_amount' | 'second_prize' | 'third_prize'>): number {
+  return Number(contest.prize_amount || 0) + Number(contest.second_prize || 0) + Number(contest.third_prize || 0);
+}
+
+/** Platform fee the client pays on top of the prize pool. */
+export function contestPlatformFee(contest: Pick<Contest, 'prize_amount' | 'second_prize' | 'third_prize'>): number {
+  return Math.round(contestPrizePool(contest) * CONTEST_PLATFORM_FEE_RATE * 100) / 100;
+}
+
+/** What leaves the client's wallet when the prize is funded. */
+export function contestClientTotal(contest: Pick<Contest, 'prize_amount' | 'second_prize' | 'third_prize'>): number {
+  return Math.round((contestPrizePool(contest) + contestPlatformFee(contest)) * 100) / 100;
+}
+
+// Overall contest categories. Every contest belongs to exactly one of these,
+// and the public page groups contests by them so a visitor can read the board
+// at a glance instead of scanning one flat list.
+export const CONTEST_GROUPS = [
+  {
+    key: 'design',
+    label: 'Design',
+    blurb: 'Logos, brand systems, UI screens and graphics.',
+    categories: ['Logo Design', 'Web Design', 'Mobile App Design', 'UI/UX Design', 'Graphic Design'],
+  },
+  {
+    key: 'development',
+    label: 'Development',
+    blurb: 'Frontend, backend, full-stack and mobile builds.',
+    categories: ['Frontend Development', 'Backend Development', 'Full Stack Development', 'Mobile Development'],
+  },
+  {
+    key: 'writing',
+    label: 'Writing',
+    blurb: 'Content, copy and SEO writing with a clear brief.',
+    categories: ['Content Writing', 'Copywriting', 'SEO Content'],
+  },
+  {
+    key: 'marketing',
+    label: 'Marketing',
+    blurb: 'Campaigns, social and brand strategy work.',
+    categories: ['Social Media Marketing', 'Brand Strategy'],
+  },
+  {
+    key: 'other',
+    label: 'Other',
+    blurb: 'Anything that does not fit the four main tracks.',
+    categories: ['Other'],
+  },
+] as const;
+
+export type ContestGroupKey = (typeof CONTEST_GROUPS)[number]['key'];
+
+/** Broad category for a contest (falls back to Other for unknown types). */
+export function contestGroupLabel(type: string): string {
+  return CONTEST_GROUPS.find((group) => group.key === type)?.label ?? 'Other';
+}
+
 // Contest Categories
 export const CONTEST_CATEGORIES = [
   'Logo Design',

@@ -712,3 +712,22 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   cloud workspace holds an expired Supabase key (anon + service role both 401),
   so the migration/seed and any browser run against production are unverified
   here; Backend Deploy applies the migration on push.
+
+**Contest revenue surfaced, overall categories, honest support timing (2026-12-06).**
+  Contests already had the money rails in production (`fund_contest_prize_from_wallet`,
+  `award_contest_prizes`, `prize_funded`/`escrow_amount`/`prize_released`) but the fee
+  was invisible, so the feature read as a free traffic page. Added one source of truth
+  in `src/lib/contests.ts`: `CONTEST_PLATFORM_FEE_RATE = 0.05`, `contestPrizePool`,
+  `contestPlatformFee`, `contestClientTotal`, plus `CONTEST_GROUPS` (Design,
+  Development, Writing, Marketing, Other). Public and dashboard boards now group by
+  those overall categories with live counts (Overall + per-category tabs, section
+  headings), contest cards state that the winner keeps the full prize and the 5% fee
+  is paid by the client on top, the detail prize card repeats it, and the create form
+  shows the prize / fee / escrow-total split before publishing. Footer dropped the
+  "24 hours" and "15 days" promises; footer and the support plan card now say the AI
+  assistant replies in seconds, 24/7, with a human follow-up on the same ticket and
+  Premium in the priority lane — no unverifiable human SLA. Verified: typecheck, lint
+  (0 errors), 94 test files green (new `contestRevenueAndCategories.test.ts`),
+  production build, `docs:map`/`docs:check`. Known drift flagged, not fixed here: the
+  contest escrow RPCs exist in the production database but no repo migration defines
+  them, so a fresh environment would not reproduce contests funding/awarding.

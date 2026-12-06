@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { formatCurrency } from '../lib/currency';
 import { useToast } from '../components/Toast';
 import { supabase } from '../lib/supabase';
-import { contestService, type Contest, type ContestSubmission, type ContestComment, getTimeRemaining } from '../lib/contests';
+import { contestService, contestPlatformFee, type Contest, type ContestSubmission, type ContestComment, getTimeRemaining } from '../lib/contests';
 import { reviewService, type ReviewWithProfiles } from '../lib/reviews';
 import { ReviewModal } from '../components/ReviewModal';
 import { TipNote } from '../components/TipNote';
@@ -402,6 +402,10 @@ export function ContestDetailPage() {
                     </>
                   )}
                 </div>
+                <p className="mt-3 text-xs text-emerald-100/90">
+                  Winners keep 100% of the prize. The {formatCurrency(contestPlatformFee(contest))} platform fee (5%) is
+                  paid by the client on top when the prize is funded — it never comes out of a freelancer's win.
+                </p>
               </div>
 
               {/* Fund Prize CTA (owner, unfunded) */}

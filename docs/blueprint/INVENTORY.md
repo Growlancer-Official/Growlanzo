@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **802 files** across 12 groups.
+Total tracked structure: **803 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -17,7 +17,7 @@ Total tracked structure: **802 files** across 12 groups.
 | Edge shared modules | 14 |
 | Database migrations | 352 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 93 |
+| Test suite | 94 |
 | Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
@@ -720,7 +720,7 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (93)
+## Test suite (94)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
@@ -744,6 +744,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/consent.test.ts`
 - `src/test/consentBannerSpacing.test.tsx`
 - `src/test/consentGatedAnalytics.test.tsx`
+- `src/test/contestRevenueAndCategories.test.ts`
 - `src/test/cookieConsentBanner.test.tsx`
 - `src/test/cors.test.ts`
 - `src/test/countrySelectContract.test.tsx`
