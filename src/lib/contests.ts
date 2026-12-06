@@ -360,7 +360,9 @@ export const contestService = {
         .from('skill_certifications')
         .select('metadata, verification_code, recipient_name')
         .eq('certificate_type', 'achievement')
-        .filter('metadata->contest_id', 'eq', contestId);
+        // `->>` is required: `->` returns json, so an eq comparison never matches
+        // and the winner-certificate card silently stayed empty.
+        .filter('metadata->>contest_id', 'eq', contestId);
       if (error) throw error;
       return (data ?? [])
         .filter((c: any) => c?.metadata?.place)

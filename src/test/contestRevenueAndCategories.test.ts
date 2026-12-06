@@ -72,6 +72,20 @@ describe('contest overall categories', () => {
   });
 });
 
+describe('contest result surfaces', () => {
+  it('filters certificates with ->> so the json filter actually matches', () => {
+    // `metadata->contest_id` returns json; eq against a string never matched and the
+    // winner-certificate card rendered empty even though the row existed.
+    expect(read('src/lib/contests.ts')).toContain("filter('metadata->>contest_id', 'eq', contestId)");
+  });
+
+  it('does not show a countdown on a finished contest', () => {
+    const page = read('src/pages/ContestDetailPage.tsx');
+    expect(page).toContain("contest.status === 'completed'");
+    expect(page).toContain("'Completed'");
+  });
+});
+
 describe('support timing copy stays honest', () => {
   it('footer no longer promises 24 hours or 15 days', () => {
     const footer = read('src/components/SiteFooter.tsx');

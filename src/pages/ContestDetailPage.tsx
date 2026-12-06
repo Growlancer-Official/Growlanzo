@@ -587,7 +587,13 @@ export function ContestDetailPage() {
                   <Clock className="w-5 h-5 text-emerald-600" />
                   <div>
                     <p className="text-sm text-slate-500">Time Remaining</p>
-                    <p className="font-bold text-slate-900">{getTimeRemaining(contest.end_date)}</p>
+                    <p className="font-bold text-slate-900">
+                      {contest.status === 'completed'
+                        ? 'Completed'
+                        : contest.status === 'cancelled'
+                          ? 'Cancelled'
+                          : getTimeRemaining(contest.end_date)}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
