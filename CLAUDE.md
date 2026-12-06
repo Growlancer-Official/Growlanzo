@@ -741,3 +741,12 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   (₹500 + ₹200, ₹35 fee), funded from the client wallet (₹700 escrow, ₹35 platform fee),
   demo freelancer submitted, entries closed, prizes awarded — winner wallet credited and
   certificate issued, contest completed.
+
+**Contest certificates + finished-state polish (2026-12-06).** `getContestCertificates`
+  compared `metadata->contest_id` (json) with `eq`, so a real achievement row never
+  matched and the winner-certificate card stayed empty even though the award RPC had
+  issued it; switched to `->>` and the card now renders live with its verify link. A
+  completed contest also stopped showing a live countdown ("Time Remaining 6d") and
+  reads Completed. Verified on the production contest page. Contest board reseeded with
+  a funded Development contest (₹1,000 prize, ₹50 fee) after the demo Design contest was
+  awarded, so `/contests` shows Overall (1) / Development (1) instead of an empty page.
