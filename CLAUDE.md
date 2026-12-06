@@ -870,3 +870,25 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   built. The founder's real owner account is deliberately **not** created by
   this workspace — it is created from the one-time link so no password ever
   passes through code, logs or chat.
+
+**Admin end-to-end live pass, then test cleanup (2026-12-06, final).** Walked the
+  real production UI in a cloud browser (not a local build) as owner and
+  sub-admin:
+  setup link → owner account created → auto sign-in → overview (26 users,
+  ₹19,850 commission) → `/admin/team` → created a sub-admin with email+password
+  → wrong-password shows "Invalid email or password", correct password opens the
+  console → sub-admin loaded every section with real rows (users, projects 12,
+  contracts 9, finance ₹11,805, disputes 2, subscriptions, reports, verification
+  30, support tickets, user reports, data isolation) → `/admin/team` shows the
+  owner-only panel for the sub-admin → **realtime roster**: an admin created via
+  API appeared on the already-open team page without reload → UI **Remove** +
+  confirm revoked the sub-admin; roster dropped the row, the revoked account
+  could still sign in normally but `admin-data` returned **401** and `/admin`
+  showed "This account does not have admin access" (same for a normal client
+  account) → sub-admin calls to `admin-team` create/revoke returned **403**,
+  `admin_team_list` returned `[]`, anon `admin-data` **401**.
+  Cleanup: the three QA accounts (owner + 2 sub-admins) were deleted through the
+  auth admin API (all 200), their `admin_team_events` rows removed,
+  `admin_reset_all_admins()` returned 0 remaining, all unused setup tokens were
+  deleted, and exactly **one fresh 12-hour setup token** was minted for the
+  founder. Current production state: **0 admins**, one unused setup token.
