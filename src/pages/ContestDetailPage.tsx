@@ -417,8 +417,8 @@ export function ContestDetailPage() {
                   )}
                 </div>
                 <p className="mt-3 text-xs text-emerald-100/90">
-                  Winners keep 100% of the prize. The {formatCurrency(contestPlatformFee(contest))} platform fee (5%) is
-                  paid by the client on top when the prize is funded — it never comes out of a freelancer's win.
+                  Winners keep 95% of the prize — the flat 5% platform fee ({formatCurrency(contestPlatformFee(contest))}
+                  across this pool) is deducted from the win. Clients fund the prize pool only, nothing on top.
                 </p>
               </div>
 
@@ -432,7 +432,7 @@ export function ContestDetailPage() {
                   <p className="text-sm text-amber-800 mb-2">
                     Fund the prize pool ({formatCurrency(
                       contest.prize_amount + (contest.second_prize || 0) + (contest.third_prize || 0)
-                    )} + 5% fee) from your wallet. Until then, freelancers can't submit — escrow protects everyone.
+                    )}) from your wallet — no fee on top. Until then, freelancers can't submit — escrow protects everyone.
                   </p>
                   <button
                     onClick={() => setShowFundConfirm(true)}
@@ -1013,7 +1013,8 @@ export function ContestDetailPage() {
             <p className="text-sm text-slate-600 mb-2">
               {formatCurrency(
                 contest.prize_amount + (contest.second_prize || 0) + (contest.third_prize || 0)
-              )} will be escrowed from your wallet plus a 5% platform fee. Once funded, freelancers can submit and winners are paid instantly.
+              )} will be escrowed from your wallet — the full prize pool, no fee on top. Winners are paid 95% of their
+              prize and Growlanzo keeps a flat 5%, exactly like a contract commission.
             </p>
             <div className="flex gap-3">
               <button

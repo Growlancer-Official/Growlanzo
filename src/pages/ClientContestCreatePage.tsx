@@ -242,21 +242,21 @@ export function ClientContestCreatePage() {
                   </p>
                   <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
                     <div>
-                      <dt className="text-slate-600">Prize pool (to freelancers)</dt>
-                      <dd className="font-bold text-slate-900">{currencySymbol()}{contestPrizePool(preview).toLocaleString()}</dd>
+                      <dt className="text-slate-600">You fund in escrow</dt>
+                      <dd className="font-bold text-emerald-700">{currencySymbol()}{contestClientTotal(preview).toLocaleString()}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-slate-600">Winners receive (95%)</dt>
+                      <dd className="font-bold text-slate-900">{currencySymbol()}{(contestPrizePool(preview) - contestPlatformFee(preview)).toLocaleString()}</dd>
                     </div>
                     <div>
                       <dt className="text-slate-600">Platform fee (5%)</dt>
                       <dd className="font-bold text-slate-900">{currencySymbol()}{contestPlatformFee(preview).toLocaleString()}</dd>
                     </div>
-                    <div>
-                      <dt className="text-slate-600">You fund in escrow</dt>
-                      <dd className="font-bold text-emerald-700">{currencySymbol()}{contestClientTotal(preview).toLocaleString()}</dd>
-                    </div>
                   </dl>
                   <p className="mt-2 text-xs text-emerald-800">
-                    Winners receive the full prize — the fee is paid by you on top, once, when you fund the contest.
-                    Funded money sits in escrow until you award winners.
+                    You pay the prize pool only — nothing on top. The flat 5% comes out of the win, the same rule as
+                    every contract. Funded money sits in escrow until you award winners.
                   </p>
                 </div>
               );

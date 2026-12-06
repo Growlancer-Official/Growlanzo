@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, IndianRupee, Loader2, Search, Sparkles, Trophy, Users } from 'lucide-react';
-import { contestService, type Contest, CONTEST_GROUPS, contestPlatformFee, getTimeRemaining, type ContestGroupKey } from '../lib/contests';
+import { contestService, type Contest, CONTEST_GROUPS, getTimeRemaining, type ContestGroupKey } from '../lib/contests';
 import { formatCurrency } from '../lib/currency';
 import { TipNote } from '../components/TipNote';
 import { safeLower } from '../utils/date';
@@ -242,8 +242,7 @@ export function ContestsPage() {
                     </div>
                   </div>
                   <p className="mt-2 text-[11px] text-slate-400">
-                    Winner receives the full prize · {formatCurrency(contestPlatformFee(contest))} platform fee (5%) is
-                    paid by the client on top.
+                    Winner keeps 95% · flat 5% platform fee comes out of the prize, never added on top.
                   </p>
                 </div>
               </Link>

@@ -7,6 +7,7 @@ import {
   contestClientTotal,
   contestPlatformFee,
   contestPrizePool,
+  contestWinnerPayout,
 } from '../lib/contests';
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -15,22 +16,37 @@ const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const contest = { prize_amount: 5000, second_prize: 2000, third_prize: 1000 };
 
 describe('contest revenue model', () => {
-  it('charges a 5% platform fee on the prize pool, on top of the prize', () => {
+  it('takes the flat 5% out of the prize, never on top of it', () => {
     expect(CONTEST_PLATFORM_FEE_RATE).toBe(0.05);
     expect(contestPrizePool(contest)).toBe(8000);
     expect(contestPlatformFee(contest)).toBe(400);
-    expect(contestClientTotal(contest)).toBe(8400);
+    // The client funds the pool only; winners are paid 95% of their prize.
+    expect(contestClientTotal(contest)).toBe(8000);
+    expect(contestWinnerPayout(5000)).toBe(4750);
+    expect(contestWinnerPayout(2000)).toBe(1900);
+    expect(contestWinnerPayout(1000)).toBe(950);
   });
 
-  it('never takes the fee out of the winner prize', () => {
-    // The freelancer receives prizePool; the client pays clientTotal.
-    expect(contestClientTotal(contest) - contestPrizePool(contest)).toBe(contestPlatformFee(contest));
+  it('keeps the freelancer share at 95% and the platform share at 5% of the pool', () => {
+    const winners = [5000, 2000, 1000].map(contestWinnerPayout).reduce((a, b) => a + b, 0);
+    expect(winners + contestPlatformFee(contest)).toBe(contestPrizePool(contest));
+    expect(winners).toBe(7600);
   });
 
   it('handles contests without second/third prizes', () => {
     const solo = { prize_amount: 1000, second_prize: 0, third_prize: 0 };
     expect(contestPlatformFee(solo)).toBe(50);
-    expect(contestClientTotal(solo)).toBe(1050);
+    expect(contestClientTotal(solo)).toBe(1000);
+    expect(contestWinnerPayout(1000)).toBe(950);
+  });
+
+  it('pins the 5/95 split in the database functions, not just the copy', () => {
+    const sql = read('supabase/migrations/20271206020000_contest_fee_from_prize.sql');
+    // Funding charges the pool only (no fee on top of the prize).
+    expect(sql).toContain('v_total := v_pool;');
+    // Award withholds 5% per prize and records it as released commission.
+    expect(sql).toContain('v_fee := ROUND(v_gross * 0.05 * 100) / 100;');
+    expect(sql).toContain('INSERT INTO public.platform_revenue');
   });
 });
 
@@ -93,10 +109,22 @@ describe('contest overall categories', () => {
     expect(page).toContain("contest.status === 'judging' && contest.prize_funded");
   });
 
-  it('shows the fee and who pays it on the public board and contest page', () => {
-    expect(read('src/pages/ContestsPage.tsx')).toContain('contestPlatformFee(contest)');
-    expect(read('src/pages/ContestDetailPage.tsx')).toContain('Winners keep 100% of the prize');
+  it('states the same 95/5 split on every contest surface', () => {
+    expect(read('src/pages/ContestsPage.tsx')).toContain('Winner keeps 95%');
+    expect(read('src/pages/ContestDetailPage.tsx')).toContain('Winners keep 95% of the prize');
     expect(read('src/pages/ClientContestCreatePage.tsx')).toContain('contestClientTotal(preview)');
+    expect(read('src/components/HomeContestsSection.tsx')).toContain('Winners keep 95% of every prize');
+    // No surface may promise the winner 100% or charge the client on top.
+    for (const file of [
+      'src/pages/ContestsPage.tsx',
+      'src/pages/ContestDetailPage.tsx',
+      'src/pages/ClientContestCreatePage.tsx',
+      'src/components/HomeContestsSection.tsx',
+    ]) {
+      const src = read(file);
+      expect(src).not.toContain('Winners keep 100%');
+      expect(src).not.toContain('paid by the client on top');
+    }
   });
 });
 

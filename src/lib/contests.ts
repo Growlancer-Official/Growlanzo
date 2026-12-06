@@ -66,9 +66,9 @@ export interface ContestComment {
 }
 
 // Contest revenue model (single source of truth for every contest surface).
-// The client funds the prize pool plus this fee on top; the winner receives the
-// full advertised prize. The fee is what makes contests a revenue line instead
-// of a free traffic feature, and it is never taken out of a freelancer's win.
+// Same flat 5% as contracts: the client funds exactly the prize pool, and each
+// winner is paid 95% of their prize with the 5% withheld as platform commission.
+// One rule across projects and contests, visible on every contest surface.
 export const CONTEST_PLATFORM_FEE_RATE = 0.05;
 
 /** Total prize money that reaches freelancers (1st + 2nd + 3rd). */
@@ -76,14 +76,24 @@ export function contestPrizePool(contest: Pick<Contest, 'prize_amount' | 'second
   return Number(contest.prize_amount || 0) + Number(contest.second_prize || 0) + Number(contest.third_prize || 0);
 }
 
-/** Platform fee the client pays on top of the prize pool. */
+/** 5% of a prize, withheld from the winner's payout (never charged to the client). */
+export function contestPrizeFee(prizeAmount: number): number {
+  return Math.round(Number(prizeAmount || 0) * CONTEST_PLATFORM_FEE_RATE * 100) / 100;
+}
+
+/** What a winner receives for a prize (95% of it). */
+export function contestWinnerPayout(prizeAmount: number): number {
+  return Math.round((Number(prizeAmount || 0) - contestPrizeFee(prizeAmount)) * 100) / 100;
+}
+
+/** Platform commission on the whole pool (5% of the advertised prizes). */
 export function contestPlatformFee(contest: Pick<Contest, 'prize_amount' | 'second_prize' | 'third_prize'>): number {
   return Math.round(contestPrizePool(contest) * CONTEST_PLATFORM_FEE_RATE * 100) / 100;
 }
 
-/** What leaves the client's wallet when the prize is funded. */
+/** What leaves the client's wallet when the prize is funded — the pool, no fee on top. */
 export function contestClientTotal(contest: Pick<Contest, 'prize_amount' | 'second_prize' | 'third_prize'>): number {
-  return Math.round((contestPrizePool(contest) + contestPlatformFee(contest)) * 100) / 100;
+  return contestPrizePool(contest);
 }
 
 // Overall contest categories. Every contest belongs to exactly one of these,

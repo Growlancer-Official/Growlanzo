@@ -786,3 +786,15 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   `authResumeAndBrand.test.ts`. `npm run preflight` reports 0 blockers / 2 warnings
   (both owner-side: A1 RazorpayX payouts, A2 one real payment), and the public live
   state returns 25 members, 9 services, 8 reviews, ₹2,36,000 escrow.
+
+**Contest economics now match contracts: 5/95, fee out of the prize (2026-12-06).**
+  Contests were the last surface where the client paid the 5% on top and the winner
+  kept 100%, so "you keep 95%" was true for projects and false for contests. New
+  migration `20271206020000_contest_fee_from_prize.sql` (repo copy of the two
+  production-only RPCs, drift closed) makes funding debit the pool only and makes
+  award pay each winner 95% of their prize, writing the withheld 5% to
+  `platform_revenue` (status `released`, source `service`) so the admin commission
+  balance and finance reporting see contest revenue like contract commission. All
+  four contest surfaces plus the client create page now state the same split, and
+  `contestRevenueAndCategories.test.ts` pins both the math and the copy (no surface
+  may promise 100% or "paid by the client on top" again).

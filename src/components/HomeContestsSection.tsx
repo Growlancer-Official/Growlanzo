@@ -108,7 +108,7 @@ export function HomeContestsSection() {
 
         <p className="mt-5 inline-flex items-center gap-2 text-xs text-emerald-100/60">
           <Sparkles className="w-3.5 h-3.5" />
-          Winners keep the full prize — the platform's 5% fee is paid by the client on top.
+          Winners keep 95% of every prize — Growlanzo's flat 5% is the only cut.
         </p>
       </div>
     </section>
