@@ -912,3 +912,18 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   1049 passed/1 failed before `docs:map` (only the stale-inventory assertion;
   `npm run docs:map` then the projectMap test passed), `npm run build` 0.
   Page not yet rendered in a browser from this workspace after the change.
+
+**Live E2E of the new /admin sign-up + sub-admin flow (2026-12-06, late).**
+  Walked the real production UI as a throwaway owner:
+  Sign up tab → created owner (first-run path, no token) → auto sign-in →
+  "Owner signed in" panel with the sub-admin form enabled → created a
+  sub-admin → success "…can sign in at /admin now." → Open admin console →
+  roster showed both QA Owner (OWNER) and QA Subadmin (SUB-ADMIN) with LIVE
+  updates → logged out → signed in as the sub-admin → dashboard loaded for the
+  sub-admin → /admin/team showed the "Owner-only area" panel (no create/revoke
+  form). Login as a non-admin was not re-tested (covered in the previous pass).
+  Cleanup: admin_reset_all_admins() demoted 2; both QA auth users deleted
+  (200), their admin_team_events rows removed; 0 admins remain; one fresh
+  12-hour setup token minted (expires 2026-12-06 23:06 UTC). The first-run
+  signup path is open again (no owner exists). Passwords never left the browser
+  session and are not in this log.
