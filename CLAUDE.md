@@ -852,3 +852,21 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   `admin_reset_all_admins()`; the new owner account is created by the founder
   from the one-time setup link — not by this workspace, which never sees the
   password.
+
+**Live admin reset + owner-setup verification (2026-12-06, late).** Backend
+  Deploy applied `20271206030000...` and deployed `admin-bootstrap`
+  (`/functions/v1/admin-bootstrap` answers 400 "A setup link is required" for an
+  empty body; `admin_credentials` now answers 404; `admin_setup_tokens` exists).
+  `admin_reset_all_admins()` demoted **2** production admins
+  (`admin@growlancer.com`, `demo.admin@growlanzo.com`) and `profiles_private`
+  now returns **0** admins. Anon calling the reset RPC → **401 permission
+  denied**. Full happy-path proof with a throwaway owner: setup token → account
+  created → password grant **200 + session** → `is_admin=true,
+  is_super_admin=true` → same token replayed → **401** → throwaway user deleted
+  (200, profile gone) → reset again → 0 admins → final 12-hour setup link
+  minted. Invalid token → 401. Frontend: the production lazy chunk served at
+  `/assets/chunks/chunk-DEiFc9mA.js` contains the "Create owner account" setup
+  UI and the `admin-bootstrap` call, so the new login page is live, not just
+  built. The founder's real owner account is deliberately **not** created by
+  this workspace — it is created from the one-time link so no password ever
+  passes through code, logs or chat.
