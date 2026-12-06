@@ -64,6 +64,15 @@ export function ClientContestCreatePage() {
     if (!user) return;
     setLoading(true);
 
+    // A date input gives "YYYY-MM-DD" at 00:00, so a contest ending today closed
+    // the instant it was created. Pin the deadline to the end of the chosen day.
+    const endDate = formData.end_date ? new Date(`${formData.end_date}T23:59:59`) : null;
+    if (endDate && endDate.getTime() <= Date.now()) {
+      setLoading(false);
+      toast.error('Choose an end date in the future', 'Contests need at least one day to collect entries.');
+      return;
+    }
+
     const result = await contestService.createContest({
       client_id: user.id,
       title: formData.title,
@@ -75,7 +84,7 @@ export function ClientContestCreatePage() {
       third_prize: formData.third_prize ? parseFloat(formData.third_prize) : 0,
       skills_required: formData.skills_required,
       start_date: new Date().toISOString(),
-      end_date: new Date(formData.end_date).toISOString(),
+      end_date: (endDate as Date).toISOString(),
       max_submissions: formData.max_submissions ? parseInt(formData.max_submissions) : 0,
     });
 

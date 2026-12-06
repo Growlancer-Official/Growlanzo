@@ -14,6 +14,7 @@ import { useAboutPageMetrics } from '../hooks/useAboutPageMetrics';
 import { CategoriesSection as CategoriesSectionComponent } from '../components/CategoriesSection';
 import { PlatformReviewsSection } from '../components/PlatformReviewsSection';
 import { IndiaValueSection } from '../components/IndiaValueSection';
+import { HomeContestsSection } from '../components/HomeContestsSection';
 import { ProBadge } from '../components/ProBadge';
 import { supabase } from '../lib/supabase';
 import { serviceFromPrice } from '../lib/servicePricing';
@@ -1007,6 +1008,7 @@ export function HomePage() {
     <div id="top">
       <HeroSection onOpenSignup={handleOpenSignup} members={raw.members} countries={raw.countries} />
       <LiveServicesSection />
+      <HomeContestsSection />
       <HowItWorksSection />
       <IndiaValueSection />
       <BothSidesSection onOpenSignup={handleOpenSignup} />

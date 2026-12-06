@@ -750,3 +750,29 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   reads Completed. Verified on the production contest page. Contest board reseeded with
   a funded Development contest (₹1,000 prize, ₹50 fee) after the demo Design contest was
   awarded, so `/contests` shows Overall (1) / Development (1) instead of an empty page.
+
+**Full-surface hole hunt: public routes, dashboards, RLS probes, money copy (2026-12-06).**
+  Crawled every internal link on the homepage (32), all 24 freelancer dashboard links,
+  all 22 client links and all 16 admin links in a real browser against production: zero
+  404s and zero failed API calls (4xx/5xx) on the key dashboards. Unknown URLs render the
+  real 404 page; logged-out `/client`, `/dashboard`, `/dashboard/wallet` bounce to the
+  homepage; `/admin*` shows the "Restricted Access" gate and leaks no rows. Probed the
+  anon REST surface for PII: `profiles_private`, `wallets`, `support_tickets` return **0
+  rows** anonymously (an earlier admin-session capture looked like a leak; re-tested with
+  a cleared session), `profiles.email` does not exist, and public `profiles?select=*`
+  exposes only id/role/name/avatar/rating fields.
+  Holes found and fixed in this pass: (1) **contests were invisible on the homepage** —
+  added `HomeContestsSection` (live funded contests, prize, entries, deadline, 5% fee
+  line, links to `/contests`); (2) **expired contests were listed as active** because
+  `getActiveContests` filtered on status only — now filters `end_date > now()`; (3) **a
+  new contest's deadline was pinned to 00:00 of the chosen day**, so "ends today" closed
+  instantly — the create form now uses 23:59:59 and rejects past dates; (4) **the
+  `max_submissions` cap was cosmetic** — new migration
+  `20271206010000_contest_capacity_guard.sql` enforces status, deadline and the cap in a
+  `BEFORE INSERT` trigger that locks the contest row (function revoked from anon/auth).
+  Commission audit: `platform_commission()` = ROUND(amount*0.05); release RPCs withhold
+  5% and ignore a client-sent amount higher than escrow; contest fee is 5% charged to the
+  client on top, never to the winner; the only other deduction is the ~2% gateway
+  transfer cost at withdrawal (shown separately). So the freelancer keeps 95% and total
+  platform take never exceeds 10%. Verified: typecheck, lint (0 errors), 94 test files,
+  build, docs map.

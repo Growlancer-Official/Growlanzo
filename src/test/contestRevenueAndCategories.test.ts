@@ -47,6 +47,34 @@ describe('contest overall categories', () => {
     }
   });
 
+  it('does not list a contest whose deadline has passed', () => {
+    const src = read('src/lib/contests.ts');
+    // `status` stays active until the client closes entries; the board must filter
+    // on the deadline as well or it advertises a closed contest as live.
+    expect(src).toContain(".gt('end_date', new Date().toISOString())");
+  });
+
+  it('pins a new contest deadline to the end of the chosen day', () => {
+    const page = read('src/pages/ClientContestCreatePage.tsx');
+    expect(page).toContain('T23:59:59');
+    expect(page).not.toMatch(/end_date: new Date\(formData\.end_date\)/);
+  });
+
+  it('enforces the entry cap and deadline in the database', () => {
+    const sql = read('supabase/migrations/20271206010000_contest_capacity_guard.sql');
+    expect(sql).toContain('FOR UPDATE');
+    expect(sql).toContain('Contest entry limit reached');
+    expect(sql).toContain('BEFORE INSERT ON public.contest_submissions');
+    expect(sql).toContain('REVOKE ALL ON FUNCTION public.enforce_contest_entry_capacity()');
+  });
+
+  it('shows live contests on the homepage', () => {
+    expect(read('src/pages/HomePage.tsx')).toContain('<HomeContestsSection');
+    const section = read('src/components/HomeContestsSection.tsx');
+    expect(section).toContain('getActiveContests');
+    expect(section).toContain('to="/contests"');
+  });
+
   it('public and dashboard boards group by the overall category', () => {
     const publicPage = read('src/pages/ContestsPage.tsx');
     const dashboardPage = read('src/pages/dashboard/ContestsDashboardPage.tsx');

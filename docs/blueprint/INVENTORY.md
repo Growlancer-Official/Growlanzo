@@ -4,18 +4,18 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **803 files** across 12 groups.
+Total tracked structure: **805 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
 | Pages | 101 |
 | Layouts | 4 |
-| Components | 55 |
+| Components | 56 |
 | Context & hooks | 10 |
 | Client libraries & services | 76 |
 | Edge functions | 36 |
 | Edge shared modules | 14 |
-| Database migrations | 352 |
+| Database migrations | 353 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 94 |
 | Operational scripts | 51 |
@@ -136,7 +136,7 @@ The four shells: public, freelancer dashboard, client dashboard, admin console.
 - `src/layouts/DashboardLayout.tsx`
 - `src/layouts/MainLayout.tsx`
 
-## Components (55)
+## Components (56)
 
 Shared UI. Feature-specific components live next to their page instead.
 
@@ -162,6 +162,7 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/FeatureUnavailablePage.tsx`
 - `src/components/GrowCoinBadge.tsx`
 - `src/components/GrowCoinIcon.tsx`
+- `src/components/HomeContestsSection.tsx`
 - `src/components/ImageUpload.tsx`
 - `src/components/IndiaValueSection.tsx`
 - `src/components/IndustrySelect.tsx`
@@ -352,7 +353,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (352)
+## Database migrations (353)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -708,6 +709,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271205000000_super_admin_and_admin_team.sql`
 - `supabase/migrations/20271205000001_enable_realtime_admin_finance.sql`
 - `supabase/migrations/20271206000000_skill_courses.sql`
+- `supabase/migrations/20271206010000_contest_capacity_guard.sql`
 
 ## Archived migrations (not applied) (6)
 

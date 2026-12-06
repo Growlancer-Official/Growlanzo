@@ -173,6 +173,10 @@ export const contestService = {
       .from('contests')
       .select('*')
       .eq('status', 'active')
+      // A contest whose deadline has passed is no longer open for entries, but the
+      // row stays `active` until the client closes it. Listing it told visitors a
+      // closed contest was live, so filter on the deadline too.
+      .gt('end_date', new Date().toISOString())
       .order('end_date', { ascending: true })
       .limit(limit);
 
@@ -532,6 +536,7 @@ export const contestService = {
       .select('*')
       .eq('category', category)
       .eq('status', 'active')
+      .gt('end_date', new Date().toISOString())
       .order('end_date', { ascending: true })
       .limit(limit);
 
