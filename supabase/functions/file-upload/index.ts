@@ -139,7 +139,7 @@ Deno.serve(async (req) => {
       // Validate file size
       if (file.size > MAX_FILE_SIZE) {
         return new Response(
-          JSON.stringify({ error: 'File size exceeds 50MB limit' }),
+          JSON.stringify({ error: `File size exceeds ${MAX_FILE_SIZE / (1024 * 1024)}MB limit` }),
           { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         )
       }

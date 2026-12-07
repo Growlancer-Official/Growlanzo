@@ -1829,7 +1829,7 @@ export function WorkspacePage() {
                   <p className="text-xs font-semibold text-slate-700">
                     {selectedFile ? selectedFile.name : 'Select or drag contract deliverable'}
                   </p>
-                  <p className="text-xs text-slate-400 mt-1">Supported: Code, Images, PDFs, Zip (Max 50MB)</p>
+                  <p className="text-xs text-slate-400 mt-1">Supported: Code, Images, PDFs, Zip (Max 25MB)</p>
                 </label>
               </div>
 

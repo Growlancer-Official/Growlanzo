@@ -1039,3 +1039,19 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   ₹143,000 escrow in one wallet / 2 published reviews with no real payment ever
   (A2) — pre-launch demo data; deletion needs explicit founder approval, so it
   is documented, not removed.
+
+**P3 wind-up: upload size copy (2026-12-07, post-audit).**
+  Two user-facing strings still promised a 50MB contract deliverable even though
+  `file-upload` and the `contract-files` bucket both cap at 25MB
+  (`PLATFORM_CONFIG.limits.max_file_upload_size_mb`): the workspace upload modal
+  and the edge function's 400 body. Both now say 25MB; the function derives the
+  number from `MAX_FILE_SIZE`, so the message cannot drift again. Left as-is:
+  contest submissions (`contest-submissions` bucket has no explicit
+  `file_size_limit`, so its 50MB client guard is the real ceiling) and
+  `ClientWorkspacePage` (already validated at 25MB).
+  Not changed, on purpose: `src/lib/dataService.ts` is **not** dead — 6 exports,
+  imported by `workflowService`, `OverviewPage`, `ClientDashboard` and the
+  invites pages; splitting it is a refactor, not a cleanup, and would touch the
+  escrow/proposal paths for no user-visible gain. `openspec/config.yaml` is the
+  spec tool's own scaffold (tracked, no project rules yet) and is harmless.
+  Verified: `typecheck` 0, `lint` 0 errors, `vitest` green, build green.
