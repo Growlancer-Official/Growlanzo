@@ -49,6 +49,18 @@ describe('stale security alerts are resolved only when the finding is proven gon
     expect(SQL).toContain("'EXECUTE'");
   });
 
+  it('re-states the authoritative create_contract_with_escrow body before resolving', () => {
+    // Production drifted back to the old `p_client_id <> auth.uid()` body while
+    // its migration version stayed recorded. Checking prosrc without fixing the
+    // body would either fail forever or hide the drift — the migration must
+    // re-apply the authoritative definition first.
+    const restated = SQL.indexOf('CREATE OR REPLACE FUNCTION public.create_contract_with_escrow(');
+    expect(restated, 'migration no longer re-states create_contract_with_escrow').toBeGreaterThan(-1);
+    expect(restated).toBeLessThan(at('FROM public.anon_reachable_money_rpc()'));
+    expect(SQL).toContain('SET search_path = public');
+    expect(SQL).toContain('IF auth.uid() IS NULL THEN');
+  });
+
   it('raises instead of resolving when a detector still reports a finding', () => {
     const raises = SQL.match(/RAISE EXCEPTION/g) ?? [];
     expect(raises.length).toBeGreaterThanOrEqual(5);
