@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **814 files** across 12 groups.
+Total tracked structure: **816 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -15,9 +15,9 @@ Total tracked structure: **814 files** across 12 groups.
 | Client libraries & services | 78 |
 | Edge functions | 37 |
 | Edge shared modules | 14 |
-| Database migrations | 357 |
+| Database migrations | 358 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 96 |
+| Test suite | 97 |
 | Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
@@ -356,7 +356,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (357)
+## Database migrations (358)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -717,6 +717,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271206030000_admin_secure_owner_setup.sql`
 - `supabase/migrations/20271206040000_admin_first_owner_signup.sql`
 - `supabase/migrations/20271207000000_contest_money_guard.sql`
+- `supabase/migrations/20271207010000_resolve_stale_security_alerts.sql`
 
 ## Archived migrations (not applied) (6)
 
@@ -729,7 +730,7 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (96)
+## Test suite (97)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
@@ -810,6 +811,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/routeHeadCoverage.test.ts`
 - `src/test/sameRoleReferrals.test.ts`
 - `src/test/secondAccountGuard.test.ts`
+- `src/test/securityAlertResolution.test.ts`
 - `src/test/securityHeadersParity.test.ts`
 - `src/test/sellerLevels.test.ts`
 - `src/test/serverOnlyRpcs.test.ts`

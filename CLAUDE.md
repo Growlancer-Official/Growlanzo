@@ -967,3 +967,42 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   2026-12-06. Control checks: a normal title edit still succeeds and an
   unfunded contest can still be deleted by its owner. Teardown: contest
   deleted, auth user deleted (404), zero leftover contests/profiles.
+
+**Stale security alerts cleared, only after proof (2026-12-07, security sweep).**
+  A full live security pass was run against production before touching anything:
+  `scripts/e2e/pentest-privileges.mjs` **103 checks / 0 failures** (40 escape
+  attempts refused, team-project escrow isolation intact, clean teardown) and
+  `scripts/e2e/surface-audit.mjs` **109 checks / 0 failures** (23 anon-RPC, 22
+  cross-user table, 46 anon-table probes, spirit-of-the-rule invariants at zero).
+  The repo scanner (`scripts/security-audit.mjs`) stayed green on secrets, XSS
+  sinks and webhook signatures; its DB checks cannot run here (no DB password).
+  Storage buckets were verified: only `avatars`, `profile-pictures`,
+  `portfolio-images`, `company-logos` are public — KYC, dispute, certificate,
+  internship and contract buckets are private. Wallet writers
+  (`update_wallet_balance` / `hold_wallet_funds` / `release_wallet_funds`) answer
+  **401 42501** to an anon JWT, and `create_contract_with_escrow` /
+  `release_milestone` answer **401 42501** too, so the grants match the
+  server-only contract rather than only the client-side block.
+  The one real defect left was operational: `security_alerts` still showed
+  **3 open rows** (1 critical, 2 high) while the detectors themselves returned
+  `[]` — `anon_reachable_money_rpc` (set_platform_review_fields),
+  `self_writable_trust_columns` (platform_reviews.rating) and
+  `null_unsafe_auth_guard` (create_contract_with_escrow). An open critical alert
+  buries a real one in the notify email. `20271207010000_resolve_stale_security_alerts.sql`
+  now re-proves each condition in the same transaction (both detectors empty,
+  `create_contract_with_escrow` still contains `auth.uid() IS NULL`, anon has no
+  EXECUTE) and only then marks the matching rows resolved (never deleted,
+  matched by category **and** detail so an unrelated alert of the same class
+  stays open). Replay on real Postgres (PGlite, prod-shaped stubs): **12/12**
+  — three resolved, unrelated and same-category-different-function rows left
+  open, 5 rows still present, and the migration raises (resolving nothing) when
+  a detector reports a finding, the NULL guard is removed, or anon regains
+  EXECUTE; a second run resolves nothing. Gates: typecheck 0, eslint 0,
+  `vitest run` 97 files / **1068 passed / 1 skipped**, `docs:check` current,
+  build 0. `src/test/securityAlertResolution.test.ts` (7 tests) locks the shape
+  so a later migration cannot blanket-close or delete alerts.
+  Not changed, documented risk: `razorpay` still maps every thrown error
+  (including "Unauthorized…" and "Invalid payment signature") to **500** with
+  the raw message (`BACKEND.md` §4.10). That is an information-leak/status-code
+  issue, but changing payment-error statuses moves live checkout UX and cannot
+  be exercised here without payment credentials — founder decision needed.
