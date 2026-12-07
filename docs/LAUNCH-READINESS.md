@@ -51,10 +51,18 @@ Demo money data **cleaned 2026-12-07** (founder authorization): all 9 contracts,
 9 escrow rows, 14 contract transactions, 3 milestones, 3 contract files,
 13 contract messages, 5 invoices, 2 disputes, 8 reviews, 2 platform reviews +
 their replies, 1 platform_revenue row deleted; 1 wallet's escrow_balance reset
-to 0. Orphaned test-payment ledger rows (8) and user wallets left intact as
-audit history — no real money was ever involved (A2 still open). Remaining
-test/demo content (projects, proposals, services, contests, portfolio) is still
-seeded and must be replaced with real supply before public traffic (A8).
+to 0. One real ledger row remains (mdmirankhan78, 10000 credit, 2026-10-17) belonging
+to a retained account; orphaned test rows purged in the second cleanup. No real
+money movement ever occurred (A2 still open). Second cleanup 2026-12-07 (founder authorization): 20 clearly test/demo accounts
+removed (demo.* 8, deck.* 6, buffy-* 3, qa.tester.01, hello+growtest,
+xegeh50841 temp mail) via `delete_user_all_data` + admin delete; cascade
+removed 12 projects, 17 proposals, 7 transactions, 81 notifications, 2 referrals,
+1 referral_stats, 4 grow_coin_ledger, 1 withdrawal, 1 payment_methods. 5 accounts
+retained (mirankhan1542, mdmirankhan78, amrkhan1437, admin@growlancer.com,
+banyubiru2892) with their real data (1 transaction, 3 subscriptions, 205
+notifications). admin@growlancer.com and banyubiru2892@gmail.com flagged as
+possibly-real/ambiguous for founder confirmation. No seeded test/demo content
+remains except the retained accounts' real usage.
 
 ## QA items addressed in this batch
 

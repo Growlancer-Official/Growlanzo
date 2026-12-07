@@ -1072,3 +1072,11 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   VITE_PAYPAL_ENABLED is false in preview/dev (A5). Brevo API key present
   (A9 DNS still owner-side). No code change in this batch beyond docs;
   gates unchanged.
+
+### (66) 2026-12-07 · Test/demo data cleanup — production-ready state
+
+- Removed 20 clearly test/demo accounts via `delete_user_all_data` RPC + admin user delete: demo.* (8), deck.* (6), buffy-* (3), qa.tester.01, hello+growtest, xegeh50841 (temp mail). Cascade cleaned projects (12->0), proposals (17->0), transactions (7 of 8), notifications (81 of 286), referrals (2->0), referral_stats (1->0), grow_coin_ledger (4->0), withdrawals (1->0), payment_methods (1->0).
+- Remaining 5 accounts kept (founder + ambiguous flagged): mirankhan1542@gmail.com, mdmirankhan78@gmail.com, amrkhan1437@gmail.com, admin@growlancer.com, banyubiru2892@gmail.com. Their real data retained: 1 transaction (mdmirankhan78, 10000 credit), 3 subscriptions (mirankhan trial, mdmirankhan78 client premium active, banyubiru pro active), 205 notifications (1 mdmirankhan78 + 204 admin), wallets (mdmirankhan78 10000, others 0).
+- Backup written to artifacts/demo-cleanup-backup-2.json (counts_before + account lists).
+- Admin@growlancer.com and banyubiru2892@gmail.com flagged as possibly-real/ambiguous; founder to confirm. If either is test, re-run cleanup.
+- No code change; gates unchanged.
