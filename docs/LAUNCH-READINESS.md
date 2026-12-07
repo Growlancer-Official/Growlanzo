@@ -47,12 +47,14 @@ those are cited, this file and `CLAUDE.md` are the current record.
 
 ## Data-state note (before beta)
 
-Live counts measured 2026-12-07: **9 contracts, 9 escrow rows, 22 transactions,
-1 wallet with escrow_balance ₹143,000, 2 published platform reviews.** No real
-payment has ever run (A2), so these are pre-launch QA/demo rows. They must be
-deleted or clearly labelled as sample data before public traffic. Deletion is
-destructive and needs explicit founder approval; the repository's throwaway-E2E
-convention is the safe template for the cleanup.
+Demo money data **cleaned 2026-12-07** (founder authorization): all 9 contracts,
+9 escrow rows, 14 contract transactions, 3 milestones, 3 contract files,
+13 contract messages, 5 invoices, 2 disputes, 8 reviews, 2 platform reviews +
+their replies, 1 platform_revenue row deleted; 1 wallet's escrow_balance reset
+to 0. Orphaned test-payment ledger rows (8) and user wallets left intact as
+audit history — no real money was ever involved (A2 still open). Remaining
+test/demo content (projects, proposals, services, contests, portfolio) is still
+seeded and must be replaced with real supply before public traffic (A8).
 
 ## QA items addressed in this batch
 

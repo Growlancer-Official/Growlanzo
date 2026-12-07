@@ -1055,3 +1055,20 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   escrow/proposal paths for no user-visible gain. `openspec/config.yaml` is the
   spec tool's own scaffold (tracked, no project rules yet) and is harmless.
   Verified: `typecheck` 0, `lint` 0 errors, `vitest` green, build green.
+
+**Pre-launch cleanup + launch prep (2026-12-07, founder-authorized).**
+  Demo money path cleared in one transactional pass (backup saved to
+  `artifacts/demo-cleanup-backup.json`): 9 contracts, 9 escrow, 14 contract
+  transactions, 3 milestones, 3 contract files, 13 messages, 5 invoices,
+  2 disputes, 8 reviews, 2 platform reviews + replies, 1 platform_revenue row;
+  1 wallet escrow_balance reset to 0. Orphaned test-payment ledger rows (8)
+  left as audit history. Verified post-cleanup: contracts 0, escrow 0,
+  platform_reviews 0, wallets_with_escrow 0.
+  Launch prep done without credentials: APP_URL already set in Supabase
+  secrets; Vercel production deployment READY for 8f043d7 (custom domain
+  growlanzo.com aliased). Branch protection on `main` is OFF (no setter tool
+  available — must enable in GitHub settings). KYC provider (Surepass) is in
+  `development` mode with no token (A4). PAYPAL_SANDBOX is on and
+  VITE_PAYPAL_ENABLED is false in preview/dev (A5). Brevo API key present
+  (A9 DNS still owner-side). No code change in this batch beyond docs;
+  gates unchanged.
