@@ -955,3 +955,15 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   current, `build` 0. The DB-level apply happens in Backend Deploy on the push
   to `main`; this workspace has no production DB credential, so the live apply
   and the drift gate are reported by CI, not here.
+
+**Live proof of the contest money guard (2026-12-07, post-deploy).** Backend
+  Deploy applied `20271207000000_contest_money_guard.sql` within ~20s of the
+  push: `contests.prize_refunded_at` answers 200 and both legacy
+  `growlancer.vercel.app` certificate rows now read
+  `https://www.growlanzo.com/verify-certificate/...`. A throwaway production
+  client then replayed the exact attack — create a ₹100 contest, then PATCH
+  `prize_amount=1000000, prize_funded=true, escrow_amount=1` → **HTTP 403**
+  ("managed by the platform"), where the same request returned 200 on
+  2026-12-06. Control checks: a normal title edit still succeeds and an
+  unfunded contest can still be deleted by its owner. Teardown: contest
+  deleted, auth user deleted (404), zero leftover contests/profiles.
