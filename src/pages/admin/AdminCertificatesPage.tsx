@@ -20,6 +20,8 @@ import {
 import { AdminQRManager } from '../../components/admin/AdminQRManager';
 
 // ─── Types ──────────────────────────────────────────────────────────
+const CERT_BUCKET = 'certificate_documents';
+
 type ApplicationStatus = 'applied' | 'shortlisted' | 'interview_scheduled' | 'selected' | 'rejected';
 
 interface InternshipAppUser {
@@ -133,6 +135,32 @@ export function AdminCertificatesPage() {
   // ─── Bulk Operations State ───────────────────────────────────
   const [bulkSelectedIds, setBulkSelectedIds] = useState<Set<string>>(new Set());
   const [bulkCertType, setBulkCertType] = useState<'internship' | 'lor'>('internship');
+
+  // certificate_documents is a private bucket: DB rows hold the storage path,
+  // so previews need a short-lived signed URL resolved server-side.
+  const [certPdfUrls, setCertPdfUrls] = useState<Record<string, string>>({});
+  const pdfHref = useCallback((value?: string | null) => {
+    if (!value) return undefined;
+    if (/^https?:\/\//i.test(value)) return value;
+    return certPdfUrls[value] || undefined;
+  }, [certPdfUrls]);
+
+  useEffect(() => {
+    const paths = certificates
+      .map((cert) => cert.certificate_url)
+      .filter((value): value is string => !!value && !/^https?:\/\//i.test(value));
+    if (paths.length === 0) return;
+    let cancelled = false;
+    void (async () => {
+      const { data } = await supabase.functions.invoke('admin-data', {
+        method: 'POST',
+        body: { action: 'storage_sign', bucket: CERT_BUCKET, paths },
+      });
+      if (cancelled || !data?.urls) return;
+      setCertPdfUrls((prev) => ({ ...prev, ...data.urls }));
+    })();
+    return () => { cancelled = true; };
+  }, [certificates]);
 
   const toggleSelectAll = () => {
     if (bulkSelectedIds.size === filteredInterns.length) {
@@ -816,15 +844,16 @@ export function AdminCertificatesPage() {
                                             const fp = `cert-docs/${certId}/${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
                                             const { data: upRes, error: upErr } = await supabase.functions.invoke('admin-data', { method: 'POST', body: { action: 'storage_upload', bucket: 'certificate_documents', file_path: fp, file_base64: b64, content_type: f.type || 'application/pdf' } });
                                             if (upErr || upRes?.error) throw new Error(upRes?.error || upErr?.message);
-                                            const pubUrl = upRes.publicUrl; if (!pubUrl) throw new Error('No URL');
-                                            await supabase.functions.invoke('admin-data', { method: 'PATCH', body: { table: 'skill_certifications', id: certId, data: { certificate_url: pubUrl } } });
-                                            setGeneratedCodes(p => ({ ...p, [key]: { ...p[key], pdfUrl: pubUrl }, [`${key}-uploading`]: { uploading: false } }));
+                                            const storedPath = upRes.filePath || upRes.path; if (!storedPath) throw new Error('Upload failed');
+                                            await supabase.functions.invoke('admin-data', { method: 'PATCH', body: { table: 'skill_certifications', id: certId, data: { certificate_url: storedPath } } });
+                                            if (upRes.signedUrl) setCertPdfUrls(p => ({ ...p, [storedPath]: upRes.signedUrl }));
+                                            setGeneratedCodes(p => ({ ...p, [key]: { ...p[key], pdfUrl: storedPath }, [`${key}-uploading`]: { uploading: false } }));
                                             toast.success('Uploaded', 'PDF uploaded!'); fetchCerts();
                                           } catch (err) { toast.error('Failed', err instanceof Error ? err.message : 'Upload failed'); setGeneratedCodes(p => ({ ...p, [`${key}-uploading`]: { uploading: false } })); }
                                           e.target.value = '';
                                         }} />
                                     </label>
-                                    {pdfUrl && <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-700/50 text-slate-400 text-[10px] font-bold hover:text-emerald-400 transition-all"><ExternalLink className="w-3 h-3" /> View</a>}
+                                    {pdfHref(pdfUrl) && <a href={pdfHref(pdfUrl)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-700/50 text-slate-400 text-[10px] font-bold hover:text-emerald-400 transition-all"><ExternalLink className="w-3 h-3" /> View</a>}
                                   </div>
                                 </div>
                               )}
@@ -940,15 +969,16 @@ export function AdminCertificatesPage() {
                                             const fp = `cert-docs/${certId}/${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
                                             const { data: upRes, error: upErr } = await supabase.functions.invoke('admin-data', { method: 'POST', body: { action: 'storage_upload', bucket: 'certificate_documents', file_path: fp, file_base64: b64, content_type: f.type || 'application/pdf' } });
                                             if (upErr || upRes?.error) throw new Error(upRes?.error || upErr?.message);
-                                            const pubUrl = upRes.publicUrl; if (!pubUrl) throw new Error('No URL');
-                                            await supabase.functions.invoke('admin-data', { method: 'PATCH', body: { table: 'skill_certifications', id: certId, data: { certificate_url: pubUrl } } });
-                                            setGeneratedCodes(p => ({ ...p, [key]: { ...p[key], pdfUrl: pubUrl }, [`${key}-uploading`]: { uploading: false } }));
+                                            const storedPath = upRes.filePath || upRes.path; if (!storedPath) throw new Error('Upload failed');
+                                            await supabase.functions.invoke('admin-data', { method: 'PATCH', body: { table: 'skill_certifications', id: certId, data: { certificate_url: storedPath } } });
+                                            if (upRes.signedUrl) setCertPdfUrls(p => ({ ...p, [storedPath]: upRes.signedUrl }));
+                                            setGeneratedCodes(p => ({ ...p, [key]: { ...p[key], pdfUrl: storedPath }, [`${key}-uploading`]: { uploading: false } }));
                                             toast.success('Uploaded', 'LOR PDF uploaded!'); fetchCerts();
                                           } catch (err) { toast.error('Failed', err instanceof Error ? err.message : 'Upload failed'); setGeneratedCodes(p => ({ ...p, [`${key}-uploading`]: { uploading: false } })); }
                                           e.target.value = '';
                                         }} />
                                     </label>
-                                    {pdfUrl && <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-700/50 text-slate-400 text-[10px] font-bold hover:text-emerald-400 transition-all"><ExternalLink className="w-3 h-3" /> View</a>}
+                                    {pdfHref(pdfUrl) && <a href={pdfHref(pdfUrl)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-700/50 text-slate-400 text-[10px] font-bold hover:text-emerald-400 transition-all"><ExternalLink className="w-3 h-3" /> View</a>}
                                   </div>
                                 </div>
                               )}
@@ -1283,7 +1313,7 @@ export function AdminCertificatesPage() {
                                 <Link2 className="w-3.5 h-3.5" /> Copy Verify Link
                               </button>
                               {cert.certificate_url && (
-                                <a href={cert.certificate_url} target="_blank" rel="noopener noreferrer"
+                                <a href={pdfHref(cert.certificate_url)} target="_blank" rel="noopener noreferrer"
                                   className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-700/50 text-slate-400 text-xs font-bold hover:text-emerald-400 transition-all">
                                   <FileText className="w-3.5 h-3.5" /> View PDF
                                 </a>
@@ -1364,10 +1394,11 @@ export function AdminCertificatesPage() {
                                     const filePath = `cert-docs/${cert.id}/${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
                                     const { data: uploadResult, error: fnError } = await supabase.functions.invoke('admin-data', { method: 'POST', body: { action: 'storage_upload', bucket: 'certificate_documents', file_path: filePath, file_base64: fileBase64, content_type: f.type || 'application/pdf' } });
                                     if (fnError || uploadResult?.error) throw new Error(uploadResult?.error || fnError?.message || 'Upload failed');
-                                    const publicUrl = uploadResult.publicUrl;
-                                    if (!publicUrl) throw new Error('No public URL returned');
-                                    // Update in DB via admin-data
-                                    await supabase.functions.invoke('admin-data', { method: 'PATCH', body: { table: 'skill_certifications', id: cert.id, data: { certificate_url: publicUrl } } });
+                                    const storedPath = uploadResult.filePath || uploadResult.path;
+                                    if (!storedPath) throw new Error('Upload failed');
+                                    if (uploadResult.signedUrl) setCertPdfUrls(prev => ({ ...prev, [storedPath]: uploadResult.signedUrl }));
+                                    // Update in DB via admin-data (store the path, not a public URL)
+                                    await supabase.functions.invoke('admin-data', { method: 'PATCH', body: { table: 'skill_certifications', id: cert.id, data: { certificate_url: storedPath } } });
                                     toast.success('Uploaded', 'PDF uploaded successfully!');
                                     fetchCerts();
                                   } catch (err) {
@@ -1380,7 +1411,7 @@ export function AdminCertificatesPage() {
                                 }} />
                             </label>
                             {cert.certificate_url && (
-                              <a href={cert.certificate_url} target="_blank" rel="noopener noreferrer"
+                              <a href={pdfHref(cert.certificate_url)} target="_blank" rel="noopener noreferrer"
                                 className="flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-slate-700/50 text-slate-400 text-xs font-bold hover:text-emerald-400 transition-colors">
                                 <ExternalLink className="w-3.5 h-3.5" /> View
                               </a>

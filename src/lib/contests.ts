@@ -71,7 +71,7 @@ export interface ContestComment {
 // One rule across projects and contests, visible on every contest surface.
 export const CONTEST_PLATFORM_FEE_RATE = 0.05;
 
-/** Total prize money that reaches freelancers (1st + 2nd + 3rd). */
+/** Advertised prize pool (1st + 2nd + 3rd) — exactly what the client escrows. */
 export function contestPrizePool(contest: Pick<Contest, 'prize_amount' | 'second_prize' | 'third_prize'>): number {
   return Number(contest.prize_amount || 0) + Number(contest.second_prize || 0) + Number(contest.third_prize || 0);
 }
@@ -267,12 +267,21 @@ export const contestService = {
     }
   },
 
-  // Update contest
+  // Update the fields a client may edit. Money and payout columns
+  // (`prize_amount`, `prize_funded`, `escrow_amount`, `prize_released`,
+  // `winner_id`, …) are owned by the database guard + money RPCs, so they are
+  // never sent from here — the guard rejects the whole UPDATE if they are.
   async updateContest(contestId: string, updates: Partial<Contest>): Promise<boolean> {
-     
+    const EDITABLE = ['title', 'description', 'category', 'skills_required', 'contest_type', 'end_date', 'max_submissions', 'status'] as const;
+    const payload: Record<string, unknown> = {};
+    for (const key of EDITABLE) {
+      if (updates[key] !== undefined) payload[key] = updates[key];
+    }
+    if (Object.keys(payload).length === 0) return false;
+
     const { error } = await (supabase as any)
       .from('contests')
-      .update({ ...updates, updated_at: new Date().toISOString() })
+      .update({ ...payload, updated_at: new Date().toISOString() })
       .eq('id', contestId);
 
     return !error;
@@ -331,7 +340,7 @@ export const contestService = {
     return subs;
   },
 
-  /** Fund the contest prize pool from the client's wallet (5% platform fee). */
+  /** Escrow the advertised prize pool from the client's wallet. The flat 5% is withheld from winners at award time, never charged on top. */
   async fundContestPrizeFromWallet(contestId: string): Promise<{ success: boolean; error?: string; balance?: number }> {
     try {
       const { data, error } = await (supabase.rpc as any)('fund_contest_prize_from_wallet', { p_contest_id: contestId });
@@ -364,6 +373,17 @@ export const contestService = {
       };
     } catch (err) {
       return { success: false, error: err instanceof Error ? err.message : 'Failed to award prizes' };
+    }
+  },
+
+  /** Cancel a funded contest and refund the whole escrow to the client wallet. */
+  async cancelFundedContest(contestId: string): Promise<{ success: boolean; error?: string; refunded?: number }> {
+    try {
+      const { data, error } = await (supabase.rpc as any)('cancel_funded_contest', { p_contest_id: contestId });
+      if (error) throw error;
+      return { success: data?.success !== false, error: data?.error, refunded: Number(data?.refunded || 0) };
+    } catch (err) {
+      return { success: false, error: err instanceof Error ? err.message : 'Failed to cancel contest' };
     }
   },
 

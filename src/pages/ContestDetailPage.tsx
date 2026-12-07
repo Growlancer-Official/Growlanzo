@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Calendar, CheckCircle, Clock, Eye, FileText, IndianRupee, Loader2, Lock, Medal, MessageSquare, Send, ShieldCheck, Star, ThumbsUp, Trophy, Upload, Users } from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCircle, Clock, Eye, FileText, IndianRupee, Loader2, Lock, Medal, MessageSquare, RotateCcw, Send, ShieldCheck, Star, ThumbsUp, Trophy, Upload, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { formatCurrency } from '../lib/currency';
 import { useToast } from '../components/Toast';
@@ -37,6 +37,7 @@ export function ContestDetailPage() {
   const [showAwardConfirm, setShowAwardConfirm] = useState(false);
   const [funding, setFunding] = useState(false);
   const [showFundConfirm, setShowFundConfirm] = useState(false);
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
 
   // Contest reviews (after completion — winner + client rate each other)
   const [reviews, setReviews] = useState<ReviewWithProfiles[]>([]);
@@ -271,6 +272,21 @@ export function ContestDetailPage() {
       void fetchContestData();
     } else {
       toast.error('Could not close entries. Try again in a moment.');
+    }
+  };
+
+  /** Owner: cancel a funded contest and refund the escrowed prize to the wallet. */
+  const handleCancelContest = async () => {
+    if (!user || !contestId) return;
+    setAwarding(true);
+    const result = await contestService.cancelFundedContest(contestId);
+    setAwarding(false);
+    setShowCancelConfirm(false);
+    if (result.success) {
+      toast.success(`Contest cancelled — ${formatCurrency(result.refunded || 0)} returned to your wallet.`);
+      void fetchContestData();
+    } else {
+      toast.error(result.error || 'Could not cancel the contest');
     }
   };
 
@@ -575,6 +591,17 @@ export function ContestDetailPage() {
                     {awarding ? <Loader2 className="animate-spin w-5 h-5" /> : <><Trophy className="w-5 h-5" /> Release Prizes</>}
                   </button>
                 </div>
+              )}
+
+              {/* Cancel & refund — the only exit for a funded contest */}
+              {isOwner && contest.prize_funded && !contest.prize_released && contest.status !== 'completed' && contest.status !== 'cancelled' && (
+                <button
+                  onClick={() => setShowCancelConfirm(true)}
+                  disabled={awarding}
+                  className="w-full py-2.5 text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
+                >
+                  <RotateCcw className="w-4 h-4" /> Cancel contest &amp; refund {formatCurrency(Number(contest.escrow_amount || 0))}
+                </button>
               )}
 
               {/* Time & Submissions */}
@@ -1036,6 +1063,35 @@ export function ContestDetailPage() {
       )}
 
       {/* Award Winners Confirmation */}
+      {showCancelConfirm && (
+        <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl max-w-md w-full p-3">
+            <h3 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
+              <RotateCcw className="w-5 h-5 text-rose-600" />
+              Cancel contest &amp; refund?
+            </h3>
+            <p className="text-sm text-slate-600 mb-2">
+              The escrowed prize of {formatCurrency(Number(contest.escrow_amount || 0))} goes back to your wallet immediately, every open entry is closed, and the contest is marked cancelled. This cannot be undone.
+            </p>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowCancelConfirm(false)}
+                className="flex-1 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 transition-colors"
+              >
+                Keep contest
+              </button>
+              <button
+                onClick={() => void handleCancelContest()}
+                disabled={awarding}
+                className="flex-1 py-3 bg-rose-600 text-white font-semibold rounded-xl hover:bg-rose-700 transition-all disabled:opacity-50 inline-flex items-center justify-center gap-3"
+              >
+                {awarding ? <Loader2 className="animate-spin w-5 h-5" /> : <><RotateCcw className="w-5 h-5" /> Cancel &amp; refund</>}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showAwardConfirm && (
         <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl max-w-md w-full p-3">
@@ -1044,7 +1100,7 @@ export function ContestDetailPage() {
               Release Prizes?
             </h3>
             <p className="text-sm text-slate-600 mb-2">
-              Winners will be notified and their prizes released to their wallets instantly. This action finalizes the contest and cannot be undone.
+              Winners will be notified and their prizes released to their wallets instantly. Any place you leave empty is refunded to your wallet — no prize is left stranded. This action finalizes the contest and cannot be undone.
             </p>
             <div className="flex gap-3">
               <button

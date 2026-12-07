@@ -1173,6 +1173,9 @@
   html.dark :where(.active\:bg-slate-100):active {
     background-color: #1b2940;
   }
+  html.dark :where(.hover\:bg-rose-100):hover {
+    background-color: #3d1b1b;
+  }
   html.dark :where(.hover\:bg-slate-100\/50):hover {
     background-color: rgba(27, 41, 64, 0.6);
   }

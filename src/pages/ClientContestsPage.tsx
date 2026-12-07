@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Clock, IndianRupee, Eye, Filter, Loader2, Lock, Medal, Plus, ShieldCheck, Trash2, Trophy, Users } from 'lucide-react';
+import { Calendar, Clock, IndianRupee, Eye, Filter, Loader2, Lock, Medal, Plus, RotateCcw, ShieldCheck, Trash2, Trophy, Users } from 'lucide-react';
 import { InfoTip } from '../components/InfoTip';
 import { Pagination } from '../components/Pagination';
 import { useAuth } from '../context/AuthContext';
@@ -46,6 +46,20 @@ export function ClientContestsPage() {
     }
     setDeleteConfirm(null);
   };
+
+  /** A funded contest cannot be deleted — cancel it so the escrow is refunded. */
+  const handleCancelContest = async (contestId: string) => {
+    const result = await contestService.cancelFundedContest(contestId);
+    if (result.success) {
+      fetchContests();
+      toast.success(`Contest cancelled — ${formatCurrency(result.refunded || 0)} refunded to your wallet`);
+    } else {
+      toast.error(result.error || 'Failed to cancel contest');
+    }
+    setDeleteConfirm(null);
+  };
+
+  const contestToDelete = contests.find((contest) => contest.id === deleteConfirm) || null;
 
   const filteredContests = contests.filter((contest) => {
     if (statusFilter === 'all') return true;
@@ -261,13 +275,24 @@ export function ClientContestsPage() {
                   >
                     <Eye className="w-4 h-4" />
                   </Link>
-                  <button
-                    onClick={() => setDeleteConfirm(contest.id)}
-                    className="p-3 bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 rounded-xl transition-colors"
-                    title="Delete"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  {!contest.prize_funded && contest.status !== 'completed' && contest.status !== 'cancelled' && (
+                    <button
+                      onClick={() => setDeleteConfirm(contest.id)}
+                      className="p-3 bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 rounded-xl transition-colors"
+                      title="Delete"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                  {contest.prize_funded && !contest.prize_released && contest.status !== 'completed' && contest.status !== 'cancelled' && (
+                    <button
+                      onClick={() => setDeleteConfirm(contest.id)}
+                      className="p-3 bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-600 rounded-xl transition-colors"
+                      title="Cancel and refund the escrowed prize"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -285,11 +310,18 @@ export function ClientContestsPage() {
       <ConfirmModal
         isOpen={!!deleteConfirm}
         onClose={() => setDeleteConfirm(null)}
-        onConfirm={() => deleteConfirm ? handleDelete(deleteConfirm) : Promise.resolve()}
-        title="Delete Contest"
-        message="Are you sure you want to delete this contest? This action cannot be undone."
-        confirmLabel="Delete"
-        variant="danger"
+        onConfirm={() => {
+          if (!deleteConfirm) return Promise.resolve();
+          return contestToDelete?.prize_funded
+            ? handleCancelContest(deleteConfirm)
+            : handleDelete(deleteConfirm);
+        }}
+        title={contestToDelete?.prize_funded ? 'Cancel Contest & Refund' : 'Delete Contest'}
+        message={contestToDelete?.prize_funded
+          ? `The escrowed prize of ${formatCurrency(Number(contestToDelete.escrow_amount || 0))} goes back to your wallet and every open entry is closed. This cannot be undone.`
+          : 'Are you sure you want to delete this contest? This action cannot be undone.'}
+        confirmLabel={contestToDelete?.prize_funded ? 'Cancel & Refund' : 'Delete'}
+        variant={contestToDelete?.prize_funded ? 'warning' : 'danger'}
       />
     </div>
   );

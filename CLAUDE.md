@@ -927,3 +927,31 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   12-hour setup token minted (expires 2026-12-06 23:06 UTC). The first-run
   signup path is open again (no owner exists). Passwords never left the browser
   session and are not in this log.
+
+**Contest money locked down in the database (2026-12-07).** The hole proved on
+  production the day before — a client could PATCH `prize_amount`,
+  `prize_funded` and `escrow_amount` on their own contest, and the award paid
+  95% of the advertised number instead of the escrow — is now closed in
+  `20271207000000_contest_money_guard.sql`: a SECURITY INVOKER BEFORE
+  INSERT/UPDATE/DELETE trigger on `contests` makes funding/payout columns and
+  the funded prize pool client-immutable, blocks deleting a funded contest and
+  keeps completion/refund RPC-only; `contest_submissions` gets the same guard on
+  `status`/`rank`/`prize_amount`. `award_contest_prizes` now requires a 1st
+  place, refuses the same entry in two places, refuses to pay more than the
+  escrow, pays out of the escrow and refunds any unclaimed 2nd/3rd escrow to the
+  client wallet; new `cancel_funded_contest` refunds the whole escrow and closes
+  open entries. Certificate links are generated from `public.site_origin()`
+  (the two live `growlancer.vercel.app` rows are repaired in the same file) and
+  `certificate_documents` is private; the admin certificate uploader now stores
+  the storage path and previews/sends through signed URLs (`admin-data`
+  `storage_sign`; also repairs yesterday's `publicUrl: ''` regression that made
+  every admin certificate PDF upload fail with "No URL").
+  Verified: the migration was replayed against a real Postgres (PGlite) with a
+  prod-shaped stub schema — **24/24 checks**, including the exact attack PATCH
+  rejected with 42501, 950 paid / 50 fee / 300 refunded, a second award refused,
+  cancel refunding 800, the legacy certificate URLs repaired and client
+  copy/deadline edits still allowed. Repo gates: `typecheck` 0, `eslint` 0
+  errors, `vitest run` 96 files / **1061 passed / 1 skipped**, `docs:check`
+  current, `build` 0. The DB-level apply happens in Backend Deploy on the push
+  to `main`; this workspace has no production DB credential, so the live apply
+  and the drift gate are reported by CI, not here.

@@ -543,7 +543,14 @@ Deno.serve(async (req) => {
         // the file path; the client renders it via a signed URL on demand.
         const filePath = data?.path || file_path;
 
-        return new Response(JSON.stringify({ success: true, path: filePath, filePath, publicUrl: '' }), {
+        // Private buckets have no public URL. Hand back a short-lived signed
+        // URL for an immediate preview plus the path the caller must persist.
+        const { data: signed } = await supabaseClient
+          .storage
+          .from(bucket)
+          .createSignedUrl(filePath, 60 * 60);
+
+        return new Response(JSON.stringify({ success: true, path: filePath, filePath, publicUrl: '', signedUrl: signed?.signedUrl || '' }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
       } catch (err) {
@@ -552,6 +559,27 @@ Deno.serve(async (req) => {
           status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
       }
+    }
+
+    // ─── POST: storage_sign ───────────────────────────────────────
+    // Bulk signed URLs for private documents. Certificate rows store the
+    // storage path (never a public URL), so the console resolves previews here.
+    if (req.method === 'POST' && action === 'storage_sign') {
+      const { bucket, paths } = body;
+      if (!bucket || !Array.isArray(paths)) {
+        return new Response(JSON.stringify({ error: 'bucket and paths[] are required' }), {
+          status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      const urls: Record<string, string> = {};
+      for (const p of paths.slice(0, 100)) {
+        if (typeof p !== 'string' || !p || /^https?:\/\//i.test(p)) continue;
+        const { data } = await supabaseClient.storage.from(bucket).createSignedUrl(p, 60 * 60);
+        if (data?.signedUrl) urls[p] = data.signedUrl;
+      }
+      return new Response(JSON.stringify({ success: true, urls }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
     // ─── POST: generate_qr_token ─────────────────────────────────
@@ -777,7 +805,18 @@ Deno.serve(async (req) => {
       const verifyUrl = `${APP_URL}/verify-certificate/${verification_code || ''}`;
       const isLOR = certificate_type === 'lor';
 
-      const pdfDocSection = certificate_url ? `
+      // Certificate PDFs live in a private bucket: the database stores the
+      // storage path. Sign it (7 days) before it is used as a link/attachment.
+      let certificateUrl: string | null = certificate_url || null;
+      if (certificateUrl && !/^https?:\/\//i.test(certificateUrl)) {
+        const { data: signed } = await supabaseClient
+          .storage
+          .from('certificate_documents')
+          .createSignedUrl(certificateUrl, 60 * 60 * 24 * 7);
+        certificateUrl = signed?.signedUrl ?? null;
+      }
+
+      const pdfDocSection = certificateUrl ? `
       <div style="margin: 28px 0; padding: 0; background: #ffffff; border: 2px solid ${isLOR ? '#7c3aed' : '#14861f'}; border-radius: 16px; overflow: hidden;">
         <div style="background: linear-gradient(135deg, ${isLOR ? '#7c3aed 0%, #6d28d9 100%' : '#14861f 0%, #0f6f1a 100%'}); padding: 20px 24px; text-align: center;">
           <div style="font-size: 32px; margin-bottom: 4px;">📄</div>
@@ -788,7 +827,7 @@ Deno.serve(async (req) => {
           <table width="100%" cellpadding="0" cellspacing="0" style="width: 100%;">
             <tr>
               <td style="background: ${isLOR ? '#7c3aed' : '#14861f'}; border-radius: 12px; padding: 0;">
-                <a href="${certificate_url}" target="_blank" rel="noopener noreferrer"
+                <a href="${certificateUrl}" target="_blank" rel="noopener noreferrer"
                    style="display: block; padding: 14px 20px; color: white; text-decoration: none; font-size: 15px; font-weight: 700; text-align: center; word-break: break-word;">
                   📥 Download ${isLOR ? 'LOR' : 'Certificate'} PDF
                 </a>
@@ -959,8 +998,8 @@ Deno.serve(async (req) => {
       const bodyHtml = baseEmailHtml(headerTitle, bodyContent, headerGradient);
 
       // Attach the certificate/LOR PDF as an email attachment
-      const attachments = certificate_url
-        ? [{ url: certificate_url, name: isLOR ? 'Letter_of_Recommendation.pdf' : 'Completion_Certificate.pdf' }]
+      const attachments = certificateUrl
+        ? [{ url: certificateUrl, name: isLOR ? 'Letter_of_Recommendation.pdf' : 'Completion_Certificate.pdf' }]
         : undefined;
 
       const emailResult = await sendNotificationEmail(subject, bodyHtml, { email: recipient_email, name: recipient_name }, attachments);

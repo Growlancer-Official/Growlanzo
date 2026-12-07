@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **812 files** across 12 groups.
+Total tracked structure: **814 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -15,9 +15,9 @@ Total tracked structure: **812 files** across 12 groups.
 | Client libraries & services | 78 |
 | Edge functions | 37 |
 | Edge shared modules | 14 |
-| Database migrations | 356 |
+| Database migrations | 357 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 95 |
+| Test suite | 96 |
 | Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
@@ -356,7 +356,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (356)
+## Database migrations (357)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -716,6 +716,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271206020000_contest_fee_from_prize.sql`
 - `supabase/migrations/20271206030000_admin_secure_owner_setup.sql`
 - `supabase/migrations/20271206040000_admin_first_owner_signup.sql`
+- `supabase/migrations/20271207000000_contest_money_guard.sql`
 
 ## Archived migrations (not applied) (6)
 
@@ -728,7 +729,7 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (95)
+## Test suite (96)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
@@ -753,6 +754,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/consent.test.ts`
 - `src/test/consentBannerSpacing.test.tsx`
 - `src/test/consentGatedAnalytics.test.tsx`
+- `src/test/contestMoneyGuard.test.ts`
 - `src/test/contestRevenueAndCategories.test.ts`
 - `src/test/cookieConsentBanner.test.tsx`
 - `src/test/cors.test.ts`
