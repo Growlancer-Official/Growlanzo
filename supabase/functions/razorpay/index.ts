@@ -1342,9 +1342,26 @@ serve(async req => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (error) {
-    console.error('Razorpay function error:', error);
-    return new Response(JSON.stringify({ success: false, error: error instanceof Error ? error.message : 'Unknown error' }), {
-      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    // Server log keeps the full detail; the browser gets a classified answer.
+    // Without this every thrown error — including an authorization refusal or a
+    // bad payment signature — was reported as 500 with the raw message, which
+    // both leaks internal/provider text and tells the caller the wrong thing.
+    console.error('Razorpay function error:', message);
+
+    const forbidden = message.startsWith('Unauthorized');
+    const badSignature = message.startsWith('Invalid payment signature');
+    // Refusals raised by this function itself (never provider/SQL/stack text).
+    const knownRefusal = /^(Invalid |Missing |Amount |Only |You |A completed |Cannot |Not |No |This |That |Insufficient |Wallet |Payout |Fund account |Contest |Subscription |Order |Payment |Refund |Withdrawal |Revision |Contract )/.test(
+      message,
+    );
+
+    const status = forbidden ? 403 : badSignature || knownRefusal ? 400 : 500;
+    const clientError =
+      forbidden || badSignature || knownRefusal ? message : 'Payment service error';
+
+    return new Response(JSON.stringify({ success: false, error: clientError }), {
+      status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }
 });

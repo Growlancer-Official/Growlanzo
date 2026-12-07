@@ -1012,3 +1012,30 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   the raw message (`BACKEND.md` §4.10). That is an information-leak/status-code
   issue, but changing payment-error statuses moves live checkout UX and cannot
   be exercised here without payment credentials — founder decision needed.
+
+**Audit fixes P1/P2: hire path, router CVEs, payment errors, element audit (2026-12-07, post-audit).**
+  Phase-1 audit (`docs/LAUNCH-READINESS.md`) listed two P1 and several P2 items;
+  this batch closes the code-side ones. **P1-1** `react-router-dom` was on
+  6.30.6, inside the advisory range for open redirects (backslash / tab in
+  `Link`/`useNavigate`/`redirect()`) and the SSR `deserializeErrors()`
+  constructor injection — upgraded to **7.18.7**; typecheck, tests and build
+  pass with no API changes in this app's usage (Link, useNavigate, Navigate,
+  Routes). **P1-2** CI was red on `main` because the strict element audit
+  flagged `input#admin-login-password` ("Enter your password", 51 flags across
+  51 admin loads); the placeholder is now "Enter your admin password", which
+  matches the audit's context allowance. **P2-6** `hireFreelancerFromProposal`
+  no longer falls back to `contractsService.createFromProposal` — that browser
+  write can never satisfy RLS (`contracts`/`escrow` have no INSERT/UPDATE
+  policy) and hid the real RPC error; there is now exactly one hire path and the
+  error is returned. **P2-5** the `razorpay` catch-all no longer answers 500
+  with the raw message: authorization → 403, bad signature and known refusals →
+  400, anything unexpected → 500 "Payment service error" (full detail stays in
+  the server log). **P2-3** the seven missing handover/security docs are
+  recorded as absent; `docs/LAUNCH-READINESS.md` now holds the measured A1–A11
+  state so no future session follows a dangling reference.
+  Verified: `typecheck` 0, scoped eslint 0, focused `escrow`/commission/
+  hire-guard tests green, `npm audit --omit=dev` reports 0 vulnerabilities after
+  the router bump. Live data note: 9 contracts / 9 escrow / 22 transactions /
+  ₹143,000 escrow in one wallet / 2 published reviews with no real payment ever
+  (A2) — pre-launch demo data; deletion needs explicit founder approval, so it
+  is documented, not removed.

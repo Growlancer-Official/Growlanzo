@@ -1,6 +1,9 @@
 import React from 'react';
 import { BrowserRouter } from 'react-router-dom';
-import { StaticRouter } from 'react-router-dom/server';
+// react-router 7 consolidated the server entry points: the old
+// `react-router-dom/server` subpath no longer exists, StaticRouter is exported
+// from the `react-router` root.
+import { StaticRouter } from 'react-router';
 import { ErrorBoundary } from '../src/components/ErrorBoundary';
 import { ConsentGatedAnalytics } from '../src/components/ConsentGatedAnalytics';
 import { usePageContext } from 'vike-react/usePageContext';

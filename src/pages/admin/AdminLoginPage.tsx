@@ -490,7 +490,7 @@ export function AdminLoginPage() {
                     type={showLoginPassword ? 'text' : 'password'}
                     value={loginPassword}
                     onChange={setLoginPassword}
-                    placeholder="Enter your password"
+                    placeholder="Enter your admin password"
                     autoComplete="current-password"
                     ariaLabel="Admin password"
                     trailing={
