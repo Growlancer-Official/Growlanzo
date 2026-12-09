@@ -1195,3 +1195,11 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   passed / 1 skipped, `npm run build` green, `npm run docs:map` refreshed.
   NOT verified: no live test email was sent (that needs a Pro test session and a
   real ticket); the Brevo delivery of the alert is unproven here.
+- **Deploy run after this change went red on the surface audit, not on the
+  change:** `Drift-check → db push → functions deploy` all passed (migration and
+  the new function bodies are live), then "Whole-surface audit" failed with
+  `1 orphan profile(s) out of 8`. Cause: deleting the throwaway E2E auth users
+  through the admin API leaves their `profiles` row behind. Removed the orphan
+  (`ffafabf8…`, freelancer); profiles are back to 5 and the audit is green
+  locally (109 checks, 0 failures). Lesson: after E2E teardown, delete the
+  profile rows too, or the next deploy fails the orphan invariant.
