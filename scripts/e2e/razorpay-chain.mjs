@@ -350,10 +350,10 @@ try {
   // ── 6. MILESTONE RELEASE ───────────────────────────────────────────────
   await serviceRest('PATCH', `contracts?id=eq.${contractId}`, {
     milestones: [
-      { title: 'Chain deliverable', amount: RATE, status: 'delivered', delivered_at: new Date(Date.now() - 6 * 3600 * 1000).toISOString(), auto_release_hours: 1 },
+      { title: 'Chain deliverable', amount: RATE, status: 'delivered', delivered_at: new Date(Date.now() - 25 * 3600 * 1000).toISOString(), auto_release_hours: 24 },
     ],
     status: 'active',
-    delivered_at: new Date(Date.now() - 6 * 3600 * 1000).toISOString(),
+    delivered_at: new Date(Date.now() - 25 * 3600 * 1000).toISOString(),
   });
   const walletBefore = Number(
     (await rest('POST', 'rpc/get_wallet_balance', freelancer.token, { p_user_id: freelancer.id }))?.body?.balance ?? 0,

@@ -34,7 +34,7 @@ BEGIN
       'title', 'Test milestone',
       'status', 'delivered',
       'delivered_at', (now() - interval '100 hours'),
-      'auto_release_hours', 72
+      'auto_release_hours', 72   -- legacy value: must be ignored
     )),
     50
   ) RETURNING id INTO v_contract_id;
@@ -43,7 +43,7 @@ BEGIN
   VALUES (v_contract_id, v_client_id, v_freelancer_id, 1000, 'funded', now())
   RETURNING id INTO v_escrow_id;
 
-  -- Elapsed 100h > 72h → must release successfully.
+  -- Elapsed 100h > 24h fixed window → must release successfully.
   v_result := public.auto_release_milestone(v_contract_id, 0);
   RAISE NOTICE 'Auto-release result: %', v_result::text;
 
@@ -60,7 +60,35 @@ BEGIN
     RAISE EXCEPTION 'FAIL: escrow not released after all milestones auto-released';
   END IF;
 
-  RAISE NOTICE 'PASS — auto-release released delivered milestone + escrow correctly.';
+  -- ── Negative control: 6 h old delivery must NOT release, even when the
+  --    stored window says 72 h. The window is a fixed 24 h constant.
+  INSERT INTO public.contracts (
+    client_id, freelancer_id, project_id, status, amount, escrow_funded,
+    milestones, platform_fee
+  ) VALUES (
+    v_client_id, v_freelancer_id, v_project_id, 'active', 1000, false,
+    jsonb_build_array(jsonb_build_object(
+      'title', 'Too-early milestone',
+      'status', 'delivered',
+      'delivered_at', (now() - interval '6 hours'),
+      'auto_release_hours', 72
+    )),
+    50
+  ) RETURNING id INTO v_contract_id;
+
+  INSERT INTO public.escrow (contract_id, client_id, freelancer_id, amount, status, funded_at)
+  VALUES (v_contract_id, v_client_id, v_freelancer_id, 1000, 'funded', now());
+
+  v_result := public.auto_release_milestone(v_contract_id, 0);
+  RAISE NOTICE 'Negative control (6h, stored 72h): %', v_result::text;
+  IF v_result->>'success' = 'true' THEN
+    RAISE EXCEPTION 'FAIL: released before the fixed 24 h window elapsed: %', v_result;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.escrow WHERE contract_id = v_contract_id AND status = 'funded') THEN
+    RAISE EXCEPTION 'FAIL: escrow moved before the fixed 24 h window elapsed';
+  END IF;
+
+  RAISE NOTICE 'PASS — auto-release released delivered milestone + escrow correctly, and refused the 6 h delivery.';
 END $$;
 
 ROLLBACK;

@@ -9,6 +9,7 @@ import { messagesService } from '../lib/messages'
 import { fileUploadService } from '../lib/fileUpload'
 import { safeFormatDate, safeFormatTime } from '../utils/date'
 import { EscrowPayPalPayment } from '../components/EscrowPayPalPayment'
+import { AutoReleaseCountdown } from '../components/AutoReleaseCountdown'
 import {
   getMilestoneProgress,
   MilestoneItem,
@@ -150,8 +151,6 @@ export function ClientWorkspacePage() {
   const [revisionReason, setRevisionReason] = useState('')
   const [submittingRevision, setSubmittingRevision] = useState(false)
   const [payingRevision, setPayingRevision] = useState<string | null>(null)
-  const [autoReleaseHours, setAutoReleaseHours] = useState('72')
-  const [savingAutoRelease, setSavingAutoRelease] = useState(false)
   const [refundRequests, setRefundRequests] = useState<RefundRequest[]>([])
   const [refundHistory, setRefundHistory] = useState<RefundHistoryEvent[]>([])
   const [freelancerCerts, setFreelancerCerts] = useState<Array<{ skill: string; level: string }>>([])
@@ -575,39 +574,6 @@ export function ClientWorkspacePage() {
   const activeRefund = refundRequests.find(r => ['pending_freelancer', 'pending_admin', 'approved', 'auto_approved'].includes(r.status))
   const isFrozen = !!selectedContract?.frozen_at
 
-  // Prefill the auto-release window from the contract's current milestone setting.
-  useEffect(() => {
-    if (!selectedContract) return
-    const ms = Array.isArray((selectedContract as any).milestones) ? (selectedContract as any).milestones : []
-    const hours = ms[0]?.auto_release_hours
-    if (typeof hours === 'number' && hours >= 10 && hours <= 168) {
-      setAutoReleaseHours(String(hours))
-    }
-  }, [selectedContract])
-
-  // Auto-release window override (client). 10–168 hours.
-  const handleSetAutoReleaseHours = async () => {
-    if (!selectedContract) return
-    const hours = parseInt(autoReleaseHours, 10)
-    if (!hours || hours < 10 || hours > 168) {
-      toast.error('Invalid window', 'Auto-release window must be between 10 and 168 hours (10 hours – 7 days).')
-      return
-    }
-    setSavingAutoRelease(true)
-    const { data, error } = await supabase.rpc('set_auto_release_hours' as any, {
-      p_contract_id: selectedContract.id,
-      p_hours: hours,
-    })
-    const result = data as { success?: boolean; error?: string } | null
-    if (error || !result?.success) {
-      toast.error('Failed to update', result?.error || error?.message || 'Could not update auto-release window.')
-    } else {
-      toast.success('Auto-release window updated', `Delivered milestones will auto-release after ${hours} hours without your review.`)
-      void refreshContract(selectedContract.id)
-    }
-    setSavingAutoRelease(false)
-  }
-
   const getTasks = useCallback(async (): Promise<SharedTask[]> => {
     if (!selectedContract) return []
     const { data, error } = await supabase
@@ -1014,9 +980,10 @@ export function ClientWorkspacePage() {
             </div>
             <p className="text-xs text-slate-700 leading-relaxed">
               <span className="font-bold text-slate-900">Review window & auto-release.</span> Once a freelancer delivers,
-              you get a review window (default 72h, adjustable 24h–7 days) to approve. If you don't respond in time, the
-              escrow <span className="font-bold text-violet-700">auto-releases to the freelancer automatically</span> —
-              funds can never be held hostage. Review promptly or release early to keep the project moving.
+              a fixed <strong>24-hour</strong> review window starts and a live timer shows on both sides. If you don't
+              respond in time, the escrow{' '}
+              <span className="font-bold text-violet-700">auto-releases to the freelancer automatically</span> — the
+              window cannot be extended. Review promptly or release early to keep the project moving.
             </p>
           </div>
           <div className="flex items-start gap-3.5">
@@ -1363,35 +1330,17 @@ export function ClientWorkspacePage() {
                       />
                     </div>
 
-                    {/* Auto-release window control (client) */}
-                    <div className="mb-2.5 p-4 rounded-xl bg-violet-50/60 border border-violet-200">
-                      <p className="text-sm font-medium text-slate-900 flex items-center gap-3">
+                    {/* Fixed 24-hour window — no adjustment surface (money policy). */}
+                    <div className="mb-2.5 p-3.5 rounded-xl bg-violet-50/60 border border-violet-200">
+                      <p className="text-sm font-medium text-slate-900 flex items-center gap-2">
                         <Clock className="h-4 w-4 text-violet-600" />
-                        Auto-Release Window
+                        Review window: 24 hours (fixed)
                       </p>
                       <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                        When a milestone is delivered, the payment releases automatically after this many hours
-                        if you haven't reviewed it. Set a window that gives you enough review time.
+                        After delivery you have exactly 24 hours to review and release early. If you do not respond, the
+                        escrow releases to the freelancer automatically. Both sides see the same live countdown, and the
+                        window cannot be extended.
                       </p>
-                      <div className="flex items-center gap-3 mt-3">
-                        <input
-                          type="number"
-                          min="10"
-                          max="168"
-                          value={autoReleaseHours}
-                          onChange={(e) => setAutoReleaseHours(e.target.value)}
-                          className="w-28 px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none"
-                        />
-                        <span className="text-sm text-slate-600">hours (10–168)</span>
-                        <button
-                          onClick={() => void handleSetAutoReleaseHours()}
-                          disabled={savingAutoRelease}
-                          className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 disabled:opacity-50 transition-colors text-sm font-medium"
-                        >
-                          {savingAutoRelease ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <Check className="h-4 w-4 mr-1.5" />}
-                          Apply
-                        </button>
-                      </div>
                     </div>
 
                     <div className="space-y-1.5">
@@ -1424,9 +1373,14 @@ export function ClientWorkspacePage() {
                                 </p>
                               )}
                               {milestone.status === 'delivered' && (
-                                <p className="text-xs text-violet-700 mt-1 font-medium">
-                                  Delivered — review & release within {milestone.auto_release_hours ?? 10}h or payment releases automatically
-                                </p>
+                                <div className="mt-1.5">
+                                  <AutoReleaseCountdown
+                                    deliveredAt={milestone.delivered_at}
+                                    viewer="client"
+                                    itemLabel={milestone.title}
+                                    compact
+                                  />
+                                </div>
                               )}
                             </div>
                           </div>
@@ -1446,21 +1400,15 @@ export function ClientWorkspacePage() {
                             Full contract escrow — no milestones.
                           </p>
                           {(selectedContract as any).delivered_at ? (
-                            <div className="mt-3 p-3.5 bg-violet-50 border border-violet-200 rounded-xl text-left">
-                              <p className="text-xs font-bold text-violet-800 flex items-center gap-1.5">
-                                <Clock className="w-4 h-4" />
-                                Delivered — review & release within {(selectedContract as any).auto_release_hours ?? 10}h
-                              </p>
-                              <p className="text-xs text-violet-700 mt-1 leading-relaxed">
-                                The freelancer has delivered the full project. Review the files and release the escrow when
-                                satisfied — if you don't respond within{' '}
-                                <strong>{(selectedContract as any).auto_release_hours ?? 10} hours</strong>, the payment
-                                releases to the freelancer automatically.
-                              </p>
-                            </div>
+                            <AutoReleaseCountdown
+                              className="mt-3"
+                              deliveredAt={(selectedContract as any).delivered_at}
+                              viewer="client"
+                              itemLabel="Full project"
+                            />
                           ) : (
                             <p className="text-xs text-slate-400 mt-1">
-                              Once the freelancer delivers, you get a review window before auto-release.
+                              Once the freelancer delivers, a fixed 24-hour review window starts and both sides see the same live timer.
                             </p>
                           )}
                         </div>

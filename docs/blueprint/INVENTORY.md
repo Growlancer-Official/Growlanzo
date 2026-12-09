@@ -4,18 +4,18 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **817 files** across 12 groups.
+Total tracked structure: **819 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
 | Pages | 101 |
 | Layouts | 4 |
-| Components | 56 |
+| Components | 57 |
 | Context & hooks | 10 |
 | Client libraries & services | 78 |
 | Edge functions | 37 |
 | Edge shared modules | 14 |
-| Database migrations | 358 |
+| Database migrations | 359 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 98 |
 | Operational scripts | 51 |
@@ -136,7 +136,7 @@ The four shells: public, freelancer dashboard, client dashboard, admin console.
 - `src/layouts/DashboardLayout.tsx`
 - `src/layouts/MainLayout.tsx`
 
-## Components (56)
+## Components (57)
 
 Shared UI. Feature-specific components live next to their page instead.
 
@@ -145,6 +145,7 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/AdminAuthGuard.tsx`
 - `src/components/AIChatSupport.tsx`
 - `src/components/AIGenerateModal.tsx`
+- `src/components/AutoReleaseCountdown.tsx`
 - `src/components/BrandLogo.tsx`
 - `src/components/Button.tsx`
 - `src/components/CategoriesSection.tsx`
@@ -356,7 +357,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (358)
+## Database migrations (359)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -718,6 +719,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271206040000_admin_first_owner_signup.sql`
 - `supabase/migrations/20271207000000_contest_money_guard.sql`
 - `supabase/migrations/20271207010000_resolve_stale_security_alerts.sql`
+- `supabase/migrations/20271212000000_escrow_24h_strict_window.sql`
 
 ## Archived migrations (not applied) (6)
 

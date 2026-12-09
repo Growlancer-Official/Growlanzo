@@ -315,9 +315,9 @@ async function makeContract(client, freelancer, projectId, proposalId, amount) {
     const start = await rpc('mark_freelancer_started', { p_contract_id: contract1.id }, fAt.token);
     check('the hired freelancer starts work', start.json?.success === true || start.status === 200, { status: start.status, body: start.json });
 
-    const wrongHours = await rpc('set_auto_release_hours', { p_contract_id: contract1.id, p_hours: 48 }, fAt.token);
+    const wrongHours = await rpc('set_auto_release_hours', { p_contract_id: contract1.id, p_hours: 24 }, fAt.token);
     check('only the client can set the auto-release window', wrongHours.json?.success === false, { status: wrongHours.status, body: wrongHours.json });
-    const hours = await rpc('set_auto_release_hours', { p_contract_id: contract1.id, p_hours: 48 }, cAt2.token);
+    const hours = await rpc('set_auto_release_hours', { p_contract_id: contract1.id, p_hours: 24 }, cAt2.token);
     check('the client sets a 48h auto-release window', hours.json?.success === true, { status: hours.status, body: hours.json });
 
     const msg = await api('/rest/v1/messages', cAt2.token, {
@@ -391,7 +391,7 @@ async function makeContract(client, freelancer, projectId, proposalId, amount) {
     const deliver = await rpc('mark_contract_delivered', { p_contract_id: contract1.id }, fAt.token);
     check('the hired freelancer delivers', deliver.json?.success === true, { status: deliver.status, body: deliver.json });
     const deliveredRow = await row(`/rest/v1/contracts?select=delivered_at,auto_release_hours&id=eq.${contract1.id}`, cAt2.token);
-    check('delivery timestamp + auto-release hours recorded', !!deliveredRow?.delivered_at && Number(deliveredRow?.auto_release_hours) === 48, deliveredRow);
+    check('delivery timestamp recorded + window pinned to 24h', !!deliveredRow?.delivered_at && Number(deliveredRow?.auto_release_hours) === 24, deliveredRow);
 
     const wrongRelease = await rpc('release_escrow', { p_contract_id: contract1.id, p_client_id: cBt.id }, cBt.token);
     check('another client cannot release this escrow', wrongRelease.status >= 400 || wrongRelease.json === false, { status: wrongRelease.status, body: wrongRelease.json });

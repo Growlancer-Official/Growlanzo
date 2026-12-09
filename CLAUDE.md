@@ -1080,3 +1080,32 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Backup written to artifacts/demo-cleanup-backup-2.json (counts_before + account lists).
 - Admin@growlancer.com and banyubiru2892@gmail.com flagged as possibly-real/ambiguous; founder to confirm. If either is test, re-run cleanup.
 - No code change; gates unchanged.
+
+### (67) 2026-12-09 · Escrow review window fixed at 24 hours (was 72)
+
+- Policy: the client review window is now a fixed **24 hours** from delivery.
+  The client may release early; the window can **not** be extended.
+- DB (`20271212000000_escrow_24h_strict_window.sql`): the window is a SQL
+  constant (24) inside `auto_release_milestone` and `auto_release_contract`, so a
+  stored value can never change the money rule. `mark_milestone_status` and
+  `mark_contract_delivered` stamp 24. `set_auto_release_hours` keeps working for
+  old clients but refuses any value other than 24 ("fixed … cannot be extended").
+  A `pin_auto_release_24h` trigger forces `contracts.auto_release_hours = 24` on
+  every insert/update, and legacy 72 values (contract + milestone level) are
+  backfilled. Assertions in the migration fail if this is not in force.
+- Cron: `growlancer-milestone-auto-release` moved from hourly (`5 * * * *`) to
+  every 5 minutes (`*/5 * * * *`), so release lands within 5 minutes of the
+  deadline. Edge function uses the same constant and reminds in the last 6 h.
+- UI: new `AutoReleaseCountdown` component — live `23h 41m 09s` timer, deadline
+  timestamp and "cannot be extended" note, rendered for **both** parties in
+  `ClientWorkspacePage` (client) and `dashboard/WorkspacePage` (freelancer).
+  The client-side window override input is removed.
+- Copy updated: Terms, Escrow Policy, Safety, Guidelines, support topics,
+  Create Service. The old "timer pauses when you interact" claim was false and
+  is gone.
+- E2E fixtures updated to the 24 h rule; `scripts/e2e_auto_release_positive.sql`
+  now also asserts a 6 h-old delivery is **refused** (stored 72 ignored).
+- Verified: `typecheck` 0, `lint` 0 errors (1 pre-existing warning), `vitest`
+  1075 passed / 1 skipped, `npm run build` green, `npm run docs:map` refreshed.
+  NOT verified here: no Supabase credentials in this workspace, so the
+  migration was not applied and the live timer was not seen in a browser.

@@ -811,7 +811,7 @@ export function CreateServicePage() {
             </div>
             <p className="text-xs text-slate-500 mt-2 leading-relaxed">
               Single: the full package amount is released on delivery. Multi: the amount splits across deliverables
-              and each releases as it's delivered. Every milestone has the same escrow protection + 72h auto-release.
+              and each releases as it's delivered. Every milestone has the same escrow protection + fixed 24-hour auto-release.
             </p>
           </div>
 

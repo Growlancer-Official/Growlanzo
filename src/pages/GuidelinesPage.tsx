@@ -7,7 +7,7 @@ export function GuidelinesPage() {
     'Communicate clearly and professionally in the workspace',
     'Set realistic milestone expectations and agreed delivery timelines',
     'Ensure all payments are made through Growlanzo Escrow — before any work begins',
-    'Review delivered work within the auto-release window (default 72h)',
+    'Review delivered work within the fixed 24-hour auto-release window',
     'Provide constructive, objective, and respectful reviews',
     'Respond to messages and coordination requests promptly — ideally within 24 hours',
     'Deliver on time and collect real client reviews — that track record is what builds trust',

@@ -43,6 +43,7 @@ import { fileUploadService, type ContractFile } from '../../lib/fileUpload';
 import { normalizeEscrow } from '../../lib/contractMilestones';
 import { InfoTip } from '../../components/InfoTip';
 import { ReviewModal } from '../../components/ReviewModal';
+import { AutoReleaseCountdown } from '../../components/AutoReleaseCountdown';
 import type { Tables } from '../../types/supabase';
 
 type ContractWithDetails = Tables<'contracts'> & {
@@ -598,7 +599,7 @@ export function WorkspacePage() {
     } else {
       toast.success(
         'Work delivered — auto-release timer started',
-        `The client can review and release sooner; if they don't respond within ~${result.auto_release_hours ?? 10} hours, the escrow auto-releases to your wallet.`
+        'The client can review and release sooner. The review window is fixed at 24 hours, then the escrow auto-releases to your wallet.'
       );
       void refreshContract(selectedContract.id);
     }
@@ -1010,7 +1011,7 @@ export function WorkspacePage() {
             <p className="text-xs text-slate-700 leading-relaxed">
               <span className="font-bold text-slate-900">Escrow Protection + Auto-Release.</span> All payments are
               held in Growlanzo Escrow. When you deliver work, the client can approve and release it — but if they
-              don't respond within the review window (default 72h), the funds{' '}
+              don't respond within the fixed 24-hour review window, the funds{' '}
               <span className="font-bold text-emerald-700">auto-release to your wallet automatically</span>. Your
               payment can never be held hostage.
             </p>
@@ -1697,11 +1698,13 @@ export function WorkspacePage() {
                                 }`}>
                                   {milestone.status === 'delivered' ? 'Delivered' : milestone.status === 'completed' ? 'Completed' : milestone.status === 'in_progress' ? 'In Progress' : 'Pending'}
                                 </span>
-                                {milestone.status === 'delivered' && milestone.auto_release_hours && (
-                                  <span className="flex items-center gap-1 text-violet-600 font-medium">
-                                    <Clock className="w-4 h-4" />
-                                    Auto-release in ~{milestone.auto_release_hours}h if client doesn't respond
-                                  </span>
+                                {milestone.status === 'delivered' && (
+                                  <AutoReleaseCountdown
+                                    deliveredAt={milestone.delivered_at}
+                                    viewer="freelancer"
+                                    itemLabel={milestone.title}
+                                    compact
+                                  />
                                 )}
                                 {milestone.due_date && (
                                   <span className="flex items-center gap-1 text-slate-400">
@@ -1723,18 +1726,12 @@ export function WorkspacePage() {
                       {workStarted && selectedContract.escrow_funded && selectedContract.status !== 'disputed' && selectedContract.status !== 'completed' && (
                         <div className="mt-4 space-y-1.5">
                           {selectedContract.delivered_at ? (
-                            <div className="mx-auto max-w-sm p-3.5 bg-violet-50 border border-violet-200 rounded-xl">
-                              <p className="text-xs font-bold text-violet-800 flex items-center justify-center gap-1.5">
-                                <CheckCircle2 className="w-4 h-4" />
-                                Delivered — auto-release active
-                              </p>
-                              <p className="text-xs text-violet-700 mt-1 leading-relaxed">
-                                The client can review and release sooner — if they don't respond within{' '}
-                                <strong>~{selectedContract.auto_release_hours ?? 72} hours</strong>, the escrow
-                                auto-releases to your wallet automatically. Re-deliver to refresh the timer if you
-                                share updated files.
-                              </p>
-                            </div>
+                            <AutoReleaseCountdown
+                              className="mx-auto max-w-sm"
+                              deliveredAt={selectedContract.delivered_at}
+                              viewer="freelancer"
+                              itemLabel="Full project"
+                            />
                           ) : (
                             <button
                               onClick={() => void handleContractDeliver()}

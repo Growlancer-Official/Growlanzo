@@ -215,7 +215,7 @@ There is **no shared rate-limit helper and no shared auth helper.** Each functio
 
 * Triggered hourly at `:05` by `cron.job growlancer-milestone-auto-release` → `process_milestone_auto_release()` → `net.http_post` with `Authorization: Bearer <cron_settings.cron_secret>` (`20261211000001_schedule_milestone_auto_release.sql:10-38`).
 * Auth: `CRON_SECRET` env **or** `cron_settings.cron_secret`; no bearer → 401 (`:60-69`).
-* Scan: contracts in `active|in_progress|submitted|approved|revision_requested`; skip `disputed` or `frozen_at` (`:79-104`). Per milestone (`status='delivered'`, `delivered_at`), window = `auto_release_hours` (default 10). Milestone-less contracts use contract-level `delivered_at` (`:106-170`).
+* Scan: contracts in `active|in_progress|submitted|approved|revision_requested`; skip `disputed` or `frozen_at` (`:79-104`). Per milestone (`status='delivered'`, `delivered_at`), window = the fixed 24 h constant (the stored `auto_release_hours` value is ignored; `20271212000000` pins it to 24 and the cron runs every 5 min). Milestone-less contracts use contract-level `delivered_at` (`:106-170`).
 * Release: `auto_release_milestone(contract_id, index)` / `auto_release_contract(contract_id)`; a `success:false` is logged as `SKIP-…`, not treated as success (`:172-185`).
 * Reminders: last 12 h, deduped by an existing notification with `metadata->>event='auto_release_reminder'` + contract (+ milestone index); email resolved from `profiles_private` (`:187-260`).
 * **Defence in depth:** the SQL re-verifies the elapsed window and is the only writer of escrow — the edge function never updates escrow directly.

@@ -9,10 +9,14 @@
 // 2. RELEASE: calls the service-role-only auto_release_milestone RPC, which
 //    re-verifies the elapsed window in SQL (defense in depth) and releases the
 //    milestone — or the whole escrow when it was the last milestone.
-// 3. REMIND: for delivered milestones with 0 < remaining <= 12h until
+// 3. REMIND: for delivered milestones with 0 < remaining <= 6h until
 //    auto-release, sends the client an in-app notification + email
 //    ("Review pending — auto-release in X hours") exactly once (deduped by
 //    notification metadata).
+//
+// The review window is FIXED at 24 hours (AUTO_RELEASE_HOURS). The stored
+// auto_release_hours value is ignored: the SQL RPCs also use the constant 24,
+// so the window cannot be extended from any surface. Cron runs every 5 min.
 // ═══════════════════════════════════════════════════════════════════════════
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
@@ -25,6 +29,11 @@ const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const CRON_SECRET = Deno.env.get('CRON_SECRET') || '';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+
+/** Fixed client review window. Mirrors the constant in the release RPCs. */
+const AUTO_RELEASE_HOURS = 24;
+/** One reminder, in the last hours before the fixed deadline. */
+const REMINDER_WINDOW_HOURS = 6;
 
 // Accepts the env CRON_SECRET or the DB cron_settings.cron_secret row, so a
 // secret rotation that updates only one side can never silently break the
@@ -109,14 +118,14 @@ serve(async (req: Request) => {
           const deliveredAt = new Date(c.delivered_at).getTime();
           if (!Number.isFinite(deliveredAt)) continue;
 
-          const hours = Number(c.auto_release_hours) > 0 ? Number(c.auto_release_hours) : 10;
+          const hours = AUTO_RELEASE_HOURS;
           const elapsedH = (now - deliveredAt) / 3600000;
 
           if (elapsedH >= hours) {
             fullContractEligible.push({ contractId: c.id });
           } else {
             const hoursLeft = hours - elapsedH;
-            if (hoursLeft <= 12 && hoursLeft > 0) {
+            if (hoursLeft <= REMINDER_WINDOW_HOURS && hoursLeft > 0) {
               fullContractReminders.push({ contractId: c.id, hoursLeft, clientId: c.client_id });
             }
           }
@@ -130,16 +139,16 @@ serve(async (req: Request) => {
         const deliveredAt = new Date(m.delivered_at).getTime();
         if (!Number.isFinite(deliveredAt)) return;
 
-        const hours = Number(m.auto_release_hours) > 0 ? Number(m.auto_release_hours) : 10;
+        const hours = AUTO_RELEASE_HOURS;
         const elapsedH = (now - deliveredAt) / 3600000;
 
         // Due → auto-release now
         if (elapsedH >= hours) {
           eligible.push({ contractId: c.id, index: idx });
         } else {
-          // Reminder window: last 12 hours before auto-release
+          // Reminder window: last hours before the fixed 24 h deadline
           const hoursLeft = hours - elapsedH;
-          if (hoursLeft <= 12 && hoursLeft > 0) {
+          if (hoursLeft <= REMINDER_WINDOW_HOURS && hoursLeft > 0) {
             reminders.push({
               contractId: c.id,
               index: idx,
@@ -184,7 +193,7 @@ serve(async (req: Request) => {
       }
     }
 
-    // ── 3. Send 12h-before reminders (deduped) ───────────────────────────
+    // ── 3. Send pre-deadline reminders (deduped) ─────────────────────────
     let remindersSent = 0;
 
     // Full-contract reminders (milestone-less).
@@ -233,7 +242,7 @@ serve(async (req: Request) => {
             <p>If you do not review and release the payment within the next <strong>~${hoursLeftRound} hours</strong>,
             the escrow will be released to the freelancer automatically.</p>
             <p><a href="${SITE_URL}${actionUrl}" style="display:inline-block;padding:12px 24px;background:#14861f;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">Review in Workspace</a></p>
-            <p style="color:#94a3b8;font-size:12px">You can adjust the auto-release window (24h–7 days) anytime in the contract workspace.</p>`,
+            <p style="color:#94a3b8;font-size:12px">The review window is fixed at 24 hours after delivery and cannot be extended. The timer is the same for both sides.</p>`,
         });
       }
 
@@ -288,7 +297,7 @@ serve(async (req: Request) => {
             <p>If you do not review and release the payment within the next <strong>~${hoursLeftRound} hours</strong>,
             the escrow will be released to the freelancer automatically.</p>
             <p><a href="${SITE_URL}${actionUrl}" style="display:inline-block;padding:12px 24px;background:#14861f;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">Review in Workspace</a></p>
-            <p style="color:#94a3b8;font-size:12px">You can adjust the auto-release window (24h–7 days) anytime in the contract workspace.</p>`,
+            <p style="color:#94a3b8;font-size:12px">The review window is fixed at 24 hours after delivery and cannot be extended. The timer is the same for both sides.</p>`,
         });
       }
 

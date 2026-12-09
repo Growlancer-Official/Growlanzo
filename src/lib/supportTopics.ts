@@ -72,7 +72,7 @@ export const FREELANCER_SUPPORT_TOPICS: SupportTopic[] = [
         options: [{ label: 'Clear — thanks!', done: 'You keep 95% of every project amount — the 5% commission is deducted before it reaches your wallet; only the processor’s 2% applies when you withdraw. 🎉' }, { label: 'Back to payments', next: 0 }],
       },
       {
-        text: 'If a released payment is not showing in your wallet, check your **Transaction History** — releases post in real time. Common reasons for delay: (1) the client hasn\u2019t approved the milestone yet, (2) the escrow is still in the review window (72h auto-release), or (3) the contract status is still "In Progress".',
+        text: 'If a released payment is not showing in your wallet, check your **Transaction History** — releases post in real time. Common reasons for delay: (1) the client hasn\u2019t approved the milestone yet, (2) the escrow is still inside the fixed 24-hour review window, or (3) the contract status is still "In Progress".',
         options: [{ label: 'Check my wallet', done: 'Open your Wallet page to see your current balance and recent transactions. If the balance looks wrong after 30 minutes, try refreshing — data syncs in real time. 💰' }, { label: 'Got it — thanks!', done: 'Your wallet updates the instant escrow is released. Keep an eye on your Transaction History for the full timeline. ✅' }],
       },
     ],
@@ -92,7 +92,7 @@ export const FREELANCER_SUPPORT_TOPICS: SupportTopic[] = [
         ],
       },
       {
-        text: 'When a client funds a contract, the full amount sits in **Growlanzo Escrow** — protected for both sides. Once you deliver, the client gets a review window (default 72h). If they don\u2019t respond in time, the escrow **auto-releases** to your wallet — a client can never hold your payment hostage. You can never be paid before delivering, and the client can never be charged for work not done.',
+        text: 'When a client funds a contract, the full amount sits in **Growlanzo Escrow** — protected for both sides. Once you deliver, the client gets a fixed 24-hour review window with a live countdown on both sides. If they don\u2019t respond in time, the escrow **auto-releases** to your wallet — a client can never hold your payment hostage. You can never be paid before delivering, and the client can never be charged for work not done.',
         options: [{ label: 'Perfect — thanks!', done: 'That\u2019s escrow doing its job — the money is held before work starts and released when you deliver, for both sides. 🛡️' }, { label: 'Tell me about milestones', next: 1 }],
       },
       {
@@ -227,7 +227,7 @@ export const CLIENT_SUPPORT_TOPICS: SupportTopic[] = [
         ],
       },
       {
-        text: 'Freelancers offer **3 packages (Basic / Standard / Premium)** with add-ons. When you order, the price is locked into escrow from the freelancer\u2019s published listing. You fund escrow once, the freelancer works, you review the delivery — if you\u2019re happy (or don\u2019t respond within the review window, default 72h), the payment releases. Your money is never at risk for work not done.',
+        text: 'Freelancers offer **3 packages (Basic / Standard / Premium)** with add-ons. When you order, the price is locked into escrow from the freelancer\u2019s published listing. You fund escrow once, the freelancer works, you review the delivery — if you\u2019re happy (or don\u2019t respond within the fixed 24-hour review window), the payment releases. Your money is never at risk for work not done.',
         options: [{ label: 'Perfect — thanks!', done: 'Safe for you, fair for the freelancer. 🎉' }, { label: 'Tell me about escrow', next: 2 }],
       },
       {
@@ -235,7 +235,7 @@ export const CLIENT_SUPPORT_TOPICS: SupportTopic[] = [
         options: [{ label: 'Open workspace', done: 'Go to your Contracts page, open the contract, and tap Fund Escrow. Your payment is fully protected. 🛡️' }, { label: 'Got it — thanks!', done: 'Anytime! Happy hiring. 🚀' }],
       },
       {
-        text: 'The auto-release window is **72 hours** after delivery. If you need more time to review, just open the contract and leave feedback — the timer pauses when you interact. You can also approve early if you\u2019re satisfied. If you genuinely need an extension, communicate with the freelancer in the workspace.',
+        text: 'The auto-release window is **fixed at 24 hours** after delivery. Both sides see the same live countdown, and the window cannot be extended. If you need more time, ask the freelancer to re-deliver updated files — that starts a fresh 24-hour window. You can always approve and release early if you are satisfied.',
         options: [{ label: 'Got it — thanks!', done: 'You\u2019re always in control — review at your pace, approve when ready. 🎯' }, { label: 'Open my contract', done: 'Head to your Contracts page to review and manage your active contracts. 📋' }],
       },
     ],

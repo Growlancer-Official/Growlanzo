@@ -32,7 +32,7 @@ export function EscrowPolicyPage() {
     {
       icon: Clock,
       title: '5. Delivery-Based Auto-Release',
-      description: 'The auto-release timer starts only when the freelancer delivers the work — how many days the work took is up to you and the freelancer, never a deadline. After delivery you get a review window (default 72h, adjustable 24h–7 days). If you do not respond in time, the escrow releases to the freelancer automatically. A client can never hold a payment hostage, and a freelancer can never be paid before delivering.',
+      description: 'The auto-release timer starts only when the freelancer delivers the work — how many days the work took is up to you and the freelancer, never a deadline. After delivery you get a fixed 24-hour review window. Both sides see the same live countdown. If you do not respond in time, the escrow releases to the freelancer automatically, and the window cannot be extended. A client can never hold a payment hostage, and a freelancer can never be paid before delivering.',
       color: 'from-orange-500 to-orange-600'
     },
   ];
