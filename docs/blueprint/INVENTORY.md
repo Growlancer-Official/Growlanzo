@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **821 files** across 12 groups.
+Total tracked structure: **822 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -14,7 +14,7 @@ Total tracked structure: **821 files** across 12 groups.
 | Context & hooks | 10 |
 | Client libraries & services | 78 |
 | Edge functions | 37 |
-| Edge shared modules | 14 |
+| Edge shared modules | 15 |
 | Database migrations | 361 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 98 |
@@ -338,7 +338,7 @@ One directory per deployed function; `_shared` is imported, never deployed on it
 - `supabase/functions/twofa-management/index.ts`
 - `supabase/functions/withdrawal/index.ts`
 
-## Edge shared modules (14)
+## Edge shared modules (15)
 
 The runtime contract every function imports: CORS, site URL, auth, rate limits, email, money helpers.
 
@@ -351,6 +351,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/errors.ts`
 - `supabase/functions/_shared/exa.ts`
 - `supabase/functions/_shared/features.ts`
+- `supabase/functions/_shared/internalAlerts.ts`
 - `supabase/functions/_shared/invoiceDocument.ts`
 - `supabase/functions/_shared/invoiceFonts.ts`
 - `supabase/functions/_shared/paypalGate.ts`

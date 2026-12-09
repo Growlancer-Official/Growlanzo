@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { AI_API_KEY, callAI, type AIMessage } from '../_shared/ai.ts';
 import { getCorsHeaders } from '../_shared/cors.ts'
+import { sendPriorityTicketAlert } from '../_shared/internalAlerts.ts'
 
 // ─── OpenRouter AI — OpenAI-compatible endpoint ─────────────────────────────
 // Base URL + key from secrets ONLY — never exposed to the frontend.
@@ -267,6 +268,9 @@ Deno.serve(async (req: Request) => {
       role: message.sender_type === 'assistant' ? 'assistant' as const : 'user' as const,
       content: message.message,
     }));
+    // First reply = the ticket was just opened. The internal alert is sent once
+    // per ticket, not on every follow-up.
+    const isFirstReply = history.length === 0;
     const { data: proFlag } = await privileged.rpc('user_has_active_pro', { p_user_id: ticket.user_id });
     const aiResponse = await generateAIResponse({
       ticket_id: ticket.id,
@@ -295,6 +299,28 @@ Deno.serve(async (req: Request) => {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
+    }
+
+    // ── Priority support = the team is alerted by email, behind the scenes ──
+    // Pro tickets reach the private ops inbox the moment they are opened. The
+    // address and the alert itself are internal: nothing about it is returned
+    // to the caller, and the user keeps the whole conversation in the app.
+    if (proFlag === true && isFirstReply) {
+      try {
+        await sendPriorityTicketAlert({
+          ticketId: ticket.id,
+          subject: ticket.subject,
+          description: ticket.description,
+          category: ticket.category,
+          priority: ticket.priority,
+          userRole: ticket.user_role,
+          userEmail: user.email ?? null,
+          plan: 'Pro',
+        });
+      } catch (alertError) {
+        // Best effort: a failed alert must never cost the user their reply.
+        console.error('AI Ticket: priority alert failed:', alertError instanceof Error ? alertError.message : 'unknown error');
+      }
     }
 
     return new Response(JSON.stringify({ success: true, message: aiResponse, ticket_status: 'pending' }), {

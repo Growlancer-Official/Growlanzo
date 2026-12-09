@@ -79,7 +79,7 @@ const faqs: FAQ[] = [
   {
     category: 'Premium & Support',
     question: 'What is the difference between basic and priority support?',
-    answer: 'Basic support is free for life and available to everyone: support tickets, the in-app AI assistant, the Help Center and email, with a first-response target of 2 business days. Premium adds priority support: tickets are escalated in the queue, use the faster AI lane and carry a 12-business-hour first-response target. Both reach a real person — priority changes queue position and speed, not whether you get help.',
+    answer: 'Basic support is available to everyone: saved tickets, the in-app AI assistant and the Help Center, all handled inside Growlanzo with a first-response target of 2 business days. Premium adds priority support: the team is alerted the moment you open a ticket, it is escalated in the queue, uses the faster AI lane and carries a 12-business-hour first-response target. You never need to email us — every reply lands in your ticket, and priority changes speed, not whether you get help.',
   },
   {
     category: 'Premium & Support',

@@ -111,6 +111,23 @@ describe('ai-ticket-responder edge function', () => {
     expect(source).toMatch(/failed closed/);
   });
 
+  it('alerts the private ops inbox for a Pro ticket, once, and never names it to the user', () => {
+    const helper = read('supabase/functions/_shared/internalAlerts.ts');
+    // Priority support = an email to the private ops inbox, behind the scenes.
+    expect(source).toContain("from '../_shared/internalAlerts.ts'");
+    expect(source).toContain('sendPriorityTicketAlert({');
+    expect(source).toContain('proFlag === true && isFirstReply');
+    // The alert is internal: the address lives in the helper, not in the
+    // responder, and never in the response the browser receives.
+    expect(source).not.toContain('growlanzo.own@gmail.com');
+    expect(helper).toContain('INTERNAL_ALERT_EMAIL');
+    expect(helper).toContain('getSender(\'support\')');
+    // Replying to the alert answers the user from the public support address.
+    expect(helper).toContain('replyTo');
+    // A failed alert must not cost the user their reply.
+    expect(source).toContain('priority alert failed');
+  });
+
   it('sanitizes attacker-controlled ticket text before it reaches the model', () => {
     expect(source).toContain('function sanitizeInput');
     expect(source).toContain('sanitizeInput(ticket.subject)');

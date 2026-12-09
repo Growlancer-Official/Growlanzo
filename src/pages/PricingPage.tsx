@@ -178,7 +178,7 @@ export function PricingPage() {
                   'AI writing for project posts — 100 generations per day (free: 5)',
                   'Advanced hiring analytics — spend trends, proposal funnel, categories, ratings',
                   'Custom project posting included — no 100-coin credit needed',
-                  'Priority support — escalated tickets, 12-business-hour first-response target',
+                  'Priority support — the team is alerted instantly, replies land in the app, 12-business-hour first-response target',
                   'PRO badge on your account — a support seal, never a ranking boost',
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2 text-xs text-slate-600">

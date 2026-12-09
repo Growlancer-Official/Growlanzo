@@ -1169,3 +1169,29 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   passed / 1 skipped, `npm run build` green. The logged-in Support Tickets click
   was NOT replayed in a browser (the throwaway E2E session was invalidated
   between runs); the public route-change reset is the same code path.
+
+### (71) 2026-12-09 · Priority support = private email alert; support stays in the app
+
+- Rule (founder): priority support means the team is emailed on the private ops
+  inbox (`growlanzo.own@gmail.com`) when a paying user opens a ticket. The user
+  must never see that address, and must never need to email outside the app.
+- `_shared/internalAlerts.ts` (new): `sendPriorityTicketAlert()` sends one HTML
+  + text alert to `INTERNAL_ALERT_EMAIL` (default: the ops inbox) through the
+  verified `support` sender. `replyTo` is the ticket owner, so a reply from the
+  ops inbox answers the user from support@growlanzo.com. The address lives only
+  in this helper — never in a page, an email body the user receives, or an API
+  response.
+- `ai-ticket-responder`: after saving the AI reply, a Pro ticket
+  (`user_has_active_pro`) that is on its first reply sends the alert. Failures
+  are logged and never block the user's reply. The responder file itself stays
+  free of the address (the existing hygiene guard asserts that).
+- Copy: the Support page now says everything stays in the ticket and no email is
+  needed, for both tiers; Pro copy says the team is alerted the moment the
+  ticket opens. Premium/help/FAQ wording updated to match (no "email" channel).
+- Guard: `src/test/aiSupportTicket.test.ts` locks the Pro-only, first-reply alert,
+  the helper's private-inbox constant and the absence of the address in the
+  responder.
+- Verified: `typecheck` 0, `lint` 0 errors (1 old warning), `vitest` 1077
+  passed / 1 skipped, `npm run build` green, `npm run docs:map` refreshed.
+  NOT verified: no live test email was sent (that needs a Pro test session and a
+  real ticket); the Brevo delivery of the alert is unproven here.

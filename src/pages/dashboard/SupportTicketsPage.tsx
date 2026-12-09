@@ -244,8 +244,12 @@ export default function SupportTicketsPage() {
             </h2>
             <p className="text-sm text-slate-600 mt-1 max-w-2xl">
               {isPro
-                ? 'Priority lane: your ticket jumps the support queue. The AI assistant answers instantly, 24/7, and our team picks your ticket up first — usually within minutes during support hours.'
-                : 'Tickets, the AI assistant and the Help Center are included on every plan. The assistant answers in seconds, 24/7, and a human follow-up lands on the same ticket.'}
+                ? 'Priority lane: the team is alerted the moment you open this ticket and picks it up first. The AI assistant answers instantly, 24/7, and the team reply lands in this same ticket.'
+                : 'Tickets, the AI assistant and the Help Center are included on every plan. The assistant answers in seconds, 24/7, and a team follow-up lands on the same ticket.'}
+            </p>
+            <p className="text-xs text-slate-500 mt-2">
+              Everything stays in this ticket — you never need to email us. Open a ticket, reply here and
+              the answer comes back here, in real time.
             </p>
             {isPro ? (
               <p className="text-xs text-amber-800 mt-2">
