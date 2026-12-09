@@ -1154,3 +1154,18 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Verified: `typecheck` 0, `lint` 0 errors (1 old warning), `vitest` 1076
   passed / 1 skipped, `npm run build` green, `npm run docs:map` refreshed.
   NOT verified: the new limits were not exercised against a live account.
+
+### (70) 2026-12-09 · Every navigation opens at the top (Support Tickets fix)
+
+- Reported: clicking Support opened the Tickets page already scrolled down,
+  while other pages opened at the top.
+- Cause: `ScrollToTop` watched only `pathname`, reset the window once, and never
+  overrode the browser's scroll restoration. A lazy route that mounted late, or
+  a restored scroll position, could win after the single reset.
+- Fix: reset on `pathname + hash + location.key`, reset again on the next frame
+  and once after mount, resolve hash targets for late lazy routes, and set
+  `history.scrollRestoration = 'manual'`.
+- Verified: `typecheck` 0, `lint` 0 errors (1 old warning), `vitest` 1076
+  passed / 1 skipped, `npm run build` green. The logged-in Support Tickets click
+  was NOT replayed in a browser (the throwaway E2E session was invalidated
+  between runs); the public route-change reset is the same code path.

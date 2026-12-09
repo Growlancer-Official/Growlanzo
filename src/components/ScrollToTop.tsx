@@ -3,31 +3,66 @@ import { useLocation } from 'react-router-dom';
 
 /**
  * ScrollManager Component
- * - Resets window scroll position to top when route changes
+ * - Resets window scroll position to top when the route changes
  * - Handles smooth scroll to hash/anchor elements
  * - Handles mobile menu scroll behavior
+ *
+ * Every navigation resets the page, including a same-path navigation and a
+ * navigation that lands after the lazy route has mounted. The old version only
+ * watched `pathname`, so a route that mounted late (or a browser that restored
+ * the previous scroll position) could open a long page — Support Tickets was
+ * the visible case — halfway down instead of at the top.
  */
 export function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+
+  // The browser restores the last scroll position on reload/back by default.
+  // Managed here only, so the reset below is not undone a frame later.
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
 
   useEffect(() => {
     // If there's a hash, scroll to that element
     if (hash) {
-      const element = document.getElementById(hash.replace('#', ''));
-      if (element) {
-        element.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
+      const id = hash.replace('#', '');
+      const scrollToHash = () => {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return true;
+        }
+        return false;
+      };
+      // The target may belong to a lazy route that has not mounted yet.
+      if (!scrollToHash()) {
+        const timer = window.setTimeout(scrollToHash, 120);
+        return () => window.clearTimeout(timer);
       }
-    } else {
-      // Otherwise scroll to top instantly
+      return;
+    }
+
+    // Otherwise scroll to top instantly
+    const reset = () => {
       window.scrollTo(0, 0);
       // Fallback for browsers that don't support scrollTo
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
-    }
-  }, [pathname, hash]);
+    };
+
+    reset();
+    // A lazy route renders its content after this effect runs. A focused input
+    // or a late layout shift can move the page again, so reset once the frame
+    // and once after mount settle.
+    const raf = window.requestAnimationFrame(reset);
+    const timer = window.setTimeout(reset, 80);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [pathname, hash, key]);
 
   return null;
 }
