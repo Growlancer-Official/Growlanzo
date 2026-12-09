@@ -1233,3 +1233,34 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - NOT verified: card/UPI refunds. They need a captured Razorpay payment and a
   live refund call, so only the wallet-funded path is proven here. The Razorpay
   webhook path stays as designed (`razorpay` edge `execute_refund`).
+
+### (73) 2026-12-09 · Real-browser sweep of the live site — one broken query found and fixed
+- Built three throwaway accounts (client, freelancer, admin, unique emails so a
+  shared CI run cannot rotate them) and loaded the **live** site in a real
+  browser with a real Supabase session (password grant, session written to
+  localStorage under `sb-<ref>-auth-token`). Public login is OAuth-only by
+  design, so the session is injected; that part is not a user path.
+- Swept every client page (22) and every freelancer page (10) as a signed-in
+  user, with console errors and any 4xx/5xx Supabase request captured per page.
+  Result: every page rendered, stayed signed in, and made no failed request,
+  except the one below.
+- **Bug found and fixed:** `/client/analytics` sent
+  `proposals.select('id, status, bid_amount, …')` — `proposals` has no
+  `bid_amount` column (it is `proposed_rate`), so PostgREST answered
+  `400 42703 column proposals.bid_amount does not exist` and the whole analytics
+  load failed silently. The field was never read anywhere else in the page, so
+  the fix is the select plus the `ProposalRow` type. Replayed the exact query
+  with the client JWT: 400 before, and the column list now matches the table.
+- **Pentest probe flake fixed, not a product bug:** the team-milestone check
+  backdates delivery by 25h and then calls `auto_release_milestone`. The live
+  cron can release it in the gap, so the explicit call correctly answers
+  "Milestone is not in delivered state" and the probe reported a failure even
+  though the freelancer wallet got exactly ₹4750 (5000 − 5%). The probe now also
+  accepts the case where the escrow row is already `released`, which is where
+  the money proof actually lives. Pentest: 103 checks, 0 failures, 40 escapes
+  refused. Surface audit: 109 checks, 0 failures.
+- Verified: `typecheck` 0, `vitest` 1077 passed / 1 skipped (the one red run was
+  the generated inventory being stale while the temp script existed), `build`
+  green with 66 prerendered files.
+- NOT verified: OAuth sign-in itself (needs a real GitHub/LinkedIn account), and
+  any card/UPI payment (needs a live Razorpay payment).

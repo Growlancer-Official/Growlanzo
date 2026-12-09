@@ -40,7 +40,7 @@ interface ContractRow {
 interface ProposalRow {
   id: string;
   status: string | null;
-  bid_amount: number | null;
+  proposed_rate: number | null;
   created_at: string;
 }
 
@@ -150,7 +150,7 @@ export function ClientAnalyticsPage() {
           .limit(1000),
         supabase
           .from('proposals')
-          .select('id, status, bid_amount, created_at, project:projects!inner(client_id)')
+          .select('id, status, proposed_rate, created_at, project:projects!inner(client_id)')
           .eq('project.client_id', user.id)
           .order('created_at', { ascending: false })
           .limit(1000),
