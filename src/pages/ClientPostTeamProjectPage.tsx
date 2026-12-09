@@ -375,7 +375,7 @@ export function ClientPostTeamProjectPage() {
                   }}
                   onApply={(text) => setDescription(text)}
                 />
-                <span className="text-xs text-slate-400">AI is free for clients — no limits</span>
+                <span className="text-xs text-slate-400">AI writing: 5 a day on Basic · 100 a day on Pro</span>
               </div>
             </div>
             <div>

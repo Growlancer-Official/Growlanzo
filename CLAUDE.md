@@ -1264,3 +1264,14 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   green with 66 prerendered files.
 - NOT verified: OAuth sign-in itself (needs a real GitHub/LinkedIn account), and
   any card/UPI payment (needs a live Razorpay payment).
+- **Copy bug found in the same sweep:** both project forms told clients
+  "AI is free for clients — no limits", which contradicts the Basic/Pro rule
+  (10 AI messages/month, 5 AI writings/day on Basic). Now reads
+  "AI writing: 5 a day on Basic · 100 a day on Pro" on
+  `ClientPostProjectPage` and `ClientPostTeamProjectPage`.
+- **Full UI round trip proven live:** client posted a project through the form
+  (row created: title, category "AI & Machine Learning", ₹1500, status `open`),
+  the freelancer's Project Feed listed it, the freelancer sent a proposal
+  (`proposals` row: ₹1500, 5 days, `pending`) and the client's Proposals page
+  showed it as PENDING with "Within budget". No console error or failed request
+  in any of the three steps.
