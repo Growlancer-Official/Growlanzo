@@ -717,7 +717,7 @@ function PricingSection() {
       price: '₹0',
       unit: 'platform fee',
       desc: 'You fund the agreed project amount. Growlanzo adds nothing at checkout.',
-      points: ['Escrow included', 'AI matching free for life', 'Unlimited projects'],
+      points: ['Escrow included', 'AI matching included', 'Unlimited projects'],
       highlight: false,
     },
     {
@@ -732,7 +732,7 @@ function PricingSection() {
       audience: 'Optional Premium',
       price: '₹199',
       unit: 'per month',
-      desc: 'Extra AI writing capacity for freelancers. Everything core stays free.',
+      desc: 'Extra AI capacity and tools for freelancers and for clients. Core hiring stays free.',
       points: ['Cancel anytime', 'No lock-in', 'Never affects ranking'],
       highlight: false,
     },

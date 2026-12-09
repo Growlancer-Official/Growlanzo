@@ -35,7 +35,9 @@ export const PLATFORM_CONFIG = {
   // assistant messages, plus a Premium badge. It NEVER gates packaging, visibility,
   // ranking or matching (merit-based, free for everyone) and analytics is NOT a
   // Premium feature — the dashboard is free for every freelancer.
-  // Clients are free forever (fair-use rate limit only, no client AI upsell).
+  // Clients also pay for their plan: Client Premium ₹199/month is the paid AI
+  // and advanced-hiring tier. A free client account keeps the platform with
+  // fair-use AI caps — it is NOT a free-forever AI promise.
   subscriptions: {
     free: {
       proposals_per_month: 5,
@@ -68,9 +70,9 @@ export const PLATFORM_CONFIG = {
     ai_matching: { requests: 20, window_ms: 60000 },
     paypal: { requests: 20, window_ms: 60000 },
     withdrawal: { requests: 10, window_ms: 3600000 }, // 10 per hour
-    // Client AI is FREE FOR LIFETIME — this is a fair-use abuse-protection cap
-    // (bots/cost-explosion guard), NOT a paywall. Cross it and the client sees
-    // a friendly "resets tomorrow" message — never an upsell.
+    // Free client tier — fair-use abuse-protection cap (bots/cost guard).
+    // Client Premium is the paid tier for higher AI limits; cross this cap and
+    // the client sees a "resets tomorrow" message.
     client_ai_daily: { requests: 100, window_ms: 86400000 },
   },
   

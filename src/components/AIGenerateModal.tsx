@@ -35,8 +35,8 @@ interface AIGenerateModalProps {
    */
   onUsageChange?: (usage: AIWriterUsage) => void;
   /**
-   * Client AI features are free for life (platform promise): suppress the
-   * "Free: 5/day · Pro" copy and any upgrade prompts on client surfaces.
+   * Client surfaces use their own fair-use cap (not the freelancer 5/day Pro
+   * split), so the "Free: 5/day · Pro" copy and upgrade prompts are suppressed.
    */
   clientFree?: boolean;
   /**

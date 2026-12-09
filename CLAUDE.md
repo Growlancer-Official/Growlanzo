@@ -1109,3 +1109,25 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   1075 passed / 1 skipped, `npm run build` green, `npm run docs:map` refreshed.
   NOT verified here: no Supabase credentials in this workspace, so the
   migration was not applied and the live timer was not seen in a browser.
+
+### (68) 2026-12-09 · Client AI is no longer advertised as free for life
+
+- Business model: clients pay a subscription too, exactly like freelancers.
+  **Client Premium is ₹199/month** (row `client_premium_monthly`, migration
+  `20271129000000`), optional, with a 14-day no-card trial. The old promise
+  "Client AI is free for life / never a paywall" is removed everywhere.
+- Copy: `PricingPage` FAQ ("Do clients pay a subscription?"), the client plan
+  card note, `EscrowPolicyPage` fees card ("Client plan: ₹199/month"),
+  `HomePage` pricing tiers. Free client accounts keep the platform, escrow,
+  matching and basic support, with fair-use daily caps on AI.
+- AI assistant platform prompt rewritten: it may not say client AI is free for
+  life; it states both paid plans. The 429 fair-use messages in `ai-assistant`
+  and `ai-matching` now point to Client Premium instead of promising free
+  forever.
+- Docs: `AGENTS.md` §2 and `GROWLANZO.md` §8 rows replaced (Client plan).
+- Verified: `typecheck` 0, `lint` 0 errors (1 pre-existing warning), `vitest`
+  1076 passed / 1 skipped, `npm run build` green.
+- Known gap (not changed): `ai-assistant` still applies the 100/day free-client
+  cap to a paying Client Premium account. The plan row advertises unlimited
+  assistant messages. The founder must choose: exempt paid clients in the
+  function, or change the plan wording.

@@ -159,7 +159,7 @@ value, so this only matters if a function starts answering 401 to service-role c
 | Platform commission | **Flat 5%**, withheld from the freelancer's released payout; the client pays exactly the agreed amount |
 | Freelancer Premium | **₹199/month**, optional, never gates packaging |
 | Packaging (Basic/Standard/Premium) | Free for every freelancer, always |
-| Client AI | Free for life, protected by fair-use rate limits, never a paywall |
+| Client plan | **Client Premium ₹199/month**, optional, 14-day no-card trial; AI tools are part of the paid plan, not free for life; free accounts keep fair-use daily AI caps |
 | Ranking / matching / search | 100% merit-based; no `is_pro`/subscription/payment flag may affect score or order |
 | Withdrawal fee | ~2% (real gateway transfer cost), shown separately from commission |
 | Team projects | One project → independent contracts per role, 5% per contract, one member's dispute cannot touch another's escrow |

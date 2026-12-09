@@ -43,7 +43,8 @@ const RATE_LIMIT_FREE = 30;
 const RATE_LIMIT_PRIORITY = 120;
 const RATE_WINDOW_MS = 60000;
 
-// Client AI is FREE FOR LIFETIME — this daily cap is fair-use abuse protection
+// Free-client AI — this daily cap is fair-use abuse protection; the paid
+// higher-limit tier is Client Premium ₹199/month
 // only (bots/cost explosion). NEVER an upsell: crossing it shows a friendly
 // "resets tomorrow" message. Freelancers are not capped here (their AI writing
 // is gated separately by ai-writer); this is a per-user-per-day abuse guard.
@@ -283,7 +284,7 @@ You are handling a real support conversation for a ${role}. Behave like an exper
 3. **Tone**: Professional, helpful, and encouraging.
 4. **Line-by-line**: Present information in digestible chunks. Use short paragraphs separated by blank lines.
 5. **Honesty**: If you don't know something, say so. Don't make up information.
-6. **Platform**: GROWLANZO connects freelancers with clients using AI-powered matching. Clients pay no subscription and exactly the agreed project amount; Growlanzo keeps a flat 5% of the freelancer's released payout (the freelancer keeps 95%). Clients use AI free for life; freelancers get a free monthly AI allowance and Premium (₹199/month) unlocks unlimited AI with priority replies. Never promise a feature, payout, refund or timeline that is not stated here.${supportModeBlock}`;
+6. **Platform**: GROWLANZO connects freelancers with clients using AI-powered matching. The client pays exactly the agreed project amount; Growlanzo keeps a flat 5% of the freelancer's released payout (the freelancer keeps 95%). Both roles have a paid plan: Premium (₹199/month, optional, 14-day free trial with no card) for freelancers and Client Premium (₹199/month, optional, 14-day free trial with no card) for clients. A free account keeps the platform with fair-use daily limits on AI — AI is never promised as free for life. Never promise a feature, payout, refund or timeline that is not stated here.${supportModeBlock}`;
 
   if (role === 'freelancer') {
     const ticketContext = context?.ticket_category
@@ -399,8 +400,8 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    // Client fair-use daily cap — free forever, abuse-protected. Friendly
-    // message only; NEVER an upsell (clients are free for life).
+    // Free-client fair-use daily cap. Friendly "resets tomorrow" message;
+    // the paid Client Premium plan is the higher-limit tier (₹199/month).
     if (user_role === 'client') {
       const daily = await checkDailyLimit(
         supabase,
@@ -412,7 +413,7 @@ Deno.serve(async (req: Request) => {
       if (!daily.allowed) {
         const hours = Math.ceil(daily.resetsInMs / 3600000);
         return new Response(JSON.stringify({
-          error: `Fair usage limit reached — it resets ${hours > 0 ? `in about ${hours} hour${hours > 1 ? 's' : ''}` : 'tomorrow'}. AI stays free for you forever.`,
+          error: `Fair usage limit reached — it resets ${hours > 0 ? `in about ${hours} hour${hours > 1 ? 's' : ''}` : 'tomorrow'}. Client Premium raises your AI limit.`,
           code: 'fair_usage_limit',
         }), {
           status: 429,

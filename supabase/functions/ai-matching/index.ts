@@ -49,7 +49,8 @@ const ROUTE = 'ai-matching';
 const RATE_LIMIT = 60;
 const RATE_WINDOW_MS = 60000;
 
-// Client AI is FREE FOR LIFETIME — per-user-per-day fair-use abuse guard
+// Free-client AI — per-user-per-day fair-use abuse guard (the paid higher-limit
+// tier is Client Premium ₹199/month)
 // (never a paywall, never an upsell). Keyed on the authenticated user id.
 const CLIENT_DAILY_ROUTE = 'client-ai-daily';
 const CLIENT_DAILY_LIMIT = 100;
@@ -298,8 +299,7 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    // Client fair-use daily cap — free forever, abuse-protected. Friendly
-    // message only; NEVER an upsell (clients are free for life).
+    // Free-client fair-use daily cap. The paid Client Premium plan raises it.
     const daily = await checkDailyLimit(
       supabase,
       authData.user.id,
@@ -310,7 +310,7 @@ Deno.serve(async (req: Request) => {
     if (!daily.allowed) {
       const hours = Math.ceil(daily.resetsInMs / 3600000);
       return new Response(JSON.stringify({
-        error: `Fair usage limit reached — it resets ${hours > 0 ? `in about ${hours} hour${hours > 1 ? 's' : ''}` : 'tomorrow'}. AI stays free for you forever.`,
+        error: `Fair usage limit reached — it resets ${hours > 0 ? `in about ${hours} hour${hours > 1 ? 's' : ''}` : 'tomorrow'}. Client Premium raises your AI limit.`,
         code: 'fair_usage_limit',
       }), {
         status: 429,

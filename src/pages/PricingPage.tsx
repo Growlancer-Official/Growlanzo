@@ -188,8 +188,9 @@ export function PricingPage() {
                 ))}
               </ul>
               <p className="mt-3 text-[11px] text-slate-500">
-                Free clients keep the platform, escrow, matching and basic analytics — and basic support with a
-                2-business-day first-response target — for life.
+                Free clients keep the platform, escrow, matching, basic analytics and basic support (2-business-day
+                first-response target). Free AI use has fair-use daily caps; the paid Client Premium plan removes
+                them and adds the advanced tools.
               </p>
               <Link
                 to="/client/premium"
@@ -509,14 +510,15 @@ export function PricingPage() {
               </p>
             </div>
             <div className="bg-white rounded-xl p-3 border border-slate-200">
-              <h3 className="font-bold text-slate-900 mb-1">Is AI free for clients?</h3>
+              <h3 className="font-bold text-slate-900 mb-1">Do clients pay a subscription?</h3>
               <p className="text-sm text-slate-600">
-                Yes — <strong>clients get AI features free for lifetime</strong>: AI freelancer
-                matching and the AI assistant. A fair-use daily cap (100 requests/day) simply
-                protects against bots and abuse; it resets every day and never asks you to upgrade.
-                An <strong>optional ₹199/month Client Premium</strong> adds higher AI writing volume,
-                advanced hiring analytics and custom project posting included — the free basics never
-                disappear.
+                <strong>Clients are not on a free-forever plan.</strong> Posting a project, receiving
+                proposals and escrow are free, and you pay exactly the agreed project amount. The AI
+                tools and the advanced hiring tools are part of the paid{' '}
+                <strong>Client Premium plan ({formatCurrency(199)}/month)</strong>: higher AI limits, advanced
+                hiring analytics, custom project posting included and priority support. It starts with a{' '}
+                <strong>14-day free trial that needs no card</strong>, and you can cancel at any time.
+                A free client account keeps the platform with fair-use daily caps on AI.
               </p>
             </div>
           </div>

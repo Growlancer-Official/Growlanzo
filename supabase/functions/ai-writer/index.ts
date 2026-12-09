@@ -203,10 +203,11 @@ Deno.serve(async (req: Request) => {
     const isPro = !!profile?.is_pro;
     const role = profile?.role ?? 'freelancer';
 
-    // Client AI features are FREE FOR LIFE (platform promise). Project fields
-    // only get a generous fair-use abuse guard with neutral messaging — never
-    // a monetized 5/day cap, never an "upgrade" prompt. Freelancer fields
-    // (service title/description, cover letter) keep the 5/day ↔ Pro model.
+    // Project fields (what a client uses) get a generous fair-use abuse guard
+    // with neutral messaging — never the freelancer 5/day ↔ Pro split. The paid
+    // client tier is Client Premium ₹199/month; free client AI is not a
+    // "free for life" promise. Freelancer fields (service title/description,
+    // cover letter) keep the 5/day ↔ Pro model.
     const clientFree = role === 'client' || CLIENT_FIELDS.has(field);
     const limit = clientFree
       ? CLIENT_FAIR_USE_DAILY_LIMIT

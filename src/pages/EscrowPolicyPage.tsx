@@ -123,11 +123,12 @@ export function EscrowPolicyPage() {
             </p>
           </div>
           <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
-            <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Client AI: free forever</h3>
+            <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Client plan: {formatCurrency(199)}/month</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              AI freelancer matching and the AI assistant are <strong>free for clients for
-              lifetime</strong>, protected only by a fair-use daily cap against bots. No paywall, no
-              upsell — ever.
+              Client AI is <strong>not free for life</strong>. Posting a project and escrow are free; the AI
+              tools and the advanced hiring tools are part of <strong>Client Premium</strong> at{' '}
+              {formatCurrency(199)}/month, after a <strong>14-day free trial with no card</strong>. Cancel
+              anytime. A free client account keeps the platform with fair-use daily caps on AI.
             </p>
           </div>
           <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
