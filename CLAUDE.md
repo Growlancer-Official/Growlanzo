@@ -1203,3 +1203,33 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   (`ffafabf8…`, freelancer); profiles are back to 5 and the audit is green
   locally (109 checks, 0 failures). Lesson: after E2E teardown, delete the
   profile rows too, or the next deploy fails the orphan invariant.
+
+### (72) 2026-12-09 · Refund / dispute money paths proven live, end to end
+- Ran a real live-DB E2E on the four refund paths, with throwaway client,
+  freelancer and admin accounts and wallet-funded escrow (₹2000):
+  1. **Before work starts** → `request_contract_refund` returns `auto_approved`,
+     no money moves immediately. The **live pg_cron job** then executes it within
+     two minutes: request `completed`, escrow `refunded`, wallet `balance +2000`,
+     `escrow_balance 0`, contract back to `pending` / `escrow_funded false`, one
+     `credit` transaction. Refund was full (no platform fee taken).
+  2. **Fraud accusation** → request `pending_admin`, escrow `frozen`, contract
+     `disputed`, wallet untouched. `process_pending_refunds` skipped it (returned
+     0). Matches the policy: accusations never auto-approve.
+  3. **Freelancer accepts the cancel** (`respond_cancellation_request`) →
+     request `auto_approved`, cron pays it out, wallet credited once.
+  4. **Admin decides `client_refund`** (`admin_decide_dispute`) after a dispute →
+     escrow `refunded`, contract `cancelled`, dispute `resolved_refunded`, wallet
+     `+2000`. Re-running `process_pending_refunds` did **not** credit again, so
+     `admin_decide_dispute` + `admin_reverse_escrow` cannot double-pay.
+  5. **Completed contract** → refund request refused ("already closed"), nothing
+     moved.
+- Risk closed: `process_pending_refunds` is really scheduled (`*/2`). Earlier the
+  repo only had the migration; the live schedule is now confirmed by letting a
+  refund sit untouched for 200s and watching it complete on its own.
+- One test-only detour: the very first attempt failed on `escrow.freelancer_id`
+  / `currency` NOT NULL — the probe had to send both.
+- Data cleaned up afterwards: contracts 0, escrow 0, disputes 0,
+  refund_requests 0, refund_history 0, profiles 5, auth users 5.
+- NOT verified: card/UPI refunds. They need a captured Razorpay payment and a
+  live refund call, so only the wallet-funded path is proven here. The Razorpay
+  webhook path stays as designed (`razorpay` edge `execute_refund`).
