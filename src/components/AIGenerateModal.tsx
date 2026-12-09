@@ -35,11 +35,6 @@ interface AIGenerateModalProps {
    */
   onUsageChange?: (usage: AIWriterUsage) => void;
   /**
-   * Client surfaces use their own fair-use cap (not the freelancer 5/day Pro
-   * split), so the "Free: 5/day · Pro" copy and upgrade prompts are suppressed.
-   */
-  clientFree?: boolean;
-  /**
    * Pre-loaded usage (e.g. from get_ai_writer_usage) so the meter is visible
    * before the user's first generation.
    */
@@ -78,7 +73,6 @@ export function AIGenerateModal({
   triggerLabel = 'Write with AI',
   className = '',
   onUsageChange,
-  clientFree = false,
   initialUsage = null,
 }: AIGenerateModalProps) {
   const [open, setOpen] = useState(false);
@@ -184,11 +178,7 @@ export function AIGenerateModal({
     >
         {/* Usage info */}
         <p className="text-xs text-slate-500 -mt-2 mb-4 flex items-center gap-1">
-          {clientFree ? (
-            <span className="inline-flex items-center gap-1 text-emerald-600 font-medium">
-              <Zap className="w-3.5 h-3.5" /> Free for you — no limits, ever
-            </span>
-          ) : usage ? (
+          {usage ? (
             usage.isPro ? (
               <span className="inline-flex items-center gap-1 text-amber-600 font-medium">
                 <Zap className="w-3.5 h-3.5" /> Pro: {usage.limit} AI writes/day
@@ -223,7 +213,7 @@ export function AIGenerateModal({
           {error && (
             <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-700">
               {error}
-              {!clientFree && usage && !usage.isPro && (
+              {usage && !usage.isPro && (
                 <span className="block mt-1 text-rose-500">
                   Upgrade to Pro on the <span className="font-semibold">Pricing</span> page for 100 AI writes per day.
                 </span>

@@ -33,7 +33,7 @@ must preserve:
 | Platform commission | **Flat 5%**, withheld from the freelancer's released payout. The client pays exactly the agreed amount — nothing added at checkout. |
 | Freelancer Premium | **₹199/month**, one plan, optional. Never gate packaging behind it. |
 | Packaging (Basic/Standard/Premium) | Free for every freelancer, always. |
-| Client plan | **Client Premium ₹199/month**, optional, 14-day no-card trial. AI and the advanced hiring tools are part of the paid plan — client AI is **not** free for life. A free client account keeps the platform with fair-use daily caps on AI. |
+| One tier logic, both roles | **Basic = Basic for everyone**: 10 AI assistant messages/month, 5 AI writings/day, matching, escrow, standard support. **Pro = Pro for everyone** (₹199/month, optional, 14-day no-card trial): unlimited AI assistant messages, 100 AI writings/day, advanced analytics, priority support, PRO badge. A client and a freelancer on the same tier get the same thing. Client AI is **not** free for life. |
 | Ranking / matching / search | **100% merit-based.** No `is_pro`, subscription or payment flag may influence score or sort order. |
 | Withdrawal fee | ~2%, the gateway's real transfer cost, shown separately from commission. |
 | Team Projects | One project → independent contracts per role; 5% per contract; one member's dispute/refund cannot touch another's escrow. |

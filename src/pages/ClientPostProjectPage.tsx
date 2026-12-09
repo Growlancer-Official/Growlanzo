@@ -299,7 +299,6 @@ export function ClientPostProjectPage() {
                   field="project_title"
                   triggerLabel="AI"
                   className="shrink-0 mt-1"
-                  clientFree
                   context={{
                     budget: formData.budget || undefined,
                     category: formData.category || undefined,
@@ -330,7 +329,6 @@ export function ClientPostProjectPage() {
                 <AIGenerateModal
                   field="project_description"
                   triggerLabel="Write description with AI"
-                  clientFree
                   context={{
                     budget: formData.budget || undefined,
                     category: formData.category || undefined,

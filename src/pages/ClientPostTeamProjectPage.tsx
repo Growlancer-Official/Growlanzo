@@ -333,7 +333,6 @@ export function ClientPostTeamProjectPage() {
                   field="project_title"
                   triggerLabel="AI"
                   className="shrink-0 mt-1"
-                  clientFree
                   context={{
                     budget: totalBudgetEstimate || undefined,
                     team_roles: roles
@@ -364,7 +363,6 @@ export function ClientPostTeamProjectPage() {
                 <AIGenerateModal
                   field="project_description"
                   triggerLabel="Write description with AI"
-                  clientFree
                   context={{
                     title: title.trim() || undefined,
                     budget: totalBudgetEstimate || undefined,

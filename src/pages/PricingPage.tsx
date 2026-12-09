@@ -174,7 +174,7 @@ export function PricingPage() {
               </p>
               <ul className="space-y-2">
                 {[
-                  'Unlimited AI assistant messages (free clients keep a fair-use cap)',
+                  'Unlimited AI assistant messages (Basic: 10 per month)',
                   'AI writing for project posts — 100 generations per day (free: 5)',
                   'Advanced hiring analytics — spend trends, proposal funnel, categories, ratings',
                   'Custom project posting included — no 100-coin credit needed',
@@ -188,9 +188,10 @@ export function PricingPage() {
                 ))}
               </ul>
               <p className="mt-3 text-[11px] text-slate-500">
-                Free clients keep the platform, escrow, matching, basic analytics and basic support (2-business-day
-                first-response target). Free AI use has fair-use daily caps; the paid Client Premium plan removes
-                them and adds the advanced tools.
+                Basic gives every account the same thing: the platform, escrow, matching, 10 AI assistant
+                messages a month, 5 AI writings a day, basic analytics and basic support. Pro ({formatCurrency(199)}/month)
+                gives unlimited AI assistant messages, 100 AI writings a day and the advanced tools — for clients
+                and freelancers alike.
               </p>
               <Link
                 to="/client/premium"
@@ -512,13 +513,13 @@ export function PricingPage() {
             <div className="bg-white rounded-xl p-3 border border-slate-200">
               <h3 className="font-bold text-slate-900 mb-1">Do clients pay a subscription?</h3>
               <p className="text-sm text-slate-600">
-                <strong>Clients are not on a free-forever plan.</strong> Posting a project, receiving
-                proposals and escrow are free, and you pay exactly the agreed project amount. The AI
-                tools and the advanced hiring tools are part of the paid{' '}
-                <strong>Client Premium plan ({formatCurrency(199)}/month)</strong>: higher AI limits, advanced
-                hiring analytics, custom project posting included and priority support. It starts with a{' '}
-                <strong>14-day free trial that needs no card</strong>, and you can cancel at any time.
-                A free client account keeps the platform with fair-use daily caps on AI.
+                <strong>Yes, if you want Pro.</strong> Basic is free and is the same for both roles: post
+                projects, receive proposals, use escrow, 10 AI assistant messages a month and 5 AI
+                writings a day. The paid <strong>Pro plan ({formatCurrency(199)}/month)</strong> is also the
+                same for both roles: unlimited AI assistant messages, 100 AI writings a day, advanced
+                analytics, priority support and the PRO badge. For clients it also includes custom
+                project posting. It starts with a <strong>14-day free trial that needs no card</strong>, and
+                you can cancel at any time. Clients are not on a free-forever AI plan.
               </p>
             </div>
           </div>

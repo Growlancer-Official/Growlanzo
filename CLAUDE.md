@@ -1131,3 +1131,26 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   cap to a paying Client Premium account. The plan row advertises unlimited
   assistant messages. The founder must choose: exempt paid clients in the
   function, or change the plan wording.
+
+### (69) 2026-12-09 · Basic and Pro mean the same thing for both roles
+
+- Rule (founder): a client and a freelancer on the same tier get the same
+  thing. Basic = Basic for everyone, Pro = Pro for everyone.
+- `ai-assistant`: removed the client short-circuit that gave clients unlimited
+  free chat and the separate 100/day client cap. Every account now goes through
+  `consume_ai_message()`: Basic 10 messages/month, Pro unlimited.
+- `ai-writer`: the client field branch is gone. Every account gets Basic 5/day
+  and Pro 100/day, and the 429 message offers Pro to both roles.
+  `AIGenerateModal` lost the `clientFree` prop, so clients now see the real
+  usage meter (both client post pages updated).
+- `ai-matching`: matching stays part of Basic, fair-use 100/day, no upsell text.
+- Migration `20271213000000_basic_pro_same_for_both_roles.sql`: rewrites the
+  `free` / `client_free` and `premium_monthly` / `client_premium_monthly`
+  feature rows to the same Basic/Pro set, removes the "free for life" text from
+  the plan data, and asserts both free rows allow 10 messages, both Pro rows
+  share one price/limit/trial shape, and no row promises free-forever AI.
+- Copy: Pricing FAQ + client card, Escrow Policy card, `AGENTS.md` §2 and
+  `GROWLANZO.md` §8 now state one tier logic for both roles.
+- Verified: `typecheck` 0, `lint` 0 errors (1 old warning), `vitest` 1076
+  passed / 1 skipped, `npm run build` green, `npm run docs:map` refreshed.
+  NOT verified: the new limits were not exercised against a live account.

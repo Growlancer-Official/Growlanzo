@@ -125,10 +125,10 @@ export function EscrowPolicyPage() {
           <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Client plan: {formatCurrency(199)}/month</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Client AI is <strong>not free for life</strong>. Posting a project and escrow are free; the AI
-              tools and the advanced hiring tools are part of <strong>Client Premium</strong> at{' '}
-              {formatCurrency(199)}/month, after a <strong>14-day free trial with no card</strong>. Cancel
-              anytime. A free client account keeps the platform with fair-use daily caps on AI.
+              Client AI is <strong>not free for life</strong>. Basic is the same for both roles: 10 AI
+              assistant messages a month and 5 AI writings a day. <strong>Pro</strong> is also the same for both
+              roles, at {formatCurrency(199)}/month after a <strong>14-day free trial with no card</strong>:
+              unlimited AI assistant messages, 100 AI writings a day and priority support. Cancel anytime.
             </p>
           </div>
           <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">

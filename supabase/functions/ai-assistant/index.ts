@@ -43,50 +43,6 @@ const RATE_LIMIT_FREE = 30;
 const RATE_LIMIT_PRIORITY = 120;
 const RATE_WINDOW_MS = 60000;
 
-// Free-client AI — this daily cap is fair-use abuse protection; the paid
-// higher-limit tier is Client Premium ₹199/month
-// only (bots/cost explosion). NEVER an upsell: crossing it shows a friendly
-// "resets tomorrow" message. Freelancers are not capped here (their AI writing
-// is gated separately by ai-writer); this is a per-user-per-day abuse guard.
-const CLIENT_DAILY_ROUTE = 'client-ai-daily';
-const CLIENT_DAILY_LIMIT = 100;
-const CLIENT_DAILY_WINDOW_MS = 86400000;
-
-async function checkDailyLimit(
-  supabaseClient: any,
-  identifier: string,
-  route: string,
-  limit: number,
-  windowMs: number
-): Promise<{ allowed: boolean; resetsInMs: number }> {
-  const now = new Date();
-  const windowStart = new Date(now.getTime() - windowMs);
-
-  try {
-    await supabaseClient.rpc('cleanup_expired_rate_limits');
-  } catch {
-    // Non-critical
-  }
-
-  const { count, error } = await supabaseClient
-    .from('rate_limits')
-    .select('*', { count: 'exact', head: true })
-    .eq('identifier', identifier)
-    .eq('route', route)
-    .gte('window_start', windowStart.toISOString());
-
-  if (error) return { allowed: true, resetsInMs: 0 };
-  if (count !== null && count >= limit) {
-    return { allowed: false, resetsInMs: Math.max(0, windowMs - (Date.now() - windowStart.getTime())) };
-  }
-
-  await supabaseClient
-    .from('rate_limits')
-    .insert({ identifier, route, count: 1, window_start: now.toISOString() });
-
-  return { allowed: true, resetsInMs: 0 };
-}
-
 async function checkRateLimit(
   supabaseClient: any,
   identifier: string,
@@ -126,10 +82,9 @@ async function checkRateLimit(
 const AI_USAGE_FEATURE = 'ai_assistant';
 
 /**
- * Freelancer AI message limit: free users get 10 messages/month,
- * Pro subscribers (₹199/month) get unlimited. Clients are always free.
- * Reads SUM across rows — usage_logs legally holds several rows per
- * (user, month); maybeSingle() would break once a second row exists.
+ * AI message allowance — ONE rule for both roles: Basic gets 10 messages/month,
+ * Pro (₹199/month) gets unlimited. Read SUM across rows — usage_logs legally
+ * holds several rows per (user, month).
  */
 interface AiEntitlement {
   allowed: boolean;
@@ -149,14 +104,8 @@ interface AiEntitlement {
  */
 async function resolveAiEntitlement(
   supabase: ReturnType<typeof createClient>,
-  userId: string,
-  userRole: string
+  userId: string
 ): Promise<AiEntitlement> {
-  // Clients are always free — no quota for them.
-  if (userRole === 'client') {
-    return { allowed: true, isPro: false, isPriority: false, used: 0, limit: 0, unlimited: true };
-  }
-
   const { data, error } = await supabase.rpc('consume_ai_message', { p_user_id: userId });
   if (!error && data) {
     const row = data as Record<string, unknown>;
@@ -284,7 +233,7 @@ You are handling a real support conversation for a ${role}. Behave like an exper
 3. **Tone**: Professional, helpful, and encouraging.
 4. **Line-by-line**: Present information in digestible chunks. Use short paragraphs separated by blank lines.
 5. **Honesty**: If you don't know something, say so. Don't make up information.
-6. **Platform**: GROWLANZO connects freelancers with clients using AI-powered matching. The client pays exactly the agreed project amount; Growlanzo keeps a flat 5% of the freelancer's released payout (the freelancer keeps 95%). Both roles have a paid plan: Premium (₹199/month, optional, 14-day free trial with no card) for freelancers and Client Premium (₹199/month, optional, 14-day free trial with no card) for clients. A free account keeps the platform with fair-use daily limits on AI — AI is never promised as free for life. Never promise a feature, payout, refund or timeline that is not stated here.${supportModeBlock}`;
+6. **Platform**: GROWLANZO connects freelancers with clients using AI-powered matching. The client pays exactly the agreed project amount; Growlanzo keeps a flat 5% of the freelancer's released payout (the freelancer keeps 95%). Both roles follow the same two tiers: Basic (10 AI assistant messages a month, 5 AI writings a day) and Pro (₹199/month, optional, 14-day free trial with no card: unlimited AI assistant messages and 100 AI writings a day). A client and a freelancer on the same tier get the same thing. AI is never promised as free for life. Never promise a feature, payout, refund or timeline that is not stated here.${supportModeBlock}`;
 
   if (role === 'freelancer') {
     const ticketContext = context?.ticket_category
@@ -370,11 +319,11 @@ Deno.serve(async (req: Request) => {
     }
 
     // Authoritative quota (checked AND recorded atomically by the database).
-    const entitlement = await resolveAiEntitlement(supabase, user_id, user_role);
+    const entitlement = await resolveAiEntitlement(supabase, user_id);
     const { isPro, isPriority, used, limit } = entitlement;
     if (!entitlement.allowed) {
       return new Response(JSON.stringify({
-        error: `You've used ${used}/${limit} free AI messages this month. Premium (₹199/month) gives you unlimited AI messages with priority replies.`,
+        error: `You've used ${used}/${limit} free AI messages this month. Pro (₹199/month) gives you unlimited AI messages with priority replies.`,
         code: 'message_limit',
         used,
         limit,
@@ -398,28 +347,6 @@ Deno.serve(async (req: Request) => {
         status: 429,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
-    }
-
-    // Free-client fair-use daily cap. Friendly "resets tomorrow" message;
-    // the paid Client Premium plan is the higher-limit tier (₹199/month).
-    if (user_role === 'client') {
-      const daily = await checkDailyLimit(
-        supabase,
-        identifier,
-        CLIENT_DAILY_ROUTE,
-        CLIENT_DAILY_LIMIT,
-        CLIENT_DAILY_WINDOW_MS
-      );
-      if (!daily.allowed) {
-        const hours = Math.ceil(daily.resetsInMs / 3600000);
-        return new Response(JSON.stringify({
-          error: `Fair usage limit reached — it resets ${hours > 0 ? `in about ${hours} hour${hours > 1 ? 's' : ''}` : 'tomorrow'}. Client Premium raises your AI limit.`,
-          code: 'fair_usage_limit',
-        }), {
-          status: 429,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
-      }
     }
 
     // Usage was already recorded by consume_ai_message() inside the database —

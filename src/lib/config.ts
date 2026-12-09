@@ -35,9 +35,9 @@ export const PLATFORM_CONFIG = {
   // assistant messages, plus a Premium badge. It NEVER gates packaging, visibility,
   // ranking or matching (merit-based, free for everyone) and analytics is NOT a
   // Premium feature — the dashboard is free for every freelancer.
-  // Clients also pay for their plan: Client Premium ₹199/month is the paid AI
-  // and advanced-hiring tier. A free client account keeps the platform with
-  // fair-use AI caps — it is NOT a free-forever AI promise.
+  // One tier logic for both roles: Basic = 10 AI assistant messages/month and
+  // 5 AI writings/day. Pro = ₹199/month for unlimited assistant messages and
+  // 100 writings/day. A client and a freelancer on the same tier get the same.
   subscriptions: {
     free: {
       proposals_per_month: 5,
@@ -70,9 +70,8 @@ export const PLATFORM_CONFIG = {
     ai_matching: { requests: 20, window_ms: 60000 },
     paypal: { requests: 20, window_ms: 60000 },
     withdrawal: { requests: 10, window_ms: 3600000 }, // 10 per hour
-    // Free client tier — fair-use abuse-protection cap (bots/cost guard).
-    // Client Premium is the paid tier for higher AI limits; cross this cap and
-    // the client sees a "resets tomorrow" message.
+    // AI matching is part of Basic for both roles — this is a fair-use abuse
+    // cap (bots/cost guard), not a paid limit.
     client_ai_daily: { requests: 100, window_ms: 86400000 },
   },
   
