@@ -64,7 +64,7 @@ export function LayoutSkeleton({ variant: _variant = 'freelancer' }: { variant?:
             {/* Title */}
             <div className="space-y-2">
               <div className="h-6 w-64 bg-slate-200 rounded-lg animate-pulse" />
-              <div className="h-3 w-96 bg-slate-100 rounded animate-pulse" />
+              <div className="h-3 w-96 max-w-full bg-slate-100 rounded animate-pulse" />
             </div>
 
             {/* Stats grid */}

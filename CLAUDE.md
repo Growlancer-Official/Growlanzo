@@ -1416,3 +1416,5 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   automatic pg_cron polling; until then the function can be triggered manually
   via `?secret=<SUPPORT_INBOUND_SECRET>`. Auth accepts CRON_SECRET, SUPPORT_INBOUND_SECRET,
   or cron_settings.cron_secret.
+
+- 2026-12-10 Element audit overflow fix: LayoutSkeleton title bar `h-3 w-96` could overflow the 375px container (2 flags in client group strict audit). Added `max-w-full` to cap it at the container width while keeping 384px on wider screens. Same guard added to LoadingSkeleton `h-4 w-96`. Build green; browser audit not runnable in this sandbox (no Chrome binary), so verification is deferred to CI.

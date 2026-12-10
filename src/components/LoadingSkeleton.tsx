@@ -96,7 +96,7 @@ function FullPageSkeleton() {
       {/* Header */}
       <div className="space-y-4">
         <Bar className="h-7 w-64" />
-        <Bar className="h-4 w-96" />
+        <Bar className="h-4 w-96 max-w-full" />
       </div>
 
       {/* Stats Grid */}
