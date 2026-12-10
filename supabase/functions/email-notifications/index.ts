@@ -101,6 +101,8 @@ function supportEmailShell(opts: {
   ctaPath: string
   ctaLabel: string
   footnote?: string
+  /** Only promise email replies when inbound intake is actually configured. */
+  replyByEmail: boolean
 }): string {
   const tone = SUPPORT_TONES[opts.tone]
   const ref = escapeHtml(opts.ticketRef || '—')
@@ -152,8 +154,9 @@ function supportEmailShell(opts: {
     </table>
 
     <p style="margin:0 0 6px;color:#475569;font-size:13px;line-height:1.65;">
-      You can reply to this email. The desk adds your message to the same ticket, and only the
-      email address on the ticket is accepted.
+      ${opts.replyByEmail
+        ? 'You can reply to this email. The desk adds your message to the same ticket, and only the email address on the ticket is accepted.'
+        : 'Open the ticket with the button above to add details. Email replies are recorded once email intake is enabled for the support mailbox.'}
     </p>
     <p style="margin:0 0 18px;color:#475569;font-size:13px;line-height:1.65;">
       Never send a password, an OTP or a payment secret. Growlanzo staff never ask for them.
@@ -166,8 +169,9 @@ function supportEmailShell(opts: {
   )
 }
 
-function buildSupportTicketHtml(name: string, ticketRef: string, ticketSubject: string | undefined, ctaPath: string): string {
+function buildSupportTicketHtml(name: string, ticketRef: string, ticketSubject: string | undefined, ctaPath: string, replyByEmail: boolean): string {
   return supportEmailShell({
+    replyByEmail,
     title: 'We received your support request',
     intro: `Hi ${escapeHtml(name || 'there')}, thank you for contacting Growlanzo Support. Your request is now in our queue.`,
     ticketRef,
@@ -191,8 +195,9 @@ function buildSupportTicketHtml(name: string, ticketRef: string, ticketSubject: 
 }
 
 /** Support reply notification — the reply itself stays in the secure ticket. */
-function buildSupportReplyHtml(name: string, ticketRef: string, ticketSubject: string, statusLabel: string, ctaPath: string): string {
+function buildSupportReplyHtml(name: string, ticketRef: string, ticketSubject: string, statusLabel: string, ctaPath: string, replyByEmail: boolean): string {
   return supportEmailShell({
+    replyByEmail,
     title: 'A support agent replied to your ticket',
     intro: `Hi ${escapeHtml(name || 'there')}, your support request has a new reply. The full message is in your ticket.`,
     ticketRef,
@@ -208,7 +213,7 @@ function buildSupportReplyHtml(name: string, ticketRef: string, ticketSubject: s
   })
 }
 
-function buildSupportResolvedHtml(name: string, ticketRef: string, ticketSubject: string, resolutionNote: string | undefined, ctaPath: string): string {
+function buildSupportResolvedHtml(name: string, ticketRef: string, ticketSubject: string, resolutionNote: string | undefined, ctaPath: string, replyByEmail: boolean): string {
   const note = resolutionNote ? escapeHtml(resolutionNote).slice(0, 800) : ''
   return supportEmailShell({
     title: 'Your support ticket is resolved',
@@ -219,6 +224,7 @@ function buildSupportResolvedHtml(name: string, ticketRef: string, ticketSubject
     tone: 'success',
     ctaPath,
     ctaLabel: 'Review the ticket',
+    replyByEmail,
     footnote: 'If the issue is not fully fixed, reopen this ticket. We continue in the same conversation.',
     bodyHtml: `${note ? `<div style="margin:0 0 18px;padding:16px 18px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;"><p style="margin:0 0 4px;color:#166534;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;">Resolution</p><p style="margin:0;color:#166534;font-size:14px;line-height:1.6;">${note}</p></div>` : ''}`,
   })
@@ -876,7 +882,7 @@ Deno.serve(async (req) => {
       case 'support_ticket_ack': {
         const ref = data.ticket_ref || data.ticket_id
         subject = `We received your support request ${ref ? `— ${ref}` : ''} ✅`
-        htmlContent = buildSupportTicketHtml(recipient_name, String(ref ?? ''), data.subject, await supportTicketPath(recipient_email))
+        htmlContent = buildSupportTicketHtml(recipient_name, String(ref ?? ''), data.subject, await supportTicketPath(recipient_email), Boolean(Deno.env.get('SUPPORT_INBOUND_SECRET')))
         break
       }
       case 'support_reply': {
@@ -893,6 +899,7 @@ Deno.serve(async (req) => {
           String(data.subject ?? 'Support request'),
           statusLabels[String(data.status ?? 'in_progress')] ?? 'In progress',
           await supportTicketPath(recipient_email),
+          Boolean(Deno.env.get('SUPPORT_INBOUND_SECRET')),
         )
         break
       }
@@ -905,6 +912,7 @@ Deno.serve(async (req) => {
           String(data.subject ?? 'Support request'),
           data.resolution_note ? String(data.resolution_note) : undefined,
           await supportTicketPath(recipient_email),
+          Boolean(Deno.env.get('SUPPORT_INBOUND_SECRET')),
         )
         break
       }

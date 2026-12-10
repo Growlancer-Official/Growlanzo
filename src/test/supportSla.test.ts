@@ -156,6 +156,11 @@ describe('support email templates', () => {
     expect(fn).toMatch(/support_resolved: 'support'/);
   });
 
+  it('promises email replies only when intake is configured', () => {
+    expect(fn).toContain("Boolean(Deno.env.get('SUPPORT_INBOUND_SECRET'))");
+    expect(fn).toContain('Email replies are recorded once email intake is enabled');
+  });
+
   it('never copies a support reply into email and never asks for secrets', () => {
     expect(fn).toContain('we do not copy support replies into email');
     expect(fn).toContain('Never send a password, an OTP or a payment secret');
