@@ -1370,3 +1370,22 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   A real support email ("Withdrawal Issue – Unable to Withdraw Funds" from a
   registered freelancer) arrived in the Zoho inbox during this test and has no
   ticket yet, because intake is not wired.
+- **First real email handled end to end (2026-12-10):** the founder's test email
+  from a registered freelancer was answered from `support@growlanzo.com` in the
+  same Zoho thread (`mailDeliveryStatus: success`). A ticket
+  `GRW-2612-494850` was created (category payments, acknowledged), with the
+  acknowledgement and first-response clocks set at reply time. Findings in the
+  reply: wallet/pending/escrow all ₹0, no payout method saved, zero withdrawal
+  attempts — so nothing was stuck; the user was asked to add a payout method and
+  to send a contract ID if a payment was expected.
+- **Inbound now handles Zoho's own webhook.** `support-email-inbound` accepts the
+  native Zoho payload (`fromAddress`, `subject`, `summary`/`html`, `messageId`),
+  the shared secret in the `x-support-inbound-secret` header **or** the URL
+  `?secret=` (Zoho has no custom-header field), appends a reply to the ticket
+  named in the subject, and — for a new email with no ticket ID — opens a ticket
+  for the registered sender and sends the branded acknowledgement through the
+  support sender. Unknown senders are ignored, never ticketed. Still fail-closed
+  until `SUPPORT_INBOUND_SECRET` is set; the Zoho outgoing webhook
+  (Settings → Developer Space → Outgoing Webhooks, condition "To contains
+  support@growlanzo.com") must point at
+  `.../functions/v1/support-email-inbound?secret=<same value>`.
