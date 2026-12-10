@@ -1401,3 +1401,18 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   set status to in_progress. Still pending owner: `SUPPORT_INBOUND_SECRET` +
   Zoho outgoing webhook; internal path uses the injected service key and cannot be
   exercised from outside Supabase.
+
+- 2026-12-10 Zoho polling (free-plan alternative): Zoho outgoing webhooks require
+  a paid plan, so `support-email-poll` now polls the Zoho Mail REST API every
+  2 minutes via pg_cron. It exchanges ZOHO_REFRESH_TOKEN for an access token,
+  lists Inbox messages, and processes each new one: registered sender + no ticket
+  ref → new ticket + ack + AI reply; registered sender + ticket ref → reply +
+  AI reply; unknown sender → ignored. Dedup via `support_email_processed` table.
+  ZOHO_ACCOUNT_ID=8090363000000002002 and ZOHO_INBOX_FOLDER_ID=8090363000000002008
+  verified from live Zoho Mail API (accounts + folders endpoints, HTTP 200).
+  All three required scopes (ZohoMail.accounts.READ, ZohoMail.folders.READ,
+  ZohoMail.messages.READ) confirmed working. Pending: user must set
+  `cron_settings.cron_secret` = SUPPORT_INBOUND_SECRET value in the database for
+  automatic pg_cron polling; until then the function can be triggered manually
+  via `?secret=<SUPPORT_INBOUND_SECRET>`. Auth accepts CRON_SECRET, SUPPORT_INBOUND_SECRET,
+  or cron_settings.cron_secret.

@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **831 files** across 12 groups.
+Total tracked structure: **833 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -13,9 +13,9 @@ Total tracked structure: **831 files** across 12 groups.
 | Components | 59 |
 | Context & hooks | 10 |
 | Client libraries & services | 79 |
-| Edge functions | 38 |
+| Edge functions | 39 |
 | Edge shared modules | 15 |
-| Database migrations | 365 |
+| Database migrations | 366 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 99 |
 | Operational scripts | 51 |
@@ -299,7 +299,7 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/withdrawal.ts`
 - `src/lib/workflowService.ts`
 
-## Edge functions (38)
+## Edge functions (39)
 
 One directory per deployed function; `_shared` is imported, never deployed on its own.
 
@@ -339,6 +339,7 @@ One directory per deployed function; `_shared` is imported, never deployed on it
 - `supabase/functions/submit-report/index.ts`
 - `supabase/functions/subscription-billing-cron/index.ts`
 - `supabase/functions/support-email-inbound/index.ts`
+- `supabase/functions/support-email-poll/index.ts`
 - `supabase/functions/twofa-management/index.ts`
 - `supabase/functions/withdrawal/index.ts`
 
@@ -362,7 +363,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (365)
+## Database migrations (366)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -731,6 +732,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271220000001_support_notify_action_url.sql`
 - `supabase/migrations/20271220000002_support_tier_commitment_hours.sql`
 - `supabase/migrations/20271221000000_support_autonomous_ai.sql`
+- `supabase/migrations/20271222000000_support_email_poll.sql`
 
 ## Archived migrations (not applied) (6)
 

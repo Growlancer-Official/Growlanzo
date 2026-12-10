@@ -475,6 +475,12 @@ verify_jwt = false
 [functions.support-email-inbound]
 verify_jwt = false
 
+# Zoho Mail polling (free-plan alternative to outgoing webhooks). Called by
+# pg_cron every 2 minutes with a CRON_SECRET bearer token. No Supabase JWT;
+# the function verifies CRON_SECRET / SUPPORT_INBOUND_SECRET internally.
+[functions.support-email-poll]
+verify_jwt = false
+
 # Admin email console — called from the browser with the admin's JWT; the
 # function re-verifies profiles_private.is_admin server-side.
 [functions.email-admin]
