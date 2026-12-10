@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **827 files** across 12 groups.
+Total tracked structure: **829 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -15,10 +15,10 @@ Total tracked structure: **827 files** across 12 groups.
 | Client libraries & services | 79 |
 | Edge functions | 37 |
 | Edge shared modules | 15 |
-| Database migrations | 362 |
+| Database migrations | 363 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 99 |
-| Operational scripts | 51 |
+| Operational scripts | 52 |
 | CI / deploy workflows | 4 |
 
 ## Pages (101)
@@ -361,7 +361,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (362)
+## Database migrations (363)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -727,6 +727,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271212000001_auto_release_contract_service_role_context.sql`
 - `supabase/migrations/20271213000000_basic_pro_same_for_both_roles.sql`
 - `supabase/migrations/20271220000000_enterprise_support_sla.sql`
+- `supabase/migrations/20271220000001_support_notify_action_url.sql`
 
 ## Archived migrations (not applied) (6)
 
@@ -843,7 +844,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/typographyFonts.test.ts`
 - `src/test/waitlistPage.test.tsx`
 
-## Operational scripts (51)
+## Operational scripts (52)
 
 Build, preflight, security audit and the E2E harnesses. Nothing here is imported by the app.
 
@@ -890,6 +891,7 @@ Build, preflight, security audit and the E2E harnesses. Nothing here is imported
 - `scripts/e2e/scale-150-suite.mjs`
 - `scripts/e2e/scale-200-suite.mjs`
 - `scripts/e2e/surface-audit.mjs`
+- `scripts/e2e/tmp-support-e2e.mjs`
 - `scripts/e2e/with-env.mjs`
 - `scripts/founder-preflight.mjs`
 - `scripts/gen-disposable-blocklist.mjs`
