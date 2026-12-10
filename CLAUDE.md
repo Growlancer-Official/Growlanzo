@@ -1349,3 +1349,8 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Remaining owner actions only: set `SUPPORT_INBOUND_SECRET` and point the Zoho
   / FreeBuff inbound webhook at the function URL; set `VITE_SUPPORT_WHATSAPP`
   if an official number exists.
+- **Support desk polish (2026-12-10):** every admin status change now emails the
+  user (not only acknowledgement / awaiting-user), and the desk header shows
+  average acknowledgement, average resolution and the share resolved within 24
+  hours beside the SLA counts. CI for `4dbbda7` passed end to end, including the
+  element audit at 375/768/1280.
