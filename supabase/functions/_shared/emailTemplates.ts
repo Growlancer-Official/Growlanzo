@@ -360,12 +360,12 @@ export const EMAIL_EVENTS = {
     subject: (d) => `We received your support request${d.ticket_id ? ` #${String(d.ticket_id).slice(0, 8).toUpperCase()}` : ''}`,
     heading: 'Support request received',
     intro: (d) =>
-      `Hi ${firstName(d)}, our team has your request and will respond within 24 hours.`,
+      `Hi ${firstName(d)}, our team has your request and will acknowledge it within 1 hour. The target resolution is 24 hours.`,
     rows: (d) => [
       ['Ticket ID', d.ticket_id ? String(d.ticket_id).slice(0, 8).toUpperCase() : '—'],
       ['Subject', val(d, 'subject', 'Support request')],
     ],
-    cta: () => ({ label: 'View My Tickets', path: '/dashboard/support' }),
+    cta: () => ({ label: 'Open the Help Centre', path: '/help-center' }),
     footnote: () => 'Reply to this email to add more detail to your ticket.',
     tone: 'neutral',
   } as EmailEventDefinition,
@@ -382,7 +382,7 @@ export const EMAIL_EVENTS = {
       ['Ticket ID', d.ticket_id ? String(d.ticket_id).slice(0, 8).toUpperCase() : '—'],
       ['Subject', val(d, 'subject')],
     ],
-    cta: () => ({ label: 'Read the Reply', path: '/dashboard/support' }),
+    cta: () => ({ label: 'Read the Reply', path: '/help-center' }),
     tone: 'neutral',
   } as EmailEventDefinition,
 
@@ -399,7 +399,7 @@ export const EMAIL_EVENTS = {
       ['Ticket ID', d.ticket_id ? String(d.ticket_id).slice(0, 8).toUpperCase() : '—'],
       ['Resolution', val(d, 'resolution', 'Resolved')],
     ],
-    cta: () => ({ label: 'Review Ticket', path: '/dashboard/support' }),
+    cta: () => ({ label: 'Review Ticket', path: '/help-center' }),
     footnote: () => 'If the issue is not fully resolved, reply and we will reopen it.',
     tone: 'success',
   } as EmailEventDefinition,

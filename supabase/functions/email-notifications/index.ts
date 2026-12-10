@@ -58,87 +58,170 @@ function formatCurrency(amount: number): string {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(amount);
 }
 
-function buildSupportTicketHtml(name: string, ticketRef: string, ticketSubject?: string): string {
-  const safeName = escapeHtml(name || 'there')
-  const safeSubject = escapeHtml(ticketSubject || 'Support request')
-  const safeRef = escapeHtml(String(ticketRef || '—'))
+/**
+ * Where the recipient reads their tickets. Resolved server-side from their
+ * role, so the button is never wrong for a client. Falls back to the public
+ * Help Centre when the lookup is unavailable.
+ */
+async function supportTicketPath(email: string): Promise<string> {
+  try {
+    const url = Deno.env.get('SUPABASE_URL')
+    const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+    if (!url || !key || !email) return '/help-center'
+    const admin = createClient(url, key, { auth: { persistSession: false } })
+    const { data: priv } = await admin
+      .from('profiles_private')
+      .select('id')
+      .eq('email', email.trim().toLowerCase())
+      .maybeSingle()
+    if (!priv?.id) return '/help-center'
+    const { data: prof } = await admin.from('profiles').select('role').eq('id', priv.id).maybeSingle()
+    return prof?.role === 'client' ? '/client/support-tickets' : '/dashboard/support-tickets'
+  } catch {
+    return '/help-center'
+  }
+}
+
+const SUPPORT_TONES = {
+  neutral: { bg: '#f1f5f9', border: '#e2e8f0', text: '#334155' },
+  progress: { bg: '#eff6ff', border: '#bfdbfe', text: '#1d4ed8' },
+  success: { bg: '#f0fdf4', border: '#bbf7d0', text: '#166534' },
+} as const
+
+/** One professional, branded layout for every support email. */
+function supportEmailShell(opts: {
+  title: string
+  intro: string
+  ticketRef: string
+  ticketSubject: string
+  badge?: string
+  tone: keyof typeof SUPPORT_TONES
+  bodyHtml?: string
+  sla?: boolean
+  ctaPath: string
+  ctaLabel: string
+  footnote?: string
+}): string {
+  const tone = SUPPORT_TONES[opts.tone]
+  const ref = escapeHtml(opts.ticketRef || '—')
+  const subject = escapeHtml(opts.ticketSubject || 'Support request')
+  const cta = `${APP_URL}${opts.ctaPath}`
   return baseEmailHtml(
-    `Support request received — ${safeRef}`,
+    opts.title,
     `
-    <p style="margin:0 0 16px;color:#334155;">Hi ${safeName},</p>
-    <p style="margin:0 0 16px;color:#334155;">
-      Your request <strong>${safeSubject}</strong> is with the Growlanzo support team.
+    <p style="margin:0 0 6px;color:#64748b;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Growlanzo support desk</p>
+    <p style="margin:0 0 18px;color:#334155;font-size:16px;line-height:1.65;">${opts.intro}</p>
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
+      <tr>
+        <td style="padding:16px 18px;">
+          <p style="margin:0 0 4px;color:#64748b;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;">Ticket ID</p>
+          <p style="margin:0;color:#0f172a;font-size:18px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${ref}</p>
+        </td>
+        <td align="right" style="padding:16px 18px;">
+          <span style="display:inline-block;background:${tone.bg};border:1px solid ${tone.border};color:${tone.text};font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;">${escapeHtml(opts.badge || 'Received')}</span>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="padding:0 18px 16px;">
+          <p style="margin:0;color:#475569;font-size:13px;">Subject: <strong style="color:#0f172a;">${subject}</strong></p>
+        </td>
+      </tr>
+    </table>
+
+    ${opts.sla ? `
+    <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 18px;">
+      <tr>
+        <td width="50%" style="padding:14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px 0 0 12px;">
+          <p style="margin:0 0 2px;color:#166534;font-size:20px;font-weight:800;">1 hour</p>
+          <p style="margin:0;color:#166534;font-size:12px;">Acknowledgement</p>
+        </td>
+        <td width="50%" style="padding:14px;background:#f0fdf4;border:1px solid #bbf7d0;border-left:0;border-radius:0 12px 12px 0;">
+          <p style="margin:0 0 2px;color:#166534;font-size:20px;font-weight:800;">24 hours</p>
+          <p style="margin:0;color:#166534;font-size:12px;">Target resolution</p>
+        </td>
+      </tr>
+    </table>` : ''}
+
+    ${opts.bodyHtml || ''}
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px;">
+      <tr><td align="center">
+        <a href="${escapeHtml(cta)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#14861f;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:14px 28px;border-radius:12px;">${escapeHtml(opts.ctaLabel)}</a>
+      </td></tr>
+    </table>
+
+    <p style="margin:0 0 6px;color:#475569;font-size:13px;line-height:1.65;">
+      You can reply to this email. The desk adds your message to the same ticket, and only the
+      email address on the ticket is accepted.
     </p>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:0 0 16px;">
-      <p style="margin:0 0 4px;color:#475569;font-size:13px;">Ticket ID</p>
-      <p style="margin:0;font-weight:700;color:#0f172a;font-size:15px;">${safeRef}</p>
-    </div>
-    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin:0 0 16px;">
-      <p style="margin:0 0 6px;color:#166534;font-weight:700;font-size:14px;">Our support commitment</p>
-      <p style="margin:0 0 4px;color:#166534;font-size:13px;"> Acknowledgement within <strong>1 hour</strong></p>
-      <p style="margin:0;color:#166534;font-size:13px;"> Target resolution within <strong>24 hours</strong></p>
-    </div>
-    <p style="margin:0 0 16px;color:#334155;">
-      Track the ticket and reply in your dashboard. You can also reply to this email; the support
-      desk handles it under the same ticket ID and records the outcome in your ticket.
+    <p style="margin:0 0 18px;color:#475569;font-size:13px;line-height:1.65;">
+      Never send a password, an OTP or a payment secret. Growlanzo staff never ask for them.
     </p>
-    <p style="margin:0 0 16px;color:#334155;">
-      If a complex issue needs more time, we will tell you why and give a revised time. We never mark
-      a request resolved without your confirmation or a verified fix.
+    ${opts.footnote ? `<p style="margin:0 0 14px;color:#475569;font-size:13px;line-height:1.65;">${opts.footnote}</p>` : ''}
+    <p style="margin:0;color:#64748b;font-size:13px;">— Growlanzo Support Team<br />
+      <a href="mailto:support@growlanzo.com" style="color:#14861f;text-decoration:none;">support@growlanzo.com</a>
     </p>
-    <p style="margin:0;color:#64748b;font-size:13px;">— Growlanzo Support Team</p>
     `
   )
 }
 
-/** Support reply notification — no message body is copied, only a safe preview. */
-function buildSupportReplyHtml(name: string, ticketRef: string, ticketSubject: string, statusLabel: string): string {
-  const safeName = escapeHtml(name || 'there')
-  const safeSubject = escapeHtml(ticketSubject || 'Support request')
-  const safeRef = escapeHtml(String(ticketRef || '—'))
-  const safeStatus = escapeHtml(statusLabel || 'In progress')
-  return baseEmailHtml(
-    `New reply on ${safeRef}`,
-    `
-    <p style="margin:0 0 16px;color:#334155;">Hi ${safeName},</p>
-    <p style="margin:0 0 16px;color:#334155;">
-      There is a new reply on your support request <strong>${safeSubject}</strong>.
-    </p>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:0 0 16px;">
-      <p style="margin:0 0 4px;color:#475569;font-size:13px;">Ticket ID</p>
-      <p style="margin:0 0 10px;font-weight:700;color:#0f172a;font-size:15px;">${safeRef}</p>
-      <p style="margin:0 0 4px;color:#475569;font-size:13px;">Status</p>
-      <p style="margin:0;font-weight:700;color:#0f172a;font-size:15px;">${safeStatus}</p>
-    </div>
-    <p style="margin:0 0 16px;color:#334155;">Open your dashboard to read the full reply and answer there.</p>
-    <p style="margin:0;color:#64748b;font-size:13px;">— Growlanzo Support Team</p>
-    `
-  )
+function buildSupportTicketHtml(name: string, ticketRef: string, ticketSubject: string | undefined, ctaPath: string): string {
+  return supportEmailShell({
+    title: 'We received your support request',
+    intro: `Hi ${escapeHtml(name || 'there')}, thank you for contacting Growlanzo Support. Your request is now in our queue.`,
+    ticketRef,
+    ticketSubject: ticketSubject || 'Support request',
+    badge: 'Received',
+    tone: 'neutral',
+    sla: true,
+    ctaPath,
+    ctaLabel: 'Open my ticket',
+    bodyHtml: `
+    <p style="margin:0 0 10px;color:#0f172a;font-size:14px;font-weight:700;">What happens next</p>
+    <ol style="margin:0 0 18px;padding-left:20px;color:#475569;font-size:13px;line-height:1.75;">
+      <li>A support agent reviews your request and replies within 1 hour.</li>
+      <li>You can add details here or in your ticket. Use ticket ID <strong>${escapeHtml(ticketRef || '—')}</strong> in every message.</li>
+      <li>If the issue is complex, we tell you why and give a new time. The target is 24 hours.</li>
+    </ol>
+    <p style="margin:0 0 18px;color:#475569;font-size:13px;line-height:1.65;">
+      We never mark a request resolved without your confirmation or a verified fix.
+    </p>`,
+  })
 }
 
-function buildSupportResolvedHtml(name: string, ticketRef: string, ticketSubject: string, resolutionNote?: string): string {
-  const safeName = escapeHtml(name || 'there')
-  const safeSubject = escapeHtml(ticketSubject || 'Support request')
-  const safeRef = escapeHtml(String(ticketRef || '—'))
-  const safeNote = resolutionNote ? escapeHtml(resolutionNote).slice(0, 800) : ''
-  return baseEmailHtml(
-    `Ticket resolved — ${safeRef}`,
-    `
-    <p style="margin:0 0 16px;color:#334155;">Hi ${safeName},</p>
-    <p style="margin:0 0 16px;color:#334155;">
-      Your request <strong>${safeSubject}</strong> was marked resolved.
-    </p>
-    ${safeNote ? `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:0 0 16px;"><p style="margin:0;color:#334155;font-size:14px;">${safeNote}</p></div>` : ''}
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:0 0 16px;">
-      <p style="margin:0 0 4px;color:#475569;font-size:13px;">Ticket ID</p>
-      <p style="margin:0;font-weight:700;color:#0f172a;font-size:15px;">${safeRef}</p>
-    </div>
-    <p style="margin:0 0 16px;color:#334155;">
-      If the issue is not fixed, reopen the ticket in your dashboard and we continue in the same conversation.
-    </p>
-    <p style="margin:0;color:#64748b;font-size:13px;">— Growlanzo Support Team</p>
-    `
-  )
+/** Support reply notification — the reply itself stays in the secure ticket. */
+function buildSupportReplyHtml(name: string, ticketRef: string, ticketSubject: string, statusLabel: string, ctaPath: string): string {
+  return supportEmailShell({
+    title: 'A support agent replied to your ticket',
+    intro: `Hi ${escapeHtml(name || 'there')}, your support request has a new reply. The full message is in your ticket.`,
+    ticketRef,
+    ticketSubject,
+    badge: statusLabel || 'In progress',
+    tone: 'progress',
+    ctaPath,
+    ctaLabel: 'Read the reply in my ticket',
+    bodyHtml: `
+    <p style="margin:0 0 18px;color:#475569;font-size:13px;line-height:1.65;">
+      For your security, we do not copy support replies into email. Open the ticket with the button below to read the answer and continue the conversation.
+    </p>`,
+  })
+}
+
+function buildSupportResolvedHtml(name: string, ticketRef: string, ticketSubject: string, resolutionNote: string | undefined, ctaPath: string): string {
+  const note = resolutionNote ? escapeHtml(resolutionNote).slice(0, 800) : ''
+  return supportEmailShell({
+    title: 'Your support ticket is resolved',
+    intro: `Hi ${escapeHtml(name || 'there')}, we marked your request resolved.`,
+    ticketRef,
+    ticketSubject,
+    badge: 'Resolved',
+    tone: 'success',
+    ctaPath,
+    ctaLabel: 'Review the ticket',
+    footnote: 'If the issue is not fully fixed, reopen this ticket. We continue in the same conversation.',
+    bodyHtml: `${note ? `<div style="margin:0 0 18px;padding:16px 18px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;"><p style="margin:0 0 4px;color:#166534;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;">Resolution</p><p style="margin:0;color:#166534;font-size:14px;line-height:1.6;">${note}</p></div>` : ''}`,
+  })
 }
 
 
@@ -790,7 +873,7 @@ Deno.serve(async (req) => {
       case 'support_ticket_ack': {
         const ref = data.ticket_ref || data.ticket_id
         subject = `We received your support request ${ref ? `— ${ref}` : ''} ✅`
-        htmlContent = buildSupportTicketHtml(recipient_name, String(ref ?? ''), data.subject)
+        htmlContent = buildSupportTicketHtml(recipient_name, String(ref ?? ''), data.subject, await supportTicketPath(recipient_email))
         break
       }
       case 'support_reply': {
@@ -806,6 +889,7 @@ Deno.serve(async (req) => {
           String(ref ?? ''),
           String(data.subject ?? 'Support request'),
           statusLabels[String(data.status ?? 'in_progress')] ?? 'In progress',
+          await supportTicketPath(recipient_email),
         )
         break
       }
@@ -817,6 +901,7 @@ Deno.serve(async (req) => {
           String(ref ?? ''),
           String(data.subject ?? 'Support request'),
           data.resolution_note ? String(data.resolution_note) : undefined,
+          await supportTicketPath(recipient_email),
         )
         break
       }

@@ -129,6 +129,33 @@ describe('support email intake', () => {
   });
 });
 
+describe('support email templates', () => {
+  const fn = readFileSync(resolve(__dirname, '../../supabase/functions/email-notifications/index.ts'), 'utf8');
+
+  it('uses one branded support layout for every support email', () => {
+    expect(fn).toContain('function supportEmailShell(');
+    expect(fn).toContain('Growlanzo support desk');
+    expect(fn.match(/supportEmailShell\(\{/g)?.length).toBe(3);
+  });
+
+  it('states the 1-hour / 24-hour promise in the acknowledgement', () => {
+    expect(fn).toContain('1 hour');
+    expect(fn).toContain('24 hours');
+    expect(fn).toContain('never mark a request resolved without your confirmation or a verified fix');
+  });
+
+  it('links the button to the reader\'s own ticket list', () => {
+    expect(fn).toContain('async function supportTicketPath(');
+    expect(fn).toContain("'/client/support-tickets'");
+    expect(fn).toContain("'/dashboard/support-tickets'");
+  });
+
+  it('never copies a support reply into email and never asks for secrets', () => {
+    expect(fn).toContain('we do not copy support replies into email');
+    expect(fn).toContain('Never send a password, an OTP or a payment secret');
+  });
+});
+
 describe('published support copy', () => {
   const files = ['src/pages/TermsPage.tsx', 'src/pages/PricingPage.tsx', 'src/pages/ProSubscriptionPage.tsx'];
   for (const file of files) {
