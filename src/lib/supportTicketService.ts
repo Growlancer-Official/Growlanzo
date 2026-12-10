@@ -141,7 +141,6 @@ const ticketService = {
         category: params.category || 'general',
         priority: params.priority || 'normal',
         related_contract_id: params.relatedContractId || null,
-        contact_email: email || null,
       })
       .select()
       .single();
