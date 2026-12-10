@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **829 files** across 12 groups.
+Total tracked structure: **828 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -18,7 +18,7 @@ Total tracked structure: **829 files** across 12 groups.
 | Database migrations | 363 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 99 |
-| Operational scripts | 52 |
+| Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
 ## Pages (101)
@@ -844,7 +844,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/typographyFonts.test.ts`
 - `src/test/waitlistPage.test.tsx`
 
-## Operational scripts (52)
+## Operational scripts (51)
 
 Build, preflight, security audit and the E2E harnesses. Nothing here is imported by the app.
 
@@ -891,7 +891,6 @@ Build, preflight, security audit and the E2E harnesses. Nothing here is imported
 - `scripts/e2e/scale-150-suite.mjs`
 - `scripts/e2e/scale-200-suite.mjs`
 - `scripts/e2e/surface-audit.mjs`
-- `scripts/e2e/tmp-support-e2e.mjs`
 - `scripts/e2e/with-env.mjs`
 - `scripts/founder-preflight.mjs`
 - `scripts/gen-disposable-blocklist.mjs`

@@ -1302,3 +1302,29 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   live database and the Zoho/FreeBuff inbox wiring (needs the founder's Zoho
   connection); pricing/terms copy still states 2 business days / 12 business
   hours and awaits a founder decision because it is legal/pricing copy.
+- **Live E2E for the support centre (2026-12-10):** 30 of 31 REST checks passed
+  against production with throwaway users, then all test data was deleted.
+  Proven live: ticket create returns `GRW-2612-…` with the 1-hour and 24-hour
+  clocks exactly; owner cannot raise priority or assign; a second user sees
+  zero rows of the ticket, messages or attachments; the admin RPC refuses a
+  normal user (403); support reply stamps acknowledgement and first response;
+  internal notes are invisible to the owner; in-app notifications and the
+  audit trail are written; a private attachment uploads, signs and is refused
+  to another user; backdating the acknowledgement and running
+  `support_sla_scan()` escalates the ticket with a written reason and a breach
+  event; owner confirmation resolves with `user_confirmed = true`. The one
+  "failure" was the test's own wrong expectation: a user message on an `open`
+  ticket leaves it `open` (correct — support has not replied yet).
+- **Live-found bug, fixed and redeployed:** `notifications` has no `link`
+  column on production (it is `action_url`), so the new AFTER INSERT trigger
+  raised 42703 and ticket creation failed. Migration `20271220000001` corrects
+  both notify helpers. Acknowledgements now send: the retry returned
+  `email_sent: true`; the first attempt hit a transient Brevo `503 upstream
+  overflow` (delivery had worked for proposal emails the day before).
+- Deploy: Backend Deploy for `4848bac` succeeded (drift check, db push,
+  functions, pentest and whole-surface audit). `/help-center` was opened in a
+  real browser: the commitment, all eight categories, support@/security@ and
+  the footer links render. NOT verified: the signed-in ticket and admin pages
+  in a browser (public login is OAuth-only and no real provider account is
+  available here), and mobile widths (CI's element audit was skipped after the
+  unit-test job failed; the same suite passes locally, 1091/1 skipped).
