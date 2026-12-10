@@ -1354,3 +1354,19 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   average acknowledgement, average resolution and the share resolved within 24
   hours beside the SLA counts. CI for `4dbbda7` passed end to end, including the
   element audit at 375/768/1280.
+- **Support email sender fix + live delivery (2026-12-10):** the sender map was
+  missing the three support events, so acknowledgement/reply/resolution mail
+  went out as `info@growlanzo.com`. They now use the `support` sender. Verified
+  with a real ticket and a real recipient in the connected Zoho mailbox:
+  `support@growlanzo.com` → `hello@growlanzo.com`, all three messages arrived in
+  the Inbox with the branded layout, ticket ID, 1h/24h strip, status badge and
+  button. The test user, ticket and email logs were deleted afterwards; the one
+  real ticket `GRW-2610-51A79B` remains. Delivery can take a few minutes, and
+  `email_logs.delivered_at` stays null until the Brevo webhook is configured.
+- **Inbound email is still fail-closed:** the live endpoint answers 503 because
+  `SUPPORT_INBOUND_SECRET` is not set on the Supabase project. Zoho Mail has no
+  native "post to webhook" rule, so the owner must connect an inbound webhook
+  (Zoho automation/Zapier/Make or a small mail poller) and set the shared secret.
+  A real support email ("Withdrawal Issue – Unable to Withdraw Funds" from a
+  registered freelancer) arrived in the Zoho inbox during this test and has no
+  ticket yet, because intake is not wired.
