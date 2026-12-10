@@ -173,7 +173,7 @@ Deno.serve(async (req: Request) => {
       const { data: { user: authUser }, error: userError } = await supabase.auth.getUser();
       if (userError || !authUser) {
         console.error('AI Ticket: Auth failed', userError?.message || 'No user');
-        return new Response(JSON.stringify({ error: 'Unauthorized', debug: { hasServiceKey: !!serviceRoleEnv, bearerLen: bearer.length, serviceLen: serviceRoleEnv.length, equal: bearer === serviceRoleEnv } }), {
+        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
           status: 401,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
