@@ -69,6 +69,9 @@ export default function SupportTicketsPage() {
   const [threadSending, setThreadSending] = useState(false);
   const [threadError, setThreadError] = useState('');
   const [confirmResolveId, setConfirmResolveId] = useState<string | null>(null);
+  const [rating, setRating] = useState(0);
+  const [review, setReview] = useState('');
+  const [ratingSent, setRatingSent] = useState(false);
 
   // Create form state
   const [subject, setSubject] = useState('');
@@ -197,6 +200,9 @@ export default function SupportTicketsPage() {
     setReplyFiles([]);
     setThreadError('');
     setConfirmResolveId(null);
+    setRating(0);
+    setReview('');
+    setRatingSent(false);
     if (next) void loadThread(next);
   }
 
@@ -257,6 +263,13 @@ export default function SupportTicketsPage() {
     setConfirmResolveId(null);
     await loadTickets();
     await loadThread(ticket.id);
+  }
+
+  async function handleRate(ticket: SupportTicket) {
+    if (!user?.id || rating === 0) return;
+    const result = await ticketService.addSatisfaction(ticket.id, user.id, rating, review);
+    if (!result.success) { setThreadError(result.error || 'Could not save your rating.'); return; }
+    setRatingSent(true);
   }
 
   async function handleReopen(ticket: SupportTicket) {
@@ -623,6 +636,25 @@ export default function SupportTicketsPage() {
                           Never send passwords, OTPs or card numbers.
                         </p>
                       </form>
+                    )}
+
+                    {(ticket.status === 'resolved' || ticket.status === 'closed') && (
+                      <div className="rounded-xl border border-slate-200 bg-white p-3">
+                        {ratingSent ? (
+                          <p className="text-xs font-semibold text-emerald-700">Thanks for your feedback. It helps improve Growlanzo AI Support.</p>
+                        ) : (
+                          <>
+                            <p className="text-xs font-semibold text-slate-600">Rate this support experience (1-5)</p>
+                            <div className="mt-2 flex gap-1">
+                              {[1, 2, 3, 4, 5].map((n) => (
+                                <button key={n} type="button" onClick={() => setRating(n)} className={`h-8 w-8 rounded-lg text-sm font-semibold ${rating >= n ? 'bg-amber-400 text-white' : 'bg-slate-100 text-slate-600'}`}>{n}</button>
+                              ))}
+                            </div>
+                            <textarea value={review} onChange={(e) => setReview(e.target.value)} placeholder="Optional: what went well or what could improve?" className="mt-2 w-full rounded-lg border border-slate-200 p-2 text-xs" rows={2} />
+                            <button type="button" onClick={() => void handleRate(ticket)} disabled={rating === 0} className="mt-2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">Submit rating</button>
+                          </>
+                        )}
+                      </div>
                     )}
 
                     {events.length > 0 && (

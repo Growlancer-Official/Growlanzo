@@ -358,6 +358,14 @@ const ticketService = {
     return { success: true };
   },
 
+  async addSatisfaction(ticketId: string, userId: string, rating: number, review?: string): Promise<{ success: boolean; error?: string }> {
+    const { error } = await supabase
+      .from('support_satisfaction' as any)
+      .upsert({ ticket_id: ticketId, user_id: userId, rating, review: review?.trim() || null }, { onConflict: 'ticket_id,user_id' });
+    if (error) return { success: false, error: error.message };
+    return { success: true };
+  },
+
   async closeTicket(ticketId: string, userId: string): Promise<{ success: boolean; error?: string }> {
     const { error } = await supabase
       .from('support_tickets' as any)
