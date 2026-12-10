@@ -357,12 +357,12 @@ export const EMAIL_EVENTS = {
     id: 'support-ticket-ack',
     label: 'Support ticket acknowledgement',
     essential: true,
-    subject: (d) => `We received your support request${d.ticket_id ? ` #${String(d.ticket_id).slice(0, 8).toUpperCase()}` : ''}`,
+    subject: (d) => `We received your support request${d.ticket_id ? ` — ${String(d.ticket_id).toUpperCase()}` : ''}`,
     heading: 'Support request received',
     intro: (d) =>
       `Hi ${firstName(d)}, our team has your request and will acknowledge it within 1 hour. The target resolution is 24 hours.`,
     rows: (d) => [
-      ['Ticket ID', d.ticket_id ? String(d.ticket_id).slice(0, 8).toUpperCase() : '—'],
+      ['Ticket ID', d.ticket_id ? String(d.ticket_id).toUpperCase() : '—'],
       ['Subject', val(d, 'subject', 'Support request')],
     ],
     cta: () => ({ label: 'Open the Help Centre', path: '/help-center' }),
@@ -375,11 +375,11 @@ export const EMAIL_EVENTS = {
     id: 'support-reply',
     label: 'Support response',
     essential: true,
-    subject: (d) => `New reply on your ticket${d.ticket_id ? ` #${String(d.ticket_id).slice(0, 8).toUpperCase()}` : ''}`,
+    subject: (d) => `New reply on your ticket${d.ticket_id ? ` — ${String(d.ticket_id).toUpperCase()}` : ''}`,
     heading: 'You have a reply from support',
     intro: (d) => `Hi ${firstName(d)}, our support team has responded to your ticket.`,
     rows: (d) => [
-      ['Ticket ID', d.ticket_id ? String(d.ticket_id).slice(0, 8).toUpperCase() : '—'],
+      ['Ticket ID', d.ticket_id ? String(d.ticket_id).toUpperCase() : '—'],
       ['Subject', val(d, 'subject')],
     ],
     cta: () => ({ label: 'Read the Reply', path: '/help-center' }),
@@ -391,12 +391,12 @@ export const EMAIL_EVENTS = {
     id: 'support-resolved',
     label: 'Ticket resolved',
     essential: true,
-    subject: (d) => `Your support ticket${d.ticket_id ? ` #${String(d.ticket_id).slice(0, 8).toUpperCase()}` : ''} was resolved`,
+    subject: (d) => `Your support ticket${d.ticket_id ? ` — ${String(d.ticket_id).toUpperCase()}` : ''} was resolved`,
     heading: 'Ticket resolved',
     intro: (d) =>
       `Hi ${firstName(d)}, we have marked your support request as resolved.`,
     rows: (d) => [
-      ['Ticket ID', d.ticket_id ? String(d.ticket_id).slice(0, 8).toUpperCase() : '—'],
+      ['Ticket ID', d.ticket_id ? String(d.ticket_id).toUpperCase() : '—'],
       ['Resolution', val(d, 'resolution', 'Resolved')],
     ],
     cta: () => ({ label: 'Review Ticket', path: '/help-center' }),

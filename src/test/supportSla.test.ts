@@ -127,6 +127,18 @@ describe('support email intake', () => {
   it('is deployed without a Supabase JWT but with its own secret check', () => {
     expect(config).toMatch(/\[functions\.support-email-inbound\]\s*verify_jwt = false/);
   });
+
+  it('accepts the Zoho Mail webhook payload and the URL secret', () => {
+    expect(fn).toContain('body.fromAddress');
+    expect(fn).toContain('body.messageId');
+    expect(fn).toContain("searchParams.get('secret')");
+  });
+
+  it('opens a ticket and sends the acknowledgement for a new email', () => {
+    expect(fn).toContain('created_ticket: true');
+    expect(fn).toContain("event: 'support_ticket_ack'");
+    expect(fn).toContain("ignored: 'unknown_sender'");
+  });
 });
 
 describe('support email templates', () => {

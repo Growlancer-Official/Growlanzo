@@ -6,8 +6,15 @@
 // never become an open write path.
 //
 // Request (POST, JSON):
-//   { ticket_ref: "GRW-2612-ABC123", from_email: "user@example.com",
-//     message: "plain text", message_id?: "<zoho-message-id>" }
+//   Simple: { ticket_ref: "GRW-2612-ABC123", from_email: "user@example.com",
+//             message: "plain text", message_id?: "<zoho-message-id>" }
+//   Zoho Mail outgoing webhook: the native payload (fromAddress, subject,
+//   summary/html, messageId) is accepted as-is. A new email with no ticket ID
+//   opens a ticket for the registered sender and emails the acknowledgement.
+//
+// Auth: x-support-inbound-secret header, or ?secret= in the webhook URL for
+// services that cannot send custom headers (Zoho does not expose a header
+// field). Both answers are identical in shape, so neither leaks a hint.
 //
 // Security:
 //   • shared secret header x-support-inbound-secret (constant-time compare)
@@ -18,8 +25,10 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { getCorsHeaders } from '../_shared/cors.ts'
+import { sendTransactionalEmail } from '../_shared/emailService.ts'
 
 const MAX_MESSAGE = 8000
+const TICKET_REF_RE = /GRW-\d{4}-[0-9A-F]{6}/i
 
 const json = (body: unknown, status: number, corsHeaders: Record<string, string>) =>
   new Response(JSON.stringify(body), {
@@ -45,7 +54,10 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'Support email intake is not configured' }, 503, corsHeaders)
   }
 
-  const supplied = (req.headers.get('x-support-inbound-secret') ?? '').trim()
+  // Zoho's outgoing webhook has no custom-header field, so the same secret is
+  // also accepted in the URL. Compare in constant time either way.
+  const urlSecret = new URL(req.url).searchParams.get('secret') ?? ''
+  const supplied = ((req.headers.get('x-support-inbound-secret') ?? '') || urlSecret).trim()
   if (!supplied || !safeEqual(supplied, expected)) {
     return json({ error: 'Unauthorized' }, 401, corsHeaders)
   }
@@ -56,29 +68,132 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'Support intake is temporarily unavailable' }, 503, corsHeaders)
   }
 
-  let body: { ticket_ref?: unknown; from_email?: unknown; message?: unknown; message_id?: unknown }
+  let payload: Record<string, unknown>
   try {
-    body = await req.json()
+    payload = (await req.json()) as Record<string, unknown>
   } catch {
     return json({ error: 'Invalid JSON body' }, 400, corsHeaders)
   }
+  // Some webhook services wrap the email in a `data` object.
+  const body = (payload.data && typeof payload.data === 'object'
+    ? payload.data
+    : payload) as Record<string, unknown>
 
-  const ticketRef = String(body.ticket_ref ?? '').trim().toUpperCase()
-  const fromEmail = String(body.from_email ?? '').trim().toLowerCase()
-  const message = String(body.message ?? '').trim()
-  const messageId = String(body.message_id ?? '').trim().slice(0, 200)
+  const pickEmail = (value: unknown): string => {
+    const match = String(value ?? '').match(/[^@\s<>"']+@[^@\s<>"']+\.[^@\s<>"']+/)
+    return (match?.[0] ?? '').trim().toLowerCase()
+  }
+  const stripHtml = (value: unknown): string => String(value ?? '')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|tr|li|h[1-6])>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0?39;/gi, "'")
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+
+  const subject = String(body.subject ?? '').trim().slice(0, 200)
+  const fromEmail = pickEmail(body.from_email ?? body.fromAddress ?? body.from_address ?? body.from)
+  const message = String(
+    body.message ?? body.summary ?? body.text ?? body.body ?? stripHtml(body.html),
+  ).trim().slice(0, MAX_MESSAGE)
+  const messageId = String(body.message_id ?? body.messageId ?? body.messageID ?? '').trim().slice(0, 200)
+  const ticketRef = (
+    String(body.ticket_ref ?? '').trim().match(TICKET_REF_RE)?.[0] ??
+    subject.match(TICKET_REF_RE)?.[0] ??
+    message.match(TICKET_REF_RE)?.[0] ??
+    ''
+  ).toUpperCase()
+
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fromEmail)) {
+    return json({ error: 'A valid from_email is required' }, 400, corsHeaders)
+  }
+  if (!message) {
+    return json({ error: 'A non-empty message is required' }, 400, corsHeaders)
+  }
+
+  const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
+
+  // ── New email (no ticket ID): open a ticket for the registered sender ────
+  if (!ticketRef) {
+    const { data: senderPriv } = await db
+      .from('profiles_private')
+      .select('id')
+      .eq('email', fromEmail)
+      .maybeSingle()
+    if (!senderPriv?.id) {
+      // Not a registered user: never create a ticket for an unknown sender.
+      return json({ success: true, ignored: 'unknown_sender' }, 200, corsHeaders)
+    }
+
+    const { data: senderProfile } = await db
+      .from('profiles')
+      .select('role,name')
+      .eq('id', senderPriv.id)
+      .maybeSingle()
+    const role = senderProfile?.role === 'client' ? 'client' : 'freelancer'
+    const inferredCategory = /withdraw|payment|payout|wallet|refund|invoice|escrow/i.test(`${subject} ${message}`)
+      ? 'payments'
+      : 'general'
+
+    const { data: created, error: createError } = await db
+      .from('support_tickets')
+      .insert({
+        user_id: senderPriv.id,
+        user_role: role,
+        subject: subject || 'Support request by email',
+        description: message,
+        category: inferredCategory,
+        priority: 'normal',
+        contact_email: fromEmail,
+      })
+      .select('id,ticket_ref,user_id,subject')
+      .single()
+
+    if (createError || !created) {
+      console.error('[support-email-inbound] ticket create failed:', createError?.message)
+      return json({ error: 'Could not create the ticket' }, 500, corsHeaders)
+    }
+
+    await db.from('support_ticket_events').insert({
+      ticket_id: created.id,
+      actor_id: created.user_id,
+      actor_role: 'user',
+      action: 'email_received',
+      detail: { message_id: messageId || null, from_email: fromEmail, channel: 'email', created_ticket: true },
+    })
+
+    const ack = await sendTransactionalEmail({
+      event: 'support_ticket_ack',
+      to: fromEmail,
+      recipientName: senderProfile?.name ?? fromEmail,
+      recipientUserId: senderPriv.id,
+      data: {
+        name: senderProfile?.name ?? fromEmail,
+        ticket_id: created.ticket_ref,
+        subject: created.subject,
+      },
+      metadata: { reference: created.ticket_ref, source: 'email_inbound' },
+    })
+
+    return json({
+      success: true,
+      created: true,
+      ticket_ref: created.ticket_ref,
+      acknowledgement_sent: ack.ok,
+    }, 200, corsHeaders)
+  }
 
   if (!/^GRW-\d{4}-[0-9A-F]{6}$/.test(ticketRef)) {
     return json({ error: 'A valid ticket_ref is required' }, 400, corsHeaders)
   }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fromEmail)) {
-    return json({ error: 'A valid from_email is required' }, 400, corsHeaders)
-  }
-  if (!message || message.length > MAX_MESSAGE) {
-    return json({ error: `message must be 1-${MAX_MESSAGE} characters` }, 400, corsHeaders)
-  }
-
-  const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
 
   const { data: ticket, error: ticketError } = await db
     .from('support_tickets')
