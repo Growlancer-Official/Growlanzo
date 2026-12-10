@@ -79,8 +79,8 @@ function buildSupportTicketHtml(name: string, ticketRef: string, ticketSubject?:
       <p style="margin:0;color:#166534;font-size:13px;"> Target resolution within <strong>24 hours</strong></p>
     </div>
     <p style="margin:0 0 16px;color:#334155;">
-      Track the ticket and reply in your dashboard. You can also reply to this email — your message
-      joins the same ticket when our support desk receives it.
+      Track the ticket and reply in your dashboard. You can also reply to this email; the support
+      desk handles it under the same ticket ID and records the outcome in your ticket.
     </p>
     <p style="margin:0 0 16px;color:#334155;">
       If a complex issue needs more time, we will tell you why and give a revised time. We never mark
