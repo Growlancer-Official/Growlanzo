@@ -1389,3 +1389,15 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   (Settings → Developer Space → Outgoing Webhooks, condition "To contains
   support@growlanzo.com") must point at
   `.../functions/v1/support-email-inbound?secret=<same value>`.
+
+- 2026-12-10 auto-AI first line: new website tickets invoke `ai-ticket-responder`
+  immediately after creation; inbound email calls the same responder with the
+  injected service-role key after a new email or a reply. The responder now
+  resolves the recipient address from the profile for internal calls and sends
+  the reply email through `sendTransactionalEmail` (audited support sender).
+  First-reply copy names "Growlanzo AI Support" instead of "a support agent".
+  Verified: tsc 0, lint 0, 77/77 support/AI tests green, build green, backend
+  deploy success for b8fa14d, live user-JWT AI reply test returned success and
+  set status to in_progress. Still pending owner: `SUPPORT_INBOUND_SECRET` +
+  Zoho outgoing webhook; internal path uses the injected service key and cannot be
+  exercised from outside Supabase.
