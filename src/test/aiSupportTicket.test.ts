@@ -141,8 +141,11 @@ describe('SupportTicketsPage conversation flow', () => {
   const service = read(SERVICE);
 
   it('saves the user message before asking the AI', () => {
-    const save = page.indexOf('await ticketService.addMessage(');
-    const ask = page.indexOf('await ticketService.askAI(');
+    // The reply handler (not the create handler, which also answers now).
+    const replyStart = page.indexOf('async function handleReply');
+    const replyBlock = page.slice(replyStart, page.indexOf('async function', replyStart + 10));
+    const save = replyBlock.indexOf('await ticketService.addMessage(');
+    const ask = replyBlock.indexOf('await ticketService.askAI(');
     expect(save).toBeGreaterThan(-1);
     expect(ask).toBeGreaterThan(save);
   });
@@ -161,10 +164,12 @@ describe('SupportTicketsPage conversation flow', () => {
     expect(page).toContain('My issue is resolved');
     expect(page).toMatch(/ticket\.status !== 'resolved' && ticket\.status !== 'closed'/);
     expect(page).toContain('ticketService.resolveTicket');
-    // The AI path must never call resolve.
-    expect(page.indexOf('askAI')).toBeGreaterThan(-1);
-    const betweenAskAndResolve = page.slice(page.indexOf('askAI'), page.indexOf('resolveTicket'));
-    expect(betweenAskAndResolve).not.toContain('resolve');
+    // The AI conversation path must never call resolve or close.
+    const replyStart = page.indexOf('async function handleReply');
+    const replyBlock = page.slice(replyStart, page.indexOf('async function', replyStart + 10));
+    expect(replyBlock.indexOf('askAI')).toBeGreaterThan(-1);
+    expect(replyBlock).not.toContain('resolveTicket');
+    expect(replyBlock).not.toContain('closeTicket');
   });
 
   it('keeps human follow-up inside the same saved ticket, plus the official support address only', () => {

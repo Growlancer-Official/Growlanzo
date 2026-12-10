@@ -179,6 +179,33 @@ describe('support email templates', () => {
   });
 });
 
+describe('automatic AI first response', () => {
+  const responder = readFileSync(resolve(__dirname, '../../supabase/functions/ai-ticket-responder/index.ts'), 'utf8');
+  const inbound = readFileSync(resolve(__dirname, '../../supabase/functions/support-email-inbound/index.ts'), 'utf8');
+  const page = readFileSync(resolve(__dirname, '../pages/dashboard/SupportTicketsPage.tsx'), 'utf8');
+
+  it('accepts only a real service-role bearer as an internal caller', () => {
+    expect(responder).toContain('const isInternal = !!serviceRoleEnv && bearer.length > 0 && bearer === serviceRoleEnv');
+    expect(responder).toContain('if (!isInternal)');
+  });
+
+  it('answers a new website ticket without a click', () => {
+    expect(page).toContain('const answer = await ticketService.askAI(result.ticket)');
+  });
+
+  it('answers new emails and email replies from the AI desk', () => {
+    expect(inbound).toContain('ai-ticket-responder');
+    expect(inbound).toContain('AI first reply failed');
+    expect(inbound).toContain('AI reply failed');
+  });
+
+  it('does not promise a human on the first reply', () => {
+    const email = readFileSync(resolve(__dirname, '../../supabase/functions/email-notifications/index.ts'), 'utf8');
+    expect(email).toContain('Growlanzo AI Support reads your request');
+    expect(email).not.toContain('A support agent reviews your request');
+  });
+});
+
 describe('published support copy', () => {
   const files = ['src/pages/TermsPage.tsx', 'src/pages/PricingPage.tsx', 'src/pages/ProSubscriptionPage.tsx'];
   for (const file of files) {

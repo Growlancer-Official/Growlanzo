@@ -2,6 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { AI_API_KEY, callAI, type AIMessage } from '../_shared/ai.ts';
 import { getCorsHeaders } from '../_shared/cors.ts'
 import { sendPriorityTicketAlert } from '../_shared/internalAlerts.ts'
+import { sendTransactionalEmail } from '../_shared/emailService.ts'
 
 // ─── OpenRouter AI — OpenAI-compatible endpoint ─────────────────────────────
 // Base URL + key from secrets ONLY — never exposed to the frontend.
@@ -153,25 +154,36 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    // Standard JWT auth — use anon key + user's Authorization header
-    const supabase = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_ANON_KEY') ?? '',
-      {
-        global: {
-          headers: { Authorization: req.headers.get('Authorization') ?? '' },
-        },
-      }
-    );
+    const supabaseUrlEnv = Deno.env.get('SUPABASE_URL') ?? ''
+    const anonKey = Deno.env.get('SUPABASE_ANON_KEY') ?? ''
+    const authHeaderValue = req.headers.get('Authorization') ?? ''
+    const bearer = authHeaderValue.replace(/^Bearer\s+/i, '').trim()
+    const serviceRoleEnv = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
 
-    const { data: { user }, error: userError } = await supabase.auth.getUser();
-    if (userError || !user) {
-      console.error('AI Ticket: Auth failed', userError?.message || 'No user');
-      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+    // Internal calls (email intake, cron) carry the service role key. A user
+    // token can never equal it, so this branch cannot be reached by a client.
+    const isInternal = !!serviceRoleEnv && bearer.length > 0 && bearer === serviceRoleEnv
+
+    const supabase = createClient(supabaseUrlEnv, anonKey, {
+      global: { headers: { Authorization: authHeaderValue } },
+    })
+
+    let user: { id: string; email?: string } | null = null
+    if (!isInternal) {
+      const { data: { user: authUser }, error: userError } = await supabase.auth.getUser();
+      if (userError || !authUser) {
+        console.error('AI Ticket: Auth failed', userError?.message || 'No user');
+        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+          status: 401,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      user = authUser
     }
+
+    const readClient = isInternal
+      ? createClient(supabaseUrlEnv, serviceRoleEnv, { auth: { persistSession: false, autoRefreshToken: false } })
+      : supabase
 
     let body: TicketData;
     try {
@@ -199,7 +211,7 @@ Deno.serve(async (req: Request) => {
     // The caller's identity is ALWAYS the authenticated user.id (never trusted
     // from the body). The AI may only respond to the caller's OWN tickets — or
     // any ticket if the caller is an admin.
-    const { data: ticket, error: ticketError } = await supabase
+    const { data: ticket, error: ticketError } = await readClient
       .from('support_tickets')
       .select('id,ticket_ref,user_id,user_role,category,priority,subject,description,status')
       .eq('id', ticket_id)
@@ -212,14 +224,12 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    const { data: callerProfile } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .maybeSingle();
+    const { data: callerProfile } = user
+      ? await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle()
+      : { data: null };
 
     const isAdmin = callerProfile?.role === 'admin';
-    if (ticket.user_id !== user.id && !isAdmin) {
+    if (!isInternal && user && ticket.user_id !== user.id && !isAdmin) {
       return new Response(JSON.stringify({ error: 'Forbidden: this ticket does not belong to you' }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -242,7 +252,7 @@ Deno.serve(async (req: Request) => {
       });
     }
     const privileged = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
-    const allowed = await checkRateLimit(privileged, user.id);
+    const allowed = await checkRateLimit(privileged, ticket.user_id);
     if (!allowed) {
       return new Response(JSON.stringify({ error: 'AI Support is temporarily unavailable. Please wait a minute and try again in this ticket.' }), {
         status: 429,
@@ -250,7 +260,7 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    const { data: storedMessages, error: historyError } = await supabase
+    const { data: storedMessages, error: historyError } = await privileged
       .from('ticket_messages')
       .select('message,sender_type,is_internal')
       .eq('ticket_id', ticket_id)
@@ -314,7 +324,7 @@ Deno.serve(async (req: Request) => {
           category: ticket.category,
           priority: ticket.priority,
           userRole: ticket.user_role,
-          userEmail: user.email ?? null,
+          userEmail: user?.email ?? null,
           plan: 'Pro',
         });
       } catch (alertError) {
@@ -325,34 +335,40 @@ Deno.serve(async (req: Request) => {
 
     // Tell the user by email that support replied. Best effort: the reply is
     // already saved, and a mail failure never changes the success answer.
-    if (user.email) {
-      try {
-        const { data: profile } = await privileged
-          .from('profiles')
-          .select('name')
+    // The internal path resolves the address from the profile because a service
+    // call has no auth user.
+    try {
+      const { data: profile } = await privileged
+        .from('profiles')
+        .select('name')
+        .eq('id', ticket.user_id)
+        .maybeSingle();
+      let recipientEmail = user?.email ?? ''
+      if (!recipientEmail) {
+        const { data: priv } = await privileged
+          .from('profiles_private')
+          .select('email')
           .eq('id', ticket.user_id)
           .maybeSingle();
-        await fetch(`${supabaseUrl}/functions/v1/email-notifications`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: req.headers.get('Authorization') ?? '',
-            apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '',
-          },
-          body: JSON.stringify({
-            type: 'support_reply',
-            data: {
-              recipient_email: user.email,
-              recipient_name: profile?.name || user.email,
-              ticket_ref: (ticket as { ticket_ref?: string }).ticket_ref ?? ticket.id.slice(0, 8).toUpperCase(),
-              subject: ticket.subject,
-              status: 'in_progress',
-            },
-          }),
-        });
-      } catch (mailError) {
-        console.error('AI Ticket: reply email failed:', mailError instanceof Error ? mailError.message : 'unknown error');
+        recipientEmail = String(priv?.email ?? '')
       }
+      if (recipientEmail) {
+        await sendTransactionalEmail({
+          event: 'support_reply',
+          to: recipientEmail,
+          recipientName: profile?.name || recipientEmail,
+          recipientUserId: ticket.user_id,
+          data: {
+            name: profile?.name || recipientEmail,
+            ticket_id: (ticket as { ticket_ref?: string }).ticket_ref ?? ticket.id.slice(0, 8).toUpperCase(),
+            subject: ticket.subject,
+            status: 'in_progress',
+          },
+          metadata: { reference: (ticket as { ticket_ref?: string }).ticket_ref ?? ticket.id, source: 'ai_first_reply' },
+        })
+      }
+    } catch (mailError) {
+      console.error('AI Ticket: reply email failed:', mailError instanceof Error ? mailError.message : 'unknown error');
     }
 
     return new Response(JSON.stringify({ success: true, message: aiResponse, ticket_status: 'in_progress' }), {

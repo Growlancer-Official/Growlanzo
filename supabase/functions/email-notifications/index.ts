@@ -184,7 +184,7 @@ function buildSupportTicketHtml(name: string, ticketRef: string, ticketSubject: 
     bodyHtml: `
     <p style="margin:0 0 10px;color:#0f172a;font-size:14px;font-weight:700;">What happens next</p>
     <ol style="margin:0 0 18px;padding-left:20px;color:#475569;font-size:13px;line-height:1.75;">
-      <li>A support agent reviews your request and replies within 1 hour.</li>
+      <li>Growlanzo AI Support reads your request and replies right away — within 1 hour at the latest.</li>
       <li>You can add details here or in your ticket. Use ticket ID <strong>${escapeHtml(ticketRef || '—')}</strong> in every message.</li>
       <li>If the issue is complex, we tell you why and give a new time. The target is 24 hours.</li>
     </ol>
@@ -198,7 +198,7 @@ function buildSupportTicketHtml(name: string, ticketRef: string, ticketSubject: 
 function buildSupportReplyHtml(name: string, ticketRef: string, ticketSubject: string, statusLabel: string, ctaPath: string, replyByEmail: boolean): string {
   return supportEmailShell({
     replyByEmail,
-    title: 'A support agent replied to your ticket',
+    title: 'Growlanzo AI Support replied to your ticket',
     intro: `Hi ${escapeHtml(name || 'there')}, your support request has a new reply. The full message is in your ticket.`,
     ticketRef,
     ticketSubject,

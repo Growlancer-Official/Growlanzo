@@ -176,6 +176,18 @@ export default function SupportTicketsPage() {
     setPriority('normal');
     setCreateFiles([]);
     await loadTickets();
+
+    // Automatic first line: open the ticket and let AI Support answer now.
+    // No click needed, and a failure never blocks the created ticket.
+    setExpandedId(result.ticket.id);
+    await loadThread(result.ticket.id);
+    const answer = await ticketService.askAI(result.ticket);
+    if (answer.success) {
+      await loadThread(result.ticket.id);
+      await loadTickets();
+    } else {
+      setThreadError(answer.error || 'AI Support is temporarily unavailable. Your ticket is saved and our team will reply here.');
+    }
   }
 
   function toggleExpand(id: string) {

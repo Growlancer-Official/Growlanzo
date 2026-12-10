@@ -183,6 +183,22 @@ Deno.serve(async (req: Request) => {
       metadata: { reference: created.ticket_ref, source: 'email_inbound' },
     })
 
+    // First line: the AI support agent answers immediately. Failure never
+    // loses the ticket or the acknowledgement.
+    try {
+      await fetch(`${supabaseUrl}/functions/v1/ai-ticket-responder`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${serviceKey}`,
+          apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+        },
+        body: JSON.stringify({ ticket_id: created.id }),
+      })
+    } catch (aiError) {
+      console.error('[support-email-inbound] AI first reply failed:', aiError instanceof Error ? aiError.message : 'unknown error')
+    }
+
     return json({
       success: true,
       created: true,
@@ -276,6 +292,21 @@ Deno.serve(async (req: Request) => {
     action: 'email_received',
     detail: { message_id: messageId || null, from_email: fromEmail, channel: 'email' },
   })
+
+  // The AI support agent answers the new message in the same ticket.
+  try {
+    await fetch(`${supabaseUrl}/functions/v1/ai-ticket-responder`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${serviceKey}`,
+        apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+      },
+      body: JSON.stringify({ ticket_id: ticket.id }),
+    })
+  } catch (aiError) {
+    console.error('[support-email-inbound] AI reply failed:', aiError instanceof Error ? aiError.message : 'unknown error')
+  }
 
   return json({ success: true, ticket_ref: ticket.ticket_ref }, 200, corsHeaders)
 })
