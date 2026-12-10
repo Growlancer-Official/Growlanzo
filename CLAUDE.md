@@ -1328,3 +1328,24 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   in a browser (public login is OAuth-only and no real provider account is
   available here), and mobile widths (CI's element audit was skipped after the
   unit-test job failed; the same suite passes locally, 1091/1 skipped).
+- **Support commitment aligned everywhere (2026-12-10):** Terms, Pricing,
+  ProSubscription FAQ/matrix and the Contact page now state the same promise as
+  the Help Centre and ticket page — acknowledgement within 1 hour, target
+  resolution within 24 hours, transparent revised times, verified resolution
+  only. Premium is described as queue position and the faster AI lane, never a
+  different promise. Migration `20271220000002` makes `my_support_tier()` report
+  `acknowledgement_hours = 1` and `resolution_hours = 24` (it previously
+  returned 12/48) and keeps `first_response_hours` for old callers.
+- **External support completed where a real value exists:** WhatsApp appears in
+  the Help Centre only when `VITE_SUPPORT_WHATSAPP` holds a real number (no
+  placeholder channel). Email intake is now real code:
+  `supabase/functions/support-email-inbound` (deployed with
+  `verify_jwt = false`, its own `x-support-inbound-secret`) resolves the ticket
+  by `ticket_ref`, accepts a message only from the ticket's registered/contact
+  email, reopens resolved tickets, appends the message to the conversation,
+  records an `email_received` audit event and deduplicates by `message_id`.
+  Fail-closed: while `SUPPORT_INBOUND_SECRET` is unset it answers 503 and writes
+  nothing.
+- Remaining owner actions only: set `SUPPORT_INBOUND_SECRET` and point the Zoho
+  / FreeBuff inbound webhook at the function URL; set `VITE_SUPPORT_WHATSAPP`
+  if an official number exists.

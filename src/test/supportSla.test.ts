@@ -102,3 +102,41 @@ describe('enterprise support migration', () => {
     expect(sql).toContain('ticket_attachments');
   });
 });
+
+describe('support email intake', () => {
+  const fn = readFileSync(resolve(__dirname, '../../supabase/functions/support-email-inbound/index.ts'), 'utf8');
+  const config = readFileSync(resolve(__dirname, '../../supabase/config.toml'), 'utf8');
+
+  it('is fail-closed until its shared secret is configured', () => {
+    expect(fn).toContain("Deno.env.get('SUPPORT_INBOUND_SECRET')");
+    expect(fn).toContain('refusing every request');
+    expect(fn).toContain('503');
+    expect(fn).toContain('x-support-inbound-secret');
+  });
+
+  it('only accepts a reply from the ticket owner', () => {
+    expect(fn).toContain("from('profiles_private')");
+    expect(fn).toContain('fromEmail !== registered && fromEmail !== onTicket');
+  });
+
+  it('deduplicates a retried webhook', () => {
+    expect(fn).toContain("'email_received'");
+    expect(fn).toContain("detail->>message_id");
+  });
+
+  it('is deployed without a Supabase JWT but with its own secret check', () => {
+    expect(config).toMatch(/\[functions\.support-email-inbound\]\s*verify_jwt = false/);
+  });
+});
+
+describe('published support copy', () => {
+  const files = ['src/pages/TermsPage.tsx', 'src/pages/PricingPage.tsx', 'src/pages/ProSubscriptionPage.tsx'];
+  for (const file of files) {
+    it(`${file} states the 1-hour / 24-hour commitment and no retired target`, () => {
+      const source = readFileSync(resolve(__dirname, '../..', file), 'utf8');
+      expect(source).not.toMatch(/2 business days|12-business-hour|12 business hours/i);
+      expect(source).toMatch(/1 hour|1-hour/i);
+      expect(source).toMatch(/24 hours?/i);
+    });
+  }
+});

@@ -178,7 +178,7 @@ export function PricingPage() {
                   'AI writing for project posts — 100 generations per day (free: 5)',
                   'Advanced hiring analytics — spend trends, proposal funnel, categories, ratings',
                   'Custom project posting included — no 100-coin credit needed',
-                  'Priority support — the team is alerted instantly, replies land in the app, 12-business-hour first-response target',
+                  'Priority support — the team is alerted instantly and your ticket joins the priority queue',
                   'PRO badge on your account — a support seal, never a ranking boost',
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2 text-xs text-slate-600">
@@ -276,7 +276,7 @@ export function PricingPage() {
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI writing — 100 generations per day</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI-powered project matching</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">PRO badge next to your name everywhere</span></li>
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Priority support — escalated tickets, 12-business-hour target</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Priority support — priority queue, 1-hour acknowledgement target</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Cancel anytime — no lock-in</span></li>
                 </ul>
                 <Link to="/dashboard/pro" className="block w-full py-3 rounded-xl font-bold text-center bg-emerald-500 text-slate-900 hover:bg-emerald-400 transition-colors">Start 14-day free trial</Link>
@@ -371,7 +371,7 @@ export function PricingPage() {
                           </li>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
-                            <span className="text-sm text-slate-300">Priority support — escalated tickets, 12-business-hour target</span>
+                            <span className="text-sm text-slate-300">Priority support — priority queue, 1-hour acknowledgement target</span>
                           </li>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
@@ -494,10 +494,11 @@ export function PricingPage() {
             <div className="bg-white rounded-xl p-3 border border-slate-200">
               <h3 className="font-bold text-slate-900 mb-1">What is the difference between basic and priority support?</h3>
               <p className="text-sm text-slate-600">
-                <strong>Basic support is free for life</strong> and includes support tickets, the in-app AI assistant,
-                the Help Center and email — with a first-response target of 2 business days. <strong>Priority support</strong>{' '}
-                is part of Premium: your tickets are escalated in the queue, ride the faster AI lane and carry a
-                12-business-hour first-response target. Both are real human-backed queues; priority is about speed, not access.
+                <strong>Support is included for every account</strong>: support tickets, the in-app AI assistant,
+                the Help Center and email. We acknowledge a request within <strong>1 hour</strong> and target resolution within{' '}
+                <strong>24 hours</strong>. If a complex issue needs more time, we explain why and give a revised time.{' '}
+                <strong>Priority support</strong> is part of Premium: your ticket joins the priority queue and uses the faster
+                AI lane. Priority changes speed, not whether you get help.
               </p>
             </div>
             <div className="bg-white rounded-xl p-3 border border-slate-200">

@@ -48,7 +48,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What is the support difference between Free and Premium?',
-    a: 'Basic support is included for every account: saved tickets, the in-app AI assistant and the Help Center, all handled inside Growlanzo with a first-response target of 2 business days. Premium adds priority support: the team is alerted the moment you open a ticket, it is escalated in the queue, rides the faster AI lane and carries a 12-business-hour first-response target. You never have to email us for either tier — every reply lands in your ticket.',
+    a: 'Support is included for every account: saved tickets, the in-app AI assistant, the Help Center and email. We acknowledge a request within 1 hour and target resolution within 24 hours. Premium adds priority support: the team is alerted the moment you open a ticket, it joins the priority queue and rides the faster AI lane. Every reply lands in your ticket, and you can also email support@growlanzo.com.',
   },
   {
     q: 'Does Premium boost my ranking or visibility?',
@@ -94,7 +94,7 @@ const UNLOCKS = [
   {
     icon: Headphones,
     title: 'Priority support',
-    text: 'The team is alerted the moment you open a ticket, your ticket jumps the queue, uses the faster AI lane and carries a 12-business-hour first-response target — and every reply lands inside the app. Basic support (tickets, AI, Help Center) stays free for everyone.',
+    text: 'The team is alerted the moment you open a ticket, your ticket joins the priority queue and uses the faster AI lane — and every reply lands inside the app. Support (tickets, AI, Help Center, 1-hour acknowledgement) stays free for everyone.',
   },
   {
     icon: RefreshCw,
@@ -132,7 +132,7 @@ const CLIENT_UNLOCKS = [
   {
     icon: Headphones,
     title: 'Priority support',
-    text: 'The team is alerted the moment you open a ticket, your ticket jumps the queue, uses the faster AI lane and carries a 12-business-hour first-response target — and every reply lands inside the app. Basic support (tickets, AI, Help Center) stays free for every client.',
+    text: 'The team is alerted the moment you open a ticket, your ticket joins the priority queue and uses the faster AI lane — and every reply lands inside the app. Support (tickets, AI, Help Center, 1-hour acknowledgement) stays free for every client.',
   },
   {
     icon: RefreshCw,
@@ -168,7 +168,7 @@ const CLIENT_FAQ_ITEMS = [
   },
   {
     q: 'What support do I get on the free plan?',
-    a: 'Basic support is included for every account: saved tickets, the in-app AI assistant and the Help Center, handled inside Growlanzo with a first-response target of 2 business days. Client Premium adds priority support: the team is alerted the moment you open a ticket, it is escalated and carries a 12-business-hour first-response target. No external email is needed on either tier.',
+    a: 'Support is included for every account: saved tickets, the in-app AI assistant, the Help Center and email. We acknowledge a request within 1 hour and target resolution within 24 hours. Client Premium adds priority support: the team is alerted the moment you open a ticket and it joins the priority queue. You can also email support@growlanzo.com on either tier.',
   },
 ];
 
@@ -417,8 +417,8 @@ export function ProSubscriptionPage() {
         {
           key: 'support_priority',
           label: 'Priority support',
-          free: 'Standard queue — 2 business days',
-          premium: 'Escalated queue — 12 business hours',
+          free: '1-hour acknowledgement · 24-hour resolution target',
+          premium: 'Priority queue · faster AI lane',
           freeOk: false,
           premiumOk: true,
         },

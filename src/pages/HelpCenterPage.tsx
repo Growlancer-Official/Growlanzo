@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import {ArrowLeft, BookOpen, ChevronDown, CreditCard, Crown, FileText, HelpCircle, LifeBuoy, Mail, MessageSquare, Search, ShieldCheck, Users, } from 'lucide-react';
+import {ArrowLeft, BookOpen, ChevronDown, CreditCard, Crown, FileText, HelpCircle, LifeBuoy, Mail, MessageCircle, MessageSquare, Search, ShieldCheck, Users, } from 'lucide-react';
 import { InfoTip } from '../components/InfoTip';
 import { BrandLogo } from '../components/BrandLogo';
 import { SupportSlaCommitment } from '../components/SupportSlaCommitment';
@@ -94,6 +94,8 @@ const faqs: FAQ[] = [
 export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = {}) {
   const { user } = useAuth();
   const ticketPath = user?.role === 'client' ? '/client/support-tickets' : user ? '/dashboard/support-tickets' : '/?modal=login';
+  // Only a real configured number is shown; no placeholder channel is claimed.
+  const whatsappNumber = (import.meta.env.VITE_SUPPORT_WHATSAPP || '').replace(/\D/g, '');
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [expandedFAQIndex, setExpandedFAQIndex] = useState<number | null>(null);
@@ -203,7 +205,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
             </Link>
           ))}
         </div>
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div className={`mt-4 grid grid-cols-1 sm:grid-cols-2 ${whatsappNumber ? 'lg:grid-cols-3' : ''} gap-2.5`}>
           <a href="mailto:support@growlanzo.com" className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3 hover:border-emerald-200">
             <Mail className="w-4 h-4 text-emerald-600 mt-0.5" />
             <span>
@@ -218,6 +220,15 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
               <span className="block text-xs text-slate-500">security@growlanzo.com — never send passwords or OTPs.</span>
             </span>
           </a>
+          {whatsappNumber && (
+            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3 hover:border-emerald-200">
+              <MessageCircle className="w-4 h-4 text-emerald-600 mt-0.5" />
+              <span>
+                <span className="block text-sm font-semibold text-slate-800">WhatsApp support</span>
+                <span className="block text-xs text-slate-500">Official number — same 1-hour acknowledgement commitment.</span>
+              </span>
+            </a>
+          )}
         </div>
       </section>
 

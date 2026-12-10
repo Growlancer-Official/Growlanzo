@@ -469,6 +469,12 @@ verify_jwt = false
 [functions.brevo-webhook]
 verify_jwt = false
 
+# Inbound support email (Zoho Mail via FreeBuff or a Zoho webhook). No Supabase
+# JWT: the function verifies its own shared secret and refuses every request
+# while SUPPORT_INBOUND_SECRET is unset (fail-closed).
+[functions.support-email-inbound]
+verify_jwt = false
+
 # Admin email console — called from the browser with the admin's JWT; the
 # function re-verifies profiles_private.is_admin server-side.
 [functions.email-admin]
