@@ -150,6 +150,12 @@ describe('support email templates', () => {
     expect(fn).toContain("'/dashboard/support-tickets'");
   });
 
+  it('sends support mail from the support identity, not info', () => {
+    expect(fn).toMatch(/support_ticket_ack: 'support'/);
+    expect(fn).toMatch(/support_reply: 'support'/);
+    expect(fn).toMatch(/support_resolved: 'support'/);
+  });
+
   it('never copies a support reply into email and never asks for secrets', () => {
     expect(fn).toContain('we do not copy support replies into email');
     expect(fn).toContain('Never send a password, an OTP or a payment secret');
