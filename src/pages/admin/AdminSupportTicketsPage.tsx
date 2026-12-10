@@ -233,7 +233,9 @@ export function AdminSupportTicketsPage() {
   const handleStatus = async (status: TicketStatus) => {
     if (!selectedTicket) return;
     if (status === 'resolved') { setResolveOpen(true); return; }
-    const ok = await applyUpdate({ ticketId: selectedTicket.id, status }, { email: status === 'awaiting_user' || status === 'acknowledged' });
+    // Every status change is emailed, not only acknowledgements: the user must
+    // never learn about a status change only by opening the dashboard.
+    const ok = await applyUpdate({ ticketId: selectedTicket.id, status }, { email: true });
     if (ok) toast.success(`Ticket moved to ${status.replace(/_/g, ' ')}`);
   };
 
@@ -316,6 +318,15 @@ export function AdminSupportTicketsPage() {
       const due = t.resolution_due_at ? new Date(t.resolution_due_at).getTime() : new Date(t.created_at).getTime() + 86_400_000;
       return due >= Date.now() && due <= Date.now() + 2 * 3_600_000;
     });
+    const resolvedTickets = tickets.filter((t) => t.resolved_at);
+    const ackMinutes = tickets
+      .filter((t) => t.acknowledged_at)
+      .map((t) => (new Date(t.acknowledged_at!).getTime() - new Date(t.created_at).getTime()) / 60000)
+      .filter((m) => m >= 0);
+    const resolutionHours = resolvedTickets
+      .map((t) => (new Date(t.resolved_at!).getTime() - new Date(t.created_at).getTime()) / 3_600_000)
+      .filter((h) => h >= 0);
+    const withinTarget = resolutionHours.filter((h) => h <= 24).length;
     return {
       total: tickets.length,
       unresolved: unresolved.length,
@@ -323,7 +334,10 @@ export function AdminSupportTicketsPage() {
       resolutionOverdue: resolutionOverdue.length,
       atRisk: atRisk.length,
       awaitingUser: tickets.filter((t) => t.status === 'awaiting_user').length,
-      resolved: tickets.filter((t) => t.status === 'resolved' || t.status === 'closed').length,
+      resolved: resolvedTickets.length,
+      avgAckMinutes: ackMinutes.length ? Math.round(ackMinutes.reduce((a, b) => a + b, 0) / ackMinutes.length) : null,
+      avgResolutionHours: resolutionHours.length ? Math.round((resolutionHours.reduce((a, b) => a + b, 0) / resolutionHours.length) * 10) / 10 : null,
+      onTimeRate: resolutionHours.length ? Math.round((withinTarget / resolutionHours.length) * 100) : null,
     };
   }, [tickets]);
 
@@ -343,6 +357,9 @@ export function AdminSupportTicketsPage() {
           <span className={`rounded-lg border px-2.5 py-1 ${stats.resolutionOverdue ? 'border-orange-500/30 bg-orange-500/10 text-orange-300' : 'border-white/10 text-slate-300'}`}>Resolution overdue <strong>{stats.resolutionOverdue}</strong></span>
           <span className="rounded-lg border border-white/10 px-2.5 py-1 text-slate-300">At risk <strong className="text-white">{stats.atRisk}</strong></span>
           <span className="rounded-lg border border-white/10 px-2.5 py-1 text-slate-300">Awaiting user <strong className="text-white">{stats.awaitingUser}</strong></span>
+          <span className="rounded-lg border border-white/10 px-2.5 py-1 text-slate-300">Avg ack <strong className="text-white">{stats.avgAckMinutes === null ? '—' : `${stats.avgAckMinutes} min`}</strong></span>
+          <span className="rounded-lg border border-white/10 px-2.5 py-1 text-slate-300">Avg resolution <strong className="text-white">{stats.avgResolutionHours === null ? '—' : `${stats.avgResolutionHours} h`}</strong></span>
+          <span className="rounded-lg border border-white/10 px-2.5 py-1 text-slate-300">Within 24h <strong className="text-white">{stats.onTimeRate === null ? '—' : `${stats.onTimeRate}%`}</strong></span>
         </div>
       </div>
 
