@@ -694,7 +694,6 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20270405000000_defer_full_kyc_beta.sql`
 - `supabase/migrations/20270406000000_fix_contract_freelancer_net.sql`
 - `supabase/migrations/20270407000000_platform_reviews_drift_exception.sql`
-- `supabase/migrations/20270416000000_enterprise_support_sla.sql`
 - `supabase/migrations/20271118000000_restrict_client_profile_identifiers.sql`
 - `supabase/migrations/20271121000000_force_platform_review_guard_parity.sql`
 - `supabase/migrations/20271125000000_restore_repo_cron_schedules.sql`
@@ -727,6 +726,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271212000000_escrow_24h_strict_window.sql`
 - `supabase/migrations/20271212000001_auto_release_contract_service_role_context.sql`
 - `supabase/migrations/20271213000000_basic_pro_same_for_both_roles.sql`
+- `supabase/migrations/20271220000000_enterprise_support_sla.sql`
 
 ## Archived migrations (not applied) (6)
 

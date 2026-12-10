@@ -58,7 +58,7 @@ describe('support SLA helpers', () => {
 });
 
 describe('enterprise support migration', () => {
-  const sql = readFileSync(resolve(__dirname, '../../supabase/migrations/20270416000000_enterprise_support_sla.sql'), 'utf8');
+  const sql = readFileSync(resolve(__dirname, '../../supabase/migrations/20271220000000_enterprise_support_sla.sql'), 'utf8');
 
   it('creates the full seven-state workflow', () => {
     for (const status of ['open', 'acknowledged', 'in_progress', 'awaiting_user', 'escalated', 'resolved', 'closed']) {

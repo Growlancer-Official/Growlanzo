@@ -1276,7 +1276,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   showed it as PENDING with "Within budget". No console error or failed request
   in any of the three steps.
 - **Enterprise support centre (2026-12-10):** built on the existing ticket
-  system instead of replacing it. New migration `20270416000000` adds a
+  system instead of replacing it. New migration `20271220000000` adds a
   human ticket ID (`GRW-YYMM-XXXXXX`), a 7-state workflow (open, acknowledged,
   in_progress, awaiting_user, escalated, resolved, closed — `pending` migrated
   to `in_progress`), the 1-hour acknowledgement clock, the 24-hour resolution
