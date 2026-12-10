@@ -58,24 +58,83 @@ function formatCurrency(amount: number): string {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(amount);
 }
 
-function buildSupportTicketHtml(name: string, ticketId: string, ticketSubject?: string): string {
+function buildSupportTicketHtml(name: string, ticketRef: string, ticketSubject?: string): string {
   const safeName = escapeHtml(name || 'there')
-  const safeSubject = escapeHtml(ticketSubject || 'AI Chat Escalation')
-  const shortId = ticketId ? escapeHtml(String(ticketId).slice(0, 8).toUpperCase()) : '—'
+  const safeSubject = escapeHtml(ticketSubject || 'Support request')
+  const safeRef = escapeHtml(String(ticketRef || '—'))
   return baseEmailHtml(
-    'Support Request Received',
+    `Support request received — ${safeRef}`,
     `
     <p style="margin:0 0 16px;color:#334155;">Hi ${safeName},</p>
     <p style="margin:0 0 16px;color:#334155;">
-      Your request <strong>${safeSubject}</strong> has been received by the Growlanzo support team.
+      Your request <strong>${safeSubject}</strong> is with the Growlanzo support team.
     </p>
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:0 0 16px;">
       <p style="margin:0 0 4px;color:#475569;font-size:13px;">Ticket ID</p>
-      <p style="margin:0;font-weight:700;color:#0f172a;font-size:15px;">${shortId}</p>
+      <p style="margin:0;font-weight:700;color:#0f172a;font-size:15px;">${safeRef}</p>
+    </div>
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin:0 0 16px;">
+      <p style="margin:0 0 6px;color:#166534;font-weight:700;font-size:14px;">Our support commitment</p>
+      <p style="margin:0 0 4px;color:#166534;font-size:13px;"> Acknowledgement within <strong>1 hour</strong></p>
+      <p style="margin:0;color:#166534;font-size:13px;"> Target resolution within <strong>24 hours</strong></p>
     </div>
     <p style="margin:0 0 16px;color:#334155;">
-      Our support team typically reviews and responds within <strong>24 hours</strong>. If you don't hear from us,
-      check your spam folder or reply to this email.
+      Track the ticket and reply in your dashboard. You can also reply to this email — your message
+      joins the same ticket when our support desk receives it.
+    </p>
+    <p style="margin:0 0 16px;color:#334155;">
+      If a complex issue needs more time, we will tell you why and give a revised time. We never mark
+      a request resolved without your confirmation or a verified fix.
+    </p>
+    <p style="margin:0;color:#64748b;font-size:13px;">— Growlanzo Support Team</p>
+    `
+  )
+}
+
+/** Support reply notification — no message body is copied, only a safe preview. */
+function buildSupportReplyHtml(name: string, ticketRef: string, ticketSubject: string, statusLabel: string): string {
+  const safeName = escapeHtml(name || 'there')
+  const safeSubject = escapeHtml(ticketSubject || 'Support request')
+  const safeRef = escapeHtml(String(ticketRef || '—'))
+  const safeStatus = escapeHtml(statusLabel || 'In progress')
+  return baseEmailHtml(
+    `New reply on ${safeRef}`,
+    `
+    <p style="margin:0 0 16px;color:#334155;">Hi ${safeName},</p>
+    <p style="margin:0 0 16px;color:#334155;">
+      There is a new reply on your support request <strong>${safeSubject}</strong>.
+    </p>
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:0 0 16px;">
+      <p style="margin:0 0 4px;color:#475569;font-size:13px;">Ticket ID</p>
+      <p style="margin:0 0 10px;font-weight:700;color:#0f172a;font-size:15px;">${safeRef}</p>
+      <p style="margin:0 0 4px;color:#475569;font-size:13px;">Status</p>
+      <p style="margin:0;font-weight:700;color:#0f172a;font-size:15px;">${safeStatus}</p>
+    </div>
+    <p style="margin:0 0 16px;color:#334155;">Open your dashboard to read the full reply and answer there.</p>
+    <p style="margin:0;color:#64748b;font-size:13px;">— Growlanzo Support Team</p>
+    `
+  )
+}
+
+function buildSupportResolvedHtml(name: string, ticketRef: string, ticketSubject: string, resolutionNote?: string): string {
+  const safeName = escapeHtml(name || 'there')
+  const safeSubject = escapeHtml(ticketSubject || 'Support request')
+  const safeRef = escapeHtml(String(ticketRef || '—'))
+  const safeNote = resolutionNote ? escapeHtml(resolutionNote).slice(0, 800) : ''
+  return baseEmailHtml(
+    `Ticket resolved — ${safeRef}`,
+    `
+    <p style="margin:0 0 16px;color:#334155;">Hi ${safeName},</p>
+    <p style="margin:0 0 16px;color:#334155;">
+      Your request <strong>${safeSubject}</strong> was marked resolved.
+    </p>
+    ${safeNote ? `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:0 0 16px;"><p style="margin:0;color:#334155;font-size:14px;">${safeNote}</p></div>` : ''}
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:0 0 16px;">
+      <p style="margin:0 0 4px;color:#475569;font-size:13px;">Ticket ID</p>
+      <p style="margin:0;font-weight:700;color:#0f172a;font-size:15px;">${safeRef}</p>
+    </div>
+    <p style="margin:0 0 16px;color:#334155;">
+      If the issue is not fixed, reopen the ticket in your dashboard and we continue in the same conversation.
     </p>
     <p style="margin:0;color:#64748b;font-size:13px;">— Growlanzo Support Team</p>
     `
@@ -592,7 +651,12 @@ Deno.serve(async (req) => {
     ]);
     const callerEmail = String(callerPriv?.email ?? '').trim().toLowerCase();
     const requestedEmail = String(recipient_email ?? '').trim().toLowerCase();
-    const isAdmin = callerProfile?.role === 'admin';
+    const { data: callerAdminFlag } = await supabase
+      .from('profiles_private')
+      .select('is_admin')
+      .eq('id', user.id)
+      .maybeSingle();
+    const isAdmin = callerProfile?.role === 'admin' || callerAdminFlag?.is_admin === true;
 
     let recipientAuthorized = false;
     if (isAdmin) {
@@ -722,9 +786,38 @@ Deno.serve(async (req) => {
         htmlContent = buildAccountSuspendedHtml(recipient_name, data.reason)
         break
       }
-      case 'support_ticket_created': {
-        subject = `We received your support request${data.ticket_id ? ` #${String(data.ticket_id).slice(0, 8)}` : ''} ✅`
-        htmlContent = buildSupportTicketHtml(recipient_name, data.ticket_id, data.subject)
+      case 'support_ticket_created':
+      case 'support_ticket_ack': {
+        const ref = data.ticket_ref || data.ticket_id
+        subject = `We received your support request ${ref ? `— ${ref}` : ''} ✅`
+        htmlContent = buildSupportTicketHtml(recipient_name, String(ref ?? ''), data.subject)
+        break
+      }
+      case 'support_reply': {
+        const ref = data.ticket_ref || data.ticket_id
+        const statusLabels: Record<string, string> = {
+          open: 'Open', acknowledged: 'Acknowledged', in_progress: 'In progress',
+          awaiting_user: 'Awaiting your reply', escalated: 'Escalated',
+          resolved: 'Resolved', closed: 'Closed',
+        }
+        subject = `New reply on your support ticket ${ref ? `— ${ref}` : ''}`
+        htmlContent = buildSupportReplyHtml(
+          recipient_name,
+          String(ref ?? ''),
+          String(data.subject ?? 'Support request'),
+          statusLabels[String(data.status ?? 'in_progress')] ?? 'In progress',
+        )
+        break
+      }
+      case 'support_resolved': {
+        const ref = data.ticket_ref || data.ticket_id
+        subject = `Your support ticket ${ref ? `— ${ref}` : ''} was resolved`
+        htmlContent = buildSupportResolvedHtml(
+          recipient_name,
+          String(ref ?? ''),
+          String(data.subject ?? 'Support request'),
+          data.resolution_note ? String(data.resolution_note) : undefined,
+        )
         break
       }
       default: {

@@ -165,14 +165,13 @@ export function ContactPage() {
 
               {/* Two real support tiers — free basic for everyone, priority on Premium. */}
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
-                <p className="text-xs font-bold text-slate-900">Support tiers</p>
+                <p className="text-xs font-bold text-slate-900">Support commitment</p>
                 <p className="text-[11px] text-slate-500 leading-relaxed">
-                  <strong className="text-slate-700">Basic — free for every account:</strong> tickets, the AI
-                  assistant and the Help Center. First-response target 2 business days.
+                  Every account, on both plans: we acknowledge a request within <strong className="text-slate-700">1 hour</strong>{' '}
+                  and target resolution within <strong className="text-slate-700">24 hours</strong>. If more time is needed, we explain why and give a revised time.
                 </p>
                 <p className="text-[11px] text-slate-500 leading-relaxed">
-                  <strong className="text-slate-700">Priority — with Premium:</strong> tickets are escalated in the
-                  queue and use the faster AI lane. First-response target 12 business hours.
+                  <strong className="text-slate-700">Premium adds a priority queue</strong> and the faster AI lane. It changes speed, never whether you get help.
                 </p>
                 <Link to="/pricing" className="inline-block text-[11px] font-bold text-emerald-700 hover:text-emerald-800">
                   Compare Free and Premium →

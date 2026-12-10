@@ -20,11 +20,11 @@ const OAUTH = read('src/components/OAuthButtons.tsx');
 const FOOTER = read('src/components/SiteFooter.tsx');
 
 describe('support mailbox', () => {
-  it('the footer sends people to in-app support and exposes no mailbox', () => {
-    // Beta: support lives inside the app (saved tickets), so the public footer
-    // must not advertise an email address — and never the private owner Gmail.
+  it('the footer sends people to in-app support and the official support mailbox', () => {
+    // Founder decision (2026-12): external support is part of the Help Centre,
+    // so the footer may expose support@growlanzo.com — and never a private Gmail.
     expect(FOOTER.toLowerCase()).toContain('support runs inside the app');
-    expect(FOOTER).not.toContain('mailto:');
+    expect(FOOTER).toContain('mailto:support@growlanzo.com');
     expect(FOOTER).not.toContain('growlanzo.own@gmail.com');
   });
 

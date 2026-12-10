@@ -20,6 +20,9 @@ type EmailType =
   | 'verification_approved'
   | 'verification_rejected'
   | 'account_suspended'
+  | 'support_ticket_ack'
+  | 'support_reply'
+  | 'support_resolved'
   | 'admin_notification';
 
 interface EmailData {
@@ -241,6 +244,42 @@ export const emailNotificationService = {
       recipient_email: params.recipientEmail,
       recipient_name: params.recipientName,
       provider: params.provider,
+    });
+  },
+
+  // ─── Support tickets ─────────────────────────────────────────
+  // Sent by support staff from the admin desk. Users get the ack from the
+  // ticket create flow; the SLA is stated in every message.
+
+  async supportReply(params: {
+    recipientEmail: string;
+    recipientName: string;
+    ticketRef: string;
+    subject: string;
+    status: string;
+  }): Promise<void> {
+    await sendEmail('support_reply', {
+      recipient_email: params.recipientEmail,
+      recipient_name: params.recipientName,
+      ticket_ref: params.ticketRef,
+      subject: params.subject,
+      status: params.status,
+    });
+  },
+
+  async supportResolved(params: {
+    recipientEmail: string;
+    recipientName: string;
+    ticketRef: string;
+    subject: string;
+    resolutionNote?: string;
+  }): Promise<void> {
+    await sendEmail('support_resolved', {
+      recipient_email: params.recipientEmail,
+      recipient_name: params.recipientName,
+      ticket_ref: params.ticketRef,
+      subject: params.subject,
+      resolution_note: params.resolutionNote,
     });
   },
 

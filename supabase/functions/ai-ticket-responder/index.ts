@@ -201,7 +201,7 @@ Deno.serve(async (req: Request) => {
     // any ticket if the caller is an admin.
     const { data: ticket, error: ticketError } = await supabase
       .from('support_tickets')
-      .select('id,user_id,user_role,category,priority,subject,description,status')
+      .select('id,ticket_ref,user_id,user_role,category,priority,subject,description,status')
       .eq('id', ticket_id)
       .maybeSingle();
 
@@ -323,7 +323,39 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    return new Response(JSON.stringify({ success: true, message: aiResponse, ticket_status: 'pending' }), {
+    // Tell the user by email that support replied. Best effort: the reply is
+    // already saved, and a mail failure never changes the success answer.
+    if (user.email) {
+      try {
+        const { data: profile } = await privileged
+          .from('profiles')
+          .select('name')
+          .eq('id', ticket.user_id)
+          .maybeSingle();
+        await fetch(`${supabaseUrl}/functions/v1/email-notifications`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: req.headers.get('Authorization') ?? '',
+            apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+          },
+          body: JSON.stringify({
+            type: 'support_reply',
+            data: {
+              recipient_email: user.email,
+              recipient_name: profile?.name || user.email,
+              ticket_ref: (ticket as { ticket_ref?: string }).ticket_ref ?? ticket.id.slice(0, 8).toUpperCase(),
+              subject: ticket.subject,
+              status: 'in_progress',
+            },
+          }),
+        });
+      } catch (mailError) {
+        console.error('AI Ticket: reply email failed:', mailError instanceof Error ? mailError.message : 'unknown error');
+      }
+    }
+
+    return new Response(JSON.stringify({ success: true, message: aiResponse, ticket_status: 'in_progress' }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });

@@ -139,7 +139,10 @@ describe('the final brand email is the one users can actually reach', () => {
       expect(readSource(rel), rel).toContain(SUPPORT_EMAIL);
     }
     const footer = readSource('src/components/SiteFooter.tsx');
-    expect(footer).not.toContain('mailto:');
+    // The only mailbox the public footer may expose is the official support
+    // identity; the owner's private Gmail must never appear.
+    expect(footer).toContain('mailto:support@growlanzo.com');
+    expect(footer).not.toContain('growlanzo.own@gmail.com');
     expect(footer.toLowerCase()).toContain('support runs inside the app');
   });
 

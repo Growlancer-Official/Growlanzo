@@ -1,8 +1,11 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import {ArrowLeft, BookOpen, ChevronDown, CreditCard, Crown, FileText, HelpCircle, LifeBuoy, MessageSquare, Search, Users, } from 'lucide-react';
+import {ArrowLeft, BookOpen, ChevronDown, CreditCard, Crown, FileText, HelpCircle, LifeBuoy, Mail, MessageSquare, Search, ShieldCheck, Users, } from 'lucide-react';
 import { InfoTip } from '../components/InfoTip';
 import { BrandLogo } from '../components/BrandLogo';
+import { SupportSlaCommitment } from '../components/SupportSlaCommitment';
+import { SUPPORT_CATEGORIES } from '../lib/supportTicketService';
+import { useAuth } from '../context/AuthContext';
 
 interface FAQ {
   category: string;
@@ -79,7 +82,7 @@ const faqs: FAQ[] = [
   {
     category: 'Premium & Support',
     question: 'What is the difference between basic and priority support?',
-    answer: 'Basic support is available to everyone: saved tickets, the in-app AI assistant and the Help Center, all handled inside Growlanzo with a first-response target of 2 business days. Premium adds priority support: the team is alerted the moment you open a ticket, it is escalated in the queue, uses the faster AI lane and carries a 12-business-hour first-response target. You never need to email us — every reply lands in your ticket, and priority changes speed, not whether you get help.',
+    answer: 'Every account, on both plans, gets support with the same published commitment: we acknowledge a request within 1 hour and target resolution within 24 hours. If a complex issue needs more investigation, we tell you why and give a revised time. A ticket is resolved only when you confirm the fix or support records a verified resolution. Premium adds a priority queue and a faster AI lane — it changes speed, never whether you get help. You can also reply by email to support@growlanzo.com with the ticket ID in the subject.',
   },
   {
     category: 'Premium & Support',
@@ -89,6 +92,8 @@ const faqs: FAQ[] = [
 ];
 
 export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = {}) {
+  const { user } = useAuth();
+  const ticketPath = user?.role === 'client' ? '/client/support-tickets' : user ? '/dashboard/support-tickets' : '/?modal=login';
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [expandedFAQIndex, setExpandedFAQIndex] = useState<number | null>(null);
@@ -172,6 +177,49 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
           </section>
         </>
       )}
+
+      <SupportSlaCommitment />
+
+      {/* Support channels — every visitor can reach the desk, signed in or not */}
+      <section aria-labelledby="support-channels" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
+        <div className="flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <h2 id="support-channels" className="font-display text-base font-bold text-slate-900">Get help with a specific problem</h2>
+            <p className="text-xs text-slate-500 mt-0.5">Open a saved ticket with the right category. Each ticket has its own ID and full history.</p>
+          </div>
+          <Link to={ticketPath} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700">
+            <LifeBuoy className="w-4 h-4" /> Submit a support request
+          </Link>
+        </div>
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          {SUPPORT_CATEGORIES.map((category) => (
+            <Link
+              key={category.value}
+              to={ticketPath}
+              className="group rounded-xl border border-slate-200 bg-slate-50/60 p-3 hover:border-emerald-200 hover:bg-emerald-50/50 transition-colors"
+            >
+              <p className="text-sm font-semibold text-slate-800 group-hover:text-emerald-700">{category.label}</p>
+              <p className="text-xs text-slate-500 mt-0.5">{category.desc}</p>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a href="mailto:support@growlanzo.com" className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3 hover:border-emerald-200">
+            <Mail className="w-4 h-4 text-emerald-600 mt-0.5" />
+            <span>
+              <span className="block text-sm font-semibold text-slate-800">Email support</span>
+              <span className="block text-xs text-slate-500">support@growlanzo.com — works even if you cannot log in.</span>
+            </span>
+          </a>
+          <a href="mailto:security@growlanzo.com" className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3 hover:border-emerald-200">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 mt-0.5" />
+            <span>
+              <span className="block text-sm font-semibold text-slate-800">Report a security concern</span>
+              <span className="block text-xs text-slate-500">security@growlanzo.com — never send passwords or OTPs.</span>
+            </span>
+          </a>
+        </div>
+      </section>
 
       {/* Search bar — always visible */}
       <div className="relative max-w-xl">
@@ -270,14 +318,14 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
           {/* AI Support Banner */}
           <div className="mt-8 bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-[2rem] p-3 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xl shadow-emerald-600/10">
             <div>
-              <h3 className="font-bold text-lg leading-tight">Need more help?</h3>
-              <p className="text-emerald-100 text-xs mt-1">Our AI support assistant is available 24/7 to answer your questions instantly.</p>
+              <h3 className="font-bold text-lg leading-tight">Still not solved?</h3>
+              <p className="text-emerald-100 text-xs mt-1">Open a support ticket with a full history, or email support@growlanzo.com. Acknowledgement within 1 hour.</p>
             </div>
             <Link
-              to="/contact"
+              to={ticketPath}
               className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors shrink-0 text-sm"
             >
-              Ask AI Assistant
+              Submit a request
             </Link>
           </div>
         </div>

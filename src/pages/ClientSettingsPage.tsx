@@ -8,6 +8,7 @@ import { formatCurrency } from '../utils/date';
 import { inviteService, type UserInvitation } from '../lib/inviteService';
 import { InfoTip } from '../components/InfoTip';
 import { PageSkeleton } from '../components/PageSkeleton';
+import { SupportHelpCard } from '../components/SupportHelpCard';
 import { ReauthDialog } from '../components/ReauthDialog';
 import { isReauthValid, verifyReauthBeforeAction, markReauthVerified } from '../lib/reauth';
 import { EmailVerificationCard } from '../components/EmailVerificationCard';
@@ -1062,6 +1063,9 @@ export function ClientSettingsPage() {
 
       {/* Email verification — real-time status, send/resend any time */}
       <EmailVerificationCard />
+
+      {/* Help Centre and support tickets are reachable from account settings. */}
+      <SupportHelpCard role="client" />
 
       {/* Messages */}
       {successMessage && (

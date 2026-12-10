@@ -94,7 +94,7 @@ describe('ai-ticket-responder edge function', () => {
   });
 
   it('reports a saved-but-pending status and refuses closed tickets', () => {
-    expect(source).toContain("ticket_status: 'pending'");
+    expect(source).toContain("ticket_status: 'in_progress'");
     expect(source).toMatch(/status === 'resolved' \|\| ticket\.status === 'closed'/);
     expect(source).toContain('status: 409');
   });
@@ -167,9 +167,11 @@ describe('SupportTicketsPage conversation flow', () => {
     expect(betweenAskAndResolve).not.toContain('resolve');
   });
 
-  it('keeps human follow-up inside the same saved ticket, with no external address', () => {
-    expect(page).not.toContain('mailto:');
-    expect(page).toMatch(/reply here and the team follows up/i);
+  it('keeps human follow-up inside the same saved ticket, plus the official support address only', () => {
+    // External support is the founder-approved support@growlanzo.com identity.
+    expect(page).toContain('mailto:support@growlanzo.com');
+    expect(page).not.toMatch(/growlanzo\.own@gmail\.com|security@|partnership@/i);
+    expect(page).toMatch(/the human team follows up in this same ticket/i);
     // No channel is claimed that does not exist.
     expect(page.toLowerCase()).not.toMatch(/call us|live chat now|24\/7 human/);
   });

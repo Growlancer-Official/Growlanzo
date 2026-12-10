@@ -14,6 +14,7 @@ import { formatCurrency, currencySymbol } from '../../lib/currency';
 import { ReauthDialog } from '../../components/ReauthDialog';
 import { isReauthValid, verifyReauthBeforeAction, markReauthVerified } from '../../lib/reauth';
 import { EmailVerificationCard } from '../../components/EmailVerificationCard';
+import { SupportHelpCard } from '../../components/SupportHelpCard';
 import {AlertCircle, AlertTriangle, Bell, Briefcase, Camera, Check, CheckCircle2, Globe, Clock, Copy, CreditCard, GraduationCap, IndianRupee, Edit2, Eye, EyeOff, Languages, Loader2, Lock, Info, Mail, MapPin, Monitor, QrCode, RefreshCw, Save, Settings, Shield, Star, Trash2, User, X, XCircle, } from 'lucide-react';
 import { useCategories } from '../../hooks/useCategories';
 import { CategoryPicker } from '../../components/CategoryPicker';
@@ -1340,6 +1341,7 @@ export function ProfessionalProfilePage() {
           {/* ═══ ACCOUNT TAB ═══ */}
           {activeTab === 'account' && (
             <>
+              <SupportHelpCard role="freelancer" />
               <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
                 <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
                   <Settings className="w-4 h-4 text-emerald-600" /> Account Settings

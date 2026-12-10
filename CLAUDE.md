@@ -1275,3 +1275,30 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   (`proposals` row: ₹1500, 5 days, `pending`) and the client's Proposals page
   showed it as PENDING with "Within budget". No console error or failed request
   in any of the three steps.
+- **Enterprise support centre (2026-12-10):** built on the existing ticket
+  system instead of replacing it. New migration `20270416000000` adds a
+  human ticket ID (`GRW-YYMM-XXXXXX`), a 7-state workflow (open, acknowledged,
+  in_progress, awaiting_user, escalated, resolved, closed — `pending` migrated
+  to `in_progress`), the 1-hour acknowledgement clock, the 24-hour resolution
+  clock, assignment, escalation with a revised time, an audit table
+  (`support_ticket_events`), private attachments (`ticket_attachments` +
+  `support-attachments` bucket), and an SLA scan every 10 minutes that
+  escalates overdue tickets and notifies the user and the admin team.
+  Internal notes are now excluded from the owner's message policy (they were
+  readable before). Owners may only confirm resolution, close or reopen; the
+  SLA/priority/assignment fields are server-owned. Admin resolution requires
+  the user's confirmation or a written note of at least 10 characters — the
+  "never resolve unverified" rule is enforced in the database, not the UI.
+  Frontend: Help Centre now shows the commitment, the eight support
+  categories, support@growlanzo.com and security@growlanzo.com; the footer,
+  client settings and freelancer account tab link to it. The ticket page has
+  SLA chips, attachments, ticket history and a two-step resolve; the admin
+  page has SLA counts, overdue/at-risk filters, priority, assignment,
+  internal notes and escalation. Email: acknowledgement on create plus
+  support_reply and support_resolved through the existing Brevo sender
+  (`support@growlanzo.com`).
+- Verified: `typecheck` 0, `lint` 0 errors, `vitest` 1091 passed / 1 skipped,
+  `build` green, docs map regenerated. NOT verified: the migration against the
+  live database and the Zoho/FreeBuff inbox wiring (needs the founder's Zoho
+  connection); pricing/terms copy still states 2 business days / 12 business
+  hours and awaits a founder decision because it is legal/pricing copy.
