@@ -72,12 +72,18 @@ function regionBaseUrl(region: string): { accounts: string; mail: string } {
   return map[r] || map.com
 }
 
+interface TokenResult {
+  token: string | null
+  /** Zoho's own error code (e.g. invalid_client). Never contains a secret. */
+  error: string | null
+}
+
 async function refreshZohoToken(
   clientId: string,
   clientSecret: string,
   refreshToken: string,
   region: string,
-): Promise<string | null> {
+): Promise<TokenResult> {
   const base = regionBaseUrl(region).accounts
   try {
     const body = new URLSearchParams({
@@ -91,19 +97,25 @@ async function refreshZohoToken(
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: body.toString(),
     })
-    if (!resp.ok) {
-      console.error('[support-email-poll] token refresh failed:', resp.status)
-      return null
+    const text = await resp.text()
+    let data: Record<string, unknown> | null = null
+    try {
+      data = JSON.parse(text) as Record<string, unknown>
+    } catch {
+      data = null
     }
-    const data = await resp.json()
     if (typeof data?.access_token === 'string' && data.access_token) {
-      return data.access_token
+      return { token: data.access_token, error: null }
     }
-    console.error('[support-email-poll] no access_token in refresh response')
-    return null
+    // Zoho answers 200 with {error:"invalid_client"} for a data-centre or
+    // client mismatch, so the status alone does not explain the failure.
+    const code = typeof data?.error === 'string' ? data.error : `http_${resp.status}`
+    console.error('[support-email-poll] token refresh failed:', code)
+    return { token: null, error: code }
   } catch (e) {
-    console.error('[support-email-poll] token refresh error:', e instanceof Error ? e.message : 'unknown')
-    return null
+    const message = e instanceof Error ? e.message : 'unknown'
+    console.error('[support-email-poll] token refresh error:', message)
+    return { token: null, error: 'network_error' }
   }
 }
 
@@ -179,9 +191,14 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'Zoho account/folder not configured' }, 503, corsHeaders)
   }
 
-  const accessToken = await refreshZohoToken(clientId, clientSecret, refreshToken, region)
+  const { token: accessToken, error: tokenError } = await refreshZohoToken(
+    clientId,
+    clientSecret,
+    refreshToken,
+    region,
+  )
   if (!accessToken) {
-    return json({ error: 'Could not obtain Zoho access token' }, 502, corsHeaders)
+    return json({ error: 'Could not obtain Zoho access token', zoho_error: tokenError }, 502, corsHeaders)
   }
 
   // ── List recent Inbox messages ────────────────────────────────────────────
