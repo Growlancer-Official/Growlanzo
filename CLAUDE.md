@@ -1480,7 +1480,13 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   with one review per member and no invented testimonials. Consistency pass:
   Help Center support icon/copy and CTAs now point at the AI Support Center
   (emerald, no orange), the workspace pay button uses emerald, nav label is
-  "Support". Verified: typecheck, build (68 HTML files) and the support guards
-  (aiSupportTicket, supportSla, dashboardSection, emailIdentityHygiene,
-  launchSurfaceFixes, sqlMigrationSyntax — 91 tests) pass. Not verified: the
-  live DB tables (no Supabase credentials here) and the signed-in chat UI.
+  "Support". Verified: typecheck, lint (0 errors), build (68 HTML files), full
+  suite (99 files, 1110 tests) and the support guards pass; Backend Deploy run
+  48739726305 succeeded and applied migration 20271223000000 live. Live E2E with
+  the seeded test client (real login, real RLS): support session insert 201,
+  bump/resolve RPC 204, review insert 201, anon read 200, stats
+  `{review_count:1, average_stars:5, solved_count:1}`, review without a session
+  refused 400. The Support Center UI rendered, the rating published, and the
+  homepage showed it live (5.0/5, 100% solved). The AI support endpoint answered
+  HTTP 200 from the https://www.growlanzo.com origin with that CORS header. Test
+  rows were removed after the run; the three test accounts remain.
