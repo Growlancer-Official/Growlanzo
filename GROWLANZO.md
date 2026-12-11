@@ -8,7 +8,7 @@
 > verification matrix) and the dated engineering log lives in `CLAUDE.md`
 > (newest entry at the bottom). This file is the handover document for humans.
 
-Last full audit: 2026-12-11 (support desk, Zoho Mail polling, investor deck).
+Last full audit: 2026-12-11 (in-app support, 500-user sweep, investor deck).
 
 ---
 
@@ -22,12 +22,14 @@ workflow:
   projects, deliver milestones, get paid into a wallet and withdraw.
 - **Clients** post projects, compare freelancers, fund escrow, review milestones.
 - **Admins** moderate projects, disputes, wallets, withdrawals, KYC and email.
-- **Support desk** (added 2026-12-10): every ticket gets a human ID
-  (`GRW-YYMM-XXXXXX`), a 1-hour acknowledgement clock and a 24-hour resolution
-  target, a 7-state workflow, an audit trail, private attachments and email on
-  every status change. AI answers the first line; a human can take over. Mail
-  goes out from `support@growlanzo.com` through Brevo, and inbound mail is read
-  from the Zoho inbox by a poller (see §11).
+- **Support desk** (in-app only since 2026-12-11): AI Support holds the whole
+  conversation in any language, reads the member's live account state (wallet,
+  escrow, contracts, disputes, tickets) and the page they are on. A saved ticket
+  is the only fallback, with a human ID (`GRW-YYMM-XXXXXX`), a 1-hour
+  acknowledgement clock, a 24-hour target, a 7-state workflow, an audit trail
+  and private attachments. No mailbox is needed: the Zoho poller was retired, and
+  users are never sent to an external address. Status-change mail still goes out
+  from `support@growlanzo.com` through Brevo.
 
 Public site: `https://www.growlanzo.com` · Supabase project: `zttwsjehcgaicziqyxpq`
 (region `ap-southeast-1`).
@@ -108,14 +110,12 @@ Still needed from the owner (code reads them, the edge does not have them):
 | `BREVO_WEBHOOK_SECRET` | `brevo-webhook` | every event rejected (function answers 503) |
 | `RAZORPAY_ACCOUNT_NUMBER` | `withdrawal`, `admin-withdrawal` | RazorpayX payout cannot be created |
 | `ADMIN_SIGNUP_SECRET` | `admin-signup` | admin signup code check impossible |
-| `SUPPORT_INBOUND_SECRET` | `support-email-inbound`, `support-email-poll` | inbound mail answers 503 and writes nothing (fail-closed) |
-| `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN` | `support-email-poll` | the poller cannot read the Zoho inbox |
+| `SUPPORT_INBOUND_SECRET` | `support-email-inbound` | optional inbound mail answers 503 and writes nothing (fail-closed) |
 
-Zoho poller values (non-secret, already verified live): `ZOHO_REGION=in`,
-`ZOHO_ACCOUNT_ID=8090363000000002002`,
-`ZOHO_INBOX_FOLDER_ID=8090363000000002008`. The pg_cron job passes
-`cron_settings.cron_secret`; set that row in the database to the same value as
-`SUPPORT_INBOUND_SECRET` (never commit it).
+Support itself is **in-app only**. The Zoho Mail poller was retired on
+2026-12-11: the AI Support chat resolves the issue, and a saved ticket is the
+only fallback. No mailbox token is needed for support to work, and users are
+never sent to an external address.
 
 Optional (code has a default): `PAYPAL_WEBHOOK_ID` + `PAYPAL_ENABLED` (PayPal stays
 off), `RAZORPAY_PAYOUT_WEBHOOK_SECRET` (falls back to `RAZORPAY_WEBHOOK_SECRET`),
@@ -209,8 +209,7 @@ Authenticated functions (gateway JWT check on): `ai-matching`, `ai-writer`, `exa
 `email-admin`, `project-notifications`, `admin-*`, `invoice`, `withdrawal`, `submit-report`, …
 Server-to-server (`verify_jwt=false`, secret verified inside): `razorpay-webhook`,
 `paypal-webhook`, `razorpay-payout-webhook`, `brevo-webhook`, `support-email-inbound`
-(shared secret in the header or `?secret=`), `support-email-poll` (accepts
-`CRON_SECRET`, `SUPPORT_INBOUND_SECRET` or `cron_settings.cron_secret`), and the cron
+(optional, shared secret in the header or `?secret=`), and the cron
 functions (`subscription-billing-cron`, `milestone-auto-release`,
 `security-alert-notify`, `support_sla_scan` every 10 minutes) which require
 `CRON_SECRET`.
@@ -235,9 +234,9 @@ Public paid launch is currently **no** for owner-side reasons, not code reasons:
 - Legal identity / grievance contact and refund wording pending founder decision.
 - Marketplace is empty (no seeded supply).
 - Grow Coin deploy pending.
-- Inbound support email is fail-closed until the owner sets
-  `SUPPORT_INBOUND_SECRET` and the matching `cron_settings.cron_secret` row; the
-  Zoho poller then runs every 2 minutes. Outbound support mail already works.
+- Support is fully in-app (AI chat + saved ticket fallback). Optional inbound
+  email stays fail-closed until the owner sets `SUPPORT_INBOUND_SECRET`; support
+  does not depend on it.
 
 Public posture until the payment path is proven: **invite-only beta, money handled manually**.
 

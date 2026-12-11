@@ -48,6 +48,31 @@ const verifySteps: SupportStep[] = [
   },
 ];
 
+const anyIssueSteps: SupportStep[] = [
+  {
+    text: 'Tell me the problem in your own language — Hindi, Hinglish, Tamil, Bengali, Marathi, anything. I read the account state and the page you are on, then give you the exact steps.\n\nYou can type below, or pick the closest case:',
+    options: [
+      { label: 'A page or button is not working', next: 1 },
+      { label: 'Money, payment or invoice looks wrong', next: 2 },
+      { label: 'Something else — I will type it', done: 'Type your question below in any language. I stay in this chat until it is solved — and if it needs the human team, tap **Still stuck** and I will save the whole conversation with your ticket. 🛠️' },
+    ],
+  },
+  {
+    text: 'Try these in order and stop as soon as it works:\n\n1. **Refresh the page** once (the app retries the data).\n2. **Sign out and sign in again** with the same GitHub/LinkedIn account.\n3. Open the same page in a new tab — if it works there, the old tab had a stale session.\n4. If a button does nothing, check whether the form above it is complete; a missing field silently blocks the action.\n5. Still broken? Send me the **exact error text**, the page name and what you tapped. I will narrow it down.',
+    options: [
+      { label: 'That fixed it — thanks!', done: 'Good. If it comes back, open this chat and describe the exact step that broke — the history stays saved here. ✅' },
+      { label: 'Still broken — keep going', done: 'Understood. Tap **Still stuck** below the conversation and I will save this as a support ticket with your full history, so the human team sees the exact page and error without you repeating anything. 🛠️' },
+    ],
+  },
+  {
+    text: 'For a money question, the app itself is the source of truth:\n\n1. **Payments** page: every wallet movement, refund and invoice is listed with a date and status.\n2. **Contracts**: escrow shows as funded, held or released per contract.\n3. **Invoices**: each release creates a real invoice with the 5% fee shown separately.\n4. If a charge appears twice, do not pay again — tell me the amount, date and the last 4 characters of the reference, and I will tell you exactly which row to check.',
+    options: [
+      { label: 'I found it — thanks!', done: 'Good — the ledger on the Payments page is always the real record. 💰' },
+      { label: 'It is still wrong', done: 'Tap **Still stuck** and I will save this as a ticket with the exact amounts you just saw. Money issues are checked by the human team against the real ledger. 🛡️' },
+    ],
+  },
+];
+
 export const FREELANCER_SUPPORT_TOPICS: SupportTopic[] = [
   {
     id: 'payments-withdrawals',
@@ -153,6 +178,13 @@ export const FREELANCER_SUPPORT_TOPICS: SupportTopic[] = [
         options: [{ label: 'Open Premium page', done: 'Go to Premium → Manage Plan → Cancel. Your features stay active until the billing period ends. 👑' }, { label: 'Got it — thanks!', done: 'Anytime! Premium is your choice, always. 👑' }],
       },
     ],
+  },
+  {
+    id: 'any-issue',
+    title: 'Something else',
+    emoji: '🛠️',
+    description: 'Any problem — describe it in your language',
+    steps: anyIssueSteps,
   },
   {
     id: 'proposals-services',
@@ -292,6 +324,13 @@ export const CLIENT_SUPPORT_TOPICS: SupportTopic[] = [
     emoji: '🛡️',
     description: 'Verification is Coming Soon',
     steps: verifySteps,
+  },
+  {
+    id: 'any-issue',
+    title: 'Something else',
+    emoji: '🛠️',
+    description: 'Any problem — describe it in your language',
+    steps: anyIssueSteps,
   },
   {
     id: 'account-settings',

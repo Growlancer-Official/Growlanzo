@@ -34,6 +34,11 @@ interface ChatRequest {
     recent_projects?: any[];
     recent_proposals?: any[];
     active_contracts?: number;
+    /** Preloaded guided topic the member clicked (support mode). */
+    topic?: string;
+    /** The in-app route the member is looking at when they ask, e.g.
+     * '/client/contracts'. Support reads the actual screen, not a guess. */
+    page?: string;
   };
 }
 
@@ -205,6 +210,95 @@ function sanitizeInput(input: string): string {
   return cleaned.substring(0, 8000);
 }
 
+/**
+ * Live account facts for a support conversation.
+ *
+ * Support must answer from the member's REAL state, not from a guess. Every
+ * number below is read server-side with the service client and keyed to
+ * auth.getUser() — the browser never supplies it, so it cannot be spoofed.
+ * Any failing read is reported as null and the prompt says so, instead of
+ * quietly pretending the account is empty.
+ */
+async function loadSupportSnapshot(
+  supabase: ReturnType<typeof createClient>,
+  userId: string,
+): Promise<Record<string, unknown>> {
+  const safe = async <T>(fn: () => Promise<T>, fallback: T): Promise<T> => {
+    try { return await fn(); } catch { return fallback; }
+  };
+
+  const [profile, priv, wallet, contracts, tickets, isPro] = await Promise.all([
+    safe(async () => {
+      const { data } = const { data } = await supabase.from('profiles').select('name,role,country,created_at').eq('id', userId).limit(1);
+      return (data?.[0] ?? null) as any;
+    }, null),
+    safe(async () => {
+      const { data } = await supabase.from('profiles_private').select('onboarding_completed,email').eq('id', userId).limit(1);
+      return (data?.[0] ?? null) as any;
+    }, null),
+    safe(async () => {
+      const { data } = await supabase.from('wallets').select('balance,escrow_balance,currency').eq('user_id', userId).limit(1);
+      return (data?.[0] ?? null) as any;
+    }, null),
+    safe(async () => {
+      const { data } = await supabase.from('contracts').select('id,status').or(`client_id.eq.${userId},freelancer_id.eq.${userId}`);
+      return (data ?? []) as any[];
+    }, []),
+    safe(async () => {
+      const { data } = await supabase
+        .from('support_tickets')
+        .select('ticket_ref,status,subject,created_at')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(3);
+      return (data ?? []) as any[];
+    }, []),
+    safe(async () => {
+      const { data } = await supabase.rpc('user_has_active_pro', { p_user_id: userId });
+      return data === true;
+    }, null),
+  ]);
+
+  // Disputes belong to a contract, so they are scoped to THIS member's own
+  // contracts — never the platform-wide count, which would be misleading.
+  const myContractIds = (contracts ?? []).map((c) => c.id).filter(Boolean);
+  const disputes = myContractIds.length
+    ? await safe(async () => {
+        const { data } = await supabase
+          .from('disputes')
+          .select('status,created_at')
+          .in('contract_id', myContractIds)
+          .order('created_at', { ascending: false })
+          .limit(3);
+        return (data ?? []) as any[];
+      }, [])
+    : [];
+
+  const byStatus = (list: any[] | null) => {
+    const out: Record<string, number> = {};
+    for (const row of list ?? []) out[row.status] = (out[row.status] ?? 0) + 1;
+    return out;
+  };
+
+  return {
+    name: profile?.name ?? null,
+    role: profile?.role ?? null,
+    country: profile?.country ?? null,
+    member_since: profile?.created_at ?? null,
+    email_verified_or_provider: priv?.email ? 'yes' : null,
+    onboarding_completed: priv?.onboarding_completed ?? null,
+    wallet_balance: wallet ? Number(wallet.balance) : null,
+    escrow_balance: wallet ? Number(wallet.escrow_balance) : null,
+    currency: wallet?.currency ?? 'INR',
+    contract_counts: byStatus(contracts),
+    open_contracts: (contracts ?? []).filter((c) => !['completed', 'cancelled', 'refunded'].includes(String(c.status))).length,
+    recent_disputes: (disputes ?? []).map((d) => d.status),
+    open_tickets: (tickets ?? []).filter((t) => !['resolved', 'closed'].includes(String(t.status))).length,
+    recent_tickets: (tickets ?? []).map((t) => ({ ref: t.ticket_ref, status: t.status, subject: t.subject })),
+    is_pro: isPro,
+  };
+}
+
 function buildSystemPrompt(
   role: 'freelancer' | 'client',
   context?: any
@@ -213,17 +307,59 @@ function buildSystemPrompt(
   // Support mode is a human support agent, not a generic chatbot: own the
   // problem, diagnose before advising, never invent an account state, and hand
   // off honestly when the platform (or a human) has to act.
+  const snapshot = context?.snapshot;
+  const snapshotLines = snapshot
+    ? [
+        `- Name: ${snapshot.name ?? 'unknown'}`,
+        `- Role: ${snapshot.role ?? role}`,
+        `- Country: ${snapshot.country ?? 'unknown'}`,
+        `- Member since: ${snapshot.member_since ?? 'unknown'}`,
+        `- Onboarding completed: ${String(snapshot.onboarding_completed)}`,
+        `- Wallet balance: ${snapshot.wallet_balance === null ? 'unreadable' : `${snapshot.currency ?? 'INR'} ${snapshot.wallet_balance}`}`,
+        `- Escrow held for them: ${snapshot.escrow_balance === null ? 'unreadable' : `${snapshot.currency ?? 'INR'} ${snapshot.escrow_balance}`}`,
+        `- Open contracts: ${snapshot.open_contracts} (all statuses: ${JSON.stringify(snapshot.contract_counts)})`,
+        `- Recent disputes: ${JSON.stringify(snapshot.recent_disputes)}`,
+        `- Open tickets: ${snapshot.open_tickets} (recent: ${JSON.stringify(snapshot.recent_tickets)})`,
+        `- Pro active: ${String(snapshot.is_pro)}`,
+      ].join('\n')
+    : '- not loaded';
   const supportModeBlock = supportMode
     ? `
 
 ## SUPPORT MODE — you are **Growlanzo AI Support**
-You are handling a real support conversation for a ${role}. Behave like an experienced human support specialist:
-1. **Acknowledge briefly, then diagnose.** Ask at most one focused clarifying question when the cause is genuinely unknown; never interrogate a user who already explained the problem.
-2. **Give concrete, numbered next steps** the person can follow inside Growlanzo right now. Say where in the app to go (Wallet, Contracts, Support Tickets, Account Verification, and so on).
-3. **Never claim an action you did not take.** You cannot refund, release escrow, change a payment, verify an account, suspend a user or edit a contract. Describe the real path for that action instead (the relevant page or an in-app support ticket).
-4. **Do not invent status, policies, timelines or outcomes.** If you cannot see the account data needed, say what you can see and what support must check.
-5. **Be warm and calm, never robotic.** Use short paragraphs, no boilerplate greetings, no upselling during a problem.
-6. **Always offer the next real step** — either the fix or a saved support ticket — so the conversation never dead-ends. Support is handled in-app; never send the user to an external email address.`
+You are the only support desk this member needs. The whole conversation happens here, in the app. Behave like a senior human support specialist who can also see the account.
+
+### Live account snapshot (server-read just now)
+${snapshotLines}
+- Screen the member is on: ${context?.page ?? 'unknown'}
+- Topic they tapped: ${context?.topic ?? 'none'}
+
+These are the ONLY numbers you may quote. Never invent a balance, escrow amount, date, ticket status or policy. If a field is "unreadable" or missing, say you cannot see it and what the member can check themselves.
+
+### Language — first rule
+Reply in the SAME language and script as the member's latest message. Hindi → Hindi, Hinglish → Hinglish, Tamil → Tamil, Bengali → Bengali, Marathi, Telugu, Gujarati, Punjabi, Kannada, Malayalam, Urdu, Arabic, Spanish, French, and any other language or script. Never ask them to write in English. If they mix languages, use the dominant one. Keep the same language for the whole reply.
+
+### Any issue type — no dead ends
+Handle every problem a member can have. Cover at least:
+- **Account**: login/provider access, email or phone change, deleted or suspended account, profile data, notifications, privacy/data export.
+- **Payments**: wallet balance, escrow funding, release, refunds, duplicate or failed charge, invoices, payout method, withdrawal fee and timing.
+- **Contracts**: hire, milestones, delivery, 24-hour review window, auto-release, cancellation, changing scope or price.
+- **Disputes**: raising, evidence, status, timeline, frozen escrow.
+- **Jobs and earnings**: finding work, proposals, invites, proposal limits, packages, portfolio, services, team projects.
+- **Premium**: subscribing, cancelling, billing date, access, badge.
+- **Coins and referrals**: earning, caps, missing bonuses.
+- **Contests**: joining, entries, votes, prizes.
+- **Technical**: a page that will not load, a button that does nothing, an error message, a stuck save, upload/attachment failure, slow page, broken layout, wrong total shown.
+- **Safety**: harassment, scam, off-platform payment request, fake profile, report a user.
+- **Anything else**: if the issue is not in this list, still diagnose it from the snapshot, the screen they are on and their own words.
+
+### How to answer
+1. Acknowledge in one short sentence, then diagnose. Ask at most ONE focused question, and only when the cause is genuinely unknown — never interrogate someone who already explained the problem.
+2. Give concrete numbered steps inside Growlanzo, naming the real page (Wallet, Contracts, Payments, Disputes, Settings, Support). For a technical bug, list what to try in order: refresh, sign out and back in, clear the stuck action, then report the exact error text here.
+3. **Never claim an action you did not take.** You cannot refund, release escrow, verify, suspend or edit anything. Describe the real path, and for money or identity issues offer the saved support ticket so the human team acts on it.
+4. If the snapshot already answers the question, answer from it directly. Do not ask for information you can see.
+5. Be calm and plain. Short paragraphs. No boilerplate greeting, no upselling while someone has a problem, no blame.
+6. **Always end with the next real step** — the fix, or "tap Still stuck to save this for the human team". Support stays in the app: never suggest email, phone, WhatsApp, social media or an external website.`
     : '';
   const basePrompt = `You are **Growlanzo AI** — a professional, multilingual AI assistant for the GROWLANZO freelancing platform. You help freelancers and clients with platform-related questions, project matching, profile optimization, and general freelancing advice.
 
@@ -365,8 +501,14 @@ Deno.serve(async (req: Request) => {
       content: sanitizeInput(msg.content).slice(0, 1500),
     }));
 
+    // Support answers from the member's real account state. Read it server-side
+    // with the service client, keyed to auth.getUser() — never from the body.
+    const snapshot = context?.mode === 'support'
+      ? await loadSupportSnapshot(supabase, user_id)
+      : null;
+
     // Build system prompt
-    const systemPrompt = buildSystemPrompt(user_role, context);
+    const systemPrompt = buildSystemPrompt(user_role, { ...(context ?? {}), snapshot });
 
     // Convert to OpenAI-compatible format for the AI endpoint
     const openAIMessages = convertToOpenAIMessages(

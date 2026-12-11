@@ -190,9 +190,10 @@ check. If something was not verified, write "not verified" and why.
 **As of 2026-12-11:** engineering is green (typecheck, lint, 99 test files,
 build with 67 HTML files, each with its own <title>/canonical/robots — docs map,
 public pages rendered at 375px + 1280px with 0 overflow), and the support desk is
-live: 1-hour acknowledgement, 24-hour resolution target, AI first line, mail from
-`support@growlanzo.com`, and a Zoho inbox poller every 2 minutes (needs
-`SUPPORT_INBOUND_SECRET` + `cron_settings.cron_secret` from the owner), but
+live and fully in-app: AI Support reads the problem and resolves it in the chat,
+the saved ticket is the only fallback, and no mailbox or external address is
+required (the Zoho poller was retired 2026-12-11). Outbound support mail still
+goes from `support@growlanzo.com`, but
 public paid launch is still **NO** for the same owner-only reasons tracked
 in `GROWLANZO.md` §12: payouts disabled (A1), no real payment ever run
 (A2), Brevo SPF record (A9), KYC in development mode (A4), legal identity /

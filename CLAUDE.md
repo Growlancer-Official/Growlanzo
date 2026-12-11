@@ -1527,3 +1527,30 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   `admin-data` edge function CORS allow-list does not include the chat preview
   origin (its real behaviour is covered by the admin phase over HTTPS).
 - Zoho inbound token blocker is unchanged and separate from this sweep.
+
+### 11 Dec 2026 — support is in-app only; Zoho retired; AI Support reads the account
+
+- **Removed the mailbox path.** `support-email-poll` (Zoho Mail REST + pg_cron
+  every 2 minutes) is deleted, its `config.toml` block is gone, and migration
+  `20271224000000_retire_zoho_mail_support.sql` unschedules
+  `growlancer-support-email-poll` and drops `support_email_processed`. Reason:
+  support must never need the member to leave the app, and the poller was dead
+  anyway (invalid refresh token, 0 processed rows). Outbound Brevo mail and the
+  optional provider-agnostic `support-email-inbound` webhook are unchanged.
+- **AI Support now answers from real account state.** The edge function reads a
+  server-side snapshot keyed to `auth.getUser()` — name, role, country, member
+  since, onboarding, wallet balance, escrow held, contract status counts, this
+  member's own recent disputes, open tickets, Pro flag — and the browser sends
+  the page path (`context.page`) plus the tapped topic. The prompt may quote only
+  those numbers and must say "unreadable" rather than invent one.
+- **Prompt coverage widened:** reply in the member's language and script
+  (Hinglish included), never ask for English; handle account, payments, contracts,
+  disputes, jobs, Premium, coins/referrals, contests, technical bugs, safety and
+  anything not listed; never claim an action it did not take; never send the user
+  to email/phone/social; always end with a next step, and offer the saved ticket
+  for money or identity issues. New guided "Something else / any problem" topic
+  for both roles, and the Support Center copy now says "no email, no ticket
+  needed" and "never leaves the app".
+- Verified locally: `tsc --noEmit` 0, scoped eslint 0. Live check after Backend
+  Deploy (below) — the AI reply is exercised with a throwaway account and then
+  that account is deleted.

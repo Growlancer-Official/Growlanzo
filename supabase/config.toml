@@ -469,16 +469,11 @@ verify_jwt = false
 [functions.brevo-webhook]
 verify_jwt = false
 
-# Inbound support email (Zoho Mail via FreeBuff or a Zoho webhook). No Supabase
-# JWT: the function verifies its own shared secret and refuses every request
-# while SUPPORT_INBOUND_SECRET is unset (fail-closed).
+# Optional inbound support email (any provider webhook). Support itself is
+# in-app: this function is not part of the user path. No Supabase JWT: it
+# verifies its own shared secret and refuses every request while
+# SUPPORT_INBOUND_SECRET is unset (fail-closed).
 [functions.support-email-inbound]
-verify_jwt = false
-
-# Zoho Mail polling (free-plan alternative to outgoing webhooks). Called by
-# pg_cron every 2 minutes with a CRON_SECRET bearer token. No Supabase JWT;
-# the function verifies CRON_SECRET / SUPPORT_INBOUND_SECRET internally.
-[functions.support-email-poll]
 verify_jwt = false
 
 # Admin email console — called from the browser with the admin's JWT; the

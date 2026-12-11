@@ -13,9 +13,9 @@ Total tracked structure: **839 files** across 12 groups.
 | Components | 61 |
 | Context & hooks | 10 |
 | Client libraries & services | 80 |
-| Edge functions | 39 |
+| Edge functions | 38 |
 | Edge shared modules | 15 |
-| Database migrations | 367 |
+| Database migrations | 368 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 99 |
 | Operational scripts | 52 |
@@ -303,7 +303,7 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/withdrawal.ts`
 - `src/lib/workflowService.ts`
 
-## Edge functions (39)
+## Edge functions (38)
 
 One directory per deployed function; `_shared` is imported, never deployed on its own.
 
@@ -343,7 +343,6 @@ One directory per deployed function; `_shared` is imported, never deployed on it
 - `supabase/functions/submit-report/index.ts`
 - `supabase/functions/subscription-billing-cron/index.ts`
 - `supabase/functions/support-email-inbound/index.ts`
-- `supabase/functions/support-email-poll/index.ts`
 - `supabase/functions/twofa-management/index.ts`
 - `supabase/functions/withdrawal/index.ts`
 
@@ -367,7 +366,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (367)
+## Database migrations (368)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -738,6 +737,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271221000000_support_autonomous_ai.sql`
 - `supabase/migrations/20271222000000_support_email_poll.sql`
 - `supabase/migrations/20271223000000_in_app_support_reviews.sql`
+- `supabase/migrations/20271224000000_retire_zoho_mail_support.sql`
 
 ## Archived migrations (not applied) (6)
 

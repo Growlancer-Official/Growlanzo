@@ -297,7 +297,13 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
             user_role: context,
             messages: history,
             context: chatMode === 'support'
-              ? { mode: 'support', topic: activeTopic?.title || undefined }
+              ? {
+                  mode: 'support',
+                  topic: activeTopic?.title || undefined,
+                  // The real screen the member is looking at, so support reads
+                  // the actual page instead of guessing from the question.
+                  page: typeof window !== 'undefined' ? window.location.pathname : undefined,
+                }
               : undefined,
           }),
           signal: abortControllerRef.current.signal,
@@ -741,7 +747,7 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
               </div>
               <h4 className="font-semibold text-slate-900 mb-1">How can we help you today?</h4>
               <p className="text-sm text-slate-500">
-                Pick a topic — no typing needed. Every topic takes you through a quick guided flow.
+                Pick a topic, or type your problem in any language. Every issue is handled here — no email needed.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
