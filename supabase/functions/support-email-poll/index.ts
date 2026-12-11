@@ -220,7 +220,11 @@ Deno.serve(async (req: Request) => {
   // ── Zoho OAuth: exchange refresh token for access token ───────────────────
   const clientId = (Deno.env.get('ZOHO_CLIENT_ID') ?? '').trim()
   const clientSecret = (Deno.env.get('ZOHO_CLIENT_SECRET') ?? '').trim()
-  const refreshToken = (Deno.env.get('ZOHO_REFRESH_TOKEN') ?? '').trim()
+  // Strip whitespace and accidental JSON quotes from a dashboard paste.
+  const refreshToken = (Deno.env.get('ZOHO_REFRESH_TOKEN') ?? '')
+    .trim()
+    .replace(/^["']+/, '')
+    .replace(/["']+$/, '')
   const region = (Deno.env.get('ZOHO_REGION') ?? 'in').trim()
   const accountId = (Deno.env.get('ZOHO_ACCOUNT_ID') ?? '').trim()
   const folderId = (Deno.env.get('ZOHO_INBOX_FOLDER_ID') ?? '').trim()
@@ -244,7 +248,18 @@ Deno.serve(async (req: Request) => {
     const regionProbe = await probeZohoRegions(clientId, clientSecret, refreshToken)
     console.error('[support-email-poll] region probe:', JSON.stringify(regionProbe))
     return json(
-      { error: 'Could not obtain Zoho access token', zoho_error: tokenError, region_probe: regionProbe },
+      {
+        error: 'Could not obtain Zoho access token',
+        zoho_error: tokenError,
+        // Shape only: enough to spot a wrong paste, never the value itself.
+        token_shape: {
+          len: refreshToken.length,
+          has_space: /\s/.test(refreshToken),
+          has_quote: /["']/.test(refreshToken),
+          looks_like_zoho: /^1000\.[0-9a-f]+\.[0-9a-f]+$/i.test(refreshToken),
+        },
+        region_probe: regionProbe,
+      },
       502,
       corsHeaders,
     )
