@@ -187,13 +187,15 @@ check. If something was not verified, write "not verified" and why.
 
 ## 11. Current state snapshot (update when it changes)
 
-**As of 2026-11-06:** engineering is green (typecheck, lint, 76 test files,
-build with **33 genuinely prerendered pages** — 66 HTML files, each with its own
-<title>/canonical/robots — docs map, 25 public pages rendered at 375px + 1280px
-with 0 overflow),
-but public paid launch is still **NO** for the same owner-only reasons tracked
+**As of 2026-12-11:** engineering is green (typecheck, lint, 99 test files,
+build with 67 HTML files, each with its own <title>/canonical/robots — docs map,
+public pages rendered at 375px + 1280px with 0 overflow), and the support desk is
+live: 1-hour acknowledgement, 24-hour resolution target, AI first line, mail from
+`support@growlanzo.com`, and a Zoho inbox poller every 2 minutes (needs
+`SUPPORT_INBOUND_SECRET` + `cron_settings.cron_secret` from the owner), but
+public paid launch is still **NO** for the same owner-only reasons tracked
 in `GROWLANZO.md` §12: payouts disabled (A1), no real payment ever run
-(A2), Brevo IP restriction (A9), KYC in development mode (A4), legal identity /
+(A2), Brevo SPF record (A9), KYC in development mode (A4), legal identity /
 grievance contact (A10), empty marketplace (A8), Grow Coin deploy (A11).
 Public posture until A1+A2: **invite-only beta, money handled manually**.
 

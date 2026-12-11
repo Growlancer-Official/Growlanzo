@@ -1418,3 +1418,27 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   or cron_settings.cron_secret.
 
 - 2026-12-10 Element audit overflow fix: LayoutSkeleton title bar `h-3 w-96` could overflow the 375px container (2 flags in client group strict audit). Added `max-w-full` to cap it at the container width while keeping 384px on wider screens. Same guard added to LoadingSkeleton `h-4 w-96`. Build green; browser audit not runnable in this sandbox (no Chrome binary), so verification is deferred to CI.
+
+- 2026-12-11 Investor deck build: `scripts/deck/build-investor-deck.py` builds the
+  15-slide PPTX from the 4 Dec live captures (`pitch-deck-images/`), and
+  `scripts/deck/render-deck-preview.py` rasterises it with python-pptx + Pillow
+  (no LibreOffice needed). Fixed three defects: the subtitle on 8 slides sat
+  under the screenshot card (subtitle moved to y+0.72), the matching weights now
+  read 45/20/15/12/8 from `src/lib/aiMatching.ts` (category/skills/experience/
+  budget/availability; there is no reputation term), and the referral cap now
+  reads 199/100 coins per month instead of a 5/month claim. Deck output and raw
+  captures are local only (`.gitignore` adds `pitch-deck-images/`,
+  `pitch-deck/slides/`, `pitch-deck-screenshots.zip`); rebuild with
+  `python3 scripts/deck/build-investor-deck.py`. Verified: 15 slides rebuilt and
+  all 15 previews inspected at 1334x750 with no text/card overlap. The ₹ figures
+  are from the 4 Dec capture — re-capture before sending to an investor.
+
+- 2026-12-11 Docs sync after the 10 Dec support work: `GROWLANZO.md` now records
+  the support desk (1h/24h clocks, AI first line, `support@growlanzo.com`), the
+  Zoho inbox poller, 39 edge functions, the owner secrets still missing
+  (`SUPPORT_INBOUND_SECRET`, `ZOHO_CLIENT_ID/SECRET/REFRESH_TOKEN`,
+  `cron_settings.cron_secret`) and the fail-closed inbound blocker. `AGENTS.md`
+  §11 snapshot moved to 2026-12-11 (99 test files, 67 HTML files, support desk).
+  `docs/blueprint/BACKEND.md` gained rows 34/35 for `support-email-inbound` and
+  `support-email-poll` and now says 35 of 39 functions are documented. Verified:
+  `npm run build` green, `npm run docs:check` current.

@@ -52,6 +52,12 @@ screenshots/
 !investor-pitch-deck/screenshots/
 !investor-pitch-deck/screenshots/*.png
 
+# Investor deck build output and raw captures (large binaries; rebuild from
+# scripts/deck/build-investor-deck.py or re-capture with scripts/e2e/pitch-deck-*.cjs).
+pitch-deck-images/
+pitch-deck-screenshots.zip
+pitch-deck/slides/
+
 # Packaged release archives (built artefacts, not source) — never commit.
 release/
 
