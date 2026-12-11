@@ -502,6 +502,11 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
   };
 
   const supportTicketPath = user?.role === 'client' ? '/client/support-tickets' : '/dashboard/support-tickets';
+  // The guided topics are the fastest route to a fix, so they stay on screen
+  // until the member asks something themselves. The welcome message alone is
+  // not a reason to hide them — the old `messages.length === 0` check was never
+  // true after that greeting, so the whole topic grid was invisible.
+  const hasUserMessage = messages.some((m) => m.role === 'user');
 
   const handleOpenTicket = async () => {
     if (!user?.id || escalation.busy || escalation.ticketId) return;
@@ -739,7 +744,7 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-3 space-y-4">
-        {messages.length === 0 && chatMode === 'support' && supportTopics.length > 0 && (
+        {!hasUserMessage && chatMode === 'support' && supportTopics.length > 0 && (
           <div className="py-4">
             <div className="text-center mb-3">
               <div className="p-4 bg-emerald-100 rounded-full w-10 h-10 mx-auto mb-2">

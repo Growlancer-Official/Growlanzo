@@ -1561,3 +1561,19 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   syntax-checked with `esbuild --bundle` before push. Migration
   `20271224000000` had already run in that failed deploy (db push runs first);
   the poller's cron job is unscheduled, so the stale copy is inert.
+- **Live proof (after Backend Deploy green on `9fb1104`):** a throwaway
+  freelancer with wallet ₹1,234 and escrow ₹5,000 asked in Hinglish "wallet me
+  thoda paisa dikh raha hai, escrow ka 5000 kahan gaya". The reply came back in
+  Hindi, quoted both real numbers, named the Contracts page, and offered "Still
+  stuck" — no external email or link. A second question (a dead "Post a project"
+  button) got ordered troubleshooting and the same in-app next step. The probe
+  account was deleted (0 left).
+- **Real UI bug found while looking at the screen:** the guided topic grid was
+  gated on `messages.length === 0`, but the welcome message is inserted on mount,
+  so the topics never rendered — the fastest path to a fix was invisible. The
+  gate is now "no user message yet". Verified in the cloud browser on
+  `/dashboard/support`: the grid shows Payments, Contracts, Disputes,
+  Verification, Premium and the new **Something else** topic, with "Pick a topic,
+  or type your problem in any language". Sending a chat message from the preview
+  origin answers "Failed to fetch" — the `ai-assistant` CORS allow-list covers
+  production, not the chat preview host (same known limit as before).
