@@ -119,6 +119,49 @@ async function refreshZohoToken(
   }
 }
 
+/**
+ * On a token failure, ask every Zoho data centre the same question. A token
+ * issued in one DC is rejected by the others with `invalid_code`, so this tells
+ * us whether the stored ZOHO_REGION is wrong. Returns status labels only — never
+ * a secret or a token.
+ */
+async function probeZohoRegions(
+  clientId: string,
+  clientSecret: string,
+  refreshToken: string,
+): Promise<Record<string, string>> {
+  const out: Record<string, string> = {}
+  for (const region of ['in', 'com', 'eu', 'com.au', 'jp', 'ca']) {
+    try {
+      const resp = await fetch(`${regionBaseUrl(region).accounts}/oauth/v2/token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          grant_type: 'refresh_token',
+          client_id: clientId,
+          client_secret: clientSecret,
+          refresh_token: refreshToken,
+        }).toString(),
+      })
+      const text = await resp.text()
+      let data: Record<string, unknown> | null = null
+      try {
+        data = JSON.parse(text) as Record<string, unknown>
+      } catch {
+        data = null
+      }
+      out[region] = typeof data?.access_token === 'string' && data.access_token
+        ? 'ok'
+        : typeof data?.error === 'string'
+          ? data.error
+          : `http_${resp.status}`
+    } catch {
+      out[region] = 'network_error'
+    }
+  }
+  return out
+}
+
 interface ZohoMessage {
   messageId?: string
   messageIdStr?: string
@@ -198,7 +241,13 @@ Deno.serve(async (req: Request) => {
     region,
   )
   if (!accessToken) {
-    return json({ error: 'Could not obtain Zoho access token', zoho_error: tokenError }, 502, corsHeaders)
+    const regionProbe = await probeZohoRegions(clientId, clientSecret, refreshToken)
+    console.error('[support-email-poll] region probe:', JSON.stringify(regionProbe))
+    return json(
+      { error: 'Could not obtain Zoho access token', zoho_error: tokenError, region_probe: regionProbe },
+      502,
+      corsHeaders,
+    )
   }
 
   // ── List recent Inbox messages ────────────────────────────────────────────
