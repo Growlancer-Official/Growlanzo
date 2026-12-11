@@ -115,12 +115,13 @@ async function main() {
   }
   const current = await getRes.json();
   console.log('\n📋 Current site_url:', current.site_url);
-  console.log('   Current redirect URLs:', (current.redirect_urls || []).length, 'entries');
+  const currentRedirects = (current.uri_allow_list || '').split(',').map((s) => s.trim()).filter(Boolean);
+  console.log('   Current redirect URLs:', currentRedirects.length, 'entries');
 
   // 2. Update config
   const patchBody = {
     site_url: SITE_URL,
-    redirect_urls: UNIQUE_REDIRECT_URLS,
+    uri_allow_list: UNIQUE_REDIRECT_URLS.join(','),
   };
 
   const patchRes = await fetch(
@@ -139,7 +140,8 @@ async function main() {
   const updated = await patchRes.json();
   console.log('\n✅ Config updated!');
   console.log('   site_url:', updated.site_url);
-  console.log('   redirect_urls:', (updated.redirect_urls || []).length, 'entries');
+  const updatedRedirects = (updated.uri_allow_list || '').split(',').map((s) => s.trim()).filter(Boolean);
+  console.log('   redirect_urls:', updatedRedirects.length, 'entries');
 
   // 3. Verify LinkedIn OIDC is reachable
   const ANON_KEY = getEnv('VITE_SUPABASE_ANON_KEY');

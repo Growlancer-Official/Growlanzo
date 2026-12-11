@@ -198,7 +198,7 @@ function secretInventory() {
   }
 
   const appUrl = configured.get('APP_URL');
-  if (appUrl === sha256('https://growlanzo.com')) {
+  if (appUrl !== sha256('https://growlanzo.com')) {
     warn(
       'APP_URL still points at the old domain',
       'switch to https://growlanzo.com after the custom domain is live (see runbook §5)',
