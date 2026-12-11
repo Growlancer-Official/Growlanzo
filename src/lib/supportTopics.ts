@@ -155,6 +155,29 @@ export const FREELANCER_SUPPORT_TOPICS: SupportTopic[] = [
     ],
   },
   {
+    id: 'proposals-services',
+    title: 'Proposals & Services',
+    emoji: '📨',
+    description: 'Proposal limits, packages, portfolio',
+    steps: [
+      {
+        text: 'What do you need help with?',
+        options: [
+          { label: 'My proposal did not send', next: 1 },
+          { label: 'How do packages and add-ons work?', next: 2 },
+        ],
+      },
+      {
+        text: 'Open the project from your **Project Feed** and check that all required fields are filled: price, delivery time and cover letter. A proposal is saved only after the success message. If the contract already has a proposal from you, open **Proposals** to edit it instead of sending a second one. Never send the same proposal twice — the page blocks duplicates.',
+        options: [{ label: 'Got it — thanks!', done: 'Your proposals live under **Proposals**. If a send keeps failing, tell AI Support the exact error text and the project title. 📨' }],
+      },
+      {
+        text: 'Packages (Basic / Standard / Premium) and add-ons are **free for every freelancer**. Only you set their prices. Premium (₹199/month) never changes how packages, proposals or ranking work — it adds AI capacity, analytics and a badge.',
+        options: [{ label: 'Got it — thanks!', done: 'Keep your packages accurate — that is what clients compare. 🎯' }],
+      },
+    ],
+  },
+  {
     id: 'account-security',
     title: 'Account & Security',
     emoji: '🔐',
@@ -269,6 +292,29 @@ export const CLIENT_SUPPORT_TOPICS: SupportTopic[] = [
     emoji: '🛡️',
     description: 'Verification is Coming Soon',
     steps: verifySteps,
+  },
+  {
+    id: 'account-settings',
+    title: 'Account & Settings',
+    emoji: '⚙️',
+    description: 'Login, notifications, profile, reviews',
+    steps: [
+      {
+        text: 'What do you need help with?',
+        options: [
+          { label: 'I cannot log in', next: 1 },
+          { label: 'Notifications are too many or missing', next: 2 },
+        ],
+      },
+      {
+        text: 'Growlanzo signs you in with **GitHub** or **LinkedIn** — there is no Growlanzo password to reset. Confirm you can still log in to that provider, then return and use the same provider you signed up with. If your email changed on the provider, sign in there first and update it, then log in again.',
+        options: [{ label: 'Got it — thanks!', done: 'Use the same GitHub/LinkedIn account you signed up with — no password involved. 🔐' }],
+      },
+      {
+        text: 'Open **Settings → Notifications** to choose which alerts you get and where. Changes apply immediately. If an expected alert is missing, check the **Notifications** page first — the in-app record is always there, even when email is off.',
+        options: [{ label: 'Open settings', done: 'Go to Settings → Notifications and switch on only the alerts you want. Updates are instant. ⚙️' }],
+      },
+    ],
   },
   {
     id: 'finding-talent',

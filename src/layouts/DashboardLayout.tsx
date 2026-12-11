@@ -104,6 +104,7 @@ const accountLinks: SidebarLink[] = [
 
 const supportLinks: SidebarLink[] = [
   { id: 'disputes', path: '/dashboard/disputes', icon: Scale, label: 'Disputes' },
+  { id: 'support', path: '/dashboard/support', icon: LifeBuoy, label: 'Support' },
   { id: 'support-tickets', path: '/dashboard/support-tickets', icon: LifeBuoy, label: 'Support Tickets' },
   { id: 'help-center', path: '/dashboard/help-center', icon: HelpCircle, label: 'Help Center' },
 ];

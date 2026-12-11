@@ -107,6 +107,7 @@ const PortfolioPage = lazy(() => import('@pages/dashboard/PortfolioPage').then(m
 const AnalyticsPage = lazy(() => import('@pages/dashboard/AnalyticsPage').then(m => ({ default: m.AnalyticsPage })));
 const NotificationsCenterPage = lazy(() => import('@pages/dashboard/NotificationsCenterPage').then(m => ({ default: m.NotificationsCenterPage })));
 const SupportTicketsPage = lazy(() => import('@pages/dashboard/SupportTicketsPage'));
+const SupportCenterPage = lazy(() => import('@pages/dashboard/SupportCenterPage'));
 const DisputeResolutionPage = lazy(() => import('@pages/dashboard/DisputeResolutionPage').then(m => ({ default: m.DisputeResolutionPage })));
 const SkillCertificationsPage = lazy(() => import('@pages/dashboard/SkillCertificationsPage').then(m => ({ default: m.SkillCertificationsPage })));
 const SkillTestPage = lazy(() => import('@pages/dashboard/SkillTestPage').then(m => ({ default: m.SkillTestPage })));
@@ -366,6 +367,7 @@ function App() {
                 <Route path="inbox" element={<Navigate to="notifications" replace />} />
                 <Route path="disputes" element={<DisputeResolutionPage />} />
                 <Route path="dispute-resolution" element={<Navigate to="/dashboard/disputes" replace />} />
+                <Route path="support" element={<SupportCenterPage />} />
                 <Route path="support-tickets" element={<SupportTicketsPage />} />
                 {/* Account verification (name + email + phone) for freelancers; the same
                     component serves /client/verification. */}
@@ -417,6 +419,7 @@ function App() {
                 <Route path="settings" element={<ClientSettingsPage />} />
                 {/* Account verification — the same three criteria as the freelancer screen. */}
                 <Route path="verification" element={<IdentityVerificationPage />} />
+                <Route path="support" element={<SupportCenterPage />} />
                 <Route path="support-tickets" element={<SupportTicketsPage />} />
                 {/* ROUTES.CLIENT.TICKETS pointed at /client/tickets, which had no
                     route — shared links landed on the 404 page. */}

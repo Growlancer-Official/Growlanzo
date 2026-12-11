@@ -42,9 +42,12 @@ interface AIChatSupportProps {
   /** Preloaded support topics (role-aware). When provided in support mode,
    * the user clicks a topic and follows a guided flow instead of free-typing. */
   supportTopics?: SupportTopic[];
+  /** Fired once for every message the member sends. Used by the Support Center
+   * to count a real support conversation without changing chat behaviour. */
+  onUserMessage?: (text: string) => void;
 }
 
-export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', chatMode: explicitMode, supportTopics = [] }: AIChatSupportProps) {
+export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', chatMode: explicitMode, supportTopics = [], onUserMessage }: AIChatSupportProps) {
   const { user } = useAuth();
   // Real-time Pro status — Pro freelancers have unlimited AI messages, so the
   // usage meter must NOT render for them (a "0/10" bar would be a lie).
@@ -466,6 +469,7 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
     setMessages((prev) => [...prev, userMessage]);
     setInput('');
     setLoading(true);
+    onUserMessage?.(userMessage.content);
 
     await getStreamingAIResponse(userMessage.content);
 

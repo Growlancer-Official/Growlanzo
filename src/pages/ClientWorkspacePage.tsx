@@ -1471,7 +1471,7 @@ export function ClientWorkspacePage() {
                         <button
                           onClick={() => setShowReleaseConfirm(true)}
                           disabled={releasingEscrow}
-                          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700 disabled:opacity-50 transition-colors font-semibold"
+                          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 disabled:opacity-50 transition-colors font-semibold"
                         >
                           {releasingEscrow ? (
                             <Loader2 className="h-5 w-5 mr-2 animate-spin" />

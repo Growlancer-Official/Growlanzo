@@ -1467,3 +1467,20 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   that client (or it was revoked). Owner action: generate the code from the
   client whose ID equals `ZOHO_CLIENT_ID`, then exchange it and update
   `ZOHO_REFRESH_TOKEN`. Still 0 rows in `support_email_processed`.
+
+- 2026-12-11 In-app support becomes AI-first. New `/dashboard/support` and
+  `/client/support` Support Center: the AI chat is the only starting point (no
+  ticket form), guided topics cover payments, contracts, disputes, verification,
+  premium, account, proposals/services and settings, and the saved-request flow
+  is reachable only from "AI could not fix it? Send to the human team". New
+  `support_ai_sessions` + `support_ai_reviews` (migration 20271223000000, one
+  review per member, session required, `stars` column, RLS + realtime) let a
+  member rate the help once and publish it live. Homepage gains
+  `SupportTrustSection` — average stars, % solved in app and published reviews,
+  with one review per member and no invented testimonials. Consistency pass:
+  Help Center support icon/copy and CTAs now point at the AI Support Center
+  (emerald, no orange), the workspace pay button uses emerald, nav label is
+  "Support". Verified: typecheck, build (68 HTML files) and the support guards
+  (aiSupportTicket, supportSla, dashboardSection, emailIdentityHygiene,
+  launchSurfaceFixes, sqlMigrationSyntax — 91 tests) pass. Not verified: the
+  live DB tables (no Supabase credentials here) and the signed-in chat UI.

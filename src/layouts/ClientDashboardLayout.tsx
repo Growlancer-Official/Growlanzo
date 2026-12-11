@@ -111,6 +111,7 @@ const visibleSidebarGroups: SidebarGroup[] = sidebarGroups
   .filter((group) => group.links.length > 0);
 
 const supportLinks: SidebarLink[] = [
+  { id: 'support', path: '/client/support', icon: LifeBuoy, label: 'Support' },
   { id: 'support-tickets', path: '/client/support-tickets', icon: LifeBuoy, label: 'Support Tickets' },
   { id: 'help-center', path: '/client/help-center', icon: HelpCircle, label: 'Help Center' },
 ];

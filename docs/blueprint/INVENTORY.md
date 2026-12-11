@@ -4,24 +4,24 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **833 files** across 12 groups.
+Total tracked structure: **838 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
-| Pages | 101 |
+| Pages | 102 |
 | Layouts | 4 |
-| Components | 59 |
+| Components | 61 |
 | Context & hooks | 10 |
-| Client libraries & services | 79 |
+| Client libraries & services | 80 |
 | Edge functions | 39 |
 | Edge shared modules | 15 |
-| Database migrations | 366 |
+| Database migrations | 367 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 99 |
 | Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
-## Pages (101)
+## Pages (102)
 
 Every route renders one of these. Page files are lazy-loaded from `src/app/App.tsx` unless noted there.
 
@@ -94,6 +94,7 @@ Every route renders one of these. Page files are lazy-loaded from `src/app/App.t
 - `src/pages/dashboard/ServicesPage.tsx`
 - `src/pages/dashboard/SkillCertificationsPage.tsx`
 - `src/pages/dashboard/SkillTestPage.tsx`
+- `src/pages/dashboard/SupportCenterPage.tsx`
 - `src/pages/dashboard/SupportTicketsPage.tsx`
 - `src/pages/dashboard/TimeTrackingPage.tsx`
 - `src/pages/dashboard/WalletPage.tsx`
@@ -136,7 +137,7 @@ The four shells: public, freelancer dashboard, client dashboard, admin console.
 - `src/layouts/DashboardLayout.tsx`
 - `src/layouts/MainLayout.tsx`
 
-## Components (59)
+## Components (61)
 
 Shared UI. Feature-specific components live next to their page instead.
 
@@ -195,7 +196,9 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/SiteFooter.tsx`
 - `src/components/SubscriptionPayPalPayment.tsx`
 - `src/components/SupportHelpCard.tsx`
+- `src/components/SupportReviewPanel.tsx`
 - `src/components/SupportSlaCommitment.tsx`
+- `src/components/SupportTrustSection.tsx`
 - `src/components/TipNote.tsx`
 - `src/components/Toast.tsx`
 - `src/components/VerifyNowHeaderButton.tsx`
@@ -215,7 +218,7 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/hooks/useProStatus.ts`
 - `src/hooks/useReferralsData.ts`
 
-## Client libraries & services (79)
+## Client libraries & services (80)
 
 All data access, business rules and formatting live here — pages call services, not Supabase directly (with few explicit exceptions).
 
@@ -289,6 +292,7 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/skillCertifications.ts`
 - `src/lib/subscriptionHelpers.ts`
 - `src/lib/supabase.ts`
+- `src/lib/supportReviewService.ts`
 - `src/lib/supportSla.ts`
 - `src/lib/supportTicketService.ts`
 - `src/lib/supportTopics.ts`
@@ -363,7 +367,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (366)
+## Database migrations (367)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -733,6 +737,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271220000002_support_tier_commitment_hours.sql`
 - `supabase/migrations/20271221000000_support_autonomous_ai.sql`
 - `supabase/migrations/20271222000000_support_email_poll.sql`
+- `supabase/migrations/20271223000000_in_app_support_reviews.sql`
 
 ## Archived migrations (not applied) (6)
 

@@ -14,11 +14,11 @@ export function SupportHelpCard({ role }: { role: 'freelancer' | 'client' }) {
         <div className="min-w-0 flex-1">
           <h2 id="settings-support" className="font-display text-sm font-bold text-slate-900">Help &amp; support</h2>
           <p className="mt-0.5 text-xs text-slate-500">
-            Acknowledgement within {ACK_TARGET_HOURS} hour · target resolution within {RESOLUTION_TARGET_HOURS} hours · verified resolution only.
+            Solved in the app by AI in real time. No ticket needed. If AI cannot fix it, the human team takes over — acknowledgement within {ACK_TARGET_HOURS} hour, target resolution within {RESOLUTION_TARGET_HOURS} hours.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Link to={`${base}/support-tickets`} className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">
-              <ShieldCheck className="w-3.5 h-3.5" /> Support tickets
+            <Link to={`${base}/support`} className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">
+              <ShieldCheck className="w-3.5 h-3.5" /> In-app AI support
             </Link>
             <Link to={`${base}/help-center`} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
               <Clock className="w-3.5 h-3.5" /> Help Centre <ArrowRight className="w-3 h-3" />

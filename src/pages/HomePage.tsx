@@ -13,6 +13,7 @@ import { useCountries } from '../hooks/useCountries';
 import { useAboutPageMetrics } from '../hooks/useAboutPageMetrics';
 import { CategoriesSection as CategoriesSectionComponent } from '../components/CategoriesSection';
 import { PlatformReviewsSection } from '../components/PlatformReviewsSection';
+import { SupportTrustSection } from '../components/SupportTrustSection';
 import { IndiaValueSection } from '../components/IndiaValueSection';
 import { HomeContestsSection } from '../components/HomeContestsSection';
 import { ProBadge } from '../components/ProBadge';
@@ -1013,6 +1014,7 @@ export function HomePage() {
       <IndiaValueSection />
       <BothSidesSection onOpenSignup={handleOpenSignup} />
       <PlatformReviewsSection />
+      <SupportTrustSection />
       <CategoriesSection onOpenSignup={handleOpenSignup} />
       <TeamProjectsSection onOpenSignup={handleOpenSignup} />
       <PricingSection />
