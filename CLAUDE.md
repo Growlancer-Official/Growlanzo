@@ -1554,3 +1554,10 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Verified locally: `tsc --noEmit` 0, scoped eslint 0. Live check after Backend
   Deploy (below) — the AI reply is exercised with a throwaway account and then
   that account is deleted.
+- **Deploy fix (same day):** the first push of this change went red at "Deploy all
+  edge functions" because a bulk edit left a duplicated `const { data } =` in
+  `loadSupportSnapshot` — esbuild rejects it, while `tsc` and the unit guards are
+  happy (the file is outside the app's TS project). Fixed, and the file is now
+  syntax-checked with `esbuild --bundle` before push. Migration
+  `20271224000000` had already run in that failed deploy (db push runs first);
+  the poller's cron job is unscheduled, so the stale copy is inert.

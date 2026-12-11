@@ -229,7 +229,7 @@ async function loadSupportSnapshot(
 
   const [profile, priv, wallet, contracts, tickets, isPro] = await Promise.all([
     safe(async () => {
-      const { data } = const { data } = await supabase.from('profiles').select('name,role,country,created_at').eq('id', userId).limit(1);
+      const { data } = await supabase.from('profiles').select('name,role,country,created_at').eq('id', userId).limit(1);
       return (data?.[0] ?? null) as any;
     }, null),
     safe(async () => {
