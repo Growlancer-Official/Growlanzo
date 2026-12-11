@@ -1457,3 +1457,13 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   `ZohoMail.folders.READ`, then update `ZOHO_REFRESH_TOKEN`. Verified: deploy of
   e1aa77f live (the new field appears in `net._http_response`), CI green for the
   code-quality run.
+
+- 2026-12-11 Zoho token: three fresh refresh tokens (06:09, 06:28) were all
+  rejected, so the poller now probes every Zoho data centre on failure
+  (commit 890b531). Live result at 06:36:
+  `{"in":"invalid_code","com":"invalid_client","eu":"invalid_client","com.au":"invalid_client","jp":"invalid_client","ca":"network_error"}`.
+  That proves the stored region (`in`) and client ID/secret are correct — the
+  other DCs do not know this client — but the refresh token does not belong to
+  that client (or it was revoked). Owner action: generate the code from the
+  client whose ID equals `ZOHO_CLIENT_ID`, then exchange it and update
+  `ZOHO_REFRESH_TOKEN`. Still 0 rows in `support_email_processed`.
