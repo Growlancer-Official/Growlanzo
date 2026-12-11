@@ -93,7 +93,6 @@ const faqs: FAQ[] = [
 
 export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = {}) {
   const { user } = useAuth();
-  const ticketPath = user?.role === 'client' ? '/client/support-tickets' : user ? '/dashboard/support-tickets' : '/?modal=login';
   // The primary path is the in-app AI Support Center. The saved-request flow
   // stays reachable for a member the AI could not fix (extra support).
   const supportPath = user?.role === 'client' ? '/client/support' : user ? '/dashboard/support' : '/?modal=login';
