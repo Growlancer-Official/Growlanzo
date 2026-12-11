@@ -1490,3 +1490,40 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   homepage showed it live (5.0/5, 100% solved). The AI support endpoint answered
   HTTP 200 from the https://www.growlanzo.com origin with that CORS header. Test
   rows were removed after the run; the three test accounts remain.
+
+### 11 Dec 2026 — 500-user final pre-launch sweep (250 clients + 250 freelancers + admin)
+
+- **New harness:** `scripts/e2e/scale-500-suite.mjs` — phases `seed | market |
+  admin | security | cleanup`, resumable, state in
+  `artifacts/scale-500-state.json` (gitignored), accounts prefixed `s500.` so
+  teardown can never touch a real user. It is the scale-200 suite widened to
+  500 + a disposable admin, not a new pattern.
+- **Measured result (linked project zttwsjehcgaicziqyxpq):** seed 13/13 checks
+  (195s: 500 confirmed auth users + 501 profiles + 250 freelancer profiles with
+  skills + 501 wallets + 501 unique GRW codes, onboarding/country gates,
+  signed-out profile reads, `profiles_private` closed); market 17/17 (134s:
+  20 projects → AI matches on every one → 40 proposals → 10 contracts funded →
+  delivered → released with the exact 5% fee and 95% net, invoices, platform
+  revenue, double-release refused, both-direction reviews, 3 frozen disputes);
+  admin 11/11 (real admin session: counts, profile/proxy reads, PII, disputes,
+  support queue, raw wallet write refused 403, `is_admin` write refused 403);
+  security 20/20 (cross-tenant reads/writes, anon, wallet/ledger/subscription/
+  transaction writes, money RPCs, admin-data, AI matching, messages, disputes,
+  wrong-party escrow actions, anonymous account delete); cleanup 4/4 (all 501
+  deleted, no auth rows, no sweep projects, no negative wallets). 65/65 checks.
+- **Harness bugs found and fixed while proving it:** a 500-id `in.(...)` filter
+  builds an ~18 KB URL and undici aborts with `HeadersOverflowError` before the
+  request leaves the process (chunked to 50); and an early probe left a seeded
+  member with the admin flag, so the admin phase now resets `is_admin` across
+  the pool first and asserts no seeded member carries it.
+- **Browser evidence (real UI, Vite dev against the linked project):** signed-out
+  public pages (/, /freelancers, /services, /contests, /pricing, /how-it-works,
+  /about, /terms, /privacy) render with 0 console errors and 0 failed requests;
+  a seeded client renders 9 named projects and 1 contract, find-talent shows
+  seeded freelancer cards, the Support Center renders "AI Support online"; a
+  seeded freelancer renders dashboard, project feed (real briefs) and wallet; the
+  disposable admin renders the admin shell and User Management with no gate and
+  no page errors. Not verified there: admin dashboard live numbers, because the
+  `admin-data` edge function CORS allow-list does not include the chat preview
+  origin (its real behaviour is covered by the admin phase over HTTPS).
+- Zoho inbound token blocker is unchanged and separate from this sweep.
