@@ -123,6 +123,13 @@ export function MainLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-cream">
+      {/* Skip to content (WCAG 2.4.1) */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2 focus:bg-emerald-600 focus:text-white focus:rounded-lg focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
@@ -225,21 +232,21 @@ export function MainLayout() {
         <div id="mobile-nav-panel" className="xl:hidden fixed inset-x-0 top-16 z-40 bg-white border-b border-slate-200 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto">
           <nav className="px-4 py-4 space-y-1">
             {/* Main Navigation */}
-            <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-4 pb-1 pt-2">Browse</div>
+            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-4 pb-1 pt-2">Browse</div>
             <Link to={ROUTES.HOW_IT_WORKS} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-              <Zap className="w-4 h-4 text-slate-400" />
+              <Zap className="w-4 h-4 text-slate-500" />
               How it works
             </Link>
             <Link to={ROUTES.CATEGORIES} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-              <LayoutGrid className="w-4 h-4 text-slate-400" />
+              <LayoutGrid className="w-4 h-4 text-slate-500" />
               Categories
             </Link>
             <Link to={ROUTES.SERVICES} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-              <Package className="w-4 h-4 text-slate-400" />
+              <Package className="w-4 h-4 text-slate-500" />
               Services
             </Link>
             <Link to={ROUTES.FREELANCERS} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-              <Users className="w-4 h-4 text-slate-400 flex-shrink-0" />
+              <Users className="w-4 h-4 text-slate-500 flex-shrink-0" />
               Freelancers
             </Link>
             {isFeatureEnabled('contests') && (
@@ -249,31 +256,31 @@ export function MainLayout() {
               </Link>
             )}
             <Link to={ROUTES.FEATURES} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-              <LayoutGrid className="w-4 h-4 text-slate-400" />
+              <LayoutGrid className="w-4 h-4 text-slate-500" />
               Features
             </Link>
             <Link to={ROUTES.PRICING} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-              <CircleDollarSign className="w-4 h-4 text-slate-400" />
+              <CircleDollarSign className="w-4 h-4 text-slate-500" />
               Pricing
             </Link>
 
             <div className="border-t border-slate-100 my-3"></div>
 
             {/* Company */}
-            <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-4 pb-1 pt-2">Company</div>
+            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-4 pb-1 pt-2">Company</div>
             <Link to={ROUTES.ABOUT} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-              <Info className="w-4 h-4 text-slate-400" />
+              <Info className="w-4 h-4 text-slate-500" />
               About
             </Link>
             <Link to={ROUTES.CONTACT} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-              <Mail className="w-4 h-4 text-slate-400" />
+              <Mail className="w-4 h-4 text-slate-500" />
               Contact
             </Link>              <Link to={ROUTES.HELP_CENTER} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-              <HelpCircle className="w-4 h-4 text-slate-400" />
+              <HelpCircle className="w-4 h-4 text-slate-500" />
               Help Center
             </Link>
             <Link to="/report" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-              <AlertTriangle className="w-4 h-4 text-slate-400" />
+              <AlertTriangle className="w-4 h-4 text-slate-500" />
               Report a Bug / Feedback
             </Link>
 
@@ -288,7 +295,7 @@ export function MainLayout() {
             ) : !isAuthenticated ? (
               <>
                 <button onClick={handleOpenLogin} className="flex items-center gap-3 w-full text-left px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                  <LogIn className="w-4 h-4 text-slate-400" />
+                  <LogIn className="w-4 h-4 text-slate-500" />
                   Login
                 </button>
                 <button onClick={() => handleOpenSignup()} className="flex items-center gap-2 w-full text-left px-4 py-3 rounded-lg text-base font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors mt-2">
@@ -306,7 +313,7 @@ export function MainLayout() {
         </div>
       )}
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1" tabIndex={-1}>
         <Outlet />
       </main>
 

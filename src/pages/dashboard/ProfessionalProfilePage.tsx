@@ -800,7 +800,7 @@ export function ProfessionalProfilePage() {
     setUploadingAvatar(true); setErrorMessage(null);
     try {
       const result = await avatarUploadService.uploadAvatar(file);
-      if (result.success) { if (profile) setProfile({ ...profile, avatar: result.avatar_url } as Profile); toast.success('Avatar updated!'); }
+      if (result.success) { if (profile) setProfile({ ...profile, avatar: result.avatar_url } as Profile); updateUser({ avatar: result.avatar_url || undefined }); toast.success('Avatar updated!'); }
       else { setErrorMessage(result.error || 'Failed'); toast.error(result.error || 'Failed to upload'); }
     } catch { setErrorMessage('Failed to upload avatar.'); toast.error('Failed to upload avatar.'); }
     finally { setUploadingAvatar(false); if (fileInputRef.current) fileInputRef.current.value = ''; }
@@ -809,7 +809,7 @@ export function ProfessionalProfilePage() {
     setDeletingAvatar(true);
     try {
       const result = await avatarUploadService.deleteAvatar();
-      if (result.success) { if (profile) setProfile({ ...profile, avatar: null } as Profile); toast.success('Avatar removed!'); }
+      if (result.success) { if (profile) setProfile({ ...profile, avatar: null } as Profile); updateUser({ avatar: undefined }); toast.success('Avatar removed!'); }
       else { setErrorMessage(result.error || 'Failed'); toast.error(result.error || 'Failed to remove avatar.'); }
     } catch { setErrorMessage('Failed to remove avatar.'); toast.error('Failed to remove avatar.'); }
     finally { setDeletingAvatar(false); setConfirmAvatarDelete(false); }
@@ -1463,7 +1463,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-2">Confirm Password</label>
-                      <input type="password" value={securityData.confirmPassword} onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
+                      <input type="password" autoComplete="new-password" value={securityData.confirmPassword} onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" />
                     </div>
                   </div>

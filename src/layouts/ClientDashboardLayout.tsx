@@ -112,7 +112,6 @@ const visibleSidebarGroups: SidebarGroup[] = sidebarGroups
 
 const supportLinks: SidebarLink[] = [
   { id: 'support', path: '/client/support', icon: LifeBuoy, label: 'Support' },
-  { id: 'support-tickets', path: '/client/support-tickets', icon: LifeBuoy, label: 'Support Tickets' },
   { id: 'help-center', path: '/client/help-center', icon: HelpCircle, label: 'Help Center' },
 ];
 
@@ -122,7 +121,7 @@ export function ClientDashboardLayout() {
   // Real-time Premium status: the badge and the sidebar mark appear the second
   // a subscription becomes active, without a page refresh.
   const { isPro } = useProStatus();
-  const { logout, user } = useAuth();
+  const { logout, user, updateUser } = useAuth();
   const currentPath = location.pathname;
   // Header section name — resolved from the real route, never a hardcoded guess.
   // Searching only the sidebar groups (the old behaviour) labelled every
@@ -237,6 +236,9 @@ export function ClientDashboardLayout() {
           filter: `id=eq.${user.id}`
         },
         (payload: { new: Record<string, unknown>; old: Record<string, unknown> }) => {
+          if (payload.new.avatar !== payload.old.avatar) {
+            updateUser({ avatar: (payload.new.avatar as string | null) || undefined });
+          }
           if (payload.new.rating !== payload.old.rating ||
               payload.new.total_reviews !== payload.old.total_reviews) {
             // Real-time rating sync — review trigger refreshed profiles.rating
@@ -282,11 +284,17 @@ export function ClientDashboardLayout() {
       safeUnsubscribe(proposalsChannel);
       safeUnsubscribe(contractsChannel);
     };
-  }, [user]);
+  }, [user, updateUser]);
 
 
   return (
     <div className="flex min-h-screen bg-slate-50">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2 focus:bg-emerald-600 focus:text-white focus:rounded-lg focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Mobile Drawer Overlay */}
       <div
         className={`fixed inset-0 bg-slate-900/40 z-40 transition-opacity duration-200 lg:hidden ${mobileNavOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
@@ -300,7 +308,7 @@ export function ClientDashboardLayout() {
         <div className="flex items-center justify-between mb-4">
           <Link to="/" className="block min-w-0">
             <BrandLogo variant="wordmark" className="h-10 w-auto max-w-full object-contain object-left" />
-            <span className="mt-1 block text-[10px] uppercase tracking-widest text-slate-400 font-bold">Client Dashboard</span>
+            <span className="mt-1 block text-[10px] uppercase tracking-widest text-slate-500 font-bold">Client Dashboard</span>
           </Link>
           <button
             onClick={() => setMobileNavOpen(false)}
@@ -315,7 +323,7 @@ export function ClientDashboardLayout() {
           <nav className="space-y-1">
             {visibleSidebarGroups.map((group) => (
               <div key={group.label} className="mb-1">
-                <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
                   {group.label}
                 </div>
                 {group.links.map((link) => {
@@ -376,7 +384,7 @@ export function ClientDashboardLayout() {
             </Link>
 
             <div className="mb-1">
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 ACCOUNT
               </div>
               {accountLinks.map((link) => (
@@ -395,7 +403,7 @@ export function ClientDashboardLayout() {
                 </Link>
               ))}
             </div>            <div className="mb-1">
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 SUPPORT
               </div>
               {supportLinks.map((link) => (
@@ -449,7 +457,7 @@ export function ClientDashboardLayout() {
         {/* Logo */}
         <Link to="/" className="block mb-5 px-2">
           <BrandLogo variant="wordmark" className="h-9 w-auto max-w-full object-contain object-left" />
-          <span className="mt-1 block text-[10px] uppercase tracking-widest text-slate-400 font-bold">Client</span>
+          <span className="mt-1 block text-[10px] uppercase tracking-widest text-slate-500 font-bold">Client</span>
         </Link>
 
         
@@ -457,7 +465,7 @@ export function ClientDashboardLayout() {
         <nav className="flex-1 space-y-1">
           {visibleSidebarGroups.map((group) => (
             <div key={group.label} className="mb-1">
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 {group.label}
               </div>
               {group.links.map((link) => {
@@ -517,7 +525,7 @@ export function ClientDashboardLayout() {
           </Link>
 
           <div className="mb-1">
-            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
               ACCOUNT
             </div>
             {accountLinks.map((link) => (
@@ -537,7 +545,7 @@ export function ClientDashboardLayout() {
           </div>
 
           <div className="mb-1">
-            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
               SUPPORT
             </div>
             {supportLinks.map((link) => (
@@ -578,7 +586,7 @@ export function ClientDashboardLayout() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col min-w-0">          {/* Top Bar */}
+      <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col min-w-0">          {/* Top Bar */}
         <header className="min-h-16 sm:h-20 bg-white sticky top-0 z-40 border-b border-slate-100 px-4 sm:px-6 lg:px-8 2xl:px-12 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
             <button
@@ -589,7 +597,7 @@ export function ClientDashboardLayout() {
               <Menu className="w-5 h-5" />
             </button>
             <div className="lg:hidden min-w-0 flex-1 px-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 leading-none">Client Dashboard</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 leading-none">Client Dashboard</p>
               <p className="mt-1 text-sm font-bold text-slate-800 truncate">{sectionLabel}</p>
             </div>
             <div className="hidden sm:flex items-center gap-4 flex-1 min-w-0">
@@ -614,7 +622,7 @@ export function ClientDashboardLayout() {
                     navigate(q ? `/client/find-talent?search=${encodeURIComponent(q)}` : '/client/find-talent');
                   }}
                   aria-label="Search freelancers"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-7 w-7 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-7 w-7 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
                 >
                   <Search className="w-4 h-4" />
                 </button>
@@ -657,7 +665,7 @@ export function ClientDashboardLayout() {
                 </div>
               ) : (
                 <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-slate-100 flex items-center justify-center border-2 border-emerald-500/20">
-                  <User className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
+                  <User className="w-4 h-4 sm:w-5 sm:h-5 text-slate-500" />
                 </div>
               )}
               <div className="text-left hidden lg:block">
@@ -669,7 +677,7 @@ export function ClientDashboardLayout() {
                   <div className="flex items-center gap-1 mt-0.5">
                     <span className="text-[10px] text-emerald-600">★</span>
                     <span className="text-[10px] text-slate-500 font-medium">{clientStats.rating.toFixed(1)}</span>
-                    <span className="text-[10px] text-slate-400">({clientStats.total_reviews})</span>
+                    <span className="text-[10px] text-slate-500">({clientStats.total_reviews})</span>
                   </div>
                 )}
               </div>

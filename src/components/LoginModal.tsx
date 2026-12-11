@@ -310,6 +310,7 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                         <input
                           type="email"
+                          autoComplete="email"
                           value={emailPasswordEmail}
                           onChange={(e) => setEmailPasswordEmail(e.target.value)}
                           placeholder="you@example.com"
@@ -324,6 +325,7 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                         <input
                           type="password"
+                          autoComplete="current-password"
                           value={emailPasswordPassword}
                           onChange={(e) => setEmailPasswordPassword(e.target.value)}
                           placeholder="Enter password"

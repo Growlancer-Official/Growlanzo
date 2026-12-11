@@ -88,7 +88,7 @@ const orderStatusStyles: Record<string, string> = {
 };
 
 export function ClientSettingsPage() {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [activeTab, setActiveTab] = useState<'company' | 'account' | 'security' | 'notifications' | 'privacy' | 'billing' | 'deletion'>('company');
@@ -207,6 +207,9 @@ export function ClientSettingsPage() {
       const result = await avatarPackService.uploadCompanyLogo(file, user?.id || 'temp');
       if (result.success && result.logo_url) {
         setCompanyLogo(result.logo_url);
+        // 🔄 Keep profiles.avatar in sync so the header icon updates in real time
+        await supabase.from('profiles').update({ avatar: result.logo_url, updated_at: new Date().toISOString() } as any).eq('id', user?.id);
+        updateUser({ avatar: result.logo_url });
         setSuccessMessage('Logo uploaded!');
         setTimeout(() => setSuccessMessage(null), 3000);
       } else {
@@ -227,6 +230,7 @@ export function ClientSettingsPage() {
       await supabase.from('client_profiles').update({ company_logo: null } as any).eq('user_id', user?.id);
       // 🔄 Keep profiles.avatar in sync so the header icon clears too
       await supabase.from('profiles').update({ avatar: null, updated_at: new Date().toISOString() } as any).eq('id', user?.id);
+      updateUser({ avatar: undefined });
       setCompanyLogo(null);
       setSuccessMessage('Logo removed!');
       setTimeout(() => setSuccessMessage(null), 3000);
@@ -1606,7 +1610,7 @@ export function ClientSettingsPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-2">Confirm Password</label>
-                    <input type="password" value={securityData.confirmPassword} onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
+                    <input type="password" autoComplete="new-password" value={securityData.confirmPassword} onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" />
                   </div>
                   <label className="flex items-center gap-3 p-4 bg-slate-50 rounded-xl cursor-pointer">

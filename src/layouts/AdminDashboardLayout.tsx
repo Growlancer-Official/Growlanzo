@@ -221,6 +221,12 @@ export function AdminDashboardLayout() {
 
   return (
     <div className="flex min-h-screen bg-[#0F172A] text-slate-100">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2 focus:bg-emerald-600 focus:text-white focus:rounded-lg focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Sidebar */}
       <aside
         className="w-72 sticky top-0 h-screen hidden lg:flex flex-col p-6 z-50"
@@ -341,7 +347,7 @@ export function AdminDashboardLayout() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col min-w-0">
+      <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
         <header className="h-20 bg-slate-900/80 backdrop-blur-md sticky top-0 z-40 border-b border-white/5 px-4 md:px-8 flex items-center justify-between">
           {/* Search */}

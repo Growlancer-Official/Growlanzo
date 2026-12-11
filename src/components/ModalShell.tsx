@@ -14,7 +14,7 @@
  * Props follow a flat, explicit interface — no inheritance chains.
  * ═══════════════════════════════════════════════════════════════════════════════
  */
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
@@ -62,27 +62,56 @@ export function ModalShell({
 }: ModalShellProps) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
-
-  const handleEscape = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && closeOnEscape) {
-        onCloseRef.current();
-      }
-    },
-    [closeOnEscape],
-  );
+  const containerRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    document.addEventListener('keydown', handleEscape);
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     document.body.style.overflow = 'hidden';
 
-    return () => {
-      document.removeEventListener('keydown', handleEscape);
-      document.body.style.overflow = '';
+    const focusableSelector =
+      'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
+    // Move focus into the modal once it is rendered.
+    const focusTimer = window.setTimeout(() => {
+      const container = containerRef.current;
+      if (!container) return;
+      const focusable = container.querySelectorAll<HTMLElement>(focusableSelector);
+      (focusable[0] ?? container).focus();
+    }, 0);
+
+    // Single keydown handler: Escape closes, Tab stays inside.
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && closeOnEscape) {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const container = containerRef.current;
+      if (!container) return;
+      const focusable = Array.from(container.querySelectorAll<HTMLElement>(focusableSelector));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-  }, [isOpen, handleEscape]);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+      previousFocusRef.current?.focus();
+    };
+  }, [isOpen, closeOnEscape]);
 
   if (!isOpen) return null;
 
@@ -100,6 +129,11 @@ export function ModalShell({
 
       {/* ── Content wrapper ── */}
       <div
+        ref={containerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? 'modal-title' : undefined}
+        tabIndex={-1}
         className={`relative w-full ${maxWidth} max-h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl shadow-black/20 border border-slate-200/60 animate-scale-in overflow-hidden ${className}`}
       >
         {/* Close button */}
@@ -123,7 +157,7 @@ export function ModalShell({
             )}
             {title && (
               <div className="mb-4">
-                <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+                <h2 id="modal-title" className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900">
                   {title}
                 </h2>
               </div>

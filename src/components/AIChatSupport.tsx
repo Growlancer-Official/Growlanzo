@@ -4,9 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
 import { useProStatus } from '../hooks/useProStatus';
 import { useToast } from './Toast';
-import { TipNote } from './TipNote';
 import type { SupportOption, SupportTopic } from '../lib/supportTopics';
-import { ticketService } from '../lib/supportTicketService';
 import {
   Bot,
   Check,
@@ -65,15 +63,12 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
   const [modelName, setModelName] = useState('Growlanzo AI');
   const toast = useToast();
   const [verifyCta, _setVerifyCta] = useState(false);
-  // Escalation: a chat answer that does not fix the issue must not evaporate.
-  // After a "still stuck" follow-up, the user can turn the conversation into a
-  // saved support ticket that keeps getting worked on.
-  const [stuckAsked, setStuckAsked] = useState(false);
-  const [escalation, setEscalation] = useState<{ busy: boolean; ticketId: string | null; error: string | null }>({ busy: false, ticketId: null, error: null });
   const [resendingVerification, setResendingVerification] = useState(false);
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const userScrolledUpRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   // ── Guided support flow state ──
   const [activeTopic, setActiveTopic] = useState<SupportTopic | null>(null);
@@ -212,8 +207,24 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
     return () => { void supabase.removeChannel(channel); };
   }, [user?.id, context, refreshAiUsage]);
 
+  // Track whether the user has scrolled up away from the bottom.
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const container = messagesContainerRef.current;
+    if (!container) return;
+    const onScroll = () => {
+      const nearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 80;
+      userScrolledUpRef.current = !nearBottom;
+    };
+    container.addEventListener('scroll', onScroll, { passive: true });
+    return () => container.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Scroll only the chat container — never scrollIntoView, which also scrolls
+  // every scrollable ancestor (the whole page). Keep the chat self-contained.
+  useEffect(() => {
+    const container = messagesContainerRef.current;
+    if (!container || userScrolledUpRef.current) return;
+    container.scrollTo({ top: container.scrollHeight, behavior: 'auto' });
   }, [messages, streamingContent]);
 
   // Cleanup abort controller on unmount
@@ -501,36 +512,11 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
     void sendText(input);
   };
 
-  const supportTicketPath = user?.role === 'client' ? '/client/support-tickets' : '/dashboard/support-tickets';
   // The guided topics are the fastest route to a fix, so they stay on screen
   // until the member asks something themselves. The welcome message alone is
   // not a reason to hide them — the old `messages.length === 0` check was never
   // true after that greeting, so the whole topic grid was invisible.
   const hasUserMessage = messages.some((m) => m.role === 'user');
-
-  const handleOpenTicket = async () => {
-    if (!user?.id || escalation.busy || escalation.ticketId) return;
-    setEscalation({ busy: true, ticketId: null, error: null });
-    const transcript = messages
-      .slice(-8)
-      .map((m) => `${m.role === 'user' ? 'User' : 'AI'}: ${m.content}`)
-      .join('\n\n')
-      .slice(0, 4000);
-    const result = await ticketService.create({
-      userId: user.id,
-      userRole: user.role === 'client' ? 'client' : 'freelancer',
-      subject: activeTopic ? `Still stuck: ${activeTopic.title}` : 'AI chat follow-up needed',
-      description: `Raised from the in-app AI support chat because the issue was not resolved.\n\nConversation so far:\n${transcript}`,
-      category: 'technical',
-      priority: 'high',
-    });
-    if (!result.success || !result.ticket) {
-      setEscalation({ busy: false, ticketId: null, error: result.error || 'Could not open a ticket. Please try once more — support stays inside the app.' });
-      return;
-    }
-    setEscalation({ busy: false, ticketId: result.ticket.id, error: null });
-    toast.success('Support ticket opened', 'Your conversation was saved — AI will keep working the issue with you there.');
-  };
 
   // ── Guided support flow: pick a topic ──
   const handlePickTopic = (topic: SupportTopic) => {
@@ -707,13 +693,6 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
             )}
           </div>
         </div>
-        {chatMode === 'assistant' && (
-          <TipNote tone="info" compact className="mt-3">
-            This is your <strong>Growlanzo AI Assistant</strong> — great for day-to-day questions about{' '}
-            {context === 'freelancer' ? 'proposals, contracts, escrow and growing your business' : 'hiring, contracts, escrow and managing projects'}.
-            For account, payment or dispute issues, open the <strong>AI Support</strong> tab — your conversations stay separate and private.
-          </TipNote>
-        )}
         {chatMode === 'assistant' && context === 'freelancer' && aiUsage && !userIsPro && (
           <div className="flex items-center justify-between mt-2 px-1">
             <div className="flex items-center gap-2">
@@ -743,7 +722,7 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-4">
+      <div ref={messagesContainerRef} className="flex-1 overflow-y-auto p-3 space-y-4 overscroll-contain">
         {!hasUserMessage && chatMode === 'support' && supportTopics.length > 0 && (
           <div className="py-4">
             <div className="text-center mb-3">
@@ -877,7 +856,6 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
             <button
               type="button"
               onClick={() => {
-                setStuckAsked(true);
                 void sendText(
                   `I followed the "${activeTopic.title}" steps above but my issue is not solved yet. Please help me fix it step by step.`
                 );
@@ -889,34 +867,6 @@ export function AIChatSupport({ context = 'freelancer', title = 'AI Assistant', 
           </div>
         )}
 
-        {chatMode === 'support' && stuckAsked && !loading && (
-          <div className="pl-1 space-y-2">
-            {escalation.ticketId ? (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-                Your issue is saved as a support ticket and stays open until <strong>you</strong> confirm it is fixed.{' '}
-                <Link to={supportTicketPath} className="font-semibold underline">Continue in Support Tickets →</Link>
-              </div>
-            ) : (
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => void handleOpenTicket()}
-                  disabled={escalation.busy}
-                  className="px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 disabled:opacity-60 inline-flex items-center gap-2"
-                >
-                  {escalation.busy ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Headphones className="w-4 h-4" aria-hidden="true" />}
-                  Still not fixed? Open a saved support ticket
-                </button>
-                <Link to={supportTicketPath} className="text-xs font-semibold text-emerald-700 underline inline-flex items-center gap-1">
-                  <Headphones className="w-3.5 h-3.5" aria-hidden="true" /> Support Tickets
-                </Link>
-              </div>
-            )}
-            {escalation.error && (
-              <p className="text-xs text-red-600">{escalation.error}</p>
-            )}
-          </div>
-        )}
         <div ref={messagesEndRef} />
       </div>
 

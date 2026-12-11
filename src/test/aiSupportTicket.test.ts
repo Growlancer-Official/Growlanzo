@@ -190,35 +190,3 @@ describe('SupportTicketsPage conversation flow', () => {
   });
 });
 
-describe('AI chat escalates unsolved issues into a saved ticket', () => {
-  const chat = read(CHAT);
-  const service = read(SERVICE);
-
-  it('offers escalation only after the user says they are still stuck', () => {
-    expect(chat).toContain('setStuckAsked(true)');
-    expect(chat).toContain('Still not fixed? Open a saved support ticket');
-    expect(chat).toMatch(/chatMode === 'support' && stuckAsked && !loading/);
-  });
-
-  it('creates the ticket as the signed-in user with the chat transcript', () => {
-    expect(chat).toContain('ticketService.create(');
-    expect(chat).toContain('userId: user.id');
-    expect(chat).toContain('userRole:');
-    expect(chat).toContain('${transcript}');
-    // The transcript is truncated so a long chat can never exceed row limits.
-    expect(chat).toContain('.slice(0, 4000)');
-  });
-
-  it('routes the user to the ticket thread of their own role', () => {
-    expect(chat).toContain("'/client/support-tickets'");
-    expect(chat).toContain("'/dashboard/support-tickets'");
-    expect(chat).toContain('Continue in Support Tickets');
-  });
-
-  it('never resolves the ticket from the chat and routes follow-up to the ticket thread', () => {
-    expect(chat).not.toContain('resolveTicket');
-    expect(chat).not.toContain('mailto:');
-    expect(chat).toContain('supportTicketPath');
-    expect(service).toContain('priority');
-  });
-});
