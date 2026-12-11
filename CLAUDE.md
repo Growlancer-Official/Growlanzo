@@ -1442,3 +1442,18 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   `docs/blueprint/BACKEND.md` gained rows 34/35 for `support-email-inbound` and
   `support-email-poll` and now says 35 of 39 functions are documented. Verified:
   `npm run build` green, `npm run docs:check` current.
+
+- 2026-12-11 Live check of the support poller (owner set the secrets): the pg_cron
+  jobs are live — `growlancer-support-email-poll` every 2 minutes and
+  `growlanzo-support-sla-scan` every 10 — and `cron_settings.cron_secret` holds a
+  64-char value. `SUPPORT_INBOUND_SECRET` and all six `ZOHO_*` secrets are set.
+  But every poll run returned 502 "Could not obtain Zoho access token", so no
+  email has ever been processed (`support_email_processed` = 0 rows). The 502
+  hid the cause, so the function now returns Zoho's own error code; the next run
+  reported `zoho_error: "invalid_code"`. That means the stored refresh token is
+  not accepted (revoked, replaced by a 21st token, or issued for another client
+  or data centre). Owner action: generate a new refresh token in the same Zoho
+  data centre with `ZohoMail.accounts.READ`, `ZohoMail.messages.READ`,
+  `ZohoMail.folders.READ`, then update `ZOHO_REFRESH_TOKEN`. Verified: deploy of
+  e1aa77f live (the new field appears in `net._http_response`), CI green for the
+  code-quality run.
