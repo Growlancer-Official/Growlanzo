@@ -20,6 +20,7 @@ import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
 import { validateOptionalGstin } from '../lib/gst';
 import { CategoryPicker } from '../components/CategoryPicker';
+import { EmailVerificationCard } from '../components/EmailVerificationCard';
 import { IndustrySelect } from '../components/IndustrySelect';
 import { CountrySelect } from '../components/CountrySelect';
 import { useCategories } from '../hooks/useCategories';
@@ -74,6 +75,11 @@ export function OnboardingPage() {
   const [animationDir, setAnimationDir] = useState<'next' | 'prev'>('next');
   const [saving, setSaving] = useState(false);
   const [showSkipModal, setShowSkipModal] = useState(false);
+
+  // Email verification is mandatory to finish onboarding. OAuth providers
+  // usually confirm the address at sign-in, so this is already true for most
+  // users; the real-time card below only asks the rest to verify.
+  const [emailConfirmed, setEmailConfirmed] = useState<boolean>(false);
 
   // 🎯 ONE onboarding for everyone (email + GitHub/LinkedIn OAuth + invite).
   // The role is chosen on the welcome step: email users see their signup role
@@ -190,6 +196,33 @@ export function OnboardingPage() {
     return () => clearTimeout(t);
   }, [referralCode, user?.id, user?.role, chosenRole]);
 
+  // Real-time email verification status (mandatory to finish onboarding).
+  useEffect(() => {
+    let cancelled = false;
+    async function check() {
+      try {
+        const { data } = await supabase.auth.getUser();
+        if (cancelled) return;
+        setEmailConfirmed(!!data?.user?.email_confirmed_at);
+      } catch {
+        /* keep previous */
+      }
+    }
+    void check();
+    const { data: listener } = supabase.auth.onAuthStateChange((_e, session) => {
+      if (session?.user) setEmailConfirmed(!!session.user.email_confirmed_at);
+    });
+    const interval = setInterval(() => {
+      if (emailConfirmed) return;
+      void check();
+    }, 8000);
+    return () => {
+      cancelled = true;
+      listener?.subscription.unsubscribe();
+      clearInterval(interval);
+    };
+  }, [emailConfirmed]);
+
   // Role-aware rendering: the welcome-step choice (chosenRole) wins over the
   // context role so switching roles mid-onboarding updates the form instantly.
   const isFreelancer = (chosenRole ?? user?.role) === 'freelancer';
@@ -221,6 +254,11 @@ export function OnboardingPage() {
 
   const confirmSkip = async () => {
     if (!user?.id) return;
+    if (!emailConfirmed) {
+      toast.error('Verify your email', 'Please verify your email address before skipping setup.');
+      setShowSkipModal(false);
+      return;
+    }
 
     // 🎯 The role picked on the welcome step wins — skip must land on THAT
     // dashboard (freelancer OR client), never a hardcoded freelancer default.
@@ -298,6 +336,10 @@ export function OnboardingPage() {
 
   const handleSubmit = async () => {
     if (!user?.id) return;
+    if (!emailConfirmed) {
+      toast.error('Verify your email', 'Please verify your email address before completing setup.');
+      return;
+    }
     if (uploadingAvatar) {
       toast.error('Upload In Progress', 'Please wait for your profile photo to finish uploading.');
       return;
@@ -555,7 +597,8 @@ export function OnboardingPage() {
           </div>
           <button
             onClick={handleSkip}
-            className="text-sm text-slate-500 hover:text-slate-700 font-medium transition-colors"
+            disabled={!emailConfirmed}
+            className="text-sm text-slate-500 hover:text-slate-700 font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Skip
           </button>
@@ -1461,6 +1504,16 @@ export function OnboardingPage() {
                   </div>
                 </div>
 
+                {/* Email verification (mandatory) */}
+                <div className="mb-3">
+                  <EmailVerificationCard className="" />
+                  {!emailConfirmed && (
+                    <p className="mt-2 text-xs font-medium text-amber-700">
+                      Verify your email to enable “Complete Setup”.
+                    </p>
+                  )}
+                </div>
+
                 {/* Action */}
                 <div className="flex items-center justify-between gap-3 pt-6 border-t border-slate-100">
                   <button
@@ -1472,7 +1525,7 @@ export function OnboardingPage() {
                   </button>
                   <button
                     onClick={handleSubmit}
-                    disabled={saving}
+                    disabled={saving || !emailConfirmed}
                     className="flex items-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-emerald-600/25"
                   >
                     {saving ? (
