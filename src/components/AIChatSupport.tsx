@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
 import { useProStatus } from '../hooks/useProStatus';
 import { useToast } from './Toast';
-import type { SupportOption, SupportTopic } from '../lib/supportTopics';
+import { ChatInfoButton } from './ChatInfo';
 import {
   ArrowUp,
   Bot,
@@ -68,9 +68,6 @@ interface AIChatSupportProps {
    * 'support'   → guided topic flow, account/payment help
    * When omitted, defaults to 'assistant'. */
   chatMode?: 'assistant' | 'support';
-  /** Preloaded support topics (role-aware). When provided in support mode,
-   * the user clicks a topic and follows a guided flow instead of free-typing. */
-  supportTopics?: SupportTopic[];
   /** Fired once for every message the member sends. Used by the Support Center
    * to count a real support conversation without changing chat behaviour. */
   onUserMessage?: (text: string) => void;
@@ -92,7 +89,6 @@ export function AIChatSupport({
   context = 'freelancer',
   title,
   chatMode: explicitMode,
-  supportTopics = [],
   onUserMessage,
   onModeSwitch,
 }: AIChatSupportProps) {
@@ -120,10 +116,6 @@ export function AIChatSupport({
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const userScrolledUpRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
-  // ── Guided support flow state ──
-  const [activeTopic, setActiveTopic] = useState<SupportTopic | null>(null);
-  const [activeStepIndex, setActiveStepIndex] = useState(0);
-  const [flowEnded, setFlowEnded] = useState(false);
   const [guestPrompted, setGuestPrompted] = useState(false);
   // ── Screenshot attachment (support mode) ──
   // A member who cannot explain the bug in words attaches a screenshot; the
@@ -425,7 +417,6 @@ export function AIChatSupport({
             context: chatMode === 'support'
               ? {
                   mode: 'support',
-                  topic: activeTopic?.title || undefined,
                   // The real screen the member is looking at, so support reads
                   // the actual page instead of guessing from the question.
                   page: typeof window !== 'undefined' ? window.location.pathname : undefined,
@@ -670,73 +661,12 @@ export function AIChatSupport({
     setLoading(false);
   };
 
-  const hasUserMessage = messages.some((m) => m.role === 'user');
   const lastAssistantId = useMemo(() => {
     for (let i = messages.length - 1; i >= 0; i -= 1) {
       if (messages[i].role === 'assistant') return messages[i].id;
     }
     return null;
   }, [messages]);
-
-  // ── Guided support flow: pick a topic ──
-  const handlePickTopic = (topic: SupportTopic) => {
-    if (loading || !user) return;
-    setActiveTopic(topic);
-    setActiveStepIndex(0);
-    setFlowEnded(false);
-    const first = topic.steps[0];
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: `topic-${topic.id}-${Date.now()}`,
-        role: 'assistant',
-        content: cleanReply(`${topic.title}\n\n${first.text}`),
-        timestamp: new Date(),
-      },
-    ]);
-  };
-
-  // ── Guided support flow: pick an option ──
-  const handlePickOption = (option: SupportOption) => {
-    if (!activeTopic || loading) return;
-    // User's choice appears in chat
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: `opt-${Date.now()}`,
-        role: 'user',
-        content: option.label,
-        timestamp: new Date(),
-      },
-    ]);
-
-    if (option.done) {
-      setFlowEnded(true);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `done-${Date.now()}`,
-          role: 'assistant',
-          content: cleanReply(option.done || 'Glad I could help.'),
-          timestamp: new Date(),
-        },
-      ]);
-      return;
-    }
-    if (typeof option.next === 'number' && activeTopic.steps[option.next]) {
-      const step = activeTopic.steps[option.next];
-      setActiveStepIndex(option.next);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `step-${option.next}-${Date.now()}`,
-          role: 'assistant',
-          content: cleanReply(step.text),
-          timestamp: new Date(),
-        },
-      ]);
-    }
-  };
 
   // ── Resend the email verification link ──
   const handleResendVerification = async () => {
@@ -800,6 +730,7 @@ export function AIChatSupport({
           </div>
 
           <div className="flex items-center gap-2">
+            <ChatInfoButton mode={chatMode} role={context} />
             {onModeSwitch && (
               <div className="flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-semibold text-slate-600" role="tablist" aria-label="Chat mode">
                 <button
@@ -865,7 +796,7 @@ export function AIChatSupport({
               )}
             </span>
           )}
-          {chatMode === 'assistant' && userIsPro && (
+          {userIsPro && (
             <span className="inline-flex items-center gap-1 font-bold text-emerald-600">
               <Sparkles className="h-3 w-3" />
               Priority support active
@@ -876,48 +807,22 @@ export function AIChatSupport({
 
       {/* Conversation */}
       <div ref={messagesContainerRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-5">
-        {!hasUserMessage && chatMode === 'support' && supportTopics.length > 0 && (
-          <div className="mb-4 flex min-h-full flex-col justify-center">
-            <div className="mb-2.5 flex items-start gap-2.5">
-              <span className="flex h-6 w-6 flex-none items-center justify-center rounded-md bg-gradient-to-br from-emerald-400 to-emerald-600 text-white">
-                <Headphones className="h-3.5 w-3.5" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[13px] leading-relaxed text-slate-800">
-                  Tell me what is wrong in any language, or pick the closest topic. I read your real account and the page you are on.
-                </p>
-              </div>
-            </div>
-            <div className="overflow-hidden rounded-xl border border-slate-200">
-              <p className="border-b border-slate-100 bg-slate-50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Help topics
-              </p>
-              {supportTopics.map((topic) => (
-                <button
-                  key={topic.id}
-                  onClick={() => handlePickTopic(topic)}
-                  className="flex w-full items-start gap-2.5 border-b border-slate-100 px-3 py-2.5 text-left transition-colors last:border-0 hover:bg-emerald-50/60"
-                >
-                  <span className="text-base leading-none">{topic.emoji}</span>
-                  <span className="min-w-0">
-                    <span className="block text-xs font-semibold text-slate-900">{topic.title}</span>
-                    <span className="block text-[11px] text-slate-500">{topic.description}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {messages.length === 0 && !(chatMode === 'support' && supportTopics.length > 0) && (
+        {messages.length === 0 && (
           <div className="flex min-h-full flex-col items-center justify-center py-10 text-center">
             <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100">
-              <Sparkles className="h-5 w-5 text-emerald-600" />
+              {chatMode === 'support' ? (
+                <Headphones className="h-5 w-5 text-emerald-600" />
+              ) : (
+                <Sparkles className="h-5 w-5 text-emerald-600" />
+              )}
             </div>
-            <h4 className="text-sm font-semibold text-slate-900">Ask me anything</h4>
+            <h4 className="text-sm font-semibold text-slate-900">
+              {chatMode === 'support' ? 'Tell me what is wrong' : 'Ask me anything'}
+            </h4>
             <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-slate-500">
-              I answer in your language — English, Hindi, Hinglish, Tamil, and more. Ask me about{' '}
-              {context === 'freelancer' ? 'freelancing, projects, or pricing' : 'hiring, contracts, or finding talent'}.
+              {chatMode === 'support'
+                ? 'Write the problem in your own words, in any language. I read your real account and the page you are on, and I keep going until it is fixed. You can attach a screenshot too.'
+                : `I answer in your language — English, Hindi, Hinglish, Tamil, and more. Ask me about ${context === 'freelancer' ? 'freelancing, projects, or pricing' : 'hiring, contracts, or finding talent'}.`}
             </p>
           </div>
         )}
@@ -1025,59 +930,6 @@ export function AIChatSupport({
             );
           })}
         </div>
-
-        {/* Guided support flow — the sub-issues of the topic the member picked,
-            plus a way to describe their own case or attach a screenshot. */}
-        {activeTopic && !flowEnded && !loading && (
-          <div className="mt-3 pl-8">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5">
-              <p className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                {activeTopic.title} — pick the sub-issue that matches
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {activeTopic.steps[activeStepIndex]?.options.map((opt, idx) => (
-                  <button
-                    key={`${activeTopic.id}-${activeStepIndex}-${idx}`}
-                    onClick={() => handlePickOption(opt)}
-                    className="rounded-full border border-emerald-200 bg-white px-3 py-1.5 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-50"
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => inputRef.current?.focus()}
-                  className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100"
-                >
-                  None of these — I will describe it
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100"
-                >
-                  <ImagePlus className="h-3.5 w-3.5" /> Add a screenshot
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {chatMode === 'support' && activeTopic && flowEnded && !loading && (
-          <div className="mt-3 pl-8">
-            <button
-              type="button"
-              onClick={() => {
-                void sendText(
-                  `I followed the "${activeTopic.title}" steps above but my issue is not solved yet. Please help me fix it step by step.`
-                );
-              }}
-              className="rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
-            >
-              Still stuck? Ask AI Support for a step-by-step fix
-            </button>
-          </div>
-        )}
 
         <div ref={messagesEndRef} />
       </div>

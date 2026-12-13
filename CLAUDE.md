@@ -1629,3 +1629,23 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   verified: a live streamed reply inside the browser — the preview origin is
   rejected by the `ai-assistant` CORS allow-list (production-only), so the
   reply path was reviewed with a seeded message through the same renderer.
+- **Chat screens cleaned up — no prebuilt questions, info behind one icon,
+  full screen (2026-12-13):** the guided topic list and every sub-issue chip are
+  gone from `AIChatSupport` (and `src/lib/supportTopics.ts` is deleted, with its
+  path removed from the two guard lists that only scanned it for policy copy).
+  Support is now free typing in the member's own words, with the screenshot
+  button still in the composer. The three promises moved out of the strip above
+  the chat into a round info button in the chat header (new
+  `src/components/ChatInfo.tsx`), which opens a modal with the promises, which
+  chat to use for the role, and the Basic vs Pro line. Both assistant pages and
+  Support Center now fill the screen: measured on `/dashboard/ai-assistant`, the
+  card was 687px tall in a 783px viewport with `document.scrollHeight` = 783
+  (page does not scroll); `/dashboard/support` at 1280x900 gave a 696px card and
+  a 900px document, with the review sidebar scrolling inside its own column.
+  `Priority support active` now shows for Pro in both modes; the assistant
+  allowance meter stays assistant-only. Verified: typecheck 0, eslint 0, build
+  green, full suite 1105 passed / 1 skipped before the last two class changes,
+  and the four affected guard suites (84 tests) green after; signed-in screens
+  reviewed at 1280x900 and 390x844 with no horizontal overflow. Not verified: a
+  live streamed reply in the browser (the preview origin is still not in the
+  `ai-assistant` CORS allow-list).

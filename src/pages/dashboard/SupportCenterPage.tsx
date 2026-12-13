@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Headphones, LifeBuoy } from 'lucide-react';
 import { AIChatSupport } from '../../components/AIChatSupport';
-import { SupportFacts } from '../../components/SupportFacts';
 import { SupportReviewPanel } from '../../components/SupportReviewPanel';
 import { useAuth } from '../../context/AuthContext';
-import { FREELANCER_SUPPORT_TOPICS, CLIENT_SUPPORT_TOPICS } from '../../lib/supportTopics';
 import { supportReviewService } from '../../lib/supportReviewService';
 
 /**
@@ -18,7 +16,6 @@ export default function SupportCenterPage() {
   const { user } = useAuth();
   const isClient = user?.role === 'client';
   const role: 'client' | 'freelancer' = isClient ? 'client' : 'freelancer';
-  const topics = isClient ? CLIENT_SUPPORT_TOPICS : FREELANCER_SUPPORT_TOPICS;
 
   const sessionIdRef = useRef<string | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -42,7 +39,7 @@ export default function SupportCenterPage() {
   }, []);
 
   return (
-    <div className="space-y-4">
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
       {/* Header — same emerald language as every other support surface */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
@@ -62,22 +59,18 @@ export default function SupportCenterPage() {
         </span>
       </div>
 
-      {/* What this screen promises — same compact strip as the AI Assistant screen */}
-      <SupportFacts />
-
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
-        {/* The support itself */}
-        <div className="h-[70vh] min-h-[520px] max-h-[820px]">
+      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden">
+        {/* The support itself — fills the screen on desktop, fixed card on mobile */}
+        <div className="h-[70vh] min-h-[520px] lg:h-full lg:min-h-0">
           <AIChatSupport
             context={role}
             chatMode="support"
             title="Growlanzo AI Support"
-            supportTopics={topics}
             onUserMessage={handleUserMessage}
           />
         </div>
 
-        <div className="space-y-4">
+        <div className="min-h-0 space-y-4 lg:overflow-y-auto">
           <SupportReviewPanel userId={user?.id ?? null} sessionId={sessionId} />
 
           {/* Extra support: only for a member the AI could not fix */}

@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **841 files** across 12 groups.
+Total tracked structure: **840 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -12,7 +12,7 @@ Total tracked structure: **841 files** across 12 groups.
 | Layouts | 4 |
 | Components | 62 |
 | Context & hooks | 10 |
-| Client libraries & services | 80 |
+| Client libraries & services | 79 |
 | Edge functions | 38 |
 | Edge shared modules | 15 |
 | Database migrations | 369 |
@@ -151,6 +151,7 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/Button.tsx`
 - `src/components/CategoriesSection.tsx`
 - `src/components/CategoryPicker.tsx`
+- `src/components/ChatInfo.tsx`
 - `src/components/ConfirmModal.tsx`
 - `src/components/ConsentGatedAnalytics.tsx`
 - `src/components/CookieConsent.tsx`
@@ -195,7 +196,6 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/SignupModal.tsx`
 - `src/components/SiteFooter.tsx`
 - `src/components/SubscriptionPayPalPayment.tsx`
-- `src/components/SupportFacts.tsx`
 - `src/components/SupportHelpCard.tsx`
 - `src/components/SupportReviewPanel.tsx`
 - `src/components/SupportSlaCommitment.tsx`
@@ -219,7 +219,7 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/hooks/useProStatus.ts`
 - `src/hooks/useReferralsData.ts`
 
-## Client libraries & services (80)
+## Client libraries & services (79)
 
 All data access, business rules and formatting live here — pages call services, not Supabase directly (with few explicit exceptions).
 
@@ -296,7 +296,6 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/supportReviewService.ts`
 - `src/lib/supportSla.ts`
 - `src/lib/supportTicketService.ts`
-- `src/lib/supportTopics.ts`
 - `src/lib/teamProjects.ts`
 - `src/lib/telemetry.ts`
 - `src/lib/utils.ts`

@@ -32,7 +32,6 @@ const PLAN_SURFACES = [
   'src/pages/PricingPage.tsx',
   'src/pages/ProSubscriptionPage.tsx',
   'src/components/SubscriptionPayPalPayment.tsx',
-  'src/lib/supportTopics.ts',
   'src/lib/config.ts',
   'src/pages/AboutPage.tsx',
   'src/pages/ServiceDetailPage.tsx',
@@ -77,7 +76,7 @@ const FORBIDDEN: Array<{ label: string; re: RegExp }> = [
   // outcome, not a mechanism. Escrow holds the money; a dispute can still refund
   // the client. The patterns above missed this because the word sits before an
   // em-dash rather than directly before "secure"/"payment" — found in
-  // src/lib/supportTopics.ts, which this guard already scans.
+  // the support copy, which this guard already scans.
   { label: 'company-level guarantee', re: /\b(?:growlanzo|platform|our)\s+guarantee\b/i },
 ];
 

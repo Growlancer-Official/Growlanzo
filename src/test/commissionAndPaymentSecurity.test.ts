@@ -82,7 +82,6 @@ describe('commission model — freelancer-side 5%', () => {
       'src/pages/dashboard/ContractsPage.tsx',
       'src/pages/dashboard/WorkspacePage.tsx',
       'src/pages/dashboard/CreateServicePage.tsx',
-      'src/lib/supportTopics.ts',
     ].map(read).join('\n');
 
     expect(pages).not.toContain('100% To Freelancer');
