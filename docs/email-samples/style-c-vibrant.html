@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Growlanzo — Welcome (Style C · Vibrant)</title>
+  <style>
+    @media (max-width:620px) {
+      .wrap { width:100% !important; }
+      .pad { padding-left:20px !important; padding-right:20px !important; }
+      .h1 { font-size:30px !important; line-height:36px !important; }
+      .chip-row td { display:block !important; width:100% !important; padding:0 0 8px !important; }
+      .chip { display:block !important; }
+      .step-icon { display:none !important; }
+    }
+    @keyframes pop { 0% { opacity:0; transform:scale(.96) translateY(12px); } 100% { opacity:1; transform:none; } }
+    @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+    @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(20,134,31,.28); } 50% { box-shadow:0 0 0 12px rgba(20,134,31,0); } }
+    @keyframes sweep { 0% { background-position:-120% 0; } 100% { background-position:220% 0; } }
+    .pop { animation:pop .7s cubic-bezier(.2,.8,.3,1) both; }
+    .d1 { animation-delay:.12s; } .d2 { animation-delay:.24s; } .d3 { animation-delay:.36s; } .d4 { animation-delay:.48s; }
+    .float { animation:float 5s ease-in-out infinite; }
+    .cta { background-image:linear-gradient(100deg,#14861f 0%,#1aa832 38%,#39c95a 50%,#1aa832 62%,#0f6f1a 100%); background-size:220% 100%; animation:sweep 6s linear infinite, pulse 3.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important; } }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#eef7f0;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#eef7f0;font-size:1px;line-height:1px;">Welcome to Growlanzo. Escrow on every contract, one flat 5% commission.</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef7f0;background-image:radial-gradient(700px 300px at 50% 0,#dcf2e1 0%,#eef7f0 70%);">
+    <tr>
+      <td align="center" style="padding:30px 12px 40px;">
+
+        <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:22px;box-shadow:0 18px 44px rgba(15,80,35,.12);">
+
+          <!-- green hero band -->
+          <tr>
+            <td style="background:#14861f;background-image:linear-gradient(135deg,#0f7a1c 0%,#14861f 45%,#1a9c2b 100%);border-radius:22px 22px 0 0;padding:26px 28px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left" style="background:#ffffff;border-radius:12px;padding:8px 12px;width:142px;">
+                    <img src="img/logo.png" width="118" alt="Growlanzo" style="display:block;border:0;height:auto;max-width:118px;" />
+                  </td>
+                  <td align="right" style="font:700 10px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c9f3d2;">
+                    Account ready
+                  </td>
+                </tr>
+              </table>
+
+              <h1 class="h1 pop d1" style="margin:26px 0 0;font:800 34px/40px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#ffffff;letter-spacing:-.7px;">
+                Welcome to Growlanzo,<br />Miran! &#127881;
+              </h1>
+              <p class="pop d2" style="margin:12px 0 0;font:400 15px/24px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#d8f5df;">
+                You are in. Add your skills, get matched on merit, and get paid through escrow &mdash; with one flat 5% commission.
+              </p>
+            </td>
+          </tr>
+
+          <!-- image card -->
+          <tr>
+            <td class="pad" style="padding:0 20px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:16px;box-shadow:0 10px 24px rgba(15,80,35,.10);margin-top:-16px;">
+                <tr>
+                  <td style="padding:8px;">
+                    <img class="float" src="img/hero-c.jpg" width="544" alt="Abstract green shapes" style="display:block;width:100%;max-width:544px;height:auto;border:0;border-radius:12px;" />
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- chips -->
+          <tr>
+            <td class="pad" style="padding:18px 24px 0;">
+              <table role="presentation" class="chip-row" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td width="33.33%" style="padding-right:8px;">
+                    <table role="presentation" class="chip" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#e8f7ec;border-radius:12px;">
+                      <tr><td align="center" style="padding:12px 8px;font:700 11px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0f6f1a;">&#128737; Escrow</td></tr>
+                    </table>
+                  </td>
+                  <td width="33.33%" style="padding-right:8px;">
+                    <table role="presentation" class="chip" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eaf5ff;border-radius:12px;">
+                      <tr><td align="center" style="padding:12px 8px;font:700 11px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1d5f8f;">&#10024; AI matching</td></tr>
+                    </table>
+                  </td>
+                  <td width="33.33%">
+                    <table role="presentation" class="chip" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fff6e6;border-radius:12px;">
+                      <tr><td align="center" style="padding:12px 8px;font:700 11px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a5a0a;">&#9889; Fast payouts</td></tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- steps -->
+          <tr>
+            <td class="pad" style="padding:26px 24px 4px;">
+              <p style="margin:0 0 14px;font:800 16px/22px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12211a;">Three steps to your first contract</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="step-icon" width="44" valign="top" style="padding:0 0 14px;">
+                    <div style="width:34px;height:34px;border-radius:12px;background:#14861f;color:#ffffff;font:800 14px/34px 'Helvetica Neue',Helvetica,Arial,sans-serif;text-align:center;">1</div>
+                  </td>
+                  <td valign="top" style="padding:0 0 14px;">
+                    <div style="font:700 14px/20px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12211a;">Set up your profile</div>
+                    <div style="margin-top:3px;font:400 13px/20px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5d6b62;">Add skills, your rate and two samples. Clients see exactly what you can do.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="step-icon" width="44" valign="top" style="padding:0 0 14px;">
+                    <div style="width:34px;height:34px;border-radius:12px;background:#3a8fd0;color:#ffffff;font:800 14px/34px 'Helvetica Neue',Helvetica,Arial,sans-serif;text-align:center;">2</div>
+                  </td>
+                  <td valign="top" style="padding:0 0 14px;">
+                    <div style="font:700 14px/20px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12211a;">Get matched</div>
+                    <div style="margin-top:3px;font:400 13px/20px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5d6b62;">Matching reads skill, availability and delivery history. No paid placement.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="step-icon" width="44" valign="top">
+                    <div style="width:34px;height:34px;border-radius:12px;background:#d99a1e;color:#ffffff;font:800 14px/34px 'Helvetica Neue',Helvetica,Arial,sans-serif;text-align:center;">3</div>
+                  </td>
+                  <td valign="top">
+                    <div style="font:700 14px/20px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#12211a;">Get paid</div>
+                    <div style="margin-top:3px;font:400 13px/20px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5d6b62;">Escrow is funded before work starts. Deliver, then withdraw your payout.</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CTA -->
+          <tr>
+            <td class="pad pop d3" style="padding:26px 24px 10px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" class="cta" style="border-radius:999px;">
+                    <a href="https://www.growlanzo.com/dashboard/profile" target="_blank" rel="noopener" style="display:block;padding:17px 24px;font:800 15px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#ffffff;text-decoration:none;">Start my profile &nbsp;&#8594;</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:12px 0 0;text-align:center;font:400 12px/18px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#708277;">
+                Need a hand? Ask the in-app assistant any time.
+              </p>
+            </td>
+          </tr>
+
+          <!-- footer -->
+          <tr>
+            <td class="pad" style="background:#f7fbf8;border-top:1px solid #e2efe5;border-radius:0 0 22px 22px;padding:22px 24px 24px;">
+              <p style="margin:0 0 10px;font:700 12px/18px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#14861f;">Growlanzo</p>
+              <p style="margin:0 0 10px;font:400 12px/19px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#708277;">
+                Escrow-protected contracts &middot; Verified identities &middot; One flat 5% commission
+              </p>
+              <p style="margin:0;font:400 11px/18px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#8b9b91;">
+                <a href="https://www.growlanzo.com/help-center" style="color:#14861f;text-decoration:none;">Help Center</a> &nbsp;&middot;&nbsp;
+                <a href="https://www.growlanzo.com/terms" style="color:#14861f;text-decoration:none;">Terms</a> &nbsp;&middot;&nbsp;
+                <a href="https://www.growlanzo.com/privacy" style="color:#14861f;text-decoration:none;">Privacy</a> &nbsp;&middot;&nbsp;
+                <a href="https://www.growlanzo.com/settings/notifications" style="color:#14861f;text-decoration:none;">Email preferences</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+        <p style="margin:18px 0 0;font:400 11px/17px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#8fa898;text-align:center;">
+          Sample design C &middot; &ldquo;Vibrant&rdquo; &middot; Growlanzo transactional email
+        </p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

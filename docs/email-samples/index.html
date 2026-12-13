@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Growlanzo — Email design samples</title>
+  <style>
+    :root { --ink:#0d1a12; --muted:#5d6b62; --line:#e3e9e4; --green:#14861f; --paper:#f6f8f6; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:var(--paper); color:var(--ink); }
+    header { padding:28px 24px 18px; text-align:center; }
+    h1 { margin:0 0 8px; font-size:26px; letter-spacing:-.4px; }
+    header p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
+    .tabs { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:18px 16px 6px; position:sticky; top:0; background:linear-gradient(#f6f8f6 78%,rgba(246,248,246,0)); z-index:5; }
+    .tab { appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink); font:600 13px/1 inherit; padding:11px 16px; border-radius:999px; cursor:pointer; transition:.18s; }
+    .tab:hover { border-color:#bcd6c1; }
+    .tab[aria-selected="true"] { background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 8px 20px rgba(20,134,31,.22); }
+    .meta { max-width:700px; margin:14px auto 0; padding:0 20px; text-align:center; color:var(--muted); font-size:13px; line-height:1.6; min-height:20px; }
+    .stage { display:flex; justify-content:center; padding:16px 12px 30px; }
+    .frame { width:640px; max-width:100%; height:1180px; border:0; border-radius:18px; background:#fff; box-shadow:0 20px 50px rgba(13,40,22,.14); }
+    .actions { display:flex; gap:10px; justify-content:center; padding:0 16px 40px; flex-wrap:wrap; }
+    .actions a { display:inline-block; border:1px solid var(--line); background:#fff; color:var(--ink); text-decoration:none; font:600 12px/1 inherit; padding:10px 14px; border-radius:10px; }
+    .actions a:hover { border-color:#bcd6c1; }
+    footer { border-top:1px solid var(--line); padding:20px 24px 34px; color:#7b8a80; font-size:12px; line-height:1.7; text-align:center; }
+    @media (max-width:700px) { .frame { height:1320px; } h1 { font-size:22px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Email design samples</h1>
+    <p>Same welcome email, three looks. Pick one and I will build it into all Growlanzo emails.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Email design">
+    <button class="tab" role="tab" aria-selected="true" data-src="style-a-midnight.html" data-note="A · Midnight — dark, premium, fintech feel. Green accent on deep navy, animated button shimmer.">A · Midnight</button>
+    <button class="tab" role="tab" aria-selected="false" data-src="style-b-editorial.html" data-note="B · Editorial — light, calm, magazine look. Serif headline, thin rules, photo with caption.">B · Editorial</button>
+    <button class="tab" role="tab" aria-selected="false" data-src="style-c-vibrant.html" data-note="C · Vibrant — bright brand green, colour chips, numbered steps, friendly SaaS feel.">C · Vibrant</button>
+  </div>
+
+  <p class="meta" id="note">A · Midnight — dark, premium, fintech feel. Green accent on deep navy, animated button shimmer.</p>
+
+  <div class="stage">
+    <iframe class="frame" id="frame" src="style-a-midnight.html" title="Email sample"></iframe>
+  </div>
+
+  <div class="actions">
+    <a id="open" href="style-a-midnight.html" target="_blank" rel="noopener">Open full size</a>
+    <a href="https://www.growlanzo.com" target="_blank" rel="noopener">Live site</a>
+  </div>
+
+  <footer>
+    Animations (fade-in, button shimmer, floating hero) play in this preview. Email apps such as Gmail and Outlook drop most CSS animation, so every sample also reads correctly as a still image.<br />
+    Images are stand-ins. In production they load from growlanzo.com, and the logo stays the same.
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const frame = document.getElementById('frame');
+    const note = document.getElementById('note');
+    const open = document.getElementById('open');
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      frame.src = tab.dataset.src;
+      note.textContent = tab.dataset.note;
+      open.href = tab.dataset.src;
+    }));
+  </script>
+</body>
+</html>
