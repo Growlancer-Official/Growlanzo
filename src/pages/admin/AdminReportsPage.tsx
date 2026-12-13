@@ -26,9 +26,13 @@ export function AdminReportsPage() {
     userGrowth: number; gmvGrowth: number; feeGrowth: number;
   } | null>(null);
   const [loading, setLoading] = useState(true);
+  // A failed read used to leave `metrics` null forever, so the page showed a
+  // spinner that never resolved. The error is now a real state with a retry.
+  const [error, setError] = useState<string | null>(null);
 
   const fetchMetrics = useCallback(async () => {
     setLoading(true);
+    setError(null);
     try {
       const now = new Date();
       const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString();
@@ -78,7 +82,9 @@ export function AdminReportsPage() {
       });
     } catch (err) { 
       console.error('Failed to fetch metrics:', err);
-      toast.error('Failed to fetch metrics', err instanceof Error ? err.message : 'Unknown error');
+      const message = err instanceof Error ? err.message : 'Unknown error';
+      setError(message);
+      toast.error('Failed to fetch metrics', message);
     }
     finally { setLoading(false); }
   }, [toast]);
@@ -95,10 +101,33 @@ export function AdminReportsPage() {
     return () => { channel.unsubscribe(); };
   }, [fetchMetrics]);
 
-  if (loading || !metrics) {
+  if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
         <Loader2 className="w-8 h-8 animate-spin text-slate-500" />
+      </div>
+    );
+  }
+
+  if (!metrics) {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="font-display text-2xl font-bold text-white">Reports &amp; Analytics</h1>
+          <p className="text-slate-400 text-sm mt-1">Platform-wide metrics and growth tracking</p>
+        </div>
+        <div className="rounded-[2rem] p-8" style={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.05)' }}>
+          <p className="text-sm font-bold text-white">Metrics could not be loaded</p>
+          <p className="mt-1 text-xs text-slate-400 break-words">
+            {error || 'The admin data service did not answer. Check your connection and try again.'}
+          </p>
+          <button
+            onClick={fetchMetrics}
+            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-500"
+          >
+            <RefreshCw className="w-3 h-3" /> Try again
+          </button>
+        </div>
       </div>
     );
   }

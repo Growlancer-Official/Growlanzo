@@ -1658,3 +1658,18 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   662px and `scrollY` stayed 0; at 1280x900 the send button ended at 842px in a
   900px page. `/dashboard/support` at 390x700 kept the send button at 692px with
   no page scroll above it (the review sidebar still sits below the chat).
+- **Whole-product end-to-end audit (2026-12-13):** browser audit of 20 public
+  pages, 13 public detail/auth routes, 26 freelancer pages (every wallet
+  sub-tab), 26 client pages and 19 admin pages with throwaway QA accounts, plus
+  the repo's live security proofs. `pentest-privileges.mjs`: 103 checks, 40
+  escapes, 0 failures. `surface-audit.mjs`: 109 checks, 1 failure — one orphan
+  profile with no auth account (`MOHAMMAD MIRAN KHAN`, id
+  `2c3794e2-6bb9-482b-90ec-121225943454`), left for the owner to approve a
+  delete. Route guards verified: guest → `/`+login dialog, freelancer → client
+  routes redirect to `/dashboard`, non-admin gets the admin login gate. Header
+  email sign-in and sidebar Logout both work. Fixed the one real UI defect
+  found: `/admin/reports` rendered blank when its metrics call failed; it now
+  shows the heading, the error and a Try again button (verified in the browser
+  with the edge function blocked). Admin counters read 0 in the audit because
+  `admin-data`, `withdrawal` and `ai-assistant` only allow production origins.
+  Report: `docs/audit/2026-12-13-end-to-end-audit.md`.
