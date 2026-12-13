@@ -1746,3 +1746,8 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   DMARC p=quarantine DNS update; remove the now-dead
   VITE_ENABLE_EMAIL_PASSWORD_AUTH env var in Vercel; real-inbox spot check of
   Brevo delivery.
+- **Email verification mandatory in onboarding (2026-12-13):** OnboardingPage
+  review step now renders EmailVerificationCard (real-time, send link, 60s
+  cooldown) and gates Complete Setup + Skip on emailConfirmed, polling
+  auth.getUser() every 8s and listening to onAuthStateChange. OAuth users who
+  are already verified pass automatically. typecheck 0, build 0.
