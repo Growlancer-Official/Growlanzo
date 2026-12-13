@@ -1733,3 +1733,16 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   review_received, project_completed); dispute_opened and dispute_resolved sent
   to both parties after the fix. Outbox rows and auth users cleaned up after.
   typecheck 0, build 0, SQL lexer pass.
+- **Post-launch hardening pass (2026-12-13):** removed the temporary
+  email/password auth forms from LoginModal/SignupModal (OAuth-only surface
+  restored) and un-skipped the `oauthOnlyAuthSurface` guard (13 tests pass).
+  Verified zero leftover test accounts and an empty email_outbox in the live
+  database. SPF/DKIM/DMARC checked for growlanzo.com (SPF+DKIM pass; DMARC
+  currently p=none — owner to upgrade to p=quarantine). Added a lifecycle
+  outbox tab to AdminEmailsPage (list + retry) backed by new `outbox` and
+  `outbox_retry` actions in the email-admin function; function deployed.
+  Vercel production deploy READY for commit 1be279b. Safety course stays
+  optional (no bidding gate) per founder decision. Pending owner actions:
+  DMARC p=quarantine DNS update; remove the now-dead
+  VITE_ENABLE_EMAIL_PASSWORD_AUTH env var in Vercel; real-inbox spot check of
+  Brevo delivery.
