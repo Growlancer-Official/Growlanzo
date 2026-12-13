@@ -80,7 +80,7 @@ export default function ClientDashboard() {
       setLoading(true);
       setError(null);
 
-      const [projectsData, contractsData] = await Promise.all([
+      const [projectsData, contractsData, notificationsData] = await Promise.all([
         projectsService.getClientProjects(user.id, true),
         contractsService.getByUser(user.id, 'client', true),
         notificationService.getByUser(user.id),
@@ -134,7 +134,7 @@ export default function ClientDashboard() {
         totalSpent,
         freelancersHired,
         pendingProposals,
-        unreadNotifications: 0,
+        unreadNotifications: notificationsData?.unread_count ?? 0,
       });
 
       setRecentProjects(Array.isArray(projectsData) ? projectsData.slice(0, 4) : []);

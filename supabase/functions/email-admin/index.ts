@@ -222,6 +222,82 @@ Deno.serve(async (req) => {
       return json({ senders }, 200, cors);
     }
 
+    // ── outbox (lifecycle email queue) ──────────────────────────────────────
+    if (action === 'outbox') {
+      const limit = Math.min(Math.max(Number(body.limit ?? 50), 1), 200);
+      const offset = Math.max(Number(body.offset ?? 0), 0);
+      const status = String(body.status ?? '').trim();
+
+      let query = admin
+        .from('email_outbox')
+        .select('*', { count: 'exact' })
+        .order('created_at', { ascending: false })
+        .range(offset, offset + limit - 1);
+      if (status) query = query.eq('status', status);
+
+      const { data, error, count } = await query;
+      if (error) return json({ error: error.message }, 500, cors);
+
+      const rows = data ?? [];
+      const ids = [...new Set(rows.map((r: { recipient_id: string }) => r.recipient_id).filter(Boolean))];
+      const emailMap = new Map<string, string>();
+      if (ids.length) {
+        const { data: privs } = await admin
+          .from('profiles_private')
+          .select('id, email')
+          .in('id', ids);
+        for (const p of privs ?? []) emailMap.set(String(p.id), String(p.email ?? ''));
+      }
+      const enriched = rows.map((r: Record<string, unknown>) => ({
+        ...r,
+        recipient_email: emailMap.get(String(r.recipient_id)) ?? null,
+      }));
+      return json({ rows: enriched, total: count ?? 0 }, 200, cors);
+    }
+
+    if (action === 'outbox_retry') {
+      if (rateLimited(`outbox_retry:${user.id}`)) return json({ error: 'Rate limit exceeded' }, 429, cors);
+      const id = String(body.id ?? '').trim();
+      if (!id) return json({ error: 'id is required' }, 400, cors);
+
+      await admin.from('email_outbox').update({
+        status: 'pending',
+        attempts: 0,
+        last_error: null,
+        dispatched_at: null,
+        sent_at: null,
+      }).eq('id', id);
+
+      const { data: secretRow } = await admin
+        .from('cron_settings')
+        .select('value')
+        .eq('key', 'cron_secret')
+        .maybeSingle();
+      const secret = String(secretRow?.value ?? Deno.env.get('CRON_SECRET') ?? '').trim();
+
+      let outcome: unknown = null;
+      if (secret) {
+        try {
+          const res = await fetch(
+            `${Deno.env.get('SUPABASE_URL')}/functions/v1/email-outbox`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${secret}` },
+              body: JSON.stringify({ outbox_id: id }),
+            },
+          );
+          outcome = await res.json().catch(() => null);
+        } catch (e) {
+          outcome = { error: e instanceof Error ? e.message : String(e) };
+        }
+      } else {
+        outcome = { error: 'No cron secret available' };
+      }
+
+      const { data: row } = await admin.from('email_outbox').select('*').eq('id', id).maybeSingle();
+      return json({ outcome, row }, 200, cors);
+    }
+
     // ── events ──────────────────────────────────────────────────────────────
     if (action === 'events') {
       return json({ events: emailCatalogue() }, 200, cors);

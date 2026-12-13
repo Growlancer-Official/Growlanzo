@@ -41,18 +41,23 @@ export function CoursesPage() {
 
   const load = useCallback(async () => {
     if (!user?.id) { setLoading(false); return; }
-    const [catalog, ownState, profile] = await Promise.all([
-      courseService.getCatalog(),
-      courseService.getMyState(user.id),
-      // Skills are stored on freelancer_profiles, not profiles (profiles has no
-      // `skills` column; selecting it returns 400 and silently emptied matching).
-      supabase.from('freelancer_profiles').select('skills').eq('user_id', user.id).maybeSingle(),
-    ]);
-    setCourses(catalog);
-    setState(ownState);
-    const profileSkills = (profile.data as { skills?: string[] } | null)?.skills;
-    setSkills(Array.isArray(profileSkills) ? profileSkills : []);
-    setLoading(false);
+    try {
+      const [catalog, ownState, profile] = await Promise.all([
+        courseService.getCatalog(),
+        courseService.getMyState(user.id),
+        // Skills are stored on freelancer_profiles, not profiles (profiles has no
+        // `skills` column; selecting it returns 400 and silently emptied matching).
+        supabase.from('freelancer_profiles').select('skills').eq('user_id', user.id).maybeSingle(),
+      ]);
+      setCourses(catalog);
+      setState(ownState);
+      const profileSkills = (profile.data as { skills?: string[] } | null)?.skills;
+      setSkills(Array.isArray(profileSkills) ? profileSkills : []);
+    } catch (err) {
+      console.error('Error loading courses:', err);
+    } finally {
+      setLoading(false);
+    }
   }, [user?.id]);
 
   useEffect(() => { void load(); }, [load]);

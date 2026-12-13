@@ -153,7 +153,7 @@ export function WorkspacePage() {
             client:profiles!contracts_client_id_fkey(*),
             escrow:escrow(id, amount, status)
           `)
-          .eq('freelancer_id', user.id)
+          .or(`freelancer_id.eq.${user.id},client_id.eq.${user.id}`)
           .in('status', ['pending', 'active', 'in_progress', 'disputed', 'completed'])
           .order('created_at', { ascending: false });
 

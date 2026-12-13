@@ -204,6 +204,9 @@ export const courseService = {
       db.from('skill_course_lesson_progress').select('lesson_id, course_id').eq('user_id', userId),
     ]);
 
+    if (enrollmentsResult.error) console.warn('Could not load course enrollments:', enrollmentsResult.error.message);
+    if (progressResult.error) console.warn('Could not load course progress:', progressResult.error.message);
+
     const enrollments: Record<string, CourseEnrollment> = {};
     for (const row of (enrollmentsResult.data ?? []) as Array<CourseEnrollment & { course_id: string }>) {
       enrollments[row.course_id] = row;

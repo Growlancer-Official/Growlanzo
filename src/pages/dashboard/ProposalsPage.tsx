@@ -484,6 +484,8 @@ export function ProposalsPage() {
               ? 'No pending proposals'
               : activeTab === 'accepted'
               ? 'No accepted proposals yet'
+              : activeTab === 'hired'
+              ? 'No hired proposals yet'
               : 'No rejected proposals'}
           </h3>
           <p className="text-slate-500 max-w-md mx-auto mb-3">
@@ -491,6 +493,8 @@ export function ProposalsPage() {
               ? 'You have no proposals waiting for client review. Browse projects and submit proposals.'
               : activeTab === 'accepted'
               ? 'Accepted proposals become contracts. Keep submitting quality proposals!'
+              : activeTab === 'hired'
+              ? 'Hired proposals are awaiting contract creation.'
               : 'Don\'t be discouraged. Review your approach and try again.'}
           </p>
           <Link
