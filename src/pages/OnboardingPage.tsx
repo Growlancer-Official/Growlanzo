@@ -80,6 +80,10 @@ export function OnboardingPage() {
   // usually confirm the address at sign-in, so this is already true for most
   // users; the real-time card below only asks the rest to verify.
   const [emailConfirmed, setEmailConfirmed] = useState<boolean>(false);
+  // Safe fallback: revealed after a short wait so an OAuth user who never
+  // receives the verification email is not permanently locked out of
+  // finishing onboarding. They can verify later from Settings.
+  const [fallbackAvailable, setFallbackAvailable] = useState<boolean>(false);
 
   // 🎯 ONE onboarding for everyone (email + GitHub/LinkedIn OAuth + invite).
   // The role is chosen on the welcome step: email users see their signup role
@@ -223,6 +227,16 @@ export function OnboardingPage() {
     };
   }, [emailConfirmed]);
 
+  // Reveal the safe fallback after 60s of being unverified.
+  useEffect(() => {
+    if (emailConfirmed) {
+      setFallbackAvailable(false);
+      return;
+    }
+    const t = setTimeout(() => setFallbackAvailable(true), 60_000);
+    return () => clearTimeout(t);
+  }, [emailConfirmed]);
+
   // Role-aware rendering: the welcome-step choice (chosenRole) wins over the
   // context role so switching roles mid-onboarding updates the form instantly.
   const isFreelancer = (chosenRole ?? user?.role) === 'freelancer';
@@ -334,15 +348,18 @@ export function OnboardingPage() {
     window.location.href = getDashboardRoute(finalRole);
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (unverified = false) => {
     if (!user?.id) return;
-    if (!emailConfirmed) {
+    if (!unverified && !emailConfirmed) {
       toast.error('Verify your email', 'Please verify your email address before completing setup.');
       return;
     }
     if (uploadingAvatar) {
       toast.error('Upload In Progress', 'Please wait for your profile photo to finish uploading.');
       return;
+    }
+    if (unverified) {
+      toast.info('Verify later', 'You can verify your email any time from Settings. Payments unlock after verification.');
     }
     setSaving(true);
 
@@ -1512,6 +1529,16 @@ export function OnboardingPage() {
                       Verify your email to enable “Complete Setup”.
                     </p>
                   )}
+                  {!emailConfirmed && fallbackAvailable && (
+                    <button
+                      type="button"
+                      onClick={() => void handleSubmit(true)}
+                      disabled={saving}
+                      className="mt-3 text-xs font-medium text-slate-500 underline hover:text-slate-700 disabled:opacity-50"
+                    >
+                      Not receiving the email? Complete setup now and verify later in Settings.
+                    </button>
+                  )}
                 </div>
 
                 {/* Action */}
@@ -1524,8 +1551,8 @@ export function OnboardingPage() {
                     Back
                   </button>
                   <button
-                    onClick={handleSubmit}
-                    disabled={saving || !emailConfirmed}
+                    onClick={() => void handleSubmit()}
+                    disabled={saving || (!emailConfirmed && !fallbackAvailable)}
                     className="flex items-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-emerald-600/25"
                   >
                     {saving ? (
