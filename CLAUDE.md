@@ -1751,3 +1751,4 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   cooldown) and gates Complete Setup + Skip on emailConfirmed, polling
   auth.getUser() every 8s and listening to onAuthStateChange. OAuth users who
   are already verified pass automatically. typecheck 0, build 0.
+- **Safe fallback for onboarding email verification (2026-12-13):** after 60s unverified, a "complete now, verify later in Settings" link appears; completes onboarding with a warning toast. Prevents permanent lockout when the verification email never arrives. typecheck 0, build 0.
