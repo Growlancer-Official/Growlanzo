@@ -71,56 +71,68 @@ const FONT =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 
 const TONES = {
-  neutral: { bg: '#f1f5f9', border: '#e2e8f0', text: '#0f172a' },
-  success: { bg: '#f1fcef', border: '#89e07f', text: '#10591a' },
-  warning: { bg: '#fffbeb', border: '#fde68a', text: '#92400e' },
-  danger: { bg: '#fef2f2', border: '#fecaca', text: '#991b1b' },
+  neutral: { accent: '#12211a', wash: '#f3f2ee', border: '#e3e0d6', text: '#3d4a41' },
+  success: { accent: '#14861f', wash: '#edf7ee', border: '#cfe6d2', text: '#14531c' },
+  warning: { accent: '#b45309', wash: '#fdf6e8', border: '#efdcb8', text: '#7a4a08' },
+  danger: { accent: '#b3261e', wash: '#fbeeec', border: '#efd0cb', text: '#7f1d17' },
 } as const;
 
 export type EmailTone = keyof typeof TONES;
 
+// Editorial palette shared by the shell and the body.
+const INK = '#12211a';
+const MUTED = '#5d6b62';
+const FAINT = '#8a938c';
+const LINE = '#e6e4dc';
+const PAPER = '#f4f3ef';
+const CARD = '#ffffff';
+const SERIF = "Georgia, 'Times New Roman', Times, serif";
+
+/**
+ * The eyebrow label at the top of every email. It names the kind of message the
+ * reader is holding, so an account-security mail never looks like a marketing
+ * note. Unknown events fall back to the product name.
+ */
+const CATEGORY_RULES: Array<[RegExp, string]> = [
+  [/^(verification_code|email_verification|password_reset|password_changed|security_alert|account_suspended)$/, 'Account security'],
+  [/^(welcome|email_verified|onboarding_getting_started)$/, 'Welcome'],
+  [/^(support_ticket_ack|support_reply|support_resolved)$/, 'Support'],
+  [/^(verification_approved|verification_rejected)$/, 'Verification'],
+  [/^(review_request|review_received)$/, 'Reviews'],
+  [/^(payment_success|payment_failed|refund_confirmed|payout_update|escrow_funded|withdrawal_completed|withdrawal_failed|milestone_released)$/, 'Payments'],
+  [/^(project_|proposal_|milestone_|new_project_opportunity)/, 'Projects'],
+];
+
+export function emailCategory(event: string): string {
+  for (const [pattern, label] of CATEGORY_RULES) if (pattern.test(event)) return label;
+  return 'Growlanzo';
+}
+
 function socialBar(): string {
-  const pill = (href: string, label: string) => `
-    <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer"
-       style="display:inline-block;margin:0 4px 6px;padding:7px 14px;border:1px solid #e2e8f0;border-radius:999px;
-              background:#ffffff;color:#0f172a;font-size:12px;font-weight:600;text-decoration:none;">${label}</a>`;
-  return `
-    <tr>
-      <td align="center" style="padding:0 0 12px;">
-        <p style="margin:0 0 8px;color:#64748b;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;">
-          Follow us
-        </p>
-        ${pill(SOCIAL_LINKS.x, 'X (Twitter)')}
-        ${pill(SOCIAL_LINKS.instagram, 'Instagram')}
-        ${pill(SOCIAL_LINKS.linkedin, 'LinkedIn')}
-      </td>
-    </tr>`;
+  const link = (href: string, label: string) =>
+    `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="color:${FAINT};font-size:11px;text-decoration:none;padding:0 6px;">${label}</a>`;
+  return `<p style="margin:0 0 10px;text-align:center;line-height:22px;">
+          ${link(SOCIAL_LINKS.x, 'X')}<span style="color:#cfd5cf;font-size:11px;">&middot;</span>${link(SOCIAL_LINKS.instagram, 'Instagram')}<span style="color:#cfd5cf;font-size:11px;">&middot;</span>${link(SOCIAL_LINKS.linkedin, 'LinkedIn')}
+        </p>`;
 }
 
 function footerHtml(): string {
+  const link = (href: string, label: string) =>
+    `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="color:#14861f;font-size:11px;text-decoration:none;padding:0 6px;">${label}</a>`;
   return `
-  <div style="padding:20px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;text-align:center;">
-    <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-      ${socialBar()}
-      <tr>
-        <td align="center" style="padding-bottom:12px;">
-          <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer" style="color:#14861f;font-size:12px;font-weight:600;text-decoration:none;padding:0 8px;">Website</a>
-          <span style="color:#cbd5e1;font-size:12px;">|</span>
-          <a href="${SITE_URL}/help-center" target="_blank" rel="noopener noreferrer" style="color:#14861f;font-size:12px;font-weight:600;text-decoration:none;padding:0 8px;">Help Center</a>
-          <span style="color:#cbd5e1;font-size:12px;">|</span>
-          <a href="mailto:${SUPPORT_EMAIL}" style="color:#14861f;font-size:12px;font-weight:600;text-decoration:none;padding:0 8px;">Contact</a>
-        </td>
-      </tr>
-      <tr>
-        <td align="center">
-          <p style="color:#94a3b8;font-size:11px;margin:0;line-height:1.6;">
-            Growlanzo — AI-Powered Freelancing Marketplace<br />
-            You are receiving this email because of activity on your Growlanzo account.
-          </p>
-        </td>
-      </tr>
-    </table>
-  </div>`;
+  <tr>
+  <td style="padding:22px 34px 26px;background:#faf9f5;border-top:1px solid ${LINE};border-radius:0 0 8px 8px;">
+    <p style="margin:0 0 6px;color:${INK};font-size:12px;font-weight:700;">Growlanzo</p>
+    <p style="margin:0 0 12px;color:${FAINT};font-size:11px;line-height:18px;">
+      Escrow-protected contracts &middot; Flat 5% commission &middot; Merit-based matching<br />
+      You get this email because of activity on your Growlanzo account.
+    </p>
+    <p style="margin:0 0 10px;line-height:22px;">
+      ${link(SITE_URL, 'Website')}<span style="color:#cfd5cf;">&middot;</span>${link(`${SITE_URL}/help-center`, 'Help Center')}<span style="color:#cfd5cf;">&middot;</span>${link(`mailto:${SUPPORT_EMAIL}`, 'Contact')}<span style="color:#cfd5cf;">&middot;</span>${link(`${SITE_URL}/privacy`, 'Privacy')}
+    </p>
+    ${socialBar()}
+  </td>
+  </tr>`;
 }
 
 /**
@@ -132,9 +144,13 @@ export function brandedEmailHtml(params: {
   bodyHtml: string;
   preheader?: string;
   tone?: EmailTone;
+  /** Small label above the headline; names the kind of message. */
+  eyebrow?: string;
 }): string {
   const title = escapeHtml(params.title);
   const preheader = escapeHtml(params.preheader ?? params.title);
+  const tone = TONES[params.tone ?? 'neutral'];
+  const eyebrow = escapeHtml(params.eyebrow ?? 'Growlanzo');
   return `
 <!DOCTYPE html>
 <html lang="en">
@@ -142,24 +158,63 @@ export function brandedEmailHtml(params: {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
+  <meta name="format-detection" content="telephone=no" />
   <title>${title}</title>
+  <style>
+    @media only screen and (max-width:620px) {
+      .card { width:100% !important; border-radius:0 !important; }
+      .pad { padding-left:24px !important; padding-right:24px !important; }
+      .h1 { font-size:29px !important; line-height:35px !important; }
+      .row-label, .row-value { display:block !important; width:100% !important; padding:0 0 2px !important; }
+    }
+  </style>
 </head>
-<body style="font-family:${FONT};background:#f1f5f9;padding:24px 12px;margin:0;-webkit-font-smoothing:antialiased;">
-  <div style="display:none;font-size:1px;color:#f1f5f9;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">${preheader}</div>
-  <!--[if mso]><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center"><![endif]-->
-  <div style="max-width:600px;width:100%;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 16px rgba(0,0,0,0.06);">
-    <div style="background:#ffffff;padding:20px 24px 0;text-align:center;">
-      <img src="${SITE_URL}/growlanzo-email-logo.png" alt="Growlanzo" width="160" style="display:block;margin:0 auto;height:auto;max-width:160px;border:0;background:#ffffff;" />
-    </div>
-    <div style="background:linear-gradient(135deg,#14861f 0%,#0f6f1a 100%);margin:12px 12px 0;border-radius:12px;padding:28px 24px;text-align:center;">
-      <h1 style="color:#ffffff;font-size:20px;font-weight:800;margin:0;letter-spacing:-0.3px;">${title}</h1>
-    </div>
-    <div style="padding:28px 24px;line-height:1.6;">
-      ${params.bodyHtml}
-    </div>
-    ${footerHtml()}
-  </div>
-  <!--[if mso]></td></tr></table><![endif]-->
+<body style="margin:0;padding:0;background:${PAPER};-webkit-font-smoothing:antialiased;">
+  <div style="display:none;font-size:1px;color:${PAPER};line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">${preheader}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${PAPER};">
+    <tr>
+      <td align="center" style="padding:32px 12px 40px;">
+        <table role="presentation" class="card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:${CARD};border-radius:8px;box-shadow:0 1px 2px rgba(20,40,25,.06),0 10px 30px rgba(20,40,25,.06);">
+          <tr><td style="height:4px;background:${tone.accent};font-size:0;line-height:0;border-radius:8px 8px 0 0;">&nbsp;</td></tr>
+          <tr>
+            <td class="pad" style="padding:26px 34px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left" style="vertical-align:middle;">
+                    <img src="${SITE_URL}/growlanzo-email-logo.png" alt="Growlanzo" width="132" style="display:block;height:auto;max-width:132px;border:0;" />
+                  </td>
+                  <td align="right" style="vertical-align:middle;font-family:${FONT};font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${FAINT};padding-left:10px;">
+                    ${eyebrow}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="pad" style="padding:26px 34px 0;">
+              <h1 class="h1" style="margin:0;font-family:${SERIF};font-weight:400;font-size:36px;line-height:43px;color:${INK};letter-spacing:-0.6px;">${title}</h1>
+            </td>
+          </tr>
+          <tr><td class="pad" style="padding:22px 34px 0;"><div style="height:1px;background:${LINE};font-size:0;line-height:0;">&nbsp;</div></td></tr>
+          <tr>
+            <td class="pad" style="padding:22px 34px 30px;font-family:${FONT};">
+              ${params.bodyHtml}
+            </td>
+          </tr>
+          <tr>
+            <td class="pad" style="padding:0 34px 28px;font-family:${FONT};">
+              <div style="height:1px;background:${LINE};margin-bottom:16px;font-size:0;line-height:0;">&nbsp;</div>
+              <p style="margin:0;font-family:${SERIF};font-size:13px;line-height:21px;color:${MUTED};">
+                &mdash; Team Growlanzo<br />
+                <span style="font-family:${FONT};font-size:12px;color:${FAINT};">Questions? Reply to this email, or open the Help Center.</span>
+              </p>
+            </td>
+          </tr>
+          ${footerHtml()}
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
 </html>`.trim();
 }
@@ -890,53 +945,48 @@ export function renderEmail(event: EmailEventKey, data: EmailData = {}): Rendere
 
   const rowsHtml = rows.length
     ? `
-    <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
-      <tr><td style="padding:16px 18px;">
-        <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
-          ${rows
-            .map(
-              ([label, value]) => `
-            <tr>
-              <td style="padding:6px 12px 6px 0;color:#64748b;font-size:13px;vertical-align:top;width:42%;">${escapeHtml(label)}</td>
-              <td style="padding:6px 0;color:#0f172a;font-weight:600;vertical-align:top;">${escapeHtml(value)}</td>
-            </tr>`,
-            )
-            .join('')}
-        </table>
-      </td></tr>
+    <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 22px;">
+      ${rows
+        .map(
+          ([label, value], index) => `
+        <tr>
+          <td class="row-label" style="padding:11px 14px 11px 0;color:${FAINT};font-family:${FONT};font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;vertical-align:top;width:40%;${index === 0 ? '' : `border-top:1px solid ${LINE};`}">${escapeHtml(label)}</td>
+          <td class="row-value" style="padding:11px 0;color:${INK};font-family:${FONT};font-size:14px;font-weight:600;line-height:21px;vertical-align:top;${index === 0 ? '' : `border-top:1px solid ${LINE};`}">${escapeHtml(value)}</td>
+        </tr>`,
+        )
+        .join('')}
     </table>`
     : '';
 
   const ctaHtml = cta
     ? `
-    <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;">
-      <tr><td align="center">
-        <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-          <tr>
-            <td style="background:#14861f;border-radius:12px;padding:14px 32px;" bgcolor="#14861f">
-              <a href="${escapeHtml(abs(cta.path))}" target="_blank" rel="noopener noreferrer"
-                 style="display:inline-block;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;">
-                ${escapeHtml(cta.label)} →
-              </a>
-            </td>
-          </tr>
-        </table>
-      </td></tr>
+    <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px;">
+      <tr>
+        <td style="background:${tone.accent};border-radius:4px;padding:15px 26px;" bgcolor="${tone.accent}">
+          <a href="${escapeHtml(abs(cta.path))}" target="_blank" rel="noopener noreferrer"
+             style="display:inline-block;color:#ffffff;text-decoration:none;font-family:${FONT};font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;">
+            ${escapeHtml(cta.label)} &rarr;
+          </a>
+        </td>
+      </tr>
     </table>`
     : '';
 
   const bodyHtml = `
-    <p style="font-size:16px;color:#0f172a;line-height:1.7;margin:0 0 18px;">${escapeHtml(intro)}</p>
+    <p style="margin:0 0 20px;font-family:${SERIF};font-size:16px;line-height:27px;color:${MUTED};">${escapeHtml(intro)}</p>
     ${rowsHtml}
     ${
       footnote
-        ? `<div style="margin:0 0 20px;padding:14px 16px;background:${tone.bg};border:1px solid ${tone.border};border-radius:12px;">
-             <p style="margin:0;font-size:13px;color:${tone.text};line-height:1.6;">${escapeHtml(footnote)}</p>
-           </div>`
+        ? `<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 22px;">
+             <tr>
+               <td style="border-left:3px solid ${tone.accent};background:${tone.wash};padding:12px 14px;">
+                 <p style="margin:0;font-family:${FONT};font-size:12px;line-height:19px;color:${tone.text};">${escapeHtml(footnote)}</p>
+               </td>
+             </tr>
+           </table>`
         : ''
     }
-    ${ctaHtml}
-    <p style="font-size:14px;color:#64748b;line-height:1.7;margin:0;">— The Growlanzo Team</p>`;
+    ${ctaHtml}`;
 
   const textLines = [
     heading,
@@ -965,7 +1015,13 @@ export function renderEmail(event: EmailEventKey, data: EmailData = {}): Rendere
     templateId: def.id,
     senderKey: def.sender,
     subject,
-    html: brandedEmailHtml({ title: heading, bodyHtml, preheader: subject, tone: def.tone }),
+    html: brandedEmailHtml({
+      title: heading,
+      bodyHtml,
+      preheader: subject,
+      tone: def.tone,
+      eyebrow: emailCategory(event),
+    }),
     text: textLines.join('\n'),
   };
 }

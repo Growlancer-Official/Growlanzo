@@ -1,0 +1,254 @@
+[
+  {
+    "event": "verification_code",
+    "label": "Verification code / OTP",
+    "sender": "security",
+    "category": "Account security",
+    "subject": "Your Growlanzo verification code"
+  },
+  {
+    "event": "email_verification",
+    "label": "Email verification link",
+    "sender": "security",
+    "category": "Account security",
+    "subject": "Confirm your Growlanzo email address"
+  },
+  {
+    "event": "password_reset",
+    "label": "Password reset",
+    "sender": "security",
+    "category": "Account security",
+    "subject": "Reset your Growlanzo password"
+  },
+  {
+    "event": "password_changed",
+    "label": "Password changed",
+    "sender": "security",
+    "category": "Account security",
+    "subject": "Your Growlanzo password was changed"
+  },
+  {
+    "event": "security_alert",
+    "label": "Security alert",
+    "sender": "security",
+    "category": "Account security",
+    "subject": "Security alert: New sign-in from Chrome on Windows"
+  },
+  {
+    "event": "welcome",
+    "label": "Welcome / registration",
+    "sender": "hello",
+    "category": "Welcome",
+    "subject": "Welcome to Growlanzo, Miran 👋"
+  },
+  {
+    "event": "email_verified",
+    "label": "Email verified",
+    "sender": "hello",
+    "category": "Welcome",
+    "subject": "Your Growlanzo email is verified ✅"
+  },
+  {
+    "event": "onboarding_getting_started",
+    "label": "Getting started",
+    "sender": "hello",
+    "category": "Welcome",
+    "subject": "Three steps to your first contract on Growlanzo"
+  },
+  {
+    "event": "support_ticket_ack",
+    "label": "Support ticket acknowledgement",
+    "sender": "support",
+    "category": "Support",
+    "subject": "We received your support request — TKT-1042"
+  },
+  {
+    "event": "support_reply",
+    "label": "Support response",
+    "sender": "support",
+    "category": "Support",
+    "subject": "New reply on your ticket — TKT-1042"
+  },
+  {
+    "event": "support_resolved",
+    "label": "Ticket resolved",
+    "sender": "support",
+    "category": "Support",
+    "subject": "Your support ticket — TKT-1042 was resolved"
+  },
+  {
+    "event": "project_created",
+    "label": "Project created",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "Your project \"Landing page redesign for a D2C brand\" is live"
+  },
+  {
+    "event": "project_invitation",
+    "label": "Project invitation",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "Ananya Sharma invited you to \"Landing page redesign for a D2C brand\""
+  },
+  {
+    "event": "new_project_opportunity",
+    "label": "New project opportunity",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "New project matching your skills: \"Landing page redesign for a D2C brand\""
+  },
+  {
+    "event": "proposal_submitted",
+    "label": "Proposal submitted (freelancer receipt)",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "Your proposal for \"Landing page redesign for a D2C brand\" was sent"
+  },
+  {
+    "event": "proposal_received",
+    "label": "New proposal received (client)",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "New proposal on \"Landing page redesign for a D2C brand\""
+  },
+  {
+    "event": "proposal_accepted",
+    "label": "Proposal accepted",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "You're hired — \"Landing page redesign for a D2C brand\" 🎉"
+  },
+  {
+    "event": "proposal_rejected",
+    "label": "Proposal not selected",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "Update on your proposal for \"Landing page redesign for a D2C brand\""
+  },
+  {
+    "event": "project_started",
+    "label": "Project started",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "\"Landing page redesign for a D2C brand\" has started"
+  },
+  {
+    "event": "project_awarded",
+    "label": "Project awarded",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "You won \"Landing page redesign for a D2C brand\""
+  },
+  {
+    "event": "proposal_status_changed",
+    "label": "Proposal status changed",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "Proposal status: — — \"Landing page redesign for a D2C brand\""
+  },
+  {
+    "event": "milestone_update",
+    "label": "Milestone update",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "Milestone update — \"Landing page redesign for a D2C brand\""
+  },
+  {
+    "event": "milestone_released",
+    "label": "Milestone payment released",
+    "sender": "info",
+    "category": "Payments",
+    "subject": "Milestone payment of ₹45,000 released"
+  },
+  {
+    "event": "project_completed",
+    "label": "Project completed",
+    "sender": "info",
+    "category": "Projects",
+    "subject": "\"Landing page redesign for a D2C brand\" is complete"
+  },
+  {
+    "event": "review_request",
+    "label": "Review request",
+    "sender": "info",
+    "category": "Reviews",
+    "subject": "How did \"Landing page redesign for a D2C brand\" go?"
+  },
+  {
+    "event": "review_received",
+    "label": "Review received",
+    "sender": "info",
+    "category": "Reviews",
+    "subject": "You received a 5★ review"
+  },
+  {
+    "event": "payment_success",
+    "label": "Payment successful",
+    "sender": "info",
+    "category": "Payments",
+    "subject": "Payment confirmed — ₹45,000"
+  },
+  {
+    "event": "payment_failed",
+    "label": "Payment failed",
+    "sender": "info",
+    "category": "Payments",
+    "subject": "Payment failed — ₹45,000"
+  },
+  {
+    "event": "refund_confirmed",
+    "label": "Refund confirmed",
+    "sender": "info",
+    "category": "Payments",
+    "subject": "Refund confirmed — ₹45,000"
+  },
+  {
+    "event": "payout_update",
+    "label": "Payout status update",
+    "sender": "info",
+    "category": "Payments",
+    "subject": "Payout update — ₹45,000"
+  },
+  {
+    "event": "escrow_funded",
+    "label": "Escrow funded",
+    "sender": "info",
+    "category": "Payments",
+    "subject": "Escrow funded — start working on \"Landing page redesign for a D2C brand\" 🚀"
+  },
+  {
+    "event": "withdrawal_completed",
+    "label": "Withdrawal completed",
+    "sender": "info",
+    "category": "Payments",
+    "subject": "Withdrawal of ₹45,000 processed ✅"
+  },
+  {
+    "event": "withdrawal_failed",
+    "label": "Withdrawal failed",
+    "sender": "info",
+    "category": "Payments",
+    "subject": "Withdrawal of ₹45,000 failed — funds returned"
+  },
+  {
+    "event": "verification_approved",
+    "label": "Identity verification approved",
+    "sender": "info",
+    "category": "Verification",
+    "subject": "Identity verification approved ✅"
+  },
+  {
+    "event": "verification_rejected",
+    "label": "Identity verification rejected",
+    "sender": "info",
+    "category": "Verification",
+    "subject": "Identity verification update"
+  },
+  {
+    "event": "account_suspended",
+    "label": "Account suspended",
+    "sender": "info",
+    "category": "Account security",
+    "subject": "Your Growlanzo account has been suspended"
+  }
+]

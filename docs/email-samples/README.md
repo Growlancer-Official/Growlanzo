@@ -31,3 +31,23 @@ chosen sample replaces only `brandedEmailHtml` and the footer; the event copy
 and data stay as they are.
 
 Sample images are only for review. Remove this folder after the design ships.
+
+## Shipped design (2026-12-13)
+
+The owner picked the Editorial direction, adapted so every template fits its
+own kind of message.
+
+- `supabase/functions/_shared/emailTemplates.ts` — new shell: 600px white card on
+  warm paper, 4px tone bar, logo left, category eyebrow right, serif headline,
+  hairline detail rows, tinted note block, one square CTA, sign-off, footer.
+- Category eyebrow comes from `emailCategory()`: Account security, Welcome,
+  Support, Verification, Reviews, Payments, Projects. A security mail and a
+  payout mail no longer look the same.
+- Tone sets the accent: neutral ink, success green, warning amber, danger red.
+- Every event renders to `docs/email-samples/templates/<event>.html`; open
+  `docs/email-samples/templates/index.html` to browse all 36.
+- Deployed functions: `email-notifications`, `email-admin`,
+  `project-notifications`, `proposal-notifications`.
+- Six real messages were sent to the owner's inbox through Brevo (welcome,
+  verification code, payment confirmed, escrow funded, milestone released,
+  support reply) tagged `email-design-test-2026-12`.

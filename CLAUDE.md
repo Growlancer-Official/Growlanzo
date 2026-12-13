@@ -1675,3 +1675,15 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   with the edge function blocked). Admin counters read 0 in the audit because
   `admin-data`, `withdrawal` and `ai-assistant` only allow production origins.
   Report: `docs/audit/2026-12-13-end-to-end-audit.md`.
+- **Professional email design shipped (2026-12-13):** `emailTemplates.ts` moved
+  from the flat green-band shell to an editorial layout (white card on paper,
+  tone bar, logo + category eyebrow, serif headline, hairline rows, tinted note,
+  square CTA). `emailCategory()` labels each event Account security / Welcome /
+  Support / Verification / Reviews / Payments / Projects, so the look fits the
+  message type; tone drives the accent. All 36 events re-rendered to
+  `docs/email-samples/templates/` (preview `index.html`). Sent 6 real emails to
+  the owner's inbox through Brevo (201 accepted, ids `202612130858.*`), all
+  tagged `email-design-test-2026-12`. Deployed `email-notifications`,
+  `email-admin`, `project-notifications`, `proposal-notifications` with
+  supabase CLI 2.99.0 (3.x rejects `[inbucket]`, 2.45 rejects the newer config
+  keys). typecheck 0, 99 files / 1105 tests pass, build 0.
