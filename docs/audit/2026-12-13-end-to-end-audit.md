@@ -49,3 +49,30 @@ The admin account has `profiles_private.is_admin = true`; `profiles.role` stays
 1. Delete the orphan profile `2c3794e2-6bb9-482b-90ec-121225943454`
    (`MOHAMMAD MIRAN KHAN`) — needs the owner's approval.
 2. Remove the three throwaway QA accounts after review, if they are not wanted.
+
+## Cleanup (same day, owner-approved)
+
+All test data was removed from the production database through the app's own
+`delete_user_all_data` cascade and the storage API.
+
+Deleted:
+
+- 7 accounts: the 3 QA accounts, the leftover `surface.victim.*` audit account,
+  and the 3 `*.test@mydomain.com` accounts from an earlier session.
+- The one orphan profile with no auth account (`MOHAMMAD MIRAN KHAN`).
+- 98 storage files owned by those deleted accounts, plus the test uploads
+  (`test-upload/`, `legacy-docs/verify-test/`, `e2e_test.txt`). 25 real files
+  remain.
+- 269 e-mail delivery-log rows addressed to test domains. 4 real rows remain.
+- 204 stale admin notifications that pointed at contracts and disputes that no
+  longer exist.
+- 2 QA bug reports and 4 test newsletter subscriptions.
+
+Kept on purpose: the 4 real accounts (owner, `Ibnu`, `Test User`, admin), 2
+waitlist entries, 1 real security report by a real user, 18 courses, and the
+catalogue.
+
+After cleanup: 4 auth users, 4 profiles, 0 orphans, 0 contracts, 0 projects,
+0 disputes, 0 notifications, 25 storage files. `surface-audit.mjs` then ran at
+**109 checks, 0 failures** (3 vacuous notes on empty tables). Public pages,
+route guards and the production site were re-checked after the cleanup.

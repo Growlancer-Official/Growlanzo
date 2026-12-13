@@ -1664,8 +1664,10 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   the repo's live security proofs. `pentest-privileges.mjs`: 103 checks, 40
   escapes, 0 failures. `surface-audit.mjs`: 109 checks, 1 failure — one orphan
   profile with no auth account (`MOHAMMAD MIRAN KHAN`, id
-  `2c3794e2-6bb9-482b-90ec-121225943454`), left for the owner to approve a
-  delete. Route guards verified: guest → `/`+login dialog, freelancer → client
+  `2c3794e2-6bb9-482b-90ec-121225943454`), removed in the same-day cleanup with
+  the owner's approval together with every QA/test account, orphan file and
+  test log row; `surface-audit.mjs` then passed 109/109. Production now holds 4
+  real accounts, 0 orphans and 25 storage files. Route guards verified: guest → `/`+login dialog, freelancer → client
   routes redirect to `/dashboard`, non-admin gets the admin login gate. Header
   email sign-in and sidebar Logout both work. Fixed the one real UI defect
   found: `/admin/reports` rendered blank when its metrics call failed; it now
