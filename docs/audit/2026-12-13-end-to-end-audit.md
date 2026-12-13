@@ -76,3 +76,32 @@ After cleanup: 4 auth users, 4 profiles, 0 orphans, 0 contracts, 0 projects,
 0 disputes, 0 notifications, 25 storage files. `surface-audit.mjs` then ran at
 **109 checks, 0 failures** (3 vacuous notes on empty tables). Public pages,
 route guards and the production site were re-checked after the cleanup.
+
+## Courses: learning, tests and scam safety (2026-12-13)
+
+The courses module no longer completes on a click. `20271226000000_course_quizzes.sql`
+adds `skill_course_questions`, `skill_course_quiz_attempts`,
+`skill_course_study_time`, `is_required` and the `quiz_score` / `study_seconds`
+columns, and rewrites `complete_course_lesson` so a completion needs every
+lesson plus a passed test. `20271226000100_course_quizzes_seed.sql` seeds 40
+questions over 6 courses and makes `marketplace-safety-and-scam-defence` the
+required course (3 modules, 6 lessons, 8 questions). Both applied live (201).
+
+Checks run against the live project with a throwaway freelancer account:
+
+- Direct `skill_course_questions` reads as the learner: **0 rows**.
+- Quiz before the lessons: `unlocked=false`, 8 questions, 6 lessons; no
+  `correct_index` in the payload.
+- Requesting 5000 study seconds stored exactly **900** (per-call cap).
+- 6/6 lessons through `complete_course_lesson` unlocked the test.
+- A perfect paper returned `score_percent=100`, `passed=true`, 8 per-question
+  results, and wrote `quiz_score=100`, `study_seconds=900`, `lessons_completed=6`.
+- A second submit straight away was refused with the 10 minute cooldown.
+- Browser: list pins REQUIRED and the Final test chip; the test stays locked at
+  0/6 lessons and opens at 6/6; a failing paper scored 0% with the correct
+  answer and explanation shown per question, and the attempt counter dropped.
+
+Screenshots: `docs/audit/img/courses-list.png`, `course-quiz.png`,
+`course-result.png`, `course-detail.png`. The throwaway account ran through the
+`delete_user_all_data` cascade and the auth delete afterwards; 0 rows remained.
+typecheck 0, 99 files / 1110 tests pass, lint 0, build 0.

@@ -1701,3 +1701,21 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   admin-data, subscription-billing-cron, milestone-auto-release,
   ai-ticket-responder. Gallery: `docs/email-samples/templates/index.html`
   (36 entries, 7 categories). typecheck 0, 99 files / 1105 tests, build 0.
+- **Courses now teach and test for real (2026-12-13):** every course ends in a
+  server-graded test (`get_course_quiz`, `submit_course_quiz`), so a completion
+  needs 80% plus every lesson, not just a click. The answer key never leaves
+  the database (no SELECT policy on `skill_course_questions`; the read RPC sends
+  prompts and options only). Retakes are capped at 3 per 24h with a 10 minute
+  gap, and each attempt returns per-question feedback. Study time is written by
+  `log_course_study` with a 900s per-call and 6h per-course day cap, shown on
+  the course card and public profile. `marketplace-safety-and-scam-defence` is
+  the required course: 3 modules, 6 lessons, 8 questions on fake escrow,
+  off-platform payment, login-code theft, overpaid-cheque and paid-trial scams.
+  6 courses seed 5–6 questions each (40 total). Migration applied live
+  (201/201) and the PostgREST schema cache reloaded. Browser run on a throwaway
+  account (deleted after): list shows REQUIRED + Final test, quiz stays locked
+  at 0/6 lessons, opens at 6/6, a failing paper scored 0% with the correct
+  answer shown per question. API run: 0 question rows readable as a learner,
+  study capped at 900s, 100% pass wrote `quiz_score=100`, and an immediate
+  retry hit the 10 minute cooldown. typecheck 0, 99 files / 1110 tests pass,
+  lint 0, build 0. Screenshots in `docs/audit/img/course-*.png`.

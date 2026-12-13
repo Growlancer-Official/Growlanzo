@@ -41,6 +41,8 @@ export interface SkillCourse {
   estimated_minutes: number;
   outcome: string;
   is_published: boolean;
+  /** Safety course every freelancer must clear. Pinned first in the list. */
+  is_required?: boolean;
   sort_order: number;
   modules: CourseModule[];
 }
@@ -50,6 +52,10 @@ export interface CourseCompletion {
   user_id: string;
   course_id: string;
   lessons_completed: number;
+  /** Test score at completion (server-graded). */
+  quiz_score?: number | null;
+  /** Real study seconds logged across the course. */
+  study_seconds?: number;
   completed_at: string;
   course?: Pick<SkillCourse, 'title' | 'slug' | 'category' | 'outcome'> | null;
 }
@@ -65,6 +71,40 @@ export interface CourseState {
   enrollments: Record<string, CourseEnrollment>;
   completedLessonIds: Set<string>;
   completedByCourse: Record<string, number>;
+}
+
+export interface QuizQuestion {
+  id: string;
+  position: number;
+  prompt: string;
+  options: string[];
+}
+
+export interface QuizState {
+  questions: QuizQuestion[];
+  question_count: number;
+  lessons_total: number;
+  lessons_done: number;
+  unlocked: boolean;
+  passed: boolean;
+  attempts_left: number;
+  cooldown_until: string | null;
+}
+
+export interface QuizAnswerResult {
+  question_id: string;
+  correct: boolean;
+  correct_index: number;
+  explanation: string;
+}
+
+export interface QuizResult {
+  score_percent: number;
+  correct_count: number;
+  total_count: number;
+  passed: boolean;
+  already_passed: boolean;
+  results: QuizAnswerResult[];
 }
 
 const db = supabase as unknown as {
@@ -191,6 +231,8 @@ export const courseService = {
     completedLessons?: number;
     totalLessons?: number;
     progressPercent?: number;
+    quizRequired?: boolean;
+    quizPassed?: boolean;
     courseCompleted?: boolean;
   }> {
     const { data, error } = await db.rpc('complete_course_lesson', { p_lesson_id: lessonId });
@@ -200,15 +242,70 @@ export const courseService = {
       completedLessons: Number(data?.completed_lessons ?? 0),
       totalLessons: Number(data?.total_lessons ?? 0),
       progressPercent: Number(data?.progress_percent ?? 0),
+      quizRequired: Boolean(data?.quiz_required),
+      quizPassed: Boolean(data?.quiz_passed),
       courseCompleted: Boolean(data?.course_completed),
     };
+  },
+
+  /** Questions without the answer key — grading happens in the database. */
+  async getQuiz(courseId: string): Promise<QuizState | null> {
+    const { data, error } = await db.rpc('get_course_quiz', { p_course_id: courseId });
+    if (error) {
+      console.warn('Could not load the course test:', error.message);
+      return null;
+    }
+    return data as QuizState;
+  },
+
+  async submitQuiz(courseId: string, answers: Array<{ question_id: string; index: number }>): Promise<{
+    success: boolean;
+    error?: string;
+    result?: QuizResult;
+  }> {
+    const { data, error } = await db.rpc('submit_course_quiz', {
+      p_course_id: courseId,
+      p_answers: answers,
+    });
+    if (error) return { success: false, error: error.message };
+    return { success: true, result: data as QuizResult };
+  },
+
+  /** Adds real study seconds; the database caps each call and the daily total. */
+  async logStudy(courseId: string, seconds: number): Promise<number> {
+    const { data, error } = await db.rpc('log_course_study', {
+      p_course_id: courseId,
+      p_seconds: Math.max(0, Math.round(seconds)),
+    });
+    if (error) {
+      console.warn('Could not record study time:', error.message);
+      return 0;
+    }
+    return Number(data?.study_seconds ?? 0);
+  },
+
+  /** Study seconds per course for the signed-in learner. */
+  async getStudyTime(userId: string): Promise<Record<string, number>> {
+    const { data, error } = await db
+      .from('skill_course_study_time')
+      .select('course_id, seconds')
+      .eq('user_id', userId);
+    if (error) {
+      console.warn('Could not load study time:', error.message);
+      return {};
+    }
+    const totals: Record<string, number> = {};
+    for (const row of (data ?? []) as Array<{ course_id: string; seconds: number }>) {
+      totals[row.course_id] = Number(row.seconds ?? 0);
+    }
+    return totals;
   },
 
   /** Public achievements for a freelancer — read by clients on the profile. */
   async getCompletions(userId: string): Promise<CourseCompletion[]> {
     const { data, error } = await db
       .from('skill_course_completions')
-      .select('id, user_id, course_id, lessons_completed, completed_at, course:skill_courses(title, slug, category, outcome)')
+      .select('id, user_id, course_id, lessons_completed, quiz_score, study_seconds, completed_at, course:skill_courses(title, slug, category, outcome)')
       .eq('user_id', userId)
       .order('completed_at', { ascending: false });
 

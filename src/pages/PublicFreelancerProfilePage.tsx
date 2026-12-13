@@ -861,8 +861,14 @@ export function PublicFreelancerProfilePage() {
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-slate-900">{completion.course?.title || 'Course completed'}</p>
                         <p className="text-[11px] text-slate-500">
-                          {completion.course?.category || 'Course'} · {completion.lessons_completed} lessons ·{' '}
-                          {new Date(completion.completed_at).toLocaleDateString()}
+                          {completion.course?.category || 'Course'} · {completion.lessons_completed} lessons
+                          {typeof completion.quiz_score === 'number' ? ` · ${completion.quiz_score}% test` : ''}
+                          {(completion.study_seconds ?? 0) >= 3600
+                            ? ` · ${Math.round((completion.study_seconds ?? 0) / 3600)} h study`
+                            : (completion.study_seconds ?? 0) >= 60
+                              ? ` · ${Math.round((completion.study_seconds ?? 0) / 60)} min study`
+                              : ''}
+                          {' · '}{new Date(completion.completed_at).toLocaleDateString()}
                         </p>
                       </div>
                     </li>

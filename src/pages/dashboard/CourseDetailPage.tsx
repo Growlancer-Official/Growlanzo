@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
+  AlertTriangle,
   ArrowLeft,
   BookOpen,
   CheckCircle2,
@@ -10,8 +11,12 @@ import {
   GraduationCap,
   Layers,
   Loader2,
+  Lock,
   PartyPopper,
+  ShieldCheck,
   Sparkles,
+  Timer,
+  XCircle,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabase';
@@ -20,8 +25,18 @@ import {
   totalLessons,
   totalMinutes,
   type CourseState,
+  type QuizResult,
+  type QuizState,
   type SkillCourse,
 } from '../../lib/courses';
+
+function formatDuration(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest === 0 ? `${hours} h` : `${hours} h ${rest} min`;
+}
 
 /** Renders the small subset of Markdown the curated lessons use. */
 function LessonBody({ text }: { text: string }) {
@@ -60,6 +75,19 @@ export function CourseDetailPage() {
   const [savingLesson, setSavingLesson] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [justCompleted, setJustCompleted] = useState(false);
+  const [quiz, setQuiz] = useState<QuizState | null>(null);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [submittingQuiz, setSubmittingQuiz] = useState(false);
+  const [quizResult, setQuizResult] = useState<QuizResult | null>(null);
+  const [studySeconds, setStudySeconds] = useState(0);
+  const [quizError, setQuizError] = useState(false);
+
+  const loadQuiz = useCallback(async (courseId: string) => {
+    setQuizError(false);
+    const next = await courseService.getQuiz(courseId);
+    setQuiz(next);
+    if (!next) setQuizError(true);
+  }, []);
 
   const loadState = useCallback(async () => {
     if (!user?.id) return;
@@ -82,10 +110,64 @@ export function CourseDetailPage() {
         setOpenLesson(firstLesson?.id ?? null);
       }
       await loadState();
+      if (loaded && !cancelled) await loadQuiz(loaded.id);
     };
     void run();
     return () => { cancelled = true; };
-  }, [slug, loadState]);
+  }, [slug, loadState, loadQuiz]);
+
+  // A hard reload can resolve the session after the first load; retry the quiz
+  // once the signed-in user is known so the card never stays empty.
+  useEffect(() => {
+    if (!course || !user?.id || quiz || quizError) return;
+    void loadQuiz(course.id);
+  }, [course, user?.id, quiz, quizError, loadQuiz]);
+
+  // Study time: one minute per open lesson minute, written by the database with
+  // per-call and per-day caps. The tab must be visible, so idle tabs do not count.
+  useEffect(() => {
+    if (!course || !user?.id || !openLesson) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      void courseService.logStudy(course.id, 60).then((total) => setStudySeconds(total));
+    }, 60_000);
+    return () => { window.clearInterval(timer); };
+  }, [course, user?.id, openLesson]);
+
+  useEffect(() => {
+    if (!course || !user?.id) return;
+    let cancelled = false;
+    void courseService.getStudyTime(user.id).then((totals) => {
+      if (!cancelled) setStudySeconds(totals[course.id] ?? 0);
+    });
+    return () => { cancelled = true; };
+  }, [course, user?.id]);
+
+  async function submitQuiz() {
+    if (!course || !quiz || submittingQuiz) return;
+    if (Object.keys(answers).length < quiz.questions.length) {
+      setError('Answer every question before submitting.');
+      return;
+    }
+    setSubmittingQuiz(true);
+    setError('');
+    const response = await courseService.submitQuiz(
+      course.id,
+      quiz.questions.map((question) => ({ question_id: question.id, index: answers[question.id] ?? -1 })),
+    );
+    setSubmittingQuiz(false);
+    if (!response.success || !response.result) {
+      setError(response.error || 'Could not submit the test. Please try again.');
+      await loadQuiz(course.id);
+      return;
+    }
+    setQuizResult(response.result);
+    await loadQuiz(course.id);
+    if (response.result.passed) {
+      setJustCompleted(true);
+      await loadState();
+    }
+  }
 
   useEffect(() => {
     if (!user?.id) return;
@@ -139,7 +221,9 @@ export function CourseDetailPage() {
     0,
   );
   const percent = lessons === 0 ? 0 : Math.round((done / lessons) * 100);
-  const completed = state.enrollments[course.id]?.status === 'completed' || (lessons > 0 && done >= lessons);
+  // A course is complete only when the test is passed: lessons alone are not a
+  // verified outcome, and the database will not write a completion without it.
+  const completed = Boolean(quiz?.passed) || state.enrollments[course.id]?.status === 'completed';
 
   return (
     <div className="space-y-4">
@@ -172,8 +256,12 @@ export function CourseDetailPage() {
           </div>
           <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-slate-500">
             <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
-            Completing every lesson automatically adds this course to your public profile — clients see it under
-            completed courses.
+            Finish every lesson, then pass the final test. Only then does the course appear on your public profile
+            with your score and study time.
+          </p>
+          <p className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-slate-500">
+            <Timer className="w-3.5 h-3.5 text-slate-400" />
+            {studySeconds > 0 ? `${formatDuration(studySeconds)} invested so far` : 'Study time starts when you open a lesson'}
           </p>
         </div>
       </div>
@@ -284,10 +372,139 @@ export function CourseDetailPage() {
         })}
       </div>
 
+      {/* ── Final test ─────────────────────────────────────────────────── */}
+      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-emerald-600" />
+            <div>
+              <h2 className="font-display text-sm font-bold text-slate-900">Final test</h2>
+              <p className="text-[11px] text-slate-500">
+                80% to pass. Graded on the server, 3 attempts per day, 10 minutes between attempts.
+              </p>
+            </div>
+          </div>
+          {quiz && (
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+              {quiz.attempts_left} of 3 attempts left today
+            </span>
+          )}
+        </div>
+
+        {!quiz && quizError ? (
+          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">
+            <span>The test could not be loaded.</span>
+            <button
+              type="button"
+              onClick={() => { if (course) void loadQuiz(course.id); }}
+              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100"
+            >
+              Try again
+            </button>
+          </div>
+        ) : !quiz ? (
+          <p className="mt-3 text-xs text-slate-500">Loading the test…</p>
+        ) : quiz.passed ? (
+          <div className="mt-3 flex items-start gap-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
+            <CheckCircle2 className="mt-0.5 w-4 h-4 shrink-0" />
+            <span>
+              Passed. Your score and study time are on your public profile as a verified outcome.
+            </span>
+          </div>
+        ) : !quiz.unlocked ? (
+          <div className="mt-3 flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">
+            <Lock className="mt-0.5 w-4 h-4 shrink-0 text-slate-400" />
+            <span>
+              Unlocks after every lesson is complete ({quiz.lessons_done} of {quiz.lessons_total} done).
+              The test checks what you practised, so it opens last.
+            </span>
+          </div>
+        ) : (
+          <div className="mt-3 space-y-4">
+            {quiz.cooldown_until && new Date(quiz.cooldown_until) > new Date() && (
+              <div className="flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-xs text-amber-800">
+                <AlertTriangle className="mt-0.5 w-3.5 h-3.5 shrink-0" />
+                <span>
+                  Next attempt opens at {new Date(quiz.cooldown_until).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.
+                  Use the time to reread the lesson you were least sure about.
+                </span>
+              </div>
+            )}
+
+            {quiz.questions.map((question, index) => {
+              const chosen = answers[question.id];
+              return (
+                <fieldset key={question.id} className="rounded-lg border border-slate-200 p-3">
+                  <legend className="px-1 text-xs font-semibold text-slate-500">Question {index + 1}</legend>
+                  <p className="text-sm font-medium text-slate-900">{question.prompt}</p>
+                  <div className="mt-2 space-y-1.5">
+                    {question.options.map((option, optionIndex) => (
+                      <label
+                        key={optionIndex}
+                        className={`flex cursor-pointer items-start gap-2 rounded-lg border px-2.5 py-2 text-xs ${
+                          chosen === optionIndex
+                            ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
+                            : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name={question.id}
+                          className="mt-0.5"
+                          checked={chosen === optionIndex}
+                          onChange={() => setAnswers((current) => ({ ...current, [question.id]: optionIndex }))}
+                        />
+                        <span>{option}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => void submitQuiz()}
+              disabled={submittingQuiz}
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+            >
+              {submittingQuiz ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
+              {submittingQuiz ? 'Checking…' : `Submit ${quiz.questions.length} answers`}
+            </button>
+          </div>
+        )}
+
+        {quizResult && (
+          <div className={`mt-4 rounded-lg border p-3 ${quizResult.passed ? 'border-emerald-200 bg-emerald-50' : 'border-amber-200 bg-amber-50'}`}>
+            <p className={`flex items-center gap-2 text-sm font-bold ${quizResult.passed ? 'text-emerald-900' : 'text-amber-900'}`}>
+              {quizResult.passed ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
+              {quizResult.score_percent}% — {quizResult.correct_count} of {quizResult.total_count} correct
+              {quizResult.passed ? ' · passed' : ' · 80% needed'}
+            </p>
+            <ul className="mt-2 space-y-2">
+              {quizResult.results.map((item, index) => {
+                const question = quiz?.questions.find((entry) => entry.id === item.question_id);
+                return (
+                  <li key={item.question_id} className="text-xs leading-relaxed text-slate-700">
+                    <span className={`font-semibold ${item.correct ? 'text-emerald-700' : 'text-amber-800'}`}>
+                      {item.correct ? 'Correct' : 'Review'} · Q{index + 1}:
+                    </span>{' '}
+                    {item.explanation}
+                    {!item.correct && question && (
+                      <span className="mt-0.5 block text-slate-500">Answer: {question.options[item.correct_index]}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </div>
+
       {completed && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
-          <span className="font-semibold text-slate-900">Completed.</span> This course counts as a verified
-          learning outcome on your profile. Keep your skills current from{' '}
+        <div className="rounded-xl border border-emerald-200 bg-white p-4 text-sm text-slate-600">
+          <span className="font-semibold text-slate-900">Verified.</span> This course is on your public profile
+          with your test score and study time. Keep your skills current from{' '}
           <Link to="/dashboard/profile" className="font-semibold text-emerald-700 underline">your profile</Link>.
         </div>
       )}

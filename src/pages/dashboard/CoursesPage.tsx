@@ -8,6 +8,7 @@ import {
   GraduationCap,
   Layers,
   Loader2,
+  ShieldCheck,
   Sparkles,
   Target,
 } from 'lucide-react';
@@ -65,6 +66,8 @@ export function CoursesPage() {
 
   const ordered = useMemo(() => {
     return [...courses].sort((a, b) => {
+      // The safety course is required for everyone, so it is always first.
+      if (Boolean(a.is_required) !== Boolean(b.is_required)) return a.is_required ? -1 : 1;
       const aMatch = courseMatchesSkills(a, skills) ? 1 : 0;
       const bMatch = courseMatchesSkills(b, skills) ? 1 : 0;
       if (aMatch !== bMatch) return bMatch - aMatch;
@@ -163,6 +166,11 @@ export function CoursesPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
+                      {course.is_required && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                          <ShieldCheck className="w-2.5 h-2.5" /> Required
+                        </span>
+                      )}
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1 ${LEVEL_STYLE[course.level]}`}>
                         {course.level}
                       </span>
@@ -196,6 +204,7 @@ export function CoursesPage() {
                   <span className="inline-flex items-center gap-1"><Layers className="w-3.5 h-3.5" /> {course.modules.length} modules</span>
                   <span className="inline-flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" /> {lessons} lessons</span>
                   <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {totalMinutes(course)} min</span>
+                  <span className="inline-flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5" /> Final test</span>
                 </div>
 
                 <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-600">

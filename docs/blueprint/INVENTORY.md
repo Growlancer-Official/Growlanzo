@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **840 files** across 12 groups.
+Total tracked structure: **842 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -15,7 +15,7 @@ Total tracked structure: **840 files** across 12 groups.
 | Client libraries & services | 79 |
 | Edge functions | 38 |
 | Edge shared modules | 15 |
-| Database migrations | 369 |
+| Database migrations | 371 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 99 |
 | Operational scripts | 52 |
@@ -366,7 +366,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (369)
+## Database migrations (371)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -739,6 +739,8 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271223000000_in_app_support_reviews.sql`
 - `supabase/migrations/20271224000000_retire_zoho_mail_support.sql`
 - `supabase/migrations/20271225000000_remove_israel_country.sql`
+- `supabase/migrations/20271226000000_course_quizzes.sql`
+- `supabase/migrations/20271226000100_course_quizzes_seed.sql`
 
 ## Archived migrations (not applied) (6)
 

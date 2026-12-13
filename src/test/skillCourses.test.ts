@@ -68,3 +68,50 @@ describe('course completion is server-owned', () => {
     expect(sql).toContain('INSERT INTO public.skill_course_completions');
   });
 });
+
+describe('course tests are graded on the server, not in the browser', () => {
+  const sql = read('supabase/migrations/20271226000000_course_quizzes.sql');
+
+  it('never exposes the answer key to clients', () => {
+    // No SELECT policy at all on the questions table: direct reads return nothing.
+    expect(sql).not.toMatch(/CREATE POLICY[^;]*ON public\.skill_course_questions/i);
+    expect(sql).toContain('FUNCTION public.get_course_quiz(p_course_id UUID)');
+    expect(sql).toContain("'options', q.options");
+    // The read RPC must not carry the key; only the post-submission result does.
+    const readRpc = sql.slice(
+      sql.indexOf('FUNCTION public.get_course_quiz'),
+      sql.indexOf('CREATE OR REPLACE FUNCTION public.submit_course_quiz'),
+    );
+    expect(readRpc).not.toContain('correct_index');
+  });
+
+  it('rejects a completion that skips the lessons or the test', () => {
+    expect(sql).toContain("IF v_lessons_total = 0 OR v_lessons_done < v_lessons_total THEN");
+    expect(sql).toContain('CREATE OR REPLACE FUNCTION public.submit_course_quiz(p_course_id UUID, p_answers JSONB)');
+    expect(sql).toContain('IF v_passed THEN');
+    expect(sql).toContain('INSERT INTO public.skill_course_completions');
+  });
+
+  it('limits retries and caps inflated study time', () => {
+    expect(sql).toContain('IF v_attempts_24h >= 3 THEN');
+    expect(sql).toContain("interval '10 minutes'");
+    expect(sql).toContain('LEAST(GREATEST(COALESCE(p_seconds, 0), 0), 900)');
+    expect(sql).toContain('LEAST(public.skill_course_study_time.seconds + v_to_add, 21600)');
+  });
+
+  it('ships a required safety course with a test', () => {
+    const seed = read('supabase/migrations/20271226000100_course_quizzes_seed.sql');
+    expect(seed).toContain("'marketplace-safety-and-scam-defence'");
+    expect(seed).toContain('is_required = true');
+    expect(seed).toContain('advance-fee scam');
+    expect(seed).toMatch(/v_course, 8, 'Something looks wrong mid-contract/);
+  });
+
+  it('the course page asks the server for the quiz and the score', () => {
+    const page = read('src/pages/dashboard/CourseDetailPage.tsx');
+    expect(page).toContain('courseService.getQuiz(');
+    expect(page).toContain('courseService.submitQuiz(');
+    expect(page).toContain('courseService.logStudy(');
+    expect(page).not.toContain('correct_index ===');
+  });
+});
