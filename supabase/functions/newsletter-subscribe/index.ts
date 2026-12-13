@@ -6,6 +6,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { sendEmail } from '../_shared/brevo.ts'
+import { brandedEmailHtml } from '../_shared/emailTemplates.ts'
 import { getCorsHeaders } from '../_shared/cors.ts'
 import { SITE_URL } from '../_shared/site.ts'
 
@@ -95,46 +96,45 @@ async function syncNewsletterContact(email: string, name: string): Promise<strin
 function welcomeEmailHtml(name: string, email: string): string {
   const escapedName = escapeHtml(name || 'there');
   const unsubLink = `${APP_URL}/unsubscribe?email=${encodeURIComponent(email)}`
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; padding: 40px 20px; margin: 0;">
-  <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-    <div style="background: linear-gradient(135deg, #14861f 0%, #0f6f1a 100%); padding: 32px; text-align: center;">
-      <h1 style="color: white; font-size: 22px; font-weight: 700; margin: 0;">Welcome to Growlanzo! 🎉</h1>
-    </div>
-    <div style="padding: 32px;">
-      <p style="font-size: 15px; color: #0f172a; line-height: 1.7;">Hi ${escapedName},</p>
-      <p style="font-size: 15px; color: #0f172a; line-height: 1.7;">
-        Thanks for subscribing to the Growlanzo newsletter! You'll now receive:
-      </p>
-      <div style="margin: 24px 0; padding: 20px; background: #f1fcef; border: 1px solid #bbefb4; border-radius: 12px;">
-        <ul style="font-size: 14px; color: #10591a; line-height: 2; padding-left: 20px; margin: 0;">
-          <li>🚀 Product updates & new features</li>
-          <li>💡 Freelancing tips & best practices</li>
-          <li>🎯 Exclusive early access opportunities</li>
-          <li>📈 Industry insights & market trends</li>
-        </ul>
-      </div>
-      <p style="font-size: 14px; color: #64748b; line-height: 1.7;">
-        We're building the future of AI-powered freelancing, and we're excited to have you along for the journey!
-      </p>
-      <div style="margin-top: 28px; text-align: center;">
-        <a href="${APP_URL}" style="display: inline-block; padding: 12px 32px; background: #14861f; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 14px;">
-          Explore Growlanzo →
-        </a>
-      </div>
-    </div>
-    <div style="padding: 24px 32px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center;">
-      <p style="color: #94a3b8; font-size: 12px; margin: 0 0 4px;">Growlanzo — AI-Powered Freelancing Marketplace</p>
-      <p style="color: #94a3b8; font-size: 12px; margin: 0;">
-        <a href="${unsubLink}" style="color: #94a3b8;">Unsubscribe</a> at any time.
-      </p>
-    </div>
-  </div>
-</body>
-</html>`
+  const items: Array<[string, string]> = [
+    ['Product updates', 'New features and what changed, in plain words.'],
+    ['Freelancing tips', 'Pricing, proposals and client communication.'],
+    ['Early access', 'Beta features before they go public.'],
+    ['Market notes', 'What clients are hiring for right now.'],
+  ];
+  const bodyHtml = `
+    <p style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:27px;color:#5d6b62;">Hi ${escapedName},</p>
+    <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:27px;color:#5d6b62;">
+      You are on the Growlanzo newsletter list. Here is what arrives, about once a month.
+    </p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 0 22px;">
+      ${items
+        .map(
+          ([label, text], index) => `
+      <tr>
+        <td style="padding:11px 14px 11px 0;color:#8a938c;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;vertical-align:top;width:38%;${index ? 'border-top:1px solid #e6e4dc;' : ''}">${label}</td>
+        <td style="padding:11px 0;color:#12211a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:14px;font-weight:600;line-height:21px;vertical-align:top;${index ? 'border-top:1px solid #e6e4dc;' : ''}">${text}</td>
+      </tr>`,
+        )
+        .join('')}
+    </table>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 0 18px;">
+      <tr>
+        <td style="background:#14861f;border-radius:4px;padding:15px 26px;" bgcolor="#14861f">
+          <a href="${APP_URL}" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#ffffff;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;">Explore Growlanzo &rarr;</a>
+        </td>
+      </tr>
+    </table>
+    <p style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:12px;line-height:19px;color:#8a938c;">
+      One email a month, no ads. <a href="${unsubLink}" style="color:#14861f;text-decoration:none;">Unsubscribe</a> at any time.
+    </p>`;
+  return brandedEmailHtml({
+    title: 'You are on the list',
+    eyebrow: 'Newsletter',
+    preheader: 'Product updates, freelancing tips, early access and market notes.',
+    bodyHtml,
+    tone: 'success',
+  })
 }
 
 // ─── Main Server ────────────────────────────────────────────────────────────

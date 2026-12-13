@@ -11,6 +11,7 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.7';
 import { sendEmail } from '../_shared/brevo.ts'
+import { brandedEmailHtml } from '../_shared/emailTemplates.ts'
 import { SITE_URL } from '../_shared/site.ts';
 import { isFeatureEnabled } from '../_shared/features.ts';
 
@@ -57,7 +58,29 @@ async function sendBillingEmail(params: {
     console.warn(`[billing] skipping email "${params.subject}" — no address on file`);
     return false;
   }
-  return sendEmail({ to, subject: params.subject, html: params.htmlBody });
+  // Billing notices are plain paragraphs; wrap them in the shared branded shell
+  // so a subscription mail looks like the rest of the product.
+  const lower = params.subject.toLowerCase();
+  const tone = /now active|renewed|renews/.test(lower)
+    ? 'success'
+    : /ended|failed|could not|past due/.test(lower)
+      ? 'danger'
+      : 'warning';
+  const html = brandedEmailHtml({
+    title: params.subject,
+    eyebrow: 'Subscription',
+    preheader: params.subject,
+    tone,
+    bodyHtml: `<div style="font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:27px;color:#5d6b62;">${params.htmlBody}</div>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:18px 0 0;">
+        <tr>
+          <td style="background:#12211a;border-radius:4px;padding:15px 26px;">
+            <a href="${SITE_URL}/client/premium" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#ffffff;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;">Manage plan &rarr;</a>
+          </td>
+        </tr>
+      </table>`,
+  });
+  return sendEmail({ to, subject: params.subject, html });
 }
 
 /**

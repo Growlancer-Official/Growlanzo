@@ -1687,3 +1687,17 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   `email-admin`, `project-notifications`, `proposal-notifications` with
   supabase CLI 2.99.0 (3.x rejects `[inbucket]`, 2.45 rejects the newer config
   keys). typecheck 0, 99 files / 1105 tests pass, build 0.
+- **Every email now uses one shell (2026-12-13):** inventory in
+  `docs/email-samples/EMAIL-INVENTORY.md` — 36 catalogue events plus 21 emails
+  built inside other functions (newsletter welcome, user report, security
+  digest, withdrawal x2, internal priority alert, internship x7, admin data,
+  subscription x6, auto-release reminder, admin sender test). The inline
+  builders now call `brandedEmailHtml` (newsletter/welcome, report, security
+  alert, withdrawal, internal alert rewritten with editorial rows; internship
+  and admin-data wrappers replaced; subscription + milestone fragments wrapped).
+  Deployed 13 functions: email-notifications, email-admin,
+  project-notifications, proposal-notifications, newsletter-subscribe,
+  submit-report, security-alert-notify, withdrawal, internship-applications,
+  admin-data, subscription-billing-cron, milestone-auto-release,
+  ai-ticket-responder. Gallery: `docs/email-samples/templates/index.html`
+  (36 entries, 7 categories). typecheck 0, 99 files / 1105 tests, build 0.

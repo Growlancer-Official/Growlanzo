@@ -7,6 +7,7 @@
 //      Gmail is never exposed to the reporter.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { sendEmail } from '../_shared/brevo.ts'
+import { brandedEmailHtml } from '../_shared/emailTemplates.ts'
 import { getCorsHeaders } from '../_shared/cors.ts'
 import { SITE_URL } from '../_shared/site.ts'
 
@@ -57,32 +58,46 @@ async function sendReportEmail(payload: {
 
   const subject = `[${payload.priority.toUpperCase()}] ${typeLabels[payload.reportType] || 'Report'}: ${payload.title.slice(0, 80)}`;
 
-  const html = `<!DOCTYPE html>
-<html><body style="margin:0;padding:0;background:#f8fafc;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
-  <div style="max-width:640px;margin:24px auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;">
-    <div style="background:linear-gradient(135deg,#14861f,#0d9488);padding:24px 32px;">
-      <h1 style="margin:0;color:#ffffff;font-size:20px;">New User Report — Growlanzo</h1>
-      <p style="margin:6px 0 0;color:#ddf7d9;font-size:13px;">Report ID: <strong>${escapeHtml(payload.reportId.slice(0, 8))}</strong></p>
-    </div>
-    <div style="padding:32px;">
-      <table style="width:100%;border-collapse:collapse;font-size:14px;">
-        <tr><td style="padding:8px 0;color:#64748b;width:140px;">Type</td><td style="padding:8px 0;font-weight:600;color:#0f172a;">${escapeHtml(typeLabels[payload.reportType] || payload.reportType)}</td></tr>
-        <tr><td style="padding:8px 0;color:#64748b;">Priority</td><td style="padding:8px 0;"><span style="display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;background:${priorityColors[payload.priority] || '#94a3b8'};font-weight:600;font-size:12px;text-transform:uppercase;">${escapeHtml(payload.priority)}</span></td></tr>
-        <tr><td style="padding:8px 0;color:#64748b;">Category</td><td style="padding:8px 0;font-weight:600;color:#0f172a;">${escapeHtml(payload.category || '—')}</td></tr>
-        <tr><td style="padding:8px 0;color:#64748b;">Submitted by</td><td style="padding:8px 0;color:#0f172a;">${escapeHtml(payload.name || 'Guest')}${payload.email ? ` &lt;${escapeHtml(payload.email)}&gt;` : ''}${payload.userId ? ` (user: ${escapeHtml(payload.userId.slice(0, 8))})` : ''}</td></tr>
-        <tr><td style="padding:8px 0;color:#64748b;">Page</td><td style="padding:8px 0;"><a href="${escapeHtml(payload.pageUrl)}" style="color:#14861f;">${escapeHtml(payload.pageUrl || '—')}</a></td></tr>
-        <tr><td style="padding:8px 0;color:#64748b;">Browser</td><td style="padding:8px 0;color:#0f172a;word-break:break-all;">${escapeHtml(payload.browserInfo || '—')}</td></tr>
-      </table>
-      <div style="margin-top:20px;padding:16px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
-        <p style="margin:0 0 8px;font-weight:700;color:#0f172a;font-size:15px;">${escapeHtml(payload.title)}</p>
-        <p style="margin:0;color:#475569;font-size:14px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(payload.description)}</p>
-      </div>
-      <p style="margin:24px 0 0;font-size:13px;color:#94a3b8;">
-        Sent automatically from ${escapeHtml(APP_URL)} · Manage this report in the admin panel.
-      </p>
-    </div>
-  </div>
-</body></html>`;
+  const rows: Array<[string, string]> = [
+    ['Report ID', payload.reportId.slice(0, 8)],
+    ['Type', typeLabels[payload.reportType] || payload.reportType],
+    ['Priority', payload.priority.toUpperCase()],
+    ['Category', payload.category || '—'],
+    ['Submitted by', `${payload.name || 'Guest'}${payload.email ? ` <${payload.email}>` : ''}`],
+    ['Page', payload.pageUrl || '—'],
+    ['Browser', payload.browserInfo || '—'],
+  ];
+  const tone = payload.reportType === 'security' ? 'danger' : payload.priority === 'critical' || payload.priority === 'high' ? 'warning' : 'neutral';
+  const bodyHtml = `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 0 20px;">
+      ${rows
+        .map(
+          ([label, value], index) => `
+      <tr>
+        <td style="padding:11px 14px 11px 0;color:#8a938c;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;vertical-align:top;width:38%;${index ? 'border-top:1px solid #e6e4dc;' : ''}">${escapeHtml(label)}</td>
+        <td style="padding:11px 0;color:#12211a;font-size:14px;font-weight:600;line-height:21px;vertical-align:top;word-break:break-word;${index ? 'border-top:1px solid #e6e4dc;' : ''}">${escapeHtml(value)}</td>
+      </tr>`,
+        )
+        .join('')}
+    </table>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 0 20px;">
+      <tr>
+        <td style="border-left:3px solid ${priorityColors[payload.priority] || '#8a938c'};background:#f7f6f1;padding:14px 16px;">
+          <p style="margin:0 0 8px;font-size:14px;font-weight:700;line-height:20px;color:#12211a;">${escapeHtml(payload.title)}</p>
+          <p style="margin:0;font-size:13px;line-height:21px;color:#3d4a41;white-space:pre-wrap;">${escapeHtml(payload.description)}</p>
+        </td>
+      </tr>
+    </table>
+    <p style="margin:0;font-size:12px;line-height:19px;color:#8a938c;">
+      Sent automatically from ${escapeHtml(APP_URL)}. Manage this report in the admin console.
+    </p>`;
+  const html = brandedEmailHtml({
+    title: payload.title.slice(0, 90),
+    eyebrow: 'User report',
+    preheader: `${payload.priority.toUpperCase()} ${typeLabels[payload.reportType] || payload.reportType} — ${payload.title}`.slice(0, 160),
+    bodyHtml,
+    tone,
+  });
 
   // Send via the shared Brevo helper (subject-only logging, never PII).
   return sendEmail({

@@ -21,6 +21,7 @@ const PAYPAL_API_URL = Deno.env.get('PAYPAL_SANDBOX') === 'true'
 
 // ─── Email Notification Helper (Brevo) ──────────────────────────────────────
 import { sendEmail } from '../_shared/brevo.ts';
+import { brandedEmailHtml } from '../_shared/emailTemplates.ts';
 
 const APP_URL = SITE_URL;
 
@@ -66,40 +67,54 @@ async function sendNotificationEmail(
 
 function buildWithdrawalEmail(name: string, amount: number, netAmount: number, method: string, status: 'completed' | 'failed', reason?: string): string {
   const isSuccess = status === 'completed';
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; padding: 40px 20px; margin: 0;">
-  <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-    <div style="background: linear-gradient(135deg, ${isSuccess ? '#14861f 0%, #0f6f1a' : '#dc2626 0%, #b91c1c'} 100%); padding: 32px; text-align: center;">
-      <h1 style="color: white; font-size: 22px; font-weight: 700; margin: 0;">${isSuccess ? 'Withdrawal Processed ✅' : 'Withdrawal Failed 💔'}</h1>
-    </div>
-    <div style="padding: 32px;">
-      <p style="font-size: 15px; color: #0f172a; line-height: 1.7;">Hi ${name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')},</p>
+  const safeName = name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const rows: Array<[string, string]> = [
+    ['Amount', formatCurrency(amount)],
+    ['Net received', formatCurrency(netAmount)],
+    ['Method', method],
+    ['Status', isSuccess ? 'Processed' : 'Returned to wallet'],
+  ];
+  const bodyHtml = `
+    <p style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:27px;color:#5d6b62;">Hi ${safeName},</p>
+    <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:27px;color:#5d6b62;">
       ${isSuccess
-        ? `<p style="font-size: 15px; color: #0f172a; line-height: 1.7;">Your withdrawal of <strong style="color: #14861f;">${formatCurrency(amount)}</strong> has been processed successfully!</p>
-           <div style="margin: 28px 0; padding: 20px; background: #f1fcef; border: 1px solid #bbefb4; border-radius: 12px;">
-             <p style="font-size: 14px; color: #10591a; margin: 0;"><strong>Amount:</strong> ${formatCurrency(amount)}<br/><strong>Net Received:</strong> ${formatCurrency(netAmount)}<br/><strong>Method:</strong> ${method}</p>
-           </div>
-           <p style="font-size: 14px; color: #64748b; line-height: 1.7;">Funds should appear in 1-3 business days.</p>`
-        : `<p style="font-size: 15px; color: #0f172a; line-height: 1.7;">Your withdrawal of <strong style="color: #dc2626;">${formatCurrency(amount)}</strong> could not be processed.</p>
-           <div style="margin: 28px 0; padding: 20px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px;">
-             <p style="font-size: 14px; color: #991b1b; margin: 0;">${reason ? reason.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : 'An unexpected error occurred.'}</p>
-           </div>
-           <p style="font-size: 14px; color: #64748b; line-height: 1.7;">The full amount has been returned to your wallet.</p>`
-      }
-      <div style="margin: 24px 0; text-align: center;">
-        <a href="${APP_URL}/dashboard/wallet" style="display: inline-block; padding: 12px 32px; background: #14861f; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 14px;">View Wallet →</a>
-      </div>
-      <p style="font-size: 14px; color: #64748b; line-height: 1.7;">— The Growlanzo Team</p>
-    </div>
-    <div style="padding: 24px 32px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center;">
-      <p style="color: #94a3b8; font-size: 12px; margin: 0;">Growlanzo — AI-Powered Freelancing Marketplace</p>
-    </div>
-  </div>
-</body>
-</html>`;
+        ? `Your withdrawal of <strong style="color:#12211a;">${formatCurrency(amount)}</strong> was processed. The money should reach you in 1–3 business days.`
+        : `Your withdrawal of <strong style="color:#12211a;">${formatCurrency(amount)}</strong> could not be processed. The full amount is back in your wallet.`}
+    </p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 0 22px;">
+      ${rows
+        .map(
+          ([label, value], index) => `
+      <tr>
+        <td style="padding:11px 14px 11px 0;color:#8a938c;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;vertical-align:top;width:38%;${index ? 'border-top:1px solid #e6e4dc;' : ''}">${label}</td>
+        <td style="padding:11px 0;color:#12211a;font-size:14px;font-weight:600;line-height:21px;vertical-align:top;${index ? 'border-top:1px solid #e6e4dc;' : ''}">${value}</td>
+      </tr>`,
+        )
+        .join('')}
+    </table>
+    ${!isSuccess && reason
+      ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 0 20px;">
+           <tr><td style="border-left:3px solid #b3261e;background:#fbeeec;padding:12px 14px;">
+             <p style="margin:0;font-size:12px;line-height:19px;color:#7f1d17;">${reason.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+           </td></tr>
+         </table>`
+      : ''}
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0;">
+      <tr>
+        <td style="background:${isSuccess ? '#14861f' : '#12211a'};border-radius:4px;padding:15px 26px;">
+          <a href="${APP_URL}/dashboard/wallet" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;">View wallet &rarr;</a>
+        </td>
+      </tr>
+    </table>`;
+  return brandedEmailHtml({
+    title: isSuccess ? 'Withdrawal processed' : 'Withdrawal failed',
+    eyebrow: 'Payments',
+    preheader: isSuccess
+      ? `${formatCurrency(netAmount)} is on its way to ${method}.`
+      : `${formatCurrency(amount)} is back in your wallet.`,
+    bodyHtml,
+    tone: isSuccess ? 'success' : 'danger',
+  });
 }
 
 // ─── Payout API Helpers ───────────────────────────────────────────────────────

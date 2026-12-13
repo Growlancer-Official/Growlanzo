@@ -5,6 +5,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { sendEmail } from '../_shared/brevo.ts'
+import { brandedEmailHtml } from '../_shared/emailTemplates.ts'
 import { featureDisabledResponse } from '../_shared/features.ts';
 import { SITE_URL } from '../_shared/site.ts';
 
@@ -191,6 +192,12 @@ async function sendNotificationEmail(
 // ─── Shared Email Template Wrapper ───────────────────────────────────────
 // Professional, responsive email template with consistent design system
 function baseEmailHtml(title: string, bodyHtml: string, headerGradient?: string): string {
+  // Every admin email uses the one shared Growlanzo shell.
+  void headerGradient;
+  return brandedEmailHtml({ title, eyebrow: 'Admin', bodyHtml, tone: 'neutral' });
+}
+
+function legacyBaseEmailHtml(title: string, bodyHtml: string, headerGradient?: string): string {
   const bg = headerGradient || '#14861f 0%, #0f6f1a 100%';
   return `
 <!DOCTYPE html>

@@ -8,6 +8,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { sendEmail } from '../_shared/brevo.ts';
+import { brandedEmailHtml } from '../_shared/emailTemplates.ts';
 import { getSender } from '../_shared/emailSenders.ts';
 import { SITE_URL } from '../_shared/site.ts';
 
@@ -26,52 +27,42 @@ function escapeHtml(str: string): string {
 function buildAlertHtml(count: number, alerts: Array<{ severity: string; category: string; detail: string }>): string {
   const rows = alerts.slice(0, 10).map(a => `
     <tr>
-      <td style="padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#0f172a;font-weight:600;">${escapeHtml(a.severity.toUpperCase())}</td>
-      <td style="padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#475569;">${escapeHtml(a.category)}</td>
-      <td style="padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#475569;">${escapeHtml(a.detail)}</td>
+      <td style="padding:10px 12px 10px 0;border-bottom:1px solid #e6e4dc;font-size:12px;color:#b3261e;font-weight:700;text-transform:uppercase;letter-spacing:.6px;vertical-align:top;">${escapeHtml(a.severity.toUpperCase())}</td>
+      <td style="padding:10px 12px 10px 0;border-bottom:1px solid #e6e4dc;font-size:13px;color:#5d6b62;vertical-align:top;">${escapeHtml(a.category)}</td>
+      <td style="padding:10px 0;border-bottom:1px solid #e6e4dc;font-size:13px;color:#12211a;vertical-align:top;word-break:break-word;">${escapeHtml(a.detail)}</td>
     </tr>
   `).join('');
 
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-<body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#f1f5f9;padding:24px 12px;margin:0;">
-  <div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 16px rgba(0,0,0,0.06);">
-    <div style="background:linear-gradient(135deg,#b91c1c 0%,#991b1b 100%);padding:28px 24px;text-align:center;">
-      <h1 style="color:#ffffff;font-size:20px;font-weight:800;margin:0;">🚨 Security Drift Detected</h1>
-    </div>
-    <div style="padding:28px 24px;">
-      <p style="font-size:15px;color:#0f172a;line-height:1.7;margin:0 0 16px;">
-        The hourly security scan found <strong>${count} new finding(s)</strong> on the live database.
-      </p>
-      <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-        <tr>
-          <th align="left" style="padding:10px 12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;">Severity</th>
-          <th align="left" style="padding:10px 12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;">Category</th>
-          <th align="left" style="padding:10px 12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;">Detail</th>
-        </tr>
-        ${rows}
-      </table>
-      ${alerts.length > 10 ? `<p style="font-size:13px;color:#64748b;margin:12px 0 0;">…and ${alerts.length - 10} more findings.</p>` : ''}
-      <table width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0 0;">
-        <tr><td align="center">
-          <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-            <tr>
-              <td style="background:#14861f;border-radius:12px;padding:14px 32px;" bgcolor="#14861f">
-                <a href="${APP_URL}/admin" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;">Open Admin Console →</a>
-              </td>
-            </tr>
-          </table>
-        </td></tr>
-      </table>
-    </div>
-    <div style="padding:20px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;text-align:center;">
-      <p style="color:#94a3b8;font-size:11px;margin:0;line-height:1.5;">Growlanzo — automated security monitoring. Resolve alerts in the admin dashboard or run <code>node scripts/security-audit.mjs</code>.</p>
-    </div>
-  </div>
-</body>
-</html>`;
+  const bodyHtml = `
+    <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:27px;color:#5d6b62;">
+      The hourly security scan found <strong style="color:#12211a;">${count} new finding(s)</strong> on the live database.
+    </p>
+    <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 20px;">
+      <tr>
+        <th align="left" style="padding:0 12px 8px 0;font-size:11px;color:#8a938c;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;">Severity</th>
+        <th align="left" style="padding:0 12px 8px 0;font-size:11px;color:#8a938c;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;">Category</th>
+        <th align="left" style="padding:0 0 8px;font-size:11px;color:#8a938c;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;">Detail</th>
+      </tr>
+      ${rows}
+    </table>
+    ${alerts.length > 10 ? `<p style="margin:0 0 18px;font-size:12px;color:#8a938c;">…and ${alerts.length - 10} more findings.</p>` : ''}
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 0 18px;">
+      <tr>
+        <td style="background:#b3261e;border-radius:4px;padding:15px 26px;" bgcolor="#b3261e">
+          <a href="${APP_URL}/admin" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;">Open admin console &rarr;</a>
+        </td>
+      </tr>
+    </table>
+    <p style="margin:0;font-size:12px;line-height:19px;color:#8a938c;">
+      Automated security monitoring. Resolve alerts in the admin console, or run <code>node scripts/security-audit.mjs</code>.
+    </p>`;
+  return brandedEmailHtml({
+    title: 'Security drift detected',
+    eyebrow: 'Security monitoring',
+    preheader: `${count} new finding(s) on the live database`,
+    bodyHtml,
+    tone: 'danger',
+  });
 }
 
 Deno.serve(async (req) => {

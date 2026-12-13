@@ -22,6 +22,7 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.7';
 import { sendEmail } from '../_shared/brevo.ts'
+import { brandedEmailHtml } from '../_shared/emailTemplates.ts'
 import { SITE_URL } from '../_shared/site.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
@@ -60,7 +61,16 @@ function escapeHtml(text: string): string {
 async function sendEmailSafe(params: { to: string; toName: string; subject: string; htmlBody: string }): Promise<void> {
   void params.toName;
   try {
-    await sendEmail({ to: params.to, subject: params.subject, html: params.htmlBody });
+    // The reminder is authored as plain paragraphs; the shared shell gives it the
+    // same face as every other Growlanzo email.
+    const html = brandedEmailHtml({
+      title: params.subject,
+      eyebrow: 'Projects',
+      preheader: params.subject,
+      tone: 'warning',
+      bodyHtml: `<div style="font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:27px;color:#5d6b62;">${params.htmlBody}</div>`,
+    });
+    await sendEmail({ to: params.to, subject: params.subject, html });
   } catch (err) {
     console.error('milestone-auto-release email error:', err);
   }

@@ -7,6 +7,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { sendEmail } from '../_shared/brevo.ts'
+import { brandedEmailHtml } from '../_shared/emailTemplates.ts'
 import { getCorsHeaders } from '../_shared/cors.ts'
 import { SITE_URL } from '../_shared/site.ts'
 import { featureDisabledResponse, isFeatureEnabled } from '../_shared/features.ts'
@@ -114,6 +115,11 @@ async function sendNotificationEmail(
 // ─── Email Templates ────────────────────────────────────────────────────────
 
 function baseEmailHtml(title: string, bodyHtml: string): string {
+  // One shell for every Growlanzo email: the shared editorial layout.
+  return brandedEmailHtml({ title, eyebrow: 'Careers', bodyHtml, tone: 'neutral' });
+}
+
+function legacyBaseEmailHtml(title: string, bodyHtml: string): string {
   return `
 <!DOCTYPE html>
 <html>
