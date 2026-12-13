@@ -19,12 +19,15 @@ import {
   fetchEmailSenders,
   fetchEmailEvents,
   sendTestEmail,
+  fetchOutbox,
+  retryOutbox,
   type EmailLogRow,
   type EmailStats,
   type EmailSenderInfo,
   type EmailEventInfo,
   type EmailSenderKey,
   type EmailStatus,
+  type OutboxRow,
 } from '../../lib/emailAdmin';
 import { useToast } from '../../components/Toast';
 
@@ -124,6 +127,12 @@ export function AdminEmailsPage() {
   const [detailLoading, setDetailLoading] = useState(false);
 
   const [retryingId, setRetryingId] = useState<string | null>(null);
+  const [outboxRows, setOutboxRows] = useState<OutboxRow[]>([]);
+  const [outboxTotal, setOutboxTotal] = useState(0);
+  const [outboxLoading, setOutboxLoading] = useState(true);
+  const [outboxStatus, setOutboxStatus] = useState('');
+  const [outboxPage, setOutboxPage] = useState(0);
+  const [retryingOutboxId, setRetryingOutboxId] = useState<string | null>(null);
   const [testSending, setTestSending] = useState<string | null>(null);
   const [testEvent, setTestEvent] = useState('welcome');
 
@@ -160,6 +169,23 @@ export function AdminEmailsPage() {
     }
   }, [recipient, eventType, sender, status, fromDate, toDate, page, toast]);
 
+  const loadOutbox = useCallback(async () => {
+    setOutboxLoading(true);
+    try {
+      const res = await fetchOutbox({
+        status: outboxStatus || undefined,
+        limit: PAGE_SIZE,
+        offset: outboxPage * PAGE_SIZE,
+      });
+      setOutboxRows(res.rows);
+      setOutboxTotal(res.total);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not load lifecycle outbox');
+    } finally {
+      setOutboxLoading(false);
+    }
+  }, [outboxStatus, outboxPage, toast]);
+
   const loadMeta = useCallback(async () => {
     try {
       const [senderList, eventList] = await Promise.all([fetchEmailSenders(), fetchEmailEvents()]);
@@ -178,6 +204,14 @@ export function AdminEmailsPage() {
   useEffect(() => {
     void loadList();
   }, [loadList]);
+
+  useEffect(() => {
+    void loadOutbox();
+  }, [loadOutbox]);
+
+  useEffect(() => {
+    setOutboxPage(0);
+  }, [outboxStatus]);
 
   // Reset to the first page whenever a filter changes.
   useEffect(() => {
@@ -218,6 +252,24 @@ export function AdminEmailsPage() {
       toast.error(err instanceof Error ? err.message : 'Retry failed');
     } finally {
       setRetryingId(null);
+    }
+  };
+
+  const handleOutboxRetry = async (row: OutboxRow) => {
+    setRetryingOutboxId(row.id);
+    try {
+      const res = await retryOutbox(row.id);
+      const outcome = res.outcome as { ok?: boolean; status?: string; error?: string } | null;
+      if (outcome?.ok) {
+        toast.success(`Outbox row ${row.event} re-dispatched (${outcome.status ?? 'done'})`);
+      } else {
+        toast.error(outcome?.error ?? 'Retry failed');
+      }
+      await loadOutbox();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Retry failed');
+    } finally {
+      setRetryingOutboxId(null);
     }
   };
 
@@ -529,6 +581,129 @@ export function AdminEmailsPage() {
             >
               Next
             </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Lifecycle outbox (DB-driven emails) ───────────────────────────── */}
+      <div className="mt-8 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-sm font-extrabold text-slate-900">Lifecycle outbox (DB-driven)</h2>
+          <div className="flex items-center gap-2">
+            <select
+              value={outboxStatus}
+              onChange={(e) => setOutboxStatus(e.target.value)}
+              className="rounded-lg border border-slate-200 px-2 py-2 text-sm text-slate-800"
+            >
+              <option value="">All statuses</option>
+              {['pending', 'dispatched', 'sent', 'failed', 'skipped'].map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={() => void loadOutbox()}
+              className="rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+            >
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-left text-sm">
+              <thead className="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th className="px-3 py-2 font-bold">Created</th>
+                  <th className="px-3 py-2 font-bold">Recipient</th>
+                  <th className="px-3 py-2 font-bold">Event</th>
+                  <th className="px-3 py-2 font-bold">Status</th>
+                  <th className="px-3 py-2 font-bold">Attempts</th>
+                  <th className="px-3 py-2 font-bold">Last error</th>
+                  <th className="px-3 py-2 font-bold">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {outboxLoading ? (
+                  <tr>
+                    <td colSpan={7} className="px-3 py-8 text-center text-slate-500">
+                      <Loader2 className="mx-auto h-5 w-5 animate-spin" />
+                    </td>
+                  </tr>
+                ) : outboxRows.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="px-3 py-10 text-center text-slate-500">
+                      <Inbox className="mx-auto mb-2 h-6 w-6 text-slate-300" />
+                      No outbox rows match these filters.
+                    </td>
+                  </tr>
+                ) : (
+                  outboxRows.map((row) => (
+                    <tr key={row.id} className="hover:bg-slate-50">
+                      <td className="whitespace-nowrap px-3 py-2 text-xs text-slate-500">{fmtTime(row.created_at)}</td>
+                      <td className="px-3 py-2 text-xs font-medium text-slate-800">{row.recipient_email ?? row.recipient_id}</td>
+                      <td className="px-3 py-2 text-xs text-slate-600">{row.event}</td>
+                      <td className="px-3 py-2">
+                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${statusClasses(row.status === 'skipped' ? 'deferred' : row.status === 'pending' ? 'queued' : row.status === 'dispatched' ? 'processing' : row.status === 'sent' ? 'sent' : row.status === 'failed' ? 'failed' : 'queued')}`}>
+                          {row.status}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2 text-xs text-slate-600">{row.attempts}</td>
+                      <td className="max-w-[200px] truncate px-3 py-2 text-xs text-rose-600" title={row.last_error ?? ''}>
+                        {row.last_error ?? '—'}
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-2">
+                        {row.status === 'failed' || row.status === 'skipped' || row.status === 'pending' ? (
+                          <button
+                            type="button"
+                            disabled={retryingOutboxId === row.id}
+                            onClick={() => void handleOutboxRetry(row)}
+                            className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50 disabled:opacity-50"
+                            title="Retry"
+                          >
+                            {retryingOutboxId === row.id ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <RefreshCw className="h-3.5 w-3.5" />
+                            )}
+                          </button>
+                        ) : null}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="flex items-center justify-between border-t border-slate-100 px-3 py-2 text-xs text-slate-500">
+            <span>
+              {outboxTotal === 0 ? '0 results' : `${outboxPage * PAGE_SIZE + 1}–${Math.min((outboxPage + 1) * PAGE_SIZE, outboxTotal)} of ${outboxTotal}`}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={outboxPage === 0}
+                onClick={() => setOutboxPage((p) => Math.max(0, p - 1))}
+                className="rounded border border-slate-200 px-2 py-1 font-semibold disabled:opacity-40"
+              >
+                Prev
+              </button>
+              <span>
+                {outboxPage + 1} / {Math.max(1, Math.ceil(outboxTotal / PAGE_SIZE))}
+              </span>
+              <button
+                type="button"
+                disabled={outboxPage + 1 >= Math.ceil(outboxTotal / PAGE_SIZE) || outboxTotal === 0}
+                onClick={() => setOutboxPage((p) => p + 1)}
+                className="rounded border border-slate-200 px-2 py-1 font-semibold disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
           </div>
         </div>
       </div>

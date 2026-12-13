@@ -149,3 +149,31 @@ export async function sendTestEmail(params: {
 }): Promise<{ outcome: SendOutcome; recipient: string }> {
   return call({ action: 'test', ...params });
 }
+
+export interface OutboxRow {
+  id: string;
+  event: string;
+  recipient_id: string;
+  recipient_email: string | null;
+  payload: Record<string, unknown> | null;
+  idempotency_key: string;
+  status: 'pending' | 'dispatched' | 'sent' | 'failed' | 'skipped';
+  attempts: number;
+  last_error: string | null;
+  created_at: string;
+  dispatched_at: string | null;
+  sent_at: string | null;
+}
+
+export async function fetchOutbox(filters: { status?: string; limit?: number; offset?: number } = {}): Promise<{ rows: OutboxRow[]; total: number }> {
+  return call<{ rows: OutboxRow[]; total: number }>({
+    action: 'outbox',
+    status: filters.status ?? '',
+    limit: filters.limit ?? 50,
+    offset: filters.offset ?? 0,
+  });
+}
+
+export async function retryOutbox(id: string): Promise<{ outcome: unknown; row: OutboxRow | null }> {
+  return call<{ outcome: unknown; row: OutboxRow | null }>({ action: 'outbox_retry', id });
+}
