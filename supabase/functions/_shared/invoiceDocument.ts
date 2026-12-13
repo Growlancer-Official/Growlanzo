@@ -48,14 +48,14 @@ export function fmt(n: number | string | null | undefined, currency: string): st
 export function longDate(value: unknown): string {
   const d = value ? new Date(String(value)) : new Date()
   if (Number.isNaN(d.getTime())) return '—'
-  return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+  return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
 }
 
 export function timestamp(value: unknown): string {
   const d = value ? new Date(String(value)) : new Date()
   if (Number.isNaN(d.getTime())) return '—'
   return d.toLocaleString('en-IN', {
-    day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true,
+    day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata',
   })
 }
 
@@ -211,14 +211,24 @@ export async function renderInvoicePdf(m: InvoiceModel): Promise<Uint8Array> {
   const colW = contentW / 3
   label('Billed to', M, top)
   const billedLines = [m.clientCompany || m.clientName, ...(m.clientCompany ? [m.clientName] : []), m.clientEmail, m.clientGst ? `GSTIN ${m.clientGst}` : ''].filter(Boolean)
+  let by = top - 15
   billedLines.slice(0, 4).forEach((line, i) => {
     const isName = i === 0
-    text(line, M, top - 15 - i * 13, { size: isName ? 10.5 : 8.6, font: isName ? bold : regular, color: isName ? INK : SOFT })
+    const wrapped = wrap(line, isName ? bold : regular, isName ? 10.5 : 8.6, colW - 8)
+    wrapped.forEach((w, wi) => {
+      text(w, M, by, { size: isName && wi === 0 ? 10.5 : 8.6, font: isName && wi === 0 ? bold : regular, color: isName && wi === 0 ? INK : SOFT })
+      by -= 12
+    })
   })
+  const billedBottom = by
 
   label('Payment to', M + colW, top)
-  text(m.freelancerName, M + colW, top - 15, { size: 10.5, font: bold })
-  text(m.freelancerEmail || 'Growlanzo verified freelancer', M + colW, top - 28, { size: 8.6, color: SOFT })
+  let payY = top - 15
+  const payNameLines = wrap(m.freelancerName, bold, 10.5, colW - 8)
+  payNameLines.forEach((w) => { text(w, M + colW, payY, { size: 10.5, font: bold }); payY -= 12 })
+  const payEmailLines = wrap(m.freelancerEmail || 'Growlanzo verified freelancer', regular, 8.6, colW - 8)
+  payEmailLines.forEach((w) => { text(w, M + colW, payY, { size: 8.6, color: SOFT }); payY -= 11 })
+  const payBottom = payY
 
   label('Invoice details', M + colW * 2, top)
   const detailRows: Array<[string, string]> = [
@@ -226,13 +236,17 @@ export async function renderInvoicePdf(m: InvoiceModel): Promise<Uint8Array> {
     ['Contract', m.contractId ? m.contractId.slice(0, 8).toUpperCase() : '—'],
     ['Method', m.paymentMethod.replace(/_/g, ' ')],
   ]
-  detailRows.forEach(([k, v], i) => {
-    text(k, M + colW * 2, top - 15 - i * 13, { size: 8.4, color: SOFT })
-    rightText(v, W - M, top - 15 - i * 13, { size: 8.4, font: bold })
+  let dy = top - 15
+  detailRows.forEach(([k, v]) => {
+    text(k, M + colW * 2, dy, { size: 8.4, color: SOFT })
+    rightText(v, W - M, dy, { size: 8.4, font: bold })
+    dy -= 13
   })
+  const detailBottom = dy
 
+  const partiesBottom = Math.min(billedBottom, payBottom, detailBottom)
   // Line items table
-  let y = top - 84
+  let y = partiesBottom - 24
   page.drawRectangle({ x: M, y: y - 4, width: contentW, height: 24, color: rgb(0.96, 0.97, 0.98) })
   page.drawText('DESCRIPTION', { x: M + 10, y: y + 4, size: 7.4, font: bold, color: SOFT })
   rightText('AMOUNT', W - M - 10, y + 4, { size: 7.4, font: bold, color: SOFT })
@@ -351,14 +365,15 @@ export function renderInvoiceHtml(m: InvoiceModel): string {
   .body{padding:26px 38px 30px}
   .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
   .meta h4{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:6px}
-  .meta p{font-size:13.5px;font-weight:700}
-  .meta small{display:block;font-size:11.5px;color:#64748b;margin-top:3px}
+  .meta p{font-size:13.5px;font-weight:700;overflow-wrap:anywhere;word-break:break-word}
+  .meta small{display:block;font-size:11.5px;color:#64748b;margin-top:3px;overflow-wrap:anywhere;word-break:break-word}
   table{width:100%;border-collapse:collapse;margin-bottom:18px}
   th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;padding:9px 10px;border-bottom:1px solid #e2e8f0}
   td{padding:12px 10px;font-size:13.5px;border-bottom:1px solid #f1f5f9}
   td.num,th.num{text-align:right}
   .totals{margin-left:auto;width:330px}
-  .row{display:flex;justify-content:space-between;padding:7px 10px;font-size:13.5px;color:#475569}
+  .row{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;font-size:13.5px;color:#475569}
+  .row span{overflow-wrap:anywhere;word-break:break-word}
   .row.fee{color:#14861f;font-weight:600}
   .row.total{border-top:2px solid #14861f;margin-top:6px;padding-top:12px;font-weight:800;font-size:16px;color:#0f172a}
   .note{margin:8px 0 0 auto;width:330px;font-size:11px;color:#64748b;font-style:italic;text-align:right}
