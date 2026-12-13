@@ -1552,7 +1552,7 @@ export function OnboardingPage() {
                   </button>
                   <button
                     onClick={() => void handleSubmit()}
-                    disabled={saving || (!emailConfirmed && !fallbackAvailable)}
+                    disabled={saving || !emailConfirmed}
                     className="flex items-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-emerald-600/25"
                   >
                     {saving ? (
