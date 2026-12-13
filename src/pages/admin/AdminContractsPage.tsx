@@ -1,12 +1,9 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Loader2, RefreshCw, Search,
-  CheckCircle, XCircle, Lock, Unlock, Trash2
-} from 'lucide-react';
-import { adminQuery, adminUpdate, adminDelete } from '../../lib/adminDataProxy';
+import { Loader2, RefreshCw, Search } from 'lucide-react';
+import { adminQuery } from '../../lib/adminDataProxy';
 import { fetchProfileDirectory } from '../../lib/adminProfileDirectory';
 import { supabase, realtimeChannels } from '../../lib/supabase';
 import { useToast } from '../../components/Toast';
-import { ConfirmModal } from '../../components/ConfirmModal';
 
 interface AdminContract {
   id: string; amount: number; platform_fee: number; status: string;
@@ -40,8 +37,7 @@ export function AdminContractsPage() {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
-  const [actionLoading, setActionLoading] = useState<string | null>(null);
-  const [confirmDialog, setConfirmDialog] = useState<{ isOpen: boolean; title: string; message: string; variant: 'danger' | 'warning' | 'info'; confirmLabel?: string; onConfirm: () => void | Promise<void> } | null>(null);
+
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const toast = useToast();
 
@@ -85,65 +81,9 @@ export function AdminContractsPage() {
     return () => { channel.unsubscribe(); };
   }, [fetchContracts]);
 
-  const handleUpdateStatus = async (contractId: string, status: string) => {
-    setConfirmDialog({
-      isOpen: true,
-      title: 'Update Contract Status',
-      message: `Update contract status to "${status}"?`,
-      variant: 'info',
-      confirmLabel: `Mark ${status}`,
-      onConfirm: async () => {
-        setActionLoading(`${contractId}-${status}`);
-        try {
-          await adminUpdate('contracts', contractId, { status, updated_at: new Date().toISOString() });
-          await fetchContracts();
-          toast.success(`Contract status updated to "${status}"`);
-          setConfirmDialog(null);
-        } catch (err) { console.error(err); toast.error('Failed to update status', err instanceof Error ? err.message : 'Unknown error'); }
-        finally { setActionLoading(null); }
-      },
-    });
-  };
-
-  const handleDeleteContract = async (contractId: string) => {
-    setConfirmDialog({
-      isOpen: true,
-      title: 'Delete Contract',
-      message: '🗑️ Delete this contract? This cannot be undone!',
-      variant: 'danger',
-      confirmLabel: 'Delete',
-      onConfirm: async () => {
-        setActionLoading(`delete-${contractId}`);
-        try {
-          await adminDelete('contracts', contractId);
-          await fetchContracts();
-          toast.success('Contract deleted successfully');
-          setConfirmDialog(null);
-        } catch (err) { console.error(err); toast.error('Failed to delete contract', err instanceof Error ? err.message : 'Unknown error'); }
-        finally { setActionLoading(null); }
-      },
-    });
-  };
-
-  const handleToggleEscrow = async (contractId: string, currentlyFunded: boolean) => {
-    setConfirmDialog({
-      isOpen: true,
-      title: 'Toggle Escrow Status',
-      message: `${currentlyFunded ? 'Mark escrow as pending' : 'Mark escrow as funded'} for this contract?`,
-      variant: 'warning',
-      confirmLabel: currentlyFunded ? 'Mark Pending' : 'Mark Funded',
-      onConfirm: async () => {
-        setActionLoading(`escrow-${contractId}`);
-        try {
-          await adminUpdate('contracts', contractId, { escrow_funded: !currentlyFunded, updated_at: new Date().toISOString() });
-          await fetchContracts();
-          toast.success(`Escrow ${currentlyFunded ? 'marked pending' : 'marked funded'}`);
-          setConfirmDialog(null);
-        } catch (err) { console.error(err); toast.error('Failed to toggle escrow', err instanceof Error ? err.message : 'Unknown error'); }
-        finally { setActionLoading(null); }
-      },
-    });
-  };
+  // Money-state writes for contracts (status, escrow_funded, delete) are
+  // blocked at the admin-data proxy and must go through SECURITY DEFINER RPCs.
+  // This console is read-only for contracts: no direct writes are offered.
 
   const totalVolume = contracts.reduce((s, c) => s + (c.amount || 0), 0);
   const totalFees = contracts.reduce((s, c) => s + (c.platform_fee || 0), 0);
@@ -236,38 +176,11 @@ export function AdminContractsPage() {
                     <td className="px-6 py-4">
                       <span className={`px-2 py-0.5 text-[10px] font-bold rounded-full uppercase ${statusColors[c.status] || 'text-slate-400'}`}>{c.status}</span>
                     </td>
-                    <td className="px-6 py-4">
-                      <button onClick={() => handleToggleEscrow(c.id, c.escrow_funded)}
-                        disabled={actionLoading === `escrow-${c.id}`}
-                        className={`text-[10px] font-bold flex items-center gap-1 ${c.escrow_funded ? 'text-emerald-400 hover:text-emerald-300' : 'text-slate-500 hover:text-slate-400'}`}>
-                        {actionLoading === `escrow-${c.id}` ? <Loader2 className="w-3 h-3 animate-spin" /> : c.escrow_funded ? <Unlock className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
-                        {c.escrow_funded ? 'Funded' : 'Pending'}
-                      </button>
+                    <td className={`px-6 py-4 text-[10px] font-bold ${c.escrow_funded ? 'text-emerald-400' : 'text-slate-500'}`}>
+                      {c.escrow_funded ? 'Funded' : 'Pending'}
                     </td>
                     <td className="px-6 py-4 text-[10px] text-slate-500">{formatRelativeTime(c.created_at)}</td>
-                    <td className="px-6 py-4 text-right">
-                      <div className="flex items-center justify-end gap-1">
-                        {(c.status === 'active' || c.status === 'pending') && (
-                          <button onClick={() => handleUpdateStatus(c.id, 'completed')}
-                            disabled={actionLoading === `${c.id}-completed`}
-                            className="p-1.5 hover:bg-emerald-500/10 rounded-lg text-emerald-400 transition-colors" title="Mark Completed">
-                            {actionLoading === `${c.id}-completed` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle className="w-3.5 h-3.5" />}
-                          </button>
-                        )}
-                        {(c.status === 'active' || c.status === 'pending') && (
-                          <button onClick={() => handleUpdateStatus(c.id, 'cancelled')}
-                            disabled={actionLoading === `${c.id}-cancelled`}
-                            className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors" title="Cancel Contract">
-                            {actionLoading === `${c.id}-cancelled` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <XCircle className="w-3.5 h-3.5" />}
-                          </button>
-                        )}
-                        <button onClick={() => handleDeleteContract(c.id)}
-                          disabled={actionLoading === `delete-${c.id}`}
-                          className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors" title="Delete Contract">
-                          {actionLoading === `delete-${c.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
-                        </button>
-                      </div>
-                    </td>
+                    <td className="px-6 py-4 text-right text-[10px] text-slate-500">—</td>
                   </tr>
                 ))
               )}
@@ -276,17 +189,6 @@ export function AdminContractsPage() {
         </div>
       </div>
 
-      {confirmDialog && (
-        <ConfirmModal
-          isOpen={confirmDialog.isOpen}
-          onClose={() => setConfirmDialog(null)}
-          onConfirm={confirmDialog.onConfirm}
-          title={confirmDialog.title}
-          message={confirmDialog.message}
-          variant={confirmDialog.variant}
-          confirmLabel={confirmDialog.confirmLabel}
-        />
-      )}
     </div>
   );
 }
