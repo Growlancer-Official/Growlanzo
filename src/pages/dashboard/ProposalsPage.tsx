@@ -22,6 +22,7 @@ export function ProposalsPage() {
   const { user } = useAuth();
   const [proposals, setProposals] = useState<ProposalWithProject[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [activeTab, setActiveTab] = useState<'pending' | 'accepted' | 'hired' | 'rejected'>('pending');
@@ -37,6 +38,7 @@ export function ProposalsPage() {
     if (!user) return;
 
     try {
+      setError(false);
       const currentPage = pageRef.current;
       const from = loadMore ? (currentPage + 1) * pageSize : 0;
       const to = from + pageSize - 1;
@@ -74,6 +76,7 @@ export function ProposalsPage() {
       setLoadingMore(false);
     } catch (error) {
       console.error('Error fetching proposals:', error);
+      setError(true);
       setLoading(false);
       setLoadingMore(false);
     }
@@ -182,6 +185,22 @@ export function ProposalsPage() {
 
   if (loading) {
     return <PageSkeleton />;
+  }
+
+  if (error) {
+    return (
+      <div className="space-y-1.5">
+        <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
+          <p className="text-red-700 font-medium mb-3">Failed to load proposals. Please try again.</p>
+          <button
+            onClick={() => { setLoading(true); setError(false); void fetchProposals(); }}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-xl text-sm font-medium hover:bg-red-700 transition-colors"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (

@@ -144,22 +144,27 @@ function PlatformStats() {
         adminQuery({ table: 'projects', count: 'exact', head: true, filters: { status: 'open' } }).then(r => r.total ?? 0),
         adminQuery({ table: 'contracts', count: 'exact', head: true, in: { status: ['active', 'in_progress'] } }).then(r => r.total ?? 0),
         adminQuery({ table: 'disputes', count: 'exact', head: true, in: { status: ['pending', 'under_review'] } }).then(r => r.total ?? 0),
-        adminQuery({ table: 'contracts', select: 'amount, platform_fee, created_at, status' }).then(r => ({ data: r.data })),
+        adminQuery({ table: 'contracts', select: 'amount, platform_fee, created_at, status', limit: 10000 }).then(r => ({ data: r.data })),
         adminQuery({ table: 'profiles', count: 'exact', head: true, isNull: { deleted_at: true }, gte: { created_at: monthAgo } }).then(r => r.total ?? 0),
         adminQuery({ table: 'profiles', count: 'exact', head: true, isNull: { deleted_at: true }, gte: { created_at: twoMonthsAgo } }).then(r => r.total ?? 0),
-        adminQuery({ table: 'contracts', select: 'amount, platform_fee', gte: { created_at: twoMonthsAgo } }).then(r => ({ data: r.data })),
+        adminQuery({ table: 'contracts', select: 'amount, platform_fee, status', gte: { created_at: twoMonthsAgo }, limit: 10000 }).then(r => ({ data: r.data })),
         adminQuery({ table: 'projects', count: 'exact', head: true, filters: { status: 'flagged' } }).then(r => r.total ?? 0),
       ]);
 
       const cData = (contractsData?.data || []) as Array<{ amount: number; platform_fee: number; status: string }>;
-      const totalGmv = cData.reduce((s, c) => s + (Number(c.amount) || 0), 0);
-      const totalFees = cData.reduce((s, c) => s + (Number(c.platform_fee) || 0), 0);
+      // GMV/fees only count contracts that actually moved money — cancelled
+      // (and disputed, until resolved) rows must not inflate the platform total.
+      const billable = cData.filter((c) => c.status !== 'cancelled');
+      const totalGmv = billable.reduce((s, c) => s + (Number(c.amount) || 0), 0);
+      const totalFees = billable.reduce((s, c) => s + (Number(c.platform_fee) || 0), 0);
 
       const newUsers = thisMonthUsers || 0;
       const userGrowth = (lastMonthUsers && lastMonthUsers > 0) ? ((newUsers - lastMonthUsers!) / lastMonthUsers!) * 100 : 12;
-      const lastGmv = ((lastMonthContracts?.data || []) as Array<{ amount: number }>).reduce((s, c) => s + (c.amount || 0), 0);
+      const lastMonthData = (lastMonthContracts?.data || []) as Array<{ amount: number; platform_fee: number; status: string }>;
+      const lastBillable = lastMonthData.filter((c) => c.status !== 'cancelled');
+      const lastGmv = lastBillable.reduce((s, c) => s + (Number(c.amount) || 0), 0);
       const gmvGrowth = lastGmv > 0 ? ((totalGmv - lastGmv) / lastGmv) * 100 : 8.4;
-      const lastFees = ((lastMonthContracts?.data || []) as Array<{ platform_fee: number }>).reduce((s, c) => s + (Number(c.platform_fee) || 0), 0);
+      const lastFees = lastBillable.reduce((s, c) => s + (Number(c.platform_fee) || 0), 0);
       const feeGrowth = lastFees > 0 ? ((totalFees - lastFees) / lastFees) * 100 : 8.4;
       const completed = cData.filter(c => c.status === 'completed').length;
 

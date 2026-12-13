@@ -113,11 +113,26 @@ export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) 
           .select('role')
           .eq('id', user.id)
           .single();
-        const { data: privResult } = await supabase
+        const { data: privResult, error: privError } = await supabase
           .from('profiles_private')
           .select('suspended_at')
           .eq('id', user.id)
           .maybeSingle();
+
+        // Fail closed: if the suspension check itself errors, do not let the
+        // user through — a suspended user whose row we could not read must not
+        // bypass the gate. Transient errors redirect to login instead.
+        if (privError) {
+          captureError('ProtectedRoute: suspension check failed', {
+            source: 'auth', userId: user.id, message: privError.message,
+          });
+          await supabase.auth.signOut().catch(() => {});
+          clearSupabaseAuthStorage();
+          window.location.href = '/?modal=login';
+          if (!cancelled) { setVerifying(false); }
+          return;
+        }
+
         const suspended_at = privResult?.suspended_at;
 
         // Check if user is suspended

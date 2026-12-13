@@ -146,7 +146,9 @@ export function AdminIdentityVerificationPage() {
       await adminUpdate('profiles', row.id, {
         verification_status: 'verified',
         kyc_verified_at: new Date().toISOString(),
-        phone_verified_at: row.phone_verified_at || new Date().toISOString(),
+        // Never fabricate a phone verification timestamp: only carry forward an
+        // existing verified phone, otherwise leave it null.
+        phone_verified_at: row.phone_verified_at,
         kyc_method: row.kyc_method || 'admin_manual',
         kyc_last_checked_at: new Date().toISOString(),
       });

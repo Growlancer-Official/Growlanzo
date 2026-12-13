@@ -33,6 +33,7 @@ export function ServicesPage() {
   const navigate = useNavigate();
   const [services, setServices] = useState<Tables<'services'>[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState<'all' | 'active' | 'inactive'>('all');
   const [filterCategory, setFilterCategory] = useState<string>('all');
@@ -46,6 +47,7 @@ export function ServicesPage() {
 
     const fetchServices = async () => {
       try {
+        setError(false);
         const { data, error } = await supabase
           .from('services')
           .select('*')
@@ -61,6 +63,7 @@ export function ServicesPage() {
         setLoading(false);
       } catch (error) {
         console.error('Error fetching services:', error);
+        setError(true);
         setLoading(false);
       }
     };
@@ -159,6 +162,22 @@ export function ServicesPage() {
 
   if (loading) {
     return <PageSkeleton />;
+  }
+
+  if (error) {
+    return (
+      <div className="space-y-4 pb-20 lg:pb-0">
+        <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
+          <p className="text-red-700 font-medium mb-3">Failed to load services. Please try again.</p>
+          <button
+            onClick={() => window.location.reload() }
+            className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-xl text-sm font-medium hover:bg-red-700 transition-colors"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (

@@ -53,7 +53,7 @@ export function AdminContractsPage() {
         select: 'id, amount, platform_fee, status, escrow_funded, created_at, freelancer_id, client_id',
         order: 'created_at',
         orderDir: 'desc',
-        limit: 100,
+        limit: 1000,
       };
       if (statusFilter !== 'all') opts.filters = { status: statusFilter };
 

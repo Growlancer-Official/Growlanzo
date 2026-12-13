@@ -38,10 +38,12 @@ export function CoursesPage() {
   const [state, setState] = useState<CourseState>(EMPTY_STATE);
   const [skills, setSkills] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   const load = useCallback(async () => {
     if (!user?.id) { setLoading(false); return; }
     try {
+      setError(false);
       const [catalog, ownState, profile] = await Promise.all([
         courseService.getCatalog(),
         courseService.getMyState(user.id),
@@ -55,6 +57,7 @@ export function CoursesPage() {
       setSkills(Array.isArray(profileSkills) ? profileSkills : []);
     } catch (err) {
       console.error('Error loading courses:', err);
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -142,8 +145,16 @@ export function CoursesPage() {
       ) : ordered.length === 0 ? (
         <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
           <BookOpen className="w-8 h-8 text-slate-300 mx-auto" />
-          <h2 className="mt-3 font-display text-lg font-bold text-slate-900">Courses are being prepared</h2>
-          <p className="mt-1 text-sm text-slate-500">The catalog could not be loaded right now. Please try again shortly.</p>
+          <h2 className="mt-3 font-display text-lg font-bold text-slate-900">{error ? 'Could not load courses' : 'Courses are being prepared'}</h2>
+          <p className="mt-1 text-sm text-slate-500">{error ? 'The catalog could not be loaded. Please try again.' : 'The catalog could not be loaded right now. Please try again shortly.'}</p>
+          {error && (
+            <button
+              onClick={() => { setLoading(true); void load(); }}
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+            >
+              Retry
+            </button>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
