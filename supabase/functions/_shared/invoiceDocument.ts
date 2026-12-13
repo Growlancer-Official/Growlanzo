@@ -118,7 +118,49 @@ function wrap(text: string, font: { widthOfTextAtSize: (t: string, s: number) =>
   const words = String(text).replace(/\s+/g, ' ').trim().split(' ')
   const lines: string[] = []
   let line = ''
+  // Break a single token (e.g. a long email address) that is wider than the
+  // column so it cannot overflow into a neighbouring column. Prefer a natural
+  // break point (@, ., -, _) so the split does not leave a tiny remainder.
+  const breakWord = (word: string) => {
+    // Try to split at the last separator that keeps the first part in column.
+    const seps = ['@', '.', '-', '_']
+    let splitAt = -1
+    for (const sep of seps) {
+      const idx = word.lastIndexOf(sep)
+      if (idx > 0) {
+        const part = word.slice(0, idx + 1)
+        if (font.widthOfTextAtSize(part, size) <= maxWidth && (splitAt === -1 || part.length > splitAt)) {
+          splitAt = idx + 1
+        }
+      }
+    }
+    if (splitAt > 0 && splitAt < word.length) {
+      lines.push(word.slice(0, splitAt))
+      const rest = word.slice(splitAt)
+      if (font.widthOfTextAtSize(rest, size) > maxWidth) breakWord(rest)
+      else if (rest) lines.push(rest)
+      return
+    }
+    // Fall back to character-by-character breaking.
+    let chunk = ''
+    for (const ch of word) {
+      const next = chunk + ch
+      if (font.widthOfTextAtSize(next, size) <= maxWidth) {
+        chunk = next
+      } else {
+        if (chunk) lines.push(chunk)
+        chunk = ch
+      }
+    }
+    if (chunk) lines.push(chunk)
+  }
   for (const word of words) {
+    if (font.widthOfTextAtSize(word, size) > maxWidth) {
+      if (line) { lines.push(line); line = '' }
+      breakWord(word)
+      line = ''
+      continue
+    }
     const next = line ? `${line} ${word}` : word
     if (font.widthOfTextAtSize(next, size) <= maxWidth) {
       line = next
