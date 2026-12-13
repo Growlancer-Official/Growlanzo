@@ -389,7 +389,7 @@ export function DashboardLayout() {
   }, [user]);
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-[100dvh] bg-slate-50">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2 focus:bg-emerald-600 focus:text-white focus:rounded-lg focus:shadow-lg"

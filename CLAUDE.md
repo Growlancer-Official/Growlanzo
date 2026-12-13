@@ -1649,3 +1649,12 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   reviewed at 1280x900 and 390x844 with no horizontal overflow. Not verified: a
   live streamed reply in the browser (the preview origin is still not in the
   `ai-assistant` CORS allow-list).
+- **Chat fits the phone screen (2026-12-13):** the dashboard roots used
+  `min-h-screen`, which on a phone browser ignores the address bar and pushed the
+  composer below the visible area, so members had to scroll down to type. Both
+  dashboard layouts now use `min-h-[100dvh]` and the chat chain fills it, so only
+  the conversation scrolls. Measured on `/dashboard/ai-assistant` as the QA
+  freelancer: at 390x700 the page was exactly 700px, the send button ended at
+  662px and `scrollY` stayed 0; at 1280x900 the send button ended at 842px in a
+  900px page. `/dashboard/support` at 390x700 kept the send button at 692px with
+  no page scroll above it (the review sidebar still sits below the chat).
