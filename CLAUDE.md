@@ -1577,3 +1577,55 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   or type your problem in any language". Sending a chat message from the preview
   origin answers "Failed to fetch" — the `ai-assistant` CORS allow-list covers
   production, not the chat preview host (same known limit as before).
+- **AI Assistant / AI Support redesign (Option C, 2026-12-12):** the shared
+  `AIChatSupport` now uses the "Product Suite" layout for both roles: quiet
+  header with the Growlanzo AI badge and an Assistant/Support switch, a plain
+  conversation surface (avatar tile + name/time/"replied in 1.4s" meta, no heavy
+  bubbles), a copy/regenerate tool row, and a composer card with context chips.
+  Replies are revealed line by line from a buffered stream (`startReveal`/
+  `flushReveal`), the typing indicator shows before the first token, and
+  `cleanReply()` strips every markdown symbol (`**`, `##`, backticks, bullets) so
+  no raw model formatting reaches the screen. The `ai-assistant` system prompt
+  now forbids markdown explicitly and asks for one idea per line, in the
+  member's own language. The duplicate tab row in `AIAssistantPage` /
+  `ClientAIAssistantPage` is gone; `SupportCenterPage` keeps its own header.
+  Verified: typecheck 0, eslint 0, `darkThemeCoverage` 17 passed (the only red in
+  the full run, fixed by remapping `hover:bg-emerald-50/60`), full suite
+  1105 passed / 1 skipped with that fix, build green; `/contact` (same component,
+  guest mode) rendered the new design at 1280px and 390px with no horizontal
+  overflow. Not verified: the signed-in assistant/support screens and a live
+  streamed reply — the e2e password login returns "Invalid login credentials" on
+  this project.
+- **Chat screens made consistent, fixed height, screenshot support, Israel
+  removed (2026-12-13):** both chat screens now show the same three promises
+  ("Any language, any issue", "Reads your real account", "Never leaves the app")
+  in one compact strip under the section title — new shared component
+  `src/components/SupportFacts.tsx`; `SupportCenterPage`'s large three-card row
+  is replaced by it and `AIAssistantPage` / `ClientAIAssistantPage` render the
+  same strip above the card. Every chat card is now `h-[70vh] min-h-[520px]
+  max-h-[820px]`, so a long answer scrolls inside the conversation instead of
+  growing the page (measured on `/dashboard/ai-assistant`: document 792px before
+  and after a 20-line reply; the chat scroller was 501px content in a 421px
+  box). Support topics now open a labelled "pick the sub-issue that matches"
+  panel with every option, a "None of these — I will describe it" path and an
+  "Add a screenshot" path; the composer has a Screenshot button in support mode.
+  A picked image is downscaled in the browser (max edge 1280, JPEG 0.82) and
+  sent as one `images[]` data URL; the `ai-assistant` function validates it
+  (raster data URL only, ≤4M chars, max 1), attaches it to the last user turn as
+  an OpenAI image part, and routes that call through `AI_VISION_MODEL` (default
+  `google/gemini-2.0-flash-001`). Image data is never written to localStorage.
+  Israel is gone from the country list: `src/lib/currency.ts` maps and the
+  `Asia/Jerusalem` timezone fallback no longer carry it, live
+  `public.countries` no longer has the row (3 rows affected, IE/IN/IT checked
+  after), and `20271225000000_remove_israel_country.sql` keeps it out with
+  assertions. Verified: typecheck 0, eslint 0, build green, full suite 1105
+  passed / 1 skipped after the new migration was renamed off the taken
+  `20271213000000` version, docs map refreshed. Two throwaway QA accounts
+  (freelancer + client) were created on the project, password login returned
+  200, and both screens were reviewed signed in at 1280x900 and 390x844 with no
+  horizontal overflow. The `ai-assistant` function itself answered 200 over SSE
+  with an attached screenshot (10.3s), but the raw model text still contained
+  `**`/`##` — the renderer strips it, so the screen shows plain lines. Not
+  verified: a live streamed reply inside the browser — the preview origin is
+  rejected by the `ai-assistant` CORS allow-list (production-only), so the
+  reply path was reviewed with a seeded message through the same renderer.

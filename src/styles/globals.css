@@ -1250,7 +1250,8 @@
   html.dark :where(.hover\:bg-emerald-50\/20):hover,
   html.dark :where(.hover\:bg-emerald-50\/30):hover,
   html.dark :where(.hover\:bg-emerald-50\/40):hover,
-  html.dark :where(.hover\:bg-emerald-50\/50):hover {
+  html.dark :where(.hover\:bg-emerald-50\/50):hover,
+  html.dark :where(.hover\:bg-emerald-50\/60):hover {
     background-color: rgba(36, 186, 53, 0.18);
   }
   html.dark :where(.hover\:bg-emerald-100):hover {

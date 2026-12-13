@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Headphones, LifeBuoy, ShieldCheck, Sparkles, Zap } from 'lucide-react';
+import { Headphones, LifeBuoy } from 'lucide-react';
 import { AIChatSupport } from '../../components/AIChatSupport';
+import { SupportFacts } from '../../components/SupportFacts';
 import { SupportReviewPanel } from '../../components/SupportReviewPanel';
 import { useAuth } from '../../context/AuthContext';
 import { FREELANCER_SUPPORT_TOPICS, CLIENT_SUPPORT_TOPICS } from '../../lib/supportTopics';
@@ -61,28 +62,12 @@ export default function SupportCenterPage() {
         </span>
       </div>
 
-      {/* What this screen promises — three plain facts, no marketing */}
-      <div className="grid gap-2 sm:grid-cols-3">
-        {[
-          { icon: Zap, title: 'Any language, any issue', text: 'Hindi, Hinglish, Tamil, English — account, money or a broken page. AI replies 24/7.' },
-          { icon: Sparkles, title: 'Reads your real account', text: 'It sees your wallet, contracts, tickets and the screen you are on, so you do not repeat yourself.' },
-          { icon: ShieldCheck, title: 'Never leaves the app', text: 'No email, no outside link. If AI cannot fix it, the human team takes over here.' },
-        ].map((fact) => (
-          <div key={fact.title} className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
-              <fact.icon className="h-4 w-4" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-slate-900">{fact.title}</p>
-              <p className="text-xs text-slate-500">{fact.text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+      {/* What this screen promises — same compact strip as the AI Assistant screen */}
+      <SupportFacts />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
         {/* The support itself */}
-        <div className="h-[70vh] min-h-[520px]">
+        <div className="h-[70vh] min-h-[520px] max-h-[820px]">
           <AIChatSupport
             context={role}
             chatMode="support"

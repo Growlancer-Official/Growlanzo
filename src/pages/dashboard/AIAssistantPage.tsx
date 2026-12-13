@@ -1,54 +1,47 @@
 import { useState } from 'react';
-import { Bot, Headphones } from 'lucide-react';
 import { InfoTip } from '../../components/InfoTip';
 import { AIChatSupport } from '../../components/AIChatSupport';
+import { SupportFacts } from '../../components/SupportFacts';
 import { FREELANCER_SUPPORT_TOPICS } from '../../lib/supportTopics';
 
 type Tab = 'assistant' | 'support';
 
+/**
+ * AI Assistant and AI Support are two different chats and always stay separate.
+ * The mode switch lives in the chat header (Assistant / Support) — one screen,
+ * one conversation surface, no duplicated tab row above it.
+ *
+ * The card has a fixed height on every screen, so a long answer scrolls inside
+ * the conversation and never grows the page under the composer.
+ */
 export function AIAssistantPage() {
   const [tab, setTab] = useState<Tab>('assistant');
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col">
-      {/* Tabs — AI Assistant and AI Support are TWO different chats, always separate */}
-      <div className="mb-3 flex items-center gap-3">
-        <button
-          onClick={() => setTab('assistant')}
-          className={`inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
-            tab === 'assistant'
-              ? 'bg-emerald-600 text-white'
-              : 'bg-white text-slate-600 border border-slate-200 hover:border-emerald-300'
-          }`}
-        >
-          <Bot className="w-4 h-4" />
-          AI Assistant
-        </button>
-        <button
-          onClick={() => setTab('support')}
-          className={`inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
-            tab === 'support'
-              ? 'bg-emerald-600 text-white'
-              : 'bg-white text-slate-600 border border-slate-200 hover:border-emerald-300'
-          }`}
-        >
-          <Headphones className="w-4 h-4" />
-          AI Support
-        </button>
-        {tab === 'support' && (
-          <InfoTip title="Support vs. AI Assistant" text="This is Growlanzo Support — for payments, escrow, verification, contracts, disputes and account issues. Pick a topic below and follow the guided flow; for anything else use the AI Assistant tab. The two chats stay completely separate." />
-        )}
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <div className="flex items-start justify-between gap-3">
+        <SupportFacts className="min-w-0 flex-1" />
+        <InfoTip
+          title="Support vs. AI Assistant"
+          text="AI Support is for payments, escrow, verification, contracts, disputes and account issues. AI Assistant is for day-to-day help: pricing, proposals, hiring and profile advice. The two chats stay completely separate."
+        />
       </div>
 
-      <div className="flex-1 min-h-0">
+      <div className="h-[70vh] min-h-[520px] max-h-[820px]">
         {tab === 'assistant' ? (
-          <AIChatSupport context="freelancer" chatMode="assistant" title="Freelancer AI Assistant" />
+          <AIChatSupport
+            context="freelancer"
+            chatMode="assistant"
+            title="AI Assistant"
+            onModeSwitch={setTab}
+          />
         ) : (
           <AIChatSupport
             context="freelancer"
             chatMode="support"
-            title="Freelancer AI Support"
+            title="AI Support"
             supportTopics={FREELANCER_SUPPORT_TOPICS}
+            onModeSwitch={setTab}
           />
         )}
       </div>

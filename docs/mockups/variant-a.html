@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Option A — Calm Focus</title>
+<style>
+  :root{--em:#059669;--ink:#0f172a;--mut:#64748b;--line:#e6e9ef;--bg:#fbfcfd;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef1f5;color:var(--ink);height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .frame{width:1120px;height:760px;display:flex;background:var(--bg);border-radius:20px;overflow:hidden;box-shadow:0 24px 70px -20px rgba(15,23,42,.35);border:1px solid #dfe4ec}
+  /* rail */
+  .rail{width:264px;border-right:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:10px;padding:18px 16px 14px}
+  .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#10b981,#047857);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.4px}
+  .brand b{font-size:14px;letter-spacing:-.2px}
+  .brand span{display:block;font-size:10.5px;color:var(--mut);font-weight:500;letter-spacing:.2px}
+  .newbtn{margin:0 12px 12px;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px;border:1px dashed #cbd5e1;border-radius:10px;color:#334155;font-size:12.5px;font-weight:600;background:#fff}
+  .slabel{padding:6px 18px 6px;font-size:10px;font-weight:700;letter-spacing:.9px;color:#94a3b8}
+  .conv{padding:8px 12px;margin:0 6px;border-radius:9px;font-size:12.5px;color:#334155;display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden}
+  .conv.on{background:#ecfdf5;color:#065f46;font-weight:600;box-shadow:inset 0 0 0 1px #a7f3d0}
+  .conv i{width:13px;height:13px;flex:none;border-radius:4px;background:#e2e8f0}
+  .conv.on i{background:#34d399}
+  .railfoot{margin-top:auto;border-top:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+  .quo{border:1px solid #d1fae5;background:#f0fdf9;border-radius:10px;padding:9px 10px}
+  .quo p{font-size:10px;font-weight:700;color:#047857;letter-spacing:.2px}
+  .bar{height:4px;border-radius:99px;background:#d9f2e8;margin:6px 0 5px;overflow:hidden}
+  .bar>span{display:block;height:100%;width:30%;background:#059669}
+  .quo small{font-size:9.5px;color:#0f766e}
+  /* main */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .top{height:60px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#fff}
+  .who{display:flex;align-items:center;gap:10px}
+  .ava{width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#34d399,#059669);display:grid;place-items:center}
+  .ava svg{width:16px;height:16px;stroke:#fff}
+  .who b{font-size:13px;display:flex;align-items:center;gap:6px}
+  .pill{font-size:9px;font-weight:700;padding:2px 6px;border-radius:99px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;letter-spacing:.3px}
+  .who p{font-size:11px;color:var(--mut);margin-top:1px}
+  .topact{display:flex;gap:6px}
+  .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#94a3b8;border:1px solid transparent}
+  .ic:hover{background:#f1f5f9;color:#475569}
+  .scroll{flex:1;overflow:hidden;padding:26px 0 0}
+  .thread{max-width:660px;margin:0 auto;padding:0 24px}
+  .day{text-align:center;font-size:10.5px;color:#94a3b8;margin-bottom:22px}
+  .u{display:flex;justify-content:flex-end;margin-bottom:24px}
+  .u div{max-width:78%;background:#0f172a;color:#f8fafc;padding:11px 15px;border-radius:16px 16px 5px 16px;font-size:13.5px;line-height:1.55}
+  .a{margin-bottom:26px}
+  .abody{font-size:13.5px;line-height:1.72;color:#1e293b}
+  .abody p{margin-bottom:11px}
+  .abody h4{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#64748b;margin:16px 0 7px;font-weight:700}
+  .step{display:flex;gap:10px;margin-bottom:8px}
+  .step b{flex:none;width:18px;height:18px;border-radius:50%;background:#ecfdf5;color:#047857;font-size:10px;display:grid;place-items:center;margin-top:2px}
+  .caret{display:inline-block;width:7px;height:14px;background:#059669;vertical-align:-2px;animation:bl 1s steps(2) infinite;border-radius:1px}
+  @keyframes bl{50%{opacity:0}}
+  .acts{display:flex;gap:2px;margin-top:11px;color:#b6c0cd}
+  .acts span{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:11px}
+  .acts span:hover{background:#f1f5f9;color:#64748b}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0}
+  .chip{font-size:11.5px;padding:6px 11px;border:1px solid var(--line);border-radius:99px;color:#334155;background:#fff;font-weight:500}
+  .chip:hover{border-color:#a7f3d0;color:#047857;background:#f0fdf9}
+  /* composer */
+  .cwrap{flex:none;padding:14px 24px 18px;background:linear-gradient(180deg,rgba(251,252,253,0),var(--bg) 30%)}
+  .box{max-width:660px;margin:0 auto;border:1px solid #dfe4ec;background:#fff;border-radius:16px;box-shadow:0 8px 24px -14px rgba(15,23,42,.4);padding:12px 12px 8px}
+  .box:focus-within{border-color:#6ee7b7;box-shadow:0 0 0 3px rgba(16,185,129,.13)}
+  .box .inp{font-size:13.5px;color:#94a3b8;padding:2px 4px 14px;min-height:22px}
+  .boxrow{display:flex;align-items:center;justify-content:space-between}
+  .tools{display:flex;gap:4px;color:#94a3b8}
+  .tools span{font-size:10.5px;padding:4px 8px;border-radius:7px;display:flex;gap:5px;align-items:center}
+  .tools span:hover{background:#f1f5f9;color:#475569}
+  .send{width:30px;height:30px;border-radius:9px;background:#059669;display:grid;place-items:center;box-shadow:0 4px 10px -4px rgba(5,150,105,.9)}
+  .send svg{width:15px;height:15px;stroke:#fff}
+  .hint{max-width:660px;margin:8px auto 0;text-align:center;font-size:10px;color:#94a3b8}
+</style></head>
+<body>
+<div class="frame">
+  <aside class="rail">
+    <div class="brand"><div class="logo">G</div><div><b>Growlanzo AI</b><span>Assistant</span></div></div>
+    <div class="newbtn">+ New chat</div>
+    <div class="slabel">TODAY</div>
+    <div class="conv on"><i></i>Pricing my first package</div>
+    <div class="conv"><i></i>How escrow protects me</div>
+    <div class="slabel" style="margin-top:10px">YESTERDAY</div>
+    <div class="conv"><i></i>Proposal for a logo project</div>
+    <div class="conv"><i></i>Raising my rate safely</div>
+    <div class="slabel" style="margin-top:10px">SUPPORT</div>
+    <div class="conv"><i></i>Withdrawal not showing</div>
+    <div class="railfoot">
+      <div class="quo"><p>FREE PLAN</p><div class="bar"><span></span></div><small>3 of 10 messages used</small></div>
+      <div class="conv" style="margin:0"><i style="background:#fbbf24"></i>Upgrade to Pro</div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="who">
+        <div class="ava"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="4" y="7" width="16" height="12" rx="4"/><circle cx="9" cy="13" r="1.3" fill="#fff" stroke="none"/><circle cx="15" cy="13" r="1.3" fill="#fff" stroke="none"/></svg></div>
+        <div><b>Growlanzo AI <span class="pill">ONLINE</span></b><p>Any language · reads your real account</p></div>
+      </div>
+      <div class="topact"><div class="ic">⇪</div><div class="ic">⋯</div></div>
+    </div>
+    <div class="scroll">
+      <div class="thread">
+        <div class="day">Today, 4:12 PM</div>
+        <div class="u"><div>Mera pehla package kaise price karu? Logo design karta hu, 3 saal experience hai.</div></div>
+        <div class="a">
+          <div class="abody">
+            <p>3 saal ke experience ke saath aap Basic package ₹1,500–₹2,500, Standard ₹4,000–₹6,000 aur Premium ₹9,000+ par rakh sakte ho. Neeche exact tareeka hai:</p>
+            <h4>Price kaise tay karein</h4>
+            <div class="step"><b>1</b><p><strong>Basic</strong> — ek logo, 2 revisions, 3 din. Isse naye client ka pehla order aata hai.</p></div>
+            <div class="step"><b>2</b><p><strong>Standard</strong> — logo + visiting card + 3 revisions, 5 din. Sabse zyada order yahi milta hai.</p></div>
+            <div class="step"><b>3</b><p><strong>Premium</strong> — brand kit, source file, unlimited revisions, 7 din.</p></div>
+            <p style="margin-top:12px">Har package par 5% commission sirf payout ke waqt katta hai. Client ko extra kuch nahi lagta. <span class="caret"></span></p>
+          </div>
+          <div class="acts"><span>⧉</span><span>↺</span><span>👍</span><span>👎</span></div>
+          <div class="chips"><div class="chip">Package editor kholo</div><div class="chip">Rates compare karo</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cwrap">
+      <div class="box">
+        <div class="inp">Kuch bhi pucho — Hindi, Hinglish ya English…</div>
+        <div class="boxrow">
+          <div class="tools"><span>📎 Attach</span><span>🌐 Language: Auto</span></div>
+          <div class="send"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+        </div>
+      </div>
+      <div class="hint">Growlanzo AI can make mistakes. Check important details.</div>
+    </div>
+  </main>
+</div>
+</body></html>

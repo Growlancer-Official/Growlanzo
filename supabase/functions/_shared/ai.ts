@@ -56,9 +56,25 @@ export const AI_PRIORITY_MODEL =
   Deno.env.get('AI_PRIORITY_MODEL') ||
   (AI_VIA_GATEWAY && !RAW_MODEL ? 'growlanzo-priority' : AI_MODEL);
 
+/** Vision-capable model, used only when a member attaches a screenshot. The
+ *  default is a low-cost model that accepts image parts on OpenRouter. In
+ *  gateway mode it falls back to the configured route, which must then accept
+ *  image content too. */
+export const AI_VISION_MODEL =
+  Deno.env.get('AI_VISION_MODEL') ||
+  (AI_VIA_GATEWAY && !RAW_MODEL ? AI_MODEL : 'google/gemini-2.0-flash-001');
+
+/** Text, or an OpenAI-style multimodal parts array (text + image). */
+export type AIMessageContent =
+  | string
+  | Array<
+      | { type: 'text'; text: string }
+      | { type: 'image_url'; image_url: { url: string } }
+    >;
+
 export interface AIMessage {
   role: 'system' | 'user' | 'assistant';
-  content: string;
+  content: AIMessageContent;
 }
 
 export interface AICallOptions {
@@ -68,6 +84,8 @@ export interface AICallOptions {
   /** Pro / paid lane: route to the lowest-latency provider and use the fast
    *  model. Free traffic keeps the throughput-sorted default. */
   priority?: boolean;
+  /** A screenshot is attached — use the vision model. */
+  vision?: boolean;
   model?: string;
 }
 
@@ -177,7 +195,9 @@ export async function callAI(
   }
 
   const body: Record<string, unknown> = {
-    model: options.model || (priority ? AI_PRIORITY_MODEL : AI_MODEL),
+    model:
+      options.model ||
+      (options.vision ? AI_VISION_MODEL : priority ? AI_PRIORITY_MODEL : AI_MODEL),
     messages,
     temperature: priority ? 0.5 : 0.7,
     max_tokens: options.maxTokens ?? (priority ? 800 : 1200),

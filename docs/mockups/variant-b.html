@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Option B — Editorial Warm</title>
+<style>
+  :root{--em:#047857;--ink:#12211c;--mut:#6b7a74;--line:#e8ebe6;--paper:#fffdf9;--sand:#f4f1e9;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#e3e6e0;height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;color:var(--ink)}
+  .frame{width:1120px;height:760px;background:var(--paper);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px -26px rgba(18,33,28,.45);border:1px solid #d9ded6}
+  .top{flex:none;display:flex;align-items:center;justify-content:space-between;padding:16px 30px;border-bottom:1px solid var(--line);background:rgba(255,253,249,.9)}
+  .left{display:flex;align-items:center;gap:12px}
+  .mark{width:32px;height:32px;border-radius:10px;background:var(--em);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;font-family:Georgia,serif}
+  .left b{font-size:14px;letter-spacing:-.2px;display:block}
+  .left small{font-size:10.5px;color:var(--mut);letter-spacing:.3px}
+  .seg{display:flex;background:var(--sand);border-radius:9px;padding:3px;gap:2px}
+  .seg span{font-size:11.5px;padding:5px 13px;border-radius:7px;color:#6b7a74;font-weight:600}
+  .seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+  .right{display:flex;gap:14px;align-items:center;font-size:11px;color:var(--mut)}
+  .bodyarea{flex:1;display:flex;min-height:0}
+  .scroll{flex:1;overflow:hidden;padding:34px 0 0}
+  .col{max-width:640px;margin:0 auto;padding:0 28px}
+  .u{display:flex;justify-content:flex-end;margin-bottom:26px}
+  .u div{max-width:76%;background:var(--sand);border:1px solid #e6e2d7;padding:11px 15px;border-radius:14px 14px 4px 14px;font-size:13.5px;line-height:1.55}
+  .a{margin-bottom:28px;display:flex;gap:13px}
+  .aicon{flex:none;width:26px;height:26px;border-radius:8px;background:#ecf5f0;display:grid;place-items:center;margin-top:2px}
+  .aicon svg{width:14px;height:14px;stroke:#047857}
+  .abody{font-size:13.5px;line-height:1.75;color:#1d2b26;min-width:0}
+  .abody p{margin-bottom:10px}
+  .lead{font-size:14.5px;line-height:1.7}
+  .kv{margin:14px 0;border-top:1px solid var(--line)}
+  .kv div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+  .kv div span:first-child{color:var(--mut)}
+  .kv div span:last-child{font-weight:600}
+  ol{margin:10px 0 0 17px;font-size:13.5px;line-height:1.8}
+  ol li{margin-bottom:5px;padding-left:3px}
+  ol li::marker{color:#047857;font-weight:700}
+  .caret{display:inline-block;width:6px;height:13px;background:#047857;vertical-align:-2px;margin-left:2px;animation:bl 1.05s steps(2) infinite;border-radius:1px}
+  @keyframes bl{50%{opacity:0}}
+  .acts{display:flex;gap:14px;margin-top:12px;font-size:11px;color:#9aa7a1}
+  .acts span:hover{color:#047857}
+  .drawer{width:274px;flex:none;border-left:1px solid var(--line);background:#fbf9f3;padding:20px 18px;display:flex;flex-direction:column;gap:16px}
+  .drawer h5{font-size:10px;letter-spacing:1px;color:#93a09a;font-weight:700}
+  .ctx{border:1px solid #e6e2d7;border-radius:11px;background:#fff;padding:12px}
+  .ctx p{font-size:12px;font-weight:700;margin-bottom:6px}
+  .ctx small{font-size:11px;color:var(--mut);line-height:1.6;display:block}
+  .ctx .row{display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;color:#33443d}
+  .links{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#33443d}
+  .links span{padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #e6e2d7}
+  .fab{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-size:11px;color:var(--mut);line-height:1.6}
+  .comp{flex:none;padding:0 28px 20px}
+  .cbox{max-width:640px;margin:0 auto;border:1px solid #dcd9cd;background:#fff;border-radius:14px;box-shadow:0 10px 28px -18px rgba(18,33,28,.5)}
+  .cbox:focus-within{border-color:#6ee7b7;box-shadow:0 0 0 3px rgba(4,120,87,.1)}
+  .cin{padding:13px 15px 22px;font-size:13.5px;color:#9aa7a1}
+  .crow{display:flex;justify-content:space-between;align-items:center;padding:0 10px 10px}
+  .crow .l{display:flex;gap:6px;font-size:10.5px;color:#93a09a}
+  .crow .l span{padding:4px 8px;border-radius:6px;border:1px solid #eceade}
+  .go{display:flex;align-items:center;gap:7px;background:var(--em);color:#fff;font-size:12px;font-weight:700;padding:7px 13px;border-radius:9px}
+  .foot{text-align:center;font-size:10px;color:#9aa7a1;margin-top:9px}
+</style></head>
+<body>
+<div class="frame">
+  <div class="top">
+    <div class="left"><div class="mark">G</div><div><b>Growlanzo Assistant</b><small>Your work, your language</small></div></div>
+    <div class="seg"><span class="on">Assistant</span><span>Support</span></div>
+    <div class="right"><span>Pro · unlimited</span><span>⋯</span></div>
+  </div>
+  <div class="bodyarea">
+    <div class="scroll">
+      <div class="col">
+        <div class="u"><div>Mera pehla package kaise price karu? Logo design karta hu, 3 saal experience hai.</div></div>
+        <div class="a">
+          <div class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.1 5.4L20 10.5l-5.9 2.1L12 18l-2.1-5.4L4 10.5l5.9-2.1z"/></svg></div>
+          <div class="abody">
+            <p class="lead">Aapke experience ke hisaab se teen packages aise rakhein — har package ka kaam aur time alag ho, price bhi.</p>
+            <div class="kv">
+              <div><span>Basic · 1 logo, 2 revisions</span><span>₹1,800</span></div>
+              <div><span>Standard · logo + card</span><span>₹5,500</span></div>
+              <div><span>Premium · brand kit</span><span>₹12,000</span></div>
+            </div>
+            <p>Isko aise set karein:</p>
+            <ol>
+              <li>Basic par pehla order lo — price kam, kaam chhota.</li>
+              <li>Standard ko default rakho; 60% client yahi choose karta hai.</li>
+              <li>Premium me source file aur 7 din support do.</li>
+            </ol>
+            <p style="margin-top:10px">Commission sirf 5% hai aur payout ke waqt katta hai. <span class="caret"></span></p>
+          </div>
+        </div>
+        <div class="a" style="margin-bottom:6px">
+          <div class="acts" style="margin:0 0 0 39px"><span>⧉ Copy</span><span>↺ Regenerate</span><span>👍</span><span>👎</span><span style="color:#047857">Save to notes</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="drawer">
+      <div>
+        <h5>CONTEXT IN USE</h5>
+        <div class="ctx">
+          <p>Your profile</p>
+          <small>Logo designer · 3 yrs · Mumbai</small>
+          <div class="row" style="margin-top:8px"><span>Packages</span><span>3 active</span></div>
+          <div class="row"><span>Avg. order</span><span>₹4,200</span></div>
+        </div>
+      </div>
+      <div>
+        <h5>NEXT STEPS</h5>
+        <div class="links"><span>→ Edit my packages</span><span>→ See similar profiles</span><span>→ Write a proposal</span></div>
+      </div>
+      <div class="fab">Assistant reads your profile and contracts only. It never changes your money.</div>
+    </aside>
+  </div>
+  <div class="comp">
+    <div class="cbox">
+      <div class="cin">Reply in Hindi, English, Tamil, Bengali — koi bhi language…</div>
+      <div class="crow">
+        <div class="l"><span>📎 File</span><span>🌐 Auto language</span><span>✦ Deep think</span></div>
+        <div class="go">Send <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+      </div>
+    </div>
+    <div class="foot">Growlanzo AI may make mistakes. Important money and contract details are always shown in your dashboard.</div>
+  </div>
+</div>
+</body></html>

@@ -4,18 +4,18 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **839 files** across 12 groups.
+Total tracked structure: **841 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
 | Pages | 102 |
 | Layouts | 4 |
-| Components | 61 |
+| Components | 62 |
 | Context & hooks | 10 |
 | Client libraries & services | 80 |
 | Edge functions | 38 |
 | Edge shared modules | 15 |
-| Database migrations | 368 |
+| Database migrations | 369 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 99 |
 | Operational scripts | 52 |
@@ -137,7 +137,7 @@ The four shells: public, freelancer dashboard, client dashboard, admin console.
 - `src/layouts/DashboardLayout.tsx`
 - `src/layouts/MainLayout.tsx`
 
-## Components (61)
+## Components (62)
 
 Shared UI. Feature-specific components live next to their page instead.
 
@@ -195,6 +195,7 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/SignupModal.tsx`
 - `src/components/SiteFooter.tsx`
 - `src/components/SubscriptionPayPalPayment.tsx`
+- `src/components/SupportFacts.tsx`
 - `src/components/SupportHelpCard.tsx`
 - `src/components/SupportReviewPanel.tsx`
 - `src/components/SupportSlaCommitment.tsx`
@@ -366,7 +367,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (368)
+## Database migrations (369)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -738,6 +739,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271222000000_support_email_poll.sql`
 - `supabase/migrations/20271223000000_in_app_support_reviews.sql`
 - `supabase/migrations/20271224000000_retire_zoho_mail_support.sql`
+- `supabase/migrations/20271225000000_remove_israel_country.sql`
 
 ## Archived migrations (not applied) (6)
 
