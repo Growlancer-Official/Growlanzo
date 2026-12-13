@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **842 files** across 12 groups.
+Total tracked structure: **844 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -13,9 +13,9 @@ Total tracked structure: **842 files** across 12 groups.
 | Components | 62 |
 | Context & hooks | 10 |
 | Client libraries & services | 79 |
-| Edge functions | 38 |
+| Edge functions | 39 |
 | Edge shared modules | 15 |
-| Database migrations | 371 |
+| Database migrations | 372 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 99 |
 | Operational scripts | 52 |
@@ -303,7 +303,7 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/withdrawal.ts`
 - `src/lib/workflowService.ts`
 
-## Edge functions (38)
+## Edge functions (39)
 
 One directory per deployed function; `_shared` is imported, never deployed on its own.
 
@@ -321,6 +321,7 @@ One directory per deployed function; `_shared` is imported, never deployed on it
 - `supabase/functions/delete-account/index.ts`
 - `supabase/functions/email-admin/index.ts`
 - `supabase/functions/email-notifications/index.ts`
+- `supabase/functions/email-outbox/index.ts`
 - `supabase/functions/exa-search/index.ts`
 - `supabase/functions/file-upload/index.ts`
 - `supabase/functions/internship-applications/index.ts`
@@ -366,7 +367,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/site.ts`
 - `supabase/functions/_shared/urlGuard.ts`
 
-## Database migrations (371)
+## Database migrations (372)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -741,6 +742,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271225000000_remove_israel_country.sql`
 - `supabase/migrations/20271226000000_course_quizzes.sql`
 - `supabase/migrations/20271226000100_course_quizzes_seed.sql`
+- `supabase/migrations/20271227000000_lifecycle_email_outbox.sql`
 
 ## Archived migrations (not applied) (6)
 

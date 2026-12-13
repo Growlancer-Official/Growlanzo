@@ -891,6 +891,39 @@ export const EMAIL_EVENTS = {
     footnote: () => 'If you believe this is an error, reply to this email and we will review it.',
     tone: 'danger',
   } as EmailEventDefinition,
+
+  dispute_opened: {
+    sender: 'info',
+    id: 'dispute-opened',
+    label: 'Dispute opened',
+    essential: true,
+    subject: (d) => `A dispute was opened on your contract`,
+    heading: 'Dispute opened',
+    intro: (d) => `Hi ${firstName(d)}, a dispute has been opened on a contract you are part of.`,
+    rows: (d) => [
+      ['Dispute', val(d, 'dispute_id', '—').slice(0, 8)],
+      ['Reason', val(d, 'reason', 'Not specified')],
+      ['Role', val(d, 'role', 'party')],
+    ],
+    cta: () => ({ label: 'View Contract', path: '/dashboard/contracts' }),
+    tone: 'danger',
+  } as EmailEventDefinition,
+
+  dispute_resolved: {
+    sender: 'info',
+    id: 'dispute-resolved',
+    label: 'Dispute resolved',
+    essential: true,
+    subject: () => 'Your dispute has been resolved',
+    heading: 'Dispute resolved',
+    intro: (d) => `Hi ${firstName(d)}, the dispute on your contract has been resolved.`,
+    rows: (d) => [
+      ['Outcome', val(d, 'resolution', val(d, 'outcome', 'Resolved'))],
+      ['Dispute', val(d, 'dispute_id', '—').slice(0, 8)],
+    ],
+    cta: () => ({ label: 'View Contract', path: '/dashboard/contracts' }),
+    tone: 'success',
+  } as EmailEventDefinition,
 } as const;
 
 /** Role helper kept small so the welcome copy stays readable. */

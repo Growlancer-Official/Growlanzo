@@ -1719,3 +1719,17 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   study capped at 900s, 100% pass wrote `quiz_score=100`, and an immediate
   retry hit the 10 minute cooldown. typecheck 0, 99 files / 1110 tests pass,
   lint 0, build 0. Screenshots in `docs/audit/img/course-*.png`.
+- **Lifecycle email automation (2026-12-13):** new `email_outbox` table plus
+  `email-outbox` edge function and `process_email_outbox` cron (every minute).
+  Database triggers queue durable rows on proposal received/accepted/rejected,
+  review, dispute open/resolved, milestone released and project completed, so
+  both sides hear about it even if the browser closes. The worker resolves
+  recipients server-side, renders the shared editorial template, checks
+  email_logs for a duplicate from the app, and mirrors an in-app notification.
+  `dispute_opened` / `dispute_resolved` added to the template catalogue. Live
+  test created two throwaway accounts and drove proposal → accept → milestone
+  release → review → dispute → completion through the database only:
+  5 events sent (proposal_received, proposal_accepted, milestone_released,
+  review_received, project_completed); dispute_opened and dispute_resolved sent
+  to both parties after the fix. Outbox rows and auth users cleaned up after.
+  typecheck 0, build 0, SQL lexer pass.
