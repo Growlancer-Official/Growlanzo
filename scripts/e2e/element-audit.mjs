@@ -628,9 +628,16 @@ async function auditOne(browser, route, device, storageState) {
   // painting). Those loads can wait longer; a dead session can not, and is
   // never given extra attempts — it only ever gets the single re-read, so this
   // loop cannot turn an expired storage state into a pass.
+  //
+  // 2026-12-14: the freelancer tablet pass hit this on 3 heavy pages
+  // (/dashboard/invites, /proposals, /contracts) while all 3 returned HTTP 200,
+  // logged no error and GoTrue was alive — the drawer chrome was still painting
+  // after ~7.5 s under CI load. 10 × 1.5 s gives a real page time to finish and
+  // still leaves a dead session flagged: it never gains a control, and a dead
+  // session (authEvents rejected) still gets only ONE re-read.
   const sessionProvenAlive = authEvents.some((e) => e.status >= 200 && e.status < 300);
   if (storageState && audit?.authChrome && audit.authChrome.logoutControl === false) {
-    const attempts = sessionProvenAlive ? 4 : 1;
+    const attempts = sessionProvenAlive ? 10 : 1;
     for (let attempt = 0; attempt < attempts; attempt += 1) {
       try {
         await page.waitForTimeout(1500);
