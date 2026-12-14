@@ -9,6 +9,7 @@ import { formatCurrency, currencySymbol } from '../../lib/currency';
 import { Pagination } from '../../components/Pagination';
 import { PageSkeleton } from '../../components/PageSkeleton';
 import AIGenerateModal from '../../components/AIGenerateModal';
+import { useAIWriterUsage } from '../../hooks/useAIWriterUsage';
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { notifyProposalSubmitted } from '../../lib/workflowService';
@@ -43,6 +44,8 @@ interface ProposalModalProps {
 }
 
 function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isSubmitting }: ProposalModalProps) {
+  // Live AI-writing meter for this freelancer (Basic 5/day, Pro 100/day).
+  const { usage: writerUsage, setUsage: setWriterUsage } = useAIWriterUsage();
   const [message, setMessage] = useState('');
   const [estimatedDuration, setEstimatedDuration] = useState('');
   const [proposedRate, setProposedRate] = useState(freelancerRate?.toString() || '');
@@ -221,9 +224,17 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
                   budget: project.budget_max || project.budget_min || undefined,
                   freelancer_skills: [],
                 }}
+                initialUsage={writerUsage}
+                onUsageChange={setWriterUsage}
                 onApply={(text) => setMessage(text)}
               />
-              <span className="text-xs text-slate-400">Free: 5/day · Pro: unlimited</span>
+              <span className="text-xs text-slate-400">
+                {writerUsage
+                  ? writerUsage.isPro
+                    ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes today`
+                    : `${writerUsage.used}/${writerUsage.limit} free AI writes today`
+                  : 'Free: 5/day · Pro: 100/day'}
+              </span>
             </div>
           </div>
 

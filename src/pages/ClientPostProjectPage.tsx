@@ -11,6 +11,7 @@ import { useCategories } from '../hooks/useCategories';
 import { CategoryPicker } from '../components/CategoryPicker';
 import { IndustrySelect } from '../components/IndustrySelect';
 import AIGenerateModal from '../components/AIGenerateModal';
+import { useAIWriterUsage } from '../hooks/useAIWriterUsage';
 import { CUSTOM_PROJECT_REWARD_COST, createCustomProjectWithReward, newCoinRequestKey } from '../lib/growCoins';
 
 export function ClientPostProjectPage() {
@@ -21,6 +22,8 @@ export function ClientPostProjectPage() {
   const isCustomReward = searchParams.get('custom') === '1' && !editProjectId;
   const { categories } = useCategories();
   const toast = useToast();
+  // Live AI-writing meter for this client account (5/day free, 100/day Pro).
+  const { usage: writerUsage, setUsage: setWriterUsage } = useAIWriterUsage();
   const [loading, setLoading] = useState(false);
   const [fetchingEditData, setFetchingEditData] = useState(!!editProjectId);
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>([]);
@@ -306,6 +309,8 @@ export function ClientPostProjectPage() {
                     skills: formData.skills_required,
                     deadline: formData.deadline || undefined,
                   }}
+                  initialUsage={writerUsage}
+                  onUsageChange={setWriterUsage}
                   onApply={(text) => setFormData({ ...formData, title: text })}
                 />
               </div>
@@ -337,9 +342,17 @@ export function ClientPostProjectPage() {
                     deadline: formData.deadline || undefined,
                     experience_level: formData.experience_level,
                   }}
+                  initialUsage={writerUsage}
+                  onUsageChange={setWriterUsage}
                   onApply={(text) => setFormData({ ...formData, description: text })}
                 />
-                <span className="text-xs text-slate-400">AI writing: 5 a day on Basic · 100 a day on Pro</span>
+                <span className="text-xs text-slate-400">
+                  {writerUsage
+                    ? writerUsage.isPro
+                      ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes today`
+                      : `${writerUsage.used}/${writerUsage.limit} free AI writes today`
+                    : 'AI writing: 5 a day on Basic · 100 a day on Pro'}
+                </span>
               </div>
             </div>
 

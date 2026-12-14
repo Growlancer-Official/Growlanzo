@@ -4,14 +4,14 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **845 files** across 12 groups.
+Total tracked structure: **846 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
 | Pages | 102 |
 | Layouts | 4 |
 | Components | 62 |
-| Context & hooks | 10 |
+| Context & hooks | 11 |
 | Client libraries & services | 79 |
 | Edge functions | 39 |
 | Edge shared modules | 15 |
@@ -204,7 +204,7 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/Toast.tsx`
 - `src/components/VerifyNowHeaderButton.tsx`
 
-## Context & hooks (10)
+## Context & hooks (11)
 
 Cross-page state (auth, theme, currency) and reusable data hooks.
 
@@ -212,6 +212,7 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/context/CurrencyContext.tsx`
 - `src/context/ThemeContext.tsx`
 - `src/hooks/useAboutPageMetrics.ts`
+- `src/hooks/useAIWriterUsage.ts`
 - `src/hooks/useCategories.ts`
 - `src/hooks/useCountries.ts`
 - `src/hooks/useGrowCoinBalance.ts`

@@ -157,9 +157,15 @@ export function CreateServicePage() {
             .maybeSingle(),
         ]);
         if (cancelled) return;
-        const usageData = usageRes.data as { isPro?: boolean; used?: number; limit?: number } | null;
+        // get_ai_writer_usage() returns snake_case (`is_pro`). Reading only the
+        // camelCase spelling made a Pro account render as free (5/day, red bar).
+        const usageData = usageRes.data as { isPro?: boolean; is_pro?: boolean; used?: number; limit?: number } | null;
         if (!usageRes.error && usageData) {
-          setWriterUsage({ isPro: !!usageData.isPro, used: usageData.used ?? 0, limit: usageData.limit ?? 5 });
+          setWriterUsage({
+            isPro: usageData.is_pro === true || usageData.isPro === true,
+            used: usageData.used ?? 0,
+            limit: usageData.limit ?? 5,
+          });
         }
         const profileData = profileRes.data as { skills?: unknown } | null;
         if (!profileRes.error && profileData && Array.isArray(profileData.skills)) {
@@ -462,7 +468,7 @@ export function CreateServicePage() {
                 to="/dashboard/pro"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 transition-colors"
               >
-                <Zap className="w-3.5 h-3.5" /> Upgrade to Pro for unlimited
+                <Zap className="w-3.5 h-3.5" /> Upgrade to Pro for 100 a day
               </Link>
             </div>
           )}

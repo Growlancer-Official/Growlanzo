@@ -1776,4 +1776,14 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   free/paid row descriptions and features (removed the stale "client AI free
   for life") and fails the deploy if a paid feature equals a free feature.
   typecheck 0, 1111 tests pass, build 0, docs map refreshed.
+- **Live usage values for both roles (2026-12-14):** the Pro page now shows the
+  real server counters — AI messages this month from ai_support_entitlement(),
+  AI writes today from get_ai_writer_usage(), and the plan state (Free / Trial
+  with days left / Pro with renewal date) — refreshed by realtime usage_logs +
+  subscriptions and on tab focus. New `useAIWriterUsage` hook added the same
+  live writing meter to client project post, team project post and the
+  freelancer proposal modal (previously only Create Service showed it). Also
+  fixed CreateServicePage reading `isPro` instead of the RPC's `is_pro`, which
+  showed a Pro account as free, and replaced a false "Pro: unlimited" writing
+  line with "100/day". typecheck 0, 1111 tests pass, build 0, docs map refreshed.
 

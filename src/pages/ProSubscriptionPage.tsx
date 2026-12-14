@@ -16,6 +16,8 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { supabase, uniqueChannelName } from '../lib/supabase';
+import { useAIWriterUsage } from '../hooks/useAIWriterUsage';
 import { safeFormatDate } from '../utils/date';
 import { formatCurrency } from '../lib/currency';
 import { SubscriptionPayPalPayment } from '../components/SubscriptionPayPalPayment';
@@ -199,6 +201,10 @@ export function ProSubscriptionPage() {
   // One free trial per user — fresh freelancers see ONLY "Start Free Trial";
   // after the trial is used, the same CTA becomes "Upgrade" (wallet/Razorpay).
   const [trialUsed, setTrialUsed] = useState(false);
+  // Live values, not labels: the server's own counters for this account, so a
+  // client and a freelancer see the same truth about what is left on Free.
+  const { usage: writerUsage } = useAIWriterUsage();
+  const [aiUsage, setAiUsage] = useState<{ used: number; limit: number; unlimited: boolean } | null>(null);
   const toast = useToast();
 
   useEffect(() => {
@@ -234,7 +240,57 @@ export function ProSubscriptionPage() {
     return unsubscribe;
   }, [user, isClientRole]);
 
+  // Live AI-assistant allowance. ai_support_entitlement() reads the same rows
+  // consume_ai_message() writes, so the panel can never disagree with what a
+  // send will be allowed. Realtime + focus keep it current while the page is open.
+  useEffect(() => {
+    if (!user?.id) {
+      setAiUsage(null);
+      return;
+    }
+    let cancelled = false;
+    const load = async () => {
+      const { data, error } = await supabase.rpc('ai_support_entitlement' as any);
+      if (cancelled || error) return;
+      const row = (data || {}) as Record<string, unknown>;
+      setAiUsage({
+        used: Number(row.used) || 0,
+        limit: Number(row.limit) || 10,
+        unlimited: row.unlimited === true,
+      });
+    };
+    void load();
+    const sync = () => {
+      if (document.visibilityState === 'visible') void load();
+    };
+    window.addEventListener('focus', sync);
+    document.addEventListener('visibilitychange', sync);
+    const channel = supabase
+      .channel(uniqueChannelName('plan-live-usage', user.id))
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'usage_logs', filter: `user_id=eq.${user.id}` },
+        () => void load()
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'subscriptions', filter: `user_id=eq.${user.id}` },
+        () => void load()
+      )
+      .subscribe();
+    return () => {
+      cancelled = true;
+      window.removeEventListener('focus', sync);
+      document.removeEventListener('visibilitychange', sync);
+      void supabase.removeChannel(channel);
+    };
+  }, [user?.id]);
+
   const isPro = isProSubscription(subscription);
+  const trialDaysLeft =
+    subscription?.status === 'trial' && subscription.trial_end_date
+      ? Math.max(0, Math.ceil((new Date(subscription.trial_end_date).getTime() - Date.now()) / 86_400_000))
+      : null;
 
   const handleUpgrade = (planId: string, startTrial = false) => {
     setSelectedPlanId(planId);
@@ -499,6 +555,82 @@ export function ProSubscriptionPage() {
           One trial per account for freelancers and clients. It ends by itself, nothing is charged, and you can
           cancel anytime.
         </span>
+      </div>
+
+      {/* Live usage — the real server counters for THIS account (client or
+          freelancer). Real numbers are what make the upgrade decision honest. */}
+      <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-sm font-bold text-slate-900">Your live usage</h2>
+          <span className="text-[10.5px] text-slate-400">Updates automatically — no refresh needed</span>
+        </div>
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {/* AI messages this month */}
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">AI messages this month</p>
+            <p className="mt-1 text-lg font-extrabold text-slate-900">
+              {aiUsage ? (aiUsage.unlimited ? 'Unlimited' : `${aiUsage.used}/${aiUsage.limit}`) : '—'}
+            </p>
+            {aiUsage && !aiUsage.unlimited && (
+              <>
+                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                  <div
+                    className={`h-full rounded-full ${aiUsage.used >= aiUsage.limit ? 'bg-red-500' : 'bg-emerald-500'}`}
+                    style={{ width: `${Math.min(100, Math.round((aiUsage.used / aiUsage.limit) * 100))}%` }}
+                  />
+                </div>
+                <p className="mt-1 text-[10.5px] text-slate-500">
+                  {Math.max(0, aiUsage.limit - aiUsage.used)} left · resets monthly
+                </p>
+              </>
+            )}
+            {aiUsage?.unlimited && <p className="mt-1 text-[10.5px] text-emerald-600 font-semibold">Pro plan</p>}
+          </div>
+
+          {/* AI writes today */}
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">AI writes today</p>
+            <p className="mt-1 text-lg font-extrabold text-slate-900">
+              {writerUsage ? `${writerUsage.used}/${writerUsage.limit}` : '—'}
+            </p>
+            {writerUsage && (
+              <>
+                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                  <div
+                    className={`h-full rounded-full ${writerUsage.used >= writerUsage.limit ? 'bg-red-500' : 'bg-emerald-500'}`}
+                    style={{ width: `${Math.min(100, Math.round((writerUsage.used / writerUsage.limit) * 100))}%` }}
+                  />
+                </div>
+                <p className="mt-1 text-[10.5px] text-slate-500">
+                  {writerUsage.isPro ? 'Pro plan' : 'Basic plan'} · resets daily
+                </p>
+              </>
+            )}
+          </div>
+
+          {/* Plan state */}
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Your plan</p>
+            <p className="mt-1 text-lg font-extrabold text-slate-900">
+              {isPro ? (trialDaysLeft !== null ? `Trial · ${trialDaysLeft} day${trialDaysLeft === 1 ? '' : 's'} left` : 'Pro active') : 'Free plan'}
+            </p>
+            <p className="mt-1 text-[10.5px] text-slate-500">
+              {isPro
+                ? trialDaysLeft !== null
+                  ? 'Ends by itself · nothing is charged'
+                  : subscription?.subscription_end_date
+                    ? `Renews ${safeFormatDate(subscription.subscription_end_date) || '—'}`
+                    : 'Active'
+                : 'No card · no charge'}
+            </p>
+          </div>
+        </div>
+        {!isPro && (
+          <p className="mt-3 text-[11px] text-slate-500">
+            These are the real server values. Free stops at {aiUsage?.limit ?? 10} AI messages a month and 5 AI
+            writes a day. Pro removes the message cap and raises writing to 100 a day.
+          </p>
+        )}
       </div>
 
       {/* Plan + Benefits: 2-col dashboard layout */}

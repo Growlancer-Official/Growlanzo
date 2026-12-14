@@ -6,6 +6,7 @@ import { teamProjectsService, type TeamRoleSuggestion } from '../lib/teamProject
 import { ArrowRight, Loader2, Plus, Sparkles, Trash2, Users, CheckCircle2, AlertCircle } from 'lucide-react';
 import { InfoTip } from '../components/InfoTip';
 import AIGenerateModal from '../components/AIGenerateModal';
+import { useAIWriterUsage } from '../hooks/useAIWriterUsage';
 import { useToast } from '../components/Toast';
 
 interface RoleDraft {
@@ -40,6 +41,8 @@ export function ClientPostTeamProjectPage() {
   const [originalRoleIds, setOriginalRoleIds] = useState<string[]>([]);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  // Live AI-writing meter for the signed-in client (Basic 5/day, Pro 100/day).
+  const { usage: writerUsage, setUsage: setWriterUsage } = useAIWriterUsage();
   const [totalBudgetEstimate, setTotalBudgetEstimate] = useState('');
   const [roles, setRoles] = useState<RoleDraft[]>([
     { key: nextRoleKey(), role_title: '', required_skills: '', budget_min: '', budget_max: '', matching: false, matched: false, matchError: null, suggestions: [] },
@@ -342,6 +345,8 @@ export function ClientPostTeamProjectPage() {
                       .flatMap((r) => r.required_skills.split(',').map((s) => s.trim()))
                       .filter(Boolean),
                   }}
+                  initialUsage={writerUsage}
+                  onUsageChange={setWriterUsage}
                   onApply={(text) => setTitle(text)}
                 />
               </div>
@@ -373,9 +378,17 @@ export function ClientPostTeamProjectPage() {
                       .flatMap((r) => r.required_skills.split(',').map((s) => s.trim()))
                       .filter(Boolean),
                   }}
+                  initialUsage={writerUsage}
+                  onUsageChange={setWriterUsage}
                   onApply={(text) => setDescription(text)}
                 />
-                <span className="text-xs text-slate-400">AI writing: 5 a day on Basic · 100 a day on Pro</span>
+                <span className="text-xs text-slate-400">
+                  {writerUsage
+                    ? writerUsage.isPro
+                      ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes today`
+                      : `${writerUsage.used}/${writerUsage.limit} free AI writes today`
+                    : 'AI writing: 5 a day on Basic · 100 a day on Pro'}
+                </span>
               </div>
             </div>
             <div>
