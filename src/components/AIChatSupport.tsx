@@ -196,7 +196,8 @@ export function AIChatSupport({
     }
   }, [messages, user, CHAT_STORAGE_KEY]);
 
-  // Fetch AI usage stats for freelancers (free tier limit display). Exposed as
+  // Fetch AI usage stats for BOTH roles (free tier limit display). Basic means
+  // the same for a client and a freelancer: 10 AI messages a month. Exposed as
   // a callback so the meter also refreshes AFTER each message — the server
   // logs usage server-side, and the old mount-only fetch meant the bar never
   // moved while chatting ("rate limit not working in real time").
@@ -204,7 +205,7 @@ export function AIChatSupport({
     // The database is the source of truth (ai_support_entitlement reads the
     // same rows consume_ai_message writes), so the meter can never drift from
     // what the edge function will actually allow.
-    if (!user || context === 'client') return;
+    if (!user) return;
     try {
       const { data, error } = await supabase.rpc('ai_support_entitlement' as any);
       if (error) throw error;
@@ -231,7 +232,7 @@ export function AIChatSupport({
   // becomes active so the meter — and the client-side block below — always
   // reflect the same allowance the server will enforce.
   useEffect(() => {
-    if (!user || context === 'client') return;
+    if (!user) return;
     const sync = () => {
       if (document.visibilityState === 'visible') void refreshAiUsage();
     };
@@ -247,7 +248,7 @@ export function AIChatSupport({
   // rewrites the subscription. Subscribing here is what makes the meter move
   // the moment either happens.
   useEffect(() => {
-    if (!user?.id || context === 'client') return;
+    if (!user?.id) return;
     const channel = supabase
       .channel(`ai-usage-${context}-${user.id}-${Date.now()}-${Math.random().toString(36).slice(2)}`)
       .on(
@@ -607,13 +608,10 @@ export function AIChatSupport({
   const handleSend = () => {
     // Client-side stop so the user doesn't type a full message the server will
     // refuse. The server remains the enforcement point.
-    if (
-      chatMode === 'assistant' &&
-      context === 'freelancer' &&
-      !userIsPro &&
-      aiUsage &&
-      aiUsage.used >= aiUsage.limit
-    ) {
+    // Applies to every free account (client or freelancer) in both chats:
+    // the server consumes the same monthly allowance for assistant AND
+    // support messages, so the stop must match what the server will allow.
+    if (!userIsPro && aiUsage && aiUsage.used >= aiUsage.limit) {
       toast.error(
         'Free AI limit reached',
         'You have used all free AI messages this month. Premium (₹199/month) gives you unlimited AI messages with priority replies.'
@@ -780,7 +778,7 @@ export function AIChatSupport({
             <Sparkles className="h-3 w-3 text-emerald-500" />
             {contextChip}
           </span>
-          {chatMode === 'assistant' && context === 'freelancer' && aiUsage && !userIsPro && (
+          {aiUsage && !userIsPro && (
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1 w-16 overflow-hidden rounded-full bg-slate-100">
                 <span
@@ -832,7 +830,10 @@ export function AIChatSupport({
             const isAssistant = message.role === 'assistant';
             const showTools = isAssistant && !message.isStreaming && Boolean(message.content);
             return (
-              <div key={message.id} className="flex items-start gap-2.5">
+              <div
+                key={message.id}
+                className={`flex items-start gap-2.5 ${isAssistant ? '' : 'flex-row-reverse'}`}
+              >
                 {selectionMode && (
                   <button
                     onClick={() => handleToggleMessageSelection(message.id)}
@@ -858,8 +859,10 @@ export function AIChatSupport({
                   {isAssistant ? <Bot className="h-3.5 w-3.5" /> : initials || <User className="h-3.5 w-3.5" />}
                 </span>
 
-                <div className="min-w-0 flex-1">
-                  <div className="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] text-slate-400">
+                <div className={`min-w-0 flex-1 ${isAssistant ? '' : 'flex flex-col items-end'}`}>
+                  <div
+                    className={`mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] text-slate-400 ${isAssistant ? '' : 'justify-end'}`}
+                  >
                     <span className="text-[11.5px] font-bold text-slate-900">
                       {isAssistant ? 'Growlanzo AI' : 'You'}
                     </span>
@@ -896,7 +899,7 @@ export function AIChatSupport({
                           className="mb-1.5 max-h-48 w-auto max-w-[240px] rounded-lg border border-slate-200 object-contain"
                         />
                       )}
-                      <p className="whitespace-pre-wrap break-words text-[13px] leading-relaxed text-slate-800">
+                      <p className="max-w-[85%] whitespace-pre-wrap break-words text-right text-[13px] leading-relaxed text-slate-800">
                         {message.content}
                       </p>
                     </>

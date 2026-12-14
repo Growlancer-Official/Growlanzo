@@ -1752,4 +1752,14 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   auth.getUser() every 8s and listening to onAuthStateChange. OAuth users who
   are already verified pass automatically. typecheck 0, build 0.
 - **Safe fallback for onboarding email verification (2026-12-13):** after 60s unverified, a "complete now, verify later in Settings" link appears; completes onboarding with a warning toast. Prevents permanent lockout when the verification email never arrives. typecheck 0, build 0.
-- **Invoice PDF email collapse fix (2026-12-13):** `wrap()` only split on spaces, so a long email (single token wider than the column) overflowed into the neighbouring parties column. `breakWord()` now splits at a natural separator (@/.-_) when possible, else char-by-char, recursing for any remainder. Deployed invoice function; regenerated client-invoice.pdf and freelancer-invoice.pdf verified (email now wraps within column). commit 057578b pushed.
+- **Invoice PDF email collapse fix (2026-12-13):** `wrap()` only split on spaces, so a long email (single token wider than the column) overflowed into the neighbouring parties column. `breakWord()` now splits at a natural separator (@/.-_) when possible, else char-by-char, recursing for any remainder.   Deployed invoice function; regenerated client-invoice.pdf and freelancer-invoice.pdf verified (email now wraps within column). commit 057578b pushed.
+- **AI meter for both roles + chat alignment (2026-12-14):** AIChatSupport hid the
+  usage meter for clients (`context === 'client'` early return) and only showed
+  it in assistant mode, even though consume_ai_message() counts every free
+  account identically and the edge function consumes on support messages too.
+  The meter and the client-side stop now cover client and freelancer accounts
+  in both chats. User messages are right-aligned, Growlanzo AI replies stay
+  left. Verified both founder accounts: they are GitHub / LinkedIn OAuth
+  accounts, so email_confirmed_at is set by the provider — onboarding shows
+  "verified" correctly, not a false positive. typecheck 0, 99 files pass, build 0.
+
