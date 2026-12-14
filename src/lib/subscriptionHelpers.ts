@@ -168,7 +168,7 @@ const subscriptionService = {
    * (pay_subscription_with_wallet / razorpay verify / webhook capture).
    */
   async subscribeToPlan(
-    userId: string,
+    _userId: string,
     planId: string
   ): Promise<{ success: boolean; subscription?: SubscriptionWithPlan; error?: string }> {
     try {
