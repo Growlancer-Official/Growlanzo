@@ -145,8 +145,7 @@ function ReviewForm({
         rows={4}
         maxLength={MAX_COMMENT}
         placeholder="What actually changed for you? Be specific and honest."
-        className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-      />
+        className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="What actually changed for you? Be specific and honest." />
       <p className="mt-1 text-right text-xs text-slate-400">{comment.length}/{MAX_COMMENT}</p>
 
       <div className="mt-3 flex gap-3">

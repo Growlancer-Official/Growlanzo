@@ -361,8 +361,7 @@ export function AdminDashboardLayout() {
                 onChange={e => handleSearch(e.target.value)}
                 onFocus={() => { if (searchResults.length > 0) setShowSearchResults(true); }}
                 placeholder="Search sections... (Ctrl+K)"
-                className="w-full pl-11 pr-4 py-2.5 bg-slate-800/50 rounded-xl border border-white/5 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm text-slate-300"
-              />
+                className="w-full pl-11 pr-4 py-2.5 bg-slate-800/50 rounded-xl border border-white/5 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm text-slate-300" aria-label="Search sections... (Ctrl+K)" />
               {/* Search Results Dropdown */}
               {showSearchResults && searchResults.length > 0 && (
                 <div className="absolute left-0 right-0 top-full mt-2 bg-slate-800 rounded-xl border border-white/10 shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2">
@@ -417,7 +416,7 @@ export function AdminDashboardLayout() {
             {/* Logout button - visible on hover */}
             <button
               onClick={() => void adminLogout()}
-              className="p-2 hover:bg-red-500/10 rounded-lg text-slate-400 hover:text-red-400 transition-colors"
+              className="p-2 hover:bg-red-500/10 rounded-lg text-slate-400 hover:text-red-400 transition-colors min-h-11 min-w-11"
               title="Logout from Admin"
             >
               <LogOut className="w-4 h-4" />

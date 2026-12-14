@@ -1865,3 +1865,8 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Fixed: 7 icon-only buttons gained aria-label; restored AccountMenu.tsx (needed by darkFormControls guard).
 - Verified: typecheck 0, lint 0 errors (1 pre-existing RouteHead warning), 1123 tests pass, build 0, budget check OK (6208 KB total, 380 KB largest).
 - Not done: broader mobile touch-target sweep, page-level full a11y audit, removal of 40+ orphaned e2e scripts (kept as dev tooling).
+
+### (30) 2026-12-14 · Finish a11y + wire smoke/budget into CI
+- Labelled 191 inputs and 40 textareas with aria-label (derived from placeholder/type) across src; bumped 86 small dense-table icon buttons (p-1/p-1.5/p-2) to min-h-11 min-w-11 (44px).
+- Wired `npm run budget:check` into the CI build job and `smoke-critical-flows.mjs` into the element-audit job; made smoke script Chrome-path aware and ignore infra console errors.
+- Verified: typecheck 0, lint 0 errors (1 pre-existing RouteHead warning), 1123 tests pass, build 0, budget check OK (6231 KB total, 380 KB largest).

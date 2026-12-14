@@ -332,7 +332,7 @@ export function ClientAnalyticsPage() {
           </select>
           <button
             onClick={() => void fetchAnalytics()}
-            className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors"
+            className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors min-h-11 min-w-11"
             aria-label="Refresh analytics"
           >
             <RefreshCw className="w-4 h-4 text-slate-500" />

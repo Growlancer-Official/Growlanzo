@@ -290,8 +290,7 @@ export function FreelancersSearchPage() {
                   value={minRate}
                   onChange={(e) => setMinRate(e.target.value)}
                   placeholder="0"
-                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                />
+                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="0" />
               </div>
 
               {/* Max Rate */}
@@ -302,8 +301,7 @@ export function FreelancersSearchPage() {
                   value={maxRate}
                   onChange={(e) => setMaxRate(e.target.value)}
                   placeholder="500"
-                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                />
+                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="500" />
               </div>
 
               {/* Min Rating */}
@@ -329,8 +327,7 @@ export function FreelancersSearchPage() {
                     type="checkbox"
                     checked={availabilityOnly}
                     onChange={(e) => setAvailabilityOnly(e.target.checked)}
-                    className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-                  />
+                    className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" aria-label="Checkbox" />
                   <span className="text-sm font-medium text-slate-700">Available Now</span>
                 </label>
               </div>

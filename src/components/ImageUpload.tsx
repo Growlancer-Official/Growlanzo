@@ -258,7 +258,7 @@ export function ImageUpload({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="p-2 bg-white rounded-lg hover:bg-slate-100 transition-colors shadow-lg"
+                  className="p-2 bg-white rounded-lg hover:bg-slate-100 transition-colors shadow-lg min-h-11 min-w-11"
                   title="Replace image"
                 >
                   <Upload className="w-4 h-4 text-slate-700" />
@@ -267,7 +267,7 @@ export function ImageUpload({
                   type="button"
                   onClick={handleRemove}
                   aria-label="Remove image"
-                  className="p-2 bg-white rounded-lg hover:bg-red-50 transition-colors shadow-lg"
+                  className="p-2 bg-white rounded-lg hover:bg-red-50 transition-colors shadow-lg min-h-11 min-w-11"
                   title="Remove image"
                 >
                   <X className="w-4 h-4 text-red-500" />
@@ -361,8 +361,7 @@ export function ImageUpload({
                   onChange={(e) => { setUrlValue(e.target.value); setUrlError(''); }}
                   onKeyDown={(e) => e.key === 'Enter' && handleUrlSubmit()}
                   placeholder="https://example.com/image.jpg"
-                  className={`w-full px-3 py-2 text-sm rounded-lg border ${urlError ? 'border-red-300' : 'border-slate-200'} focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all`}
-                />
+                  className={`w-full px-3 py-2 text-sm rounded-lg border ${urlError ? 'border-red-300' : 'border-slate-200'} focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all`} aria-label="https://example.com/image.jpg" />
                 {urlError && <p className="text-xs text-red-500 mt-1">{urlError}</p>}
               </div>
               <button

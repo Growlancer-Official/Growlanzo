@@ -371,22 +371,22 @@ function UserManagementTable() {
                 <td className="px-4 py-3 text-right">
                   <div className="flex items-center justify-end gap-0.5">
                     <button onClick={() => handleViewProfile(u.id)}
-                      className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-white transition-colors" title="View Profile">
+                      className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-white transition-colors min-h-11 min-w-11" title="View Profile">
                       <Eye className="w-3.5 h-3.5" />
                     </button>
                     <button onClick={() => handleSendEmail(u.email)}
-                      className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors" title="Send Email">
+                      className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors min-h-11 min-w-11" title="Send Email">
                       <Mail className="w-3.5 h-3.5" />
                     </button>
                     <button onClick={() => handleTogglePro(u.id, u.is_pro, u.name)}
                       disabled={actionLoading === `pro-${u.id}`}
-                      className={`p-1.5 rounded-lg transition-colors ${u.is_pro ? 'text-amber-400 hover:bg-amber-500/10' : 'text-slate-400 hover:text-amber-400 hover:bg-amber-500/10'}`}
+                      className={`p-1.5 rounded-lg transition-colors ${u.is_pro ? 'text-amber-400 hover:bg-amber-500/10' : 'text-slate-400 hover:text-amber-400 hover:bg-amber-500/10'} min-h-11 min-w-11`}
                       title={u.is_pro ? 'Remove Pro' : 'Grant Pro'}>
                       {actionLoading === `pro-${u.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Star className="w-3.5 h-3.5" />}
                     </button>
                     <button onClick={() => handleSuspend(u.id, u.name)}
                       disabled={actionLoading === `suspend-${u.id}`}
-                      className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors" title="Suspend User">
+                      className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors min-h-11 min-w-11" title="Suspend User">
                       {actionLoading === `suspend-${u.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Ban className="w-3.5 h-3.5" />}
                     </button>
                   </div>
@@ -486,7 +486,7 @@ function DisputeResolution() {
             </span>
           )}
         </div>
-        <button onClick={fetchDisputes} aria-label="Refresh disputes" className="p-1 hover:bg-white/5 rounded-lg text-slate-400 transition-colors">
+        <button onClick={fetchDisputes} aria-label="Refresh disputes" className="p-1 hover:bg-white/5 rounded-lg text-slate-400 transition-colors min-h-11 min-w-11">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
@@ -521,12 +521,12 @@ function DisputeResolution() {
                 <div className="flex gap-1 shrink-0">
                   <button onClick={() => handleAction(d.id, 'resolved', 'Released to freelancer per admin')}
                     disabled={actionLoading === d.id}
-                    className="p-1.5 hover:bg-emerald-500/10 rounded-lg text-emerald-400 transition-colors" title="Release Funds">
+                    className="p-1.5 hover:bg-emerald-500/10 rounded-lg text-emerald-400 transition-colors min-h-11 min-w-11" title="Release Funds">
                     {actionLoading === d.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                   </button>
                   <button onClick={() => handleAction(d.id, 'dismissed', 'Refunded to client per admin')}
                     disabled={actionLoading === d.id}
-                    className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors" title="Refund Client">
+                    className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors min-h-11 min-w-11" title="Refund Client">
                     <XCircle className="w-3.5 h-3.5" />
                   </button>
                 </div>

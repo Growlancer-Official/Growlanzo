@@ -146,8 +146,7 @@ export function ReviewModal({ contractId, contestId, revieweeId, revieweeName, p
               rows={4}
               maxLength={1000}
               placeholder={`Share your experience working with ${revieweeName}...`}
-              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
-            />
+              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none" aria-label="Text area" />
             <p className="text-xs text-slate-400 mt-1 text-right">{comment.length}/1000</p>
           </div>
 

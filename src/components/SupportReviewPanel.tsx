@@ -116,8 +116,7 @@ export function SupportReviewPanel({
           type="checkbox"
           checked={resolved}
           onChange={(event) => { setResolved(event.target.checked); setSaved(false); }}
-          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-        />
+          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" aria-label="Checkbox" />
         The AI solved my issue in the app
       </label>
 
@@ -131,8 +130,7 @@ export function SupportReviewPanel({
         rows={3}
         maxLength={600}
         placeholder="Be specific and honest — 10 characters minimum if you write a note."
-        className="mt-1 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-      />
+        className="mt-1 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="Be specific and honest — 10 characters minimum if you write a note." />
       <p className={`mt-1 text-right text-[11px] ${commentValid ? 'text-slate-400' : 'text-red-600'}`}>
         {comment.length}/600
       </p>

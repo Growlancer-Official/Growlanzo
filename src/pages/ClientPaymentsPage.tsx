@@ -483,7 +483,7 @@ export function ClientPaymentsPage() {
               <h2 className="font-display text-xl font-bold text-slate-900">Add Funds to Wallet</h2>
               <button
                 onClick={() => setShowAddFunds(false)}
-                className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -516,8 +516,7 @@ export function ClientPaymentsPage() {
                   value={addFundsAmount}
                   onChange={(e) => setAddFundsAmount(e.target.value)}
                   className="w-full pl-8 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                  placeholder="1000"
-                />
+                  placeholder="1000" aria-label="1000" />
               </div>
               <div className="flex items-center gap-3 mb-2.5">
                 {[500, 1000, 2500, 5000, 10000].map((amt) => (
@@ -916,8 +915,7 @@ export function ClientPaymentsPage() {
                           setNewPaymentMethod({ ...newPaymentMethod, cardBrand: e.target.value })
                         }
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                        placeholder="Visa, Mastercard..."
-                      />
+                        placeholder="Visa, Mastercard..." aria-label="Visa, Mastercard..." />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-2">Last 4 Digits</label>
@@ -929,8 +927,7 @@ export function ClientPaymentsPage() {
                           setNewPaymentMethod({ ...newPaymentMethod, cardLastFour: e.target.value })
                         }
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                        placeholder="1234"
-                      />
+                        placeholder="1234" aria-label="1234" />
                     </div>
                   </div>
                   <div>
@@ -942,8 +939,7 @@ export function ClientPaymentsPage() {
                         setNewPaymentMethod({ ...newPaymentMethod, cardExpiry: e.target.value })
                       }
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                      placeholder="MM/YY"
-                    />
+                      placeholder="MM/YY" aria-label="MM/YY" />
                   </div>
                 </>
               )}
@@ -958,8 +954,7 @@ export function ClientPaymentsPage() {
                       setNewPaymentMethod({ ...newPaymentMethod, paypalEmail: e.target.value })
                     }
                     className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                    placeholder="your@email.com"
-                  />
+                    placeholder="your@email.com" aria-label="your@email.com" />
                 </div>
               )}
 
@@ -973,8 +968,7 @@ export function ClientPaymentsPage() {
                       onChange={(e) =>
                         setNewPaymentMethod({ ...newPaymentMethod, accountHolderName: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                    />
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
@@ -985,8 +979,7 @@ export function ClientPaymentsPage() {
                         onChange={(e) =>
                           setNewPaymentMethod({ ...newPaymentMethod, bankName: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                      />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-2">Last 4 Digits</label>
@@ -998,8 +991,7 @@ export function ClientPaymentsPage() {
                           setNewPaymentMethod({ ...newPaymentMethod, accountNumberLastFour: e.target.value })
                         }
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                        placeholder="1234"
-                      />
+                        placeholder="1234" aria-label="1234" />
                     </div>
                   </div>
                 </>
@@ -1013,8 +1005,7 @@ export function ClientPaymentsPage() {
                   onChange={(e) =>
                     setNewPaymentMethod({ ...newPaymentMethod, isDefault: e.target.checked })
                   }
-                  className="w-4 h-4 text-emerald-600 rounded border-slate-300"
-                />
+                  className="w-4 h-4 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
                 <label htmlFor="makeDefault" className="text-sm text-slate-700">
                   Set as default payment method
                 </label>

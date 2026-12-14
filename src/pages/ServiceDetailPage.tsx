@@ -567,8 +567,7 @@ export function ServiceDetailPage() {
                                   e.target.checked ? [...prev, addon.id] : prev.filter((id) => id !== addon.id)
                                 )
                               }
-                              className="rounded border-slate-300 text-violet-600 focus:ring-violet-500"
-                            />
+                              className="rounded border-slate-300 text-violet-600 focus:ring-violet-500" aria-label="Checkbox" />
                             {addon.title}
                           </span>
                           <span className="text-sm font-semibold text-slate-800">+{formatCurrency(Number(addon.price) || 0)}</span>
@@ -622,8 +621,7 @@ export function ServiceDetailPage() {
                       type="checkbox"
                       checked={useCoins}
                       onChange={toggleCoins}
-                      className="h-4 w-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500"
-                    />
+                      className="h-4 w-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500" aria-label="Checkbox" />
                   </label>
                   {useCoins && (
                     <div className="mt-2.5 space-y-1.5">

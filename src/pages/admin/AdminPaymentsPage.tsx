@@ -237,20 +237,20 @@ export function AdminPaymentsPage() {
                         {tx.status === 'pending' && (
                           <button onClick={() => handleUpdateStatus(tx.id, 'completed')}
                             disabled={actionLoading === `${tx.id}-completed`}
-                            className="p-1.5 hover:bg-emerald-500/10 rounded-lg text-emerald-400 transition-colors" title="Mark as Completed">
+                            className="p-1.5 hover:bg-emerald-500/10 rounded-lg text-emerald-400 transition-colors min-h-11 min-w-11" title="Mark as Completed">
                             {actionLoading === `${tx.id}-completed` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle className="w-3.5 h-3.5" />}
                           </button>
                         )}
                         {tx.status === 'pending' && (
                           <button onClick={() => handleUpdateStatus(tx.id, 'failed')}
                             disabled={actionLoading === `${tx.id}-failed`}
-                            className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors" title="Mark as Failed">
+                            className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors min-h-11 min-w-11" title="Mark as Failed">
                             {actionLoading === `${tx.id}-failed` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <XCircle className="w-3.5 h-3.5" />}
                           </button>
                         )}
                         <button onClick={() => handleDeleteTransaction(tx.id)}
                           disabled={actionLoading === `delete-${tx.id}`}
-                          className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors" title="Delete Transaction">
+                          className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors min-h-11 min-w-11" title="Delete Transaction">
                           {actionLoading === `delete-${tx.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                         </button>
                         {tx.status === 'completed' && tx.type === 'payment' && (
@@ -334,7 +334,7 @@ export function AdminPaymentsPage() {
                           });
                           }}
                             disabled={actionLoading === `${tx.id}-refund`}
-                            className="p-1.5 hover:bg-amber-500/10 rounded-lg text-amber-400 transition-colors" title="Issue Refund">
+                            className="p-1.5 hover:bg-amber-500/10 rounded-lg text-amber-400 transition-colors min-h-11 min-w-11" title="Issue Refund">
                             {actionLoading === `${tx.id}-refund` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
                           </button>
                         )}

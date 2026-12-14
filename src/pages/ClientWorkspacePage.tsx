@@ -1104,7 +1104,7 @@ export function ClientWorkspacePage() {
                               setUploadError(null)
                               setUploadBlocked(false)
                             }}
-                            className="p-2 text-slate-400 hover:text-slate-600 transition-colors"
+                            className="p-2 text-slate-400 hover:text-slate-600 transition-colors min-h-11 min-w-11"
                             title="Attach file"
                           >
                             <Paperclip className="h-5 w-5" />
@@ -1120,13 +1120,12 @@ export function ClientWorkspacePage() {
                               }
                             }}
                             placeholder="Type your message..."
-                            className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
-                          />
+                            className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Type your message..." />
                           <button
                             onClick={() => void handleSendMessage()}
                             disabled={!newMessage.trim() || sendingMessage}
                             aria-label="Send message"
-                            className="p-2.5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                            className="p-2.5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-h-11 min-w-11"
                           >
                             {sendingMessage ? (
                               <Loader2 className="h-5 w-5 animate-spin" />
@@ -1199,7 +1198,7 @@ export function ClientWorkspacePage() {
                                 {file.uploaded_by === user?.id && (
                                   <button
                                     onClick={() => void handleDeleteFile(file.id)}
-                                    className="p-1.5 text-slate-400 hover:text-red-600 transition-colors"
+                                    className="p-1.5 text-slate-400 hover:text-red-600 transition-colors min-h-11 min-w-11"
                                     title="Delete"
                                   >
                                     <Trash2 className="h-4 w-4" />
@@ -1265,8 +1264,7 @@ export function ClientWorkspacePage() {
                         value={notesText}
                         onChange={handleNoteChange}
                         placeholder="Share notes, ideas, or requirements with your freelancer..."
-                        className="w-full h-[calc(100vh-24rem)] p-4 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900"
-                      />
+                        className="w-full h-[calc(100vh-24rem)] p-4 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Share notes, ideas, or requirements with your freelancer..." />
                     </div>
                   </div>
                 </div>
@@ -1638,7 +1636,7 @@ export function ClientWorkspacePage() {
                   setUploadError(null)
                   setUploadBlocked(false)
                 }}
-                className="p-1 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-1 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
               >
                 <X className="h-5 w-5 text-slate-500" />
               </button>
@@ -1676,8 +1674,7 @@ export function ClientWorkspacePage() {
                       }
                     }
                   }}
-                  className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"
-                />
+                  className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" aria-label="File upload" />
                 {uploadError && (
                   <p className="mt-2 flex items-start gap-1.5 text-xs text-red-600">
                     <AlertCircle className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
@@ -1694,8 +1691,7 @@ export function ClientWorkspacePage() {
                   value={fileDescription}
                   onChange={e => setFileDescription(e.target.value)}
                   placeholder="Brief description of the file..."
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
-                />
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Brief description of the file..." />
               </div>
             </div>
             <div className="flex items-center justify-end gap-1.5 p-3 border-t border-slate-200">
@@ -1740,7 +1736,7 @@ export function ClientWorkspacePage() {
                   setDisputeReason('')
                   setDisputeDescription('')
                 }}
-                className="p-1 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-1 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
               >
                 <X className="h-5 w-5 text-slate-500" />
               </button>
@@ -1773,8 +1769,7 @@ export function ClientWorkspacePage() {
                   onChange={e => setDisputeDescription(e.target.value)}
                   placeholder="Provide details about the issue..."
                   rows={4}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900"
-                />
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Provide details about the issue..." />
               </div>
             </div>
             <div className="flex items-center justify-end gap-1.5 p-3 border-t border-slate-200">
@@ -1817,7 +1812,7 @@ export function ClientWorkspacePage() {
                   setRefundReason('')
                   setRefundDescription('')
                 }}
-                className="p-1 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-1 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
               >
                 <X className="h-5 w-5 text-slate-500" />
               </button>
@@ -1882,8 +1877,7 @@ export function ClientWorkspacePage() {
                   onChange={e => setRefundDescription(e.target.value)}
                   placeholder="Provide details..."
                   rows={4}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900"
-                />
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Provide details..." />
               </div>
             </div>
             <div className="flex items-center justify-end gap-1.5 p-3 border-t border-slate-200">
@@ -1922,7 +1916,7 @@ export function ClientWorkspacePage() {
               <h3 className="text-base sm:text-lg font-semibold text-slate-900">Request Extra Revision</h3>
               <button
                 onClick={() => setShowRevisionModal(false)}
-                className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
               >
                 <X className="h-5 w-5 text-slate-500" />
               </button>
@@ -1961,8 +1955,7 @@ export function ClientWorkspacePage() {
                   onChange={(e) => setRevisionReason(e.target.value)}
                   rows={3}
                   placeholder="Describe the changes you need (min 5 characters)..."
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none resize-none"
-                />
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none resize-none" aria-label="Describe the changes you need (min 5 characters)..." />
               </div>
             </div>
             <div className="flex items-center justify-end gap-1.5 p-4 sm:p-3 border-t border-slate-200">
@@ -1997,7 +1990,7 @@ export function ClientWorkspacePage() {
               <h3 className="text-base sm:text-lg font-semibold text-slate-900">Fund Escrow</h3>
               <button
                 onClick={() => setShowFundEscrow(false)}
-                className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
                 aria-label="Close"
               >
                 <X className="h-5 w-5 text-slate-500" />
@@ -2159,12 +2152,11 @@ function TasksSection({
             }
           }}
           placeholder="Add a new task..."
-          className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
-        />
+          className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Add a new task..." />
         <button
           onClick={() => void handleLocalAdd()}
           disabled={!taskInput.trim()}
-          className="p-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 disabled:opacity-50 transition-colors"
+          className="p-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 disabled:opacity-50 transition-colors min-h-11 min-w-11"
         >
           <Plus className="h-5 w-5" />
         </button>

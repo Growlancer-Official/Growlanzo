@@ -203,8 +203,7 @@ export function PortfolioPage() {
                   onChange={(e) => setFormTitle(e.target.value)}
                   required
                   placeholder="e.g. E-commerce Dashboard Redesign"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all"
-                />
+                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all" aria-label="e.g. E-commerce Dashboard Redesign" />
               </div>
 
               {/* Description */}
@@ -215,8 +214,7 @@ export function PortfolioPage() {
                   onChange={(e) => setFormDescription(e.target.value)}
                   rows={3}
                   placeholder="Describe the project, your role, and key achievements..."
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all resize-none"
-                />
+                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all resize-none" aria-label="Describe the project, your role, and key achievements..." />
               </div>
 
               {/* Category */}
@@ -255,8 +253,7 @@ export function PortfolioPage() {
                   value={formProjectUrl}
                   onChange={(e) => setFormProjectUrl(e.target.value)}
                   placeholder="https://myproject.com"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all"
-                />
+                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all" aria-label="https://myproject.com" />
               </div>
 
               {/* Tags */}
@@ -267,8 +264,7 @@ export function PortfolioPage() {
                   value={formTags}
                   onChange={(e) => setFormTags(e.target.value)}
                   placeholder="react, tailwind, stripe"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all"
-                />
+                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all" aria-label="react, tailwind, stripe" />
               </div>
 
               {/* Technologies */}
@@ -279,8 +275,7 @@ export function PortfolioPage() {
                   value={formTechnologies}
                   onChange={(e) => setFormTechnologies(e.target.value)}
                   placeholder="React, Node.js, PostgreSQL"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all"
-                />
+                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all" aria-label="React, Node.js, PostgreSQL" />
               </div>
 
               {/* Media URLs */}
@@ -291,8 +286,7 @@ export function PortfolioPage() {
                   onChange={(e) => setFormMediaUrls(e.target.value)}
                   rows={3}
                   placeholder="https://example.com/screenshot1.png&#10;https://example.com/screenshot2.png"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all resize-none"
-                />
+                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all resize-none" aria-label="https://example.com/screenshot1.png&#10;https://example.com/screenshot2.png" />
               </div>
             </div>
 
@@ -367,7 +361,7 @@ export function PortfolioPage() {
                 <div className="absolute top-3 right-3 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button
                     onClick={() => handleToggleFeatured(item)}
-                    className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white shadow-sm transition-colors"
+                    className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
                     title={item.is_featured ? 'Remove featured' : 'Mark as featured'}
                   >
                     {item.is_featured ? (
@@ -378,14 +372,14 @@ export function PortfolioPage() {
                   </button>
                   <button
                     onClick={() => openEditForm(item)}
-                    className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white shadow-sm transition-colors"
+                    className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
                     title="Edit"
                   >
                     <Edit3 className="w-4 h-4 text-slate-600" />
                   </button>
                   <button
                     onClick={() => setDeleteConfirm(item.id)}
-                    className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white shadow-sm transition-colors"
+                    className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
                     title="Delete"
                   >
                     <Trash2 className="w-4 h-4 text-red-500" />
@@ -459,7 +453,7 @@ export function PortfolioPage() {
           >
             <button
               onClick={() => setPreviewIndex(null)}
-              className="absolute top-4 right-4 z-10 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors"
+              className="absolute top-4 right-4 z-10 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors min-h-11 min-w-11"
             >
               <X className="w-4 h-4" />
             </button>
@@ -483,7 +477,7 @@ export function PortfolioPage() {
                     e.stopPropagation();
                     setPreviewIndex(previewIndex - 1);
                   }}
-                  className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white shadow-sm transition-colors"
+                  className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -496,7 +490,7 @@ export function PortfolioPage() {
                     e.stopPropagation();
                     setPreviewIndex(previewIndex + 1);
                   }}
-                  className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white shadow-sm transition-colors"
+                  className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>

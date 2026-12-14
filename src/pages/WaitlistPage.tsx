@@ -126,8 +126,7 @@ export function WaitlistPage() {
                 required
                 autoComplete="email"
                 aria-describedby={error ? 'waitlist-email-error' : undefined}
-                className="w-full h-12 px-4 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all"
-              />
+                className="w-full h-12 px-4 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all" aria-label="you@company.com" />
               {error && (
                 <p id="waitlist-email-error" role="alert" className="mt-2 text-xs text-red-600 text-left">
                   {error}

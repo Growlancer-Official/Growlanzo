@@ -485,7 +485,7 @@ function QRScannerButton({ onScan }: { onScan: (token: string) => void }) {
 
   return (
     <>
-      <input ref={inputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFileChange} />
+      <input ref={inputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFileChange} aria-label="File upload" />
       <button onClick={handleScan} disabled={scanning}
         className="flex items-center gap-3 px-5 py-3 rounded-xl border transition-all font-medium text-sm active:scale-[0.97]
           border-emerald-300 dark:border-emerald-700
@@ -684,7 +684,7 @@ export function CertificateVerifyPage() {
                     dark
                       ? 'bg-slate-800/80 border-slate-600 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-500/30'
                       : 'bg-white/80 border-slate-300 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-emerald-500/20'
-                  }`} />
+                  }`} aria-label="Enter or scan QR token" />
               </div>
               <QRScannerButton onScan={(token) => { setQrInput(token); handleVerifyByQR(token); }} />
               <button onClick={() => handleVerifyByQR()} disabled={verifying || !qrInput.trim()}

@@ -356,7 +356,7 @@ export function NotificationsPanel() {
       {/* Bell Button */}
       <button
         onClick={() => user && setIsOpen(!isOpen)}
-        className="relative p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+        className="relative p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
         disabled={!user}
         aria-label="Notifications"
       >
@@ -385,7 +385,7 @@ export function NotificationsPanel() {
                 <h3 className="font-display font-bold text-slate-900">Notifications</h3>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors"
+                  className="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors min-h-11 min-w-11"
                 >
                   <X className="w-4 h-4" />
                 </button>

@@ -210,8 +210,7 @@ export function AdminUserReportsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search title, description, name, email…"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/10 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm"
-          />
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/10 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm" aria-label="Search title, description, name, email…" />
         </div>
         <select
           value={statusFilter}

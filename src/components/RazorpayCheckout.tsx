@@ -212,8 +212,7 @@ export function RazorpayCheckout({
             type="checkbox"
             checked={saveCard}
             onChange={(e) => setSaveCard(e.target.checked)}
-            className="w-4 h-4 text-emerald-600 rounded border-slate-300"
-          />
+            className="w-4 h-4 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
           <div className="flex items-center gap-3 text-sm text-slate-700">
             <Save className="w-4 h-4 text-emerald-500" />
             <span>

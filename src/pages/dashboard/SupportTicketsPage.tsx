@@ -400,8 +400,7 @@ export default function SupportTicketsPage() {
                   placeholder="Brief description of your issue"
                   required
                   maxLength={160}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
-                />
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent" aria-label="Brief description of your issue" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -448,8 +447,7 @@ export default function SupportTicketsPage() {
                   required
                   rows={5}
                   maxLength={8000}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-y"
-                />
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-y" aria-label="Explain the issue in detail. Include error messages and steps to reproduce. Do not include passwords, OTPs or full card numbers." />
               </div>
 
               <div>
@@ -649,7 +647,7 @@ export default function SupportTicketsPage() {
                                 <button key={n} type="button" onClick={() => setRating(n)} className={`h-8 w-8 rounded-lg text-sm font-semibold ${rating >= n ? 'bg-amber-400 text-white' : 'bg-slate-100 text-slate-600'}`}>{n}</button>
                               ))}
                             </div>
-                            <textarea value={review} onChange={(e) => setReview(e.target.value)} placeholder="Optional: what went well or what could improve?" className="mt-2 w-full rounded-lg border border-slate-200 p-2 text-xs" rows={2} />
+                            <textarea value={review} onChange={(e) => setReview(e.target.value)} placeholder="Optional: what went well or what could improve?" className="mt-2 w-full rounded-lg border border-slate-200 p-2 text-xs" rows={2} aria-label="Optional: what went well or what could improve?" />
                             <button type="button" onClick={() => void handleRate(ticket)} disabled={rating === 0} className="mt-2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">Submit rating</button>
                           </>
                         )}

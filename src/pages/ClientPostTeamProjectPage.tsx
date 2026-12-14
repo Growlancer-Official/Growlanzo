@@ -330,8 +330,7 @@ export function ClientPostTeamProjectPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Build our company website + branding"
-                  className="flex-1 min-w-0 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                />
+                  className="flex-1 min-w-0 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. Build our company website + branding" />
                 <AIGenerateModal
                   field="project_title"
                   triggerLabel="AI"
@@ -362,8 +361,7 @@ export function ClientPostTeamProjectPage() {
                 onChange={(e) => setDescription(e.target.value)}
                 rows={4}
                 placeholder="What are you building? Share the goal, timeline and anything the team should know."
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What are you building? Share the goal, timeline and anything the team should know." />
               <div className="mt-2 flex items-center gap-3 flex-wrap">
                 <AIGenerateModal
                   field="project_description"
@@ -398,8 +396,7 @@ export function ClientPostTeamProjectPage() {
                 value={totalBudgetEstimate}
                 onChange={(e) => setTotalBudgetEstimate(e.target.value)}
                 placeholder="Optional — overall project budget"
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Optional — overall project budget" />
             </div>
           </div>
         </div>
@@ -434,8 +431,7 @@ export function ClientPostTeamProjectPage() {
                     value={role.role_title}
                     onChange={(e) => updateRole(role.key, { role_title: e.target.value })}
                     placeholder="e.g. UI/UX Designer"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. UI/UX Designer" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-slate-600 mb-1">Required Skills (comma separated)</label>
@@ -444,8 +440,7 @@ export function ClientPostTeamProjectPage() {
                     value={role.required_skills}
                     onChange={(e) => updateRole(role.key, { required_skills: e.target.value, matched: false })}
                     placeholder="e.g. Figma, UI Design, Prototyping"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. Figma, UI Design, Prototyping" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-slate-600 mb-1">Budget Min ({currencySymbol()})</label>
@@ -454,8 +449,7 @@ export function ClientPostTeamProjectPage() {
                     value={role.budget_min}
                     onChange={(e) => updateRole(role.key, { budget_min: e.target.value, matched: false })}
                     placeholder="e.g. 5000"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 5000" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-slate-600 mb-1">Budget Max ({currencySymbol()})</label>
@@ -464,8 +458,7 @@ export function ClientPostTeamProjectPage() {
                     value={role.budget_max}
                     onChange={(e) => updateRole(role.key, { budget_max: e.target.value, matched: false })}
                     placeholder="e.g. 15000"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 15000" />
                 </div>
               </div>
 

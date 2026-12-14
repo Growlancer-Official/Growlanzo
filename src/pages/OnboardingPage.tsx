@@ -845,8 +845,7 @@ export function OnboardingPage() {
                 onChange={(e) => setFreelancerForm({ ...freelancerForm, name: e.target.value })}
                 placeholder="Your full name — clients will see this on your profile"
                 maxLength={60}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-              />
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Your full name — clients will see this on your profile" />
               <p className="text-xs text-amber-600 mt-1 flex items-center gap-1">
                 <Shield className="w-3.5 h-3.5" /> Choose your name carefully — for security, you can only change it once every 30 days.
               </p>
@@ -859,8 +858,7 @@ export function OnboardingPage() {
                 value={freelancerForm.title}
                 onChange={(e) => setFreelancerForm({ ...freelancerForm, title: e.target.value })}
                     placeholder="e.g., Full Stack Developer, UI/UX Designer"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                  />
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="e.g., Full Stack Developer, UI/UX Designer" />
                   <p className="text-xs text-slate-400 mt-1">This will appear as your headline on your profile</p>
                 </div>
 
@@ -874,8 +872,7 @@ export function OnboardingPage() {
                         value={freelancerForm.bio}
                         onChange={(e) => setFreelancerForm({ ...freelancerForm, bio: e.target.value })}
                         placeholder="Describe your expertise, experience, and what makes you unique..."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
-                      />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none" aria-label="Describe your expertise, experience, and what makes you unique..." />
                     </div>
 
                     {/* Experience only — pricing lives at the service-create step,
@@ -896,8 +893,7 @@ export function OnboardingPage() {
                               setFreelancerForm({ ...freelancerForm, experience: Number.isFinite(parsed) ? Math.min(80, Math.max(0, parsed)) : 0 });
                             }}
                             placeholder="e.g. 5 or 2.5"
-                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                          />
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="e.g. 5 or 2.5" />
                       </div>
                     </div>
 
@@ -923,8 +919,7 @@ export function OnboardingPage() {
                         value={freelancerForm.portfolio_url}
                         onChange={(e) => setFreelancerForm({ ...freelancerForm, portfolio_url: e.target.value })}
                         placeholder="https://yourportfolio.com"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                      />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="https://yourportfolio.com" />
                     </div>
 
                     {/* Languages */}
@@ -961,8 +956,7 @@ export function OnboardingPage() {
                           }}
                           onBlur={() => setTimeout(() => setLanguageSuggestions([]), 150)}
                           placeholder="Add languages you speak (e.g., English, Hindi)"
-                          className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                        />
+                          className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Add languages you speak (e.g., English, Hindi)" />
                         {languageSuggestions.length > 0 && (
                           <div className="absolute z-10 top-full mt-1 left-0 right-0 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden">
                             {languageSuggestions.map(lang => (
@@ -1009,8 +1003,7 @@ export function OnboardingPage() {
                         type="checkbox"
                         checked={freelancerForm.availability}
                         onChange={(e) => setFreelancerForm({ ...freelancerForm, availability: e.target.checked })}
-                        className="w-5 h-5 text-emerald-600 rounded border-slate-300 cursor-pointer"
-                      />
+                        className="w-5 h-5 text-emerald-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
                       <div>
                         <span className="font-medium text-slate-900">I'm available to take new projects</span>
                         <p className="text-xs text-slate-500">Uncheck if you're currently busy</p>
@@ -1087,8 +1080,7 @@ export function OnboardingPage() {
                         onChange={(e) => setClientForm({ ...clientForm, name: e.target.value })}
                         placeholder="Your full name — freelancers will see this when you hire them"
                         maxLength={60}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                      />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Your full name — freelancers will see this when you hire them" />
                       <p className="text-xs text-amber-600 mt-1 flex items-center gap-1">
                         <Shield className="w-3.5 h-3.5" /> Choose your name carefully — for security, you can only change it once every 30 days.
                       </p>
@@ -1138,8 +1130,7 @@ export function OnboardingPage() {
                         value={clientForm.company_name}
                         onChange={(e) => setClientForm({ ...clientForm, company_name: e.target.value })}
                         placeholder="Your company or brand name"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                      />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Your company or brand name" />
                     </div>
 
                     {/* GST Number (business only) */}
@@ -1161,8 +1152,7 @@ export function OnboardingPage() {
                             gstError
                               ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-200'
                               : 'border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200'
-                          }`}
-                        />
+                          }`} aria-label="e.g. 27AABCS1234F1Z5" />
                         {gstError ? (
                           <p className="text-xs text-red-600 mt-1 flex items-center gap-1">
                             <AlertTriangle className="w-3.5 h-3.5" /> {gstError}
@@ -1229,8 +1219,7 @@ export function OnboardingPage() {
                         value={clientForm.description}
                         onChange={(e) => setClientForm({ ...clientForm, description: e.target.value })}
                         placeholder="Introduce yourself and your company — freelancers want to know who they'll be working with..."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
-                      />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none" aria-label="Introduce yourself and your company — freelancers want to know who they'll be working with..." />
                     </div>
 
                     {/* Website */}
@@ -1241,8 +1230,7 @@ export function OnboardingPage() {
                         value={clientForm.website}
                         onChange={(e) => setClientForm({ ...clientForm, website: e.target.value })}
                         placeholder="https://yourcompany.com"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                      />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="https://yourcompany.com" />
                     </div>
                   </div>
                 )}
@@ -1258,8 +1246,7 @@ export function OnboardingPage() {
                       value={referralCode}
                       onChange={e => setReferralCode(e.target.value)}
                       placeholder="Have a Growlanzo referral code? Enter it here"
-                      className="w-full px-4 py-3 pr-10 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                    />
+                      className="w-full px-4 py-3 pr-10 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Have a Growlanzo referral code? Enter it here" />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2">
                       {referralStatus === 'checking' && <Loader2 className="w-4 h-4 text-slate-400 animate-spin" />}
                       {referralStatus === 'valid' && <Check className="w-4 h-4 text-emerald-600" />}
@@ -1594,7 +1581,7 @@ export function OnboardingPage() {
           <div className="relative bg-white rounded-xl p-4 max-w-md w-full shadow-2xl animate-scale-in">
             <button
               onClick={() => setShowSkipModal(false)}
-              className="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 transition-colors"
+              className="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 transition-colors min-h-11 min-w-11"
             >
               <X className="w-5 h-5 text-slate-400" />
             </button>

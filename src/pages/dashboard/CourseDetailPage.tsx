@@ -452,8 +452,7 @@ export function CourseDetailPage() {
                           name={question.id}
                           className="mt-0.5"
                           checked={chosen === optionIndex}
-                          onChange={() => setAnswers((current) => ({ ...current, [question.id]: optionIndex }))}
-                        />
+                          onChange={() => setAnswers((current) => ({ ...current, [question.id]: optionIndex }))} aria-label="Option" />
                         <span>{option}</span>
                       </label>
                     ))}

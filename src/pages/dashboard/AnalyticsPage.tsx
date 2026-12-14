@@ -135,7 +135,7 @@ export function AnalyticsPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={fetchAnalytics}
-            className="p-2.5 text-slate-500 hover:text-slate-700 hover:bg-slate-50 rounded-xl transition-colors"
+            className="p-2.5 text-slate-500 hover:text-slate-700 hover:bg-slate-50 rounded-xl transition-colors min-h-11 min-w-11"
             aria-label="Refresh analytics"
             title="Refresh"
           >

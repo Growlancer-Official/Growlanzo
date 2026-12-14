@@ -169,7 +169,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
           <button
             onClick={handleDismiss}
             aria-label="Dismiss notification"
-            className="flex-shrink-0 p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors"
+            className="flex-shrink-0 p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors min-h-11 min-w-11"
           >
             <X className="w-4 h-4" />
           </button>

@@ -222,7 +222,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={closePanel}
-                className="shrink-0 p-2 -m-1 rounded-lg text-emerald-100/60 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                className="shrink-0 p-2 -m-1 rounded-lg text-emerald-100/60 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 min-h-11 min-w-11"
                 aria-label="Close cookie preferences"
               >
                 <X className="w-4 h-4" aria-hidden="true" />

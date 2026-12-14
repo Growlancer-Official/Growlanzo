@@ -333,8 +333,7 @@ export function ReportFeedbackPage() {
                   onChange={(e) => setTitle(e.target.value)}
                   maxLength={120}
                   placeholder={reportType === 'bug' ? 'e.g. Chat messages fail to send on the workspace' : reportType === 'feature' ? 'e.g. Dark mode for the dashboard' : 'Summarize in a few words'}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                />
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
               </div>
 
               {/* Description */}
@@ -349,8 +348,7 @@ export function ReportFeedbackPage() {
                   placeholder={reportType === 'bug'
                     ? 'What did you expect? What happened instead? Any steps to reproduce, screenshots or error messages you can share?'
                     : 'Tell us everything — the more detail, the better we can act on it.'}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
-                />
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none" aria-label="Text area" />
                 <p className="text-xs text-slate-400 mt-1 text-right">{description.length}/5000</p>
               </div>
 
@@ -367,8 +365,7 @@ export function ReportFeedbackPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                  />
+                    className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="you@example.com" />
                 </div>
               </div>
 
@@ -378,8 +375,7 @@ export function ReportFeedbackPage() {
                   type="checkbox"
                   checked={includeContext}
                   onChange={(e) => setIncludeContext(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 text-emerald-600 rounded border-slate-300"
-                />
+                  className="w-4 h-4 mt-0.5 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
                 <div>
                   <p className="font-medium text-slate-900 text-sm">Include technical context</p>
                   <p className="text-xs text-slate-500 mt-0.5">

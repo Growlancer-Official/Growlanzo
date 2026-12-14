@@ -688,7 +688,7 @@ export function AdminInternshipsPage() {
             <div className="relative flex-1 min-w-[180px]">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Search by name, email, university..." className="w-full pl-9 pr-3 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" />
+                placeholder="Search by name, email, university..." className="w-full pl-9 pr-3 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" aria-label="Search by name, email, university..." />
             </div>
             <select value={roleFilter} onChange={e => setRoleFilter(e.target.value)}
               className="bg-slate-800 border border-white/5 text-[10px] font-bold uppercase rounded-lg px-3 py-2 text-slate-300 cursor-pointer min-w-[120px]">
@@ -886,7 +886,7 @@ export function AdminInternshipsPage() {
                       onClick={(e) => e.stopPropagation()}>
                       <input type="checkbox" checked={!!sendEmailOnStatus[app.id]}
                         onChange={(e) => setSendEmailOnStatus(prev => ({ ...prev, [app.id]: e.target.checked }))}
-                        className="w-3 h-3 rounded border-slate-600 bg-slate-700 text-emerald-500 focus:ring-emerald-500/20 cursor-pointer" />
+                        className="w-3 h-3 rounded border-slate-600 bg-slate-700 text-emerald-500 focus:ring-emerald-500/20 cursor-pointer" aria-label="Checkbox" />
                       <Send className="w-3 h-3" />
                       Auto Email
                     </label>
@@ -995,8 +995,7 @@ export function AdminInternshipsPage() {
                           value={meetLinkInput[app.id] ?? app.google_meet_link ?? ''}
                           onChange={(e) => setMeetLinkInput(prev => ({ ...prev, [app.id]: e.target.value }))}
                           placeholder="https://meet.google.com/..."
-                          className="w-full px-4 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-xs text-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500/50 placeholder-slate-600 transition-all"
-                        />
+                          className="w-full px-4 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-xs text-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500/50 placeholder-slate-600 transition-all" aria-label="https://meet.google.com/..." />
                         {app.google_meet_link && !meetLinkInput[app.id] && (
                           <p className="text-[10px] text-slate-500 mt-1.5 truncate">📎 {app.google_meet_link}</p>
                         )}
@@ -1016,8 +1015,7 @@ export function AdminInternshipsPage() {
                               type="date"
                               value={interviewDateInput[app.id] ?? (app.interview_time ? app.interview_time.slice(0, 10) : '')}
                               onChange={(e) => setInterviewDateInput(prev => ({ ...prev, [app.id]: e.target.value }))}
-                              className="w-full pl-8 pr-2 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-xs text-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500/50 on-dark-surface transition-all"
-                            />
+                              className="w-full pl-8 pr-2 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-xs text-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500/50 on-dark-surface transition-all" aria-label="Date" />
                           </div>
                         </div>
 
@@ -1034,8 +1032,7 @@ export function AdminInternshipsPage() {
                               step="900"
                               value={interviewTimeInput[app.id] ?? (app.interview_time ? app.interview_time.slice(11, 16) : '')}
                               onChange={(e) => setInterviewTimeInput(prev => ({ ...prev, [app.id]: e.target.value }))}
-                              className="w-full pl-8 pr-2 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-xs text-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500/50 on-dark-surface transition-all"
-                            />
+                              className="w-full pl-8 pr-2 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-xs text-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500/50 on-dark-surface transition-all" aria-label="Text input" />
                           </div>
                         </div>
 
@@ -1341,8 +1338,7 @@ export function AdminInternshipsPage() {
                         value={notesInput[app.id] || ''}
                         onChange={(e) => setNotesInput(prev => ({ ...prev, [app.id]: e.target.value }))}
                         placeholder="Add a note..."
-                        className="flex-1 px-4 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                      />
+                        className="flex-1 px-4 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" aria-label="Add a note..." />
                       <button
                         onClick={() => handleStatusChange(app.id, app.status)}
                         disabled={!notesInput[app.id]?.trim()}

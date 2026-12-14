@@ -634,7 +634,7 @@ export function AdminCertificatesPage() {
             <input type="text" value={internSearch} onChange={e => setInternSearch(e.target.value)}
               placeholder="Search interns by name, email, or role..."
               className="w-full pl-9 pr-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-500/20"
-              style={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.05)' }} />
+              style={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.05)' }} aria-label="Search interns by name, email, or role..." />
           </div>
 
           {/* Bulk Action Bar */}
@@ -1144,7 +1144,7 @@ export function AdminCertificatesPage() {
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                   <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
                     placeholder="Search certificates..."
-                    className="w-full pl-9 pr-3 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-500/20" />
+                    className="w-full pl-9 pr-3 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-500/20" aria-label="Search certificates..." />
                 </div>
               </div>
               <div className="space-y-2">
@@ -1216,7 +1216,7 @@ export function AdminCertificatesPage() {
               <div className="relative flex-1 min-w-[200px]">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                 <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
-                  placeholder="Search by name, email, skill, or code..." className="w-full pl-9 pr-3 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" />
+                  placeholder="Search by name, email, skill, or code..." className="w-full pl-9 pr-3 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="Search by name, email, skill, or code..." />
               </div>
               <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
                 className="bg-slate-800 border border-white/5 text-[10px] font-bold uppercase rounded-lg px-3 py-2 text-slate-300 cursor-pointer">

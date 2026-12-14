@@ -1215,8 +1215,7 @@ export function WalletPage() {
                         max={availableBalance}
                         step="0.01"
                         className="w-full pl-8 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                        placeholder="0.00"
-                      />
+                        placeholder="0.00" aria-label="0.00" />
                     </div>
                     <div className="flex items-center justify-between mt-1.5">
                       <p className="text-xs text-slate-500">
@@ -1256,8 +1255,7 @@ export function WalletPage() {
                               value={method.id}
                               checked={selectedMethodId === method.id}
                               onChange={() => setSelectedMethodId(method.id)}
-                              className="w-4 h-4 text-emerald-600 focus:ring-emerald-500"
-                            />
+                              className="w-4 h-4 text-emerald-600 focus:ring-emerald-500" aria-label="Option" />
                             <div className="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center shrink-0">
                               {method.type === 'paypal' ? (
                                 <IndianRupee className="w-4 h-4 text-blue-600" />
@@ -1534,7 +1532,7 @@ export function WalletPage() {
                       ) : (
                         <button
                           onClick={() => setDeleteConfirmId(method.id)}
-                          className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                          className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors min-h-11 min-w-11"
                           title="Delete method"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1635,8 +1633,7 @@ export function WalletPage() {
                         value={newMethodUpiId}
                         onChange={(e) => setNewMethodUpiId(e.target.value)}
                         className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                        placeholder="username@upi"
-                      />
+                        placeholder="username@upi" aria-label="username@upi" />
                       <p className="text-xs text-slate-400 mt-1.5">e.g. yourname@okhdfcbank — paid via RazorpayX (INR)</p>
                     </div>
                   ) : (
@@ -1650,8 +1647,7 @@ export function WalletPage() {
                           value={newMethodAccountHolder}
                           onChange={(e) => setNewMethodAccountHolder(e.target.value)}
                           className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                          placeholder="Your full name"
-                        />
+                          placeholder="Your full name" aria-label="Your full name" />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">
@@ -1662,8 +1658,7 @@ export function WalletPage() {
                           value={newMethodBankName}
                           onChange={(e) => setNewMethodBankName(e.target.value)}
                           className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                          placeholder="Bank of America"
-                        />
+                          placeholder="Bank of America" aria-label="Bank of America" />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">
@@ -1674,8 +1669,7 @@ export function WalletPage() {
                           value={newMethodAccountNumber}
                           onChange={(e) => setNewMethodAccountNumber(e.target.value)}
                           className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                          placeholder="****5678"
-                        />
+                          placeholder="****5678" aria-label="****5678" />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">
@@ -1686,8 +1680,7 @@ export function WalletPage() {
                           value={newMethodIfscCode}
                           onChange={(e) => setNewMethodIfscCode(e.target.value.toUpperCase())}
                           className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                          placeholder="SBIN0001234"
-                        />
+                          placeholder="SBIN0001234" aria-label="SBIN0001234" />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">
@@ -1698,8 +1691,7 @@ export function WalletPage() {
                           value={newMethodUpiId}
                           onChange={(e) => setNewMethodUpiId(e.target.value)}
                           className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                          placeholder="username@upi"
-                        />
+                          placeholder="username@upi" aria-label="username@upi" />
                       </div>
                     </>
                   )}

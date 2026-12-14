@@ -359,7 +359,7 @@ export function AdminDisputesPage() {
             <span className="ml-1 opacity-60">({disputes.filter(d => status === 'all' || d.status === status).length})</span>
           </button>
         ))}
-        <button onClick={() => void fetchDisputes()} aria-label="Refresh disputes" className="ml-auto p-1.5 hover:bg-white/5 rounded-lg text-slate-400 transition-colors">
+        <button onClick={() => void fetchDisputes()} aria-label="Refresh disputes" className="ml-auto p-1.5 hover:bg-white/5 rounded-lg text-slate-400 transition-colors min-h-11 min-w-11">
           <RefreshCw className={'w-4 h-4 ' + (loading ? 'animate-spin' : '')} />
         </button>
       </div>
@@ -376,7 +376,7 @@ export function AdminDisputesPage() {
                   <h2 className="text-lg font-bold text-white">Case #{detailDispute.id.slice(0, 8)}</h2>
                   <p className="text-xs text-slate-400">{detailDispute.reason}</p>
                 </div>
-                <button onClick={closeDetail} aria-label="Close details" className="p-2 hover:bg-white/10 rounded-xl text-slate-400 transition-colors"><ChevronDown className="w-5 h-5 rotate-180" /></button>
+                <button onClick={closeDetail} aria-label="Close details" className="p-2 hover:bg-white/10 rounded-xl text-slate-400 transition-colors min-h-11 min-w-11"><ChevronDown className="w-5 h-5 rotate-180" /></button>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
@@ -426,8 +426,7 @@ export function AdminDisputesPage() {
                       placeholder={`Client refund ${currencySymbol()}`}
                       type="number"
                       min={0}
-                      className="flex-1 min-w-0 px-3 py-3 bg-slate-800 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    />
+                      className="flex-1 min-w-0 px-3 py-3 bg-slate-800 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Client refund ${currencySymbol()}" />
                     <button onClick={() => void handleDecision('split')} disabled={decisionBusy !== null}
                       className="px-3 py-3 bg-indigo-600 text-white font-bold rounded-xl text-[10px] uppercase hover:bg-indigo-700 disabled:opacity-50 flex items-center gap-1">
                       {decisionBusy === 'split' ? <Loader2 className="w-3 h-3 animate-spin" /> : <Split className="w-3 h-3" />} Split
@@ -450,8 +449,7 @@ export function AdminDisputesPage() {
                       value={freezeReason}
                       onChange={e => setFreezeReason(e.target.value)}
                       placeholder="Reason (e.g. suspected chargeback fraud)"
-                      className="flex-1 px-3 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
+                      className="flex-1 px-3 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Reason (e.g. suspected chargeback fraud)" />
                     <button onClick={() => void handleFreeze()} className="px-4 py-2.5 bg-blue-600 text-white rounded-xl text-[10px] font-bold uppercase hover:bg-blue-700">
                       Freeze
                     </button>
@@ -524,9 +522,8 @@ export function AdminDisputesPage() {
                     onChange={e => setMessageText(e.target.value)}
                     onKeyDown={e => { if (e.key === 'Enter') void handleSendMessage(); }}
                     placeholder="Reply to the parties..."
-                    className="flex-1 px-3 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  />
-                  <button onClick={() => void handleSendMessage()} className="p-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors"><Send className="w-4 h-4" /></button>
+                    className="flex-1 px-3 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Reply to the parties..." />
+                  <button onClick={() => void handleSendMessage()} className="p-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors min-h-11 min-w-11"><Send className="w-4 h-4" /></button>
                 </div>
               </div>
 
@@ -546,8 +543,7 @@ export function AdminDisputesPage() {
                     onChange={e => setNoteText(e.target.value)}
                     onKeyDown={e => { if (e.key === 'Enter') void handleAddNote(); }}
                     placeholder="Add internal note..."
-                    className="flex-1 px-3 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
-                  />
+                    className="flex-1 px-3 py-2.5 bg-slate-800 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-amber-500" aria-label="Add internal note..." />
                   <button onClick={() => void handleAddNote()} className="px-3 py-2.5 bg-amber-500/10 text-amber-400 rounded-xl text-[10px] font-bold uppercase hover:bg-amber-500/20 transition-colors">
                     Note
                   </button>

@@ -247,34 +247,34 @@ export function AdminProjectsPage() {
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-1" ref={openDropdown === project.id ? dropdownRef : undefined}>
                         <button onClick={() => handleViewProject(project.id)}
-                          className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-white transition-colors" title="View Project">
+                          className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-white transition-colors min-h-11 min-w-11" title="View Project">
                           <Eye className="w-3.5 h-3.5" />
                         </button>
                         {project.status === 'open' && (
                           <button onClick={() => handleUpdateStatus(project.id, 'in_progress', project.title)}
                             disabled={actionLoading === `${project.id}-in_progress`}
-                            className="p-1.5 hover:bg-blue-500/10 rounded-lg text-blue-400 transition-colors" title="Mark In Progress">
+                            className="p-1.5 hover:bg-blue-500/10 rounded-lg text-blue-400 transition-colors min-h-11 min-w-11" title="Mark In Progress">
                             {actionLoading === `${project.id}-in_progress` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ArrowRight className="w-3.5 h-3.5" />}
                           </button>
                         )}
                         {project.status === 'open' && (
                           <button onClick={() => handleUpdateStatus(project.id, 'cancelled', project.title)}
                             disabled={actionLoading === `${project.id}-cancelled`}
-                            className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors" title="Cancel Project">
+                            className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors min-h-11 min-w-11" title="Cancel Project">
                             {actionLoading === `${project.id}-cancelled` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <XCircle className="w-3.5 h-3.5" />}
                           </button>
                         )}
                         {(project.status === 'in_progress' || project.status === 'active') && (
                           <button onClick={() => handleUpdateStatus(project.id, 'completed', project.title)}
                             disabled={actionLoading === `${project.id}-completed`}
-                            className="p-1.5 hover:bg-emerald-500/10 rounded-lg text-emerald-400 transition-colors" title="Mark Completed">
+                            className="p-1.5 hover:bg-emerald-500/10 rounded-lg text-emerald-400 transition-colors min-h-11 min-w-11" title="Mark Completed">
                             {actionLoading === `${project.id}-completed` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle className="w-3.5 h-3.5" />}
                           </button>
                         )}
                         {project.status !== 'completed' && (
                           <button onClick={() => handleDeleteProject(project.id, project.title)}
                             disabled={actionLoading === `delete-${project.id}`}
-                            className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors" title="Delete Project">
+                            className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors min-h-11 min-w-11" title="Delete Project">
                             {actionLoading === `delete-${project.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                           </button>
                         )}

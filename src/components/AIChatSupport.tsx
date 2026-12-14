@@ -760,7 +760,7 @@ export function AIChatSupport({
                   selectionMode
                     ? 'bg-emerald-100 text-emerald-700'
                     : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'
-                }`}
+                } min-h-11 min-w-11`}
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -911,7 +911,7 @@ export function AIChatSupport({
                         onClick={() => handleCopy(message.content, message.id)}
                         aria-label={copiedId === message.id ? 'Copied' : 'Copy reply'}
                         title={copiedId === message.id ? 'Copied' : 'Copy'}
-                        className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                        className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 min-h-11 min-w-11"
                       >
                         {copiedId === message.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                       </button>
@@ -921,7 +921,7 @@ export function AIChatSupport({
                           disabled={loading}
                           aria-label="Regenerate reply"
                           title="Regenerate reply"
-                          className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 disabled:opacity-40"
+                          className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 disabled:opacity-40 min-h-11 min-w-11"
                         >
                           <RefreshCw className="h-3.5 w-3.5" />
                         </button>
@@ -1028,7 +1028,7 @@ export function AIChatSupport({
                 onClick={() => setAttachment(null)}
                 aria-label="Remove screenshot"
                 title="Remove screenshot"
-                className="flex-none rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-600"
+                className="flex-none rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-600 min-h-11 min-w-11"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

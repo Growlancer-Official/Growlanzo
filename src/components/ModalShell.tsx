@@ -140,7 +140,7 @@ export function ModalShell({
         {showClose && (
           <button
             onClick={onCloseRef.current}
-            className="absolute top-3 right-3 z-20 p-2 rounded-full bg-white/90 hover:bg-white shadow-md hover:shadow-lg border border-slate-200/50 transition-all duration-200 hover:scale-105"
+            className="absolute top-3 right-3 z-20 p-2 rounded-full bg-white/90 hover:bg-white shadow-md hover:shadow-lg border border-slate-200/50 transition-all duration-200 hover:scale-105 min-h-11 min-w-11"
             aria-label="Close modal"
           >
             <X className="w-4 h-4 text-slate-600 hover:text-slate-900 transition-colors" />

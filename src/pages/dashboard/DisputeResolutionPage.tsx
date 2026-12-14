@@ -424,8 +424,7 @@ export function DisputeResolutionPage() {
               }}
               placeholder="Type a message..."
               rows={2}
-              className="flex-1 resize-none rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 placeholder:text-slate-400"
-            />
+              className="flex-1 resize-none rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 placeholder:text-slate-400" aria-label="Type a message..." />
             <button
               onClick={handleSendMessage}
               disabled={!newMessage.trim() || sendingMessage}

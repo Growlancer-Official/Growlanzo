@@ -254,7 +254,7 @@ export function AdminSubscriptionsPage() {
           <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
             <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search by user or plan..." className="w-full pl-9 pr-3 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" />
+              placeholder="Search by user or plan..." className="w-full pl-9 pr-3 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="Search by user or plan..." />
           </div>
           <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
             className="bg-slate-800 border border-white/5 text-[10px] font-bold uppercase rounded-lg px-3 py-2 text-slate-300 cursor-pointer">
@@ -312,7 +312,7 @@ export function AdminSubscriptionsPage() {
                         {/* Send Email */}
                         {sub.profile?.email && (
                           <button onClick={() => handleSendEmail(sub.profile.email!)}
-                            className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors" title="Send Email">
+                            className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors min-h-11 min-w-11" title="Send Email">
                             <Mail className="w-3.5 h-3.5" />
                           </button>
                         )}
@@ -320,7 +320,7 @@ export function AdminSubscriptionsPage() {
                         {sub.status === 'active' && (
                           <button onClick={() => handleCancelSubscription(sub.id, sub.profile?.name || 'User', sub)}
                             disabled={actionLoading === `cancel-${sub.id}`}
-                            className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors" title="Cancel Subscription">
+                            className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors min-h-11 min-w-11" title="Cancel Subscription">
                             {actionLoading === `cancel-${sub.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Ban className="w-3.5 h-3.5" />}
                           </button>
                         )}
@@ -328,7 +328,7 @@ export function AdminSubscriptionsPage() {
                         {(sub.status === 'cancelled' || sub.status === 'expired') && (
                           <button onClick={() => handleReactivateSubscription(sub.id, sub.profile?.name || 'User')}
                             disabled={actionLoading === `reactivate-${sub.id}`}
-                            className="p-1.5 hover:bg-emerald-500/10 rounded-lg text-emerald-400 transition-colors" title="Reactivate Subscription">
+                            className="p-1.5 hover:bg-emerald-500/10 rounded-lg text-emerald-400 transition-colors min-h-11 min-w-11" title="Reactivate Subscription">
                             {actionLoading === `reactivate-${sub.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
                           </button>
                         )}
@@ -340,7 +340,7 @@ export function AdminSubscriptionsPage() {
                         )}
                         <button onClick={() => handleDeleteSubscription(sub.id, sub.profile?.name || 'User')}
                           disabled={actionLoading === `delete-${sub.id}`}
-                          className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors" title="Delete Subscription">
+                          className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors min-h-11 min-w-11" title="Delete Subscription">
                           {actionLoading === `delete-${sub.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                         </button>
                       </div>

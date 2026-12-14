@@ -419,8 +419,7 @@ function ApplicationForm({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. Your full name"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. Your full name" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
@@ -432,8 +431,7 @@ function ApplicationForm({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="e.g. you@example.com"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. you@example.com" />
                   </div>                  <div>
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
                       Phone (optional)</label>
@@ -442,8 +440,7 @@ function ApplicationForm({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="e.g. +1 555 123 4567"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. +1 555 123 4567" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Country (optional)</label>
@@ -452,8 +449,7 @@ function ApplicationForm({
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
                       placeholder="e.g. India, USA, UK"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. India, USA, UK" />
                   </div>
                 </div>
               </div>
@@ -472,8 +468,7 @@ function ApplicationForm({
                       value={university}
                       onChange={(e) => setUniversity(e.target.value)}
                       placeholder="e.g. MIT, Stanford, Delhi University"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. MIT, Stanford, Delhi University" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Degree (optional)</label>
@@ -482,8 +477,7 @@ function ApplicationForm({
                       value={degree}
                       onChange={(e) => setDegree(e.target.value)}
                       placeholder="e.g. B.Tech, B.Sc, MCA"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. B.Tech, B.Sc, MCA" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Graduation Year (optional)</label>
@@ -506,8 +500,7 @@ function ApplicationForm({
                       value={googleMeetLink}
                       onChange={(e) => setGoogleMeetLink(e.target.value)}
                       placeholder="your.email@gmail.com (for interview scheduling)"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="your.email@gmail.com (for interview scheduling)" />
                   </div>
                 </div>
               </div>
@@ -529,8 +522,7 @@ function ApplicationForm({
                       value={linkedinUrl}
                       onChange={(e) => setLinkedinUrl(e.target.value)}
                       placeholder="https://linkedin.com/in/username"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="https://linkedin.com/in/username" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">GitHub Profile (optional)</label>
@@ -539,8 +531,7 @@ function ApplicationForm({
                       value={githubUrl}
                       onChange={(e) => setGithubUrl(e.target.value)}
                       placeholder="https://github.com/username"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="https://github.com/username" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
@@ -552,8 +543,7 @@ function ApplicationForm({
                       value={portfolioUrl}
                       onChange={(e) => setPortfolioUrl(e.target.value)}
                       placeholder="https://github.com/username or https://myportfolio.com"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="https://github.com/username or https://myportfolio.com" />
                   </div>
                 </div>
               </div>
@@ -584,7 +574,7 @@ function ApplicationForm({
                           <button
                             type="button"
                             onClick={(e) => { e.preventDefault(); setResumeFile(null); }}
-                            className="p-1 hover:bg-slate-200 rounded-full transition-colors"
+                            className="p-1 hover:bg-slate-200 rounded-full transition-colors min-h-11 min-w-11"
                           >
                             <X className="w-4 h-4 text-slate-400" />
                           </button>
@@ -602,8 +592,7 @@ function ApplicationForm({
                                 toast.error('Invalid File', 'Only PDF files are accepted.');
                               }
                             }
-                          }}
-                        />
+                          }} aria-label="File upload" />
                       </label>
                     </div>
                   </div>
@@ -622,8 +611,7 @@ function ApplicationForm({
                       value={resumeUrl}
                       onChange={(e) => setResumeUrl(e.target.value)}
                       placeholder="https://drive.google.com/your-resume"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="https://drive.google.com/your-resume" />
                   </div>
                 </div>
               </div>
@@ -640,8 +628,7 @@ function ApplicationForm({
                   value={coverLetter}
                   onChange={(e) => setCoverLetter(e.target.value)}
                   placeholder="Tell us about your background, relevant experience, and why you're interested in this internship..."
-                  className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all resize-none"
-                />
+                  className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all resize-none" aria-label="Tell us about your background, relevant experience, and why you're interested in this internship..." />
               </div>
 
               {/* Section: Motivation */}
@@ -657,8 +644,7 @@ function ApplicationForm({
                     value={whyGrowlanzo}
                     onChange={(e) => setWhyGrowlanzo(e.target.value)}
                     placeholder="What excites you about working at an early-stage startup? What do you hope to learn?"
-                    className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all resize-none"
-                  />
+                    className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all resize-none" aria-label="What excites you about working at an early-stage startup? What do you hope to learn?" />
                 </div>
               </div>
 
@@ -679,8 +665,7 @@ function ApplicationForm({
                         step={5}
                         value={weeklyAvailability}
                         onChange={(e) => setWeeklyAvailability(Number(e.target.value))}
-                        className="flex-1 accent-emerald-600"
-                      />
+                        className="flex-1 accent-emerald-600" aria-label="Text input" />
                       <span className="text-sm font-bold text-slate-700 w-8 text-right">{weeklyAvailability}h</span>
                     </div>
                   </div>
@@ -690,8 +675,7 @@ function ApplicationForm({
                       type="date"
                       value={availableFrom}
                       onChange={(e) => setAvailableFrom(e.target.value)}
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="Date" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Available To (optional)</label>
@@ -699,8 +683,7 @@ function ApplicationForm({
                       type="date"
                       value={availableTo}
                       onChange={(e) => setAvailableTo(e.target.value)}
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
-                    />
+                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="Date" />
                   </div>
                 </div>
               </div>

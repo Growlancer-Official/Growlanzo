@@ -932,7 +932,7 @@ export function ProSubscriptionPage() {
             <button
               type="button"
               onClick={() => setShowPayPal(false)}
-              className="absolute top-3 right-3 z-20 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 transition-colors"
+              className="absolute top-3 right-3 z-20 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 transition-colors min-h-11 min-w-11"
               aria-label="Close"
             >
               <X className="w-5 h-5" />

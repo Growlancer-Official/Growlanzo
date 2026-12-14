@@ -85,6 +85,9 @@ jobs:
           path: dist/
           retention-days: 7
 
+      - name: Bundle budget check
+        run: npm run budget:check
+
   element-audit:
     name: Element audit (375/768/1280)
     runs-on: ubuntu-latest
@@ -171,6 +174,11 @@ jobs:
             sleep 1
           done
           curl -sf http://127.0.0.1:4174/ >/dev/null || (echo "server did not start" && cat server.log && exit 1)
+
+      - name: Smoke test (critical public flows)
+        env:
+          E2E_CHROME_PATH: ${{ runner.home }}/.cache/chrome-for-testing/chrome-linux64/chrome
+        run: node scripts/e2e/smoke-critical-flows.mjs --base=http://127.0.0.1:4174
 
       # Strict mode: any Section-1 finding fails CI. Uses the build artifact
       # from the build job so the audited bundle is exactly what passed tests.

@@ -290,8 +290,7 @@ export function AdminIdentityVerificationPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search by name or user ID…"
-              className="w-full rounded-lg border border-white/5 bg-slate-800/50 py-2 pl-9 pr-3 text-sm text-slate-300 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-            />
+              className="w-full rounded-lg border border-white/5 bg-slate-800/50 py-2 pl-9 pr-3 text-sm text-slate-300 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="Search by name or user ID…" />
           </div>
           <button
             type="button"

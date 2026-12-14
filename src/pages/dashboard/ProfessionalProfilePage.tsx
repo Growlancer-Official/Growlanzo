@@ -941,7 +941,7 @@ export function ProfessionalProfilePage() {
                   <User className="w-7 h-7 text-slate-400" />
                 </div>
               )}
-              <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleAvatarUpload} className="hidden" />
+              <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleAvatarUpload} className="hidden" aria-label="File upload" />
               <button onClick={() => fileInputRef.current?.click()} disabled={uploadingAvatar} aria-label="Upload profile photo"
                 className="absolute bottom-0 right-0 w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-50 shadow-lg">
                 {uploadingAvatar ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
@@ -1027,7 +1027,7 @@ export function ProfessionalProfilePage() {
                 {isEditing ? (
                   <textarea value={formData.bio} onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                     rows={4} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
-                    placeholder="Tell clients about yourself..." />
+                    placeholder="Tell clients about yourself..." aria-label="Tell clients about yourself..." />
                 ) : (
                   <p className="text-slate-600 leading-relaxed">{formData.bio || 'No bio added yet. Edit your profile to add a description.'}</p>
                 )}
@@ -1040,7 +1040,7 @@ export function ProfessionalProfilePage() {
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Professional Title</h3>
                     <input type="text" value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                      placeholder="e.g., Full Stack Developer, UI/UX Designer" />
+                      placeholder="e.g., Full Stack Developer, UI/UX Designer" aria-label="e.g., Full Stack Developer, UI/UX Designer" />
                   </div>
 
                   {/* Professional Info */}
@@ -1065,7 +1065,7 @@ export function ProfessionalProfilePage() {
                               const parsed = raw === '' ? 0 : parseFloat(raw);
                               setFormData({ ...formData, hourly_rate: Number.isFinite(parsed) && parsed >= 0 ? parsed : 0 });
                             }}
-                            className="w-full pl-8 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="15000" />
+                            className="w-full pl-8 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="15000" aria-label="15000" />
                         </div>
                         <p className="text-xs text-slate-400 mt-1.5">One fixed price per project — the "from" price clients see on your profile. Growlanzo has no hourly billing.</p>
                       </div>
@@ -1086,20 +1086,20 @@ export function ProfessionalProfilePage() {
                             const parsed = raw === '' ? 0 : parseFloat(raw);
                             setFormData({ ...formData, experience: Number.isFinite(parsed) && parsed >= 0 ? parsed : 0 });
                           }}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g. 5 or 2.5" />
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g. 5 or 2.5" aria-label="e.g. 5 or 2.5" />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">Location</label>
                         <div className="relative">
                           <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                           <input type="text" value={formData.location} onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                            className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="City, Country" />
+                            className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="City, Country" aria-label="City, Country" />
                         </div>
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">Portfolio URL</label>
                         <input type="url" value={formData.portfolio_url} onChange={(e) => setFormData({ ...formData, portfolio_url: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="https://yourportfolio.com" />
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="https://yourportfolio.com" aria-label="https://yourportfolio.com" />
                       </div>
                     </div>
                   </div>
@@ -1126,7 +1126,7 @@ export function ProfessionalProfilePage() {
                     {/* Free-text skill input (quick add) */}
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={skillInput} onChange={(e) => setSkillInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addSkill())}
-                        className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., React, Node.js, Python" />
+                        className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., React, Node.js, Python" aria-label="e.g., React, Node.js, Python" />
                       <button type="button" onClick={addSkill} className="px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors">Add</button>
                     </div>
                     <div className="flex flex-wrap gap-3">
@@ -1144,7 +1144,7 @@ export function ProfessionalProfilePage() {
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Languages</h3>
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={languageInput} onChange={(e) => setLanguageInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addLanguage())}
-                        className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., English, Spanish" />
+                        className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., English, Spanish" aria-label="e.g., English, Spanish" />
                       <button type="button" onClick={addLanguage} className="px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors">Add</button>
                     </div>
                     <div className="flex flex-wrap gap-3">
@@ -1162,7 +1162,7 @@ export function ProfessionalProfilePage() {
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Education</h3>
                     <textarea rows={2} value={formData.education} onChange={(e) => setFormData({ ...formData, education: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
-                      placeholder="e.g., B.S. Computer Science, MIT" />
+                      placeholder="e.g., B.S. Computer Science, MIT" aria-label="e.g., B.S. Computer Science, MIT" />
                   </div>
 
                   {/* Certifications */}
@@ -1170,7 +1170,7 @@ export function ProfessionalProfilePage() {
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Certifications</h3>
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={certInput} onChange={(e) => setCertInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCert())}
-                        className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., AWS Certified" />
+                        className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., AWS Certified" aria-label="e.g., AWS Certified" />
                       <button type="button" onClick={addCert} className="px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors">Add</button>
                     </div>
                     <div className="flex flex-wrap gap-3">
@@ -1186,7 +1186,7 @@ export function ProfessionalProfilePage() {
                   {/* Availability */}
                   <div className="flex items-center gap-1.5 p-4 bg-slate-50 rounded-xl">
                     <input type="checkbox" checked={formData.availability} onChange={(e) => setFormData({ ...formData, availability: e.target.checked })}
-                      className="w-4 h-4 text-emerald-600 rounded border-slate-300 cursor-pointer" />
+                      className="w-4 h-4 text-emerald-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
                     <label className="flex-1 text-sm font-medium text-slate-700 cursor-pointer">I'm available to take new projects</label>
                   </div>
                 </>
@@ -1352,7 +1352,7 @@ export function ProfessionalProfilePage() {
                       <label className="block text-sm font-medium text-slate-700 mb-2">Full Name</label>
                       <input type="text" value={accountData.name} onChange={(e) => setAccountData({ ...accountData, name: e.target.value })}
                         disabled={nameLock.locked}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed" placeholder="Your full name" />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed" placeholder="Your full name" aria-label="Your full name" />
                       {nameLock.locked && (
                         <p className="text-xs text-amber-600 mt-1 flex items-center gap-1">
                           <Lock className="w-3.5 h-3.5" /> Name locked for security — you can change it on {nameLock.unlockDate}.
@@ -1361,7 +1361,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-2">Email</label>
-                      <input type="email" value={accountData.email} disabled className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 cursor-not-allowed" />
+                      <input type="email" value={accountData.email} disabled className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 cursor-not-allowed" aria-label="Email" />
                       <p className="text-xs text-slate-400 mt-1">Email cannot be changed here. Contact support.</p>
                       <EmailVerificationCard showEmail={false} className="mt-2" />
                     </div>
@@ -1370,12 +1370,12 @@ export function ProfessionalProfilePage() {
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-2">Username</label>
                       <input type="text" value={accountData.username} onChange={(e) => setAccountData({ ...accountData, username: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="your-username" />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="your-username" aria-label="your-username" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-2">Phone</label>
                       <input type="tel" value={accountData.phone} onChange={(e) => setAccountData({ ...accountData, phone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="+1 (555) 000-0000" />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="+1 (555) 000-0000" aria-label="+1 (555) 000-0000" />
                     </div>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1453,7 +1453,7 @@ export function ProfessionalProfilePage() {
                       <label className="block text-sm font-medium text-slate-700 mb-2">New Password</label>
                       <div className="relative">
                         <input type={securityData.showNewPassword ? 'text' : 'password'} value={securityData.newPassword} onChange={(e) => setSecurityData({ ...securityData, newPassword: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all pr-10" />
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all pr-10" aria-label="Text input" />
                         <button type="button" onClick={() => setSecurityData({ ...securityData, showNewPassword: !securityData.showNewPassword })}
                           aria-label={securityData.showNewPassword ? 'Hide new password' : 'Show new password'}
                           className="absolute right-4 top-1/2 -translate-y-1/2">
@@ -1464,7 +1464,7 @@ export function ProfessionalProfilePage() {
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-2">Confirm Password</label>
                       <input type="password" autoComplete="new-password" value={securityData.confirmPassword} onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Password" />
                     </div>
                   </div>
                   <label className="flex items-center gap-1.5 p-4 bg-slate-50 rounded-xl cursor-pointer">
@@ -1472,8 +1472,7 @@ export function ProfessionalProfilePage() {
                       type="checkbox"
                       checked={signOutOthers}
                       onChange={(e) => setSignOutOthers(e.target.checked)}
-                      className="w-4 h-4 text-emerald-600 rounded border-slate-300 cursor-pointer"
-                    />
+                      className="w-4 h-4 text-emerald-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
                     <div>
                       <p className="font-medium text-slate-900 text-sm">Sign out all other sessions</p>
                       <p className="text-xs text-slate-500">Log out every other device after the password change</p>
@@ -1507,8 +1506,7 @@ export function ProfessionalProfilePage() {
                             maxLength={6}
                             inputMode="numeric"
                             autoFocus
-                            className="w-28 px-3 py-2 text-sm text-center font-mono border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                          />
+                            className="w-28 px-3 py-2 text-sm text-center font-mono border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="6-digit code" />
                           <button onClick={() => void performDisable2FA()} disabled={twoFactorLoading}
                             className="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded-xl hover:bg-red-600 transition-colors disabled:opacity-50">
                             {twoFactorLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirm'}
@@ -1544,7 +1542,7 @@ export function ProfessionalProfilePage() {
                       <label className="block text-sm font-medium text-slate-700 mb-2">Verify Code</label>
                       <div className="flex gap-3">
                         <input type="text" value={twoFactorCode} onChange={(e) => setTwoFactorCode(e.target.value)} placeholder="000000" maxLength={6}
-                          className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-center text-lg font-mono tracking-widest" />
+                          className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-center text-lg font-mono tracking-widest" aria-label="000000" />
                         <button onClick={handleVerify2FA} disabled={twoFactorLoading || twoFactorCode.length !== 6}
                           className="px-3 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50">{twoFactorLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Verify'}</button>
                       </div>
@@ -1630,7 +1628,7 @@ export function ProfessionalProfilePage() {
                         {Object.entries(value).map(([type, enabled]) => (
                           <label key={type} className="flex items-center gap-3 cursor-pointer">
                             <input type="checkbox" checked={enabled} onChange={(e) => setNotifications({ ...notifications, [key]: { ...value, [type]: e.target.checked } })}
-                              className="w-4 h-4 text-emerald-600 rounded border-slate-300" />
+                              className="w-4 h-4 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
                             <span className="text-sm text-slate-600 capitalize">{type === 'inApp' ? 'In-App' : type === 'push' ? 'Push' : 'Email'}</span>
                           </label>
                         ))}
@@ -1715,7 +1713,7 @@ export function ProfessionalProfilePage() {
                     <div key={key} className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
                       <div><p className="font-medium text-slate-900">{label}</p><p className="text-sm text-slate-600">{desc}</p></div>
                       <input type="checkbox" checked={(privacy as any)[key]} disabled aria-disabled="true" readOnly
-                        className="w-4 h-4 text-emerald-600 rounded border-slate-300 opacity-60" />
+                        className="w-4 h-4 text-emerald-600 rounded border-slate-300 opacity-60" aria-label="Checkbox" />
                     </div>
                   ))}
                 </div>
@@ -1831,7 +1829,7 @@ export function ProfessionalProfilePage() {
                         <div>
                           <label className="block text-sm font-medium text-slate-700 mb-2">UPI ID <span className="text-red-400">*</span></label>
                           <input type="text" value={newPayout.upiId} onChange={(e) => setNewPayout({ ...newPayout, upiId: e.target.value })}
-                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="yourname@upi" />
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="yourname@upi" aria-label="yourname@upi" />
                           <p className="text-xs text-slate-400 mt-1">e.g. yourname@okhdfcbank, yourname@ybl — paid via RazorpayX (INR)</p>
                         </div>
                       )}
@@ -1839,21 +1837,21 @@ export function ProfessionalProfilePage() {
                         <>
                           <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">Account Holder Name <span className="text-red-400">*</span></label>
-                            <input type="text" value={newPayout.accountHolderName} onChange={(e) => setNewPayout({ ...newPayout, accountHolderName: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" />
+                            <input type="text" value={newPayout.accountHolderName} onChange={(e) => setNewPayout({ ...newPayout, accountHolderName: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                               <label className="block text-sm font-medium text-slate-700 mb-2">Bank Name</label>
-                              <input type="text" value={newPayout.bankName} onChange={(e) => setNewPayout({ ...newPayout, bankName: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g. HDFC Bank" />
+                              <input type="text" value={newPayout.bankName} onChange={(e) => setNewPayout({ ...newPayout, bankName: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g. HDFC Bank" aria-label="e.g. HDFC Bank" />
                             </div>
                             <div>
                               <label className="block text-sm font-medium text-slate-700 mb-2">IFSC Code <span className="text-red-400">*</span></label>
-                              <input type="text" value={newPayout.ifscCode} onChange={(e) => setNewPayout({ ...newPayout, ifscCode: e.target.value.toUpperCase() })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all uppercase" placeholder="HDFC0001234" />
+                              <input type="text" value={newPayout.ifscCode} onChange={(e) => setNewPayout({ ...newPayout, ifscCode: e.target.value.toUpperCase() })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all uppercase" placeholder="HDFC0001234" aria-label="HDFC0001234" />
                             </div>
                           </div>
                           <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">Account Number <span className="text-red-400">*</span></label>
-                            <input type="text" value={newPayout.accountNumber} onChange={(e) => setNewPayout({ ...newPayout, accountNumber: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" />
+                            <input type="text" value={newPayout.accountNumber} onChange={(e) => setNewPayout({ ...newPayout, accountNumber: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
                           </div>
                           <p className="text-xs text-slate-400 mt-1">Bank transfers are processed via RazorpayX (INR)</p>
                         </>
@@ -1924,11 +1922,11 @@ export function ProfessionalProfilePage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-2">Why are you leaving? (optional)</label>
-                    <textarea rows={3} value={deletionReason} onChange={(e) => setDeletionReason(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all resize-none" placeholder="Help us improve..." />
+                    <textarea rows={3} value={deletionReason} onChange={(e) => setDeletionReason(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all resize-none" placeholder="Help us improve..." aria-label="Help us improve..." />
                   </div>
                   <div className="p-4 bg-slate-50 rounded-xl">
                     <label className="flex items-start gap-1.5 cursor-pointer">
-                      <input type="checkbox" checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-1 w-4 h-4 text-red-600 rounded border-slate-300 cursor-pointer" />
+                      <input type="checkbox" checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-1 w-4 h-4 text-red-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
                       <div><p className="font-medium text-slate-900">I understand this action is irreversible</p><p className="text-sm text-slate-500">I confirm permanent deletion</p></div>
                     </label>
                   </div>
@@ -1945,7 +1943,7 @@ export function ProfessionalProfilePage() {
                     <p className="text-sm text-red-700 mt-1">Type <strong>DELETE</strong> below to confirm</p>
                   </div>
                   <input type="text" value={deletionConfirm} onChange={(e) => setDeletionConfirm(e.target.value)} placeholder="Type DELETE to confirm"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-center text-xl font-bold" />
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-center text-xl font-bold" aria-label="Type DELETE to confirm" />
                   <div className="flex gap-1.5">
                     <button onClick={() => { setDeletionStep('initial'); setDeletionConfirm(''); }} className="flex-1 px-3 py-3 bg-slate-100 text-slate-700 font-medium rounded-xl hover:bg-slate-200 transition-all">Cancel</button>
                     <button onClick={handleRequestDeletion} disabled={deletionConfirm !== 'DELETE'}

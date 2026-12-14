@@ -114,7 +114,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
                 <button
                   type="button"
                   onClick={() => setExistingUser(false)}
-                  className="p-1 rounded-lg hover:bg-amber-100 transition-colors"
+                  className="p-1 rounded-lg hover:bg-amber-100 transition-colors min-h-11 min-w-11"
                   aria-label="Dismiss"
                 >
                   <X className="w-4 h-4 text-amber-500" />
@@ -166,8 +166,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
                 value="freelancer"
                 checked={role === 'freelancer'}
                 onChange={() => { setRole('freelancer'); setError(null); }}
-                className="sr-only"
-              />
+                className="sr-only" aria-label="Option" />
               <div className={`shrink-0 flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-lg border ${
                 role === 'freelancer'
                   ? 'bg-emerald-100 border-emerald-200 text-emerald-600'
@@ -197,8 +196,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
                 value="client"
                 checked={role === 'client'}
                 onChange={() => { setRole('client'); setError(null); }}
-                className="sr-only"
-              />
+                className="sr-only" aria-label="Option" />
               <div className={`shrink-0 flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-lg border ${
                 role === 'client'
                   ? 'bg-emerald-100 border-emerald-200 text-emerald-600'

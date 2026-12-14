@@ -302,10 +302,10 @@ export function ClientFreelancerSearchPage() {
           {savedSearches.map((search) => (
             <div key={search.id} className="flex items-center gap-1 px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-sm flex-shrink-0">
               <button onClick={() => loadSavedSearch(search)} className="font-medium text-slate-700 hover:text-emerald-600 transition-colors">{search.name}</button>
-              <button onClick={() => handleToggleNotify(search)} className="p-1 text-slate-400 hover:text-emerald-600" title={search.notify_new_results ? 'Notifications on' : 'Notifications off'}>
+              <button onClick={() => handleToggleNotify(search)} className="p-1 text-slate-400 hover:text-emerald-600 min-h-11 min-w-11" title={search.notify_new_results ? 'Notifications on' : 'Notifications off'}>
                 {search.notify_new_results ? <Bell className="w-4 h-4 text-emerald-500" /> : <BellOff className="w-4 h-4" />}
               </button>
-              <button onClick={() => handleDeleteSaved(search.id)} aria-label="Delete saved search" className="p-1 text-slate-400 hover:text-red-500">
+              <button onClick={() => handleDeleteSaved(search.id)} aria-label="Delete saved search" className="p-1 text-slate-400 hover:text-red-500 min-h-11 min-w-11">
                 <Trash2 className="w-4 h-4" />
               </button>
             </div>
@@ -356,10 +356,10 @@ export function ClientFreelancerSearchPage() {
               <option value="All">All Categories</option>
               {categories.map((cat) => (<option key={cat} value={cat}>{cat}</option>))}
             </select>
-            <input type="number" value={minRate} onChange={(e) => setMinRate(e.target.value)} placeholder="Min" className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <input type="number" value={maxRate} onChange={(e) => setMaxRate(e.target.value)} placeholder="Max" className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input type="number" value={minRate} onChange={(e) => setMinRate(e.target.value)} placeholder="Min" className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Min" />
+            <input type="number" value={maxRate} onChange={(e) => setMaxRate(e.target.value)} placeholder="Max" className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Max" />
             <label className="flex items-center gap-3 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer">
-              <input type="checkbox" checked={availabilityOnly} onChange={(e) => setAvailabilityOnly(e.target.checked)} className="w-4 h-4 rounded border-slate-300 text-emerald-600" />
+              <input type="checkbox" checked={availabilityOnly} onChange={(e) => setAvailabilityOnly(e.target.checked)} className="w-4 h-4 rounded border-slate-300 text-emerald-600" aria-label="Checkbox" />
               <span className="text-sm font-medium text-slate-700">Available Now</span>
             </label>
           </div>
@@ -477,8 +477,7 @@ export function ClientFreelancerSearchPage() {
                   rows={3}
                   maxLength={500}
                   placeholder="Why do you want to work with them?"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
-                />
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none" aria-label="Why do you want to work with them?" />
               </>
             )}
 
@@ -502,7 +501,7 @@ export function ClientFreelancerSearchPage() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={() => setShowSaveModal(false)}>
           <div className="bg-white rounded-xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-slate-900 mb-2">Save This Search</h3>
-            <input type="text" value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="e.g. React developers under 500" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input type="text" value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="e.g. React developers under 500" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. React developers under 500" />
             <div className="flex gap-1.5">
               <button onClick={() => setShowSaveModal(false)} className="flex-1 px-4 py-2.5 border border-slate-200 text-slate-700 rounded-xl text-sm font-medium hover:bg-slate-50">Cancel</button>
               <button onClick={handleSaveSearch} disabled={!saveName.trim()} className="flex-1 px-4 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-medium hover:bg-emerald-700 disabled:opacity-50">Save Search</button>

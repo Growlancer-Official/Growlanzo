@@ -1141,7 +1141,7 @@ export function ClientSettingsPage() {
                       )}
                     </div>
                     <div className="flex-1">
-                      <input ref={logoInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml" onChange={handleLogoUpload} className="hidden" />
+                      <input ref={logoInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml" onChange={handleLogoUpload} className="hidden" aria-label="File upload" />
                       <div className="flex gap-3">
                         <button type="button" onClick={() => logoInputRef.current?.click()} disabled={uploadingLogo}
                           className="flex items-center gap-3 px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-emerald-300 transition-all disabled:opacity-50">
@@ -1222,8 +1222,7 @@ export function ClientSettingsPage() {
                             gstError
                               ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-200'
                               : 'border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200'
-                          }`}
-                        />
+                          }`} aria-label="e.g. 27AABCS1234F1Z5" />
                         {gstError ? (
                           <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1">
                             <AlertCircle className="w-4 h-4" /> {gstError}
@@ -1253,7 +1252,7 @@ export function ClientSettingsPage() {
                     <div className="relative">
                       <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                       <input type="url" value={companyData.website} onChange={(e) => setCompanyData({ ...companyData, website: e.target.value })}
-                        className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="https://yourcompany.com" />
+                        className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="https://yourcompany.com" aria-label="https://yourcompany.com" />
                     </div>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1281,7 +1280,7 @@ export function ClientSettingsPage() {
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-2">Description</label>
                     <textarea rows={4} value={companyData.description} onChange={(e) => setCompanyData({ ...companyData, description: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none" placeholder="Tell freelancers about your company..." />
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none" placeholder="Tell freelancers about your company..." aria-label="Tell freelancers about your company..." />
                   </div>
                   <div className="flex justify-end">
                     <button type="submit" disabled={saving}
@@ -1358,8 +1357,7 @@ export function ClientSettingsPage() {
                               onChange={(e) => setNameDraft(e.target.value)}
                               autoFocus
                               maxLength={60}
-                              className="w-full sm:w-64 min-w-0 px-3 py-2 rounded-lg border border-emerald-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium text-slate-900"
-                            />
+                              className="w-full sm:w-64 min-w-0 px-3 py-2 rounded-lg border border-emerald-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium text-slate-900" aria-label="Text input" />
                             <button
                               type="submit"
                               disabled={savingName}
@@ -1428,8 +1426,7 @@ export function ClientSettingsPage() {
                         onChange={(e) => setNewEmail(e.target.value)}
                         placeholder="you@newcompany.com"
                         autoComplete="email"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                      />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="you@newcompany.com" />
                     </div>
                     <button
                       type="submit"
@@ -1469,8 +1466,7 @@ export function ClientSettingsPage() {
                         onChange={(e) => setInviteEmail(e.target.value)}
                         placeholder="colleague@company.com"
                         autoComplete="off"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                      />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="colleague@company.com" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-2">Role</label>
@@ -1600,7 +1596,7 @@ export function ClientSettingsPage() {
                     <label className="block text-sm font-medium text-slate-700 mb-2">New Password</label>
                     <div className="relative">
                       <input type={securityData.showNewPassword ? 'text' : 'password'} value={securityData.newPassword} onChange={(e) => setSecurityData({ ...securityData, newPassword: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all pr-10" />
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all pr-10" aria-label="Text input" />
                       <button type="button" onClick={() => setSecurityData({ ...securityData, showNewPassword: !securityData.showNewPassword })}
                         aria-label={securityData.showNewPassword ? 'Hide new password' : 'Show new password'}
                         className="absolute right-4 top-1/2 -translate-y-1/2">
@@ -1611,15 +1607,14 @@ export function ClientSettingsPage() {
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-2">Confirm Password</label>
                     <input type="password" autoComplete="new-password" value={securityData.confirmPassword} onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" />
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Password" />
                   </div>
                   <label className="flex items-center gap-3 p-4 bg-slate-50 rounded-xl cursor-pointer">
                     <input
                       type="checkbox"
                       checked={signOutOthers}
                       onChange={(e) => setSignOutOthers(e.target.checked)}
-                      className="w-4 h-4 text-emerald-600 rounded border-slate-300 cursor-pointer"
-                    />
+                      className="w-4 h-4 text-emerald-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
                     <div>
                       <p className="font-medium text-slate-900 text-sm">Sign out all other sessions</p>
                       <p className="text-xs text-slate-500">Log out every other device after the password change</p>
@@ -1657,8 +1652,7 @@ export function ClientSettingsPage() {
                               maxLength={6}
                               inputMode="numeric"
                               autoFocus
-                              className="w-28 px-3 py-2 text-sm text-center font-mono border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                            />
+                              className="w-28 px-3 py-2 text-sm text-center font-mono border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="6-digit code" />
                             <button onClick={() => void performDisable2FA()} disabled={twoFactorLoading}
                               className="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded-xl hover:bg-red-600 transition-colors disabled:opacity-50">
                               {twoFactorLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirm'}
@@ -1695,7 +1689,7 @@ export function ClientSettingsPage() {
                       <label className="block text-sm font-medium text-slate-700 mb-2">Verify Code</label>
                       <div className="flex gap-3">
                         <input type="text" value={twoFactorCode} onChange={(e) => setTwoFactorCode(e.target.value)} placeholder="000000" maxLength={6}
-                          className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-center text-lg font-mono tracking-widest" />
+                          className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-center text-lg font-mono tracking-widest" aria-label="000000" />
                         <button onClick={handleVerify2FA} disabled={twoFactorLoading || twoFactorCode.length !== 6}
                           className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                           {twoFactorLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Verify'}
@@ -1771,7 +1765,7 @@ export function ClientSettingsPage() {
                           <label key={type} className="flex items-center gap-3 cursor-pointer">
                             <input type="checkbox" checked={enabled}
                               onChange={(e) => setNotifications({ ...notifications, [key]: { ...value, [type]: e.target.checked } })}
-                              className="w-4 h-4 text-emerald-600 rounded border-slate-300" />
+                              className="w-4 h-4 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
                             <span className="text-sm text-slate-600 capitalize">{type.replace(/([A-Z])/g, ' $1').trim()}</span>
                           </label>
                         ))}
@@ -1840,19 +1834,19 @@ export function ClientSettingsPage() {
                   </div>
                   <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
                     <div><p className="font-medium text-slate-900">Allow Direct Messages</p><p className="text-sm text-slate-600">Allow freelancers to contact you directly</p></div>
-                    <input type="checkbox" checked={privacy.allowDirectMessages} onChange={(e) => setPrivacy({ ...privacy, allowDirectMessages: e.target.checked })} className="w-5 h-5 text-emerald-600 rounded border-slate-300" />
+                    <input type="checkbox" checked={privacy.allowDirectMessages} onChange={(e) => setPrivacy({ ...privacy, allowDirectMessages: e.target.checked })} className="w-5 h-5 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
                   </div>
                   <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
                     <div><p className="font-medium text-slate-900">Show Online Status</p><p className="text-sm text-slate-600">Let freelancers see when you're online</p></div>
-                    <input type="checkbox" checked={privacy.showOnlineStatus} onChange={(e) => setPrivacy({ ...privacy, showOnlineStatus: e.target.checked })} className="w-5 h-5 text-emerald-600 rounded border-slate-300" />
+                    <input type="checkbox" checked={privacy.showOnlineStatus} onChange={(e) => setPrivacy({ ...privacy, showOnlineStatus: e.target.checked })} className="w-5 h-5 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
                   </div>
                   <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
                     <div><p className="font-medium text-slate-900">Show Total Spend</p><p className="text-sm text-slate-600">Display your total platform spending on your profile</p></div>
-                    <input type="checkbox" checked={privacy.showTotalSpend} onChange={(e) => setPrivacy({ ...privacy, showTotalSpend: e.target.checked })} className="w-5 h-5 text-emerald-600 rounded border-slate-300" />
+                    <input type="checkbox" checked={privacy.showTotalSpend} onChange={(e) => setPrivacy({ ...privacy, showTotalSpend: e.target.checked })} className="w-5 h-5 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
                   </div>
                   <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
                     <div><p className="font-medium text-slate-900">Show Active Projects</p><p className="text-sm text-slate-600">Display your active projects on your profile</p></div>
-                    <input type="checkbox" checked={privacy.showActiveProjects} onChange={(e) => setPrivacy({ ...privacy, showActiveProjects: e.target.checked })} className="w-5 h-5 text-emerald-600 rounded border-slate-300" />
+                    <input type="checkbox" checked={privacy.showActiveProjects} onChange={(e) => setPrivacy({ ...privacy, showActiveProjects: e.target.checked })} className="w-5 h-5 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
                   </div>
                   <div className="flex justify-end pt-4 border-t border-slate-100">
                     <button onClick={handlePrivacySave} disabled={saving}
@@ -1935,13 +1929,13 @@ export function ClientSettingsPage() {
                           </div>
                           {deleteCardConfirmId === card.card_id ? (
                             <div className="flex items-center gap-1">
-                              <button onClick={() => handleDeleteSavedCard(card.card_id)} disabled={deletingCardId === card.card_id} className="p-1.5 text-red-500 hover:text-red-700 transition-colors" title="Confirm remove">
+                              <button onClick={() => handleDeleteSavedCard(card.card_id)} disabled={deletingCardId === card.card_id} className="p-1.5 text-red-500 hover:text-red-700 transition-colors min-h-11 min-w-11" title="Confirm remove">
                                 {deletingCardId === card.card_id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                               </button>
-                              <button onClick={() => setDeleteCardConfirmId(null)} className="p-1.5 text-slate-400 hover:text-slate-600 transition-colors" title="Cancel"><X className="w-4 h-4" /></button>
+                              <button onClick={() => setDeleteCardConfirmId(null)} className="p-1.5 text-slate-400 hover:text-slate-600 transition-colors min-h-11 min-w-11" title="Cancel"><X className="w-4 h-4" /></button>
                             </div>
                           ) : (
-                            <button onClick={() => setDeleteCardConfirmId(card.card_id)} className="p-1.5 text-slate-400 hover:text-red-500 transition-colors" title="Remove saved card"><Trash2 className="w-4 h-4" /></button>
+                            <button onClick={() => setDeleteCardConfirmId(card.card_id)} className="p-1.5 text-slate-400 hover:text-red-500 transition-colors min-h-11 min-w-11" title="Remove saved card"><Trash2 className="w-4 h-4" /></button>
                           )}
                         </div>
                         <div className="text-xs text-slate-500 space-y-0.5">
@@ -2123,8 +2117,7 @@ export function ClientSettingsPage() {
                       value={deletionReason}
                       onChange={(e) => setDeletionReason(e.target.value)}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all resize-none"
-                      placeholder="Help us improve by sharing why you're leaving..."
-                    />
+                      placeholder="Help us improve by sharing why you're leaving..." aria-label="Help us improve by sharing why you're leaving..." />
                   </div>
 
                   <div className="p-4 bg-slate-50 rounded-xl">
@@ -2133,8 +2126,7 @@ export function ClientSettingsPage() {
                         type="checkbox"
                         checked={deletionConfirm === 'DELETE'}
                         onChange={(e) => setDeletionConfirm(e.target.checked ? 'DELETE' : '')}
-                        className="mt-1 w-4 h-4 text-red-600 rounded border-slate-300 cursor-pointer"
-                      />
+                        className="mt-1 w-4 h-4 text-red-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
                       <div>
                         <p className="font-medium text-slate-900">I understand this action is irreversible</p>
                         <p className="text-sm text-slate-500">
@@ -2170,8 +2162,7 @@ export function ClientSettingsPage() {
                     value={deletionConfirm}
                     onChange={(e) => setDeletionConfirm(e.target.value)}
                     placeholder="Type DELETE to confirm"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-center text-xl font-bold"
-                  />
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-center text-xl font-bold" aria-label="Type DELETE to confirm" />
 
                   <div className="flex gap-3">
                     <button

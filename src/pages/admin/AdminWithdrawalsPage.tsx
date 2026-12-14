@@ -237,8 +237,7 @@ export function AdminWithdrawalsPage() {
                   value={accountHolder}
                   onChange={e => setAccountHolder(e.target.value)}
                   placeholder="Name as per bank records"
-                  className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600"
-                />
+                  className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600" aria-label="Name as per bank records" />
               </div>
               <div>
                 <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1.5">Account Number</label>
@@ -247,8 +246,7 @@ export function AdminWithdrawalsPage() {
                   value={accountNumber}
                   onChange={e => setAccountNumber(e.target.value)}
                   placeholder="9–18 digit account number"
-                  className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600"
-                />
+                  className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600" aria-label="9–18 digit account number" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -258,8 +256,7 @@ export function AdminWithdrawalsPage() {
                     value={ifsc}
                     onChange={e => setIfsc(e.target.value.toUpperCase())}
                     placeholder="e.g. SBIN0001234"
-                    className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600"
-                  />
+                    className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600" aria-label="e.g. SBIN0001234" />
                 </div>
                 <div>
                   <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1.5">Bank Name (optional)</label>
@@ -268,8 +265,7 @@ export function AdminWithdrawalsPage() {
                     value={bankName}
                     onChange={e => setBankName(e.target.value)}
                     placeholder="e.g. Suryoday SFB"
-                    className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600"
-                  />
+                    className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600" aria-label="e.g. Suryoday SFB" />
                 </div>
               </div>
             </div>
@@ -281,8 +277,7 @@ export function AdminWithdrawalsPage() {
                 value={upiId}
                 onChange={e => setUpiId(e.target.value)}
                 placeholder="e.g. growlancer@upi"
-                className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600"
-              />
+                className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600" aria-label="e.g. growlancer@upi" />
             </div>
           )}
 

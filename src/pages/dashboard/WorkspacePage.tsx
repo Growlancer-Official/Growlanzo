@@ -1134,8 +1134,7 @@ export function WorkspacePage() {
                       value={revisionPriceInput}
                       onChange={(e) => setRevisionPriceInput(e.target.value)}
                       placeholder="e.g. 500"
-                      className="mt-1 w-40 px-3 py-2 bg-white border border-blue-200 rounded-lg text-sm text-slate-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-                    />
+                      className="mt-1 w-40 px-3 py-2 bg-white border border-blue-200 rounded-lg text-sm text-slate-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" aria-label="e.g. 500" />
                   </label>
                   {Number(revisionPriceInput) > 0 && (
                     <p className="text-xs text-blue-700 mt-1.5 font-semibold">
@@ -1263,8 +1262,7 @@ export function WorkspacePage() {
                       value={newMessage}
                       onChange={(e) => setNewMessage(e.target.value)}
                       placeholder="Type a secure message..."
-                      className="flex-1 px-4 py-2.5 bg-white border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm"
-                    />
+                      className="flex-1 px-4 py-2.5 bg-white border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm" aria-label="Type a secure message..." />
                     <button
                       type="submit"
                       disabled={!newMessage.trim() || sendingMessage}
@@ -1329,7 +1327,7 @@ export function WorkspacePage() {
                           {file.uploaded_by === user?.id && selectedContract.status !== 'disputed' && (
                              <button
                                onClick={() => setDeleteFileConfirm(file.id)}
-                               className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors border border-slate-200 bg-white"
+                               className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors border border-slate-200 bg-white min-h-11 min-w-11"
                              >
                                <Trash2 className="w-4 h-4" />
                              </button>
@@ -1374,8 +1372,7 @@ export function WorkspacePage() {
                     value={taskInput}
                     onChange={(e) => setTaskInput(e.target.value)}
                     placeholder="Add a co-working task..."
-                    className="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none bg-slate-50/50"
-                  />
+                    className="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none bg-slate-50/50" aria-label="Add a co-working task..." />
                   <button
                     type="submit"
                     className="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-medium flex items-center gap-1 transition-all"
@@ -1399,14 +1396,14 @@ export function WorkspacePage() {
                           <div className="flex items-center gap-1">
                             <button
                               onClick={() => handleUpdateTaskStatus(task.id, 'in_progress')}
-                              className="p-1 text-indigo-600 hover:bg-indigo-50 border border-indigo-100 rounded bg-white"
+                              className="p-1 text-indigo-600 hover:bg-indigo-50 border border-indigo-100 rounded bg-white min-h-11 min-w-11"
                               title="Start work"
                             >
                               <Play className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleDeleteTask(task.id)}
-                              className="p-1 text-slate-400 hover:text-red-500 hover:bg-red-50 border border-slate-200 rounded bg-white opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="p-1 text-slate-400 hover:text-red-500 hover:bg-red-50 border border-slate-200 rounded bg-white opacity-0 group-hover:opacity-100 transition-opacity min-h-11 min-w-11"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -1432,14 +1429,14 @@ export function WorkspacePage() {
                           <div className="flex items-center gap-1">
                             <button
                               onClick={() => handleUpdateTaskStatus(task.id, 'completed')}
-                              className="p-1 text-emerald-600 hover:bg-emerald-50 border border-emerald-100 rounded bg-white"
+                              className="p-1 text-emerald-600 hover:bg-emerald-50 border border-emerald-100 rounded bg-white min-h-11 min-w-11"
                               title="Mark complete"
                             >
                               <Check className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleUpdateTaskStatus(task.id, 'todo')}
-                              className="p-1 text-slate-500 hover:bg-slate-100 border border-slate-200 rounded bg-white"
+                              className="p-1 text-slate-500 hover:bg-slate-100 border border-slate-200 rounded bg-white min-h-11 min-w-11"
                               title="Put back in queue"
                             >
                               <X className="w-3.5 h-3.5" />
@@ -1466,14 +1463,14 @@ export function WorkspacePage() {
                           <div className="flex items-center gap-1">
                             <button
                               onClick={() => handleUpdateTaskStatus(task.id, 'in_progress')}
-                              className="p-1 text-slate-400 hover:text-blue-600 hover:bg-blue-50 border border-slate-200 rounded bg-white line-normal"
+                              className="p-1 text-slate-400 hover:text-blue-600 hover:bg-blue-50 border border-slate-200 rounded bg-white line-normal min-h-11 min-w-11"
                               title="Re-open task"
                             >
                               <Play className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleDeleteTask(task.id)}
-                              className="p-1 text-slate-400 hover:text-red-500 hover:bg-red-50 border border-slate-200 rounded bg-white opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="p-1 text-slate-400 hover:text-red-500 hover:bg-red-50 border border-slate-200 rounded bg-white opacity-0 group-hover:opacity-100 transition-opacity min-h-11 min-w-11"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -1523,8 +1520,7 @@ export function WorkspacePage() {
                   value={notesText}
                   onChange={(e) => handleNoteChange(e.target.value)}
                   placeholder="Collaborate on project outlines, tech stack details, credentials, or custom deadlines. Synced instantly on both sides..."
-                  className="flex-1 w-full p-4 bg-slate-50/50 border border-slate-200 rounded-xl text-xs leading-relaxed focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:outline-none resize-none font-mono"
-                />
+                  className="flex-1 w-full p-4 bg-slate-50/50 border border-slate-200 rounded-xl text-xs leading-relaxed focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:outline-none resize-none font-mono" aria-label="Collaborate on project outlines, tech stack details, credentials, or custom deadlines. Synced instantly on both sides..." />
                 
                 <p className="text-xs text-slate-400 leading-normal flex items-start gap-1">
                   <AlertCircle className="w-3.5 h-3.5 text-slate-400 mt-0.5 flex-shrink-0" />
@@ -1819,8 +1815,7 @@ export function WorkspacePage() {
                   type="file"
                   onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
                   className="hidden"
-                  id="file-input-freelancer"
-                />
+                  id="file-input-freelancer" aria-label="File upload" />
                 <label htmlFor="file-input-freelancer" className="block text-center cursor-pointer">
                   <Upload className="w-8 h-8 text-slate-400 mx-auto mb-2" />
                   <p className="text-xs font-semibold text-slate-700">
@@ -1837,8 +1832,7 @@ export function WorkspacePage() {
                   onChange={(e) => setFileDescription(e.target.value)}
                   rows={3}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-xs resize-none"
-                  placeholder="Explain this release or deliverable (e.g. Mockups v1, DB schema)..."
-                />
+                  placeholder="Explain this release or deliverable (e.g. Mockups v1, DB schema)..." aria-label="Explain this release or deliverable (e.g. Mockups v1, DB schema)..." />
               </div>
 
               <div className="flex gap-1.5 pt-2">

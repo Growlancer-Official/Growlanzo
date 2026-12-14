@@ -215,8 +215,7 @@ export function AdminTeamPage() {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Rahul Sharma"
                 autoComplete="off"
-                className="w-full px-4 py-2.5 bg-slate-800/60 rounded-xl border border-white/5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-              />
+                className="w-full px-4 py-2.5 bg-slate-800/60 rounded-xl border border-white/5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" aria-label="e.g. Rahul Sharma" />
             </div>
             <div>
               <label htmlFor="admin-team-email" className="block text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">
@@ -229,8 +228,7 @@ export function AdminTeamPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin2@growlancer.com"
                 autoComplete="off"
-                className="w-full px-4 py-2.5 bg-slate-800/60 rounded-xl border border-white/5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-              />
+                className="w-full px-4 py-2.5 bg-slate-800/60 rounded-xl border border-white/5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" aria-label="admin2@growlancer.com" />
             </div>
             <div>
               <label htmlFor="admin-team-password" className="block text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">
@@ -244,8 +242,7 @@ export function AdminTeamPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min 8 chars, letters + numbers"
                   autoComplete="new-password"
-                  className="w-full px-4 py-2.5 pr-11 bg-slate-800/60 rounded-xl border border-white/5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-                />
+                  className="w-full px-4 py-2.5 pr-11 bg-slate-800/60 rounded-xl border border-white/5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" aria-label="Min 8 chars, letters + numbers" />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
@@ -267,8 +264,7 @@ export function AdminTeamPage() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Repeat the password"
                 autoComplete="new-password"
-                className="w-full px-4 py-2.5 bg-slate-800/60 rounded-xl border border-white/5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-              />
+                className="w-full px-4 py-2.5 bg-slate-800/60 rounded-xl border border-white/5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" aria-label="Repeat the password" />
             </div>
           </div>
 

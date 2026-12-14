@@ -376,7 +376,7 @@ export function AdminUsersPage() {
           <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
             <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search by name or email..." className="w-full pl-9 pr-3 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" />
+              placeholder="Search by name or email..." className="w-full pl-9 pr-3 py-2 bg-slate-800/50 border border-white/5 rounded-lg text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" aria-label="Search by name or email..." />
           </div>
           <select value={roleFilter} onChange={e => setRoleFilter(e.target.value as any)}
             className="bg-slate-800 border border-white/5 text-[10px] font-bold uppercase rounded-lg px-3 py-2 text-slate-300 cursor-pointer">
@@ -455,25 +455,25 @@ export function AdminUsersPage() {
                       <div className="flex items-center justify-end gap-1" ref={openDropdown === user.id ? dropdownRef : undefined}>
                         {/* Quick Actions */}
                         <button onClick={() => handleViewProfile(user.id)}
-                          className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-white transition-colors" title="View Profile (opens in new tab)">
+                          className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-white transition-colors min-h-11 min-w-11" title="View Profile (opens in new tab)">
                           <Eye className="w-3.5 h-3.5" />
                         </button>
                         <button onClick={() => handleVerifyUser(user.id, user.name)}
                           disabled={actionLoading === `verify-${user.id}` || user.onboarding_completed}
-                          className={`p-1.5 rounded-lg transition-colors ${user.onboarding_completed ? 'text-emerald-400 opacity-50 cursor-not-allowed' : 'text-emerald-400 hover:bg-emerald-500/10'}`}
+                          className={`p-1.5 rounded-lg transition-colors ${user.onboarding_completed ? 'text-emerald-400 opacity-50 cursor-not-allowed' : 'text-emerald-400 hover:bg-emerald-500/10'} min-h-11 min-w-11`}
                           title={user.onboarding_completed ? 'Already Verified' : 'Verify User'}>
                           {actionLoading === `verify-${user.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle className="w-3.5 h-3.5" />}
                         </button>
                         <button onClick={() => handleTogglePro(user.id, user.is_pro, user.name)}
                           disabled={actionLoading === `pro-${user.id}`}
-                          className={`p-1.5 rounded-lg transition-colors ${user.is_pro ? 'text-amber-400 hover:bg-amber-500/10' : 'text-slate-400 hover:text-amber-400 hover:bg-amber-500/10'}`}
+                          className={`p-1.5 rounded-lg transition-colors ${user.is_pro ? 'text-amber-400 hover:bg-amber-500/10' : 'text-slate-400 hover:text-amber-400 hover:bg-amber-500/10'} min-h-11 min-w-11`}
                           title={user.is_pro ? 'Remove Pro Status' : 'Grant Pro Status'}>
                           {actionLoading === `pro-${user.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Star className="w-3.5 h-3.5" />}
                         </button>
                         {/* More Actions Dropdown */}
                         <div className="relative">
                           <button onClick={() => setOpenDropdown(openDropdown === user.id ? null : user.id)}
-                            className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 transition-colors" title="More Actions">
+                            className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 transition-colors min-h-11 min-w-11" title="More Actions">
                             <MoreHorizontal className="w-3.5 h-3.5" />
                           </button>
                           {openDropdown === user.id && (

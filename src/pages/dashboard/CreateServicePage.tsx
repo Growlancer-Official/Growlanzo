@@ -483,8 +483,7 @@ export function CreateServicePage() {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                  placeholder="e.g., I will build a professional React website for your business"
-                />
+                  placeholder="e.g., I will build a professional React website for your business" aria-label="e.g., I will build a professional React website for your business" />
                 <AIGenerateModal
                   field="service_title"
                   triggerLabel="AI"
@@ -520,8 +519,7 @@ export function CreateServicePage() {
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
-                placeholder="Describe your service in detail. Include what you deliver, your process, and what makes you unique..."
-              />
+                placeholder="Describe your service in detail. Include what you deliver, your process, and what makes you unique..." aria-label="Describe your service in detail. Include what you deliver, your process, and what makes you unique..." />
               <div className="mt-2 flex items-center gap-3">
                 <AIGenerateModal
                   field="service_description"
@@ -607,8 +605,7 @@ export function CreateServicePage() {
               onChange={(e) => setSkillInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddSkill(skillInput))}
               className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-              placeholder="Type a skill and press Enter — e.g., React Native, Figma, SEO"
-            />
+              placeholder="Type a skill and press Enter — e.g., React Native, Figma, SEO" aria-label="Type a skill and press Enter — e.g., React Native, Figma, SEO" />
             <button
               type="button"
               onClick={() => handleAddSkill(skillInput)}
@@ -698,8 +695,7 @@ export function CreateServicePage() {
                         onChange={(e) => updatePackage(pkg.tier, { price: parseFloat(e.target.value) || 0 })}
                         className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white font-bold text-slate-900"
                         placeholder="e.g. 500"
-                        required
-                      />
+                        required aria-label="e.g. 500" />
                     </div>
                   </div>
 
@@ -935,8 +931,7 @@ export function CreateServicePage() {
                 onChange={(e) => setFeatureInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddFeature())}
                 className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                placeholder="e.g., Responsive design, SEO optimization, 24/7 support"
-              />
+                placeholder="e.g., Responsive design, SEO optimization, 24/7 support" aria-label="e.g., Responsive design, SEO optimization, 24/7 support" />
               <button
                 type="button"
                 onClick={handleAddFeature}
@@ -992,8 +987,7 @@ export function CreateServicePage() {
                 onChange={(e) => setTagInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleCustomTag())}
                 className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                placeholder="Type a tag and press Enter"
-              />
+                placeholder="Type a tag and press Enter" aria-label="Type a tag and press Enter" />
               <button
                 type="button"
                 onClick={handleCustomTag}
@@ -1058,8 +1052,7 @@ export function CreateServicePage() {
               value={formData.requirements}
               onChange={(e) => setFormData({ ...formData, requirements: e.target.value })}
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
-              placeholder="e.g., Brand assets, content, access to hosting, project brief, timeline requirements..."
-            />
+              placeholder="e.g., Brand assets, content, access to hosting, project brief, timeline requirements..." aria-label="e.g., Brand assets, content, access to hosting, project brief, timeline requirements..." />
             <p className="text-xs text-slate-500 mt-1">List any materials or information you need from the client to start the project</p>
           </div>
         </div>

@@ -570,8 +570,7 @@ export function AdminSupportTicketsPage() {
                       }}
                       placeholder={internalNote ? 'Internal note for the team…' : 'Reply to the user… (Ctrl+Enter to send)'}
                       rows={3}
-                      className="flex-1 bg-transparent text-sm text-white placeholder-slate-600 resize-none focus:outline-none min-h-[44px] max-h-[140px]"
-                    />
+                      className="flex-1 bg-transparent text-sm text-white placeholder-slate-600 resize-none focus:outline-none min-h-[44px] max-h-[140px]" aria-label="Text area" />
                     <button
                       onClick={() => void handleSendReply()}
                       disabled={sendingReply || !replyText.trim()}
@@ -583,7 +582,7 @@ export function AdminSupportTicketsPage() {
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <label className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
-                      <input type="checkbox" checked={internalNote} onChange={(e) => setInternalNote(e.target.checked)} className="rounded border-white/20 bg-slate-800" />
+                      <input type="checkbox" checked={internalNote} onChange={(e) => setInternalNote(e.target.checked)} className="rounded border-white/20 bg-slate-800" aria-label="Checkbox" />
                       Internal note
                     </label>
                     <span className="inline-flex items-center gap-1 text-[11px] text-slate-500"><Paperclip className="w-3 h-3" /> Attachments are managed by the user in their ticket.</span>
@@ -621,8 +620,7 @@ export function AdminSupportTicketsPage() {
               rows={4}
               maxLength={1000}
               placeholder="What was verified and fixed? (minimum 10 characters)"
-              className="w-full rounded-xl bg-slate-800 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
-            />
+              className="w-full rounded-xl bg-slate-800 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" aria-label="What was verified and fixed? (minimum 10 characters)" />
             <div className="flex justify-end gap-2">
               <button onClick={() => setResolveOpen(false)} className="px-3 py-2 text-xs font-bold text-slate-300 hover:text-white">Cancel</button>
               <button onClick={() => void handleResolve()} disabled={busy || resolveNote.trim().length < 10} className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-40 hover:bg-emerald-700">
@@ -647,16 +645,14 @@ export function AdminSupportTicketsPage() {
               rows={3}
               maxLength={1000}
               placeholder="What needs investigation, and what happens next? (minimum 10 characters)"
-              className="w-full rounded-xl bg-slate-800 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/40"
-            />
+              className="w-full rounded-xl bg-slate-800 border border-white/10 p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/40" aria-label="What needs investigation, and what happens next? (minimum 10 characters)" />
             <label className="block text-[11px] font-bold uppercase text-slate-500" htmlFor="revised-due">Revised resolution target (optional)</label>
             <input
               id="revised-due"
               type="datetime-local"
               value={revisedDue}
               onChange={(e) => setRevisedDue(e.target.value)}
-              className="w-full rounded-xl bg-slate-800 border border-white/10 px-3 py-2 text-sm text-white"
-            />
+              className="w-full rounded-xl bg-slate-800 border border-white/10 px-3 py-2 text-sm text-white" aria-label="Text input" />
             <div className="flex justify-end gap-2">
               <button onClick={() => setEscalateOpen(false)} className="px-3 py-2 text-xs font-bold text-slate-300 hover:text-white">Cancel</button>
               <button onClick={() => void handleEscalate()} disabled={busy || escalateReason.trim().length < 10} className="px-4 py-2 rounded-lg bg-orange-600 text-white text-xs font-bold disabled:opacity-40 hover:bg-orange-700">

@@ -319,7 +319,7 @@ export function PrivacyPage() {
                       isActive
                         ? 'bg-emerald-50 text-emerald-800 border-l-4 border-emerald-600 shadow-sm'
                         : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
-                    }`}
+                    } min-h-11 min-w-11`}
                   >
                     <div className="flex items-center gap-3">
                       <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-600' : 'text-slate-400'}`} />

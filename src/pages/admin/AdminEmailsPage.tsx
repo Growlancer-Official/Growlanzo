@@ -420,8 +420,7 @@ export function AdminEmailsPage() {
             value={recipient}
             onChange={(e) => setRecipient(e.target.value)}
             placeholder="Recipient email"
-            className="w-full rounded-lg border border-slate-200 py-2 pl-8 pr-2 text-sm text-slate-800"
-          />
+            className="w-full rounded-lg border border-slate-200 py-2 pl-8 pr-2 text-sm text-slate-800" aria-label="Recipient email" />
         </div>
 
         <select
@@ -528,7 +527,7 @@ export function AdminEmailsPage() {
                         <button
                           type="button"
                           onClick={() => void openDetail(row.id)}
-                          className="rounded p-1.5 text-slate-500 hover:bg-slate-100"
+                          className="rounded p-1.5 text-slate-500 hover:bg-slate-100 min-h-11 min-w-11"
                           title="View details"
                         >
                           <Eye className="h-3.5 w-3.5" />
@@ -538,7 +537,7 @@ export function AdminEmailsPage() {
                             type="button"
                             disabled={retryingId === row.id}
                             onClick={() => void handleRetry(row)}
-                            className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50 disabled:opacity-50"
+                            className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50 disabled:opacity-50 min-h-11 min-w-11"
                             title="Retry"
                           >
                             {retryingId === row.id ? (
@@ -661,7 +660,7 @@ export function AdminEmailsPage() {
                             type="button"
                             disabled={retryingOutboxId === row.id}
                             onClick={() => void handleOutboxRetry(row)}
-                            className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50 disabled:opacity-50"
+                            className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50 disabled:opacity-50 min-h-11 min-w-11"
                             title="Retry"
                           >
                             {retryingOutboxId === row.id ? (

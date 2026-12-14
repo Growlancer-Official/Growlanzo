@@ -683,8 +683,7 @@ export function ContestDetailPage() {
                   value={submitForm.title}
                   onChange={(e) => setSubmitForm({ ...submitForm, title: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"
-                  placeholder="My awesome submission"
-                />
+                  placeholder="My awesome submission" aria-label="My awesome submission" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Description</label>
@@ -693,8 +692,7 @@ export function ContestDetailPage() {
                   value={submitForm.description}
                   onChange={(e) => setSubmitForm({ ...submitForm, description: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none resize-none"
-                  placeholder="Describe your submission..."
-                />
+                  placeholder="Describe your submission..." aria-label="Describe your submission..." />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Upload Your Work</label>
@@ -707,8 +705,7 @@ export function ContestDetailPage() {
                     type="file"
                     className="hidden"
                     accept="image/*,.pdf,.zip,.rar,.7z,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.mp4,.mov,.webm,.mp3,.wav"
-                    onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleFileUpload(f); e.target.value = ''; }}
-                  />
+                    onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleFileUpload(f); e.target.value = ''; }} aria-label="File upload" />
                   {uploading ? (
                     <>
                       <Loader2 className="animate-spin w-6 h-6 text-emerald-600" />
@@ -741,8 +738,7 @@ export function ContestDetailPage() {
                   value={submitForm.file_url}
                   onChange={(e) => { setSubmitForm({ ...submitForm, file_url: e.target.value }); }}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"
-                  placeholder="https://drive.google.com/..."
-                />
+                  placeholder="https://drive.google.com/..." aria-label="https://drive.google.com/..." />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Preview Image URL</label>
@@ -751,8 +747,7 @@ export function ContestDetailPage() {
                   value={submitForm.preview_url}
                   onChange={(e) => setSubmitForm({ ...submitForm, preview_url: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none"
-                  placeholder="https://i.imgur.com/..."
-                />
+                  placeholder="https://i.imgur.com/..." aria-label="https://i.imgur.com/..." />
               </div>
               <div className="flex gap-3">
                 <button
@@ -896,8 +891,7 @@ export function ContestDetailPage() {
                     value={newComment}
                     onChange={(e) => setNewComment(e.target.value)}
                     placeholder="Add a comment..."
-                    className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm"
-                  />
+                    className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm" aria-label="Add a comment..." />
                   <button
                     type="submit"
                     disabled={!newComment.trim()}

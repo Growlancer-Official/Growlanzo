@@ -166,7 +166,7 @@ export function ReauthDialog({
         {/* Close */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:bg-slate-50 hover:text-slate-600 transition-colors"
+          className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:bg-slate-50 hover:text-slate-600 transition-colors min-h-11 min-w-11"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
@@ -260,8 +260,7 @@ export function ReauthDialog({
                     onChange={e => setPassword(e.target.value)}
                     autoComplete="current-password"
                     placeholder="••••••••"
-                    className="w-full h-11 pl-10 pr-10 bg-white border border-slate-200 rounded-xl outline-none transition-all text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10"
-                  />
+                    className="w-full h-11 pl-10 pr-10 bg-white border border-slate-200 rounded-xl outline-none transition-all text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10" aria-label="••••••••" />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
@@ -298,8 +297,7 @@ export function ReauthDialog({
                         inputMode="numeric"
                         autoComplete="one-time-code"
                         placeholder="000000"
-                        className="w-full h-12 px-4 text-center text-lg font-mono tracking-[0.4em] bg-white border border-slate-200 rounded-xl outline-none transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10"
-                      />
+                        className="w-full h-12 px-4 text-center text-lg font-mono tracking-[0.4em] bg-white border border-slate-200 rounded-xl outline-none transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10" aria-label="000000" />
                     </div>
                     <div className="flex items-center justify-between text-xs text-slate-500">
                       <span>Code sent to {user?.email}</span>

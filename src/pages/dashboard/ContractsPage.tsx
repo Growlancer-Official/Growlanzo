@@ -964,8 +964,7 @@ export function ContractsPage() {
                 onChange={(e) => setDisputeReason(e.target.value)}
                 placeholder="Describe the issue with this milestone..."
                 className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-none"
-                rows={3}
-              />
+                rows={3} aria-label="Describe the issue with this milestone..." />
             </div>
 
             <div className="flex gap-1.5">

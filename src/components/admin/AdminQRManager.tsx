@@ -417,7 +417,7 @@ This will remove the QR code permanently with NO WAY TO RECOVER! The credential 
               <p className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest mb-2">Verification URL</p>
               <div className="flex items-center gap-2">
                 <input type="text" readOnly value={verifyUrl}
-                  className="flex-1 bg-slate-800 border border-white/5 rounded-lg px-3 py-2 text-xs font-mono text-slate-300" />
+                  className="flex-1 bg-slate-800 border border-white/5 rounded-lg px-3 py-2 text-xs font-mono text-slate-300" aria-label="Text input" />
                 <button onClick={handleCopyUrl}
                   className="flex items-center gap-1 px-3 py-2 rounded-lg bg-slate-700 text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">
                   {copied ? <CheckCheck className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -488,7 +488,7 @@ This will remove the QR code permanently with NO WAY TO RECOVER! The credential 
                         <p className="text-[9px] font-mono text-slate-600 truncate">{t.token}</p>
                       </div>
                       <button onClick={() => handleDeleteOldToken(t.id)} disabled={!!actionLoading}
-                        className="shrink-0 p-1.5 rounded-lg hover:bg-red-500/10 text-slate-500 hover:text-red-400 transition-colors">
+                        className="shrink-0 p-1.5 rounded-lg hover:bg-red-500/10 text-slate-500 hover:text-red-400 transition-colors min-h-11 min-w-11">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>

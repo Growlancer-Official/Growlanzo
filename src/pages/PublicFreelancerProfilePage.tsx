@@ -589,7 +589,7 @@ export function PublicFreelancerProfilePage() {
               </button>
               <button
                 onClick={handleShare}
-                className="p-2.5 bg-white/20 rounded-xl hover:bg-white/30 transition-colors"
+                className="p-2.5 bg-white/20 rounded-xl hover:bg-white/30 transition-colors min-h-11 min-w-11"
                 title="Share profile"
                 aria-label="Share profile"
               >
@@ -955,7 +955,7 @@ export function PublicFreelancerProfilePage() {
               </div>
               <button
                 onClick={() => setContactOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors"
+                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors min-h-11 min-w-11"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
@@ -999,8 +999,7 @@ export function PublicFreelancerProfilePage() {
                     onChange={(e) => setInviteMessage(e.target.value)}
                     rows={3}
                     placeholder={`Tell ${displayName} about your project...`}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500/30 outline-none transition-all resize-none"
-                  />
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500/30 outline-none transition-all resize-none" aria-label="Text area" />
                 </div>
                 <button
                   onClick={handleSendInvite}

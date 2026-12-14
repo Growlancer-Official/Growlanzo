@@ -296,8 +296,7 @@ export function ClientPostProjectPage() {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   className="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-sm"
-                  placeholder="e.g., Build a React Native Mobile App"
-                />
+                  placeholder="e.g., Build a React Native Mobile App" aria-label="e.g., Build a React Native Mobile App" />
                 <AIGenerateModal
                   field="project_title"
                   triggerLabel="AI"
@@ -328,8 +327,7 @@ export function ClientPostProjectPage() {
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 className="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none text-sm"
-                placeholder="Describe your project in detail. Include requirements, deliverables, and any specific skills needed..."
-              />
+                placeholder="Describe your project in detail. Include requirements, deliverables, and any specific skills needed..." aria-label="Describe your project in detail. Include requirements, deliverables, and any specific skills needed..." />
               <div className="mt-2 flex items-center gap-3">
                 <AIGenerateModal
                   field="project_description"
@@ -401,8 +399,7 @@ export function ClientPostProjectPage() {
               value={formData.budget}
               onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
               className="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-sm"
-              placeholder="e.g., 10000"
-            />
+              placeholder="e.g., 10000" aria-label="e.g., 10000" />
             <p className="text-xs text-slate-400 mt-1.5">
               Set the budget you're willing to pay for this project ({formatCurrency(500)} – {formatCurrency(100000)}).
               Freelancers use it to gauge scope and submit accurate proposals.
@@ -491,8 +488,7 @@ export function ClientPostProjectPage() {
                   value={option.value}
                   checked={formData.visibility === option.value}
                   onChange={(e) => setFormData({ ...formData, visibility: e.target.value as 'public' | 'private' | 'invite_only' })}
-                  className="mt-1"
-                />
+                  className="mt-1" aria-label="Option" />
                 <div>
                   <p className="font-medium text-slate-900">{option.label}</p>
                   <p className="text-sm text-slate-500">{option.desc}</p>

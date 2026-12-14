@@ -128,8 +128,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
                   value={proposedRate}
                   onChange={(e) => setProposedRate(e.target.value)}
                   className="w-full pl-7 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm"
-                  placeholder={freelancerRate?.toString() || '50'}
-                />
+                  placeholder={freelancerRate?.toString() || '50'} aria-label="Number" />
               </div>
               {withinBudget && (
                 <p className="text-xs text-emerald-600 mt-1 flex items-center gap-1">
@@ -199,8 +198,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
               value={estimatedDuration}
               onChange={(e) => setEstimatedDuration(e.target.value)}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-              placeholder="14"
-            />
+              placeholder="14" aria-label="14" />
           </div>
 
           <div>
@@ -213,8 +211,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
-              placeholder="Introduce yourself and explain why you're the best fit for this project..."
-            />
+              placeholder="Introduce yourself and explain why you're the best fit for this project..." aria-label="Introduce yourself and explain why you're the best fit for this project..." />
             <div className="mt-2 flex items-center gap-3">
               <AIGenerateModal
                 field="cover_letter"

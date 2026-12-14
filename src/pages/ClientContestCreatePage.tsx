@@ -128,8 +128,7 @@ export function ClientContestCreatePage() {
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                placeholder="e.g., Design a Modern Logo for Our Tech Startup"
-              />
+                placeholder="e.g., Design a Modern Logo for Our Tech Startup" aria-label="e.g., Design a Modern Logo for Our Tech Startup" />
             </div>
 
             <div>
@@ -140,8 +139,7 @@ export function ClientContestCreatePage() {
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
-                placeholder="Describe what you're looking for. Include requirements, deliverables, and any specific details..."
-              />
+                placeholder="Describe what you're looking for. Include requirements, deliverables, and any specific details..." aria-label="Describe what you're looking for. Include requirements, deliverables, and any specific details..." />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -307,8 +305,7 @@ export function ClientContestCreatePage() {
                 onChange={(e) => setSkillInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleCustomSkill())}
                 className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
-                placeholder="Type a skill and press Enter"
-              />
+                placeholder="Type a skill and press Enter" aria-label="Type a skill and press Enter" />
               <button
                 type="button"
                 onClick={handleCustomSkill}

@@ -154,7 +154,7 @@ export function AdminFinancePage() {
           <p className="text-slate-400 text-sm mt-1">Automatic commission, invoices, escrow and payout analytics</p>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => void fetchAll()} className="p-2 hover:bg-white/5 rounded-lg text-slate-400 transition-colors" title="Refresh">
+          <button onClick={() => void fetchAll()} className="p-2 hover:bg-white/5 rounded-lg text-slate-400 transition-colors min-h-11 min-w-11" title="Refresh">
             <RefreshCw className={'w-4 h-4 ' + (loading ? 'animate-spin' : '')} />
           </button>
           <Link

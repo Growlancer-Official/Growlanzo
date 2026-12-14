@@ -211,8 +211,7 @@ export function AIGenerateModal({
               onChange={(e) => setInput(e.target.value)}
               disabled={generating}
               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all resize-none text-sm"
-              placeholder={placeholder || FIELD_PLACEHOLDERS[field]}
-            />
+              placeholder={placeholder || FIELD_PLACEHOLDERS[field]} aria-label="Text area" />
             <p className="text-xs text-slate-400 mt-1.5">
               The AI writes in the same language you type — English, Hindi, Hinglish, anything.
             </p>
@@ -239,8 +238,7 @@ export function AIGenerateModal({
                 rows={6}
                 value={editedResult}
                 onChange={(e) => setEditedResult(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-violet-200 bg-violet-50/40 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all resize-none text-sm"
-              />
+                className="w-full px-4 py-3 rounded-xl border border-violet-200 bg-violet-50/40 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all resize-none text-sm" aria-label="Text area" />
               <div className="mt-3 flex items-center gap-3">
                 <button
                   type="button"

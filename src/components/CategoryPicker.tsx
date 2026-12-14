@@ -138,8 +138,7 @@ export function CategoryPicker({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search categories... (e.g. AI, design, marketing)"
-            className="w-full pl-9 pr-9 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all"
-          />
+            className="w-full pl-9 pr-9 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all" aria-label="Search categories... (e.g. AI, design, marketing)" />
           {searchQuery ? (
             <button
               type="button"
@@ -267,8 +266,7 @@ export function CategoryPicker({
                 }
               }}
               placeholder="Type a skill and press Enter"
-              className="flex-1 px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            />
+              className="flex-1 px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Type a skill and press Enter" />
             <button
               type="button"
               onClick={() => addSkill(skillInput)}
