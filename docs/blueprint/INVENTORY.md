@@ -4,7 +4,7 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **849 files** across 12 groups.
+Total tracked structure: **853 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -17,8 +17,8 @@ Total tracked structure: **849 files** across 12 groups.
 | Edge shared modules | 15 |
 | Database migrations | 376 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 99 |
-| Operational scripts | 52 |
+| Test suite | 101 |
+| Operational scripts | 54 |
 | CI / deploy workflows | 4 |
 
 ## Pages (102)
@@ -760,10 +760,11 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (99)
+## Test suite (101)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
+- `src/test/a11ySharedComponents.test.ts`
 - `src/test/adminMoneyStateProxyBlock.test.ts`
 - `src/test/adminProfileDirectory.test.ts`
 - `src/test/adminSecureOwnerSetup.test.ts`
@@ -771,6 +772,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/aiQuotaTracking.test.ts`
 - `src/test/aiSupportTicket.test.ts`
 - `src/test/analyticsService.test.ts`
+- `src/test/apiContractAiLimits.test.ts`
 - `src/test/authCallbackRedirectGuard.test.ts`
 - `src/test/authCallbackSessionBeatsError.test.ts`
 - `src/test/authResumeAndBrand.test.ts`
@@ -864,7 +866,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/typographyFonts.test.ts`
 - `src/test/waitlistPage.test.tsx`
 
-## Operational scripts (52)
+## Operational scripts (54)
 
 Build, preflight, security audit and the E2E harnesses. Nothing here is imported by the app.
 
@@ -872,6 +874,7 @@ Build, preflight, security audit and the E2E harnesses. Nothing here is imported
 - `scripts/audit-mobile-dashboard.mjs`
 - `scripts/build.mjs`
 - `scripts/check_providers.mjs`
+- `scripts/check-bundle-budget.mjs`
 - `scripts/check-mvp-scope.mjs`
 - `scripts/create_test_users_batch.mjs`
 - `scripts/create_test_users.mjs`
@@ -911,6 +914,7 @@ Build, preflight, security audit and the E2E harnesses. Nothing here is imported
 - `scripts/e2e/scale-150-suite.mjs`
 - `scripts/e2e/scale-200-suite.mjs`
 - `scripts/e2e/scale-500-suite.mjs`
+- `scripts/e2e/smoke-critical-flows.mjs`
 - `scripts/e2e/surface-audit.mjs`
 - `scripts/e2e/with-env.mjs`
 - `scripts/founder-preflight.mjs`

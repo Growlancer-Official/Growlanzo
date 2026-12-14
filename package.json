@@ -21,6 +21,7 @@
     "domain:switch": "node scripts/domain-switch.mjs",
     "docs:map": "node scripts/project-map.mjs",
     "docs:check": "node scripts/project-map.mjs --check",
+    "budget:check": "node scripts/check-bundle-budget.mjs",
     "verify": "npm run typecheck && npm run lint && npm test && npm run build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives",
     "lint:fix": "eslint . --ext ts,tsx --fix",
