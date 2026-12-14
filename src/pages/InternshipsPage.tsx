@@ -358,7 +358,7 @@ function ApplicationForm({
           <button
             onClick={onClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-50 flex items-center justify-center transition-colors"
+            className="w-11 h-11 rounded-full border border-slate-200 hover:bg-slate-50 flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4 text-slate-400" />
           </button>

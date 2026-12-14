@@ -350,7 +350,7 @@ export function ClientDashboardLayout() {
                       key={link.id}
                       to={link.path}
                       onClick={() => setMobileNavOpen(false)}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 ${
+                      className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                         isActive(link.path)
                           ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
                           : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-600'
@@ -374,7 +374,7 @@ export function ClientDashboardLayout() {
             <Link
               to="/client/post"
               onClick={() => setMobileNavOpen(false)}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 mt-1 ${
+              className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 mt-1 ${
                 isActive('/client/post')
                   ? 'bg-orange-600 text-white shadow-sm'
                   : 'bg-orange-50 text-orange-600 border border-orange-100 hover:bg-orange-100'
@@ -393,7 +393,7 @@ export function ClientDashboardLayout() {
                   key={link.id}
                   to={link.path}
                   onClick={() => setMobileNavOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 ${
+                  className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                     isActive(link.path)
                       ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
                       : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-600'
@@ -412,7 +412,7 @@ export function ClientDashboardLayout() {
                   key={link.id}
                   to={link.path}
                   onClick={() => setMobileNavOpen(false)}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 ${
+                  className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                     isActive(link.path)
                       ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
                       : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-600'
@@ -428,7 +428,7 @@ export function ClientDashboardLayout() {
               <Link
                 to="/"
                 onClick={() => setMobileNavOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-emerald-600 transition-all duration-200"
+                className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-emerald-600 transition-all duration-200"
               >
                 <Home className="w-4 h-4" />
                 <span className="font-medium text-sm">Homepage</span>
@@ -438,7 +438,7 @@ export function ClientDashboardLayout() {
                   logout();
                   setMobileNavOpen(false);
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 hover:text-red-600 transition-all duration-200"
+                className="w-full flex items-center gap-2.5 px-3 py-3 rounded-lg text-red-500 hover:bg-red-50 hover:text-red-600 transition-all duration-200"
               >
                 <LogOut className="w-4 h-4" />
                 <span className="font-medium text-sm">Logout</span>
@@ -491,7 +491,7 @@ export function ClientDashboardLayout() {
                   <Link
                     key={link.id}
                     to={link.path}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                       isActive(link.path)
                         ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
                         : 'text-slate-500 hover:bg-slate-50 hover:text-emerald-600'
@@ -515,7 +515,7 @@ export function ClientDashboardLayout() {
           {/* Post Project CTA */}
           <Link
             to="/client/post"
-            className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 mt-1 ${
+            className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 mt-1 ${
               isActive('/client/post')
                 ? 'bg-orange-600 text-white shadow-sm'
                 : 'bg-orange-50 text-orange-600 border border-orange-100 hover:bg-orange-100'
@@ -533,7 +533,7 @@ export function ClientDashboardLayout() {
               <Link
                 key={link.id}
                 to={link.path}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 ${
+                className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
                     ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
                     : 'text-slate-500 hover:bg-slate-50 hover:text-emerald-600'
@@ -553,7 +553,7 @@ export function ClientDashboardLayout() {
               <Link
                 key={link.id}
                 to={link.path}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 ${
+                className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
                     ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
                     : 'text-slate-500 hover:bg-slate-50 hover:text-emerald-600'
@@ -571,14 +571,14 @@ export function ClientDashboardLayout() {
         <div className="mt-4 pt-3 border-t border-slate-200 space-y-1">
           <Link
             to="/"
-            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-emerald-600 transition-all duration-200"
+            className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-emerald-600 transition-all duration-200"
           >
             <Home className="w-4 h-4" />
             <span className="font-medium text-sm">Homepage</span>
           </Link>
           <button
             onClick={logout}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 hover:text-red-600 transition-all duration-200"
+            className="w-full flex items-center gap-2.5 px-3 py-3 rounded-lg text-red-500 hover:bg-red-50 hover:text-red-600 transition-all duration-200"
           >
             <LogOut className="w-4 h-4" />
             <span className="font-medium text-sm">Logout</span>
@@ -623,7 +623,7 @@ export function ClientDashboardLayout() {
                     navigate(q ? `/client/find-talent?search=${encodeURIComponent(q)}` : '/client/find-talent');
                   }}
                   aria-label="Search freelancers"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-7 w-7 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-11 w-11 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
                 >
                   <Search className="w-4 h-4" />
                 </button>
@@ -651,7 +651,7 @@ export function ClientDashboardLayout() {
             <div className="hidden sm:block h-8 w-px bg-slate-200"></div>
 
             {/* User Menu */}
-            <button aria-label="Open account menu" className="flex items-center justify-center gap-1 sm:gap-3 min-h-10 min-w-10 pl-1 pr-1 sm:pr-3 py-1 hover:bg-slate-50 rounded-full transition-all group">
+            <button aria-label="Open account menu" className="flex items-center justify-center gap-1 sm:gap-3 min-h-11 min-w-11 pl-1 pr-1 sm:pr-3 py-1 hover:bg-slate-50 rounded-full transition-all group">
               {user?.avatar ? (
                 <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full overflow-hidden border-2 border-emerald-500/20 group-hover:border-emerald-500 transition-all">
                   <img

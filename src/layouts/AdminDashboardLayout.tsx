@@ -402,7 +402,7 @@ export function AdminDashboardLayout() {
             <div className="hidden md:block h-8 w-px bg-white/5"></div>
 
             {/* User Menu */}
-            <button className="flex items-center gap-3 pl-1 pr-3 py-1 hover:bg-white/5 rounded-full transition-all group">
+            <button className="flex items-center gap-3 pl-1 pr-3 py-2 min-h-11 hover:bg-white/5 rounded-full transition-all group">
               <div className="h-9 w-9 rounded-full overflow-hidden border-2 border-emerald-500/20 group-hover:border-emerald-500 transition-all">
                 <div className="w-full h-full bg-slate-700 flex items-center justify-center text-xs font-bold text-white">
                   {adminName.charAt(0).toUpperCase()}
