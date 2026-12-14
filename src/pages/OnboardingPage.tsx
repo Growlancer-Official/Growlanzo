@@ -805,7 +805,7 @@ export function OnboardingPage() {
                     </button>
                     <input
                       ref={fileInputRef}
-                      type="file"
+                      type="file" aria-label="Upload file"
                       accept="image/jpeg,image/png,image/webp"
                       onChange={async (e) => {
                         const file = e.target.files?.[0];
@@ -1043,7 +1043,7 @@ export function OnboardingPage() {
                         </button>
                         <input
                           ref={clientLogoInputRef}
-                          type="file"
+                          type="file" aria-label="Upload file"
                           accept="image/jpeg,image/png,image/webp,image/svg+xml"
                           onChange={async (e) => {
                             const file = e.target.files?.[0];

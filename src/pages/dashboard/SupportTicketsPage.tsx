@@ -456,7 +456,7 @@ export default function SupportTicketsPage() {
                 <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="ticket-files">Screenshots or files (optional)</label>
                 <input
                   id="ticket-files"
-                  type="file"
+                  type="file" aria-label="Upload file"
                   multiple
                   onChange={(e) => pickFiles(e.target.files, setCreateFiles)}
                   className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-emerald-700 file:font-semibold hover:file:bg-emerald-100"
@@ -610,7 +610,7 @@ export default function SupportTicketsPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white">
                             <Paperclip className="w-3.5 h-3.5" /> Attach
-                            <input type="file" multiple className="sr-only" onChange={(e) => pickFiles(e.target.files, setReplyFiles)} />
+                            <input type="file" aria-label="Upload file" multiple className="sr-only" onChange={(e) => pickFiles(e.target.files, setReplyFiles)} />
                           </label>
                           {replyFiles.length > 0 && <span className="text-xs text-slate-500">{replyFiles.length} file(s) ready</span>}
                           <button type="submit" disabled={threadSending || !replyText.trim()} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">

@@ -835,7 +835,7 @@ export function AdminCertificatesPage() {
                                   <div className="flex items-center gap-2 flex-wrap">
                                     <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-400 text-[10px] font-bold cursor-pointer hover:bg-blue-500/20 transition-colors">
                                       {uploading ? <><Loader2 className="w-3 h-3 animate-spin" /> Uploading...</> : <><FileUp className="w-3 h-3" /> {pdfUrl ? 'Replace PDF' : 'Upload PDF'}</>}
-                                      <input type="file" accept=".pdf,application/pdf" className="hidden" disabled={uploading}
+                                      <input type="file" aria-label="Upload file" accept=".pdf,application/pdf" className="hidden" disabled={uploading}
                                         onChange={async (e) => {
                                           const f = e.target.files?.[0]; if (!f || !certId) return;
                                           setGeneratedCodes(p => ({ ...p, [`${key}-uploading`]: { uploading: true } }));
@@ -960,7 +960,7 @@ export function AdminCertificatesPage() {
                                   <div className="flex items-center gap-2 flex-wrap">
                                     <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-400 text-[10px] font-bold cursor-pointer hover:bg-blue-500/20 transition-colors">
                                       {uploading ? <><Loader2 className="w-3 h-3 animate-spin" /> Uploading...</> : <><FileUp className="w-3 h-3" /> {pdfUrl ? 'Replace PDF' : 'Upload PDF'}</>}
-                                      <input type="file" accept=".pdf,application/pdf" className="hidden" disabled={uploading}
+                                      <input type="file" aria-label="Upload file" accept=".pdf,application/pdf" className="hidden" disabled={uploading}
                                         onChange={async (e) => {
                                           const f = e.target.files?.[0]; if (!f || !certId) return;
                                           setGeneratedCodes(p => ({ ...p, [`${key}-uploading`]: { uploading: true } }));
@@ -1373,7 +1373,7 @@ export function AdminCertificatesPage() {
                               ) : (
                                 <><FileUp className="w-3.5 h-3.5" /> {cert.certificate_url ? 'Replace PDF' : 'Upload PDF'}</>
                               )}
-                              <input type="file" accept=".pdf,application/pdf" className="hidden"
+                              <input type="file" aria-label="Upload file" accept=".pdf,application/pdf" className="hidden"
                                 disabled={certUploadingPdf[`${cert.id}-pdf`]?.loading}
                                 onChange={async (e) => {
                                   const f = e.target.files?.[0];

@@ -486,7 +486,7 @@ export function AdminDisputesPage() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Evidence ({detailData.evidence.length})</p>
-                  <input ref={fileInputRef} type="file" accept="image/*,.pdf,.zip" className="hidden"
+                  <input ref={fileInputRef} type="file" aria-label="Upload file" accept="image/*,.pdf,.zip" className="hidden"
                     onChange={e => void handleEvidenceUpload(e.target.files?.[0] || null)} />
                   <button onClick={() => fileInputRef.current?.click()} disabled={evidenceUploading}
                     className="px-3 py-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-[10px] font-bold text-slate-300 transition-all disabled:opacity-50 flex items-center gap-1">

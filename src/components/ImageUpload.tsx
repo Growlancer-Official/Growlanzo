@@ -336,7 +336,7 @@ export function ImageUpload({
         >
           <input
             ref={fileInputRef}
-            type="file"
+            type="file" aria-label="Upload file"
             accept="image/jpeg,image/png,image/webp,image/gif"
             onChange={handleFileSelect}
             className="hidden"

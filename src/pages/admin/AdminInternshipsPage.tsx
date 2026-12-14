@@ -1238,7 +1238,7 @@ export function AdminInternshipsPage() {
                                   <><FileUp className="w-3.5 h-3.5" /> {existingUrl ? 'Replace' : 'Upload PDF'}</>
                                 )}
                                 <input
-                                  type="file"
+                                  type="file" aria-label="Upload file"
                                   accept=".pdf,application/pdf"
                                   className="hidden"
                                   disabled={isUploading}
