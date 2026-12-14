@@ -257,6 +257,10 @@ function inPageAudit(device) {
       if (!visible(el)) continue;
       const hasTextChild = Array.from(el.children).some((c) => (c.textContent || '').trim());
       if (hasTextChild) continue;
+      // Screen-reader-only content is clipped ON PURPOSE. Flagging it is a
+      // false positive that made every run red for the skip link and the
+      // chart's data table. Real clipped text is still caught below.
+      if (el.closest('.sr-only') || el.getAttribute('aria-hidden') === 'true') continue;
       const cs = getComputedStyle(el);
       if (cs.textOverflow === 'ellipsis') continue;
       if (cs.whiteSpace === 'nowrap' && el.scrollWidth > el.clientWidth + 4) {

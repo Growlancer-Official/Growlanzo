@@ -1808,4 +1808,15 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   signature check. Residual: a person with several disposable emails can claim
   one trial per account — no card or phone gate exists by design (no-card
   trial).
+- **Pipeline root causes fixed (2026-12-14):** CI's real failure was the strict
+  element audit, not a missing secret: 2 unique clipped-text false positives
+  on `.sr-only` content (the skip link and the chart data table). The skip link
+  now uses an off-canvas focus style, the chat and ticket textareas use
+  aria-label, and the audit skips `.sr-only` / aria-hidden content. Backend
+  Deploy's real failure was the surface audit's `anon_reachable_money_rpc`
+  detector naming 2 email trigger functions (trg_email_milestone_released,
+  trg_email_project_completed). Migration 20271228000200 revokes EXECUTE from
+  PUBLIC/anon/authenticated on every trigger function in public (triggers still
+  fire) and asserts the detector is clean. Local: lint 0 errors, typecheck 0,
+  1111 tests, build 0.
 

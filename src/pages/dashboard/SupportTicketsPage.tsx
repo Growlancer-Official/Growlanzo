@@ -606,8 +606,7 @@ export default function SupportTicketsPage() {
                       </div>
                     ) : (
                       <form onSubmit={(event) => { event.preventDefault(); void handleReply(ticket); }} className="space-y-2">
-                        <label className="sr-only" htmlFor={`reply-${ticket.id}`}>Reply to support</label>
-                        <textarea id={`reply-${ticket.id}`} value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={3} maxLength={8000} placeholder="Describe what is still wrong or ask a follow-up question…" className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y" />
+                        <textarea id={`reply-${ticket.id}`} aria-label="Reply to support" value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={3} maxLength={8000} placeholder="Describe what is still wrong or ask a follow-up question…" className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y" />
                         <div className="flex flex-wrap items-center gap-2">
                           <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white">
                             <Paperclip className="w-3.5 h-3.5" /> Attach

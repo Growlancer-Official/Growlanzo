@@ -223,7 +223,7 @@ export function AdminDashboardLayout() {
     <div className="flex min-h-screen bg-[#0F172A] text-slate-100">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2 focus:bg-emerald-600 focus:text-white focus:rounded-lg focus:shadow-lg"
+        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-lg bg-emerald-600 px-4 py-2 text-white shadow-lg focus:translate-y-0"
       >
         Skip to main content
       </a>

@@ -1042,11 +1042,9 @@ export function AIChatSupport({
               Language: auto
             </span>
           </div>
-          <label className="sr-only" htmlFor="ai-chat-input">
-            Message to {chatMode === 'support' ? 'AI support' : 'the AI assistant'}
-          </label>
           <textarea
             id="ai-chat-input"
+            aria-label={`Message to ${chatMode === 'support' ? 'AI support' : 'the AI assistant'}`}
             ref={inputRef}
             rows={1}
             value={input}
