@@ -266,6 +266,7 @@ export function ImageUpload({
                 <button
                   type="button"
                   onClick={handleRemove}
+                  aria-label="Remove image"
                   className="p-2 bg-white rounded-lg hover:bg-red-50 transition-colors shadow-lg"
                   title="Remove image"
                 >

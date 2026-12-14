@@ -340,7 +340,7 @@ This will remove the QR code permanently with NO WAY TO RECOVER! The credential 
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <button onClick={onBack} className="text-slate-400 hover:text-white transition-colors">
+          <button onClick={onBack} aria-label="Go back" className="text-slate-400 hover:text-white transition-colors">
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>

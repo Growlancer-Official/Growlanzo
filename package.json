@@ -47,7 +47,6 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.18.7",
-    "undici": "^6.28.0",
     "vike": "^0.4.260",
     "vike-react": "^0.6.25"
   },
@@ -67,7 +66,6 @@
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
-    "eslint-plugin-unused-imports": "^4.4.1",
     "jsdom": "^30.0.1",
     "playwright-core": "^1.56.0",
     "postcss": "^8.4.35",

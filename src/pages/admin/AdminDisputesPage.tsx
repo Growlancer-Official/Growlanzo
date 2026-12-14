@@ -376,7 +376,7 @@ export function AdminDisputesPage() {
                   <h2 className="text-lg font-bold text-white">Case #{detailDispute.id.slice(0, 8)}</h2>
                   <p className="text-xs text-slate-400">{detailDispute.reason}</p>
                 </div>
-                <button onClick={closeDetail} className="p-2 hover:bg-white/10 rounded-xl text-slate-400 transition-colors"><ChevronDown className="w-5 h-5 rotate-180" /></button>
+                <button onClick={closeDetail} aria-label="Close details" className="p-2 hover:bg-white/10 rounded-xl text-slate-400 transition-colors"><ChevronDown className="w-5 h-5 rotate-180" /></button>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">

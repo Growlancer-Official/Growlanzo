@@ -901,6 +901,7 @@ export function ContestDetailPage() {
                   <button
                     type="submit"
                     disabled={!newComment.trim()}
+                    aria-label="Submit comment"
                     className="px-4 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50"
                   >
                     <Send className="w-5 h-5" />

@@ -97,6 +97,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
           </div>
           <button
             onClick={onClose}
+            aria-label="Close"
             className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5 text-slate-400" />

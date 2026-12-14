@@ -188,7 +188,7 @@ export function PortfolioPage() {
             <h2 className="text-xl font-semibold text-slate-900">
               {editingId ? 'Edit Project' : 'New Project'}
             </h2>
-            <button onClick={resetForm} className="text-slate-400 hover:text-slate-600 transition-colors">
+            <button onClick={resetForm} aria-label="Reset form" className="text-slate-400 hover:text-slate-600 transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>

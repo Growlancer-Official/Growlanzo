@@ -4,21 +4,21 @@
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **853 files** across 12 groups.
+Total tracked structure: **845 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
 | Pages | 102 |
 | Layouts | 4 |
-| Components | 62 |
+| Components | 61 |
 | Context & hooks | 11 |
-| Client libraries & services | 79 |
+| Client libraries & services | 77 |
 | Edge functions | 39 |
-| Edge shared modules | 15 |
+| Edge shared modules | 13 |
 | Database migrations | 376 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 101 |
-| Operational scripts | 54 |
+| Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
 ## Pages (102)
@@ -137,7 +137,7 @@ The four shells: public, freelancer dashboard, client dashboard, admin console.
 - `src/layouts/DashboardLayout.tsx`
 - `src/layouts/MainLayout.tsx`
 
-## Components (62)
+## Components (61)
 
 Shared UI. Feature-specific components live next to their page instead.
 
@@ -202,7 +202,6 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/SupportTrustSection.tsx`
 - `src/components/TipNote.tsx`
 - `src/components/Toast.tsx`
-- `src/components/VerifyNowHeaderButton.tsx`
 
 ## Context & hooks (11)
 
@@ -220,7 +219,7 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/hooks/useProStatus.ts`
 - `src/hooks/useReferralsData.ts`
 
-## Client libraries & services (79)
+## Client libraries & services (77)
 
 All data access, business rules and formatting live here — pages call services, not Supabase directly (with few explicit exceptions).
 
@@ -238,7 +237,6 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/browserIdentity.ts`
 - `src/lib/categories.ts`
 - `src/lib/certificateService.ts`
-- `src/lib/clientBusiness.ts`
 - `src/lib/clientPaymentMethods.ts`
 - `src/lib/config.ts`
 - `src/lib/consent.ts`
@@ -290,7 +288,6 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/servicePricing.ts`
 - `src/lib/services/authService.ts`
 - `src/lib/services/cacheManager.ts`
-- `src/lib/services/index.ts`
 - `src/lib/skillCertifications.ts`
 - `src/lib/subscriptionHelpers.ts`
 - `src/lib/supabase.ts`
@@ -348,7 +345,7 @@ One directory per deployed function; `_shared` is imported, never deployed on it
 - `supabase/functions/twofa-management/index.ts`
 - `supabase/functions/withdrawal/index.ts`
 
-## Edge shared modules (15)
+## Edge shared modules (13)
 
 The runtime contract every function imports: CORS, site URL, auth, rate limits, email, money helpers.
 
@@ -358,7 +355,6 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/emailSenders.ts`
 - `supabase/functions/_shared/emailService.ts`
 - `supabase/functions/_shared/emailTemplates.ts`
-- `supabase/functions/_shared/errors.ts`
 - `supabase/functions/_shared/exa.ts`
 - `supabase/functions/_shared/features.ts`
 - `supabase/functions/_shared/internalAlerts.ts`
@@ -366,7 +362,6 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/invoiceFonts.ts`
 - `supabase/functions/_shared/paypalGate.ts`
 - `supabase/functions/_shared/site.ts`
-- `supabase/functions/_shared/urlGuard.ts`
 
 ## Database migrations (376)
 
@@ -866,7 +861,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/typographyFonts.test.ts`
 - `src/test/waitlistPage.test.tsx`
 
-## Operational scripts (54)
+## Operational scripts (51)
 
 Build, preflight, security audit and the E2E harnesses. Nothing here is imported by the app.
 
@@ -879,9 +874,6 @@ Build, preflight, security audit and the E2E harnesses. Nothing here is imported
 - `scripts/create_test_users_batch.mjs`
 - `scripts/create_test_users.mjs`
 - `scripts/domain-switch.mjs`
-- `scripts/e2e/_tmp-referral-e2e.mjs`
-- `scripts/e2e/_tmp-review-e2e.mjs`
-- `scripts/e2e/_tmp-team-e2e.mjs`
 - `scripts/e2e/ai-providers.mjs`
 - `scripts/e2e/api-flow-test.mjs`
 - `scripts/e2e/auth-flows.mjs`
