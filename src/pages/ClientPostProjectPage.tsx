@@ -22,7 +22,7 @@ export function ClientPostProjectPage() {
   const isCustomReward = searchParams.get('custom') === '1' && !editProjectId;
   const { categories } = useCategories();
   const toast = useToast();
-  // Live AI-writing meter for this client account (5/day free, 100/day Pro).
+  // Live AI-writing meter for this client account (10/month Basic, 100/day Pro).
   const { usage: writerUsage, setUsage: setWriterUsage } = useAIWriterUsage();
   const [loading, setLoading] = useState(false);
   const [fetchingEditData, setFetchingEditData] = useState(!!editProjectId);
@@ -350,8 +350,8 @@ export function ClientPostProjectPage() {
                   {writerUsage
                     ? writerUsage.isPro
                       ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes today`
-                      : `${writerUsage.used}/${writerUsage.limit} free AI writes today`
-                    : 'AI writing: 5 a day on Basic · 100 a day on Pro'}
+                      : `${writerUsage.used}/${writerUsage.limit} free AI writes this month`
+                    : 'AI writing: 10 a month on Basic · 100 a day on Pro'}
                 </span>
               </div>
             </div>

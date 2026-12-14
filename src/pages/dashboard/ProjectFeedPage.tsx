@@ -44,7 +44,7 @@ interface ProposalModalProps {
 }
 
 function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isSubmitting }: ProposalModalProps) {
-  // Live AI-writing meter for this freelancer (Basic 5/day, Pro 100/day).
+  // Live AI-writing meter for this freelancer (Basic 10/month, Pro 100/day).
   const { usage: writerUsage, setUsage: setWriterUsage } = useAIWriterUsage();
   const [message, setMessage] = useState('');
   const [estimatedDuration, setEstimatedDuration] = useState('');
@@ -232,8 +232,8 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
                 {writerUsage
                   ? writerUsage.isPro
                     ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes today`
-                    : `${writerUsage.used}/${writerUsage.limit} free AI writes today`
-                  : 'Free: 5/day · Pro: 100/day'}
+                    : `${writerUsage.used}/${writerUsage.limit} free AI writes this month`
+                  : 'Free: 10/month · Pro: 100/day'}
               </span>
             </div>
           </div>

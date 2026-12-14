@@ -8,6 +8,8 @@ export interface AIWriterUsage {
   isPro: boolean;
   used: number;
   limit: number;
+  /** Basic resets monthly (no daily/weekly cap); Pro resets daily. */
+  period?: 'day' | 'month';
 }
 
 export type AIWriterField =
@@ -62,7 +64,7 @@ const FIELD_PLACEHOLDERS: Record<AIWriterField, string> = {
  *
  * Opens a small popup that asks the user what they want, generates a
  * professional result in real time, and lets them regenerate as many
- * times as they like (Free: 5/day, Pro: unlimited). The generated text
+ * times as they like (Basic: 10/month, Pro: 100/day). The generated text
  * is applied to the target field with "Use this text".
  */
 export function AIGenerateModal({
@@ -127,8 +129,9 @@ export function AIGenerateModal({
           setError((payload?.message as string) || 'Daily AI writing limit reached.');
           reportUsage({
             isPro: !!(payload?.isPro),
-            used: (payload?.used as number) ?? (payload?.limit as number) ?? 5,
-            limit: (payload?.limit as number) ?? 5,
+            used: (payload?.used as number) ?? (payload?.limit as number) ?? 10,
+            limit: (payload?.limit as number) ?? 10,
+            period: payload?.period === 'day' ? 'day' : 'month',
           });
         } else {
           setError(msg);
@@ -138,7 +141,12 @@ export function AIGenerateModal({
       if (data?.success && data.text) {
         setResult(data.text);
         setEditedResult(data.text);
-        reportUsage({ isPro: !!data.isPro, used: data.used ?? 0, limit: data.limit ?? 0 });
+        reportUsage({
+          isPro: !!data.isPro,
+          used: data.used ?? 0,
+          limit: data.limit ?? 0,
+          period: data.period === 'day' ? 'day' : 'month',
+        });
       } else {
         setError(data?.error || 'AI generation failed. Please try again.');
       }
@@ -181,13 +189,13 @@ export function AIGenerateModal({
           {usage ? (
             usage.isPro ? (
               <span className="inline-flex items-center gap-1 text-amber-600 font-medium">
-                <Zap className="w-3.5 h-3.5" /> Pro: {usage.limit} AI writes/day
+                <Zap className="w-3.5 h-3.5" /> Pro: {Math.max(0, usage.limit - usage.used)} of {usage.limit} AI writes left today
               </span>
             ) : (
-              `${Math.max(0, usage.limit - usage.used)} of ${usage.limit} free AI writes left today`
+              `${Math.max(0, usage.limit - usage.used)} of ${usage.limit} free AI writes left ${usage.period === 'day' ? 'today' : 'this month'}`
             )
           ) : (
-            'Free: 5/day · Pro: 100/day'
+            'Free: 10 a month · Pro: 100 a day'
           )}
         </p>
 

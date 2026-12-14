@@ -9,12 +9,14 @@ const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 // Generates professional text (project title, project description, cover
 // letter, service title/description) from a short "what do you want" input.
 // - Requires an authenticated user (JWT)
-// - Per-user DAILY allowance — the SAME rule for both roles: Basic = 5/day,
-//   Pro = 100/day. A client is not a special case: Basic means Basic.
-// - Rate limit data lives in the `rate_limits` table (window_start = UTC day)
+// - Per-user allowance — the SAME rule for both roles: Basic = 10 per MONTH,
+//   Pro = 100 per DAY. A client is not a special case: Basic means Basic.
+//   Basic has NO daily or weekly cap; the only reset is the calendar month.
+// - Rate limit data lives in the `rate_limits` table (window_start = the start
+//   of the month for Basic, the start of the UTC day for Pro)
 // - AI key is read from secrets only — never exposed to the frontend
 
-const FREE_DAILY_LIMIT = 5; // Basic (both roles)
+const FREE_MONTHLY_LIMIT = 10; // Basic (both roles) — monthly, never daily
 const PRO_DAILY_LIMIT = 100; // Pro (both roles)
 const ROUTE = 'ai-writer';
 const MAX_INPUT_LEN = 2000;
@@ -125,10 +127,15 @@ function buildPrompt(field: Field, input: string, context: WriterContext = {}): 
   return { system, user };
 }
 
-/** Start-of-today (UTC) timestamp — the daily usage window. */
-function todayStart(): string {
+/**
+ * Start of the current allowance window (UTC). Basic resets on the 1st of the
+ * month — there is no daily or weekly reset on the free plan. Pro resets daily.
+ */
+function allowanceWindowStart(isPro: boolean): string {
   const now = new Date();
-  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const start = isPro
+    ? new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
+    : new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
   return start.toISOString();
 }
 
@@ -192,16 +199,17 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
     const isPro = !!profile?.is_pro;
 
-    // One rule for every account: Basic 5/day, Pro 100/day. Project fields and
-    // service fields are treated the same, for clients and freelancers alike.
-    const limit = isPro ? PRO_DAILY_LIMIT : FREE_DAILY_LIMIT;
+    // One rule for every account: Basic 10/month, Pro 100/day. Project fields
+    // and service fields are treated the same, for clients and freelancers.
+    const limit = isPro ? PRO_DAILY_LIMIT : FREE_MONTHLY_LIMIT;
+    const period: 'day' | 'month' = isPro ? 'day' : 'month';
 
-    // ─── DAILY USAGE (rate_limits, window = UTC day) ───
+    // ─── ALLOWANCE USAGE (rate_limits, one bucket per period) ───
     // Read the accumulated `count` column — NOT the row count. rate_limits has
     // UNIQUE (identifier, route, window_start), so there is exactly ONE row
-    // per user/route/day; counting rows always yields ≤ 1, which is how the
+    // per user/route/period; counting rows always yields ≤ 1, which is how the
     // old check could never fire (the cap was decorative).
-    const windowStart = todayStart();
+    const windowStart = allowanceWindowStart(isPro);
     try {
       await supabase.rpc('cleanup_expired_rate_limits');
     } catch {
@@ -212,7 +220,7 @@ Deno.serve(async (req: Request) => {
       .select('count')
       .eq('identifier', user_id)
       .eq('route', ROUTE)
-      .gte('window_start', windowStart)
+      .eq('window_start', windowStart)
       .maybeSingle();
 
     const used = Number(usageRow?.count ?? 0);
@@ -221,10 +229,11 @@ Deno.serve(async (req: Request) => {
         error: 'daily_limit_reached',
         message: isPro
           ? 'Daily AI writing limit reached. Please try again tomorrow.'
-          : `You have used all ${FREE_DAILY_LIMIT} free AI generations today. Upgrade to Pro for ${PRO_DAILY_LIMIT} AI writes per day.`,
+          : `You have used all ${FREE_MONTHLY_LIMIT} free AI writings this month. Upgrade to Pro for ${PRO_DAILY_LIMIT} AI writings per day.`,
         isPro,
         used,
         limit,
+        period,
       });
     }
 
@@ -276,7 +285,15 @@ Deno.serve(async (req: Request) => {
       return json(502, { error: 'AI returned an empty response. Please try again.' });
     }
 
-    return json(200, { success: true, text, isPro, used: usedAfter, limit, remaining: Math.max(0, limit - usedAfter) });
+    return json(200, {
+      success: true,
+      text,
+      isPro,
+      used: usedAfter,
+      limit,
+      period,
+      remaining: Math.max(0, limit - usedAfter),
+    });
   } catch (err) {
     console.error('[ai-writer] unexpected error:', err?.message || err);
     return json(500, { error: 'Something went wrong. Please try again.' });

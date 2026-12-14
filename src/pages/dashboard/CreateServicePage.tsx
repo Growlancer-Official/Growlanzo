@@ -77,7 +77,7 @@ export function CreateServicePage() {
   const [tagInput, setTagInput] = useState('');
   const [featureInput, setFeatureInput] = useState('');
   const [skillInput, setSkillInput] = useState('');
-  // Real-time AI-writer usage (5/day free, Pro unlimited) — refreshed after
+  // Real-time AI-writer usage (Free 10/month, Pro 100/day) — refreshed after
   // every generation via AIGenerateModal's onUsageChange callback.
   const [writerUsage, setWriterUsage] = useState<{ isPro: boolean; used: number; limit: number } | null>(null);
   // Quick-add suggestions — the freelancer's own profile skills.
@@ -158,7 +158,7 @@ export function CreateServicePage() {
         ]);
         if (cancelled) return;
         // get_ai_writer_usage() returns snake_case (`is_pro`). Reading only the
-        // camelCase spelling made a Pro account render as free (5/day, red bar).
+        // camelCase spelling made a Pro account render as free (red bar).
         const usageData = usageRes.data as { isPro?: boolean; is_pro?: boolean; used?: number; limit?: number } | null;
         if (!usageRes.error && usageData) {
           setWriterUsage({
@@ -403,7 +403,7 @@ export function CreateServicePage() {
     }
   };
 
-  // Live AI-writer quota (shared across title/description/cover-letter, 5/day free)
+  // Live AI-writer quota (shared across all fields; Basic 10/month, Pro 100/day)
   const aiLimitReached = writerUsage ? !writerUsage.isPro && writerUsage.used >= writerUsage.limit : false;
   const aiRemaining = writerUsage && !writerUsage.isPro ? Math.max(0, writerUsage.limit - writerUsage.used) : null;
 
@@ -462,7 +462,7 @@ export function CreateServicePage() {
           {aiLimitReached && (
             <div className="mb-4 p-3 rounded-xl border border-amber-200 bg-amber-50 flex items-center justify-between gap-3 flex-wrap">
               <p className="text-xs text-amber-800 font-medium flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4" /> You've used all {writerUsage?.limit ?? 5} free AI writes for today.
+                <Sparkles className="w-4 h-4" /> You've used all {writerUsage?.limit ?? 10} free AI writes this month.
               </p>
               <Link
                 to="/dashboard/pro"
@@ -502,7 +502,7 @@ export function CreateServicePage() {
               <p className="text-xs text-slate-500 mt-1">Make it descriptive and keyword-rich for better visibility</p>
               {writerUsage && !aiLimitReached && aiRemaining !== null && (
                 <p className="text-xs text-emerald-600 font-medium mt-1.5 flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5" /> {aiRemaining} of {writerUsage.limit} free AI writes left today
+                  <Sparkles className="w-3.5 h-3.5" /> {aiRemaining} of {writerUsage.limit} free AI writes left this month
                 </p>
               )}
               {writerUsage?.isPro && (
@@ -539,8 +539,8 @@ export function CreateServicePage() {
                   {writerUsage
                     ? writerUsage.isPro
                       ? `Pro: ${writerUsage.limit} AI writes/day`
-                      : `${Math.max(0, writerUsage.limit - writerUsage.used)}/${writerUsage.limit} free today`
-                    : 'Free: 5/day · Pro: 100/day'}
+                      : `${Math.max(0, writerUsage.limit - writerUsage.used)}/${writerUsage.limit} free this month`
+                    : 'Free: 10/month · Pro: 100/day'}
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-1">Minimum 150 characters recommended for better SEO</p>

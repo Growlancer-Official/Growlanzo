@@ -36,8 +36,9 @@ export const PLATFORM_CONFIG = {
   // ranking or matching (merit-based, free for everyone) and analytics is NOT a
   // Premium feature — the dashboard is free for every freelancer.
   // One tier logic for both roles: Basic = 10 AI assistant messages/month and
-  // 5 AI writings/day. Pro = ₹199/month for unlimited assistant messages and
-  // 100 writings/day. A client and a freelancer on the same tier get the same.
+  // 10 AI writings/month (monthly only — no daily/weekly cap). Pro = ₹199/month
+  // for unlimited assistant messages and 100 writings/day. A client and a
+  // freelancer on the same tier get the same.
   subscriptions: {
     free: {
       proposals_per_month: 5,

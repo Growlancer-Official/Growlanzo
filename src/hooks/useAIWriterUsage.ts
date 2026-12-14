@@ -6,6 +6,8 @@ export interface AIWriterMeter {
   isPro: boolean;
   used: number;
   limit: number;
+  /** Allowance reset: Basic = month (no daily/weekly cap), Pro = day. */
+  period?: 'day' | 'month';
 }
 
 /**
@@ -16,9 +18,10 @@ export interface AIWriterMeter {
  * the server will enforce. The RPC returns snake_case (is_pro); both spellings
  * are accepted so a Pro account never renders as free.
  *
- * The value refreshes on mount, when the tab becomes visible again, when the
- * subscription changes (a trial starting raises the cap 5 → 100 in real time)
- * and after every generation (the modal reports the server's fresh used/limit).
+ * Basic = 10 AI writings per MONTH for both roles (no daily/weekly cap);
+ * Pro = 100 per day. The value refreshes on mount, when the tab becomes
+ * visible again, when the subscription changes (a trial starting raises the
+ * cap in real time) and after every generation.
  */
 export function useAIWriterUsage() {
   const { user } = useAuth();
@@ -32,11 +35,19 @@ export function useAIWriterUsage() {
     try {
       const { data, error } = await dbFunctions.getAIWriterUsage();
       if (error || !data) return;
-      const row = data as { is_pro?: boolean; isPro?: boolean; used?: number; limit?: number };
+      const row = data as {
+        is_pro?: boolean;
+        isPro?: boolean;
+        used?: number;
+        limit?: number;
+        period?: 'day' | 'month';
+      };
+      const isPro = row.is_pro === true || row.isPro === true;
       setUsage({
-        isPro: row.is_pro === true || row.isPro === true,
+        isPro,
         used: Number(row.used) || 0,
-        limit: Number(row.limit) || 5,
+        limit: Number(row.limit) || (isPro ? 100 : 10),
+        period: row.period === 'day' || row.period === 'month' ? row.period : isPro ? 'day' : 'month',
       });
     } catch {
       // Keep the last known value on a transient network error.

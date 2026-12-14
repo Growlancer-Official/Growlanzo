@@ -1786,4 +1786,12 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   fixed CreateServicePage reading `isPro` instead of the RPC's `is_pro`, which
   showed a Pro account as free, and replaced a false "Pro: unlimited" writing
   line with "100/day". typecheck 0, 1111 tests pass, build 0, docs map refreshed.
+- **Basic AI writing resets monthly (2026-12-14):** founder decision — Basic has
+  no daily or weekly cap for either role. Free AI writing moved from 5/day to 10
+  per calendar month (UTC): ai-writer writes a month bucket in rate_limits and
+  reads the exact window, get_ai_writer_usage() returns the monthly limit and a
+  `period`, and every surface now says "10 a month" (Basic) vs "100/day" (Pro).
+  Migration 20271214000001 updates the plan rows and fails the deploy if a
+  Basic row promises a daily/weekly allowance. AGENTS.md and GROWLANZO.md tier
+  rules updated to match.
 

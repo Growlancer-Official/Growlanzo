@@ -299,7 +299,7 @@ export function SubscriptionPayPalPayment({
             </li>
             <li className="flex items-center gap-3">
               <CheckCircle className="w-4 h-4 text-emerald-600" />
-              <span>AI writing — 100 generations per day (Free: 5 per day)</span>
+              <span>AI writing — 100 generations per day (Basic: 10 a month)</span>
             </li>
             <li className="flex items-center gap-3">
               <CheckCircle className="w-4 h-4 text-emerald-600" />

@@ -41,7 +41,7 @@ export function ClientPostTeamProjectPage() {
   const [originalRoleIds, setOriginalRoleIds] = useState<string[]>([]);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  // Live AI-writing meter for the signed-in client (Basic 5/day, Pro 100/day).
+  // Live AI-writing meter for the signed-in client (Basic 10/month, Pro 100/day).
   const { usage: writerUsage, setUsage: setWriterUsage } = useAIWriterUsage();
   const [totalBudgetEstimate, setTotalBudgetEstimate] = useState('');
   const [roles, setRoles] = useState<RoleDraft[]>([
@@ -386,8 +386,8 @@ export function ClientPostTeamProjectPage() {
                   {writerUsage
                     ? writerUsage.isPro
                       ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes today`
-                      : `${writerUsage.used}/${writerUsage.limit} free AI writes today`
-                    : 'AI writing: 5 a day on Basic · 100 a day on Pro'}
+                      : `${writerUsage.used}/${writerUsage.limit} free AI writes this month`
+                    : 'AI writing: 10 a month on Basic · 100 a day on Pro'}
                 </span>
               </div>
             </div>

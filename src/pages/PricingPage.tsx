@@ -29,7 +29,7 @@ export function PricingPage() {
     '5% flat commission, deducted from the freelancer’s payout — never added to the client’s invoice',
     'Your money sits in Growlanzo Escrow until you approve the work',
     'AI-powered freelancer matching, tailored to your project',
-    'AI writing for project titles & descriptions — free, with a fair-use daily cap',
+    'AI writing for project titles & descriptions — 10 free AI writings every month',
     'Milestone-based payments — pay as the work progresses',
     'Free cancellation & full refund before escrow-funded work begins',
     'Fair dispute resolution with a neutral admin review',
@@ -58,7 +58,8 @@ export function PricingPage() {
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             One flat 5% commission, deducted from each freelancer payout. Nothing is added to what clients pay, and one optional
             Premium plan ({formatCurrency(199)}/month) that adds what Free does not have: unlimited AI assistant messages
-            (Free: 10 a month), AI writing at 100 generations a day (Free: 5), advanced analytics and priority support.
+            (Free: 10 a month), AI writing at 100 generations a day (Basic: 10 a month), advanced analytics and
+            priority support.
             Every new account — freelancer or client — starts with a <strong>14-day Premium trial, no card required</strong>.
             No hidden fees, no pay-to-win.
           </p>
@@ -177,7 +178,7 @@ export function PricingPage() {
               <ul className="space-y-2">
                 {[
                   'Unlimited AI assistant messages (Basic: 10 per month)',
-                  'AI writing for project posts — 100 generations per day (free: 5)',
+                  'AI writing for project posts — 100 generations per day (Basic: 10 a month)',
                   'Advanced hiring analytics — spend trends, proposal funnel, categories, ratings',
                   'Custom project posting included — no 100-coin credit needed',
                   'Priority support — the team is alerted instantly and your ticket joins the priority queue',
@@ -220,7 +221,7 @@ export function PricingPage() {
             <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">
               Join free, keep 95% of every payment, and build services with <strong>3 package
               tiers (Basic / Standard / Premium)</strong> — completely free for every freelancer.
-              Free includes 10 AI assistant messages a month and 5 AI writings a day. Upgrade to
+              Free includes 10 AI assistant messages a month and 10 AI writings a month. Upgrade to
               <strong> Premium ({formatCurrency(199)}/month, optional)</strong> to remove those caps and add
               what Free does not have: unlimited AI assistant messages, 100 AI writings a day, advanced
               analytics and priority support, plus the PRO badge — after a
@@ -254,7 +255,7 @@ export function PricingPage() {
                 </div>
                 <ul className="space-y-2 mb-3 flex-1">
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-600">10 AI messages/month</span></li>
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-600">AI writing — 5 generations per day</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-600">AI writing — 10 per month</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-600">AI-powered project matching</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-600">Personalized AI assistant</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-600">Basic support — standard queue</span></li>
@@ -281,7 +282,7 @@ export function PricingPage() {
                 </p>
                 <ul className="space-y-2 mb-3 flex-1">
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Unlimited AI assistant messages (Free: 10/month)</span></li>
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI writing — 100 generations per day (Free: 5)</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI writing — 100 generations per day (Basic: 10 a month)</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Advanced analytics — earnings trends, proposal funnel, ratings</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Priority support — priority queue and faster AI lane (Free: standard queue)</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">PRO badge next to your name everywhere (Free: none)</span></li>
@@ -352,7 +353,7 @@ export function PricingPage() {
                           </li>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />
-                            <span className="text-sm text-slate-600">AI writing — 5 generations per day</span>
+                            <span className="text-sm text-slate-600">AI writing — 10 per month</span>
                           </li>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />
@@ -380,7 +381,7 @@ export function PricingPage() {
                           </li>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
-                            <span className="text-sm text-slate-300">AI writing — 100 generations per day (Free: 5)</span>
+                            <span className="text-sm text-slate-300">AI writing — 100 generations per day (Basic: 10 a month)</span>
                           </li>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
@@ -445,8 +446,8 @@ export function PricingPage() {
               <h3 className="font-bold text-slate-900 mb-1">Do freelancers pay anything to use Growlanzo?</h3>
               <p className="text-sm text-slate-600">
                 No. Creating a profile, building 3-tier packages, applying to projects, and
-                getting paid carries one flat 5% commission — and includes <strong>5 free AI-written
-                titles, descriptions and cover messages every day</strong>. The optional{' '}
+                getting paid carries one flat 5% commission — and includes <strong>10 free AI writings
+                every month</strong> (titles, descriptions and cover messages). The optional{' '}
                 <strong>Premium plan ({formatCurrency(199)}/month, flat)</strong> raises AI writing to{' '}
                 <strong>100 generations per day</strong> and removes the monthly cap on AI assistant
                 messages. It is{' '}
@@ -487,7 +488,7 @@ export function PricingPage() {
             <div className="bg-white rounded-xl p-3 border border-slate-200">
               <h3 className="font-bold text-slate-900 mb-1">Is the Premium plan worth it for me?</h3>
               <p className="text-sm text-slate-600">
-                Free gives you 10 AI assistant messages a month and 5 AI writings a day.
+                Free gives you 10 AI assistant messages a month and 10 AI writings a month.
                 {formatCurrency(199)}/month buys the gaps: unlimited assistant messages, 100 AI writings a
                 day, advanced analytics (Free only has the simple dashboard), priority support and the
                 PRO badge. If you never reach the Free caps in a month, Free is enough — pay only when
