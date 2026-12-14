@@ -1858,3 +1858,10 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Supabase: migration list remote = local (all applied, including 20271228000300 monthly pro limits). Edge functions email-admin, exa-search, brevo-webhook all deployed (401/503, not 404). referral_monthly_invite_cap() live = 1000000 (per migration 20271128000000, which removed the old 5-invite spam cap by design).
 - Spaceship: growlanzo.com registered, auto-renew on, nameservers launch1/2.spaceship.net.
 - Not verified: Razorpay (RAZORPAY_ACCOUNT_NUMBER still missing, owner-side), real test-mode payment, KYC prod mode, branch protection, real supply.
+
+### (29) 2026-12-14 · Senior cleanup pass (dead code, deps, a11y)
+- Method: knip dead-code scan + tsc --noUnusedLocals + manual verification; grep-based a11y icon-only button scan.
+- Removed: 6 unused files (VerifyNowHeaderButton, clientBusiness, services/index barrel, _shared/errors, _shared/urlGuard, plus junk tmp scripts); 2 unused deps (undici, eslint-plugin-unused-imports); 67 unused lucide imports (prior commit).
+- Fixed: 7 icon-only buttons gained aria-label; restored AccountMenu.tsx (needed by darkFormControls guard).
+- Verified: typecheck 0, lint 0 errors (1 pre-existing RouteHead warning), 1123 tests pass, build 0, budget check OK (6208 KB total, 380 KB largest).
+- Not done: broader mobile touch-target sweep, page-level full a11y audit, removal of 40+ orphaned e2e scripts (kept as dev tooling).
