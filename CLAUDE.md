@@ -1762,4 +1762,18 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   left. Verified both founder accounts: they are GitHub / LinkedIn OAuth
   accounts, so email_confirmed_at is set by the provider — onboarding shows
   "verified" correctly, not a false positive. typecheck 0, 99 files pass, build 0.
+- **Pro plan now lists only what Free does not have (2026-12-14):** the plan
+  cards repeated free features on the paid side (matching, personalized
+  assistant) and the comparison table had rows identical on both columns, so
+  ₹199 looked like the same product. PricingPage Pro card and the
+  ProSubscriptionPage matrix now show only real gaps — unlimited AI messages
+  (Free: 10/month), 100 AI writings/day (Free: 5), advanced analytics (Free:
+  simple dashboard), priority support (Free: standard queue), PRO badge and,
+  for clients, custom project included at 0 coins instead of 100. Everything
+  that is genuinely identical (escrow, 5% commission, merit-based matching,
+  packages, basic dashboard, basic support) moved to a separate "Same on every
+  plan" panel, never sold as Pro. Migration 20271214000000 rewrites the live
+  free/paid row descriptions and features (removed the stale "client AI free
+  for life") and fails the deploy if a paid feature equals a free feature.
+  typecheck 0, 1111 tests pass, build 0, docs map refreshed.
 

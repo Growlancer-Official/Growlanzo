@@ -35,8 +35,12 @@ import {
 
 const FAQ_ITEMS = [
   {
-    q: 'What does Premium include?',
-    a: 'Premium is ₹199/month, flat — one plan, everything included. It removes the monthly cap on AI assistant messages, raises AI writing to 100 generations per day (free users get 5 per day), unlocks advanced analytics and adds a Premium badge. It is purely extra AI and analytics capacity — your packages, proposals, visibility and matching score stay exactly the same.',
+    q: 'What does Premium include that Free does not?',
+    a: 'Free gives you 10 AI assistant messages a month, 5 AI writings a day, the simple analytics dashboard and standard support. Premium (₹199/month, flat) adds only the gaps: unlimited AI assistant messages, 100 AI writings a day, advanced analytics (earnings trends, the full proposal funnel, rating split and top categories) and priority support — plus the PRO badge. Your packages, proposals, visibility and matching score stay exactly the same.',
+  },
+  {
+    q: 'Free and Premium look similar. Why pay ₹199?',
+    a: 'Look at the caps. Free stops at 10 AI assistant messages a month and 5 AI writings a day, has no advanced analytics and sits in the standard support queue. Premium removes the message cap, raises writing to 100 a day, unlocks advanced analytics and puts you in the priority queue with a faster AI lane — plus the PRO badge. If you never reach the Free caps, stay on Free. Pay only when you need more capacity.',
   },
   {
     q: 'Is there a second, higher tier?',
@@ -143,8 +147,12 @@ const CLIENT_UNLOCKS = [
 
 const CLIENT_FAQ_ITEMS = [
   {
-    q: 'What does Client Premium include?',
-    a: 'Client Premium is ₹199/month, flat — one plan, everything paid for clients: unlimited AI assistant messages, AI writing for project posts at 100 generations per day, advanced hiring analytics, custom project posting included, and the Premium badge. It never changes how freelancers see or rank your projects.',
+    q: 'What does Client Premium include that Free does not?',
+    a: 'Free gives a client 10 AI assistant messages a month, 5 AI writings a day, the simple hiring dashboard, custom project posting for 100 Grow Coins and standard support. Client Premium (₹199/month, flat) adds only the gaps: unlimited AI assistant messages, AI project writing at 100 generations a day, advanced hiring analytics, custom project posting included at 0 coins and priority support — plus the PRO badge. It never changes how freelancers see or rank your projects.',
+  },
+  {
+    q: 'Free and Client Premium look similar. Why pay ₹199?',
+    a: 'Check the caps. Free stops at 10 AI assistant messages a month, 5 AI writings a day, the simple dashboard, a 100-coin custom project and the standard support queue. Client Premium removes the message cap, raises writing to 100 a day, unlocks advanced hiring analytics, includes custom project posting at 0 coins and moves you to the priority queue. If the Free caps are enough for you, stay on Free.',
   },
   {
     q: 'How do I pay with Grow Coins?',
@@ -340,29 +348,31 @@ export function ProSubscriptionPage() {
   // Writing has its own cap (ai-writer PRO_DAILY_LIMIT = 100/day vs FREE 5/day).
   // Basic analytics stays free for every account; advanced analytics is the
   // only analytics difference. Support has two real tiers (basic/priority).
-  const trialDays = proPlan?.trial_days ?? 14;
+  // ONLY the differences belong here. A row that says the same thing on both
+  // sides is not a Pro benefit, so it would make the paid plan look like the
+  // free one. Everything identical lives in the shared panel below the table.
   const comparisonGroups: Array<{
     group: string;
     hint: string;
     rows: Array<{ key: string; label: string; free: string; premium: string; freeOk?: boolean; premiumOk?: boolean }>;
   }> = [
     {
-      group: 'AI & productivity',
-      hint: 'The paid capacity difference — nothing else about your account changes.',
+      group: 'AI capacity',
+      hint: 'What you can send and write — this is exactly where Free stops.',
       rows: [
+        {
+          key: 'ai_messages',
+          label: 'AI assistant messages',
+          free: freePlan && freePlan.ai_messages_limit < 1000 ? `${freePlan.ai_messages_limit}/month` : '10/month',
+          premium: 'Unlimited',
+          freeOk: true,
+          premiumOk: true,
+        },
         {
           key: 'ai_writing',
           label: isClientRole ? 'AI project writing' : 'AI writing (titles, briefs, proposals)',
           free: '5 generations/day',
           premium: '100 generations/day',
-          freeOk: true,
-          premiumOk: true,
-        },
-        {
-          key: 'ai_messages',
-          label: 'AI assistant messages',
-          free: freePlan && freePlan.ai_messages_limit < 1000 ? `${freePlan.ai_messages_limit}/month` : 'Fair-use cap',
-          premium: proPlan && proPlan.ai_messages_limit >= 1000 ? 'Unlimited' : 'Unlimited',
           freeOk: true,
           premiumOk: true,
         },
@@ -382,20 +392,12 @@ export function ProSubscriptionPage() {
     },
     {
       group: 'Analytics',
-      hint: 'The simple dashboard is free forever; trends and funnels are the paid layer.',
+      hint: 'The simple dashboard is free forever. Trends and funnels are paid.',
       rows: [
-        {
-          key: 'analytics',
-          label: isClientRole ? 'Hiring dashboard' : 'Earnings dashboard',
-          free: 'Included — free for everyone',
-          premium: 'Included',
-          freeOk: true,
-          premiumOk: true,
-        },
         {
           key: 'advanced_analytics',
           label: 'Advanced analytics',
-          free: 'Not included',
+          free: 'Not included — simple dashboard only',
           premium: isClientRole ? 'Spend trends, funnel, categories, ratings' : 'Earnings trends, funnel, categories, ratings',
           freeOk: false,
           premiumOk: true,
@@ -403,63 +405,40 @@ export function ProSubscriptionPage() {
       ],
     },
     {
-      group: 'Support',
-      hint: 'Everyone reaches a real person. Priority is about queue position and speed.',
+      group: 'Speed & credibility',
+      hint: 'Faster help and a visible badge. Never a ranking boost.',
       rows: [
         {
-          key: 'support_tickets',
-          label: 'Support tickets, email & AI assistant',
-          free: 'Included — basic support',
-          premium: 'Included',
-          freeOk: true,
-          premiumOk: true,
-        },
-        {
           key: 'support_priority',
-          label: 'Priority support',
-          free: '1-hour acknowledgement · 24-hour resolution target',
+          label: 'Support queue',
+          free: 'Standard queue (1-hour acknowledgement target)',
           premium: 'Priority queue · faster AI lane',
           freeOk: false,
           premiumOk: true,
         },
-      ],
-    },
-    {
-      group: 'Trust & credibility',
-      hint: 'The badge is a support seal, never a ranking boost.',
-      rows: [
         {
           key: 'badge',
           label: 'PRO badge next to your name',
-          free: '—',
+          free: 'None',
           premium: 'Profile, search, proposals, contracts',
           freeOk: false,
           premiumOk: true,
         },
-        {
-          key: 'trial',
-          label: 'Free trial',
-          free: `${trialDays} days of Premium — no card`,
-          premium: `${trialDays} days, then ₹${proPlan?.price ?? 199}/month`,
-          freeOk: true,
-          premiumOk: true,
-        },
       ],
     },
-    {
-      group: 'Free for everyone — never tiered',
-      hint: 'These are identical with or without Premium, by design.',
-      rows: [
-        { key: 'commission', label: 'Platform commission', free: 'Flat 5% on release', premium: 'Flat 5% — unchanged', freeOk: true, premiumOk: true },
-        ...(isClientRole
-          ? [{ key: 'matching', label: 'Freelancer matching & ranking', free: 'Merit-based', premium: 'Merit-based — identical', freeOk: true, premiumOk: true }]
-          : [
-              { key: 'packages', label: '3-tier service packages', free: 'Included', premium: 'Included', freeOk: true, premiumOk: true },
-              { key: 'matching', label: 'AI matching & ranking', free: 'Merit-based', premium: 'Merit-based — identical', freeOk: true, premiumOk: true },
-            ]),
-        { key: 'escrow', label: 'Escrow, disputes & workspace', free: 'Included', premium: 'Included', freeOk: true, premiumOk: true },
-      ],
-    },
+  ];
+
+  // On every plan, with or without Premium. Shown separately as facts — never
+  // as a paid unlock, because paying does not change any of them.
+  const sharedOnEveryPlan: Array<{ label: string; value: string }> = [
+    { label: 'Escrow, disputes & contract workspace', value: 'Included' },
+    { label: 'Platform commission', value: 'Flat 5% on release — unchanged' },
+    { label: 'AI-powered matching & ranking', value: 'Merit-based — identical' },
+    ...(isClientRole
+      ? []
+      : [{ label: '3-tier service packages', value: 'Included' }]),
+    { label: 'Basic analytics dashboard', value: 'Included — free for everyone' },
+    { label: 'Support — tickets, AI support, Help Center', value: 'Basic support included' },
   ];
 
   if (loading) {
@@ -699,11 +678,13 @@ export function ProSubscriptionPage() {
       <section>
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-3">
           <div>
-            <h2 className="font-display text-lg font-bold text-slate-900">Compare Free and Premium</h2>
-            <p className="text-sm text-slate-500">Exactly what changes, grouped by the decision you are making.</p>
+            <h2 className="font-display text-lg font-bold text-slate-900">Free vs Premium — only what changes</h2>
+            <p className="text-sm text-slate-500">
+              Every row below is a real gap. If a feature is on Free, it is not sold again here.
+            </p>
           </div>
           <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
-            Premium column = everything paid
+            Premium = what Free does not have
           </p>
         </div>
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
@@ -741,6 +722,19 @@ export function ProSubscriptionPage() {
               ))}
             </div>
           ))}
+        </div>
+        <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            Same on every plan — never part of Premium
+          </p>
+          <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
+            {sharedOnEveryPlan.map((item) => (
+              <div key={item.label} className="flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
+                <span className="text-slate-600">{item.label}</span>
+                <span className="font-semibold text-slate-500">{item.value}</span>
+              </div>
+            ))}
+          </div>
         </div>
         <p className="mt-2 text-[11px] text-slate-400">
           Ranking, matching and visibility are merit-based for every account and never affected by a

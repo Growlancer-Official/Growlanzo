@@ -57,8 +57,10 @@ export function PricingPage() {
           </h1>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             One flat 5% commission, deducted from each freelancer payout. Nothing is added to what clients pay, and one optional
-            Premium plan ({formatCurrency(199)}/month) for AI + productivity tools. Every new account — freelancer or client —
-            starts with a <strong>14-day Premium trial, no card required</strong>. No hidden fees, no pay-to-win.
+            Premium plan ({formatCurrency(199)}/month) that adds what Free does not have: unlimited AI assistant messages
+            (Free: 10 a month), AI writing at 100 generations a day (Free: 5), advanced analytics and priority support.
+            Every new account — freelancer or client — starts with a <strong>14-day Premium trial, no card required</strong>.
+            No hidden fees, no pay-to-win.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto mt-8">
@@ -169,8 +171,8 @@ export function PricingPage() {
                 <h3 className="font-display text-lg font-bold text-slate-900">Client Premium — optional</h3>
               </div>
               <p className="text-xs text-slate-600 mb-3">
-                Everything paid for clients in one plan at <strong>{formatCurrency(199)}/month</strong>, after a
-                <strong> 14-day free trial with no card</strong>. Cancel anytime.
+                Everything a free client does not get, in one plan at <strong>{formatCurrency(199)}/month</strong>,
+                after a <strong>14-day free trial with no card</strong>. Cancel anytime.
               </p>
               <ul className="space-y-2">
                 {[
@@ -188,10 +190,10 @@ export function PricingPage() {
                 ))}
               </ul>
               <p className="mt-3 text-[11px] text-slate-500">
-                Basic gives every account the same thing: the platform, escrow, matching, 10 AI assistant
-                messages a month, 5 AI writings a day, basic analytics and basic support. Pro ({formatCurrency(199)}/month)
-                gives unlimited AI assistant messages, 100 AI writings a day and the advanced tools — for clients
-                and freelancers alike.
+                Nothing in the Premium list above is free: unlimited AI assistant messages (Basic: 10 a month),
+                AI writing at 100 generations a day (Basic: 5), advanced hiring analytics (Basic: simple dashboard),
+                custom project posting included (Basic: 100 Grow Coins), priority support and the PRO badge.
+                Both roles get the same paid value for the same {formatCurrency(199)}.
               </p>
               <Link
                 to="/client/premium"
@@ -218,9 +220,11 @@ export function PricingPage() {
             <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">
               Join free, keep 95% of every payment, and build services with <strong>3 package
               tiers (Basic / Standard / Premium)</strong> — completely free for every freelancer.
-              Upgrade to <strong>Premium ({formatCurrency(199)}/month, optional)</strong> for higher AI writing
-              limits, unlimited AI assistant messages, advanced analytics, priority support and the PRO badge —
-              after a <strong>14-day free trial with no card</strong>. Packages, visibility and matching stay
+              Free includes 10 AI assistant messages a month and 5 AI writings a day. Upgrade to
+              <strong> Premium ({formatCurrency(199)}/month, optional)</strong> to remove those caps and add
+              what Free does not have: unlimited AI assistant messages, 100 AI writings a day, advanced
+              analytics and priority support, plus the PRO badge — after a
+              <strong> 14-day free trial with no card</strong>. Packages, visibility and matching stay
               <strong> merit-based and identical</strong> — never a commission on your earnings.
             </p>
           </div>
@@ -253,6 +257,7 @@ export function PricingPage() {
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-600">AI writing — 5 generations per day</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-600">AI-powered project matching</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-600">Personalized AI assistant</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-600">Basic support — standard queue</span></li>
                 </ul>
                 <Link to="/dashboard" className="block w-full py-3 rounded-xl font-bold text-center bg-slate-900 text-white hover:bg-slate-800 transition-colors">Get Started Free</Link>
               </div>
@@ -271,13 +276,15 @@ export function PricingPage() {
                   </div>
                   <p className="text-sm text-emerald-600 font-medium mt-1">14-day free trial · no card required</p>
                 </div>
+                <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                  Only in Premium — not in Free
+                </p>
                 <ul className="space-y-2 mb-3 flex-1">
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Unlimited AI assistant messages</span></li>
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI writing — 100 generations per day</span></li>
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI-powered project matching</span></li>
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">PRO badge next to your name everywhere</span></li>
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Priority support — priority queue, 1-hour acknowledgement target</span></li>
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Cancel anytime — no lock-in</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Unlimited AI assistant messages (Free: 10/month)</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI writing — 100 generations per day (Free: 5)</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Advanced analytics — earnings trends, proposal funnel, ratings</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Priority support — priority queue and faster AI lane (Free: standard queue)</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">PRO badge next to your name everywhere (Free: none)</span></li>
                 </ul>
                 <Link to="/dashboard/pro" className="block w-full py-3 rounded-xl font-bold text-center bg-emerald-500 text-slate-900 hover:bg-emerald-400 transition-colors">Start 14-day free trial</Link>
               </div>
@@ -335,55 +342,59 @@ export function PricingPage() {
                       )}
                     </div>
                     <ul className="space-y-3 mb-2 flex-1">
-                      <li className="flex items-start gap-3">
-                        <Check className={`w-5 h-5 flex-shrink-0 ${isPopular ? 'text-emerald-400' : 'text-emerald-500'}`} />
-                        <span className={`text-sm ${isPopular ? 'text-slate-300' : 'text-slate-600'}`}>
-                          {plan.ai_messages_limit >= 1000
-                            ? 'Unlimited AI messages'
-                            : `${plan.ai_messages_limit} AI messages/month`}
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <Check className={`w-5 h-5 flex-shrink-0 ${isPopular ? 'text-emerald-400' : 'text-emerald-500'}`} />
-                        <span className={`text-sm ${isPopular ? 'text-slate-300' : 'text-slate-600'}`}>
-                          {plan.price > 0
-                            ? 'AI writing — 100 generations per day'
-                            : 'AI writing — 5 generations per day'}
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <Check className={`w-5 h-5 flex-shrink-0 ${isPopular ? 'text-emerald-400' : 'text-emerald-500'}`} />
-                        <span className={`text-sm ${isPopular ? 'text-slate-300' : 'text-slate-600'}`}>
-                          AI-powered project matching
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <Check className={`w-5 h-5 flex-shrink-0 ${isPopular ? 'text-emerald-400' : 'text-emerald-500'}`} />
-                        <span className={`text-sm ${isPopular ? 'text-slate-300' : 'text-slate-600'}`}>
-                          Personalized AI assistant
-                        </span>
-                      </li>
-                      {plan.price > 0 ? (
+                      {isFree ? (
                         <>
                           <li className="flex items-start gap-3">
-                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
-                            <span className="text-sm text-slate-300">PRO badge next to your name everywhere</span>
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />
+                            <span className="text-sm text-slate-600">
+                              {plan.ai_messages_limit} AI messages/month
+                            </span>
                           </li>
                           <li className="flex items-start gap-3">
-                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
-                            <span className="text-sm text-slate-300">Priority support — priority queue, 1-hour acknowledgement target</span>
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />
+                            <span className="text-sm text-slate-600">AI writing — 5 generations per day</span>
                           </li>
                           <li className="flex items-start gap-3">
-                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
-                            <span className="text-sm text-slate-300">Cancel anytime — no lock-in</span>
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />
+                            <span className="text-sm text-slate-600">AI-powered project matching</span>
+                          </li>
+                          <li className="flex items-start gap-3">
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />
+                            <span className="text-sm text-slate-600">Personalized AI assistant</span>
+                          </li>
+                          <li className="flex items-start gap-3">
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />
+                            <span className="text-sm text-slate-600">Basic support — standard queue</span>
                           </li>
                         </>
                       ) : (
-                        <li className="flex items-start gap-3">
-                          <span className={`text-sm ${isPopular ? 'text-slate-500' : 'text-slate-400'}`}>
-                            Everything paid, in one plan
-                          </span>
-                        </li>
+                        <>
+                          <li className="flex items-start gap-3">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                              Only in Premium — not in Free
+                            </span>
+                          </li>
+                          <li className="flex items-start gap-3">
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
+                            <span className="text-sm text-slate-300">Unlimited AI assistant messages (Free: 10/month)</span>
+                          </li>
+                          <li className="flex items-start gap-3">
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
+                            <span className="text-sm text-slate-300">AI writing — 100 generations per day (Free: 5)</span>
+                          </li>
+                          <li className="flex items-start gap-3">
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
+                            <span className="text-sm text-slate-300">Advanced analytics — earnings trends, proposal funnel, ratings</span>
+                          </li>
+                          <li className="flex items-start gap-3">
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
+                            <span className="text-sm text-slate-300">Priority support — priority queue and faster AI lane (Free: standard queue)</span>
+                          </li>
+                          <li className="flex items-start gap-3">
+                            <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
+                            <span className="text-sm text-slate-300">PRO badge next to your name everywhere (Free: none)</span>
+                          </li>
+                        </>
                       )}
                     </ul>
                     <Link
@@ -476,9 +487,11 @@ export function PricingPage() {
             <div className="bg-white rounded-xl p-3 border border-slate-200">
               <h3 className="font-bold text-slate-900 mb-1">Is the Premium plan worth it for me?</h3>
               <p className="text-sm text-slate-600">
-                Premium is optional and purely about extra capacity: AI writing up to 100
-                generations per day, no monthly cap on AI assistant messages, advanced analytics,
-                priority support and the PRO badge. It does <strong>not</strong> boost your ranking or visibility — matches are
+                Free gives you 10 AI assistant messages a month and 5 AI writings a day.
+                {formatCurrency(199)}/month buys the gaps: unlimited assistant messages, 100 AI writings a
+                day, advanced analytics (Free only has the simple dashboard), priority support and the
+                PRO badge. If you never reach the Free caps in a month, Free is enough — pay only when
+                you need more. It does <strong>not</strong> boost your ranking or visibility — matches are
                 merit-based for everyone. Cancel anytime, no lock-in.
               </p>
             </div>
