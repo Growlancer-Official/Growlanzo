@@ -221,7 +221,7 @@ export function AIChatSupport({
     } catch (err) {
       console.error('Failed to fetch AI usage:', err);
     }
-  }, [user, context]);
+  }, [user]);
 
   useEffect(() => {
     void refreshAiUsage();

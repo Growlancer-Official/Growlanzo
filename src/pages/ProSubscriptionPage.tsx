@@ -395,7 +395,6 @@ export function ProSubscriptionPage() {
   // Defensive fallback: if the canonical row is missing (unreachable backend,
   // fresh environment) show the single active paid plan rather than nothing.
   const displayPlans = tierPlans.length > 0 ? tierPlans : plans.filter((p) => p.price > 0 && p.is_active).slice(0, 1);
-  const proPlan = tierPlans[0] ?? displayPlans[0];
   // For comparison table: Free vs Premium
   const freePlan = plans.find((p) => p.price === 0);
 

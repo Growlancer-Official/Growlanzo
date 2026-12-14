@@ -733,8 +733,6 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271212000000_escrow_24h_strict_window.sql`
 - `supabase/migrations/20271212000001_auto_release_contract_service_role_context.sql`
 - `supabase/migrations/20271213000000_basic_pro_same_for_both_roles.sql`
-- `supabase/migrations/20271214000000_pro_plan_exclusive_benefits.sql`
-- `supabase/migrations/20271214000001_free_writes_monthly.sql`
 - `supabase/migrations/20271220000000_enterprise_support_sla.sql`
 - `supabase/migrations/20271220000001_support_notify_action_url.sql`
 - `supabase/migrations/20271220000002_support_tier_commitment_hours.sql`
@@ -746,6 +744,8 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271226000000_course_quizzes.sql`
 - `supabase/migrations/20271226000100_course_quizzes_seed.sql`
 - `supabase/migrations/20271227000000_lifecycle_email_outbox.sql`
+- `supabase/migrations/20271228000000_pro_plan_exclusive_benefits.sql`
+- `supabase/migrations/20271228000100_free_writes_monthly.sql`
 
 ## Archived migrations (not applied) (6)
 

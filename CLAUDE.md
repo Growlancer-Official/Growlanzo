@@ -1794,4 +1794,18 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   Migration 20271214000001 updates the plan rows and fails the deploy if a
   Basic row promises a daily/weekly allowance. AGENTS.md and GROWLANZO.md tier
   rules updated to match.
+- **CI + deploy rescue and Premium bypass audit (2026-12-14):** main CI was red on
+  ESLint only (unused `proPlan` after the trial row was removed, and a stale
+  `context` hook dependency); the element audit was skipped, not failed. The
+  Backend Deploy failed because the two new migrations (20271214000000/1)
+  sorted BELOW the newest applied version (20271227000000), so `db push`
+  refused them as "inserted before the last migration". Renamed to
+  20271228000000 and 20271228000100. Premium grant path re-audited: clients
+  cannot INSERT subscriptions, the UPDATE trigger allows only
+  cancel_at_period_end, profiles.is_pro is protected by the privilege-column
+  trigger, trials need a verified email and are one-per-account-ever, paid rows
+  start 'pending', and wallet/Razorpay activation is server-side with a real
+  signature check. Residual: a person with several disposable emails can claim
+  one trial per account — no card or phone gate exists by design (no-card
+  trial).
 
