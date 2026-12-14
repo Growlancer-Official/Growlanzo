@@ -95,6 +95,18 @@ const PRO_MONTHLY_LIMIT = Number(
   /PRO_MONTHLY_LIMIT\s*=\s*(\d+)/.exec(read('supabase/functions/ai-writer/index.ts'))?.[1]
 );
 
+describe('no surface still sells an unlimited AI allowance', () => {
+  it.each([
+    'src/components/ChatInfo.tsx',
+    'src/components/AIGenerateModal.tsx',
+    'src/pages/ClientPostProjectPage.tsx',
+    'src/pages/ClientPostTeamProjectPage.tsx',
+  ])('%s states the monthly numbers', (rel) => {
+    expect(read(rel)).not.toMatch(/unlimited[^.\n]{0,25}(assistant\s+)?messages?/i);
+    expect(read(rel)).not.toMatch(/\b100\s*a\s*day\b|AI writes today/i);
+  });
+});
+
 describe('plan claims are truthful', () => {
   it.each(PLAN_SURFACES)('%s advertises no benefit we cannot deliver', (rel) => {
     expect(violations(read(rel))).toEqual([]);
@@ -200,8 +212,10 @@ describe('plan claims are truthful', () => {
     for (const token of ['unlimited', 'advanced', 'priority', 'featured', 'verified', '24/7']) {
       expect(migration.toLowerCase()).toContain(token);
     }
-    // the live plan must state the real cap
-    expect(migration).toContain('100 generations per day');
+    // the live plan must state the real cap — monthly since 20271228000300
+    const monthly = read('supabase/migrations/20271228000300_monthly_pro_limits.sql');
+    expect(monthly).toContain('1,000 AI assistant messages per month');
+    expect(monthly).toContain('1,000 AI writings a month');
   });
 });
 

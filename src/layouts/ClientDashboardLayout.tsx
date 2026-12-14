@@ -112,6 +112,7 @@ const visibleSidebarGroups: SidebarGroup[] = sidebarGroups
 
 const supportLinks: SidebarLink[] = [
   { id: 'support', path: '/client/support', icon: LifeBuoy, label: 'Support' },
+  { id: 'support-tickets', path: '/client/support-tickets', icon: MailCheck, label: 'Support Tickets' },
   { id: 'help-center', path: '/client/help-center', icon: HelpCircle, label: 'Help Center' },
 ];
 

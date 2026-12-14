@@ -83,8 +83,8 @@ export function ChatInfoButton({
           <div className="rounded-xl border border-slate-200 p-3">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Your plan</p>
             <p className="mt-1 text-[11.5px] leading-relaxed text-slate-600">
-              Basic: 10 assistant messages a month. Pro (₹199/month, optional): unlimited assistant messages and
-              priority replies. Support is open on both plans.
+              Basic: 10 assistant messages a month. Pro (₹199/month, optional): 1,000 assistant messages a month and
+              priority replies. Both reset on the 1st. Support is open on both plans.
             </p>
             <p className="mt-1 text-[11.5px] leading-relaxed text-slate-600">
               Your plan never changes how your account is read or how you are matched. It only changes speed and the

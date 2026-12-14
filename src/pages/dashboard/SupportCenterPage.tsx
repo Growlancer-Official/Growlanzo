@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Headphones, LifeBuoy } from 'lucide-react';
 import { AIChatSupport } from '../../components/AIChatSupport';
 import { SupportReviewPanel } from '../../components/SupportReviewPanel';
@@ -79,14 +80,20 @@ export default function SupportCenterPage() {
               <LifeBuoy className="h-4 w-4 text-emerald-600" /> AI could not fix it?
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              If AI support could not solve your issue, send the saved conversation to the human team by email.
-              Use this only when the AI support above has not solved the issue.
+              If AI support could not solve your issue, save it as a ticket. A human reads it in the same
+              place, and every reply lands in your account — no mailbox needed.
             </p>
+            <Link
+              to={isClient ? '/client/support-tickets' : '/dashboard/support-tickets'}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+            >
+              <Headphones className="h-4 w-4" /> Open a saved ticket
+            </Link>
             <a
               href="mailto:support@growlanzo.com?subject=Support%20request%20from%20Growlanzo"
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100"
             >
-              <Headphones className="h-4 w-4" /> Email the human team
+              Or email support@growlanzo.com
             </a>
             <p className="mt-2 text-[11px] text-slate-500">
               The conversation and your rating stay in the app. Never send a password, OTP or card number.

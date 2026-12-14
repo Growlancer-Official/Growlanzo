@@ -189,13 +189,13 @@ export function AIGenerateModal({
           {usage ? (
             usage.isPro ? (
               <span className="inline-flex items-center gap-1 text-amber-600 font-medium">
-                <Zap className="w-3.5 h-3.5" /> Pro: {Math.max(0, usage.limit - usage.used)} of {usage.limit} AI writes left today
+                <Zap className="w-3.5 h-3.5" /> Pro: {Math.max(0, usage.limit - usage.used)} of {usage.limit} AI writes left this month
               </span>
             ) : (
-              `${Math.max(0, usage.limit - usage.used)} of ${usage.limit} free AI writes left ${usage.period === 'day' ? 'today' : 'this month'}`
+              `${Math.max(0, usage.limit - usage.used)} of ${usage.limit} free AI writes left this month`
             )
           ) : (
-            'Free: 10 a month · Pro: 100 a day'
+            'Free: 10 a month · Pro: 1,000 a month'
           )}
         </p>
 

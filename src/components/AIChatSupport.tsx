@@ -211,7 +211,7 @@ export function AIChatSupport({
       if (error) throw error;
       const row = (data || {}) as Record<string, unknown>;
       if (row.unlimited === true) {
-        setAiUsage(null); // Pro — unlimited is unlimited; a meter would be a lie
+        setAiUsage(null); // Legacy row said unlimited — no plan is unlimited now, so show no meter
         return;
       }
       setAiUsage({

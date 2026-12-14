@@ -349,9 +349,9 @@ export function ClientPostProjectPage() {
                 <span className="text-xs text-slate-400">
                   {writerUsage
                     ? writerUsage.isPro
-                      ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes today`
+                      ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes this month`
                       : `${writerUsage.used}/${writerUsage.limit} free AI writes this month`
-                    : 'AI writing: 10 a month on Basic · 100 a day on Pro'}
+                    : 'AI writing: 10 a month on Basic · 1,000 a month on Pro'}
                 </span>
               </div>
             </div>

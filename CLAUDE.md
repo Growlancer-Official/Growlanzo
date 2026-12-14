@@ -1829,3 +1829,25 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   fire) and asserts the detector is clean. Local: lint 0 errors, typecheck 0,
   1111 tests, build 0.
 
+- **End-to-end surface audit, header to footer (2026-12-14):** static sweep of
+  every route, sidebar entry, footer/header link, section label and support
+  surface. Every Link/navigate target resolves to a real route; every sidebar
+  entry in both dashboards and the admin console has a matching route; logout
+  clears the session, storage and cross-tab state before it redirects.
+  Fixed: `dashboardSection` was missing `/client/analytics`, `/client/premium`,
+  `/dashboard/courses` and `/dashboard/courses/:slug`, so those headers fell
+  back to a URL guess; ProSubscriptionPage no longer prints "Unlimited" for a
+  legacy row and no longer sells the 1,000/month cap as "about 33 a day";
+  AIGenerateModal's dead daily branch is gone. Two real sections were
+  unreachable from any menu — Time Tracking and Support Tickets — so both now
+  sit in their sidebar groups, and the Support page's only fallback is the
+  in-app saved ticket (email kept as a secondary line), matching the support
+  desk decision. Verified locally: typecheck 0, lint 0 errors (1 pre-existing
+  RouteHead warning), 1115 tests, build 0. Not verified: live browser pass and
+  live DB — no credentials in this workspace.
+
+### (27) 2026-12-14 · Deep end-to-end audit pass (MNC level) + i18n fix
+- Method: full static sweep — typecheck, lint, 1115 tests, build, docs:check, preflight; security patterns (empty catch, eval/dangerouslySetInnerHTML, dev-gated console.log, CORS via _shared, webhook fail-closed), i18n key parity (en vs hi), route/nav reachability (102 pages all routed; every top-level dashboard route present in its sidebar), stale copy scan.
+- Fixed: `src/lib/i18n/hi.json` missing `nav.notifications` (Hindi sidebar showed the English fallback).
+- Verified: typecheck 0, lint 0 errors (1 pre-existing RouteHead warning), 1115 tests pass, build 0, docs:check current, preflight 1 blocker (RAZORPAY_ACCOUNT_NUMBER, owner-side) + 6 warnings.
+- Not verified: live browser pass, live DB/deploy, authenticated flows — no Supabase credentials in this workspace.

@@ -29,6 +29,7 @@ import {
   HelpCircle,
   LifeBuoy,
   ShieldCheck,
+  Clock,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -67,6 +68,7 @@ const sidebarGroups: SidebarGroup[] = [
       { id: 'proposals', path: '/dashboard/proposals', icon: FileText, label: 'Proposals' },
       { id: 'contracts', path: '/dashboard/contracts', icon: Handshake, label: 'Contracts' },
       { id: 'workspace', path: '/dashboard/workspace', icon: Laptop, label: 'Workspace' },
+      { id: 'time-tracking', path: '/dashboard/time-tracking', icon: Clock, label: 'Time Tracking' },
     ],
   },
   {
@@ -105,6 +107,7 @@ const accountLinks: SidebarLink[] = [
 const supportLinks: SidebarLink[] = [
   { id: 'disputes', path: '/dashboard/disputes', icon: Scale, label: 'Disputes' },
   { id: 'support', path: '/dashboard/support', icon: LifeBuoy, label: 'Support' },
+  { id: 'support-tickets', path: '/dashboard/support-tickets', icon: Mail, label: 'Support Tickets' },
   { id: 'help-center', path: '/dashboard/help-center', icon: HelpCircle, label: 'Help Center' },
 ];
 

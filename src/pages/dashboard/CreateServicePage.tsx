@@ -468,7 +468,7 @@ export function CreateServicePage() {
                 to="/dashboard/pro"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 transition-colors"
               >
-                <Zap className="w-3.5 h-3.5" /> Upgrade to Pro for 100 a day
+                <Zap className="w-3.5 h-3.5" /> Upgrade to Pro for 1,000 a month
               </Link>
             </div>
           )}

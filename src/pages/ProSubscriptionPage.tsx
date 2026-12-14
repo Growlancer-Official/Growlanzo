@@ -85,7 +85,7 @@ const UNLOCKS = [
   {
     icon: MessageSquare,
     title: '1,000 AI assistant messages/month',
-    text: '1,000 AI assistant messages a month — about 33 a day, well above normal use. Basic gets 10 a month, and standard fair-use rate limits protect the service for everyone.',
+    text: '1,000 AI assistant messages a month, well above normal use. Basic gets 10 a month, and standard fair-use rate limits protect the service for everyone.',
   },
   {
     icon: Sparkles,
@@ -568,9 +568,9 @@ export function ProSubscriptionPage() {
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">AI messages this month</p>
             <p className="mt-1 text-lg font-extrabold text-slate-900">
-              {aiUsage ? (aiUsage.unlimited ? 'Unlimited' : `${aiUsage.used}/${aiUsage.limit}`) : '—'}
+              {aiUsage ? `${aiUsage.used}/${aiUsage.limit}` : '—'}
             </p>
-            {aiUsage && !aiUsage.unlimited && (
+            {aiUsage && (
               <>
                 <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
@@ -583,13 +583,12 @@ export function ProSubscriptionPage() {
                 </p>
               </>
             )}
-            {aiUsage?.unlimited && <p className="mt-1 text-[10.5px] text-emerald-600 font-semibold">Pro plan</p>}
           </div>
 
-          {/* AI writes today */}
+          {/* AI writes this month */}
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              {writerUsage?.isPro ? 'AI writes this month' : 'AI writes this month'}
+              AI writes this month
             </p>
             <p className="mt-1 text-lg font-extrabold text-slate-900">
               {writerUsage ? `${writerUsage.used}/${writerUsage.limit}` : '—'}

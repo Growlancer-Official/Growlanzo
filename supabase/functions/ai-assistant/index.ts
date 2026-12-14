@@ -117,8 +117,8 @@ const AI_USAGE_FEATURE = 'ai_assistant';
 
 /**
  * AI message allowance — ONE rule for both roles: Basic gets 10 messages/month,
- * Pro (₹199/month) gets unlimited. Read SUM across rows — usage_logs legally
- * holds several rows per (user, month).
+ * Pro (₹199/month) gets 1,000 messages/month. No plan is unlimited. Read SUM
+ * across rows — usage_logs legally holds several rows per (user, month).
  */
 interface AiEntitlement {
   allowed: boolean;
