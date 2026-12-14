@@ -38,11 +38,11 @@ import {
 const FAQ_ITEMS = [
   {
     q: 'What does Premium include that Free does not?',
-    a: 'Free gives you 10 AI assistant messages a month, 10 AI writings a month, the simple analytics dashboard and standard support. Premium (₹199/month, flat) adds only the gaps: unlimited AI assistant messages, 100 AI writings a day, advanced analytics (earnings trends, the full proposal funnel, rating split and top categories) and priority support — plus the PRO badge. Your packages, proposals, visibility and matching score stay exactly the same.',
+    a: 'Free gives you 10 AI assistant messages a month, 10 AI writings a month, the simple analytics dashboard and standard support. Premium (₹199/month, flat) adds only the gaps: 1,000 AI assistant messages a month, 1,000 AI writings a month, advanced analytics (earnings trends, the full proposal funnel, rating split and top categories) and priority support — plus the PRO badge. Your packages, proposals, visibility and matching score stay exactly the same.',
   },
   {
     q: 'Free and Premium look similar. Why pay ₹199?',
-    a: 'Look at the caps. Free stops at 10 AI assistant messages a month and 10 AI writings a month (both reset monthly, never daily), has no advanced analytics and sits in the standard support queue. Premium removes the message cap, raises writing to 100 a day, unlocks advanced analytics and puts you in the priority queue with a faster AI lane — plus the PRO badge. If you never reach the Free caps, stay on Free. Pay only when you need more capacity.',
+    a: 'Look at the caps. Free stops at 10 AI assistant messages a month and 10 AI writings a month (both reset monthly, never daily), has no advanced analytics and sits in the standard support queue. Premium raises both caps to 1,000 a month, unlocks advanced analytics and puts you in the priority queue with a faster AI lane — plus the PRO badge. If you never reach the Free caps, stay on Free. Pay only when you need more capacity.',
   },
   {
     q: 'Is there a second, higher tier?',
@@ -84,13 +84,13 @@ const UNLOCKS = [
   },
   {
     icon: MessageSquare,
-    title: 'Unlimited AI Assistant',
-    text: 'No monthly cap on AI assistant messages. Standard fair-use rate limits still protect the service for everyone.',
+    title: '1,000 AI assistant messages/month',
+    text: '1,000 AI assistant messages a month — about 33 a day, well above normal use. Basic gets 10 a month, and standard fair-use rate limits protect the service for everyone.',
   },
   {
     icon: Sparkles,
-    title: 'AI Writing — 100 generations/day',
-    text: 'AI-generated titles, descriptions and cover letters, raised to 100 generations per day. Basic gets 10 a month.',
+    title: 'AI Writing — 1,000 generations/month',
+    text: 'AI-generated titles, descriptions and cover letters, raised to 1,000 generations a month. Basic gets 10 a month.',
   },
   {
     icon: CheckCircle,
@@ -117,13 +117,13 @@ const CLIENT_UNLOCKS = [
   },
   {
     icon: MessageSquare,
-    title: 'Unlimited AI assistant',
-    text: 'No monthly cap on AI assistant messages for planning briefs and shortlisting talent. Standard fair-use rate limits still protect the service.',
+    title: '1,000 AI assistant messages/month',
+    text: '1,000 AI assistant messages a month for planning briefs and shortlisting talent. Basic gets 10 a month, and standard fair-use rate limits protect the service.',
   },
   {
     icon: Sparkles,
-    title: 'AI writing — 100 generations/day',
-    text: 'AI-written project titles and briefs, raised to 100 generations per day. Basic clients get 10 a month.',
+    title: 'AI writing — 1,000 generations/month',
+    text: 'AI-written project titles and briefs, raised to 1,000 generations a month. Basic clients get 10 a month.',
   },
   {
     icon: CheckCircle,
@@ -150,11 +150,11 @@ const CLIENT_UNLOCKS = [
 const CLIENT_FAQ_ITEMS = [
   {
     q: 'What does Client Premium include that Free does not?',
-    a: 'Free gives a client 10 AI assistant messages a month, 10 AI writings a month, the simple hiring dashboard, custom project posting for 100 Grow Coins and standard support. Client Premium (₹199/month, flat) adds only the gaps: unlimited AI assistant messages, AI project writing at 100 generations a day, advanced hiring analytics, custom project posting included at 0 coins and priority support — plus the PRO badge. It never changes how freelancers see or rank your projects.',
+    a: 'Free gives a client 10 AI assistant messages a month, 10 AI writings a month, the simple hiring dashboard, custom project posting for 100 Grow Coins and standard support. Client Premium (₹199/month, flat) adds only the gaps: 1,000 AI assistant messages a month, AI project writing at 1,000 generations a month, advanced hiring analytics, custom project posting included at 0 coins and priority support — plus the PRO badge. It never changes how freelancers see or rank your projects.',
   },
   {
     q: 'Free and Client Premium look similar. Why pay ₹199?',
-    a: 'Check the caps. Free stops at 10 AI assistant messages a month, 10 AI writings a month, the simple dashboard, a 100-coin custom project and the standard support queue. Client Premium removes the message cap, raises writing to 100 a day, unlocks advanced hiring analytics, includes custom project posting at 0 coins and moves you to the priority queue. If the Free caps are enough for you, stay on Free.',
+    a: 'Check the caps. Free stops at 10 AI assistant messages a month, 10 AI writings a month, the simple dashboard, a 100-coin custom project and the standard support queue. Client Premium raises both caps to 1,000 a month, unlocks advanced hiring analytics, includes custom project posting at 0 coins and moves you to the priority queue. If the Free caps are enough for you, stay on Free.',
   },
   {
     q: 'How do I pay with Grow Coins?',
@@ -174,7 +174,7 @@ const CLIENT_FAQ_ITEMS = [
   },
   {
     q: 'How does the 14-day free trial work?',
-    a: 'Every new client account gets one 14-day Client Premium trial with no credit card. Everything paid — unlimited AI assistant, AI project writing, advanced hiring analytics, priority support, the PRO badge and custom project posting included — is unlocked for the 14 days. When it ends, nothing is charged and the account drops back to the free plan.',
+    a: 'Every new client account gets one 14-day Client Premium trial with no credit card. Everything paid — 1,000 AI assistant messages, 1,000 AI writings, advanced hiring analytics, priority support, the PRO badge and custom project posting included — is unlocked for the 14 days. When it ends, nothing is charged and the account drops back to the free plan.',
   },
   {
     q: 'What support do I get on the free plan?',
@@ -400,7 +400,7 @@ export function ProSubscriptionPage() {
 
   // Comparison matrix, grouped by what the user is trying to decide.
   // RANKING/MATCHING/VISIBILITY ARE NEVER TIERED — merit-based for everyone.
-  // Writing has its own cap (Pro 100/day vs Basic 10/month — no daily Basic cap).
+  // Every cap is monthly (Pro 1,000/month vs Basic 10/month). No daily caps.
   // Basic analytics stays free for every account; advanced analytics is the
   // only analytics difference. Support has two real tiers (basic/priority).
   // ONLY the differences belong here. A row that says the same thing on both
@@ -419,7 +419,7 @@ export function ProSubscriptionPage() {
           key: 'ai_messages',
           label: 'AI assistant messages',
           free: freePlan && freePlan.ai_messages_limit < 1000 ? `${freePlan.ai_messages_limit}/month` : '10/month',
-          premium: 'Unlimited',
+          premium: '1,000 per month',
           freeOk: true,
           premiumOk: true,
         },
@@ -427,7 +427,7 @@ export function ProSubscriptionPage() {
           key: 'ai_writing',
           label: isClientRole ? 'AI project writing' : 'AI writing (titles, briefs, proposals)',
           free: '10 per month',
-          premium: '100 per day',
+          premium: '1,000 per month',
           freeOk: true,
           premiumOk: true,
         },
@@ -510,7 +510,7 @@ export function ProSubscriptionPage() {
         <div className="min-w-0">
           <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
             Premium
-            <InfoTip title="Growlanzo Premium" text="One plan, ₹199/month, everything included. Premium removes the monthly cap on AI assistant messages, raises AI writing to 100 generations per day, adds advanced analytics (earnings and view trends, the full proposal funnel, your rating split and your top paying categories) and a Premium badge. There is no higher tier. It never affects your packages, visibility, ranking or matching — those stay merit-based and free for everyone." />
+            <InfoTip title="Growlanzo Premium" text="One plan, ₹199/month, everything included. Premium raises both AI allowances to 1,000 a month (assistant messages and writings), adds advanced analytics (earnings and view trends, the full proposal funnel, your rating split and your top paying categories) and a Premium badge. There is no higher tier. It never affects your packages, visibility, ranking or matching — those stay merit-based and free for everyone." />
           </h1>
           <p className="text-slate-500 mt-0.5 text-sm">
             {isClientRole
@@ -589,7 +589,7 @@ export function ProSubscriptionPage() {
           {/* AI writes today */}
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              {writerUsage?.isPro ? 'AI writes today' : 'AI writes this month'}
+              {writerUsage?.isPro ? 'AI writes this month' : 'AI writes this month'}
             </p>
             <p className="mt-1 text-lg font-extrabold text-slate-900">
               {writerUsage ? `${writerUsage.used}/${writerUsage.limit}` : '—'}
@@ -603,7 +603,7 @@ export function ProSubscriptionPage() {
                   />
                 </div>
                 <p className="mt-1 text-[10.5px] text-slate-500">
-                  {writerUsage.isPro ? 'Pro plan · resets daily' : 'Basic plan · resets monthly'}
+                  {writerUsage.isPro ? 'Pro plan · resets monthly' : 'Basic plan · resets monthly'}
                 </p>
               </>
             )}
@@ -629,8 +629,8 @@ export function ProSubscriptionPage() {
         {!isPro && (
           <p className="mt-3 text-[11px] text-slate-500">
             These are the real server values. Free stops at {aiUsage?.limit ?? 10} AI messages and 10 AI
-            writes a month — both reset monthly, never daily. Pro removes the message cap and raises writing to
-            100 a day.
+            writes a month — every allowance resets monthly, never daily. Pro raises both to 1,000 a
+            month.
           </p>
         )}
       </div>

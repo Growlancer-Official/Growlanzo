@@ -128,7 +128,7 @@ export function EscrowPolicyPage() {
               Client AI is <strong>not free for life</strong>. Basic is the same for both roles: 10 AI
               assistant messages a month and 10 AI writings a month. <strong>Pro</strong> is also the same for both
               roles, at {formatCurrency(199)}/month after a <strong>14-day free trial with no card</strong>:
-              unlimited AI assistant messages, 100 AI writings a day and priority support. Cancel anytime.
+              1,000 AI assistant messages a month, 1,000 AI writings a month and priority support. Cancel anytime.
             </p>
           </div>
           <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">

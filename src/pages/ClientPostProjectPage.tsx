@@ -22,7 +22,7 @@ export function ClientPostProjectPage() {
   const isCustomReward = searchParams.get('custom') === '1' && !editProjectId;
   const { categories } = useCategories();
   const toast = useToast();
-  // Live AI-writing meter for this client account (10/month Basic, 100/day Pro).
+  // Live AI-writing meter for this client account (10/month Basic, 1,000/month Pro).
   const { usage: writerUsage, setUsage: setWriterUsage } = useAIWriterUsage();
   const [loading, setLoading] = useState(false);
   const [fetchingEditData, setFetchingEditData] = useState(!!editProjectId);

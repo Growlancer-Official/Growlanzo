@@ -57,9 +57,9 @@ export function PricingPage() {
           </h1>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             One flat 5% commission, deducted from each freelancer payout. Nothing is added to what clients pay, and one optional
-            Premium plan ({formatCurrency(199)}/month) that adds what Free does not have: unlimited AI assistant messages
-            (Free: 10 a month), AI writing at 100 generations a day (Basic: 10 a month), advanced analytics and
-            priority support.
+            Premium plan ({formatCurrency(199)}/month) that adds what Free does not have: 1,000 AI assistant messages
+            a month (Free: 10 a month), AI writing at 1,000 generations a month (Basic: 10 a month), advanced analytics and
+            priority support. Every allowance resets monthly.
             Every new account — freelancer or client — starts with a <strong>14-day Premium trial, no card required</strong>.
             No hidden fees, no pay-to-win.
           </p>
@@ -177,8 +177,8 @@ export function PricingPage() {
               </p>
               <ul className="space-y-2">
                 {[
-                  'Unlimited AI assistant messages (Basic: 10 per month)',
-                  'AI writing for project posts — 100 generations per day (Basic: 10 a month)',
+                  '1,000 AI assistant messages per month (Basic: 10 per month)',
+                  'AI writing for project posts — 1,000 generations per month (Basic: 10 a month)',
                   'Advanced hiring analytics — spend trends, proposal funnel, categories, ratings',
                   'Custom project posting included — no 100-coin credit needed',
                   'Priority support — the team is alerted instantly and your ticket joins the priority queue',
@@ -191,8 +191,8 @@ export function PricingPage() {
                 ))}
               </ul>
               <p className="mt-3 text-[11px] text-slate-500">
-                Nothing in the Premium list above is free: unlimited AI assistant messages (Basic: 10 a month),
-                AI writing at 100 generations a day (Basic: 5), advanced hiring analytics (Basic: simple dashboard),
+                Nothing in the Premium list above is free: 1,000 AI assistant messages a month (Basic: 10 a month),
+                AI writing at 1,000 generations a month (Basic: 10), advanced hiring analytics (Basic: simple dashboard),
                 custom project posting included (Basic: 100 Grow Coins), priority support and the PRO badge.
                 Both roles get the same paid value for the same {formatCurrency(199)}.
               </p>
@@ -222,8 +222,8 @@ export function PricingPage() {
               Join free, keep 95% of every payment, and build services with <strong>3 package
               tiers (Basic / Standard / Premium)</strong> — completely free for every freelancer.
               Free includes 10 AI assistant messages a month and 10 AI writings a month. Upgrade to
-              <strong> Premium ({formatCurrency(199)}/month, optional)</strong> to remove those caps and add
-              what Free does not have: unlimited AI assistant messages, 100 AI writings a day, advanced
+              <strong> Premium ({formatCurrency(199)}/month, optional)</strong> to raise those caps and add
+              what Free does not have: 1,000 AI assistant messages a month, 1,000 AI writings a month, advanced
               analytics and priority support, plus the PRO badge — after a
               <strong> 14-day free trial with no card</strong>. Packages, visibility and matching stay
               <strong> merit-based and identical</strong> — never a commission on your earnings.
@@ -269,7 +269,7 @@ export function PricingPage() {
                   MOST POPULAR
                 </div>
                 <h3 className="font-display text-2xl font-bold mb-2">Premium</h3>
-                <p className="text-sm text-slate-400 mb-3">AI writing, unlimited AI assistant messages & a Premium badge</p>
+                <p className="text-sm text-slate-400 mb-3">1,000 AI messages + 1,000 AI writings a month & a Premium badge</p>
                 <div className="mb-3">
                   <div className="flex items-baseline gap-1">
                     <span className="font-display text-4xl font-bold">{formatCurrency(199)}</span>
@@ -281,8 +281,8 @@ export function PricingPage() {
                   Only in Premium — not in Free
                 </p>
                 <ul className="space-y-2 mb-3 flex-1">
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Unlimited AI assistant messages (Free: 10/month)</span></li>
-                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI writing — 100 generations per day (Basic: 10 a month)</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">1,000 AI assistant messages per month (Free: 10/month)</span></li>
+                  <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">AI writing — 1,000 generations per month (Basic: 10 a month)</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Advanced analytics — earnings trends, proposal funnel, ratings</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">Priority support — priority queue and faster AI lane (Free: standard queue)</span></li>
                   <li className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" /><span className="text-sm text-slate-300">PRO badge next to your name everywhere (Free: none)</span></li>
@@ -377,11 +377,11 @@ export function PricingPage() {
                           </li>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
-                            <span className="text-sm text-slate-300">Unlimited AI assistant messages (Free: 10/month)</span>
+                            <span className="text-sm text-slate-300">1,000 AI assistant messages per month (Free: 10/month)</span>
                           </li>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
-                            <span className="text-sm text-slate-300">AI writing — 100 generations per day (Basic: 10 a month)</span>
+                            <span className="text-sm text-slate-300">AI writing — 1,000 generations per month (Basic: 10 a month)</span>
                           </li>
                           <li className="flex items-start gap-3">
                             <Check className="w-5 h-5 flex-shrink-0 text-emerald-400" />
@@ -449,8 +449,8 @@ export function PricingPage() {
                 getting paid carries one flat 5% commission — and includes <strong>10 free AI writings
                 every month</strong> (titles, descriptions and cover messages). The optional{' '}
                 <strong>Premium plan ({formatCurrency(199)}/month, flat)</strong> raises AI writing to{' '}
-                <strong>100 generations per day</strong> and removes the monthly cap on AI assistant
-                messages. It is{' '}
+                <strong>1,000 generations per month</strong> and raises AI assistant messages to
+                <strong>1,000 per month</strong>. Every allowance resets monthly. It is{' '}
                 <strong>not</strong> a commission, never touches your earnings, and never affects
                 your ranking, visibility or matching.
               </p>
@@ -489,9 +489,9 @@ export function PricingPage() {
               <h3 className="font-bold text-slate-900 mb-1">Is the Premium plan worth it for me?</h3>
               <p className="text-sm text-slate-600">
                 Free gives you 10 AI assistant messages a month and 10 AI writings a month.
-                {formatCurrency(199)}/month buys the gaps: unlimited assistant messages, 100 AI writings a
-                day, advanced analytics (Free only has the simple dashboard), priority support and the
-                PRO badge. If you never reach the Free caps in a month, Free is enough — pay only when
+                {formatCurrency(199)}/month buys the gaps: 1,000 assistant messages a month, 1,000 AI
+                writings a month, advanced analytics (Free only has the simple dashboard), priority support and the
+                PRO badge. Every allowance resets monthly. If you never reach the Free caps in a month, Free is enough — pay only when
                 you need more. It does <strong>not</strong> boost your ranking or visibility — matches are
                 merit-based for everyone. Cancel anytime, no lock-in.
               </p>
@@ -529,9 +529,9 @@ export function PricingPage() {
               <h3 className="font-bold text-slate-900 mb-1">Do clients pay a subscription?</h3>
               <p className="text-sm text-slate-600">
                 <strong>Yes, if you want Pro.</strong> Basic is free and is the same for both roles: post
-                projects, receive proposals, use escrow, 10 AI assistant messages a month and 5 AI
-                writings a day. The paid <strong>Pro plan ({formatCurrency(199)}/month)</strong> is also the
-                same for both roles: unlimited AI assistant messages, 100 AI writings a day, advanced
+                projects, receive proposals, use escrow, 10 AI assistant messages a month and 10 AI
+                writings a month. The paid <strong>Pro plan ({formatCurrency(199)}/month)</strong> is also the
+                same for both roles: 1,000 AI assistant messages a month, 1,000 AI writings a month, advanced
                 analytics, priority support and the PRO badge. For clients it also includes custom
                 project posting. It starts with a <strong>14-day free trial that needs no card</strong>, and
                 you can cancel at any time. Clients are not on a free-forever AI plan.

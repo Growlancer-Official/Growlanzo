@@ -7,7 +7,7 @@ import path from 'node:path';
  * Truthful plan claims — the plan surfaces advertised benefits the product does
  * not deliver, including on the LIVE paid plan (Rs 299/month):
  *
- *   "Unlimited AI writing"      -> ai-writer caps Pro at PRO_DAILY_LIMIT (100/day)
+ *   "Unlimited AI writing"      -> ai-writer caps Pro at PRO_MONTHLY_LIMIT (1,000/month)
  *   "Priority AI responses"     -> no priority/queue mechanism exists at all
  *   "Priority support 24/7"     -> there is no 24/7 human support team
  *   "Advanced analytics"        -> (since the tier split) ALLOWED ONLY when the
@@ -91,8 +91,8 @@ function violations(text: string): string[] {
   return hits;
 }
 
-const PRO_DAILY_LIMIT = Number(
-  /PRO_DAILY_LIMIT\s*=\s*(\d+)/.exec(read('supabase/functions/ai-writer/index.ts'))?.[1]
+const PRO_MONTHLY_LIMIT = Number(
+  /PRO_MONTHLY_LIMIT\s*=\s*(\d+)/.exec(read('supabase/functions/ai-writer/index.ts'))?.[1]
 );
 
 describe('plan claims are truthful', () => {
@@ -102,13 +102,14 @@ describe('plan claims are truthful', () => {
 
   it('the advertised writing cap is the cap the edge function actually enforces', () => {
     // The number in the copy must be the number in the code, or the two drift.
-    expect(PRO_DAILY_LIMIT).toBe(100);
+    expect(PRO_MONTHLY_LIMIT).toBe(1000);
     for (const rel of [
       'src/pages/ProSubscriptionPage.tsx',
       'src/components/SubscriptionPayPalPayment.tsx',
       'src/pages/PricingPage.tsx',
     ]) {
-      expect(read(rel)).toContain(String(PRO_DAILY_LIMIT));
+      // Copy formats the number with a thousands separator.
+      expect(read(rel)).toContain('1,000');
     }
   });
 

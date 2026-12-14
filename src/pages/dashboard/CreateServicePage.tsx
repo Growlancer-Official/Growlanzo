@@ -77,7 +77,7 @@ export function CreateServicePage() {
   const [tagInput, setTagInput] = useState('');
   const [featureInput, setFeatureInput] = useState('');
   const [skillInput, setSkillInput] = useState('');
-  // Real-time AI-writer usage (Free 10/month, Pro 100/day) — refreshed after
+  // Real-time AI-writer usage (Free 10/month, Pro 1,000/month) — refreshed after
   // every generation via AIGenerateModal's onUsageChange callback.
   const [writerUsage, setWriterUsage] = useState<{ isPro: boolean; used: number; limit: number } | null>(null);
   // Quick-add suggestions — the freelancer's own profile skills.
@@ -403,7 +403,7 @@ export function CreateServicePage() {
     }
   };
 
-  // Live AI-writer quota (shared across all fields; Basic 10/month, Pro 100/day)
+  // Live AI-writer quota (shared across all fields; Basic 10/month, Pro 1,000/month)
   const aiLimitReached = writerUsage ? !writerUsage.isPro && writerUsage.used >= writerUsage.limit : false;
   const aiRemaining = writerUsage && !writerUsage.isPro ? Math.max(0, writerUsage.limit - writerUsage.used) : null;
 
@@ -507,7 +507,7 @@ export function CreateServicePage() {
               )}
               {writerUsage?.isPro && (
                 <p className="text-xs text-amber-600 font-medium mt-1.5 flex items-center gap-1">
-                  <Zap className="w-3.5 h-3.5" /> Pro: {writerUsage.limit} AI writes/day
+                  <Zap className="w-3.5 h-3.5" /> Pro: {writerUsage.used}/{writerUsage.limit} AI writes this month
                 </p>
               )}
             </div>
@@ -538,9 +538,9 @@ export function CreateServicePage() {
                 <span className="text-xs text-slate-400">
                   {writerUsage
                     ? writerUsage.isPro
-                      ? `Pro: ${writerUsage.limit} AI writes/day`
+                      ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes this month`
                       : `${Math.max(0, writerUsage.limit - writerUsage.used)}/${writerUsage.limit} free this month`
-                    : 'Free: 10/month · Pro: 100/day'}
+                    : 'Free: 10/month · Pro: 1,000/month'}
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-1">Minimum 150 characters recommended for better SEO</p>

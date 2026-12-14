@@ -10,14 +10,14 @@ const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 // letter, service title/description) from a short "what do you want" input.
 // - Requires an authenticated user (JWT)
 // - Per-user allowance — the SAME rule for both roles: Basic = 10 per MONTH,
-//   Pro = 100 per DAY. A client is not a special case: Basic means Basic.
-//   Basic has NO daily or weekly cap; the only reset is the calendar month.
+//   Pro = 1,000 per MONTH. A client is not a special case: Basic means Basic.
+//   EVERY allowance is monthly; there is no daily or weekly reset.
 // - Rate limit data lives in the `rate_limits` table (window_start = the start
-//   of the month for Basic, the start of the UTC day for Pro)
+//   of the UTC calendar month)
 // - AI key is read from secrets only — never exposed to the frontend
 
 const FREE_MONTHLY_LIMIT = 10; // Basic (both roles) — monthly, never daily
-const PRO_DAILY_LIMIT = 100; // Pro (both roles)
+const PRO_MONTHLY_LIMIT = 1000; // Pro (both roles) — monthly, never daily
 const ROUTE = 'ai-writer';
 const MAX_INPUT_LEN = 2000;
 
@@ -128,15 +128,12 @@ function buildPrompt(field: Field, input: string, context: WriterContext = {}): 
 }
 
 /**
- * Start of the current allowance window (UTC). Basic resets on the 1st of the
- * month — there is no daily or weekly reset on the free plan. Pro resets daily.
+ * Start of the current allowance window (UTC). Every plan — Basic and Pro —
+ * resets on the 1st of the calendar month. There is no daily or weekly reset.
  */
-function allowanceWindowStart(isPro: boolean): string {
+function allowanceWindowStart(): string {
   const now = new Date();
-  const start = isPro
-    ? new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
-    : new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-  return start.toISOString();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
 }
 
 Deno.serve(async (req: Request) => {
@@ -199,17 +196,17 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
     const isPro = !!profile?.is_pro;
 
-    // One rule for every account: Basic 10/month, Pro 100/day. Project fields
-    // and service fields are treated the same, for clients and freelancers.
-    const limit = isPro ? PRO_DAILY_LIMIT : FREE_MONTHLY_LIMIT;
-    const period: 'day' | 'month' = isPro ? 'day' : 'month';
+    // One rule for every account: Basic 10/month, Pro 1,000/month. Project
+    // fields and service fields are treated the same, for clients and freelancers.
+    const limit = isPro ? PRO_MONTHLY_LIMIT : FREE_MONTHLY_LIMIT;
+    const period = 'month' as const;
 
     // ─── ALLOWANCE USAGE (rate_limits, one bucket per period) ───
     // Read the accumulated `count` column — NOT the row count. rate_limits has
     // UNIQUE (identifier, route, window_start), so there is exactly ONE row
     // per user/route/period; counting rows always yields ≤ 1, which is how the
     // old check could never fire (the cap was decorative).
-    const windowStart = allowanceWindowStart(isPro);
+    const windowStart = allowanceWindowStart();
     try {
       await supabase.rpc('cleanup_expired_rate_limits');
     } catch {
@@ -226,10 +223,10 @@ Deno.serve(async (req: Request) => {
     const used = Number(usageRow?.count ?? 0);
     if (!countError && used >= limit) {
       return json(429, {
-        error: 'daily_limit_reached',
+        error: 'monthly_limit_reached',
         message: isPro
-          ? 'Daily AI writing limit reached. Please try again tomorrow.'
-          : `You have used all ${FREE_MONTHLY_LIMIT} free AI writings this month. Upgrade to Pro for ${PRO_DAILY_LIMIT} AI writings per day.`,
+          ? `You have used all ${PRO_MONTHLY_LIMIT} AI writings for this month. Your allowance resets on the 1st.`
+          : `You have used all ${FREE_MONTHLY_LIMIT} free AI writings this month. Upgrade to Pro for ${PRO_MONTHLY_LIMIT} AI writings per month.`,
         isPro,
         used,
         limit,

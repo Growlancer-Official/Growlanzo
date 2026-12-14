@@ -6,7 +6,7 @@ export interface AIWriterMeter {
   isPro: boolean;
   used: number;
   limit: number;
-  /** Allowance reset: Basic = month (no daily/weekly cap), Pro = day. */
+  /** Allowance reset: both plans reset on the 1st of the month. */
   period?: 'day' | 'month';
 }
 
@@ -18,8 +18,8 @@ export interface AIWriterMeter {
  * the server will enforce. The RPC returns snake_case (is_pro); both spellings
  * are accepted so a Pro account never renders as free.
  *
- * Basic = 10 AI writings per MONTH for both roles (no daily/weekly cap);
- * Pro = 100 per day. The value refreshes on mount, when the tab becomes
+ * Basic = 10 AI writings per MONTH for both roles; Pro = 1,000 per MONTH.
+ * There is no daily or weekly reset on either plan. The value refreshes on mount, when the tab becomes
  * visible again, when the subscription changes (a trial starting raises the
  * cap in real time) and after every generation.
  */
@@ -46,8 +46,8 @@ export function useAIWriterUsage() {
       setUsage({
         isPro,
         used: Number(row.used) || 0,
-        limit: Number(row.limit) || (isPro ? 100 : 10),
-        period: row.period === 'day' || row.period === 'month' ? row.period : isPro ? 'day' : 'month',
+        limit: Number(row.limit) || (isPro ? 1000 : 10),
+        period: row.period === 'day' || row.period === 'month' ? row.period : 'month',
       });
     } catch {
       // Keep the last known value on a transient network error.

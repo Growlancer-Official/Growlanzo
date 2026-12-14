@@ -295,11 +295,11 @@ export function SubscriptionPayPalPayment({
           <ul className="space-y-4 text-sm text-slate-600">
             <li className="flex items-center gap-3">
               <CheckCircle className="w-4 h-4 text-emerald-600" />
-              <span>No monthly cap on AI assistant messages</span>
+              <span>1,000 AI assistant messages per month</span>
             </li>
             <li className="flex items-center gap-3">
               <CheckCircle className="w-4 h-4 text-emerald-600" />
-              <span>AI writing — 100 generations per day (Basic: 10 a month)</span>
+              <span>AI writing — 1,000 generations per month (Basic: 10 a month)</span>
             </li>
             <li className="flex items-center gap-3">
               <CheckCircle className="w-4 h-4 text-emerald-600" />

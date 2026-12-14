@@ -8,7 +8,7 @@ export interface AIWriterUsage {
   isPro: boolean;
   used: number;
   limit: number;
-  /** Basic resets monthly (no daily/weekly cap); Pro resets daily. */
+  /** Both plans reset monthly; there is no daily or weekly reset. */
   period?: 'day' | 'month';
 }
 
@@ -64,7 +64,7 @@ const FIELD_PLACEHOLDERS: Record<AIWriterField, string> = {
  *
  * Opens a small popup that asks the user what they want, generates a
  * professional result in real time, and lets them regenerate as many
- * times as they like (Basic: 10/month, Pro: 100/day). The generated text
+ * times as they like (Basic: 10/month, Pro: 1,000/month). The generated text
  * is applied to the target field with "Use this text".
  */
 export function AIGenerateModal({
@@ -125,8 +125,8 @@ export function AIGenerateModal({
         }
         console.error('AI generation failed:', invokeError.message, payload ?? '');
         const msg = (payload?.error as string) || 'AI generation failed. Please try again.';
-        if (msg === 'daily_limit_reached' || msg === 'fair_use_limit_reached') {
-          setError((payload?.message as string) || 'Daily AI writing limit reached.');
+        if (msg === 'monthly_limit_reached' || msg === 'daily_limit_reached' || msg === 'fair_use_limit_reached') {
+          setError((payload?.message as string) || 'Monthly AI writing limit reached.');
           reportUsage({
             isPro: !!(payload?.isPro),
             used: (payload?.used as number) ?? (payload?.limit as number) ?? 10,
@@ -223,7 +223,7 @@ export function AIGenerateModal({
               {error}
               {usage && !usage.isPro && (
                 <span className="block mt-1 text-rose-500">
-                  Upgrade to Pro on the <span className="font-semibold">Pricing</span> page for 100 AI writes per day.
+                  Upgrade to Pro on the <span className="font-semibold">Pricing</span> page for 1,000 AI writes per month.
                 </span>
               )}
             </div>

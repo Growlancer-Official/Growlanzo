@@ -41,7 +41,7 @@ export function ClientPostTeamProjectPage() {
   const [originalRoleIds, setOriginalRoleIds] = useState<string[]>([]);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  // Live AI-writing meter for the signed-in client (Basic 10/month, Pro 100/day).
+  // Live AI-writing meter for the signed-in client (Basic 10/month, Pro 1,000/month).
   const { usage: writerUsage, setUsage: setWriterUsage } = useAIWriterUsage();
   const [totalBudgetEstimate, setTotalBudgetEstimate] = useState('');
   const [roles, setRoles] = useState<RoleDraft[]>([

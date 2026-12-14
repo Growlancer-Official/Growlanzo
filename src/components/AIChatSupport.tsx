@@ -93,7 +93,7 @@ export function AIChatSupport({
   onModeSwitch,
 }: AIChatSupportProps) {
   const { user } = useAuth();
-  // Real-time Pro status — Pro freelancers have unlimited AI messages, so the
+  // Real-time Pro status — Pro accounts have a 1,000/month allowance, so the
   // usage meter must NOT render for them (a "0/10" bar would be a lie).
   const { isPro: userIsPro } = useProStatus();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -614,7 +614,7 @@ export function AIChatSupport({
     if (!userIsPro && aiUsage && aiUsage.used >= aiUsage.limit) {
       toast.error(
         'Free AI limit reached',
-        'You have used all free AI messages this month. Premium (₹199/month) gives you unlimited AI messages with priority replies.'
+        'You have used all free AI messages this month. Premium (₹199/month) gives you 1,000 AI messages a month with priority replies.'
       );
       return;
     }

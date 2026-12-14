@@ -336,7 +336,8 @@ const subscriptionService = {
 
         if (plan) {
           messagesLimit = plan.ai_messages_limit ?? 10;
-          isUnlimited = messagesLimit >= 1000;
+          // No plan is unlimited: Pro is a finite 1,000 messages/month.
+          isUnlimited = false;
           isPriority = plan.ai_priority ?? false;
         }
       }

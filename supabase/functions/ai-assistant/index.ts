@@ -158,7 +158,22 @@ async function resolveAiEntitlement(
   console.error('[ai-assistant] quota RPC unavailable:', error?.message);
   const { data: proFlag } = await supabase.rpc('user_has_active_pro', { p_user_id: userId });
   if (proFlag === true) {
-    return { allowed: true, isPro: true, isPriority: true, used: 0, limit: 0, unlimited: true };
+    // Degraded path only (the RPC is authoritative): Pro is finite, so never
+    // fail open on an unlimited allowance.
+    const monthStart = new Date();
+    monthStart.setDate(1);
+    monthStart.setHours(0, 0, 0, 0);
+    const { data: proRows } = await supabase
+      .from('usage_logs')
+      .select('usage_count')
+      .eq('user_id', userId)
+      .eq('feature_type', AI_USAGE_FEATURE)
+      .gte('created_at', monthStart.toISOString());
+    const proUsed = (proRows ?? []).reduce(
+      (sum, row) => sum + (Number((row as { usage_count?: number }).usage_count) || 0),
+      0
+    );
+    return { allowed: proUsed < 1000, isPro: true, isPriority: true, used: proUsed, limit: 1000, unlimited: false };
   }
 
   const startOfMonth = new Date();
@@ -415,7 +430,7 @@ Handle every problem a member can have. Cover at least:
 3. **Tone**: Professional, helpful, and encouraging.
 4. **Line-by-line**: Start with the direct answer in one short line. Then add one idea per line. Never send a wall of text, never repeat the question back, and never add a trailer like "let me know if you need anything else".
 5. **Honesty**: If you don't know something, say so. Don't make up information.
-6. **Platform**: GROWLANZO connects freelancers with clients using AI-powered matching. The client pays exactly the agreed project amount; Growlanzo keeps a flat 5% of the freelancer's released payout (the freelancer keeps 95%). Both roles follow the same two tiers: Basic (10 AI assistant messages a month, 5 AI writings a day) and Pro (₹199/month, optional, 14-day free trial with no card: unlimited AI assistant messages and 100 AI writings a day). A client and a freelancer on the same tier get the same thing. AI is never promised as free for life. Never promise a feature, payout, refund or timeline that is not stated here.${supportModeBlock}`;
+6. **Platform**: GROWLANZO connects freelancers with clients using AI-powered matching. The client pays exactly the agreed project amount; Growlanzo keeps a flat 5% of the freelancer's released payout (the freelancer keeps 95%). Both roles follow the same two tiers: Basic (10 AI assistant messages a month, 10 AI writings a month) and Pro (₹199/month, optional, 14-day free trial with no card: 1,000 AI assistant messages a month and 1,000 AI writings a month). Every allowance resets monthly. A client and a freelancer on the same tier get the same thing. AI is never promised as free for life. Never promise a feature, payout, refund or timeline that is not stated here.${supportModeBlock}`;
 
   if (role === 'freelancer') {
     const ticketContext = context?.ticket_category
@@ -507,7 +522,7 @@ Deno.serve(async (req: Request) => {
     const { isPro, isPriority, used, limit } = entitlement;
     if (!entitlement.allowed) {
       return new Response(JSON.stringify({
-        error: `You've used ${used}/${limit} free AI messages this month. Pro (₹199/month) gives you unlimited AI messages with priority replies.`,
+        error: `You've used ${used}/${limit} AI messages this month. Pro (₹199/month) gives you 1,000 AI messages a month with priority replies.`,
         code: 'message_limit',
         used,
         limit,

@@ -31,14 +31,14 @@ export const PLATFORM_CONFIG = {
   // Subscription Plans (prices in INR — India-first, affordable)
   // FINAL MODEL: ONE flat plan — Freelancer Premium ₹199/month, purely optional.
   // ₹199 is the ONLY paid price in the product: no second tier exists at all.
-  // It unlocks ONLY AI capacity: a higher AI writing cap and no monthly cap on AI
-  // assistant messages, plus a Premium badge. It NEVER gates packaging, visibility,
+  // It unlocks ONLY AI capacity: higher monthly AI caps (1,000 messages and
+  // 1,000 writings) plus a Premium badge. It NEVER gates packaging, visibility,
   // ranking or matching (merit-based, free for everyone) and analytics is NOT a
   // Premium feature — the dashboard is free for every freelancer.
   // One tier logic for both roles: Basic = 10 AI assistant messages/month and
-  // 10 AI writings/month (monthly only — no daily/weekly cap). Pro = ₹199/month
-  // for unlimited assistant messages and 100 writings/day. A client and a
-  // freelancer on the same tier get the same.
+  // 10 AI writings/month. Pro = ₹199/month for 1,000 messages/month and 1,000
+  // writings/month. Every allowance is monthly — no daily/weekly reset. A
+  // client and a freelancer on the same tier get the same.
   subscriptions: {
     free: {
       proposals_per_month: 5,
@@ -51,8 +51,8 @@ export const PLATFORM_CONFIG = {
       ai_matches_per_month: 100,
       portfolio_items: 20,
       features: [
-        'ai_writer_100_per_day',
-        'unlimited_ai_assistant',
+        'ai_writer_1000_per_month',
+        'ai_assistant_1000_per_month',
         'premium_badge',
       ],
     },

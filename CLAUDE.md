@@ -1808,6 +1808,15 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   signature check. Residual: a person with several disposable emails can claim
   one trial per account — no card or phone gate exists by design (no-card
   trial).
+- **Monthly everywhere (2026-12-14):** founder chose the calendar month as the
+  unit for every allowance, to cut spam/fraud risk and keep value honest.
+  Basic stays 10 assistant messages + 10 AI writings per month. Pro is now
+  1,000 assistant messages + 1,000 AI writings per month (about 33 a day), and
+  "unlimited" is gone from every plan row, function and surface. Migration
+  20271228000300 rewrites consume_ai_message(), ai_support_entitlement(),
+  get_ai_writer_usage() and both paid plan rows, and fails the deploy if a
+  daily/weekly or unlimited claim comes back. ai-writer uses one monthly
+  bucket (PRO_MONTHLY_LIMIT = 1000, error code monthly_limit_reached).
 - **Pipeline root causes fixed (2026-12-14):** CI's real failure was the strict
   element audit, not a missing secret: 2 unique clipped-text false positives
   on `.sr-only` content (the skip link and the chart data table). The skip link
