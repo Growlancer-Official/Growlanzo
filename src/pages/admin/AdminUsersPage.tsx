@@ -129,14 +129,12 @@ export function AdminUsersPage() {
         table: 'profiles_private',
         select: 'id, email, onboarding_completed, referral_code, suspended_at, suspend_reason, is_super_admin',
       };
-      if (statusFilter === 'active') privateOpts.filters = { onboarding_completed: 'true' };
-      if (statusFilter === 'pending') privateOpts.filters = { onboarding_completed: 'false' };
 
       const privateData = (await adminQuery(privateOpts)).data || [];
       const privateMap = new Map(privateData.map((p: any) => [p.id, p]));
 
       // Merge public + private data
-      const merged = publicData.map((pub: any) => ({
+      let merged = publicData.map((pub: any) => ({
         ...pub,
         email: privateMap.get(pub.id)?.email || null,
         is_super_admin: privateMap.get(pub.id)?.is_super_admin ?? null,
@@ -145,6 +143,11 @@ export function AdminUsersPage() {
         suspended_at: privateMap.get(pub.id)?.suspended_at || null,
         suspend_reason: privateMap.get(pub.id)?.suspend_reason || null,
       })) as AdminUser[];
+
+      // Apply status filter on merged data (so pending/active actually filter users)
+      if (statusFilter === 'active') merged = merged.filter(u => u.onboarding_completed === true);
+      if (statusFilter === 'pending') merged = merged.filter(u => u.onboarding_completed !== true);
+      if (statusFilter === 'suspended') merged = merged.filter(u => !!u.suspended_at);
 
       setUsers(merged);
     } catch (err) {
