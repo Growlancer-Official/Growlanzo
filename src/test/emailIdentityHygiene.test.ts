@@ -29,7 +29,6 @@ const PUBLIC_FRONTEND_SURFACES = [
   'src/pages/dashboard/SupportTicketsPage.tsx',
   'src/components/AIChatSupport.tsx',
   'src/pages/admin/AdminLoginPage.tsx',
-  'README.md',
 ];
 
 const CUSTOMER_FACING_BACKEND_FILES = [

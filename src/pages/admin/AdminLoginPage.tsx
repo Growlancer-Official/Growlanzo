@@ -27,8 +27,8 @@ import { BrandLogo } from '../../components/BrandLogo';
  * Sections, all server-side:
  *   • Sign in   — supabase.auth.signInWithPassword(); AdminAuthGuard reacts to
  *                 the auth-state change and renders the console.
- *   • Sign up   — creates the platform owner (first-run) or redeems a one-time
- *                 setup link (/admin?setup=…). Confirmed account, no code.
+ *   • Sign up   — redeems a one-time setup link (/admin?setup=…) to create the
+ *                 platform owner. Confirmed account, no code.
  *   • Sub-admin — owner-only email + password form, live on the same page right
  *                 after the owner signs up, and on the console team page later.
  *
@@ -354,7 +354,9 @@ export function AdminLoginPage() {
     window.location.assign('/admin');
   };
 
-  const ownerSignupOpen = ownerExists === false || Boolean(setupToken);
+  // Owner creation is closed to the public: the signup form opens only for a
+  // one-time setup link (/admin?setup=…), never from public "first owner" signup.
+  const ownerSignupOpen = Boolean(setupToken);
   const signupEnabled = ownerSignedIn || ownerSignupOpen;
 
   return (

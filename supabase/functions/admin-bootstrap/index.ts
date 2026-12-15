@@ -5,17 +5,15 @@
 //   status                        → { owner_exists } so /admin knows whether the
 //                                   signup form should be offered.
 //   { token, name, email, password } → one-time setup link path.
-//   { name, email, password }        → first-run path: accepted only while no
-//                                   owner exists at all.
 //
 // There is no verification code and no email step: the auth account is created
 // already confirmed. The browser never sees the service-role key.
 //
 // Security:
+//   • Owner creation is never open to the public: a request without a setup
+//     token is refused BEFORE any account is created, even when no owner exists.
 //   • The token is validated BEFORE any account is created, and re-validated
 //     atomically inside `admin_claim_owner_setup()` (advisory lock + burn).
-//   • Without a token the server refuses as soon as an owner exists, and
-//     `admin_claim_first_owner()` re-checks that under the same advisory lock.
 //   • The RPC refuses if an owner already exists, so this path can never add a
 //     second owner or be replayed after setup.
 //   • A failed grant deletes the just-created auth user — no half-made account.
@@ -99,6 +97,14 @@ Deno.serve(async (req) => {
     const email = String(body?.email || '').trim().toLowerCase();
     const password = String(body?.password || '');
 
+    // SECURITY: owner creation is NEVER open to the public. A request without a
+    // valid one-time setup token is refused before any account is created, even
+    // when no owner exists yet. Setup tokens are minted server-side only via
+    // service_role (admin_issue_setup_token) and are single-use + expiring.
+    if (!token) {
+      return json({ success: false, error: 'Owner setup requires a one-time setup link.' }, 401, cors);
+    }
+
     if (name.length < 2 || name.length > 80) {
       return json({ success: false, error: 'Enter your full name (2–80 characters).' }, 400, cors);
     }
@@ -110,35 +116,15 @@ Deno.serve(async (req) => {
       return json({ success: false, error: passwordError }, 400, cors);
     }
 
-    // 1. Gate the request before creating anything.
-    if (token) {
-      // Setup link path: reject a dead/used token.
-      const { data: tokenValid, error: tokenError } = await admin
-        .rpc('admin_check_setup_token', { p_token: token });
-      if (tokenError) {
-        console.error('[admin-bootstrap] token check failed:', tokenError.message);
-        return json({ success: false, error: 'Could not verify the setup link' }, 500, cors);
-      }
-      if (tokenValid !== true) {
-        return json({ success: false, error: 'This setup link is invalid or has expired.' }, 401, cors);
-      }
-    } else {
-      // First-run path: only while no owner exists. The claim RPC re-checks it
-      // under the advisory lock, so a race still produces exactly one owner.
-      const { count, error: ownerError } = await admin
-        .from('profiles_private')
-        .select('id', { count: 'exact', head: true })
-        .eq('is_super_admin', true);
-      if (ownerError) {
-        console.error('[admin-bootstrap] owner lookup failed:', ownerError.message);
-        return json({ success: false, error: 'Could not check whether an owner exists' }, 500, cors);
-      }
-      if ((count ?? 0) > 0) {
-        return json({
-          success: false,
-          error: 'An owner account already exists. Sign in instead, or use a setup link.',
-        }, 409, cors);
-      }
+    // 1. Gate the request before creating anything: reject a dead/used token.
+    const { data: tokenValid, error: tokenError } = await admin
+      .rpc('admin_check_setup_token', { p_token: token });
+    if (tokenError) {
+      console.error('[admin-bootstrap] token check failed:', tokenError.message);
+      return json({ success: false, error: 'Could not verify the setup link' }, 500, cors);
+    }
+    if (tokenValid !== true) {
+      return json({ success: false, error: 'This setup link is invalid or has expired.' }, 401, cors);
     }
 
     // 2. Create the confirmed auth account (no email verification step).
@@ -163,17 +149,12 @@ Deno.serve(async (req) => {
 
     const userId = created.user.id;
 
-    // 3. Atomic claim: grants exactly one owner (and burns the token if used).
-    const { data: claim, error: claimError } = token
-      ? await admin.rpc('admin_claim_owner_setup', {
-          p_token: token,
-          p_user_id: userId,
-          p_name: name,
-        })
-      : await admin.rpc('admin_claim_first_owner', {
-          p_user_id: userId,
-          p_name: name,
-        });
+    // 3. Atomic claim: grants exactly one owner and burns the token.
+    const { data: claim, error: claimError } = await admin.rpc('admin_claim_owner_setup', {
+      p_token: token,
+      p_user_id: userId,
+      p_name: name,
+    });
 
     const claimResult = claim as { success?: boolean; error?: string } | null;
     if (claimError || !claimResult?.success) {

@@ -246,8 +246,13 @@ check('KYC coin bonuses ignore dev-mode verifications', () => {
 });
 
 check('the scope decision is documented', () => {
-  if (!exists('docs/MVP-SCOPE-AND-E2E-TEST-PLAN.md')) throw new Error('MVP scope doc missing');
-  return 'docs/MVP-SCOPE-AND-E2E-TEST-PLAN.md present';
+  if (!exists('GROWLANZO.md')) throw new Error('GROWLANZO.md missing');
+  const doc = read('GROWLANZO.md');
+  if (!doc.includes('# PART V — MVP SCOPE AND END-TO-END TEST PLAN') ||
+      !doc.includes('Exit criteria for "MVP complete"')) {
+    throw new Error('MVP scope section missing in GROWLANZO.md');
+  }
+  return 'MVP scope and E2E plan present in GROWLANZO.md';
 });
 
 const width = Math.max(...results.map((r) => r.name.length));

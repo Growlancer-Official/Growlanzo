@@ -77,6 +77,17 @@ describe('admin-bootstrap edge function', () => {
     expect(BOOTSTRAP).not.toContain('ADMIN_SIGNUP_SECRET');
   });
 
+  it('never creates an owner without a one-time setup token (no public first-owner signup)', () => {
+    expect(BOOTSTRAP).not.toContain('admin_claim_first_owner');
+    const tokenGateAt = BOOTSTRAP.indexOf("if (!token)");
+    const createAt = BOOTSTRAP.indexOf('admin.auth.admin.createUser');
+    expect(tokenGateAt).toBeGreaterThan(-1);
+    expect(tokenGateAt).toBeLessThan(createAt);
+    const checkAt = BOOTSTRAP.indexOf("rpc('admin_check_setup_token'");
+    expect(checkAt).toBeGreaterThan(tokenGateAt);
+    expect(checkAt).toBeLessThan(createAt);
+  });
+
   it('never logs the password', () => {
     expect(BOOTSTRAP).not.toMatch(/console\.(log|error)\([^)]*password/i);
   });
@@ -127,12 +138,12 @@ describe('first-run owner signup (no setup link needed)', () => {
     expect(FIRST_OWNER).toContain("set_config('app.bypass_privilege_check', 'true', true)");
   });
 
-  it('refuses token-less signup as soon as an owner exists', () => {
-    expect(BOOTSTRAP).toContain('An owner account already exists');
-    expect(BOOTSTRAP).toContain('admin_claim_first_owner');
+  it('refuses token-less signup even when no owner exists', () => {
+    expect(BOOTSTRAP).toContain('Owner setup requires a one-time setup link.');
     expect(BOOTSTRAP).toContain('admin_check_setup_token');
-    // The owner lookup happens before the account is created.
-    const guardAt = BOOTSTRAP.indexOf("eq('is_super_admin', true)");
+    expect(BOOTSTRAP).not.toContain('admin_claim_first_owner');
+    // The token gate happens before the account is created.
+    const guardAt = BOOTSTRAP.indexOf('if (!token)');
     const createAt = BOOTSTRAP.indexOf('admin.auth.admin.createUser');
     expect(guardAt).toBeGreaterThan(-1);
     expect(guardAt).toBeLessThan(createAt);

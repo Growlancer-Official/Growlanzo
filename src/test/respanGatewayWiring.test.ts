@@ -31,7 +31,7 @@ const CONFIG = read('gateway.toml');
 const AI_SHARED = read('supabase/functions/_shared/ai.ts');
 const REQUIREMENTS = read('requirements-gateway.txt');
 const ENV_EXAMPLE = read('.env.example');
-const BACKEND_DOC = read('docs/blueprint/BACKEND.md');
+const BACKEND_DOC = read('GROWLANZO.md');
 const PKG = JSON.parse(read('package.json')) as { scripts: Record<string, string> };
 
 describe('gateway.toml', () => {

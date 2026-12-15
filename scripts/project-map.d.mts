@@ -4,4 +4,5 @@
  * type safety.
  */
 export declare function buildProjectMap(): string;
-export declare const INVENTORY_PATH: string;
+export declare function extractProjectMap(doc: string): string;
+export declare const MASTER_DOC_PATH: string;

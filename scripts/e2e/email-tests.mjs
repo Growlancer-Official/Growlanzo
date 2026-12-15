@@ -359,7 +359,7 @@ async function main() {
     '',
   ];
 
-  const outPath = path.join(ROOT, 'docs/EMAIL-TEST-REPORT.md');
+  const outPath = path.join(ROOT, 'docs/EMAIL-TEST-REPORT.txt');
   writeFileSync(outPath, lines.join('\n'), 'utf8');
   console.log(`\nReport written: ${path.relative(ROOT, outPath)}`);
   console.log(`\n${passed} passed · ${failed} failed · ${skipped} skipped\n`);

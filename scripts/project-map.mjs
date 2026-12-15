@@ -14,8 +14,8 @@
  * noise.
  *
  * Usage:
- *   node scripts/project-map.mjs           # write docs/blueprint/INVENTORY.md
- *   node scripts/project-map.mjs --check   # exit 1 if the file is stale
+ *   node scripts/project-map.mjs           # update the inventory section in GROWLANZO.md
+ *   node scripts/project-map.mjs --check   # exit 1 if the section is stale
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,7 +23,9 @@ import { fileURLToPath } from 'node:url';
 
 const THIS_FILE = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(THIS_FILE), '..');
-export const INVENTORY_PATH = path.join(ROOT, 'docs', 'blueprint', 'INVENTORY.md');
+export const MASTER_DOC_PATH = path.join(ROOT, 'GROWLANZO.md');
+const INVENTORY_START = '<!-- PROJECT_INVENTORY:START -->';
+const INVENTORY_END = '<!-- PROJECT_INVENTORY:END -->';
 
 /**
  * Floors are deliberately below today's real counts. A broken glob that returns
@@ -218,16 +220,44 @@ export function buildProjectMap() {
   return buildSections();
 }
 
+function inventoryBounds(doc) {
+  const start = doc.indexOf(INVENTORY_START);
+  const end = doc.indexOf(INVENTORY_END);
+  if (start < 0 || end < 0 || end <= start) {
+    throw new Error('project-map: GROWLANZO.md is missing the PROJECT_INVENTORY markers.');
+  }
+  return { start: start + INVENTORY_START.length, end };
+}
+
+/** Returns the generated inventory block stored inside GROWLANZO.md. */
+export function extractProjectMap(doc) {
+  const { start, end } = inventoryBounds(doc);
+  return doc.slice(start, end).replace(/^\r?\n/, '');
+}
+
+function replaceProjectMap(doc, content) {
+  const { start, end } = inventoryBounds(doc);
+  return doc.slice(0, start) + '\n' + content + doc.slice(end);
+}
+
 function main() {
   const check = process.argv.includes('--check');
   const content = buildProjectMap();
 
+  if (!fs.existsSync(MASTER_DOC_PATH)) {
+    console.error('project-map: GROWLANZO.md is missing.');
+    process.exit(1);
+  }
+  const doc = fs.readFileSync(MASTER_DOC_PATH, 'utf8');
+
   if (check) {
-    if (!fs.existsSync(INVENTORY_PATH)) {
-      console.error('project-map: docs/blueprint/INVENTORY.md is missing. Run `npm run docs:map`.');
+    let current;
+    try {
+      current = extractProjectMap(doc);
+    } catch (err) {
+      console.error(err instanceof Error ? err.message : String(err));
       process.exit(1);
     }
-    const current = fs.readFileSync(INVENTORY_PATH, 'utf8');
     if (current !== content) {
       const expected = content.split('\n');
       const actual = current.split('\n');
@@ -236,21 +266,25 @@ function main() {
         line += 1;
       }
       console.error(
-        `project-map: docs/blueprint/INVENTORY.md is stale at line ${line + 1}.\n` +
+        `project-map: GROWLANZO.md inventory section is stale at line ${line + 1}.\n` +
           `  expected: ${expected[line] ?? '(end of file)'}\n` +
           `  actual:   ${actual[line] ?? '(end of file)'}\n` +
           'Run `npm run docs:map` and commit the result.'
       );
       process.exit(1);
     }
-    console.log('project-map: inventory is current.');
+    console.log('project-map: inventory in GROWLANZO.md is current.');
     return;
   }
 
-  fs.mkdirSync(path.dirname(INVENTORY_PATH), { recursive: true });
-  fs.writeFileSync(INVENTORY_PATH, content, 'utf8');
+  try {
+    fs.writeFileSync(MASTER_DOC_PATH, replaceProjectMap(doc, content), 'utf8');
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : String(err));
+    process.exit(1);
+  }
   const counts = GROUPS.map((group) => `${group.files.length} ${group.key}`).join(', ');
-  console.log(`project-map: wrote ${relative(INVENTORY_PATH)} (${counts}).`);
+  console.log(`project-map: updated GROWLANZO.md inventory (${counts}).`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === THIS_FILE) {
