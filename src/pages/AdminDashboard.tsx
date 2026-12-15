@@ -923,34 +923,6 @@ export function AdminDashboard() {
       {/* Platform Health Stats - Compact grid */}
       <PlatformStats />
 
-      {/* Quick Actions Bar */}
-      <div className="flex items-center gap-3 flex-wrap">
-        <Link to="/admin/users" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
-          <Users className="w-3.5 h-3.5" /> Users
-        </Link>
-        <Link to="/admin/projects" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
-          <Briefcase className="w-3.5 h-3.5" /> Projects
-        </Link>
-        <Link to="/admin/contracts" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
-          <Handshake className="w-3.5 h-3.5" /> Contracts
-        </Link>
-        <Link to="/admin/payments" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
-          <IndianRupee className="w-3.5 h-3.5" /> Payments
-        </Link>
-        <Link to="/admin/disputes" className="px-3 py-1.5 bg-red-500/10 rounded-lg text-[10px] font-bold uppercase text-red-400 hover:bg-red-500/20 transition-colors flex items-center gap-1.5">
-          <Scale className="w-3.5 h-3.5" /> Disputes
-        </Link>
-        <Link to="/admin/subscriptions" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
-          <Star className="w-3.5 h-3.5" /> Subscriptions
-        </Link>
-        <Link to="/admin/identity-verification" className="px-3 py-1.5 bg-emerald-500/10 rounded-lg text-[10px] font-bold uppercase text-emerald-400 hover:bg-emerald-500/20 transition-colors flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5" /> Verification
-        </Link>
-        <Link to="/admin/reports" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
-          <TrendingUp className="w-3.5 h-3.5" /> Reports
-        </Link>
-      </div>
-
       {/* Main Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Left Column */}

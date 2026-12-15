@@ -101,7 +101,6 @@ export function AdminDisputesPage() {
     setLoading(true);
     try {
       const opts: any = { table: 'disputes', select: '*', order: 'created_at', orderDir: 'desc' };
-      if (statusFilter !== 'all') opts.filters = { status: statusFilter };
       const data = (await adminQuery(opts)).data as AdminDispute[];
 
       const userIds = [...new Set(data.flatMap(d => [d.client_id, d.freelancer_id]).filter(Boolean))];
@@ -125,7 +124,7 @@ export function AdminDisputesPage() {
       console.error('Failed to fetch disputes:', err);
       toast.error('Failed to fetch disputes', err instanceof Error ? err.message : 'Unknown error');
     } finally { setLoading(false); }
-  }, [statusFilter, toast]);
+  }, [toast]);
 
   useEffect(() => { void fetchDisputes(); }, [fetchDisputes]);
   useEffect(() => {
@@ -249,24 +248,25 @@ export function AdminDisputesPage() {
 
   const pendingCount = disputes.filter(d => ['open', 'investigating', 'escalated'].includes(d.status)).length;
   const atRisk = disputes.reduce((s, d) => s + (d.amount || 0), 0);
+  const filteredDisputes = statusFilter === 'all' ? disputes : disputes.filter(d => d.status === statusFilter);
 
   let disputeContent: ReactNode;
   if (loading) {
     disputeContent = <div className="text-center py-12"><Loader2 className="w-6 h-6 animate-spin text-slate-500 mx-auto" /></div>;
-  } else if (disputes.length === 0) {
+  } else if (filteredDisputes.length === 0) {
     disputeContent = (
-      <div className="text-center py-12" style={{ background: '#1E293B', borderRadius: '2rem', border: '1px solid rgba(255,255,255,0.05)' }}>
+      <div className="text-center py-12" style={{ background: '#1E293B', borderRadius: '1.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
         <Scale className="w-12 h-12 text-slate-600 mx-auto mb-3" />
         <p className="text-slate-500 text-sm">No disputes found</p>
       </div>
     );
   } else {
-    disputeContent = disputes.map(dispute => (
-      <div key={dispute.id} className="p-6 rounded-[2rem]" style={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.05)' }}>
-        <div className="flex flex-col lg:flex-row gap-6 items-start">
-          <div className="flex-1 space-y-3">
-            <div className="flex items-center justify-between gap-4 flex-wrap">
-              <div className="flex items-center gap-2">
+    disputeContent = filteredDisputes.map(dispute => (
+      <div key={dispute.id} className="p-4 sm:p-6 rounded-2xl" style={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.05)' }}>
+        <div className="flex flex-col lg:flex-row gap-5 items-start">
+          <div className="flex-1 min-w-0 w-full space-y-3">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Case #{dispute.id.slice(0, 8)}</span>
                 <span className={'px-2 py-0.5 text-[10px] font-bold rounded-full uppercase ' + (statusColors[dispute.status] || '')}>
                   {statusLabel(dispute.status)}
@@ -277,49 +277,48 @@ export function AdminDisputesPage() {
                   </span>
                 )}
               </div>
-              <span className="text-xs font-bold text-orange-400">{formatCurrency(dispute.amount)} at stake</span>
+              <span className="text-xs font-bold text-orange-400 whitespace-nowrap">{formatCurrency(dispute.amount)} at stake</span>
             </div>
-            <h3 className="text-base font-bold text-white">{dispute.reason}</h3>
-            <p className="text-xs text-slate-400 line-clamp-2">{dispute.description}</p>
+            <h3 className="text-base font-bold text-white break-words">{dispute.reason}</h3>
+            {dispute.description && (
+              <p className="text-xs text-slate-400 break-words whitespace-pre-wrap">{dispute.description}</p>
+            )}
             {dispute.decision && (
-              <div className="p-3 bg-slate-900 rounded-xl border border-white/5 text-[10px]">
+              <div className="p-3 bg-slate-900 rounded-xl border border-white/5 text-[10px] break-words">
                 <span className="text-slate-500 uppercase font-bold">Decision: </span>
                 <span className="text-emerald-400 font-bold">{statusLabel(dispute.decision)}</span>
                 {dispute.decision_amount != null && <span className="text-slate-400"> · {formatCurrency(dispute.decision_amount)}</span>}
               </div>
             )}
-            <div className="flex items-center gap-4 text-[10px] text-slate-500">
-              <span className="flex items-center gap-1"><User className="w-3 h-3" /> {dispute.client?.name || 'Client'}</span>
+            <div className="flex items-center gap-x-4 gap-y-1 flex-wrap text-[10px] text-slate-500">
+              <span className="flex items-center gap-1 min-w-0"><User className="w-3 h-3 shrink-0" /> <span className="truncate">{dispute.client?.name || 'Client'}</span></span>
               <span>vs</span>
-              <span className="flex items-center gap-1"><User className="w-3 h-3" /> {dispute.freelancer?.name || 'Freelancer'}</span>
+              <span className="flex items-center gap-1 min-w-0"><User className="w-3 h-3 shrink-0" /> <span className="truncate">{dispute.freelancer?.name || 'Freelancer'}</span></span>
               <span>•</span>
-              <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {formatRelativeTime(dispute.created_at)}</span>
+              <span className="flex items-center gap-1 whitespace-nowrap"><Clock className="w-3 h-3 shrink-0" /> {formatRelativeTime(dispute.created_at)}</span>
             </div>
           </div>
 
-          <div className="flex flex-row lg:flex-col gap-2 w-full lg:w-52 shrink-0">
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-2 w-full lg:w-52 shrink-0">
             <button onClick={() => openDetail(dispute)} disabled={actionLoading === dispute.id}
-              className="flex-1 py-3 bg-indigo-600 text-white font-bold rounded-xl text-[10px] uppercase hover:bg-indigo-700 transition-all disabled:opacity-50">
+              className="flex-1 py-2.5 px-3 bg-indigo-600 text-white font-bold rounded-xl text-[10px] uppercase hover:bg-indigo-700 transition-all disabled:opacity-50">
               Manage Case
             </button>
             {!['resolved_refunded', 'resolved_released', 'cancelled'].includes(dispute.status) && (
               <button onClick={() => handleDecision('client_refund')} disabled={actionLoading === dispute.id}
-                className="flex-1 py-3 bg-red-600 text-white font-bold rounded-xl text-[10px] uppercase hover:bg-red-700 transition-all disabled:opacity-50 flex items-center justify-center gap-1">
-                <XCircle className="w-3 h-3" /> Refund Client
+                className="flex-1 py-2.5 px-3 bg-red-600 text-white font-bold rounded-xl text-[10px] uppercase hover:bg-red-700 transition-all disabled:opacity-50 flex items-center justify-center gap-1">
+                <XCircle className="w-3 h-3 shrink-0" /> Refund Client
               </button>
             )}
             {!['resolved_refunded', 'resolved_released', 'cancelled'].includes(dispute.status) && (
               <button onClick={() => handleDecision('freelancer_release')} disabled={actionLoading === dispute.id}
-                className="flex-1 py-3 bg-emerald-600 text-white font-bold rounded-xl text-[10px] uppercase hover:bg-emerald-700 transition-all disabled:opacity-50 flex items-center justify-center gap-1">
-                <CheckCircle2 className="w-3 h-3" /> Release to Freelancer
+                className="flex-1 py-2.5 px-3 bg-emerald-600 text-white font-bold rounded-xl text-[10px] uppercase hover:bg-emerald-700 transition-all disabled:opacity-50 flex items-center justify-center gap-1">
+                <CheckCircle2 className="w-3 h-3 shrink-0" /> Release to Freelancer
               </button>
             )}
-          </div>
-
-          <div className="flex items-center gap-2">
             <button onClick={() => void handleDeleteDispute(dispute.id)} disabled={actionLoading === dispute.id}
-              className="px-3 py-2 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-xl transition-all" title="Delete Dispute">
-              {actionLoading === dispute.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+              className="py-2.5 px-3 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-xl transition-all flex items-center justify-center gap-1 text-[10px] font-bold uppercase" title="Delete Dispute">
+              {actionLoading === dispute.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <><Trash2 className="w-3.5 h-3.5" /> Delete</>}
             </button>
           </div>
         </div>
@@ -337,7 +336,7 @@ export function AdminDisputesPage() {
         {pendingCount > 0 && <span className="bg-red-500 text-white text-[10px] font-bold px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap self-start sm:self-auto">{pendingCount} Open</span>}
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {[
           { label: 'Total Cases', value: disputes.length, color: 'text-slate-100' },
           { label: 'Open', value: disputes.filter(d => d.status === 'open').length, color: 'text-amber-400' },
@@ -351,10 +350,10 @@ export function AdminDisputesPage() {
         ))}
       </div>
 
-      <div className="flex items-center gap-2 flex-wrap">
+      <div className="flex items-center gap-1.5 flex-wrap">
         {['all', ...NEW_STATUSES].map(status => (
           <button key={status} onClick={() => setStatusFilter(status)}
-            className={'px-3 py-1.5 text-[10px] font-bold uppercase rounded-lg transition-all ' + (statusFilter === status ? 'bg-emerald-500/10 text-emerald-400' : 'text-slate-500 hover:text-slate-300 hover:bg-white/5')}>
+            className={'px-2.5 py-1.5 text-[10px] font-bold uppercase rounded-lg transition-all whitespace-nowrap ' + (statusFilter === status ? 'bg-emerald-500/10 text-emerald-400' : 'text-slate-500 hover:text-slate-300 hover:bg-white/5')}>
             {statusLabel(status)}
             <span className="ml-1 opacity-60">({disputes.filter(d => status === 'all' || d.status === status).length})</span>
           </button>
