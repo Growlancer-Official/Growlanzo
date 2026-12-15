@@ -1895,3 +1895,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 ### (36) 2026-12-15 · Tight blur behind hero text only
 - Removed the full-column panel effect; each text block (headline, paragraph, trusted line) now has its own tight frosted backing (`bg-white/35` + `backdrop-blur-[3px]`) sized to the text, so only the area behind text is soft while the rest of the video stays clear.
 - Verified: typecheck 0, eslint 0, build 0.
+
+### (37) 2026-12-15 · Hero video soft blur + bolder text
+- Applied `scale-105 blur-[5px]` to the hero background video so faces are not recognizable while motion stays visible; bumped headline to `font-extrabold` and body/trusted text weights up.
+- Verified: typecheck 0, eslint 0, build 0.

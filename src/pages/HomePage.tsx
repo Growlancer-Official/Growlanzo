@@ -78,7 +78,7 @@ function HeroSection({
         poster="/hero-poster.png"
         aria-hidden="true"
         tabIndex={-1}
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none scale-105 blur-[5px]"
       >
         <source src="/videos/hero-bg.mp4" type="video/mp4" />
       </video>
@@ -95,13 +95,13 @@ function HeroSection({
               </span>
             </div>
 
-            <h1 className="mt-5 w-fit rounded-xl bg-white/35 backdrop-blur-[3px] px-3 py-2 -mx-3 -my-2 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 font-display leading-[1.1]">
+            <h1 className="mt-5 w-fit rounded-xl bg-white/35 backdrop-blur-[3px] px-3 py-2 -mx-3 -my-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 font-display leading-[1.1]">
               Hire the right freelancer.
               <br />
               <span className="text-emerald-600">Not the loudest proposal.</span>
             </h1>
 
-            <p className="mt-4 w-fit rounded-xl bg-white/35 backdrop-blur-[3px] px-3 py-2 -mx-3 -my-2 text-sm sm:text-base text-slate-700 leading-relaxed max-w-lg">
+            <p className="mt-4 w-fit rounded-xl bg-white/35 backdrop-blur-[3px] px-3 py-2 -mx-3 -my-2 text-sm sm:text-base font-medium text-slate-800 leading-relaxed max-w-lg">
               Post a brief and get a shortlist ranked on fit — skills, availability and
               proof of work. Every contract runs on protected escrow, and we earn one
               flat 5% only when the freelancer gets paid.
@@ -149,7 +149,7 @@ function HeroSection({
                 (same source as the About page). Renders nothing until the real
                 number arrives, so no visitor ever sees an inflated claim. */}
             {members !== null && (
-              <div className="mt-6 w-fit rounded-lg bg-white/35 backdrop-blur-[3px] px-2.5 py-1 -mx-2.5 -my-1 text-xs sm:text-sm text-slate-500">
+              <div className="mt-6 w-fit rounded-lg bg-white/35 backdrop-blur-[3px] px-2.5 py-1 -mx-2.5 -my-1 text-xs sm:text-sm font-medium text-slate-600">
                 Trusted by <span className="font-sans font-semibold text-slate-600">{members.toLocaleString('en-US')}</span>{' '}
                 member{members === 1 ? '' : 's'}
                 {countries !== null && countries > 0
