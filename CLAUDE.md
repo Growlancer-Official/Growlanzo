@@ -1891,3 +1891,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 ### (35) 2026-12-15 · Hero text column made transparent
 - Removed the frosted panel around the hero text so the text sits directly over the video; kept a soft left-side white gradient for readability.
 - Verified: typecheck 0, eslint 0, build 0.
+
+### (36) 2026-12-15 · Tight blur behind hero text only
+- Removed the full-column panel effect; each text block (headline, paragraph, trusted line) now has its own tight frosted backing (`bg-white/35` + `backdrop-blur-[3px]`) sized to the text, so only the area behind text is soft while the rest of the video stays clear.
+- Verified: typecheck 0, eslint 0, build 0.
