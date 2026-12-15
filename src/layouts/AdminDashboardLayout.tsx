@@ -47,8 +47,8 @@ const sidebarSections: SidebarItem[] = [
   { id: 'projects', path: '/admin/projects', icon: FolderKanban, label: 'Projects' },
   { id: 'contracts', path: '/admin/contracts', icon: Handshake, label: 'Contracts' },
   { id: 'payments', path: '/admin/payments', icon: Banknote, label: 'Payments' },
-  { id: 'finance', path: '/admin/finance', icon: TrendingUp, label: 'Finance' },
-  { id: 'withdrawals', path: '/admin/withdrawals', icon: Banknote, label: 'Withdrawals' },
+  { id: 'finance', path: '/admin/finance', icon: TrendingUp, label: 'Finance', superOnly: true },
+  { id: 'withdrawals', path: '/admin/withdrawals', icon: Banknote, label: 'Withdrawals', superOnly: true },
   { id: 'disputes', path: '/admin/disputes', icon: AlertOctagon, label: 'Disputes' },
   { id: 'subscriptions', path: '/admin/subscriptions', icon: Zap, label: 'Subscriptions' },
   { id: 'reports', path: '/admin/reports', icon: BarChart3, label: 'Reports' },
@@ -65,7 +65,7 @@ const sidebarSections: SidebarItem[] = [
   { id: 'user-reports', path: '/admin/user-reports', icon: Inbox, label: 'User Reports' },
   { id: 'emails', path: '/admin/emails', icon: Mail, label: 'Emails' },
   { id: 'waitlist', path: '/admin/waitlist', icon: Globe, label: 'Waitlist' },
-  { id: 'data-isolation', path: '/admin/data-isolation', icon: Database, label: 'Data Isolation' },
+  { id: 'data-isolation', path: '/admin/data-isolation', icon: Database, label: 'Data Isolation', superOnly: true },
 ];
 
 /**
@@ -465,10 +465,12 @@ export function AdminDashboardLayout() {
             <TrendingUp className="w-5 h-5" />
             <span className="text-[10px] font-bold uppercase whitespace-nowrap">Finance</span>
           </Link>
-          <Link to="/admin/withdrawals" className={`flex flex-col items-center gap-0.5 px-2.5 py-2 rounded-lg shrink-0 ${isActive('/admin/withdrawals') ? 'text-emerald-500 bg-emerald-500/5' : 'text-slate-400'}`}>
-            <Banknote className="w-5 h-5" />
-            <span className="text-[10px] font-bold uppercase whitespace-nowrap">Withdraw</span>
-          </Link>
+          {isSuperAdmin && (
+            <Link to="/admin/withdrawals" className={`flex flex-col items-center gap-0.5 px-2.5 py-2 rounded-lg shrink-0 ${isActive('/admin/withdrawals') ? 'text-emerald-500 bg-emerald-500/5' : 'text-slate-400'}`}>
+              <Banknote className="w-5 h-5" />
+              <span className="text-[10px] font-bold uppercase whitespace-nowrap">Withdraw</span>
+            </Link>
+          )}
           <Link to="/admin/disputes" className={`flex flex-col items-center gap-0.5 px-2.5 py-2 rounded-lg shrink-0 ${isActive('/admin/disputes') ? 'text-emerald-500 bg-emerald-500/5' : 'text-slate-400'}`}>
             <AlertOctagon className="w-5 h-5" />
             <span className="text-[10px] font-bold uppercase whitespace-nowrap">Disputes</span>

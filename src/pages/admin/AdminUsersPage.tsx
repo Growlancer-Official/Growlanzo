@@ -64,6 +64,14 @@ export function AdminUsersPage() {
     confirmLabel?: string;
     onConfirm: () => void | Promise<void>;
   } | null>(null);
+
+  // Templated email modal state
+  const [emailModalUser, setEmailModalUser] = useState<AdminUser | null>(null);
+  const [emailType, setEmailType] = useState('admin_message');
+  const [emailTitle, setEmailTitle] = useState('');
+  const [emailMessage, setEmailMessage] = useState('');
+  const [emailReason, setEmailReason] = useState('');
+  const [emailSending, setEmailSending] = useState(false);
   const toast = useToast();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
@@ -337,6 +345,40 @@ export function AdminUsersPage() {
     setOpenDropdown(null);
   };
 
+  const handleSendTemplateEmail = async () => {
+    if (!emailModalUser?.email) return;
+    setEmailSending(true);
+    try {
+      const data: Record<string, unknown> = {
+        recipient_email: emailModalUser.email,
+        recipient_name: emailModalUser.name,
+      };
+      if (emailType === 'admin_message') {
+        data.title = emailTitle || 'Message from Growlanzo';
+        data.subject = emailTitle || 'Message from Growlanzo';
+        data.message = emailMessage || '';
+      } else if (emailType === 'account_suspended') {
+        data.reason = emailReason || undefined;
+      } else if (emailType === 'verification_rejected') {
+        data.rejection_reason = emailReason || undefined;
+      } else if (emailType === 'welcome_account') {
+        data.role = emailModalUser.role;
+        data.provider = 'email';
+      }
+      const { error } = await supabase.functions.invoke('email-notifications', {
+        method: 'POST',
+        body: { type: emailType, data },
+      });
+      if (error) throw error;
+      toast.success(`Email sent to ${emailModalUser.email}`);
+      setEmailModalUser(null);
+    } catch (err) {
+      toast.error('Failed to send email', err instanceof Error ? err.message : 'Unknown error');
+    } finally {
+      setEmailSending(false);
+    }
+  };
+
   // ─── FILTERED USERS ──────────────────────────────────────────────
 
   const filteredUsers = users.filter(u =>
@@ -484,11 +526,17 @@ export function AdminUsersPage() {
                                 <ExternalLink className="w-3.5 h-3.5 text-blue-400" />
                                 View Public Profile
                               </button>
-                              {/* Send Email */}
-                              <button onClick={() => handleSendEmail(user.email)}
+                              {/* Send templated email */}
+                              <button onClick={() => { setEmailModalUser(user); setEmailType('admin_message'); setEmailTitle(''); setEmailMessage(''); setEmailReason(''); }}
                                 className="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-slate-300 hover:bg-white/5 hover:text-white transition-colors">
                                 <Send className="w-3.5 h-3.5 text-emerald-400" />
-                                Send Email
+                                Send Template Email
+                              </button>
+                              {/* Open in mail client */}
+                              <button onClick={() => handleSendEmail(user.email)}
+                                className="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-slate-300 hover:bg-white/5 hover:text-white transition-colors">
+                                <Mail className="w-3.5 h-3.5 text-slate-400" />
+                                Open in Mail Client
                               </button>
                               {/* Make Admin */}
                               {user.role !== 'admin' && (
@@ -552,6 +600,67 @@ export function AdminUsersPage() {
           </table>
         </div>
       </div>
+
+      {/* Templated email modal */}
+      {emailModalUser && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+          <div className="w-full max-w-lg rounded-2xl bg-slate-800 border border-slate-700 p-6 shadow-2xl">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-base font-bold text-white">Send template email</h2>
+              <button onClick={() => setEmailModalUser(null)} className="text-slate-400 hover:text-white text-lg leading-none">×</button>
+            </div>
+            <p className="text-xs text-slate-400 mb-4">To: {emailModalUser.name} &lt;{emailModalUser.email}&gt;</p>
+            <div className="space-y-3">
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1.5">Situation / template</label>
+                <select value={emailType} onChange={e => setEmailType(e.target.value)}
+                  className="w-full px-3 py-2.5 bg-slate-900/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                  <option value="admin_message">Custom message (branded)</option>
+                  <option value="account_suspended">Account suspended notice</option>
+                  <option value="verification_approved">Identity verification approved</option>
+                  <option value="verification_rejected">Identity verification rejected</option>
+                  <option value="welcome_account">Welcome / onboarding</option>
+                </select>
+              </div>
+              {emailType === 'admin_message' && (
+                <>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1.5">Subject / title</label>
+                    <input value={emailTitle} onChange={e => setEmailTitle(e.target.value)}
+                      placeholder="e.g. Update on your account"
+                      className="w-full px-3 py-2.5 bg-slate-900/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600" />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1.5">Message</label>
+                    <textarea value={emailMessage} onChange={e => setEmailMessage(e.target.value)} rows={4}
+                      placeholder="Write the message to the user..."
+                      className="w-full px-3 py-2.5 bg-slate-900/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600" />
+                  </div>
+                </>
+              )}
+              {(emailType === 'account_suspended' || emailType === 'verification_rejected') && (
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1.5">Reason</label>
+                  <textarea value={emailReason} onChange={e => setEmailReason(e.target.value)} rows={3}
+                    placeholder="Reason shown to the user"
+                    className="w-full px-3 py-2.5 bg-slate-900/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600" />
+                </div>
+              )}
+            </div>
+            <div className="flex justify-end gap-2 mt-5">
+              <button onClick={() => setEmailModalUser(null)}
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-colors">
+                Cancel
+              </button>
+              <button onClick={() => void handleSendTemplateEmail()} disabled={emailSending}
+                className="px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-400 disabled:opacity-60 transition-colors flex items-center gap-2">
+                {emailSending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+                Send now
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Confirmation Modal */}
       {confirmDialog && (

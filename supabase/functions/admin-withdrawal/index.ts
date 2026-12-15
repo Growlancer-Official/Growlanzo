@@ -7,7 +7,7 @@
 //           actual /v1/payouts call and track the provider payout ID.
 //   GET   → withdrawal history for the admin panel.
 //
-// Security: admin role verified server-side (profiles.role = 'admin'),
+// Security: super admin role verified server-side (profiles_private.is_super_admin),
 // per-user rate limiting, amounts validated against bank limits
 // (min ₹100 · max ₹5,00,000 — SBM Small Finance Bank).
 
@@ -143,11 +143,12 @@ Deno.serve(async (req) => {
     // is_admin was moved to profiles_private (migration 20261221000000)
     const [{ data: profile }, { data: privData }] = await Promise.all([
       supabaseClient.from('profiles').select('role, name').eq('id', user.id).maybeSingle(),
-      supabaseClient.from('profiles_private').select('is_admin').eq('id', user.id).maybeSingle(),
+      supabaseClient.from('profiles_private').select('is_admin, is_super_admin').eq('id', user.id).maybeSingle(),
     ]);
     const isAdmin = profile?.role === 'admin' || privData?.is_admin === true
-    if (!isAdmin) {
-      return new Response(JSON.stringify({ error: 'Forbidden: admin access required' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    const isSuperAdmin = privData?.is_super_admin === true
+    if (!isAdmin || !isSuperAdmin) {
+      return new Response(JSON.stringify({ error: 'Forbidden: super admin access required for commission withdrawal' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
     }
 
     const allowed = await checkRateLimit(supabaseClient, user.id)

@@ -324,6 +324,7 @@ const EVENT_SENDER: Record<NotificationType, EmailSenderKey> = {
   verification_approved: 'info',
   verification_rejected: 'info',
   account_suspended: 'info',
+  admin_message: 'info',
 };
 
 async function sendNotificationEmail(
@@ -670,6 +671,30 @@ function buildAccountSuspendedHtml(name: string, reason?: string): string {
   return baseEmailHtml('Account Suspended ⚠️', body)
 }
 
+/** Admin-authored message to a user, in the standard branded template. */
+function buildAdminMessageHtml(name: string, title: string, message: string, ctaLabel?: string, ctaPath?: string): string {
+  const body = `
+    <p style="font-size: 16px; color: #0f172a; line-height: 1.7; margin: 0 0 20px;">Hi ${escapeHtml(name || 'there')},</p>
+    <div style="margin: 0 0 24px; padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+      <h2 style="font-size: 18px; color: #0f172a; margin: 0 0 10px; font-weight: 800;">${escapeHtml(title || 'Message from Growlanzo')}</h2>
+      <p style="font-size: 14px; color: #475569; line-height: 1.7; margin: 0; white-space: pre-wrap;">${escapeHtml(message || '')}</p>
+    </div>
+    ${ctaLabel && ctaPath ? `
+    <table width="100%" cellpadding="0" cellspacing="0" style="margin: 0 0 20px;">
+      <tr><td align="center">
+        <table cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+          <tr>
+            <td style="background: #14861f; border-radius: 12px; padding: 14px 32px;" bgcolor="#14861f">
+              <a href="${APP_URL}${ctaPath}" target="_blank" rel="noopener noreferrer" style="display: inline-block; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 700;">${escapeHtml(ctaLabel)} →</a>
+            </td>
+          </tr>
+        </table>
+      </td></tr>
+    </table>` : ''}
+    <p style="font-size: 14px; color: #64748b; line-height: 1.7; margin: 0;">— The Growlanzo Team</p>`
+  return baseEmailHtml(title || 'Message from Growlanzo', body)
+}
+
 // ─── Main Server ────────────────────────────────────────────────────────────
 Deno.serve(async (req) => {
   const origin = req.headers.get('origin');
@@ -876,6 +901,17 @@ Deno.serve(async (req) => {
       case 'account_suspended': {
         subject = 'Account Suspended ⚠️'
         htmlContent = buildAccountSuspendedHtml(recipient_name, data.reason)
+        break
+      }
+      case 'admin_message': {
+        subject = String(data.subject || 'Message from Growlanzo')
+        htmlContent = buildAdminMessageHtml(
+          recipient_name,
+          String(data.title || data.subject || 'Message from Growlanzo'),
+          String(data.message || ''),
+          data.cta_label ? String(data.cta_label) : undefined,
+          data.cta_path ? String(data.cta_path) : undefined,
+        )
         break
       }
       case 'support_ticket_created':
