@@ -1874,3 +1874,8 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 ### (31) 2026-12-15 · Homepage hero video + poster removed
 - Removed the looping hero video and its poster from `src/pages/HomePage.tsx`; the hero right visual is now plain white space (dark box and glow removed). Removed the video loading state/effect (videoReady, videoFailed, startTransition import).
 - Verified: typecheck 0, eslint on HomePage 0, build 0.
+
+### (32) 2026-12-15 · Homepage hero full-section background video (Fiverr-style)
+- Moved the founder-uploaded video `lv_0_20261215105702.mp4` (2560x1440, 54s) to `public/videos/hero-bg.mp4`; it now plays as an infinite muted looping background across the whole hero section.
+- Added a soft white gradient overlay plus a frosted (`backdrop-blur-md`) translucent panel behind the left text column so all text stays crisp. Left column widened to 7/12.
+- Verified: typecheck 0, eslint 0, build 0.

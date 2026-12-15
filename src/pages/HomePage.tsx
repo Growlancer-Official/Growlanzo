@@ -69,12 +69,24 @@ function HeroSection({
 
   return (
     <section className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-emerald-50/40 via-white to-white pointer-events-none" />
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        tabIndex={-1}
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+      >
+        <source src="/videos/hero-bg.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/65 to-white/40 pointer-events-none" />
 
       <div className={`${CONTAINER} relative pt-12 sm:pt-16 lg:pt-20 pb-10 sm:pb-14 lg:pb-16`}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* ── Left Content ── */}
-          <div className="lg:col-span-6 lg:pr-4">
+          <div className="lg:col-span-7 lg:pr-4 rounded-2xl bg-white/70 backdrop-blur-md ring-1 ring-white/60 shadow-lg p-5 sm:p-7">
             <div className="inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-slate-200 px-3 py-1.5 shadow-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span className="text-xs font-sans font-medium text-slate-600">
