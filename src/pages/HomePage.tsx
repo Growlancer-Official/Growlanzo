@@ -1,4 +1,4 @@
-import React, { useState, startTransition, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ROUTES } from '../routes';
@@ -44,24 +44,7 @@ function HeroSection({
   members: number | null;
   countries: number | null;
 }) {
-  const [videoFailed, setVideoFailed] = useState(false);
-  // 🔥 The hero clip is 9MB. Loading it alongside the CSS/JS a visitor actually
-  // needs is what made the homepage feel slow on a phone. Keep the 109KB poster
-  // first and attach the video only once the page is idle — never on save-data,
-  // and never on a 2G/3G phone where the poster is the whole experience.
-  const [videoReady, setVideoReady] = useState(false);
   const { isAuthenticated, role } = useAuth();
-
-  useEffect(() => {
-    const conn = (navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }).connection;
-    if (conn?.saveData) return;
-    if (conn?.effectiveType && /(^|-)2g$/.test(conn.effectiveType)) return;
-    if (window.matchMedia('(max-width: 767px)').matches && conn?.effectiveType === '3g') return;
-    const id = window.setTimeout(() => startTransition(() => setVideoReady(true)), 1500);
-    return () => window.clearTimeout(id);
-  }, []);
   const navigate = useNavigate();
 
   const handleStartHiring = () => {
@@ -169,59 +152,7 @@ function HeroSection({
               <div className="absolute -inset-4 bg-gradient-to-br from-emerald-500/20 via-transparent to-teal-500/20 rounded-[32px] blur-2xl -z-10" />
 
               <div className="relative rounded-xl overflow-hidden shadow-xl ring-1 ring-black/5 bg-slate-900">
-                {!videoFailed ? (
-                  videoReady ? (
-                    <video
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      className="w-full aspect-video object-cover"
-                      poster="/hero-poster.png"
-                      onError={() => startTransition(() => setVideoFailed(true))}
-                    >
-                      <source src="/videos/hero-demo.mp4" type="video/mp4" />
-                    </video>
-                  ) : (
-                    <img
-                      src="/hero-poster.png"
-                      alt="Growlanzo product preview"
-                      width={1280}
-                      height={720}
-                      fetchPriority="high"
-                      className="w-full aspect-video object-cover"
-                    />
-                  )
-                ) : (
-                  <div className="w-full aspect-video flex flex-col justify-center p-6 sm:p-8 bg-gradient-to-br from-slate-800 to-emerald-900">
-                    <div className="flex items-center gap-3 mb-5">
-                      <div className="h-12 w-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-                        <Layers className="w-6 h-6 text-emerald-400" strokeWidth={1.5} />
-                      </div>
-                      <div>
-                        <div className="text-lg font-bold font-display text-white">Growlanzo</div>
-                        <div className="text-emerald-400 text-xs font-sans font-medium">
-                          Brief → ranked shortlist → escrow
-                        </div>
-                      </div>
-                    </div>
-                    <div className="space-y-2.5">
-                      {[
-                        'Post the brief once, with real scope and budget',
-                        'Review a shortlist ranked on fit, not bids',
-                        'Fund escrow, deliver in one workspace, release on approval',
-                      ].map((step, i) => (
-                        <div key={step} className="flex items-start gap-2.5">
-                          <span className="mt-0.5 h-5 w-5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold flex items-center justify-center shrink-0">
-                            {i + 1}
-                          </span>
-                          <span className="text-xs sm:text-sm text-white/75 leading-relaxed">{step}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <div className="w-full aspect-video" aria-hidden="true" />
               </div>
             </div>
           </div>

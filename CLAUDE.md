@@ -1870,3 +1870,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Labelled 191 inputs and 40 textareas with aria-label (derived from placeholder/type) across src; bumped 86 small dense-table icon buttons (p-1/p-1.5/p-2) to min-h-11 min-w-11 (44px).
 - Wired `npm run budget:check` into the CI build job and `smoke-critical-flows.mjs` into the element-audit job; made smoke script Chrome-path aware and ignore infra console errors.
 - Verified: typecheck 0, lint 0 errors (1 pre-existing RouteHead warning), 1123 tests pass, build 0, budget check OK (6231 KB total, 380 KB largest).
+
+### (31) 2026-12-15 · Homepage hero video + poster removed
+- Removed the looping hero video and its poster from `src/pages/HomePage.tsx`; the hero right visual is now an empty aspect-video box (blank space). Removed the video loading state/effect (videoReady, videoFailed, startTransition import).
+- Verified: typecheck 0, eslint on HomePage 0, build 0.
