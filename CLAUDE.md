@@ -1913,3 +1913,8 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 ### (40) 2026-12-15 · About page escrow test-data stat removed
 - Removed the "Escrow protected (INR)" stat card and the escrow amount line from the About page live terminal (it showed ₹5,000 test data). Stats grid is now 3 cards (members, satisfaction, countries).
 - Verified: typecheck 0, eslint 0, targeted tests 23/23, build 0.
+
+### (41) 2026-12-15 · About page live escrow total back, real time for anon + ₹0 shown
+- Backend: new migration `20271230000000_public_live_metrics_realtime.sql` adds the aggregate-only single-row table `public.platform_live_metrics` (escrow total, reviews, satisfaction, countries, members), refreshed by statement triggers on `escrow`, `reviews` and `profiles`. RLS: public SELECT only (anon + authenticated), no public writes; the table is added to the `supabase_realtime` publication so anon visitors get the live signal that RLS-protected `escrow` rows cannot give them.
+- Frontend: `useAboutPageMetrics` restores the emerald escrow stat card — `totalEscrowInr` is shown as `₹0` when it is really zero (never hidden, never a dash for a real 0), and the hook now subscribes to `platform_live_metrics` changes so escrow/satisfaction/members/countries refresh within seconds (60s poll + per-cycle terminal refresh stay). About terminal prints the live escrow amount plus satisfaction again; stats grid is 4 cards on `lg:grid-cols-4`.
+- Verified: see check run in this session (typecheck, eslint, sql lexer + public metrics tests, docs map, build).

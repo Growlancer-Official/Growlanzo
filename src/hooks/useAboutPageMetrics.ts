@@ -26,13 +26,19 @@ function formatPercent(p: number): string {
   return `${Math.round(p)}%`;
 }
 
+function formatInr(value: number | null | undefined): string {
+  if (value === null || value === undefined || !Number.isFinite(Number(value))) return '—';
+  // A real zero is shown as ₹0 — never hidden and never replaced with a dash.
+  return `₹${Math.round(Number(value)).toLocaleString('en-IN')}`;
+}
+
 async function loadMetricsFile(): Promise<PlatformMetricsFile> {
   try {
     const { data, error } = await (supabase as any).rpc('get_public_platform_metrics');
     if (error || !data) return {};
     const metrics = data as unknown as Record<string, unknown>;
     return {
-      totalEscrowInr: (metrics.totalEscrowInr as number | null) ?? null,
+      totalEscrowInr: metrics.totalEscrowInr != null ? Number(metrics.totalEscrowInr) : null,
       avgSatisfactionPercent: (metrics.avgSatisfactionPercent as number | null) ?? null,
       totalReviews: (metrics.totalReviews as number | null) ?? null,
       // The RPC has returned `countries` since 20270119000001 — the hook used to
@@ -53,8 +59,14 @@ function buildCards(profileCount: number | null, file: PlatformMetricsFile): Abo
       ? 'Registered members (live count unavailable)'
       : 'Registered members (live)';
 
-  // Escrow stat card removed: it displayed test data. Cards now cover
-  // members, satisfaction and countries only.
+  // Live escrow total (released + refunded). Zero is a valid value and is
+  // shown as ₹0 so the card never looks missing or broken.
+  const escrow = file.totalEscrowInr;
+  const escrowValue = formatInr(escrow);
+  const escrowLabel =
+    escrow === null || escrow === undefined
+      ? 'Processed through escrow (live count unavailable)'
+      : 'Processed through escrow (live)';
 
   // Satisfaction needs 5+ reviews before an average means anything; below that
   // the honest answer is "new", not a fake percentage or a broken dash.
@@ -69,12 +81,14 @@ function buildCards(profileCount: number | null, file: PlatformMetricsFile): Abo
 
   return [
     { value: users, label: usersLabel },
+    { value: escrowValue, label: escrowLabel },
     { value: satValue, label: satLabel },
     { value: countriesValue, label: 'Countries with members' },
   ];
 }
 
 const LOADING_CARDS: AboutStatCard[] = [
+  { value: '…', label: 'Loading…' },
   { value: '…', label: 'Loading…' },
   { value: '…', label: 'Loading…' },
   { value: '…', label: 'Loading…' },
@@ -131,17 +145,22 @@ export function useAboutPageMetrics() {
     };
     document.addEventListener('visibilitychange', onVisible);
 
-    // Every number on this page has a live source: a signup changes the member
-    // count, a new review changes satisfaction. Subscribe to those two so the
-    // panel updates within seconds instead of waiting for the 60s poll.
-    //
-    // Escrow is deliberately NOT subscribed: its RLS policy allows only the two
-    // contract parties, so a public/marketing visitor would never receive an
-    // event. The secured total still stays current via the poll and the
-    // per-cycle refresh (LiveCodeTerminal onCycle), which covers the release /
-    // refund transitions that actually move it.
+    // Every number on this page has a live source. The escrow, reviews and
+    // profiles tables are RLS-protected (or not published), so anon visitors
+    // cannot receive their row events. Instead, statement triggers update the
+    // public aggregate row `platform_live_metrics` on any escrow (release /
+    // refund), review or profile change, and Realtime publishes that one row.
+    // On every event we re-read the RPC, so the page shows fresh live numbers
+    // within seconds instead of waiting for the 60s poll.
     const channel = supabase
       .channel(uniqueChannelName('about-page-live-metrics'))
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'platform_live_metrics' },
+        () => {
+          void refresh();
+        }
+      )
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'profiles' },

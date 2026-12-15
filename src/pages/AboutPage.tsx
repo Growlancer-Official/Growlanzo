@@ -21,6 +21,8 @@ export function AboutPage() {
       reviews >= 5 && raw.satisfactionPercent != null
         ? `${Math.round(raw.satisfactionPercent)}% satisfaction`
         : 'no ratings yet';
+    const escrow =
+      raw.escrowInr != null ? `₹${Math.round(raw.escrowInr).toLocaleString('en-IN')}` : '—';
     const syncedAt = raw.syncedAt
       ? raw.syncedAt.toLocaleTimeString('en-IN', {
           hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
@@ -35,6 +37,10 @@ export function AboutPage() {
       [
         { text: 'await workspace.mountKanbanBoard();' },
         { text: '  // tasks sync in real time', className: 'text-slate-400' },
+      ],
+      [
+        { text: 'await workspace.escrow.verifyFunding();' },
+        { text: `  // ${escrow} processed through escrow · ${satisfaction}`, className: 'text-slate-400' },
       ],
       [{ text: 'await workspace.mountScratchpad({ focusLock: true });' }],
       [
@@ -123,11 +129,11 @@ export function AboutPage() {
               <TrendingUp className="w-4 h-4" /> Live Platform Metrics
             </h2>
             <p className="text-slate-500 text-xs max-w-md mx-auto">
-              Our registered member counter tracks live signups directly from Supabase. Reviews and partner totals update in real time.
+              Members, escrow total and partner totals update live from Supabase in real time.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {stats.map((stat, index) => (
               <div
                 key={index}
