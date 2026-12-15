@@ -11,7 +11,8 @@ import { paypalService } from '../../lib/paypal';
 
 interface SubscriptionPlan {
   id: string; name: string; description: string | null; price: number;
-  interval: string; features: Record<string, unknown> | null; active: boolean;
+  interval: string; role?: string | null; features: Record<string, unknown> | null;
+  is_active: boolean;
 }
 
 interface UserSubscription {
@@ -203,14 +204,18 @@ export function AdminSubscriptionsPage() {
   };
 
   // ─── STATS ────────────────────────────────────────────────────────
+  const activePlans = plans.filter(p => p.is_active !== false);
+  const hiddenPlansCount = plans.length - activePlans.length;
   const activeSubs = subscriptions.filter(s => s.status === 'active');
   const monthlyMRR = activeSubs.reduce((sum, s) => {
     const price = s.plan?.price || 0;
-    return sum + (s.plan?.name?.toLowerCase().includes('yearly') ? price / 12 : price);
+    const interval = plans.find(p => p.id === s.plan_id)?.interval;
+    return sum + (interval === 'year' ? price / 12 : price);
   }, 0);
 
   const filtered = subscriptions.filter(s =>
     (s.profile?.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (s.profile?.email || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
     (s.plan?.name || '').toLowerCase().includes(searchQuery.toLowerCase())
   ).filter(s => statusFilter === 'all' || s.status === statusFilter);
 
@@ -228,12 +233,12 @@ export function AdminSubscriptionsPage() {
 
       {/* Plans Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {plans.map(plan => (
-          <div key={plan.id} className="p-4 rounded-2xl" style={{ background: '#1E293B', border: `1px solid ${plan.active ? 'rgba(36,186,53,0.2)' : 'rgba(255,255,255,0.05)'}` }}>
+        {activePlans.map(plan => (
+          <div key={plan.id} className="p-4 rounded-2xl" style={{ background: '#1E293B', border: '1px solid rgba(36,186,53,0.2)' }}>
             <div className="flex items-center gap-2 mb-2">
               {plan.price > 0 ? <Crown className="w-4 h-4 text-amber-400" /> : <Zap className="w-4 h-4 text-slate-400" />}
               <h3 className="font-bold text-white text-sm">{plan.name}</h3>
-              {!plan.active && <span className="text-[7px] bg-red-500/10 text-red-400 px-1 py-0.5 rounded uppercase font-bold">Inactive</span>}
+              <span className="text-[7px] bg-white/5 text-slate-400 px-1 py-0.5 rounded uppercase font-bold">{plan.role === 'client' ? 'Client' : 'Freelancer'}</span>
             </div>
             <p className="text-xl font-bold text-white">{formatCurrency(plan.price)}<span className="text-xs text-slate-500 font-normal">/{plan.interval}</span></p>
             <p className="text-[9px] text-slate-500 mt-1">{plan.description}</p>
@@ -246,6 +251,11 @@ export function AdminSubscriptionsPage() {
           <p className="text-[9px] text-slate-500 mt-1">{activeSubs.length} active subscriptions</p>
         </div>
       </div>
+      {hiddenPlansCount > 0 && (
+        <p className="text-[10px] text-slate-500">
+          {hiddenPlansCount} inactive (old) plan{hiddenPlansCount > 1 ? 's' : ''} hidden from this overview.
+        </p>
+      )}
 
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between p-4 rounded-2xl"
