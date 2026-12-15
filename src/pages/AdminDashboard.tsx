@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, Award, Ban, Briefcase,
   CheckCircle2, IndianRupee, Eye, Handshake, Loader2,
@@ -397,7 +398,7 @@ function UserManagementTable() {
         </table>
       </div>
       <div className="p-3 border-t border-white/5 text-center">
-        <a href="/admin/users" className="text-[10px] font-bold text-emerald-400 hover:underline uppercase">View All Users →</a>
+        <Link to="/admin/users" className="text-[10px] font-bold text-emerald-400 hover:underline uppercase">View All Users →</Link>
       </div>
 
       {confirmDialog && (
@@ -924,30 +925,30 @@ export function AdminDashboard() {
 
       {/* Quick Actions Bar */}
       <div className="flex items-center gap-3 flex-wrap">
-        <a href="/admin/users" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
+        <Link to="/admin/users" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
           <Users className="w-3.5 h-3.5" /> Users
-        </a>
-        <a href="/admin/projects" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
+        </Link>
+        <Link to="/admin/projects" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
           <Briefcase className="w-3.5 h-3.5" /> Projects
-        </a>
-        <a href="/admin/contracts" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
+        </Link>
+        <Link to="/admin/contracts" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
           <Handshake className="w-3.5 h-3.5" /> Contracts
-        </a>
-        <a href="/admin/payments" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
+        </Link>
+        <Link to="/admin/payments" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
           <IndianRupee className="w-3.5 h-3.5" /> Payments
-        </a>
-        <a href="/admin/disputes" className="px-3 py-1.5 bg-red-500/10 rounded-lg text-[10px] font-bold uppercase text-red-400 hover:bg-red-500/20 transition-colors flex items-center gap-1.5">
+        </Link>
+        <Link to="/admin/disputes" className="px-3 py-1.5 bg-red-500/10 rounded-lg text-[10px] font-bold uppercase text-red-400 hover:bg-red-500/20 transition-colors flex items-center gap-1.5">
           <Scale className="w-3.5 h-3.5" /> Disputes
-        </a>
-        <a href="/admin/subscriptions" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
+        </Link>
+        <Link to="/admin/subscriptions" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
           <Star className="w-3.5 h-3.5" /> Subscriptions
-        </a>
-        <a href="/admin/identity-verification" className="px-3 py-1.5 bg-emerald-500/10 rounded-lg text-[10px] font-bold uppercase text-emerald-400 hover:bg-emerald-500/20 transition-colors flex items-center gap-1.5">
+        </Link>
+        <Link to="/admin/identity-verification" className="px-3 py-1.5 bg-emerald-500/10 rounded-lg text-[10px] font-bold uppercase text-emerald-400 hover:bg-emerald-500/20 transition-colors flex items-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5" /> Verification
-        </a>
-        <a href="/admin/reports" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
+        </Link>
+        <Link to="/admin/reports" className="px-3 py-1.5 bg-white/5 rounded-lg text-[10px] font-bold uppercase text-slate-300 hover:bg-white/10 transition-colors flex items-center gap-1.5">
           <TrendingUp className="w-3.5 h-3.5" /> Reports
-        </a>
+        </Link>
       </div>
 
       {/* Main Grid */}
