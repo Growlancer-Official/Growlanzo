@@ -24,6 +24,7 @@ interface AdminUser {                  id: string;
   email: string;
   name: string;
   role: UserRole;
+  is_super_admin: boolean | null;
   avatar: string | null;
   created_at: string;
   is_pro: boolean | null;
@@ -126,7 +127,7 @@ export function AdminUsersPage() {
       // Fetch sensitive data from profiles_private to merge
       const privateOpts: any = {
         table: 'profiles_private',
-        select: 'id, email, onboarding_completed, referral_code, suspended_at, suspend_reason',
+        select: 'id, email, onboarding_completed, referral_code, suspended_at, suspend_reason, is_super_admin',
       };
       if (statusFilter === 'active') privateOpts.filters = { onboarding_completed: 'true' };
       if (statusFilter === 'pending') privateOpts.filters = { onboarding_completed: 'false' };
@@ -138,6 +139,7 @@ export function AdminUsersPage() {
       const merged = publicData.map((pub: any) => ({
         ...pub,
         email: privateMap.get(pub.id)?.email || null,
+        is_super_admin: privateMap.get(pub.id)?.is_super_admin ?? null,
         onboarding_completed: privateMap.get(pub.id)?.onboarding_completed ?? null,
         referral_code: privateMap.get(pub.id)?.referral_code || null,
         suspended_at: privateMap.get(pub.id)?.suspended_at || null,
@@ -481,9 +483,13 @@ export function AdminUsersPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`text-[10px] font-bold uppercase ${user.role === 'freelancer' ? 'text-emerald-400' : user.role === 'client' ? 'text-blue-400' : 'text-purple-400'}`}>
-                        {user.role}
-                      </span>
+                      {user.is_super_admin ? (
+                        <span className="text-[10px] font-bold uppercase text-amber-400">Owner</span>
+                      ) : (
+                        <span className={`text-[10px] font-bold uppercase ${user.role === 'freelancer' ? 'text-emerald-400' : user.role === 'client' ? 'text-blue-400' : 'text-purple-400'}`}>
+                          {user.role}
+                        </span>
+                      )}
                       {user.is_pro && <span className="ml-1 text-[8px] bg-amber-500/20 text-amber-500 px-1 py-0.5 rounded-full uppercase font-bold">PRO</span>}
                     </td>
                     <td className="px-6 py-4">

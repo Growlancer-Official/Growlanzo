@@ -409,7 +409,7 @@ export function AdminDashboardLayout() {
               </div>
               <div className="text-left hidden md:block">
                 <p className="text-sm font-bold leading-tight">{adminName}</p>
-                <p className="text-[10px] text-emerald-500 font-bold tracking-wide uppercase">Administrator</p>
+                <p className="text-[10px] text-emerald-500 font-bold tracking-wide uppercase">{isSuperAdmin ? 'Owner' : 'Administrator'}</p>
               </div>
               <ChevronDown className="w-4 h-4 text-slate-500" />
             </button>
