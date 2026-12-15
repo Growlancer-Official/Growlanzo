@@ -24,12 +24,19 @@ import { sendTransactionalEmail } from '../_shared/emailService.ts'
 import type { EmailEventKey, EmailData } from '../_shared/emailTemplates.ts'
 
 const HANDLED: Record<string, { notifType: string }> = {
+  project_created: { notifType: 'contract' },
+  project_invitation: { notifType: 'invite' },
+  proposal_submitted: { notifType: 'proposal' },
   proposal_received: { notifType: 'proposal' },
   proposal_accepted: { notifType: 'proposal' },
   proposal_rejected: { notifType: 'proposal' },
+  escrow_funded: { notifType: 'escrow' },
+  project_started: { notifType: 'contract' },
+  review_request: { notifType: 'review' },
   review_received: { notifType: 'review' },
   dispute_opened: { notifType: 'dispute' },
   dispute_resolved: { notifType: 'dispute' },
+  milestone_update: { notifType: 'milestone' },
   milestone_released: { notifType: 'milestone' },
   project_completed: { notifType: 'contract' },
 }
@@ -99,7 +106,28 @@ Deno.serve(async (req) => {
   const data: EmailData = { name }
 
   // Enrich the payload with names and titles the template needs, from the DB.
-  if (row.event === 'proposal_received') {
+  if (row.event === 'project_created') {
+    Object.assign(data, {
+      project_id: payload.project_id,
+      project_title: payload.project_title,
+      budget: payload.budget,
+      status: payload.status ?? 'Open',
+    })
+  } else if (row.event === 'project_invitation') {
+    const { data: client } = await admin.from('profiles').select('name').eq('id', payload.client_id).maybeSingle()
+    Object.assign(data, {
+      project_id: payload.project_id,
+      project_title: payload.project_title,
+      client_name: client?.name ?? 'A client',
+      budget: payload.budget,
+    })
+  } else if (row.event === 'proposal_submitted') {
+    Object.assign(data, {
+      project_id: payload.project_id,
+      project_title: payload.project_title,
+      bid_amount: payload.bid_amount,
+    })
+  } else if (row.event === 'proposal_received') {
     const { data: freelancer } = await admin.from('profiles').select('name').eq('id', payload.freelancer_id).maybeSingle()
     Object.assign(data, {
       project_id: payload.project_id,
@@ -144,6 +172,29 @@ Deno.serve(async (req) => {
       milestone_title: payload.milestone_title,
       contract_id: payload.contract_id,
       amount: payload.amount,
+    })
+  } else if (row.event === 'milestone_update') {
+    Object.assign(data, {
+      project_id: payload.project_id,
+      project_title: payload.project_title,
+      milestone_id: payload.milestone_id,
+      milestone_title: payload.milestone_title,
+      contract_id: payload.contract_id,
+      status: payload.status,
+      amount: payload.amount,
+    })
+  } else if (row.event === 'escrow_funded' || row.event === 'project_started') {
+    Object.assign(data, {
+      project_id: payload.project_id,
+      project_title: payload.project_title,
+      contract_id: payload.contract_id,
+      amount: payload.amount,
+    })
+  } else if (row.event === 'review_request') {
+    Object.assign(data, {
+      project_id: payload.project_id,
+      project_title: payload.project_title,
+      contract_id: payload.contract_id,
     })
   }
 
@@ -194,21 +245,34 @@ Deno.serve(async (req) => {
   // change the email result.
   if (outcome.ok) {
     const title =
-      row.event === 'proposal_received' ? 'New proposal received'
+      row.event === 'project_created' ? 'Project published'
+      : row.event === 'project_invitation' ? 'You have a project invitation'
+      : row.event === 'proposal_submitted' ? 'Proposal sent'
+      : row.event === 'proposal_received' ? 'New proposal received'
       : row.event === 'proposal_accepted' ? 'Proposal accepted'
       : row.event === 'proposal_rejected' ? 'Proposal not selected'
+      : row.event === 'escrow_funded' ? 'Escrow funded — you can start'
+      : row.event === 'project_started' ? 'Project started'
+      : row.event === 'review_request' ? 'Leave a review'
       : row.event === 'review_received' ? 'New review received'
       : row.event === 'dispute_opened' ? 'A dispute was opened'
       : row.event === 'dispute_resolved' ? 'Your dispute was resolved'
+      : row.event === 'milestone_update' ? 'Milestone update'
       : row.event === 'milestone_released' ? 'Milestone payment released'
       : 'Project completed'
+    const actionUrl =
+      row.event === 'project_invitation' ? '/dashboard/invites'
+      : row.event.startsWith('proposal') ? '/dashboard/proposals'
+      : row.event === 'review_request' || row.event === 'review_received' ? '/dashboard/reviews'
+      : row.event === 'project_created' ? '/dashboard/client/projects'
+      : '/dashboard/contracts'
     const { error: notifError } = await admin.from('notifications').insert({
       user_id: row.recipient_id,
       type: meta.notifType,
       title,
       message: `${String(data.project_title ?? 'Your project')} — see the details in your dashboard.`,
       metadata: { event: row.event, outbox_id: row.id },
-      action_url: row.event.startsWith('proposal') ? '/dashboard/proposals' : '/dashboard',
+      action_url: actionUrl,
     })
     if (notifError) console.error('[email-outbox] in-app notification failed:', notifError.message)
   }

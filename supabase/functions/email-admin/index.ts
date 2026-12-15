@@ -146,9 +146,45 @@ Deno.serve(async (req) => {
     if (action === 'stats') {
       const days = Math.min(Math.max(Number(body.days ?? 30), 1), 365);
       const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
-      const { data, error } = await admin.rpc('get_email_log_stats', { p_since: since });
-      if (error) return json({ error: error.message }, 500, cors);
-      return json({ stats: data }, 200, cors);
+      // Count directly with the service role. The SQL helper
+      // get_email_log_stats() checks auth.uid(), which is always null for a
+      // service-role call, so it failed with "not authenticated" and broke the
+      // whole Emails page. Admin access is already verified above.
+      const countOf = (statuses?: string[]) => {
+        let q = admin
+          .from('email_logs')
+          .select('id', { count: 'exact', head: true })
+          .gte('created_at', since);
+        if (statuses) q = q.in('status', statuses);
+        return q;
+      };
+      const [all, queued, processing, sent, delivered, deferred, bounced, failed] = await Promise.all([
+        countOf(),
+        countOf(['queued']),
+        countOf(['processing']),
+        countOf(['sent']),
+        countOf(['delivered']),
+        countOf(['deferred']),
+        countOf(['bounced', 'blocked']),
+        countOf(['failed']),
+      ]);
+      const firstError = [all, queued, processing, sent, delivered, deferred, bounced, failed]
+        .map((r) => r.error)
+        .find(Boolean);
+      if (firstError) return json({ error: firstError.message }, 500, cors);
+      return json({
+        stats: {
+          total: all.count ?? 0,
+          queued: queued.count ?? 0,
+          processing: processing.count ?? 0,
+          sent: sent.count ?? 0,
+          delivered: delivered.count ?? 0,
+          deferred: deferred.count ?? 0,
+          bounced: bounced.count ?? 0,
+          failed: failed.count ?? 0,
+          since,
+        },
+      }, 200, cors);
     }
 
     // ── list ────────────────────────────────────────────────────────────────
