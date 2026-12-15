@@ -1887,3 +1887,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 ### (34) 2026-12-15 · Hero text panel blur reduced
 - Reduced backdrop blur from `backdrop-blur-lg` to `backdrop-blur-[3px]` and raised panel to `bg-white/70`/`sm:bg-white/75` so the text area is not over-blurred; text stays sharp and readable.
 - Verified: typecheck 0, eslint 0, build 0.
+
+### (35) 2026-12-15 · Hero text column made transparent
+- Removed the frosted panel around the hero text so the text sits directly over the video; kept a soft left-side white gradient for readability.
+- Verified: typecheck 0, eslint 0, build 0.
