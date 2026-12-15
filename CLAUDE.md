@@ -1909,3 +1909,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Moved founder-uploaded `lv_0_20261215123338 (online-video-cutter.com) (online-video-cutter.com).mp4` to `public/videos/how-it-works.mp4`.
 - Added a new `HowItWorksVideoSection` on the homepage directly below the hero and above Live Services: heading + centered crystal-clear (no blur/overlay) looping muted autoplay video in a rounded shadowed frame.
 - Verified: typecheck 0, eslint 0, build 0.
+
+### (40) 2026-12-15 · About page escrow test-data stat removed
+- Removed the "Escrow protected (INR)" stat card and the escrow amount line from the About page live terminal (it showed ₹5,000 test data). Stats grid is now 3 cards (members, satisfaction, countries).
+- Verified: typecheck 0, eslint 0, targeted tests 23/23, build 0.

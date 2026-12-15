@@ -3,13 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Globe, Heart, Quote, ShieldCheck, Sparkles, Star, Target, TrendingUp, Users, Zap } from 'lucide-react';
 import { LiveCodeTerminal, type TerminalLine } from '@/components/LiveCodeTerminal';
 import { useAboutPageMetrics } from '@/hooks/useAboutPageMetrics';
-import { formatCurrency } from '@/lib/currency';
 import { BrandLogo } from '../components/BrandLogo';
-
-function formatInrFull(inr: number): string {
-  if (!Number.isFinite(inr) || inr < 0) return formatCurrency(0);
-  return formatCurrency(Math.round(inr));
-}
 
 export function AboutPage() {
   const { stats, ready, raw, refresh } = useAboutPageMetrics();
@@ -19,7 +13,6 @@ export function AboutPage() {
   // realtime subscriptions, so each typing cycle prints fresh numbers.
   const terminalLines = useMemo<TerminalLine[]>(() => {
     const members = raw.members != null ? raw.members.toLocaleString('en-US') : '—';
-    const escrow = raw.escrowInr != null ? formatInrFull(raw.escrowInr) : formatCurrency(0);
     const countries = raw.countries != null ? raw.countries.toLocaleString('en-US') : '—';
     const reviews = raw.totalReviews ?? 0;
     // Satisfaction is only meaningful from 5 reviews up; before that say so
@@ -44,10 +37,6 @@ export function AboutPage() {
         { text: '  // tasks sync in real time', className: 'text-slate-400' },
       ],
       [{ text: 'await workspace.mountScratchpad({ focusLock: true });' }],
-      [
-        { text: 'await workspace.escrow.verifyFunding();', className: 'text-amber-500' },
-        { text: `  // ${escrow} protected in escrow`, className: 'text-slate-400' },
-      ],
       [
         {
           text: `// ${satisfaction} · ${countries} countries — ready to co-work seamlessly!`,
@@ -134,11 +123,11 @@ export function AboutPage() {
               <TrendingUp className="w-4 h-4" /> Live Platform Metrics
             </h2>
             <p className="text-slate-500 text-xs max-w-md mx-auto">
-              Our registered member counter tracks live signups directly from Supabase. Escrow amounts and partner totals update in real time.
+              Our registered member counter tracks live signups directly from Supabase. Reviews and partner totals update in real time.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {stats.map((stat, index) => (
               <div
                 key={index}

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase, uniqueChannelName } from '@/lib/supabase';
-import { formatCompactCurrency } from '@/lib/currency';
 
 const POLL_MS = 60_000;
 
@@ -21,11 +20,6 @@ export type PlatformMetricsFile = {
 };
 
 export type AboutStatCard = { value: string; label: string };
-
-function formatInrShort(inr: number): string {
-  if (!Number.isFinite(inr) || inr < 0) return '—';
-  return formatCompactCurrency(inr);
-}
 
 function formatPercent(p: number): string {
   if (!Number.isFinite(p) || p < 0 || p > 100) return '—';
@@ -59,12 +53,8 @@ function buildCards(profileCount: number | null, file: PlatformMetricsFile): Abo
       ? 'Registered members (live count unavailable)'
       : 'Registered members (live)';
 
-  // A brand-new platform honestly has ₹0 in escrow — show the real number, not
-  // a placeholder, so the counter is never "fake" for the first real users.
-  const pay = file.totalEscrowInr;
-  const paymentsValue =
-    pay === null || pay === undefined ? '—' : formatInrShort(Number(pay));
-  const paymentsLabel = 'Escrow protected (INR)';
+  // Escrow stat card removed: it displayed test data. Cards now cover
+  // members, satisfaction and countries only.
 
   // Satisfaction needs 5+ reviews before an average means anything; below that
   // the honest answer is "new", not a fake percentage or a broken dash.
@@ -79,7 +69,6 @@ function buildCards(profileCount: number | null, file: PlatformMetricsFile): Abo
 
   return [
     { value: users, label: usersLabel },
-    { value: paymentsValue, label: paymentsLabel },
     { value: satValue, label: satLabel },
     { value: countriesValue, label: 'Countries with members' },
   ];
