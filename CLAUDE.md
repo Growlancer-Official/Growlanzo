@@ -1872,5 +1872,5 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Verified: typecheck 0, lint 0 errors (1 pre-existing RouteHead warning), 1123 tests pass, build 0, budget check OK (6231 KB total, 380 KB largest).
 
 ### (31) 2026-12-15 · Homepage hero video + poster removed
-- Removed the looping hero video and its poster from `src/pages/HomePage.tsx`; the hero right visual is now an empty aspect-video box (blank space). Removed the video loading state/effect (videoReady, videoFailed, startTransition import).
+- Removed the looping hero video and its poster from `src/pages/HomePage.tsx`; the hero right visual is now plain white space (dark box and glow removed). Removed the video loading state/effect (videoReady, videoFailed, startTransition import).
 - Verified: typecheck 0, eslint on HomePage 0, build 0.

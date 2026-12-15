@@ -146,16 +146,8 @@ function HeroSection({
             )}
           </div>
 
-          {/* ── Right Visual ── */}
-          <div className="lg:col-span-6 flex flex-col items-center">
-            <div className="relative w-full max-w-[640px]">
-              <div className="absolute -inset-4 bg-gradient-to-br from-emerald-500/20 via-transparent to-teal-500/20 rounded-[32px] blur-2xl -z-10" />
-
-              <div className="relative rounded-xl overflow-hidden shadow-xl ring-1 ring-black/5 bg-slate-900">
-                <div className="w-full aspect-video" aria-hidden="true" />
-              </div>
-            </div>
-          </div>
+          {/* ── Right Visual (intentionally empty) ── */}
+          <div className="lg:col-span-6" aria-hidden="true" />
         </div>
       </div>
     </section>
