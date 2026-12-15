@@ -1879,3 +1879,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Moved the founder-uploaded video `lv_0_20261215105702.mp4` (2560x1440, 54s) to `public/videos/hero-bg.mp4`; it now plays as an infinite muted looping background across the whole hero section.
 - Added a soft white gradient overlay plus a frosted (`backdrop-blur-md`) translucent panel behind the left text column so all text stays crisp. Left column widened to 7/12.
 - Verified: typecheck 0, eslint 0, build 0.
+
+### (33) 2026-12-15 · Hero background video visibility + responsiveness tune
+- Lightened the white gradient overlay and lowered the frosted text panel opacity (`bg-white/45` + `backdrop-blur-lg`) so the moving video stays clearly visible while text remains crisp; added poster fallback and centered `object-cover` for all screen sizes.
+- Verified: typecheck 0, eslint 0, build 0.
