@@ -168,6 +168,44 @@ function HeroSection({
 }
 
 // ═══════════════════════════════════════════════════════════════
+// How it works — crystal-clear looping video walkthrough
+// ═══════════════════════════════════════════════════════════════
+function HowItWorksVideoSection() {
+  return (
+    <section className={`${SECTION_PADDING} bg-white`}>
+      <div className={CONTAINER}>
+        <div className="max-w-3xl mx-auto text-center mb-6 lg:mb-8">
+          <div className="text-xs font-sans font-semibold text-emerald-600 uppercase tracking-widest mb-2">
+            How it works
+          </div>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 font-display">
+            See Growlanzo in action
+          </h2>
+          <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+            A quick walkthrough of how clients and freelancers work together on Growlanzo.
+          </p>
+        </div>
+
+        <div className="mx-auto max-w-5xl rounded-2xl overflow-hidden bg-slate-950 ring-1 ring-slate-200 shadow-xl">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            controls={false}
+            aria-label="Growlanzo how it works walkthrough"
+            className="block w-full h-auto"
+          >
+            <source src="/videos/how-it-works.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════
 // Live Services — real supply, updated in real time
 // ═══════════════════════════════════════════════════════════════
 interface LiveService {
@@ -944,6 +982,7 @@ export function HomePage() {
   return (
     <div id="top">
       <HeroSection onOpenSignup={handleOpenSignup} members={raw.members} countries={raw.countries} />
+      <HowItWorksVideoSection />
       <LiveServicesSection />
       <HomeContestsSection />
       <HowItWorksSection />

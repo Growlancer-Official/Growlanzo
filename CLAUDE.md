@@ -1904,3 +1904,8 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Added `Content Strategy` and `Podcast Production` to `FALLBACK_CATEGORIES` and `CATEGORY_META`, plus migration `20271229000000_add_categories_to_147.sql` (idempotent insert + display_order fix).
 - Homepage preview now shows 12 cards (`maxInitial={12}`) on a `2/3/4/6`-column grid, so every row is full at all breakpoints (no blank cells).
 - Verified: typecheck 0, eslint 0, build 0.
+
+### (39) 2026-12-15 · Homepage how-it-works video section
+- Moved founder-uploaded `lv_0_20261215123338 (online-video-cutter.com) (online-video-cutter.com).mp4` to `public/videos/how-it-works.mp4`.
+- Added a new `HowItWorksVideoSection` on the homepage directly below the hero and above Live Services: heading + centered crystal-clear (no blur/overlay) looping muted autoplay video in a rounded shadowed frame.
+- Verified: typecheck 0, eslint 0, build 0.
