@@ -87,7 +87,7 @@ function HeroSection({
       <div className={`${CONTAINER} relative pt-12 sm:pt-16 lg:pt-20 pb-10 sm:pb-14 lg:pb-16`}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* ── Left Content ── */}
-          <div className="lg:col-span-7 lg:pr-4 rounded-2xl bg-white/45 sm:bg-white/50 backdrop-blur-lg ring-1 ring-white/60 shadow-lg p-5 sm:p-7">
+          <div className="lg:col-span-7 lg:pr-4 rounded-2xl bg-white/70 sm:bg-white/75 backdrop-blur-[3px] ring-1 ring-white/60 shadow-lg p-5 sm:p-7">
             <div className="inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-slate-200 px-3 py-1.5 shadow-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span className="text-xs font-sans font-medium text-slate-600">

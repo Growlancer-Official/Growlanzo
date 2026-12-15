@@ -1883,3 +1883,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 ### (33) 2026-12-15 · Hero background video visibility + responsiveness tune
 - Lightened the white gradient overlay and lowered the frosted text panel opacity (`bg-white/45` + `backdrop-blur-lg`) so the moving video stays clearly visible while text remains crisp; added poster fallback and centered `object-cover` for all screen sizes.
 - Verified: typecheck 0, eslint 0, build 0.
+
+### (34) 2026-12-15 · Hero text panel blur reduced
+- Reduced backdrop blur from `backdrop-blur-lg` to `backdrop-blur-[3px]` and raised panel to `bg-white/70`/`sm:bg-white/75` so the text area is not over-blurred; text stays sharp and readable.
+- Verified: typecheck 0, eslint 0, build 0.
