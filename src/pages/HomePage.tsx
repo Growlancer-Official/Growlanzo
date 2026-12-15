@@ -576,7 +576,7 @@ function CategoriesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
           </div>
         </div>
 
-        <CategoriesSectionComponent mode="browse" maxInitial={10} />
+        <CategoriesSectionComponent mode="browse" maxInitial={12} />
 
         <div className="mt-6 text-center">
           <Link

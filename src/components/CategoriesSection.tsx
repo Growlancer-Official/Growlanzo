@@ -177,6 +177,8 @@ export function CategoriesSection({
   }
 
   // ─── BROWSE MODE: Clean category cards grid (no subcategories) ───
+  // Column counts 2 / 3 / 4 / 6 all divide the homepage's 12-card preview
+  // evenly, so the grid never leaves empty cells on any screen size.
   return (
     <div>
       {loading ? (
@@ -189,7 +191,7 @@ export function CategoriesSection({
           <p className="text-slate-500">No categories found</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 content-start">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3 content-start">
           {displayCategories.map((cat) => {
             const meta = resolveCategoryMeta(cat.name);
             const Icon = meta.icon;

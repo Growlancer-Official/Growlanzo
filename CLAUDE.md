@@ -1899,3 +1899,8 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 ### (37) 2026-12-15 · Hero video soft blur + bolder text
 - Applied `scale-105 blur-[5px]` to the hero background video so faces are not recognizable while motion stays visible; bumped headline to `font-extrabold` and body/trusted text weights up.
 - Verified: typecheck 0, eslint 0, build 0.
+
+### (38) 2026-12-15 · Categories: 2 new rows (145 → 147) + grid always full
+- Added `Content Strategy` and `Podcast Production` to `FALLBACK_CATEGORIES` and `CATEGORY_META`, plus migration `20271229000000_add_categories_to_147.sql` (idempotent insert + display_order fix).
+- Homepage preview now shows 12 cards (`maxInitial={12}`) on a `2/3/4/6`-column grid, so every row is full at all breakpoints (no blank cells).
+- Verified: typecheck 0, eslint 0, build 0.
