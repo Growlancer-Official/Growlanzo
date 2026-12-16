@@ -64,6 +64,12 @@ export default {
         sans: ['Satoshi', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['Cabinet Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
+      boxShadow: {
+        glass: '0 14px 40px rgba(15, 23, 42, 0.08)',
+        'glass-lg': '0 28px 70px rgba(15, 23, 42, 0.12)',
+        glow: '0 10px 26px rgba(36, 186, 53, 0.32)',
+        'glow-lg': '0 16px 36px rgba(36, 186, 53, 0.4)',
+      },
       container: {
         center: true,
         padding: {

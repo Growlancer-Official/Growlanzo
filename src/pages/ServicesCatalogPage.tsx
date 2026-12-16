@@ -49,6 +49,13 @@ export function ServicesCatalogPage() {
   const toast = useToast();
   const { flatNames: categories } = useCategories();
 
+  // Homepage hero search links here as /services?q=… — seed the box once.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const q = new URLSearchParams(window.location.search).get('q');
+    if (q) setSearchQuery(q);
+  }, []);
+
   const fetchServices = useCallback(async () => {
     setLoading(true);
     try {
@@ -120,33 +127,41 @@ export function ServicesCatalogPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 text-white py-6">
+      <section className="relative pt-10 pb-4">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
-          <h1 className="font-display text-3xl sm:text-4xl font-bold mb-3">Browse Services</h1>
-          <p className="text-slate-300 text-lg mb-3">Discover pre-packaged services from top freelancers — order instantly.</p>
-          <div className="mb-3">
-            <TipNote tone="protection" title="Every order is protected" compact>
-              Pay through <strong>Growlanzo Escrow</strong> — your money is held safely and released to the freelancer only after you approve the completed work. Every card shows the starting price, delivery time and rating — open a service to compare all three Basic, Standard and Premium packages.
-            </TipNote>
-          </div>
-          <div className="flex gap-3 max-w-3xl">
-            <div className="flex-1 relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-              <input
-                type="text"
-                id="service-search"
-                name="service-search"
-                aria-label="Search services"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search services..."
-                autoComplete="off"
-                className="w-full pl-12 pr-4 py-3.5 rounded-xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"
-              />
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="gz-eyebrow mb-3">
+              <Package className="w-3.5 h-3.5" />
+              Services
             </div>
-            <button onClick={() => setShowFilters(!showFilters)} className="px-5 py-3.5 bg-white/20 hover:bg-white/30 rounded-xl flex items-center gap-3 font-medium transition-colors">
-              <Filter className="w-5 h-5" /> Filters
-            </button>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
+              Browse <span className="gz-grad-text">Services</span>
+            </h1>
+            <p className="text-slate-600 text-base sm:text-lg mb-4">Discover pre-packaged services from top freelancers — order instantly.</p>
+            <div className="text-left mb-4">
+              <TipNote tone="protection" title="Every order is protected" compact>
+                Pay through <strong>Growlanzo Escrow</strong> — your money is held safely and released to the freelancer only after you approve the completed work. Every card shows the starting price, delivery time and rating — open a service to compare all three Basic, Standard and Premium packages.
+              </TipNote>
+            </div>
+            <div className="flex gap-3 max-w-3xl mx-auto">
+              <div className="flex-1 relative">
+                <Search className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <input
+                  type="text"
+                  id="service-search"
+                  name="service-search"
+                  aria-label="Search services"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search services..."
+                  autoComplete="off"
+                  className="gz-glass w-full pl-12 pr-4 py-3.5 rounded-2xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                />
+              </div>
+              <button onClick={() => setShowFilters(!showFilters)} className="gz-btn-ghost px-5 py-3.5 flex items-center gap-2 font-semibold transition-colors">
+                <Filter className="w-5 h-5" /> Filters
+              </button>
+            </div>
           </div>
         </div>
       </section>

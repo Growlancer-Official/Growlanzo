@@ -144,7 +144,7 @@ const BOOT_SPLASH_HTML = `<!-- __boot_splash_marker__ -->
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background: #FFF8EE;
+    background: #f4f1fb;
     display: flex;
     align-items: center;
     justify-content: center;

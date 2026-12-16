@@ -128,7 +128,7 @@ export default function Head() {
       {/* ── Inline critical CSS ── */}
       <style>{`
         html { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-        body { margin: 0; background: #FFF8EE; color: #0F172A; overflow-x: hidden; }
+        body { margin: 0; background: #F4F1FB; color: #0F172A; overflow-x: hidden; }
         #root { min-height: 100vh; }
         /* ⚠️ Zero-specificity, on purpose. This block is appended to <head>
            AFTER the compiled stylesheet, so a plain '.flex-col { … }' here

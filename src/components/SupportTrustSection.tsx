@@ -25,7 +25,7 @@ function Stars({ value }: { value: number }) {
 function ReviewCard({ review }: { review: SupportReview }) {
   const name = review.author?.name || 'Growlanzo member';
   return (
-    <figure className="flex h-full flex-col rounded-xl bg-white p-5 ring-1 ring-slate-200/70 shadow-sm">
+    <figure className="gz-glass flex h-full flex-col rounded-2xl p-5">
       <div className="flex items-center justify-between gap-3">
         <Stars value={review.stars} />
         {review.resolved && (
@@ -100,7 +100,7 @@ export function SupportTrustSection() {
     <section className="py-6 sm:py-8 lg:py-10" aria-labelledby="support-trust-heading">
       <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
         <div className="mb-5 max-w-2xl">
-          <div className="mb-2 text-xs font-sans font-semibold uppercase tracking-widest text-emerald-600">
+          <div className="gz-eyebrow mb-3">
             Support you can check
           </div>
           <h2

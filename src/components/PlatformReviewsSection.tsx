@@ -37,7 +37,7 @@ function Stars({ value }: { value: number }) {
 function ReviewCard({ review }: { review: PlatformReview }) {
   const initial = (review.author?.name || 'G').charAt(0).toUpperCase();
   return (
-    <figure className="flex h-full flex-col rounded-xl bg-white p-5 ring-1 ring-slate-200/70 shadow-sm">
+    <figure className="gz-glass flex h-full flex-col rounded-2xl p-5">
       <Quote className="h-5 w-5 text-emerald-500/40" aria-hidden="true" />
       <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
         {review.comment}
@@ -219,7 +219,7 @@ export function PlatformReviewsSection() {
     const canWrite = myRole === role;
 
     return (
-      <div className="rounded-2xl bg-slate-50/70 p-4 ring-1 ring-slate-200/60 sm:p-5">
+      <div className="gz-glass rounded-[24px] p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h3 className="font-display text-xl font-bold tracking-tight text-slate-900">
@@ -275,10 +275,10 @@ export function PlatformReviewsSection() {
     <section className="py-6 sm:py-8 lg:py-10">
       <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
         <div className="mb-5 max-w-2xl">
-          <div className="mb-2 text-xs font-sans font-semibold uppercase tracking-widest text-emerald-600">
+          <div className="gz-eyebrow mb-3">
             Reputation, both ways
           </div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
             What our clients and freelancers say
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">

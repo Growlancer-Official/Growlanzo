@@ -6,7 +6,7 @@ import {
   AlertCircle, ArrowRight, BriefcaseBusiness, CheckCircle2,
   ClipboardCheck, ClipboardList, Clock3, Eye, FolderKanban, Handshake,
   IndianRupee, Layers, Loader2, LockKeyhole, MessagesSquare, Package,
-  Receipt, ShieldCheck, Sparkles, Timer, Users, Wallet, Wand2, Zap,
+  Receipt, Search, ShieldCheck, Sparkles, Timer, Users, Wallet, Wand2, Zap,
 } from 'lucide-react';
 import { useCategories } from '../hooks/useCategories';
 import { useCountries } from '../hooks/useCountries';
@@ -22,13 +22,53 @@ import { serviceFromPrice } from '../lib/servicePricing';
 import { validateEmail } from '../utils/validation';
 
 // ═══════════════════════════════════════════════════════════════
-// Constants
+// Design tokens — glass gradient system
 // ═══════════════════════════════════════════════════════════════
-const SECTION_PADDING = 'py-6 sm:py-8 lg:py-10';
+const SECTION_PADDING = 'py-10 sm:py-12 lg:py-16';
 const CONTAINER = 'mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12';
-const CARD_CLASS = 'rounded-xl bg-white ring-1 ring-slate-200/70 shadow-sm';
+const GLASS_CARD = 'gz-glass rounded-2xl';
+const GLASS_CARD_LG = 'gz-glass rounded-[28px]';
 
 type SignupHandler = (role?: 'freelancer' | 'client') => void;
+
+// Shared section heading: glass eyebrow pill, display title, optional action.
+function SectionHeading({
+  eyebrow,
+  title,
+  subtitle,
+  center = false,
+  action,
+}: {
+  eyebrow: string;
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  center?: boolean;
+  action?: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`mb-6 lg:mb-8 flex flex-col gap-4 ${
+        center ? 'items-center text-center' : 'sm:flex-row sm:items-end sm:justify-between'
+      }`}
+    >
+      <div className={center ? 'max-w-2xl mx-auto' : 'max-w-2xl'}>
+        <div className="gz-eyebrow mb-3">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          {eyebrow}
+        </div>
+        <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900">
+          {title}
+        </h2>
+        {subtitle && (
+          <p className={`mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed ${center ? 'mx-auto max-w-xl' : 'max-w-xl'}`}>
+            {subtitle}
+          </p>
+        )}
+      </div>
+      {action}
+    </div>
+  );
+}
 
 // ═══════════════════════════════════════════════════════════════
 // Hero — what we are, how it works, why it is different
@@ -46,6 +86,7 @@ function HeroSection({
 }) {
   const { isAuthenticated, role } = useAuth();
   const navigate = useNavigate();
+  const [query, setQuery] = useState('');
 
   const handleStartHiring = () => {
     if (isAuthenticated && role === 'client') {
@@ -67,100 +108,112 @@ function HeroSection({
     }
   };
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    navigate(q ? `/services?q=${encodeURIComponent(q)}` : '/services');
+  };
+
+  // The four facts that define the product — no inflated claims.
+  const facts = [
+    { icon: Wallet, title: '₹0 for clients', desc: 'No platform fee at checkout' },
+    { icon: Receipt, title: '5% flat', desc: 'Only when freelancers get paid' },
+    { icon: ShieldCheck, title: 'Escrow first', desc: 'Funded before work starts' },
+    { icon: Eye, title: 'Merit-only', desc: 'Ranking can never be bought' },
+  ];
+
   return (
-    <section className="relative overflow-hidden">
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/hero-poster.png"
-        aria-hidden="true"
-        tabIndex={-1}
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none scale-105 blur-[5px]"
-      >
-        <source src="/videos/hero-bg.mp4" type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/35 to-transparent pointer-events-none" />
+    <section className="relative overflow-hidden pt-8 sm:pt-12 lg:pt-16 pb-4 sm:pb-6">
+      {/* Soft colour glows behind the headline */}
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-[8%] h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute top-10 left-[4%] h-64 w-64 rounded-full bg-orange-300/20 blur-3xl" />
 
-      <div className={`${CONTAINER} relative pt-12 sm:pt-16 lg:pt-20 pb-10 sm:pb-14 lg:pb-16`}>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-          {/* ── Left Content ── */}
-          <div className="lg:col-span-7 lg:pr-4">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-slate-200 px-3 py-1.5 shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <span className="text-xs font-sans font-medium text-slate-600">
-                India-first freelancing · escrow-protected
-              </span>
-            </div>
-
-            <h1 className="mt-5 w-fit rounded-xl bg-white/35 backdrop-blur-[3px] px-3 py-2 -mx-3 -my-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 font-display leading-[1.1]">
-              Hire the right freelancer.
-              <br />
-              <span className="text-emerald-600">Not the loudest proposal.</span>
-            </h1>
-
-            <p className="mt-4 w-fit rounded-xl bg-white/35 backdrop-blur-[3px] px-3 py-2 -mx-3 -my-2 text-sm sm:text-base font-medium text-slate-800 leading-relaxed max-w-lg">
-              Post a brief and get a shortlist ranked on fit — skills, availability and
-              proof of work. Every contract runs on protected escrow, and we earn one
-              flat 5% only when the freelancer gets paid.
-            </p>
-
-            <div className="mt-7 flex flex-col sm:flex-row gap-3">
-              <button
-                onClick={handleStartHiring}
-                className="inline-flex items-center justify-center h-12 px-6 rounded-xl bg-emerald-600 text-white font-sans font-semibold shadow-sm hover:bg-emerald-700 hover:shadow-md transition-all text-sm"
-              >
-                {isAuthenticated ? (role === 'client' ? 'Post a Project' : 'Browse Projects') : 'Start Hiring'}
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </button>
-              <button
-                onClick={handleStartFreelancing}
-                className="inline-flex items-center justify-center h-12 px-6 rounded-xl bg-white text-slate-700 font-sans font-semibold ring-1 ring-slate-300 hover:bg-slate-50 hover:ring-slate-400 transition-all text-sm"
-              >
-                {isAuthenticated ? (role === 'freelancer' ? 'Browse Projects' : 'Post a Project') : 'Start Freelancing'}
-                <ArrowRight className="ml-2 w-4 h-4 text-emerald-500" />
-              </button>
-            </div>
-
-            {/* The four facts that define the product — no inflated claims. */}
-            <div className="mt-6 grid grid-cols-2 gap-2">
-              {[
-                { icon: Wallet, title: '₹0 for clients', desc: 'No platform fee at checkout' },
-                { icon: Receipt, title: '5% flat', desc: 'Only when freelancers get paid' },
-                { icon: ShieldCheck, title: 'Escrow first', desc: 'Funded before work starts' },
-                { icon: Eye, title: 'Merit-only', desc: 'Ranking can never be bought' },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div
-                  key={title}
-                  className="rounded-xl bg-white ring-1 ring-slate-200/70 px-3 py-2.5 shadow-sm"
-                >
-                  <div className="flex items-center gap-2">
-                    <Icon className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span className="text-sm font-sans font-semibold text-slate-900">{title}</span>
-                  </div>
-                  <div className="mt-0.5 text-xs text-slate-500 leading-snug">{desc}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* Trusted by — DB-backed count from get_public_platform_metrics()
-                (same source as the About page). Renders nothing until the real
-                number arrives, so no visitor ever sees an inflated claim. */}
-            {members !== null && (
-              <div className="mt-6 w-fit rounded-lg bg-white/35 backdrop-blur-[3px] px-2.5 py-1 -mx-2.5 -my-1 text-xs sm:text-sm font-medium text-slate-600">
-                Trusted by <span className="font-sans font-semibold text-slate-600">{members.toLocaleString('en-US')}</span>{' '}
-                member{members === 1 ? '' : 's'}
-                {countries !== null && countries > 0
-                  ? <> across {countries.toLocaleString('en-US')} {countries === 1 ? 'country' : 'countries'}</>
-                  : null}
-              </div>
-            )}
+      <div className={`${CONTAINER} relative`}>
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="gz-eyebrow">
+            <Sparkles className="h-3.5 w-3.5" />
+            India-first freelancing · escrow-protected
           </div>
 
-          {/* ── Right Visual (intentionally empty) ── */}
-          <div className="lg:col-span-6" aria-hidden="true" />
+          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-[64px] font-extrabold tracking-[-0.03em] leading-[1.05] text-slate-900">
+            Hire <span className="gz-grad-text">real talent.</span>
+            <br />
+            Not the loudest proposal.
+          </h1>
+
+          <p className="mt-5 mx-auto max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed">
+            Post a brief and get a shortlist ranked on fit — skills, availability and
+            proof of work. Every contract runs on protected escrow, and we earn one
+            flat 5% only when the freelancer gets paid.
+          </p>
+
+          {/* Glass search bar — searches the real services catalogue */}
+          <form
+            onSubmit={handleSearch}
+            role="search"
+            className="gz-glass mx-auto mt-8 flex max-w-2xl items-center gap-2 rounded-[22px] p-2 pl-4 sm:pl-5"
+          >
+            <Search className="h-5 w-5 shrink-0 text-slate-400" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search 'logo design', 'React developer'..."
+              aria-label="Search services"
+              className="min-w-0 flex-1 border-0 bg-transparent py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            />
+            <button type="submit" className="gz-btn-primary h-11 sm:h-12 px-5 sm:px-7 text-sm shrink-0">
+              Search
+            </button>
+          </form>
+
+          <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              onClick={handleStartHiring}
+              className="gz-btn-primary h-12 px-6 text-sm w-full sm:w-auto"
+            >
+              {isAuthenticated ? (role === 'client' ? 'Post a Project' : 'Browse Projects') : 'Start Hiring'}
+              <ArrowRight className="ml-1.5 w-4 h-4" />
+            </button>
+            <button
+              onClick={handleStartFreelancing}
+              className="gz-btn-ghost h-12 px-6 text-sm w-full sm:w-auto"
+            >
+              {isAuthenticated ? (role === 'freelancer' ? 'Browse Projects' : 'Post a Project') : 'Start Freelancing'}
+              <ArrowRight className="ml-1.5 w-4 h-4 text-emerald-600" />
+            </button>
+          </div>
+
+          {/* Trusted by — DB-backed count from get_public_platform_metrics()
+              (same source as the About page). Renders nothing until the real
+              number arrives, so no visitor ever sees an inflated claim. */}
+          {members !== null && (
+            <div className="mt-5 text-xs sm:text-sm font-medium text-slate-600">
+              Trusted by <span className="font-semibold text-slate-800">{members.toLocaleString('en-US')}</span>{' '}
+              member{members === 1 ? '' : 's'}
+              {countries !== null && countries > 0
+                ? <> across {countries.toLocaleString('en-US')} {countries === 1 ? 'country' : 'countries'}</>
+                : null}
+            </div>
+          )}
+        </div>
+
+        {/* Floating glass fact cards */}
+        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {facts.map(({ icon: Icon, title, desc }, i) => (
+            <div
+              key={title}
+              className={`gz-glass rounded-2xl p-4 sm:p-5 text-left gz-float ${i % 2 ? 'gz-float-delay' : ''}`}
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100/80 text-emerald-700">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span className="text-sm font-bold text-slate-900">{title}</span>
+              </div>
+              <div className="mt-1.5 text-xs text-slate-500 leading-snug">{desc}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -172,33 +225,30 @@ function HeroSection({
 // ═══════════════════════════════════════════════════════════════
 function HowItWorksVideoSection() {
   return (
-    <section className={`${SECTION_PADDING} bg-white`}>
+    <section className={SECTION_PADDING}>
       <div className={CONTAINER}>
-        <div className="max-w-3xl mx-auto text-center mb-6 lg:mb-8">
-          <div className="text-xs font-sans font-semibold text-emerald-600 uppercase tracking-widest mb-2">
-            How it works
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 font-display">
-            See Growlanzo in action
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-            A quick walkthrough of how clients and freelancers work together on Growlanzo.
-          </p>
-        </div>
+        <SectionHeading
+          center
+          eyebrow="How it works"
+          title="See Growlanzo in action"
+          subtitle="A quick walkthrough of how clients and freelancers work together on Growlanzo."
+        />
 
-        <div className="mx-auto max-w-5xl rounded-2xl overflow-hidden bg-slate-950 ring-1 ring-slate-200 shadow-xl">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            controls={false}
-            aria-label="Growlanzo how it works walkthrough"
-            className="block w-full h-auto"
-          >
-            <source src="/videos/how-it-works.mp4" type="video/mp4" />
-          </video>
+        <div className="mx-auto max-w-5xl gz-glass rounded-[28px] p-2 sm:p-3">
+          <div className="overflow-hidden rounded-[22px] bg-slate-950">
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              controls={false}
+              aria-label="Growlanzo how it works walkthrough"
+              className="block w-full h-auto"
+            >
+              <source src="/videos/how-it-works.mp4" type="video/mp4" />
+            </video>
+          </div>
         </div>
       </div>
     </section>
@@ -288,58 +338,48 @@ function LiveServicesSection() {
   return (
     <section className={SECTION_PADDING}>
       <div className={CONTAINER}>
-        <div className="flex flex-col items-center text-center lg:text-left lg:flex-row lg:items-end lg:justify-between gap-3 mb-6 lg:mb-8">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-sans font-semibold text-emerald-600 uppercase tracking-widest mb-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-              </span>
-              Live marketplace
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 font-display">
-              What freelancers are offering right now
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Published packages, real prices, updated the moment a freelancer goes live.
-            </p>
-          </div>
-          <Link
-            to={ROUTES.SERVICES}
-            className="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-emerald-600 text-white font-sans font-semibold hover:bg-emerald-700 transition-all text-sm shadow-sm"
-          >
-            Browse All Services
-            <ArrowRight className="ml-2 w-4 h-4" />
-          </Link>
-        </div>
+        <SectionHeading
+          eyebrow="Live marketplace"
+          title="What freelancers are offering right now"
+          subtitle="Published packages, real prices, updated the moment a freelancer goes live."
+          action={
+            <Link
+              to={ROUTES.SERVICES}
+              className="gz-btn-primary h-11 px-5 text-sm w-fit shrink-0"
+            >
+              Browse All Services
+              <ArrowRight className="ml-1.5 w-4 h-4" />
+            </Link>
+          }
+        />
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className={`${CARD_CLASS} animate-pulse`}>
-                <div className="aspect-video bg-slate-100" />
+              <div key={i} className={`${GLASS_CARD} overflow-hidden animate-pulse`}>
+                <div className="aspect-video bg-white/50" />
                 <div className="p-4 space-y-4">
-                  <div className="h-3.5 bg-slate-100 rounded w-3/4" />
-                  <div className="h-3 bg-slate-100 rounded w-1/2" />
+                  <div className="h-3.5 bg-white/70 rounded-full w-3/4" />
+                  <div className="h-3 bg-white/70 rounded-full w-1/2" />
                 </div>
               </div>
             ))}
           </div>
         ) : services.length === 0 ? (
-          <div className={`${CARD_CLASS} p-10 text-center`}>
+          <div className={`${GLASS_CARD} p-10 text-center`}>
             <Package className="w-10 h-10 text-slate-300 mx-auto mb-3" />
             <p className="text-slate-500 text-sm">No services published yet — be the first to list one.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {services.map((service) => (
               <Link
                 key={service.id}
                 to={`/services/${service.id}`}
-                className={`${CARD_CLASS} group overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200`}
+                className={`${GLASS_CARD} group overflow-hidden hover:-translate-y-1 hover:shadow-glass-lg transition-all duration-200`}
               >
                 {service.image_url ? (
-                  <div className="aspect-video bg-slate-50 overflow-hidden">
+                  <div className="aspect-video bg-white/50 overflow-hidden">
                     <img
                       src={service.image_url}
                       alt={service.title}
@@ -349,8 +389,8 @@ function LiveServicesSection() {
                     />
                   </div>
                 ) : (
-                  <div className="aspect-video bg-gradient-to-br from-emerald-50 to-slate-50 flex items-center justify-center">
-                    <Package className="w-8 h-8 text-emerald-200" />
+                  <div className="aspect-video bg-gradient-to-br from-emerald-100/80 via-white/50 to-indigo-100/70 flex items-center justify-center">
+                    <Package className="w-8 h-8 text-emerald-300" />
                   </div>
                 )}
                 <div className="p-4">
@@ -366,12 +406,12 @@ function LiveServicesSection() {
                       </span>
                     </span>
                   </div>
-                  <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-100">
+                  <div className="flex items-center justify-between mt-3 pt-3 border-t border-white/80">
                     <span className="flex items-center gap-1.5 min-w-0">
                       {service.freelancer?.avatar ? (
                         <img src={service.freelancer.avatar} alt="" className="w-5 h-5 rounded-full object-cover" />
                       ) : (
-                        <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 text-xs font-bold flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center">
                           {(service.freelancer?.name || 'F')[0]}
                         </span>
                       )}
@@ -405,48 +445,47 @@ function HowItWorksSection() {
       number: '01',
       title: 'Post a brief — or a profile',
       desc: 'Clients add scope, budget and timeline. Freelancers publish skills, packages and availability.',
-      color: 'bg-slate-900',
+      color: 'bg-gradient-to-br from-slate-900 to-slate-700',
     },
     {
       icon: Wand2,
       number: '02',
       title: 'Match on fit, not bids',
       desc: 'A shortlist ranked on skills, availability and past work — with the signals shown. Ranking can never be bought.',
-      color: 'bg-emerald-600',
+      color: 'bg-gradient-to-br from-emerald-500 to-emerald-700',
     },
     {
       icon: Handshake,
       number: '03',
       title: 'Fund escrow, deliver, release',
       desc: 'Agree milestones, fund escrow before work starts, collaborate in one workspace and release on approval.',
-      color: 'bg-orange-500',
+      color: 'bg-gradient-to-br from-orange-400 to-orange-600',
     },
   ];
 
   return (
-    <section className={`${SECTION_PADDING} bg-white`}>
+    <section className={SECTION_PADDING}>
       <div className={CONTAINER}>
-        <div className="max-w-2xl mb-6 lg:mb-8">
-          <div className="text-xs font-sans font-semibold text-emerald-600 uppercase tracking-widest mb-2">How it works</div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 font-display">
-            One brief to one paid contract
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-            No proposal flood, no chasing invoices, no scattered tools.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="How it works"
+          title="One brief to one paid contract"
+          subtitle="No proposal flood, no chasing invoices, no scattered tools."
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {steps.map((step) => (
-            <div key={step.number} className="relative rounded-xl bg-white ring-1 ring-slate-200/70 shadow-sm p-5 hover:shadow-lg hover:ring-emerald-200/50 transition-all duration-300">
-              <div className="flex items-center justify-between mb-3">
-                <div className={`h-11 w-11 rounded-xl flex items-center justify-center ${step.color}`}>
+            <div
+              key={step.number}
+              className={`${GLASS_CARD_LG} relative p-5 sm:p-6 hover:-translate-y-1 hover:shadow-glass-lg transition-all duration-300`}
+            >
+              <div className="flex items-center justify-between mb-4">
+                <div className={`h-11 w-11 rounded-2xl flex items-center justify-center shadow-md ${step.color}`}>
                   <step.icon className="text-white w-5 h-5" />
                 </div>
-                <span className="text-2xl font-bold text-slate-200 font-display">{step.number}</span>
+                <span className="text-3xl font-extrabold text-white/80 [text-shadow:0_1px_0_rgba(15,23,42,0.08)] font-display">{step.number}</span>
               </div>
-              <h3 className="text-base font-sans font-semibold tracking-tight text-slate-900">{step.title}</h3>
-              <p className="mt-1.5 text-sm text-slate-500 leading-relaxed">{step.desc}</p>
+              <h3 className="text-base font-sans font-bold tracking-tight text-slate-900">{step.title}</h3>
+              <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{step.desc}</p>
             </div>
           ))}
         </div>
@@ -456,8 +495,7 @@ function HowItWorksSection() {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// Both sides — replaces the old separate Freelancer/Client/Why/
-// Features/Trust sections, which repeated the same four promises.
+// Both sides — one contract that protects clients and freelancers
 // ═══════════════════════════════════════════════════════════════
 function BothSidesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
   const clientPoints = [
@@ -477,37 +515,34 @@ function BothSidesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
   return (
     <section className={SECTION_PADDING}>
       <div className={CONTAINER}>
-        <div className="max-w-2xl mb-6 lg:mb-8">
-          <div className="text-xs font-sans font-semibold text-emerald-600 uppercase tracking-widest mb-2">Built for both sides</div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 font-display">
-            The same contract protects both of you
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-            One escrow, one scope, one set of milestones — so neither side has to trust
-            the other&apos;s screenshots or inbox.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Built for both sides"
+          title="The same contract protects both of you"
+          subtitle="One escrow, one scope, one set of milestones — so neither side has to trust the other's screenshots or inbox."
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Clients */}
-          <div className="rounded-xl bg-white ring-1 ring-slate-200/70 shadow-sm p-5 sm:p-6">
+          <div className={`${GLASS_CARD_LG} p-6 sm:p-8`}>
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-orange-50 ring-1 ring-orange-100 flex items-center justify-center">
+              <div className="h-11 w-11 rounded-2xl bg-orange-100/80 ring-1 ring-orange-200/70 flex items-center justify-center">
                 <Users className="text-orange-600 w-5 h-5" />
               </div>
               <div>
-                <div className="text-xs font-sans font-semibold text-slate-400 uppercase tracking-widest">For clients</div>
+                <div className="text-[11px] font-sans font-bold text-slate-500 uppercase tracking-widest">For clients</div>
                 <div className="text-lg font-bold tracking-tight text-slate-900">Hire without the guesswork</div>
               </div>
             </div>
 
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-6 space-y-4">
               {clientPoints.map(({ icon: Icon, title, desc }) => (
                 <li key={title} className="flex gap-3">
-                  <Icon className="text-emerald-600 w-4 h-4 mt-0.5 shrink-0" />
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100/80 text-emerald-700">
+                    <Icon className="w-4 h-4" />
+                  </span>
                   <div>
-                    <div className="text-sm font-sans font-semibold text-slate-800">{title}</div>
-                    <div className="text-xs sm:text-sm text-slate-500 leading-relaxed">{desc}</div>
+                    <div className="text-sm font-sans font-semibold text-slate-900">{title}</div>
+                    <div className="text-xs sm:text-sm text-slate-600 leading-relaxed">{desc}</div>
                   </div>
                 </li>
               ))}
@@ -515,34 +550,37 @@ function BothSidesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
 
             <button
               onClick={() => onOpenSignup('client')}
-              className="mt-6 inline-flex items-center justify-center h-11 px-5 rounded-xl bg-emerald-600 text-white font-sans font-semibold shadow-sm hover:bg-emerald-700 hover:shadow-md transition-all text-sm"
+              className="gz-btn-primary mt-7 h-11 px-5 text-sm"
             >
               Post a project
-              <ArrowRight className="ml-2 w-4 h-4" />
+              <ArrowRight className="ml-1.5 w-4 h-4" />
             </button>
           </div>
 
-          {/* Freelancers */}
-          <div className="rounded-xl bg-slate-900 text-white shadow-sm p-5 sm:p-6 relative overflow-hidden">
-            <div className="absolute -top-16 -right-20 h-56 w-56 rounded-full bg-emerald-600/20 pointer-events-none" />
+          {/* Freelancers — deep-green glass card for contrast */}
+          <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white p-6 sm:p-8 shadow-[0_28px_70px_rgba(15,23,42,0.24)] ring-1 ring-white/10">
+            <div className="absolute -top-16 -right-20 h-56 w-56 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-orange-400/10 blur-3xl pointer-events-none" />
             <div className="relative">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-white/10 ring-1 ring-white/10 flex items-center justify-center">
-                  <Sparkles className="text-emerald-400 w-5 h-5" />
+                <div className="h-11 w-11 rounded-2xl bg-white/10 ring-1 ring-white/15 flex items-center justify-center">
+                  <Sparkles className="text-emerald-300 w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-sans font-semibold text-white/50 uppercase tracking-widest">For freelancers</div>
+                  <div className="text-[11px] font-sans font-bold text-emerald-200/80 uppercase tracking-widest">For freelancers</div>
                   <div className="text-lg font-bold tracking-tight">Get paid for the work</div>
                 </div>
               </div>
 
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-6 space-y-4">
                 {freelancerPoints.map(({ icon: Icon, title, desc }) => (
                   <li key={title} className="flex gap-3">
-                    <Icon className="text-emerald-400 w-4 h-4 mt-0.5 shrink-0" />
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 text-emerald-300">
+                      <Icon className="w-4 h-4" />
+                    </span>
                     <div>
                       <div className="text-sm font-sans font-semibold text-white">{title}</div>
-                      <div className="text-xs sm:text-sm text-white/60 leading-relaxed">{desc}</div>
+                      <div className="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">{desc}</div>
                     </div>
                   </li>
                 ))}
@@ -550,10 +588,10 @@ function BothSidesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
 
               <button
                 onClick={() => onOpenSignup('freelancer')}
-                className="mt-6 inline-flex items-center justify-center h-11 px-5 rounded-xl bg-emerald-500 text-slate-900 font-sans font-semibold hover:bg-emerald-400 transition-all text-sm"
+                className="mt-7 inline-flex items-center justify-center h-11 px-5 rounded-full bg-white text-emerald-900 font-sans font-bold hover:bg-emerald-50 transition-all text-sm shadow-lg"
               >
                 Create a freelancer profile
-                <ArrowRight className="ml-2 w-4 h-4" />
+                <ArrowRight className="ml-1.5 w-4 h-4" />
               </button>
             </div>
           </div>
@@ -570,10 +608,10 @@ function CategoriesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
   const { categories, loading, error, refresh } = useCategories();
 
   return (
-    <section className={`${SECTION_PADDING} bg-white`}>
+    <section className={SECTION_PADDING}>
       <div className={CONTAINER}>
         {error && !loading && (
-          <div className="mb-3 flex items-center gap-3 px-4 py-2.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-700 text-xs">
+          <div className="mb-4 flex items-center gap-3 px-4 py-2.5 bg-amber-50 border border-amber-200 rounded-2xl text-amber-700 text-xs">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             <span>Could not load live category data.</span>
             <button onClick={refresh} className="ml-auto text-xs font-sans font-medium text-amber-700 underline hover:text-amber-800 whitespace-nowrap">
@@ -582,44 +620,42 @@ function CategoriesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
           </div>
         )}
 
-        <div className="flex flex-col items-center text-center lg:text-left lg:flex-row lg:items-end lg:justify-between gap-3 mb-6 lg:mb-8">
-          <div className="max-w-2xl">
-            <div className="text-xs font-sans font-semibold text-emerald-600 uppercase tracking-widest mb-2">Categories</div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 font-display">
-              Browse by what you need done
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              {loading
-                ? 'Loading categories...'
-                : error
-                  ? 'Live category data is temporarily unavailable.'
-                  : `${categories.length} live categories — from development and design to marketing and operations.`}
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link
-              to={ROUTES.CATEGORIES}
-              className="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-white text-slate-700 font-sans font-semibold ring-1 ring-slate-300 hover:bg-slate-50 hover:ring-slate-400 transition-all text-sm"
-            >
-              View All
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </Link>
-            <button
-              onClick={() => onOpenSignup('client')}
-              className="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-emerald-600 text-white font-sans font-semibold hover:bg-emerald-700 transition-all text-sm shadow-sm"
-            >
-              Hire talent
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        <SectionHeading
+          eyebrow="Categories"
+          title="Browse by what you need done"
+          subtitle={
+            loading
+              ? 'Loading categories...'
+              : error
+                ? 'Live category data is temporarily unavailable.'
+                : `${categories.length} live categories — from development and design to marketing and operations.`
+          }
+          action={
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to={ROUTES.CATEGORIES}
+                className="gz-btn-ghost h-11 px-5 text-sm"
+              >
+                View All
+                <ArrowRight className="ml-1.5 w-4 h-4" />
+              </Link>
+              <button
+                onClick={() => onOpenSignup('client')}
+                className="gz-btn-primary h-11 px-5 text-sm"
+              >
+                Hire talent
+                <ArrowRight className="ml-1.5 w-4 h-4" />
+              </button>
+            </div>
+          }
+        />
 
         <CategoriesSectionComponent mode="browse" maxInitial={12} />
 
-        <div className="mt-6 text-center">
+        <div className="mt-7 text-center">
           <Link
             to={ROUTES.CATEGORIES}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-emerald-600 font-sans font-semibold rounded-xl border border-emerald-200 hover:bg-emerald-50 hover:border-emerald-300 transition-all text-sm shadow-sm"
+            className="gz-btn-ghost h-11 px-5 text-sm text-emerald-700"
           >
             <Layers className="w-4 h-4" />
             {error || loading ? 'Browse all categories' : `Explore all ${categories.length} categories`}
@@ -638,12 +674,14 @@ function TeamProjectsSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) 
   return (
     <section className={SECTION_PADDING}>
       <div className={CONTAINER}>
-        <div className={`${CARD_CLASS} overflow-hidden`}>
-          <div className="p-5 sm:p-6 lg:p-8">
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+        <div className={`${GLASS_CARD_LG} overflow-hidden`}>
+          <div className="p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
               <div className="max-w-2xl">
-                <div className="text-xs font-sans font-semibold text-violet-600 uppercase tracking-widest mb-2">Team Projects</div>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 font-display">
+                <div className="inline-flex items-center gap-2 rounded-full bg-violet-50/80 px-3 py-1.5 text-[11px] font-sans font-bold text-violet-700 uppercase tracking-widest ring-1 ring-violet-100">
+                  Team Projects
+                </div>
+                <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 font-display">
                   Hire a whole team without one contract covering everyone
                 </h2>
                 <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -653,24 +691,26 @@ function TeamProjectsSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) 
                 </p>
                 <button
                   onClick={() => onOpenSignup('client')}
-                  className="mt-5 inline-flex items-center justify-center h-11 px-5 rounded-xl bg-emerald-600 text-white font-sans font-semibold shadow-sm hover:bg-emerald-700 hover:shadow-md transition-all text-sm"
+                  className="gz-btn-primary mt-6 h-11 px-5 text-sm"
                 >
                   Post a team project
-                  <ArrowRight className="ml-2 w-4 h-4" />
+                  <ArrowRight className="ml-1.5 w-4 h-4" />
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full lg:w-[420px] shrink-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-[430px] shrink-0">
                 {[
                   { icon: Users, title: 'Independent contracts', desc: 'One per role, never a mega-contract.' },
                   { icon: LockKeyhole, title: 'Per-role escrow', desc: 'Each role is funded and released on its own.' },
                   { icon: Receipt, title: 'Same 5%', desc: 'Per contract — there is no separate team fee.' },
                   { icon: FolderKanban, title: 'Shared workspace', desc: 'The client sees every role in one project.' },
                 ].map(({ icon: Icon, title, desc }) => (
-                  <div key={title} className="rounded-xl bg-slate-50 ring-1 ring-slate-200/70 p-3.5">
-                    <Icon className="text-violet-600 w-4 h-4 mb-1.5" />
-                    <div className="text-sm font-sans font-semibold text-slate-800">{title}</div>
-                    <div className="mt-0.5 text-xs text-slate-500 leading-relaxed">{desc}</div>
+                  <div key={title} className="rounded-2xl bg-white/60 ring-1 ring-white/90 p-4 backdrop-blur-sm">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100/80 text-violet-700 mb-2.5">
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <div className="text-sm font-sans font-semibold text-slate-900">{title}</div>
+                    <div className="mt-0.5 text-xs text-slate-600 leading-relaxed">{desc}</div>
                   </div>
                 ))}
               </div>
@@ -714,58 +754,59 @@ function PricingSection() {
   ];
 
   return (
-    <section className={`${SECTION_PADDING} bg-white`}>
+    <section className={SECTION_PADDING}>
       <div className={CONTAINER}>
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 mb-6 lg:mb-8">
-          <div className="max-w-2xl">
-            <div className="text-xs font-sans font-semibold text-emerald-600 uppercase tracking-widest mb-2">Pricing</div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 font-display">
-              One fee. Charged once. On the payout.
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-              No bidding fees, no buyer premium, no paid placement.
-            </p>
-          </div>
-          <Link
-            to={ROUTES.PRICING}
-            className="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-white text-slate-700 font-sans font-semibold ring-1 ring-slate-300 hover:bg-slate-50 hover:ring-slate-400 transition-all text-sm w-fit"
-          >
-            Full pricing details
-            <ArrowRight className="ml-2 w-4 h-4" />
-          </Link>
-        </div>
+        <SectionHeading
+          eyebrow="Pricing"
+          title="One fee. Charged once. On the payout."
+          subtitle="No bidding fees, no buyer premium, no paid placement."
+          action={
+            <Link
+              to={ROUTES.PRICING}
+              className="gz-btn-ghost h-11 px-5 text-sm w-fit shrink-0"
+            >
+              Full pricing details
+              <ArrowRight className="ml-1.5 w-4 h-4" />
+            </Link>
+          }
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {tiers.map((tier) => (
             <div
               key={tier.audience}
               className={
                 tier.highlight
-                  ? 'rounded-xl bg-slate-900 text-white shadow-md p-5 ring-1 ring-slate-800'
-                  : `${CARD_CLASS} p-5`
+                  ? 'relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-[0_28px_70px_rgba(15,23,42,0.24)] ring-1 ring-white/10 p-6 sm:p-7'
+                  : `${GLASS_CARD_LG} p-6 sm:p-7`
               }
             >
-              <div className={`text-xs font-sans font-semibold uppercase tracking-widest ${tier.highlight ? 'text-emerald-400' : 'text-slate-400'}`}>
-                {tier.audience}
+              {tier.highlight && (
+                <div className="absolute -top-14 -right-16 h-44 w-44 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none" />
+              )}
+              <div className="relative">
+                <div className={`text-[11px] font-sans font-bold uppercase tracking-widest ${tier.highlight ? 'text-emerald-300' : 'text-slate-500'}`}>
+                  {tier.audience}
+                </div>
+                <div className="mt-2.5 flex items-baseline gap-1.5">
+                  <span className={`text-4xl font-extrabold font-display tracking-tight ${tier.highlight ? 'text-white' : 'text-slate-900'}`}>{tier.price}</span>
+                  <span className={`text-xs font-medium ${tier.highlight ? 'text-emerald-100/75' : 'text-slate-500'}`}>{tier.unit}</span>
+                </div>
+                <p className={`mt-2.5 text-sm leading-relaxed ${tier.highlight ? 'text-emerald-100/80' : 'text-slate-600'}`}>{tier.desc}</p>
+                <ul className="mt-5 space-y-2.5">
+                  {tier.points.map((point) => (
+                    <li key={point} className="flex items-center gap-2">
+                      <CheckCircle2 className={`w-4 h-4 shrink-0 ${tier.highlight ? 'text-emerald-300' : 'text-emerald-600'}`} />
+                      <span className={`text-xs sm:text-sm ${tier.highlight ? 'text-emerald-50/90' : 'text-slate-700'}`}>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className={`text-3xl font-bold font-display ${tier.highlight ? 'text-white' : 'text-slate-900'}`}>{tier.price}</span>
-                <span className={`text-xs ${tier.highlight ? 'text-white/60' : 'text-slate-500'}`}>{tier.unit}</span>
-              </div>
-              <p className={`mt-2 text-sm leading-relaxed ${tier.highlight ? 'text-white/70' : 'text-slate-500'}`}>{tier.desc}</p>
-              <ul className="mt-4 space-y-2">
-                {tier.points.map((point) => (
-                  <li key={point} className="flex items-center gap-2">
-                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${tier.highlight ? 'text-emerald-400' : 'text-emerald-600'}`} />
-                    <span className={`text-xs sm:text-sm ${tier.highlight ? 'text-white/80' : 'text-slate-600'}`}>{point}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           ))}
         </div>
 
-        <p className="mt-4 text-xs text-slate-500 leading-relaxed">
+        <p className="mt-5 text-xs text-slate-500 leading-relaxed">
           Withdrawals carry the payment provider&apos;s actual transfer cost (shown before you
           confirm) — it is not a platform commission. 5% is charged per contract, including
           each role in a Team Project.
@@ -846,44 +887,46 @@ function TrustAndActionSection({ onOpenSignup }: { onOpenSignup: SignupHandler }
   return (
     <section className={SECTION_PADDING}>
       <div className={CONTAINER}>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           {trustPoints.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className={`${CARD_CLASS} p-4`}>
-              <Icon className="text-emerald-600 w-5 h-5" />
-              <div className="mt-3 text-base font-sans font-semibold tracking-tight text-slate-900">{title}</div>
-              <p className="mt-1 text-sm text-slate-500 leading-relaxed">{desc}</p>
+            <div key={title} className={`${GLASS_CARD} p-5`}>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100/80 text-emerald-700">
+                <Icon className="w-5 h-5" />
+              </span>
+              <div className="mt-3.5 text-base font-sans font-bold tracking-tight text-slate-900">{title}</div>
+              <p className="mt-1 text-sm text-slate-600 leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>
 
-        <div className="relative rounded-xl bg-slate-900 text-white shadow-sm overflow-hidden ring-1 ring-slate-800">
-          <div className="absolute -top-20 -right-24 h-72 w-72 rounded-full bg-emerald-600/20 pointer-events-none" />
-          <div className="absolute -bottom-28 -left-28 h-80 w-80 rounded-full bg-orange-500/15 pointer-events-none" />
+        <div className="relative rounded-[32px] bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-[0_28px_70px_rgba(15,23,42,0.25)] overflow-hidden ring-1 ring-white/10">
+          <div className="absolute -top-20 -right-24 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-28 -left-28 h-80 w-80 rounded-full bg-orange-500/15 blur-3xl pointer-events-none" />
 
-          <div className="relative p-5 sm:p-8 lg:p-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="relative p-6 sm:p-8 lg:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7">
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight font-display">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight font-display">
                   Start with one brief.
                 </h2>
-                <p className="mt-2 text-sm sm:text-base text-white/70 leading-relaxed max-w-xl">
+                <p className="mt-2.5 text-sm sm:text-base text-emerald-100/80 leading-relaxed max-w-xl">
                   Post a project for free, review a ranked shortlist, and fund escrow only
                   when you decide to hire. Freelancers keep 95% of every payout.
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-3">
                   <button
                     onClick={() => onOpenSignup('client')}
-                    className="inline-flex items-center justify-center h-12 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 transition-colors font-sans font-semibold text-slate-900 text-sm"
+                    className="inline-flex items-center justify-center h-12 px-6 rounded-full bg-white text-emerald-900 hover:bg-emerald-50 transition-colors font-sans font-bold text-sm shadow-lg"
                   >
                     Start hiring
-                    <ArrowRight className="ml-2 w-4 h-4" />
+                    <ArrowRight className="ml-1.5 w-4 h-4" />
                   </button>
                   <button
                     onClick={() => onOpenSignup('freelancer')}
-                    className="inline-flex items-center justify-center h-12 px-6 rounded-xl bg-white text-slate-800 hover:bg-slate-100 transition-colors font-sans font-semibold text-sm"
+                    className="inline-flex items-center justify-center h-12 px-6 rounded-full bg-white/10 ring-1 ring-white/20 text-white hover:bg-white/20 transition-colors font-sans font-semibold text-sm backdrop-blur-sm"
                   >
                     Start freelancing
-                    <ArrowRight className="ml-2 w-4 h-4" />
+                    <ArrowRight className="ml-1.5 w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -892,16 +935,16 @@ function TrustAndActionSection({ onOpenSignup }: { onOpenSignup: SignupHandler }
                   now one compact form instead of a full "launching soon" section. */}
               <div className="lg:col-span-5">
                 {submitted ? (
-                  <div className="rounded-xl bg-white/10 ring-1 ring-white/15 p-5 text-center">
+                  <div className="rounded-2xl bg-white/10 ring-1 ring-white/15 p-5 text-center backdrop-blur-sm">
                     <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-emerald-300" />
                     <div className="text-base font-sans font-semibold">You&apos;re on the list</div>
-                    <p className="mt-1 text-xs text-white/60">
+                    <p className="mt-1 text-xs text-emerald-100/70">
                       We&apos;ll email you when new categories and payment rails go live.
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-2.5">
-                    <div className="text-xs font-sans font-semibold text-white/50 uppercase tracking-widest">
+                  <form onSubmit={handleSubmit} className="rounded-2xl bg-white/10 ring-1 ring-white/15 p-4 sm:p-5 backdrop-blur-sm space-y-2.5">
+                    <div className="text-[11px] font-sans font-bold text-emerald-200/80 uppercase tracking-widest">
                       Early access updates
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -948,13 +991,13 @@ function TrustAndActionSection({ onOpenSignup }: { onOpenSignup: SignupHandler }
                       <button
                         type="submit"
                         disabled={isLoading}
-                        className="inline-flex items-center justify-center h-11 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 transition-colors font-sans font-semibold text-slate-900 disabled:opacity-50 gap-2 whitespace-nowrap text-sm"
+                        className="gz-btn-primary h-11 px-5 text-sm disabled:cursor-not-allowed whitespace-nowrap"
                       >
                         {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Notify me <ArrowRight className="w-4 h-4" /></>}
                       </button>
                     </div>
-                    {error && <p className="text-xs text-red-400">{error}</p>}
-                    <p className="text-xs text-white/40">No spam. Unsubscribe anytime.</p>
+                    {error && <p className="text-xs text-red-300">{error}</p>}
+                    <p className="text-xs text-emerald-100/60">No spam. Unsubscribe anytime.</p>
                   </form>
                 )}
               </div>
@@ -982,7 +1025,7 @@ export function HomePage() {
   return (
     <div id="top">
       <HeroSection onOpenSignup={handleOpenSignup} members={raw.members} countries={raw.countries} />
-      <HowItWorksVideoSection />
+      <CategoriesSection onOpenSignup={handleOpenSignup} />
       <LiveServicesSection />
       <HomeContestsSection />
       <HowItWorksSection />
@@ -990,7 +1033,7 @@ export function HomePage() {
       <BothSidesSection onOpenSignup={handleOpenSignup} />
       <PlatformReviewsSection />
       <SupportTrustSection />
-      <CategoriesSection onOpenSignup={handleOpenSignup} />
+      <HowItWorksVideoSection />
       <TeamProjectsSection onOpenSignup={handleOpenSignup} />
       <PricingSection />
       <TrustAndActionSection onOpenSignup={handleOpenSignup} />

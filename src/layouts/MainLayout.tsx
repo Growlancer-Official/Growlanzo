@@ -122,7 +122,7 @@ export function MainLayout() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream">
+    <div className="gz-shell min-h-screen flex flex-col">
       {/* Skip to content (WCAG 2.4.1) */}
       <a
         href="#main-content"
@@ -131,8 +131,8 @@ export function MainLayout() {
         Skip to main content
       </a>
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
-        <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
+      <header className="sticky top-0 z-50 px-3 pt-3 sm:px-4 lg:px-6">
+        <div className="gz-nav mx-auto max-w-[100rem] rounded-[26px] px-4 sm:px-5 xl:rounded-full">
           <div className="h-16 flex items-center justify-between gap-3">
             {/* Logo — the wordmark is wide (700:123). Below `sm` the badge and
                 tagline are dropped so the logo + theme toggle + Signup + menu
@@ -160,19 +160,19 @@ export function MainLayout() {
                 SHRINKS and scrolls inside its own track instead of pushing the
                 Login/Signup buttons off-screen. Links are shrink-0 + nowrap so
                 they never squish or wrap. */}
-            <nav className="hidden xl:flex items-center gap-0.5 text-[11px] text-slate-600 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <Link to={ROUTES.HOW_IT_WORKS} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">How it works</Link>
-              <Link to={ROUTES.CATEGORIES} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Categories</Link>
-              <Link to={ROUTES.FREELANCERS} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Find Talent</Link>
-              <Link to={ROUTES.SERVICES} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Services</Link>
+            <nav className="hidden xl:flex items-center gap-0.5 text-[11.5px] text-slate-600 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <Link to={ROUTES.HOW_IT_WORKS} className="px-3 py-1.5 rounded-full hover:text-slate-900 hover:bg-white/70 transition-colors font-semibold whitespace-nowrap shrink-0">How it works</Link>
+              <Link to={ROUTES.CATEGORIES} className="px-3 py-1.5 rounded-full hover:text-slate-900 hover:bg-white/70 transition-colors font-semibold whitespace-nowrap shrink-0">Categories</Link>
+              <Link to={ROUTES.FREELANCERS} className="px-3 py-1.5 rounded-full hover:text-slate-900 hover:bg-white/70 transition-colors font-semibold whitespace-nowrap shrink-0">Find Talent</Link>
+              <Link to={ROUTES.SERVICES} className="px-3 py-1.5 rounded-full hover:text-slate-900 hover:bg-white/70 transition-colors font-semibold whitespace-nowrap shrink-0">Services</Link>
               {/* Deferred modules are not advertised — the route still answers
                   with an honest unavailable page for old links. */}
-              {isFeatureEnabled('contests') && <Link to={ROUTES.CONTESTS} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Contests</Link>}
-              <Link to={ROUTES.FEATURES} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Features</Link>
-              <Link to={ROUTES.PRICING} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Pricing</Link>
-              <Link to={ROUTES.ABOUT} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">About</Link>
-              <Link to={ROUTES.CONTACT} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Contact</Link>
-              <Link to={ROUTES.HELP_CENTER} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-50 transition-colors font-medium whitespace-nowrap shrink-0">Help</Link>
+              {isFeatureEnabled('contests') && <Link to={ROUTES.CONTESTS} className="px-3 py-1.5 rounded-full hover:text-slate-900 hover:bg-white/70 transition-colors font-semibold whitespace-nowrap shrink-0">Contests</Link>}
+              <Link to={ROUTES.FEATURES} className="px-3 py-1.5 rounded-full hover:text-slate-900 hover:bg-white/70 transition-colors font-semibold whitespace-nowrap shrink-0">Features</Link>
+              <Link to={ROUTES.PRICING} className="px-3 py-1.5 rounded-full hover:text-slate-900 hover:bg-white/70 transition-colors font-semibold whitespace-nowrap shrink-0">Pricing</Link>
+              <Link to={ROUTES.ABOUT} className="px-3 py-1.5 rounded-full hover:text-slate-900 hover:bg-white/70 transition-colors font-semibold whitespace-nowrap shrink-0">About</Link>
+              <Link to={ROUTES.CONTACT} className="px-3 py-1.5 rounded-full hover:text-slate-900 hover:bg-white/70 transition-colors font-semibold whitespace-nowrap shrink-0">Contact</Link>
+              <Link to={ROUTES.HELP_CENTER} className="px-3 py-1.5 rounded-full hover:text-slate-900 hover:bg-white/70 transition-colors font-semibold whitespace-nowrap shrink-0">Help</Link>
               {/* Philosophy / Safety / Guidelines / Status live in the footer.
                   Keeping them in the bar too pushed the row past its track at
                   1280px, where the last link was clipped mid-word — that reads
@@ -186,23 +186,23 @@ export function MainLayout() {
                 /* A session exists on this device and is still being restored:
                    reserve the space instead of flashing Login/Signup. */
                 <div
-                  className="h-10 w-[7.5rem] rounded-lg bg-slate-100 dark:bg-slate-800 animate-pulse"
+                  className="h-10 w-[7.5rem] rounded-full bg-white/70 animate-pulse"
                   aria-hidden="true"
                 />
               )}
               {!isAuthenticated && !isRestoringSession && (
                 <>
-                  <button onClick={handleOpenLogin} className="hidden sm:inline-flex items-center justify-center h-10 px-3 rounded-lg text-sm font-medium text-slate-700 ring-1 ring-slate-200 bg-white hover:text-slate-900 hover:bg-slate-50 hover:ring-slate-300 transition-colors">Login</button>
+                  <button onClick={handleOpenLogin} className="gz-btn-ghost hidden sm:inline-flex h-10 px-4 text-sm">Login</button>
                   {/* Below 360px the header cannot hold the wordmark, the theme
                       toggle, this CTA and the menu at once — the CTA moves into
                       the menu ("Sign Up Free") instead of squeezing the logo. */}
-                  <button onClick={() => handleOpenSignup()} className="inline-flex items-center justify-center h-10 px-3 rounded-lg text-sm font-semibold text-emerald-700 ring-2 ring-emerald-500 bg-white hover:bg-emerald-50 hover:ring-emerald-600 transition-colors shadow-sm max-[359px]:hidden">Signup</button>
+                  <button onClick={() => handleOpenSignup()} className="gz-btn-primary h-10 px-5 text-sm max-[359px]:hidden">Signup</button>
                 </>
               )}
               {isAuthenticated && (
                 <Link 
                   to={role === 'client' ? '/client' : role === 'admin' ? '/admin' : '/dashboard'} 
-                  className="inline-flex items-center justify-center h-10 px-4 rounded-lg text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors shadow-sm"
+                  className="gz-btn-primary h-10 px-4 text-sm"
                 >
                   <LayoutDashboard className="mr-2 w-4 h-4" />
                   Dashboard
@@ -215,7 +215,7 @@ export function MainLayout() {
                   320px, and the icon stays visually the same size. */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="xl:hidden inline-flex items-center justify-center h-11 w-11 -mr-1 rounded-lg ring-1 ring-slate-200 bg-white hover:bg-slate-50 transition-colors"
+                className="gz-btn-ghost xl:hidden h-11 w-11 -mr-1"
                 aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav-panel"
@@ -229,37 +229,37 @@ export function MainLayout() {
 
       {/* Mobile Menu Panel */}
       {mobileMenuOpen && (
-        <div id="mobile-nav-panel" className="xl:hidden fixed inset-x-0 top-16 z-40 bg-white border-b border-slate-200 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div id="mobile-nav-panel" className="gz-glass-strong xl:hidden fixed inset-x-3 top-[4.85rem] z-40 rounded-3xl max-h-[calc(100vh-5.75rem)] overflow-y-auto sm:inset-x-4">
           <nav className="px-4 py-4 space-y-1">
             {/* Main Navigation */}
             <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-4 pb-1 pt-2">Browse</div>
-            <Link to={ROUTES.HOW_IT_WORKS} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+            <Link to={ROUTES.HOW_IT_WORKS} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
               <Zap className="w-4 h-4 text-slate-500" />
               How it works
             </Link>
-            <Link to={ROUTES.CATEGORIES} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+            <Link to={ROUTES.CATEGORIES} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
               <LayoutGrid className="w-4 h-4 text-slate-500" />
               Categories
             </Link>
-            <Link to={ROUTES.SERVICES} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+            <Link to={ROUTES.SERVICES} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
               <Package className="w-4 h-4 text-slate-500" />
               Services
             </Link>
-            <Link to={ROUTES.FREELANCERS} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+            <Link to={ROUTES.FREELANCERS} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
               <Users className="w-4 h-4 text-slate-500 flex-shrink-0" />
               Freelancers
             </Link>
             {isFeatureEnabled('contests') && (
-              <Link to={ROUTES.CONTESTS} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+              <Link to={ROUTES.CONTESTS} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
                 <Trophy className="w-4 h-4 text-amber-500 flex-shrink-0" />
                 Contests
               </Link>
             )}
-            <Link to={ROUTES.FEATURES} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+            <Link to={ROUTES.FEATURES} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
               <LayoutGrid className="w-4 h-4 text-slate-500" />
               Features
             </Link>
-            <Link to={ROUTES.PRICING} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+            <Link to={ROUTES.PRICING} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
               <CircleDollarSign className="w-4 h-4 text-slate-500" />
               Pricing
             </Link>
@@ -268,18 +268,18 @@ export function MainLayout() {
 
             {/* Company */}
             <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-4 pb-1 pt-2">Company</div>
-            <Link to={ROUTES.ABOUT} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+            <Link to={ROUTES.ABOUT} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
               <Info className="w-4 h-4 text-slate-500" />
               About
             </Link>
-            <Link to={ROUTES.CONTACT} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+            <Link to={ROUTES.CONTACT} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
               <Mail className="w-4 h-4 text-slate-500" />
               Contact
-            </Link>              <Link to={ROUTES.HELP_CENTER} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+            </Link>              <Link to={ROUTES.HELP_CENTER} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
               <HelpCircle className="w-4 h-4 text-slate-500" />
               Help Center
             </Link>
-            <Link to="/report" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+            <Link to="/report" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
               <AlertTriangle className="w-4 h-4 text-slate-500" />
               Report a Bug / Feedback
             </Link>
@@ -294,17 +294,17 @@ export function MainLayout() {
               </div>
             ) : !isAuthenticated ? (
               <>
-                <button onClick={handleOpenLogin} className="flex items-center gap-3 w-full text-left px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+                <button onClick={handleOpenLogin} className="flex items-center gap-3 w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-white/70 transition-colors">
                   <LogIn className="w-4 h-4 text-slate-500" />
                   Login
                 </button>
-                <button onClick={() => handleOpenSignup()} className="flex items-center gap-2 w-full text-left px-4 py-3 rounded-lg text-base font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors mt-2">
+                <button onClick={() => handleOpenSignup()} className="gz-btn-primary flex items-center justify-start gap-2 w-full px-4 h-12 text-base mt-2">
                   <UserPlus className="w-4 h-4" />
                   Sign Up Free
                 </button>
               </>
             ) : (
-              <Link to={role === 'client' ? '/client' : role === 'admin' ? '/admin' : '/dashboard'} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors">
+              <Link to={role === 'client' ? '/client' : role === 'admin' ? '/admin' : '/dashboard'} onClick={() => setMobileMenuOpen(false)} className="gz-btn-primary flex items-center justify-start gap-3 w-full px-4 h-12 text-base">
                 <LayoutDashboard className="w-4 h-4" />
                 Dashboard
               </Link>

@@ -102,7 +102,7 @@ export function AboutPage() {
       </header>
 
       {/* Hero section */}
-      <section className="relative py-10 sm:py-28 overflow-hidden bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white border-b border-emerald-900/30">
+      <section className="gz-hero relative py-10 sm:py-28 overflow-hidden bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white border-b border-emerald-900/30">
         <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
 
@@ -122,8 +122,8 @@ export function AboutPage() {
       </section>
 
       {/* Stats Panel */}
-      <section className="relative -mt-10 z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
-        <div className="bg-white rounded-[2.5rem] border border-slate-200/60 p-4 sm:p-10 shadow-xl">
+      <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
+        <div className="gz-glass rounded-[2.5rem] p-4 sm:p-10">
           <div className="text-center space-y-4 mb-2">
             <h2 className="text-xs font-black uppercase text-emerald-600 tracking-widest flex items-center justify-center gap-1.5">
               <TrendingUp className="w-4 h-4" /> Live Platform Metrics

@@ -80,7 +80,7 @@ export function HowItWorksPage() {
       </header>
 
       {/* Hero section */}
-      <section className="relative py-10 overflow-hidden bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-950 text-white border-b border-emerald-900/30">
+      <section className="gz-hero relative py-10 overflow-hidden bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-950 text-white border-b border-emerald-900/30">
         <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
 
@@ -97,23 +97,23 @@ export function HowItWorksPage() {
           </p>
 
           {/* Interactive Toggle */}
-          <div className="inline-flex p-1.5 bg-slate-900/60 backdrop-blur border border-white/10 rounded-xl max-w-xs mx-auto mt-8">
+          <div className="gz-glass inline-flex p-1.5 rounded-full max-w-xs mx-auto mt-8">
             <button
               onClick={() => setActiveTab('client')}
-              className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${
                 activeTab === 'client'
                   ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               For Clients
             </button>
             <button
               onClick={() => setActiveTab('freelancer')}
-              className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${
                 activeTab === 'freelancer'
                   ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               For Freelancers

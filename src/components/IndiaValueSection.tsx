@@ -76,10 +76,10 @@ const COMPARISON = [
 
 export function IndiaValueSection() {
   return (
-    <section id="why-growlanzo" className="py-10 sm:py-14 lg:py-16 bg-slate-50">
+    <section id="why-growlanzo" className="py-10 sm:py-14 lg:py-16">
       <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300 bg-emerald-50/70 px-3 py-1.5 rounded-full">
+          <p className="gz-eyebrow">
             <Globe2 className="w-3.5 h-3.5" />
             Built for India, not adapted for it
           </p>
@@ -114,7 +114,7 @@ export function IndiaValueSection() {
         </div>
 
         {/* Comparison table */}
-        <div className="mt-6 rounded-2xl bg-white ring-1 ring-slate-200/70 shadow-sm overflow-hidden">
+        <div className="gz-glass mt-6 rounded-[28px] overflow-hidden">
           <div className="grid grid-cols-3 bg-slate-900 text-white text-xs sm:text-sm font-semibold">
             <div className="p-3 sm:p-4">What matters</div>
             <div className="p-3 sm:p-4 flex items-center gap-2 text-slate-300">
@@ -127,7 +127,7 @@ export function IndiaValueSection() {
           {COMPARISON.map((row, i) => (
             <div
               key={row.label}
-              className={`grid grid-cols-3 text-xs sm:text-sm ${i % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}`}
+              className={`grid grid-cols-3 text-xs sm:text-sm ${i % 2 === 0 ? 'bg-white/40' : 'bg-white/10'}`}
             >
               <div className="p-3 sm:p-4 font-medium text-slate-700">{row.label}</div>
               <div className="p-3 sm:p-4 text-slate-500 flex items-start gap-2">
@@ -196,8 +196,8 @@ function ValueCard({
     <div
       className={
         dark
-          ? 'rounded-2xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white p-6 sm:p-8 shadow-lg shadow-emerald-900/20'
-          : 'rounded-2xl bg-white ring-1 ring-slate-200/70 p-6 sm:p-8 shadow-sm'
+          ? 'relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white p-6 sm:p-8 shadow-[0_28px_70px_rgba(15,23,42,0.22)] ring-1 ring-white/10'
+          : 'gz-glass rounded-[28px] p-6 sm:p-8'
       }
     >
       <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest">

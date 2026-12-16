@@ -28,7 +28,7 @@ export function ContactPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative py-10 overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white border-b border-emerald-900/30">
+      <section className="gz-hero relative py-10 overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white border-b border-emerald-900/30">
         <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
 
@@ -47,7 +47,7 @@ export function ContactPage() {
       </section>
 
       {/* Main Content */}
-      <main className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 -mt-8 relative z-10">
+      <main className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 items-start">
           {/* Left: Context selector + Info cards */}
           <div className="lg:col-span-1 space-y-4">

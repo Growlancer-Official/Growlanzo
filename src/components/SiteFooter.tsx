@@ -9,9 +9,9 @@ type SiteFooterProps = {
 
 export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
   return (
-    <footer className="border-t border-slate-200 bg-white">
+    <footer className="px-3 pb-6 pt-6 sm:px-4 lg:px-6">
       {/* Main Footer Content */}
-      <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 py-8 sm:py-10">
+      <div className="gz-glass mx-auto max-w-[100rem] rounded-[28px] px-5 py-8 sm:px-8 sm:py-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-3">
           {/* Brand Column */}
           <div className="sm:col-span-2 lg:col-span-4">
@@ -109,7 +109,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-6 pt-6 border-t border-slate-200">
+        <div className="mt-6 pt-6 border-t border-white/80">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-3">
             {/* Copyright + legal contact */}
             <div className="text-sm text-slate-500 text-center lg:text-left">
@@ -167,7 +167,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
             <div className="flex flex-col sm:flex-row items-center gap-4">
               {/* Payment Methods */}
               <div className="flex flex-col items-center gap-3">
-                <div className="flex items-center gap-3 px-4 py-2 bg-slate-50 rounded-xl ring-1 ring-slate-200 flex-wrap justify-center">
+                <div className="flex items-center gap-3 px-4 py-2 bg-white/60 rounded-2xl ring-1 ring-white/90 flex-wrap justify-center">
                   <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Payments</span>
                   {/* Razorpay (primary) */}
                   <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Razorpay" style={{ marginTop: 2 }}>
@@ -210,14 +210,14 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
               <div className="flex items-center gap-3">
                 <button 
                   onClick={() => onOpenSignup?.('client')} 
-                  className="inline-flex items-center justify-center h-11 px-4 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 active:bg-emerald-800 transition-all duration-200 shadow-sm hover:shadow-md"
+                  className="gz-btn-primary h-11 px-5 text-sm"
                 >
                   Get Started
                   <ArrowRight className="ml-1.5 w-4 h-4" />
                 </button>
                 <button 
                   onClick={() => onOpenSignup?.('freelancer')} 
-                  className="inline-flex items-center justify-center h-11 px-4 rounded-lg bg-white text-slate-700 text-sm font-semibold ring-1 ring-slate-200 hover:bg-slate-50 hover:ring-slate-300 active:bg-slate-100 transition-all duration-200"
+                  className="gz-btn-ghost h-11 px-5 text-sm"
                 >
                   Join as Freelancer
                 </button>

@@ -824,7 +824,7 @@ export function InternshipsPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative py-20 sm:py-28 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 text-white">
+      <section className="gz-hero relative py-20 sm:py-28 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 text-white">
         <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl -ml-20 -mb-20" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/10 via-transparent to-transparent" />

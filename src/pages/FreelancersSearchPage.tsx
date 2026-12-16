@@ -45,6 +45,13 @@ export function FreelancersSearchPage() {
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [skillInput, setSkillInput] = useState('');
 
+  // Homepage hero search links here as /freelancers?q=… — seed the box once.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const q = new URLSearchParams(window.location.search).get('q');
+    if (q) setSearchQuery(q);
+  }, []);
+
   const fetchFreelancers = useCallback(async () => {
     setLoading(true);
     try {
@@ -196,36 +203,46 @@ export function FreelancersSearchPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-600 text-white py-6">
+      <section className="relative pt-10 pb-4">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
-          <h1 className="font-display text-3xl sm:text-4xl font-bold mb-3">Find Top Freelancers</h1>
-          <p className="text-emerald-100 text-lg mb-2">Browse talented professionals ready to bring your vision to life.</p>
-          <TipNote tone="info" compact className="max-w-3xl mb-3 bg-white/10 border-white/20 [&_*]:!text-white">
-            <strong>Verified</strong> (green/blue badge) and <strong>Pro</strong> badges are shown next to a freelancer's
-            name — every payment you make is held in Growlanzo Escrow until you approve the completed work, and all
-            communication stays inside the platform for your protection.
-          </TipNote>
-
-          {/* Search Bar */}
-          <div className="flex gap-3 max-w-3xl">
-            <div className="flex-1 relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search freelancers by name, skill, or title"
-                placeholder="Search by name, skill, or title..."
-                className="w-full pl-12 pr-4 py-3.5 rounded-xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400"
-              />
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="gz-eyebrow mb-3">
+              <Star className="w-3.5 h-3.5" />
+              Find talent
             </div>
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="px-5 py-3.5 bg-white/20 hover:bg-white/30 rounded-xl flex items-center gap-3 font-medium transition-colors"
-            >
-              <Filter className="w-5 h-5" />
-              Filters
-            </button>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
+              Find Top <span className="gz-grad-text">Freelancers</span>
+            </h1>
+            <p className="text-slate-600 text-base sm:text-lg mb-4">Browse talented professionals ready to bring your vision to life.</p>
+            <div className="text-left mb-4">
+              <TipNote tone="info" compact className="max-w-3xl mx-auto">
+                <strong>Verified</strong> (green/blue badge) and <strong>Pro</strong> badges are shown next to a freelancer's
+                name — every payment you make is held in Growlanzo Escrow until you approve the completed work, and all
+                communication stays inside the platform for your protection.
+              </TipNote>
+            </div>
+
+            {/* Search Bar */}
+            <div className="flex gap-3 max-w-3xl mx-auto">
+              <div className="flex-1 relative">
+                <Search className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search freelancers by name, skill, or title"
+                  placeholder="Search by name, skill, or title..."
+                  className="gz-glass w-full pl-12 pr-4 py-3.5 rounded-2xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                />
+              </div>
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className="gz-btn-ghost px-5 py-3.5 flex items-center gap-2 font-semibold transition-colors"
+              >
+                <Filter className="w-5 h-5" />
+                Filters
+              </button>
+            </div>
           </div>
         </div>
       </section>
