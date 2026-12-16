@@ -114,8 +114,8 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
             {/* Copyright + legal contact */}
             <div className="text-sm text-slate-500 text-center lg:text-left">
               <div>
-                &copy; {new Date().getFullYear()} <span className="font-semibold text-slate-800">Growlanzo</span>. 
-                Built for clarity, speed, and trust. All rights reserved.
+                &copy; {new Date().getFullYear()} <span className="font-semibold text-slate-800">Growlanzo Private Limited (Upcoming)</span>. 
+                Growlanzo is our brand name. All rights reserved.
               </div>
               <div className="mt-1 text-xs text-slate-400">
                 Operated from India · Support runs inside the app — every account can open a saved

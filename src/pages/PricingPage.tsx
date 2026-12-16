@@ -468,7 +468,7 @@ export function PricingPage() {
             <div className="bg-white rounded-xl p-3 border border-slate-200">
               <h3 className="font-bold text-slate-900 mb-1">What does the 5% fee include?</h3>
               <p className="text-sm text-slate-600">
-                Escrow protection, secure payments (Razorpay & PayPal), AI-powered matching,
+                Escrow protection, secure payments via Razorpay (PayPal is Coming Soon), AI-powered matching,
                 milestone management, dispute resolution, and customer support. The fee is only
                 charged when a payment succeeds — posting, inviting, and browsing are free. There
                 is no listing fee and no hidden charge anywhere.
@@ -518,10 +518,10 @@ export function PricingPage() {
             <div className="bg-white rounded-xl p-3 border border-slate-200">
               <h3 className="font-bold text-slate-900 mb-1">What is the 2% payout processing fee?</h3>
               <p className="text-sm text-slate-600">
-                When a freelancer withdraws wallet funds, the payment processor (Razorpay/PayPal)
-                charges a <strong>2% transfer fee</strong>. This is the processor's actual cost,
+                When a freelancer withdraws wallet funds in INR, the payment processor (RazorpayX)
+                charges a <strong>2% pass-through transfer fee</strong>. This is the processor's actual cost,
                 passed through at cost — it is <strong>not</strong> Growlanzo revenue and is shown
-                separately from the 5% commission. Withdrawal limits and the exact fee are always
+                separately from the 5% commission. PayPal payouts are Coming Soon. Withdrawal limits and the exact fee are always
                 displayed before you confirm.
               </p>
             </div>

@@ -37,7 +37,7 @@ export function CategoriesPage() {
             Browse all categories and find the right freelancer for your project.
           </p>
           <TipNote tone="info" className="mt-6 max-w-2xl mx-auto text-left">
-            Every category connects you to vetted freelancers with real ratings, verified badges and escrow-protected
+            Every category connects you to skilled freelancers with real ratings, skill badges and escrow-protected
             payments — no matter which skill you need, hiring stays safe and inside Growlanzo.
           </TipNote>
         </div>

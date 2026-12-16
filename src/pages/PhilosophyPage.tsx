@@ -21,7 +21,7 @@ export function PhilosophyPage() {
     {
       icon: Heart,
       title: 'Real-Time Co-Working Synced Canvas',
-      description: 'The era of sending emails, MessageSquare messages, and Columns boards back and forth is over. Growlanzo workspaces feature live canvas boards, type-locked shared notes, WebRTC peer sessions, and transaction ledgers directly side by side.',
+      description: 'The era of sending emails, off-platform chat messages, spreadsheets, and separate task boards back and forth is over. Growlanzo workspaces keep task boards, shared notes and project updates side by side in one place.',
       color: 'from-orange-500 to-orange-600',
       badge: 'Collaboration'
     },
@@ -121,7 +121,7 @@ export function PhilosophyPage() {
           <div className="relative space-y-3">
             <h2 className="font-display text-3xl font-black tracking-tight leading-tight">Ready to experience remote clarity?</h2>
             <p className="text-emerald-100 text-sm max-w-md mx-auto leading-relaxed">
-              Create a free account today to hire vetted creators or find secure projects with integrated payment protection.
+              Create a free account today to hire skilled freelancers or find projects with escrow payment protection.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
               <Link

@@ -14,21 +14,21 @@ export function FeaturesPage() {
     {
       icon: ShieldCheck,
       title: 'Escrow Protection',
-      description: 'Funds remain secured in a virtual escrow pool. Joint-release arbitration sliders resolve dispute splits without locking funds permanently.',
+      description: 'Funds are held in the Growlanzo escrow ledger until approved, or auto-released after the fixed 24-hour review window from delivery. A dispute freezes escrow until human review.',
       color: 'from-emerald-400 to-emerald-500',
       badge: 'Payment'
     },
     {
       icon: Code,
       title: 'Co-Working Canvas',
-      description: 'Live shared Kanban task boards and notes with input focus locking preventing editing collisions. Write code side by side.',
+      description: 'Live shared Kanban task boards and shared notes with input focus locking to prevent editing collisions.',
       color: 'from-orange-400 to-orange-500',
       badge: 'Collaboration'
     },
     {
       icon: Calendar,
       title: 'Huddle Room Scheduler',
-      description: 'Synchronize calendars and launch Live Code Rooms with direct WebRTC peer connections and shared terminals.',
+      description: 'Plan huddles and use the shared workspace tools in one place.',
       color: 'from-amber-400 to-orange-500',
       badge: 'Huddles'
     },

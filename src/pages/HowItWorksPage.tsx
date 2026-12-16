@@ -16,7 +16,7 @@ export function HowItWorksPage() {
     {
       icon: Cpu,
       title: '2. Get AI Matches',
-      description: 'Our matching algorithm analyzes verified freelancer capabilities, rates, availability and recommends the top 3 instant fits.',
+      description: 'Our matching algorithm analyzes freelancer skills, rates, availability and recommends the top 3 instant fits. Matching is merit-based for every account.',
       color: 'from-emerald-500 to-teal-600'
     },
     {
@@ -37,7 +37,7 @@ export function HowItWorksPage() {
     {
       icon: Briefcase,
       title: '1. Build Onboarding Profile',
-      description: 'Fill in your skill tags, rate ranges, and link your verified GitHub or PenTool portfolios to feed our matching algorithm.',
+      description: 'Fill in your skill tags, rate ranges, and link your GitHub or PenTool portfolios to feed our matching algorithm.',
       color: 'from-orange-500 to-orange-600'
     },
     {
@@ -55,7 +55,7 @@ export function HowItWorksPage() {
     {
       icon: Handshake,
       title: '4. Deliver & Get Paid',
-      description: 'Complete milestones on the synced canvas. Once the client approves a milestone, the payout (less the 5% platform fee) is released to your wallet.',
+      description: 'Complete milestones on the synced canvas. Once the client approves a milestone (or the fixed 24-hour review window after delivery ends without a response), the payout less the 5% platform fee is released to your wallet.',
       color: 'from-teal-500 to-teal-700'
     }
   ];
@@ -151,7 +151,7 @@ export function HowItWorksPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="p-3 border border-slate-100 rounded-xl bg-slate-50/50 space-y-4">
               <h4 className="font-bold text-slate-900 text-sm">Escrow Milestones</h4>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">Payment is securely locked. Disputes are handled by structured, joint-release arbitration sliders.</p>
+              <p className="text-xs text-slate-600 leading-relaxed font-medium">Payment is held in the Growlanzo escrow ledger. A dispute freezes escrow and locks workspace evidence until a human reviewer decides the outcome.</p>
             </div>
             <div className="p-3 border border-slate-100 rounded-xl bg-slate-50/50 space-y-4">
               <h4 className="font-bold text-slate-900 text-sm">Real-Time Sync Canvas</h4>
@@ -159,7 +159,7 @@ export function HowItWorksPage() {
             </div>
             <div className="p-3 border border-slate-100 rounded-xl bg-slate-50/50 space-y-4">
               <h4 className="font-bold text-slate-900 text-sm">AI Matchmaking</h4>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">Bids spam is eliminated. Smart profiles automatically link requirements directly to verified talent.</p>
+              <p className="text-xs text-slate-600 leading-relaxed font-medium">Bids spam is reduced. Smart profiles link project requirements directly to skilled freelancers on merit.</p>
             </div>
           </div>
         </div>

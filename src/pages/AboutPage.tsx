@@ -63,7 +63,7 @@ export function AboutPage() {
     {
       icon: Heart,
       title: 'Escrow-First Trust',
-      desc: 'Complete payment security. Funds are safely locked in virtual pools at contract launch and released programmatically only when deliverables are verified.',
+      desc: 'Escrow-first protection. Funds are held in the Growlanzo escrow ledger before work begins and released on approval, or auto-released after the fixed 24-hour review window from delivery. A dispute freezes escrow until human review.',
       color: 'from-amber-500/10 to-orange-500/10',
       iconColor: 'text-amber-600 bg-amber-100',
     },
