@@ -549,7 +549,7 @@ export function PricingPage() {
               How We Make Money
             </h2>
             <p className="text-slate-600 mt-2 text-sm sm:text-base max-w-xl mx-auto">
-              Short and honest: we earn only when work succeeds.
+              Short and honest: we earn only when work is paid or a contest prize is awarded.
             </p>
           </div>
           <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
@@ -557,9 +557,17 @@ export function PricingPage() {
               <li className="flex items-start gap-3">
                 <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />
                 <p className="text-sm text-slate-600">
-                  <strong className="text-slate-900">5% commission</strong> — deducted from the
+                  <strong className="text-slate-900">5% project commission</strong> — deducted from the
                   freelancer&apos;s payout, charged only when released work is paid. Nothing is added
                   to the client&apos;s invoice.
+                </p>
+              </li>
+              <li className="flex items-start gap-3">
+                <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />
+                <p className="text-sm text-slate-600">
+                  <strong className="text-slate-900">5% contest fee</strong> — the client funds only the
+                  prize pool, with nothing added on top. When a contest is awarded, 5% is deducted
+                  from each prize, so the winner receives 95% of it.
                 </p>
               </li>
               <li className="flex items-start gap-3">
