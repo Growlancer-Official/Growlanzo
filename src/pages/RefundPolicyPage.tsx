@@ -14,7 +14,7 @@ export function RefundPolicyPage() {
       icon: ShieldCheck,
       title: 'Released Milestone / Completed Work',
       description:
-        'Once escrow funds are released to the freelancer (by your approval or by automatic release after the review window), the payment is final and is not refundable, except in cases of verified fraud or clear violation of our Terms of Service. Delivered or approved-but-not-yet-released work stays held in escrow and can still go through the dispute process.',
+        'Once escrow funds are released to the freelancer (by your approval or by automatic release after the fixed 24-hour review window from delivery), the payment is final and is not refundable, except in cases of verified fraud or clear violation of our Terms of Service. Delivered or approved-but-not-yet-released work stays held in escrow and can still go through the dispute process.',
     },
     {
       icon: Clock,
@@ -33,6 +33,12 @@ export function RefundPolicyPage() {
       title: 'Revisions & Extra Work',
       description:
         'Services include a stated number of free revisions (shown on the service page before ordering). If you request more revisions than included, the freelancer may charge their published extra-revision rate or a mutually agreed price — never without your consent. Revisions are not refundable once delivered and accepted; disputed revision work follows our standard dispute process.',
+    },
+    {
+      icon: LifeBuoy,
+      title: 'Contests — Prize Pool & 5% Fee',
+      description:
+        'The client funds the full prize pool only; no fee is added on top. When a contest is awarded, a flat 5% platform fee is deducted from the prize, so each winner receives 95% of their prize. If a contest is cancelled before any prize is awarded, the unfunded or held prize pool is returned to the client\'s wallet.',
     },
     {
       icon: RefreshCcw,
@@ -159,8 +165,8 @@ export function RefundPolicyPage() {
                 },
                 {
                   icon: Wrench,
-                  title: 'Verified, certified freelancers',
-                  text: 'Freelancers can earn verified skill badges through our assessments and complete identity verification, so you know who you are hiring before work starts.',
+                  title: 'Skill-checked freelancers',
+                  text: 'Freelancers can earn skill badges through our assessments and profile checks. Full identity verification (KYC) is Coming Soon; until then, basic account checks and the PRO badge rules shown on each profile apply.',
                 },
                 {
                   icon: Lock,

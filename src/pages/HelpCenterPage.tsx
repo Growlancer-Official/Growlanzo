@@ -22,7 +22,7 @@ const faqs: FAQ[] = [
   {
     category: 'Getting Started',
     question: 'What makes Growlanzo different from Upwork or Fiverr?',
-    answer: 'Unlike transactional legacy platforms, Growlanzo introduces a state-of-the-art Real-Time Collaboration Canvas directly built into contract workspaces. This includes shared Kanban boards, a live synced scratchpad for note sharing with type collision locks, real-time messaging, and interactive escrow tracking. We eliminate the friction of switching back and forth between MessageSquare, Columns, and static dashboard screens.',
+    answer: 'Unlike transactional legacy platforms, Growlanzo introduces a state-of-the-art Real-Time Collaboration Canvas directly built into contract workspaces. This includes shared Kanban boards, a live synced scratchpad for note sharing with type collision locks, real-time messaging, and interactive escrow tracking. We remove the friction of switching between off-platform chat apps, spreadsheets, and static dashboard screens.',
   },
   {
     category: 'Getting Started',
@@ -47,7 +47,7 @@ const faqs: FAQ[] = [
   {
     category: 'Payments & Escrow',
     question: 'What is Escrow Protection and how does it secure transactions?',
-    answer: 'When a contract is created, the client funds the contract total into the contract\u2019s escrow balance. Those funds are recorded in Growlanzo\u2019s internal escrow ledger (a bookkeeping hold, not a bank or licensed escrow account) and are not released to the freelancer until the client approves the deliverables, the review window passes, or both sides mutually cancel the agreement. Either party can also open a dispute, which freezes that contract\u2019s escrow until an admin review decides how the funds move.',
+    answer: 'When a contract is created, the client funds the contract total into the contract\u2019s escrow balance. Those funds are recorded in Growlanzo\u2019s internal escrow ledger (a bookkeeping hold, not a bank or licensed escrow account) and are not released to the freelancer until the client approves the deliverables, the fixed 24-hour review window from delivery passes, or both sides mutually cancel the agreement. Either party can also open a dispute, which freezes that contract\u2019s escrow until a human reviewer decides how the funds move.',
   },
   {
     category: 'Payments & Escrow',
@@ -58,6 +58,11 @@ const faqs: FAQ[] = [
     category: 'Payments & Escrow',
     question: 'What happens if a dispute or coordination breakdown occurs?',
     answer: 'If conflict arises, clients can trigger the "Raise Dispute" resolution button in the Milestones & Escrow tab. Once submitted, the contract status is changed to "disputed", which freezes all file uploads, locks escrow funds, and alerts the Growlanzo mediation team who will step in to audit the workspace canvases, logs, and coordinate a fair settlement.',
+  },
+  {
+    category: 'Payments & Escrow',
+    question: 'How do contests work and what fee applies?',
+    answer: 'Clients fund the full prize pool only — no fee is added on top. When a contest is awarded, a flat 5% platform fee is deducted from the prize, so each winner receives 95% of their prize. The prize pool stays in escrow until the contest is awarded.',
   },
   {
     category: 'For Freelancers',
@@ -77,7 +82,7 @@ const faqs: FAQ[] = [
   {
     category: 'Premium & Support',
     question: 'Is there a free trial, and does it need a credit card?',
-    answer: 'Yes, and no. Every new account — freelancer or client — gets one 14-day Premium trial with no credit card and no payment method on file. All Premium features are unlocked for the full 14 days. When the trial ends, nothing is charged: the account returns to the free plan automatically. You can cancel during the trial at any time from the Premium page.',
+    answer: 'Yes, and no. Every new account — freelancer or client — gets one 14-day Premium trial with no credit card and no payment method on file. All Premium features are unlocked for the full 14 days. Basic (free) includes 10 AI assistant messages and 10 AI writings a month for both roles. Pro (₹199/month after the trial) raises both to 1,000 a month and adds advanced analytics, priority support and the PRO badge. Client AI is not unlimited or free for life. When the trial ends, nothing is charged: the account returns to the free plan automatically. You can cancel during the trial at any time from the Premium page.',
   },
   {
     category: 'Premium & Support',

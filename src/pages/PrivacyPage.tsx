@@ -54,7 +54,11 @@ const privacySections: Section[] = [
             </div>
             <div>
               <h3 className="font-bold text-slate-900 text-sm">C. Payment & Verification Parameters</h3>
-              <p className="text-slate-600 text-xs mt-1">Escrow payment coordinates, withdrawal methods (UPI IDs, bank account details with IFSC), and transaction history are stored securely to comply with international KYC (Know Your Customer) and anti-money laundering (AML) protocols. We do not store credit card PIN details on our servers; payment card data is handled by our payment processors in accordance with their security standards.</p>
+              <p className="text-slate-600 text-xs mt-1">Escrow payment details, withdrawal methods (UPI IDs, bank account details with IFSC), and transaction history are stored securely to comply with applicable Indian tax, accounting and anti-money-laundering rules. Identity verification (KYC) is currently Coming Soon and no identity documents are collected at launch (see Section 6). We do not store card PINs on our servers; payment card data is handled by our payment processors under their security standards.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 text-sm">D. Third-Party Processors We Use</h3>
+              <p className="text-slate-600 text-xs mt-1">We share only the data needed for each processor to provide its service, under contractual confidentiality and DPDP Act, 2023 obligations. We never sell personal data. Current processors include: <strong>Supabase</strong> (database, authentication, file storage, server functions); <strong>Razorpay and RazorpayX</strong> (payments, subscriptions and INR payouts; PayPal is not yet active); <strong>Brevo</strong> (transactional and account emails); <strong>AI service providers</strong> accessed through an OpenAI-compatible API (AI assistant, AI writing, support automation and matching assistance); <strong>Vercel</strong> (hosting and, only after consent, cookieless analytics); and <strong>Sentry</strong> (error diagnostics, when enabled, with text masked and media blocked).</p>
             </div>
           </div>
         </>
@@ -108,7 +112,7 @@ const privacySections: Section[] = [
           <ul className="list-disc pl-5 text-slate-600 space-y-4 mb-2 text-sm">
             <li><strong>Active Workspaces:</strong> Completed workspace canvases (Kanban status history, finalized notes) remain archived on your client and freelancer dashboard for reference unless both sides explicitly consent to delete the archive.</li>
             <li><strong>Financial Records:</strong> Transactional logs, escrow allocations, and platform fee billing details are retained for a minimum of seven (7) years to comply with standard audit and taxation requirements.</li>
-            <li><strong>Account Deletion:</strong> Upon filing a profile deletion request under account settings, we will use reasonable efforts to delete your public profile and matches from the database, typically within a few business days. Cached analytical weights are generally purged within 30 days, subject to applicable retention obligations.</li>
+            <li><strong>Account Deletion:</strong> Upon filing a profile deletion request under account settings, we will use reasonable efforts to delete your public profile and matches from the database, typically within a few business days. Derived match-ranking data is generally purged within 30 days, subject to applicable retention obligations.</li>
           </ul>
         </>
       ),
@@ -142,9 +146,15 @@ const privacySections: Section[] = [
               </p>
             </div>
             <div>
-              <h3 className="font-bold text-slate-900 text-sm">D. Retention &amp; Your Rights</h3>
+              <h3 className="font-bold text-slate-900 text-sm">D. Referrals While Verification Is Coming Soon</h3>
               <p className="text-slate-600 text-xs mt-1">
-                Account verification records are retained while your account is active and thereafter only where required by law (for example, tax and financial record-keeping). All rights in Section 8 below (access, correction, erasure, withdrawal of consent) apply to this data, including the right to request correction of a name you entered incorrectly or deletion of your account.
+                Until automated identity verification is live, no KYC-based Grow Coin reward is paid and no identity data is collected for it. A referral relationship is created when a new user signs up with a valid referral code. Each project that the referred user completes and settles pays 5 Grow Coins to each side under the published Grow Coins rules (see the Terms of Service, Section 14). When KYC goes live, its own reward and any new data collection will follow an updated policy and explicit consent.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 text-sm">E. Retention &amp; Your Rights</h3>
+              <p className="text-slate-600 text-xs mt-1">
+                Account verification records, once introduced, will be retained while your account is active and thereafter only where required by law (for example, tax and financial record-keeping). All rights in Section 8 below (access, correction, erasure, withdrawal of consent and grievance redressal) apply, including the right to request correction of a name you entered incorrectly or deletion of your account.
               </p>
             </div>
           </div>
@@ -158,16 +168,19 @@ const privacySections: Section[] = [
       content: (
         <>
           <p className="text-slate-600 leading-relaxed mb-2">
-            To preserve a clean and premium user experience, we keep cookies strictly functional.
+            To preserve a clean and premium user experience, we keep cookies and browser storage strictly functional. Optional analytics is off by default until you allow it.
           </p>
           <p className="text-slate-600 leading-relaxed mb-2">
-            Growlanzo uses cookies to:
+            Growlanzo uses essential cookies and browser local storage to:
           </p>
           <ul className="list-disc pl-5 text-slate-600 space-y-4 mb-2 text-sm">
-            <li>Keep you securely authenticated in your active session.</li>
-            <li>Preserve workspace layout preferences (such as collapsed sidebars or preferred canvas grid viewports).</li>
-            <li>Protect our API endpoints against CSRF (Cross-Site Request Forgery) injections.</li>
+            <li>Keep you securely signed in and protect your session.</li>
+            <li>Remember your cookie choice, layout preferences and in-progress forms such as referral codes and sign-in round-trips.</li>
+            <li>Protect our API endpoints against CSRF (Cross-Site Request Forgery) and abuse.</li>
           </ul>
+          <p className="text-slate-600 leading-relaxed mb-2 text-sm">
+            Aggregate, cookieless analytics (Vercel Web Analytics and Speed Insights) loads only after you allow it. See our <Link to="/cookies" className="text-emerald-600 font-medium hover:underline">Cookie Policy</Link> for the exact storage keys and choices.
+          </p>
           <div className="bg-slate-100 border border-slate-200 rounded-xl p-4 flex gap-3 text-slate-700 text-xs">
             <ShieldAlert className="w-5 h-5 shrink-0 text-slate-500 mt-0.5" />
             <div>
@@ -191,6 +204,7 @@ const privacySections: Section[] = [
           <li><strong>Right to Correction:</strong> You may request correction of inaccurate or incomplete personal information.</li>
           <li><strong>Right to Erasure:</strong> You may request deletion of your personal data, subject to legal retention requirements (e.g., financial records retained for 7 years).</li>
           <li><strong>Right to Withdraw Consent:</strong> You may withdraw consent for data processing at any time, though this may affect your ability to use certain platform features.</li>
+          <li><strong>Right to Grievance Redressal:</strong> You may raise a complaint with our Data Protection Officer; we acknowledge it within 24 hours and aim to resolve it within 15 days.</li>
         </ul>
         <p className="text-slate-600 text-sm">
           As Growlanzo expands to other regions, we will extend equivalent rights to users in those jurisdictions in accordance with local law (e.g., GDPR for EU users, CCPA for California users).
@@ -211,7 +225,7 @@ const privacySections: Section[] = [
       content: (
         <>
           <p className="text-slate-600 leading-relaxed mb-2">
-            If you have questions, comments, or seek to file an appeal regarding the processing of data in a disputed contract workspace, please contact our designated Data Protection Officer (DPO): <strong>Muhammad (Founder &amp; CEO)</strong> at <a href="mailto:support@growlanzo.com" className="text-emerald-600 font-medium hover:underline">support@growlanzo.com</a>. We acknowledge privacy requests within 24 hours and aim to resolve them within 15 days.
+            Growlanzo is operated by <strong>Growlanzo Private Limited (Upcoming)</strong>, India. If you have questions, comments, or seek to file an appeal regarding the processing of data in a disputed contract workspace, please contact our designated Data Protection Officer (DPO): <strong>Mohammad Miran Khan (Founder &amp; CEO &amp; DPO)</strong> at <a href="mailto:support@growlanzo.com" className="text-emerald-600 font-medium hover:underline">support@growlanzo.com</a>. We acknowledge privacy requests within 24 hours and aim to resolve them within 15 days.
           </p>
           <div className="bg-slate-900 rounded-xl p-3 text-white flex flex-col sm:flex-row items-center justify-between gap-3 mt-6">
             <div>

@@ -21,7 +21,7 @@ export function SafetyPage() {
     {
       icon: UserCheck,
       title: 'Identity Verification — Coming Soon',
-      description: 'Advanced identity verification (KYC) will be introduced in a future Growlanzo update and is not part of the Beta. For now, accounts go through basic checks: full name, confirmed email and a confirmed phone number, visible in account settings. There is no public verified badge, and no government identity documents are collected during the Beta. The green PRO badge you may see on a profile means an active Premium subscription only — it is never an identity check or a ranking boost.',
+      description: 'Identity verification (KYC) is Coming Soon and is not yet available to either role. For now, accounts go through basic checks: full name, confirmed email and a confirmed phone number, visible in account settings. There is no public verified badge, and no government identity documents are collected today. Referral rewards that depend on KYC are on hold while verification is not live; project-based Grow Coin credits still follow the published rules for completed, settled projects. The green PRO badge on a profile means an active Premium subscription only — it is never an identity check or a ranking boost.',
       color: 'from-orange-500 to-orange-600',
       badge: 'Coming Soon'
     },

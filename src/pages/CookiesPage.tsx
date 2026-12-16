@@ -13,9 +13,9 @@ export function CookiesPage() {
       icon: Lock,
       title: 'Strictly necessary — always on',
       description:
-        'Required for the platform to function. These keep you signed in, protect your session, and remember the analytics choice you make in cookie preferences. They cannot be switched off, because GitHub/LinkedIn sign-in cannot work without them.',
+        'Required for the platform to function. These keep you signed in, protect your session, remember your cookie choice and carry a sign-in or referral code through a redirect. They cannot be switched off, because GitHub/LinkedIn sign-in cannot work without them. Some keys keep the internal prefix growlancer_ from an earlier codebase name; they belong to Growlanzo and hold only the items listed here.',
       examples:
-        'sb-<project>-auth-token (Supabase session in localStorage), growlancer_last_activity (24-hour inactivity sign-out), growlancer_consent (this choice), growlancer_oauth_provider / growlancer_oauth_role (survive the provider round-trip)',
+        'sb-<project>-auth-token (Supabase session in localStorage), growlancer_consent (this choice), growlancer_oauth_provider / growlancer_oauth_role / growlancer_oauth_pending (sign-in round-trip), growlancer_pending_ref / growlancer_ref_done_<id> (referral code round-trip)',
     },
     {
       icon: BarChart3,
@@ -26,9 +26,16 @@ export function CookiesPage() {
     },
     {
       icon: ShieldCheck,
+      title: 'Error diagnostics — when enabled',
+      description:
+        'If Sentry error monitoring is configured for the deployment, it records technical error reports to help us fix bugs. Session replay is masked (text hidden, media blocked) and it is never used for advertising or cross-site tracking. It does not track you across other sites.',
+      examples: 'Technical error reports, masked diagnostic replay when enabled',
+    },
+    {
+      icon: ShieldCheck,
       title: 'Advertising and tracking — not used',
       description:
-        'Growlanzo does not run advertising, retargeting, cross-site tracking pixels, session recording, or behavioural profiling. There is no marketing consent to give because there is nothing to opt in to.',
+        'Growlanzo does not run advertising, retargeting, cross-site tracking pixels, or behavioural profiling. There is no marketing consent to give because there is nothing to opt in to.',
       examples: 'None',
     },
   ];

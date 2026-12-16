@@ -100,16 +100,16 @@ export function EscrowPolicyPage() {
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Deducted from the freelancer’s payout, never added to the client’s price. The client pays
               the agreed amount; when it is released, 5% is withheld and 95% reaches the
-              freelancer’s wallet. There is no listing fee and no other platform fee.
+              freelancer’s wallet. There is no listing fee and no other compulsory platform fee. Premium is optional.
             </p>
           </div>
           <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Payout processing: 2%</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              When a freelancer withdraws wallet funds, the payment processor (Razorpay/PayPal)
-              charges a <strong>2% transfer fee</strong>. This is the processor's actual cost — it is
+              When a freelancer withdraws wallet funds in INR, the payment processor (RazorpayX)
+              charges a <strong>2% pass-through transfer fee</strong>. This is the processor's actual cost — it is
               <strong> not</strong> Growlanzo profit and is shown separately from the 5% commission,
-              before you confirm any withdrawal.
+              before you confirm any withdrawal. PayPal payouts are not yet active and are planned as a future option (Coming Soon).
             </p>
           </div>
           <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
@@ -132,6 +132,14 @@ export function EscrowPolicyPage() {
             </p>
           </div>
           <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
+            <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Contests: 5% from the prize</h3>
+            <p className="text-xs text-slate-600 leading-relaxed font-medium">
+              The client funds the full prize pool only — no fee is added on top. When a contest is awarded,
+              a flat <strong>5% platform fee</strong> is deducted from the prize, so each winner receives
+              <strong> 95%</strong> of their prize. The client pays nothing beyond the prize pool.
+            </p>
+          </div>
+          <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Team Projects: independent contracts</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               In a Team Project, every freelancer's contract is <strong>independent</strong> — its own
@@ -143,10 +151,10 @@ export function EscrowPolicyPage() {
           <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">How we make money</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Only the <strong>5% commission when work is successfully released</strong>. No listing fee,
-              no hidden charge, no forced subscription. Premium ({formatCurrency(199)}/month) is
-              optional and only unlocks AI capacity, advanced analytics, priority support and the PRO
-              badge — never ranking or visibility.
+              The <strong>5% commission when work is successfully released</strong>, and the same 5% fee
+              deducted from awarded contest prizes. No listing fee, no hidden charge, no forced subscription.
+              Premium ({formatCurrency(199)}/month) is optional and only unlocks AI capacity, advanced analytics,
+              priority support and the PRO badge — never ranking or visibility.
             </p>
           </div>
         </div>

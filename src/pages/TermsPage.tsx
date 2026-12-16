@@ -19,7 +19,7 @@ const termsSections: Section[] = [
     content: (
         <>
           <p className="text-slate-600 leading-relaxed mb-2">
-            Welcome to Growlanzo ("Platform", "we", "us", or "our"). These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you", "User", "Client", or "Freelancer") and Growlanzo, concerning your access to and use of our website, applications, and services.
+            Welcome to Growlanzo ("Platform", "we", "us", or "our"). Growlanzo is the brand name; the platform is operated by Growlanzo Private Limited (Upcoming), India. These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you", "User", "Client", or "Freelancer") and Growlanzo Private Limited (Upcoming), concerning your access to and use of our website, applications, and services.
           </p>
           <p className="text-slate-600 leading-relaxed mb-2">
             By accessing the Platform, creating an account, or clicking "Accept", you acknowledge that you have read, understood, and agree to be bound by all of these Terms. If you do not agree with all of these terms, you are expressly prohibited from using the Platform and must discontinue use immediately.
@@ -82,12 +82,15 @@ const termsSections: Section[] = [
                 </p>
                 <div className="mt-3 p-3 bg-amber-50 border border-amber-200 rounded-xl">
                   <p className="text-xs text-amber-800 font-medium">
-                    <strong>Note:</strong> A separate payment-processing fee may apply when you withdraw funds from your wallet, charged by our payment processor, not by Growlanzo. As of the date of these Terms, RazorpayX (India) withdrawals incur a 2% processing fee, though this rate may change from time to time. PayPal withdrawals are coming soon. Any current applicable fees are clearly displayed before you confirm any transaction or withdrawal.
+                    <strong>Note:</strong> A separate payment-processing fee may apply when you withdraw funds from your wallet. It is charged by our payment processor, not by Growlanzo. RazorpayX (India) withdrawals currently incur a 2% processing fee, which is shown before you confirm a withdrawal and may change from time to time. PayPal payouts are not yet active and are planned as a future option (Coming Soon). All payments are settled in INR (₹).
                   </p>
                 </div>
               </div>
             </div>
           </div>
+          <p className="text-slate-600 leading-relaxed text-sm mb-2">
+            <strong>Contests:</strong> The Client funds the full prize pool only; no fee is added on top. When a contest is awarded, a flat 5% platform fee is deducted from the prize, so each winner receives 95% of their prize. The same 5% rule applies to contests and to regular contracts.
+          </p>
           <p className="text-slate-600 leading-relaxed text-sm">
             All prices and payouts are calculated in INR (₹). Platform fees may be updated from time to time, and the fees applicable at the time of a transaction will apply. Platform fees are non-refundable once work on a milestone has commenced or the escrow payment has been released to the Freelancer.
           </p>
@@ -184,8 +187,8 @@ const termsSections: Section[] = [
             Prohibited actions include:
           </p>
           <ul className="list-disc pl-5 text-slate-600 space-y-4 mb-2 text-sm">
-            <li>Exchanging direct emails, phone numbers, MessageSquare invites, or social accounts prior to a contract being funded.</li>
-            <li>Soliciting, suggesting, or accepting direct payments outside of the Growlanzo system (e.g. direct PayPal, wire transfers, crypto payments) for projects initially sourced on Growlanzo.</li>
+            <li>Exchanging direct emails, phone numbers, off-platform messaging invites or contact details, or social accounts prior to a contract being funded.</li>
+            <li>Soliciting, suggesting, or accepting direct payments outside of the Growlanzo system (for example bank transfers, UPI, PayPal, wire transfers or crypto payments) for projects initially sourced on Growlanzo.</li>
             <li>Registering multiple user accounts under fake identities to game our AI matching systems or bypass platform suspension restrictions.</li>
           </ul>
           <p className="text-slate-600 text-sm">
@@ -250,6 +253,7 @@ const termsSections: Section[] = [
             <li><strong>Not Professional Advice:</strong> AI-generated recommendations, including matching suggestions and dispute analysis, should not be treated as legal, financial, tax, or other professional advice.</li>
             <li><strong>No Guarantee of Outcomes:</strong> AI assistance does not guarantee project success, matching quality, or any particular outcome. Outputs may occasionally require human review or correction.</li>
             <li><strong>AI Writing Is Your Responsibility:</strong> Text generated by our AI writing feature (titles, descriptions, cover messages, service listings) is a suggestion — you are responsible for reviewing, editing, and confirming that any AI-generated content you publish is accurate, original, and complies with these Terms and applicable law.</li>
+            <li><strong>AI Usage Limits:</strong> The free Basic plan includes 10 AI assistant messages per month and 10 AI writings per month for both Clients and Freelancers. Pro (₹199/month after a 14-day free trial) includes 1,000 AI assistant messages per month and 1,000 AI writings per month plus priority support. Client AI is not unlimited or free for life.</li>
           </ul>
         </>
       ),
@@ -282,7 +286,7 @@ const termsSections: Section[] = [
             The only public badge is the green <strong>PRO badge</strong>, and it means one thing only: an active Premium subscription. It is not a government-issued identity certification, not a KYC or background check, not a creditworthiness assessment, and not a representation of professional qualifications. You may not describe it as any of those.
           </p>
           <ul className="list-disc pl-5 text-slate-600 space-y-4 mb-2 text-sm">
-            <li><strong>Premium plans:</strong> one optional plan per role (freelancer or client) at <strong>₹199/month</strong>, flat. It unlocks AI capacity, advanced analytics, priority support and the PRO badge. It never changes commission, ranking, matching or visibility, which stay merit-based and identical for every account.</li>
+            <li><strong>Premium plans:</strong> one optional plan per role (freelancer or client) at <strong>₹199/month</strong>, flat. Basic (free, both roles) includes 10 AI assistant messages per month and 10 AI writings per month. Pro includes 1,000 AI assistant messages per month and 1,000 AI writings per month, advanced analytics, priority support and the PRO badge. Client AI is not unlimited or free for life. Premium never changes commission, ranking, matching or visibility, which stay merit-based and identical for every account.</li>
             <li><strong>14-day free trial, no card:</strong> every new account gets one Premium trial of 14 days with no credit card and no payment method on file. All Premium features are available for the full period. When the trial ends it expires on its own: nothing is charged, no paid subscription starts, and the account returns to the free plan.</li>
             <li><strong>One trial per account:</strong> a trial is granted once per account/email, ever. Creating additional accounts to obtain further trials is prohibited and may result in account action.</li>
             <li><strong>Cancellation:</strong> you may cancel at any time, including during the trial, from the Premium page. You keep Premium until the end of the current period (or the trial end). Paid periods are not automatically charged again by Growlanzo: renewal happens when you choose to renew.</li>
@@ -316,15 +320,15 @@ const termsSections: Section[] = [
       content: (
         <>
           <p className="text-slate-600 leading-relaxed mb-2">
-            Grow Coins are a rewards currency: <strong>1 Grow Coin = ₹1</strong>, whole coins only. You earn them through real platform activity — never by signing up. When a referral relationship is confirmed — the referred user's identity is approved by a real verification provider — <strong>5 coins are credited to each side</strong>. Every project that referred user completes afterwards credits <strong>5 coins to each side again</strong>, for as long as the relationship exists, with no monthly or lifetime cap. Automated development-mode or sandbox verification results never earn coins.
+            Grow Coins are a rewards currency: <strong>1 Grow Coin = ₹1</strong>, whole coins only. You start with <strong>0 coins</strong> and earn them through real platform activity — never by signing up. Identity verification (KYC) is currently <strong>Coming Soon</strong> and is not yet available to either role. Until automated KYC is live, the one-time KYC referral reward is on hold and no coins are paid for identity verification. A referral link is created when a new user signs up with a valid referral code, and every project that reached the completed and settled stage by the referred user credits <strong>5 coins to each side</strong> for as long as the relationship exists. Referral earnings as a referrer are capped per calendar month at 199 coins for freelancers and 100 coins for clients, resetting on the 1st; there is no lifetime cap. Once KYC goes live, its 5+5 referral reward will apply as published. Automated development-mode or sandbox verification results never earn coins.
           </p>
           <p className="text-slate-600 leading-relaxed mb-2">
-            Freelancers and clients can each exchange 199 coins for one month of Premium — one coin is ₹1, so the coin price is exactly the ₹199 monthly price with no extra charge. Clients can also apply coins as a ₹1-per-coin discount at checkout, from 100 coins upward. Posting a custom project normally needs a 100-coin credit; while a client's Premium is active that credit is issued for 0 coins. Cash withdrawal is not open yet and is shown as “coming soon” for both roles; coins do not expire while it is unavailable. Automated development-mode or sandbox verification results never earn coins.
+            Freelancers and clients can each exchange 199 coins for one month of Premium — one coin is ₹1, so the coin price is exactly the ₹199 monthly price with no extra charge. Clients can also apply coins as a ₹1-per-coin discount at checkout, from 100 coins upward. Posting a custom project normally needs a 100-coin credit; while a client's Premium is active that credit is issued for 0 coins. Cash bank withdrawal is not open yet and is shown as “Coming Soon” for both roles; coins do not expire while it is unavailable.
           </p>
           <ul className="list-disc pl-5 text-slate-600 space-y-2 mb-2 text-sm">
             <li><strong>No cash value except redemption</strong> — coins cannot be sold, transferred or gifted outside the published redemption routes.</li>
             <li><strong>No expiry</strong> — coins do not lapse.</li>
-            <li><strong>Correction &amp; clawback</strong> — coins credited in error or obtained through fraud, abuse, or fake accounts may be removed, and an admin adjustment can never leave a negative balance.</li>
+            <li><strong>Correction &amp; clawback</strong> — coins credited in error or obtained through fraud, abuse, or fake accounts may be removed. An admin adjustment can reduce a balance, but it can never make the balance negative.</li>
             <li><strong>Tax</strong> — coins have a real rupee value; any tax on redemptions is the recipient's responsibility.</li>
             <li><strong>Public leaderboard</strong> — top referrers are shown by display name and avatar only; email, phone and balances are never published.</li>
             <li><strong>No ranking influence</strong> — coins never affect search visibility, matching or ranking. Those stay 100% merit-based.</li>
@@ -342,7 +346,7 @@ const termsSections: Section[] = [
             These Terms of Service shall be governed by and construed in accordance with the laws of India, without regard to conflict of law principles.
           </p>
           <p className="text-slate-600 leading-relaxed mb-2">
-            Growlanzo is operated by <strong>Muhammad (Founder &amp; CEO)</strong>, India. For legal notices, grievances, or complaints, contact our grievance officer at <a href="mailto:support@growlanzo.com" className="text-emerald-600 font-medium hover:underline">support@growlanzo.com</a>. We acknowledge grievances within 24 hours and aim to resolve them within 15 days, in line with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.
+            Growlanzo is operated by <strong>Growlanzo Private Limited (Upcoming)</strong>, India, founded by <strong>Mohammad Miran Khan (Founder &amp; CEO)</strong>, who also serves as the grievance officer. For legal notices, grievances, or complaints, contact <a href="mailto:support@growlanzo.com" className="text-emerald-600 font-medium hover:underline">support@growlanzo.com</a>. We acknowledge grievances within 24 hours and aim to resolve them within 15 days, in line with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.
           </p>
           <p className="text-slate-600 leading-relaxed mb-2">
             If any provision of these Terms is deemed invalid or unenforceable, that specific clause shall be severed, and the remaining provisions shall continue in full force and effect.
