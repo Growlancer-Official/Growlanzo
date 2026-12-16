@@ -370,8 +370,8 @@ function domainReadiness() {
     read('supabase/functions/_shared/cors.ts').includes("'https://growlancer-mrkhan154212s-projects.vercel.app'");
   corsOk ? ok('CORS allow-list covers apex + www') : bad('CORS allow-list is missing the .com origins');
 
-  const sitemapOk = read('public/sitemap.xml').includes('<loc>https://growlanzo.com/</loc>');
-  const robotsOk = read('public/robots.txt').includes('https://growlanzo.com/sitemap.xml');
+  const sitemapOk = read('public/sitemap.xml').includes('<loc>https://www.growlanzo.com/</loc>');
+  const robotsOk = read('public/robots.txt').includes('https://www.growlanzo.com/sitemap.xml');
   sitemapOk ? ok('sitemap.xml uses growlanzo.com') : warn('sitemap.xml does not use growlanzo.com');
   robotsOk ? ok('robots.txt points at growlanzo.com sitemap') : warn('robots.txt is not on growlanzo.com');
 

@@ -108,9 +108,9 @@ describe('per-page metadata', () => {
   it('collapses the two alias URLs onto their primary page', () => {
     // Both pairs render the same component, so without this they ship duplicate
     // titles and compete with each other in search results.
-    expect(canonicalUrl('/certificate')).toBe('https://growlanzo.com/verify-certificate');
-    expect(canonicalUrl('/internships')).toBe('https://growlanzo.com/careers');
-    expect(canonicalUrl('/pricing')).toBe('https://growlanzo.com/pricing');
+    expect(canonicalUrl('/certificate')).toBe('https://www.growlanzo.com/verify-certificate');
+    expect(canonicalUrl('/internships')).toBe('https://www.growlanzo.com/careers');
+    expect(canonicalUrl('/pricing')).toBe('https://www.growlanzo.com/pricing');
   });
 
   it('treats a trailing slash as the same page', () => {

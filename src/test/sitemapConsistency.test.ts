@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
 import { PUBLIC_PRERENDER_URLS } from '../../pages/prerenderUrls';
 import { canonicalUrl, resolveMeta } from '../lib/routeMeta';
 
-const SITE = 'https://growlanzo.com';
+const SITE = 'https://www.growlanzo.com';
 const sitemap = readFileSync(join(process.cwd(), 'public/sitemap.xml'), 'utf8');
 const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((m) => m[1].trim())

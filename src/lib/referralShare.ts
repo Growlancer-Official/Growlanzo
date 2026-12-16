@@ -27,7 +27,7 @@ export type ReferralShareContext = {
 
 export type ReferralShareResult = 'shared' | 'copied' | 'downloaded' | 'cancelled' | 'failed';
 
-const SITE_URL = 'https://growlanzo.com';
+const SITE_URL = 'https://www.growlanzo.com';
 const CARD_WIDTH = 1200;
 const CARD_HEIGHT = 630;
 // The Growlanzo mark, square — it lands inside the white tile the card draws.

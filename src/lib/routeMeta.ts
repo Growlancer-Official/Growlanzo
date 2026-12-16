@@ -16,7 +16,9 @@
  * /pricing, /terms and /privacy.
  */
 
-export const SITE_URL = 'https://growlanzo.com';
+// The live site serves on www; the apex (growlanzo.com) redirects to www.
+// Canonical, OG and sitemap URLs use this host so they never point at a redirect.
+export const SITE_URL = 'https://www.growlanzo.com';
 export const SITE_NAME = 'Growlanzo';
 export const DEFAULT_TITLE = 'Growlanzo — AI-Powered Freelancing Marketplace';
 export const DEFAULT_DESCRIPTION =

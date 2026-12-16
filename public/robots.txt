@@ -21,4 +21,4 @@ Disallow: /settings
 Disallow: /signup
 Disallow: /wallet
 
-Sitemap: https://growlanzo.com/sitemap.xml
+Sitemap: https://www.growlanzo.com/sitemap.xml
