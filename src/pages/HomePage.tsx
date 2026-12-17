@@ -1398,7 +1398,27 @@ function PreviewCarousel() {
   const slides = [ProductWindowSection, ProductBentoSection, UniqueFeaturesSection];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [height, setHeight] = useState<number | undefined>(undefined);
+  const [offset, setOffset] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<number | null>(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const measure = () => {
+      const children = Array.from(track.children) as HTMLElement[];
+      const heights = children.map((c) => c.offsetHeight);
+      const offsets: number[] = [0];
+      for (let i = 1; i < heights.length; i++) offsets[i] = offsets[i - 1] + heights[i - 1];
+      setHeight(heights[idx]);
+      setOffset(offsets[idx]);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
+    return () => ro.disconnect();
+  }, [idx]);
 
   useEffect(() => {
     if (paused) return;
@@ -1412,26 +1432,28 @@ function PreviewCarousel() {
     <section className="relative py-4 sm:py-6">
       <div className={CONTAINER}>
         <div
-          className="relative overflow-hidden rounded-2xl"
+          className="relative overflow-hidden rounded-2xl transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{ height: height ? `${height}px` : undefined }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          onTouchStart={(e) => { touchStart.current = e.touches[0].clientX; }}
+          onTouchStart={(e) => { touchStart.current = e.touches[0].clientY; }}
           onTouchEnd={(e) => {
             if (touchStart.current === null) return;
-            const dx = e.changedTouches[0].clientX - touchStart.current;
+            const dy = e.changedTouches[0].clientY - touchStart.current;
             touchStart.current = null;
-            if (Math.abs(dx) > 50) {
-              if (dx < 0) setIdx((i) => (i + 1) % slides.length);
+            if (Math.abs(dy) > 50) {
+              if (dy < 0) setIdx((i) => (i + 1) % slides.length);
               else setIdx((i) => (i - 1 + slides.length) % slides.length);
             }
           }}
         >
           <div
-            className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            style={{ transform: `translateX(-${idx * 100}%)` }}
+            ref={trackRef}
+            className="flex flex-col transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ transform: `translateY(-${offset}px)` }}
           >
             {slides.map((Slide, i) => (
-              <div key={i} className="w-full shrink-0">
+              <div key={i} className="w-full shrink-0" style={{ height: 'auto' }}>
                 <Slide />
               </div>
             ))}
