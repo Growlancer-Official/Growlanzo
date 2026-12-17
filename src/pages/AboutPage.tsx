@@ -57,7 +57,7 @@ export function AboutPage() {
       icon: Target,
       title: 'AI Precision Matching',
       desc: 'No more generic bidding pools. Our multi-variable semantic matching aligns the exact freelancer skills with the client project guidelines in seconds.',
-      color: 'from-[#24BA35]/10 /10',
+      color: 'bg-[#24BA35]/10 /10',
       iconColor: 'text-[#14861F] bg-[#EAF5EA]',
     },
     {
@@ -71,7 +71,7 @@ export function AboutPage() {
       icon: Globe,
       title: 'Real-Time Co-Working',
       desc: 'Work borders are obsolete. Our system bridges team coordinates across distances, providing micro-second syncing of tasks, note scratchpads, and secure assets.',
-      color: 'from-[#24BA35]/10 /10',
+      color: 'bg-[#24BA35]/10 /10',
       iconColor: 'text-[#14861F] bg-[#EAF5EA]',
     },
     {
@@ -203,7 +203,7 @@ export function AboutPage() {
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20 sm:mt-28">
         {/* Section Label */}
         <div className="text-center space-y-3 mb-10 sm:mb-14">
-          <span className="inline-flex items-center gap-3 px-4 py-1.5  from-[#24BA35]/20 /20 text-[#14861F] font-bold rounded-full border border-[#24BA35] text-xs uppercase tracking-wider">
+          <span className="inline-flex items-center gap-3 px-4 py-1.5  bg-[#24BA35]/20 /20 text-[#14861F] font-bold rounded-full border border-[#24BA35] text-xs uppercase tracking-wider">
             <Star className="w-4 h-4" fill="currentColor" />
             Leadership &amp; Vision
           </span>
@@ -218,8 +218,8 @@ export function AboutPage() {
         <div className="bg-[#0B0F0C] rounded-[1.25rem] sm:rounded-[2rem] p-[1.5px]">
           <div className="bg-[#0B1120] rounded-[calc(1.25rem-1.5px)] sm:rounded-[calc(2rem-1.5px)] p-3 sm:p-4 md:p-10 relative overflow-hidden">
             {/* Decorative background */}
-            <div className="absolute top-0 right-0 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px]  from-[#24BA35]/5 /5 rounded-full -mr-40 -mt-40"></div>
-            <div className="absolute bottom-0 left-0 w-[200px] sm:w-[400px] h-[200px] sm:h-[400px]  from-[#14861F]/5 /5 rounded-full -ml-32 -mb-32"></div>
+            <div className="absolute top-0 right-0 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px]  bg-[#24BA35]/5 /5 rounded-full -mr-40 -mt-40"></div>
+            <div className="absolute bottom-0 left-0 w-[200px] sm:w-[400px] h-[200px] sm:h-[400px]  bg-[#14861F]/5 /5 rounded-full -ml-32 -mb-32"></div>
             <div className="hidden sm:block absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiMxMEI5ODEiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40"></div>
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-5 gap-3 lg:gap-10 items-center">
@@ -254,7 +254,7 @@ export function AboutPage() {
                 </div>
 
                 {/* Divider */}
-                <div className="w-12 h-0.5  from-[#24BA35]/60 to-transparent mx-auto lg:mx-0" />
+                <div className="w-12 h-0.5  bg-[#24BA35]/60 to-transparent mx-auto lg:mx-0" />
 
                 {/* Bio */}
                 <div className="space-y-3 max-w-xl">

@@ -52,7 +52,7 @@ export function PhilosophyPage() {
       </header>
 
       {/* Hero section */}
-      <section className="gz-hero relative py-24 overflow-hidden   via-[#0B0F0C] to-[#14861F] text-white border-b border-white/10">
+      <section className="gz-hero relative py-24 overflow-hidden   bg-[#0B0F0C] bg-[#14861F] text-white border-b border-white/10">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#24BA35] rounded-full -mr-40 -mt-40"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500/10 rounded-full -ml-40 -mb-20"></div>
 

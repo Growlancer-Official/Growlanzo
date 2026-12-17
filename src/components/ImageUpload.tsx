@@ -238,7 +238,7 @@ export function ImageUpload({
               stays small) — this gives the img a definite box to fit inside,
               otherwise a tall image would overflow and get cropped. */}
           <div
-            className={`relative rounded-xl overflow-hidden border-2 border-[#E6E3DB] group  from-[#F7F6F2] via-[#F7F6F2] to-[#E6E3DB] ${compact ? 'max-h-44' : ''}`}
+            className={`relative rounded-xl overflow-hidden border-2 border-[#E6E3DB] group  bg-[#F7F6F2] bg-[#F7F6F2] bg-[#E6E3DB] ${compact ? 'max-h-44' : ''}`}
             style={{ aspectRatio, minHeight: compact ? undefined : '140px' }}
           >
             <img

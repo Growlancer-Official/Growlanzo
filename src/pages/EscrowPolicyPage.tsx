@@ -162,7 +162,7 @@ export function EscrowPolicyPage() {
 
       {/* Mediation Details */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
-        <div className="  via-[#0B0F0C] to-[#14861F] rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden ">
+        <div className="  bg-[#0B0F0C] bg-[#14861F] rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden ">
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#24BA35] rounded-full -mr-20 -mt-20"></div>
           
           <div className="relative space-y-3">

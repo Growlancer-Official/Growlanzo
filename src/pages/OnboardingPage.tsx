@@ -605,7 +605,7 @@ export function OnboardingPage() {
   const canProceed = isFormValid();
 
   return (
-    <div className="min-h-screen  from-[#F7F6F2] to-[#EAF5EA]/30 flex flex-col">
+    <div className="min-h-screen  bg-[#F7F6F2] bg-[#EAF5EA]/30 flex flex-col">
       {/* Header */}
       <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">

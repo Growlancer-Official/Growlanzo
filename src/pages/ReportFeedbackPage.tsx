@@ -180,7 +180,7 @@ export function ReportFeedbackPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="gz-hero relative py-16 sm:py-20 overflow-hidden  from-[#0B0F0C]  to-[#0B0F0C] text-white border-b border-white/10">
+      <section className="gz-hero relative py-16 sm:py-20 overflow-hidden  bg-[#0B0F0C]  bg-[#0B0F0C] text-white border-b border-white/10">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#24BA35] rounded-full -mr-20 -mt-20"></div>
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#24BA35] rounded-full -ml-20 -mb-20"></div>
 

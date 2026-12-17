@@ -545,7 +545,7 @@ export function ProSubscriptionPage() {
       )}
 
       {/* Trial strip — the promise above the price, not hidden in the FAQ. */}
-      <div className="rounded-xl border border-[#E6E3DB]  from-[#EAF5EA]  px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+      <div className="rounded-xl border border-[#E6E3DB]  bg-[#EAF5EA]  px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
         <span className="inline-flex items-center gap-2 font-bold text-[#14861F] text-sm">
           <Sparkles className="w-4 h-4" />
           14 days free — no card required

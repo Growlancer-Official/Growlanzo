@@ -251,7 +251,7 @@ export function ServicesCatalogPage() {
                   className="bg-white rounded-xl border border-[#F7F6F2] overflow-hidden  hover: hover:-translate-y-1 transition-all duration-300 group"
                 >
                   {/* Thumbnail */}
-                  <div className="aspect-video  from-[#F7F6F2] to-[#F7F6F2] relative overflow-hidden">
+                  <div className="aspect-video  bg-[#F7F6F2] bg-[#F7F6F2] relative overflow-hidden">
                     {service.image_url ? (
                       <img src={service.image_url} alt={service.title} className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300" loading="lazy" />
                     ) : (
