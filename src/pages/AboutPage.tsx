@@ -285,7 +285,7 @@ export function AboutPage() {
                 {/* Signature Area */}
                 <div className="flex flex-col sm:flex-row items-center gap-3 pt-1">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full  from-[#24BA35]  flex items-center justify-center text-white font-bold text-xs   shrink-0">
+                    <div className="w-9 h-9 rounded-full  bg-[#24BA35] flex items-center justify-center text-white font-bold text-xs shrink-0">
                       MM
                     </div>
                     <div className="text-left">

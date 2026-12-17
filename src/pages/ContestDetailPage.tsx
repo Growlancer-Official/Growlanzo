@@ -394,7 +394,7 @@ export function ContestDetailPage() {
             {/* Sidebar Stats */}
             <div className="lg:w-80 space-y-4">
               {/* Prize Card */}
-              <div className=" from-[#24BA35]  rounded-xl p-3 text-white">
+              <div className=" bg-[#14861F] rounded-xl p-3 text-white">
                 <div className="flex items-center gap-3 mb-2">
                   <Trophy className="w-6 h-6" />
                   <span className="font-bold">Prize Pool</span>

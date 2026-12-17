@@ -334,7 +334,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
           )}
 
           {/* AI Support Banner */}
-          <div className="mt-8  from-[#14861F] to-[#14861F] rounded-[2rem] p-3 text-white flex flex-col sm:flex-row items-center justify-between gap-3  ">
+          <div className="mt-8  bg-[#14861F] rounded-[2rem] p-3 text-white flex flex-col sm:flex-row items-center justify-between gap-3 ">
             <div>
               <h3 className="font-bold text-lg leading-tight">Still not solved?</h3>
               <p className="text-[#EAF5EA] text-xs mt-1">Ask the AI support chat for a step-by-step fix. If it cannot solve the issue, the human team takes over in the same app.</p>

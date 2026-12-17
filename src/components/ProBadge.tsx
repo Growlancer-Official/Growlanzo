@@ -55,7 +55,7 @@ export function ProBadge({ size = 'sm', className = '', placement = 'top' }: Pro
 
   const below = placement === 'bottom';
 
-  const base = `relative group inline-flex items-center justify-center rounded-full  from-[#24BA35] to-[#14861F] text-white font-extrabold uppercase tracking-wider  ${sizes.pill} ${className}`;
+  const base = `relative group inline-flex items-center justify-center rounded-full bg-[#14861F] text-white font-extrabold uppercase tracking-wider ${sizes.pill} ${className}`;
 
   return (
     <span className={base} role="img" aria-label="Growlanzo Premium member">

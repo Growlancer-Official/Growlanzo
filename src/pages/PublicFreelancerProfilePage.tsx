@@ -498,7 +498,7 @@ export function PublicFreelancerProfilePage() {
   return (
     <div className="min-h-screen bg-cream">
       {/* Hero Section */}
-      <div className="relative  from-[#14861F] via-[#14861F]  text-white overflow-hidden">
+      <div className="relative  bg-[#14861F] text-white overflow-hidden">
         {/* Decorative glow */}
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full pointer-events-none" />
         <div className="absolute -bottom-32 -left-16 w-80 h-80 bg-teal-300/10 rounded-full pointer-events-none" />

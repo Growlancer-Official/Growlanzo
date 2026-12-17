@@ -121,7 +121,7 @@ export function RefundPolicyPage() {
         <div className="space-y-4">
           {scenarios.map((s, i) => (
             <div key={i} className="bg-white rounded-xl p-3 border border-[#E6E3DB]  flex flex-col sm:flex-row items-start gap-3 hover:border-[#24BA35] transition-colors group">
-              <div className={`w-14 h-14 rounded-xl  from-[#24BA35] to-[#14861F] text-white flex items-center justify-center shrink-0  group-hover:scale-105 transition-transform`}>
+              <div className={`w-14 h-14 rounded-xl  bg-[#14861F] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform`}>
                 <s.icon className="w-7 h-7" />
               </div>
               <div className="space-y-1">

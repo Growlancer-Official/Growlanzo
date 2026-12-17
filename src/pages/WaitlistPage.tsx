@@ -85,7 +85,7 @@ export function WaitlistPage() {
         <div className="bg-white rounded-xl  border border-[#E6E3DB] p-4 md:p-12 text-center">
           {/* Icon */}
           <div className="flex justify-center mb-3">
-            <div className="h-20 w-20 rounded-xl  from-[#24BA35] to-[#14861F] flex items-center justify-center  ">
+            <div className="h-20 w-20 rounded-xl  bg-[#14861F] flex items-center justify-center ">
               <Globe className="w-10 h-10 text-white" />
             </div>
           </div>

@@ -718,7 +718,7 @@ export function AIChatSupport({
       <div className="flex-none border-b border-[#F7F6F2] px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg  from-[#24BA35] to-[#14861F] text-[13px] font-extrabold text-white">
+            <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg  bg-[#14861F] text-[13px] font-extrabold text-white">
               G
             </span>
             <h3 className="truncate text-[13px] font-bold text-[#0B0F0C]">{heading}</h3>
@@ -851,7 +851,7 @@ export function AIChatSupport({
                 <span
                   className={`mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md text-[10px] font-bold ${
                     isAssistant
-                      ? ' from-[#24BA35] to-[#14861F] text-white'
+                      ? ' bg-[#14861F] text-white'
                       : 'bg-[#E6E3DB] text-[#6A716B]'
                   }`}
                   aria-hidden
