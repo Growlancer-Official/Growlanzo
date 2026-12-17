@@ -806,9 +806,9 @@ export function ProjectFeedPage() {
   const categories = ['all', ...catNames];
 
   const getMatchScoreColor = (score: number) => {
-    if (score >= 85) return 'bg-[#EAF5EA]0 text-white';
+    if (score >= 85) return 'bg-[#14861F] text-white';
     if (score >= 70) return 'bg-blue-500 text-white';
-    if (score >= 50) return 'bg-[#F7F6F2]0 text-white';
+    if (score >= 50) return 'bg-orange-500 text-white';
     return 'bg-slate-400 text-white';
   };
 
@@ -821,7 +821,7 @@ export function ProjectFeedPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#14861F] rounded-lg flex items-center justify-center ">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div>

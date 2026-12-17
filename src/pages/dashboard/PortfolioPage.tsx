@@ -161,7 +161,7 @@ export function PortfolioPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-orange-500/20 shrink-0">
+          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-orange-500/20 shrink-0">
             <Image className="w-4 h-4 text-white" />
           </div>
           <div>

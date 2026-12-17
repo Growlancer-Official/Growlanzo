@@ -255,10 +255,10 @@ export default function ClientDashboard() {
   ];
 
   const quickActions = [
-    { label: 'Post a Project', path: '/client/post', icon: Plus, color: 'bg-[#EAF5EA]0' },
+    { label: 'Post a Project', path: '/client/post', icon: Plus, color: 'bg-[#14861F]' },
     { label: 'Find Talent', path: '/client/matches', icon: Sparkles, color: 'bg-blue-500' },
     { label: 'View Contracts', path: '/client/contracts', icon: FileText, color: 'bg-purple-500' },
-    { label: 'Payments', path: '/client/payments', icon: CreditCard, color: 'bg-[#F7F6F2]0' },
+    { label: 'Payments', path: '/client/payments', icon: CreditCard, color: 'bg-orange-500' },
   ];
 
   return (
@@ -302,7 +302,7 @@ export default function ClientDashboard() {
           </div>
           <div className="mt-2 h-1.5 bg-[#F7F6F2] rounded-full overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${profileCompletion.percent === 100 ? 'bg-[#EAF5EA]0' : 'bg-emerald-400'}`}
+              className={`h-full rounded-full transition-all duration-500 ${profileCompletion.percent === 100 ? 'bg-[#14861F]' : 'bg-emerald-400'}`}
               style={{ width: `${profileCompletion.percent}%` }}
             />
           </div>

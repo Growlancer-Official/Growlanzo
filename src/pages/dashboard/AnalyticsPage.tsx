@@ -118,7 +118,7 @@ export function AnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center ">
             <BarChart3 className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -295,15 +295,15 @@ export function AnalyticsPage() {
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="from-emerald-50 to-teal-50 rounded-xl p-4">
+              <div className="bg-[#14861F] rounded-xl p-4">
                 <p className="text-xl font-bold text-violet-600">{data.newMatches}</p>
                 <p className="text-sm text-violet-600/70">New Matches</p>
               </div>
-              <div className="from-orange-50 to-amber-50 rounded-xl p-4">
+              <div className="bg-orange-500 rounded-xl p-4">
                 <p className="text-xl font-bold text-blue-600">{data.totalMatches}</p>
                 <p className="text-sm text-blue-600/70">Total Matches</p>
               </div>
-              <div className="from-emerald-50 to-green-50 rounded-xl p-4">
+              <div className="bg-[#14861F] rounded-xl p-4">
                 <p className="text-xl font-bold text-[#14861F]">
                   {data.totalProposals > 0 ? Math.round((data.acceptedProposals / data.totalProposals) * 100) : 0}%
                 </p>
@@ -317,7 +317,7 @@ export function AnalyticsPage() {
       {data && !isPremium && (
         /* Honest upgrade card: Premium really does unlock the section below,
            so this is an offer, not a fake locked panel over data they own. */
-        <div className="rounded-xl border border-[#C9E6CC] from-emerald-50 to-teal-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="rounded-xl border border-[#C9E6CC] bg-[#14861F] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-start gap-3 min-w-0">
             <div className="h-10 w-10 shrink-0 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
               <Gem className="w-5 h-5" />
@@ -345,7 +345,7 @@ export function AnalyticsPage() {
 
       {data && isPremium && advanced && (
         <section className="rounded-xl border border-[#C9E6CC] bg-white overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#C9E6CC] from-emerald-50 to-teal-50 flex flex-wrap items-center gap-2">
+          <div className="px-5 py-4 border-b border-[#C9E6CC] bg-[#14861F] flex flex-wrap items-center gap-2">
             <Gem className="w-4 h-4 text-[#14861F]" aria-hidden="true" />
             <h2 className="text-lg font-semibold text-[#0B0F0C]">Advanced analytics</h2>
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">

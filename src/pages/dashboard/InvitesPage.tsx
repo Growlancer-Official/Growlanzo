@@ -278,7 +278,7 @@ export function InvitesPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-orange-500/20">
             <Mail className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -291,7 +291,7 @@ export function InvitesPage() {
 
         {pendingCount > 0 && (
           <div className="flex items-center gap-3 px-4 py-2 bg-[#F7F6F2] rounded-xl border border-orange-100">
-            <span className="w-2 h-2 bg-[#F7F6F2]0 rounded-full animate-pulse"></span>
+            <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
             <span className="text-sm font-medium text-orange-700">
               {pendingCount} pending response{pendingCount !== 1 ? 's' : ''}
             </span>
@@ -330,7 +330,7 @@ export function InvitesPage() {
         >
           Pending
           {pendingCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-[#F7F6F2]0 text-white text-xs rounded-full">
+            <span className="ml-2 px-2 py-0.5 bg-orange-500 text-white text-xs rounded-full">
               {pendingCount}
             </span>
           )}

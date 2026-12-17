@@ -181,7 +181,7 @@ export function ClientMatchesPage() {
       <div className="space-y-1.5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center ">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-[#14861F] flex items-center justify-center ">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -219,7 +219,7 @@ export function ClientMatchesPage() {
     return (
       <div className="space-y-1.5">
       <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center ">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-[#14861F] flex items-center justify-center ">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -284,7 +284,7 @@ export function ClientMatchesPage() {
                 Team Projects): 40px, rounded-xl, emerald-500→700. This state used
                 w-8/rounded-lg/emerald-600, so opening one project's matches
                 visibly changed the icon the founder kept reporting. */}
-            <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center ">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-[#14861F] flex items-center justify-center ">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <Link
@@ -468,7 +468,7 @@ export function ClientMatchesPage() {
                   <div className="flex items-center gap-3">
                     <div className="w-16 h-2 bg-[#F7F6F2] rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-[#EAF5EA]0 rounded-full" 
+                        className="h-full bg-[#14861F] rounded-full" 
                         style={{ width: `${match.skill_score}%` }}
                       />
                     </div>

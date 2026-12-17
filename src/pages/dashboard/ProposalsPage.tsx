@@ -208,7 +208,7 @@ export function ProposalsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-orange-500/20">
             <FileText className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -277,7 +277,7 @@ export function ProposalsPage() {
         >
           Pending Review
           {pendingCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-[#F7F6F2]0 text-white text-xs rounded-full">
+            <span className="ml-2 px-2 py-0.5 bg-orange-500 text-white text-xs rounded-full">
               {pendingCount}
             </span>
           )}

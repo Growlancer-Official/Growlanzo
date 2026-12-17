@@ -8,28 +8,28 @@ export function SafetyPage() {
       icon: ShieldCheck,
       title: 'Escrow Protection with Auto-Release',
       description: 'Your project funds are set aside in Growlanzo\u2019s escrow ledger before work begins. Once the freelancer delivers, a fixed 24-hour review window starts and both sides see the same live countdown. If you do not respond, the milestone releases to the freelancer automatically, so funds are not held open indefinitely.',
-      color: 'from-emerald-500 to-emerald-600',
+      color: 'bg-[#14861F]',
       badge: 'Payments'
     },
     {
       icon: Lock,
       title: 'Asset Locker Freeze',
       description: 'Shared design files, code bundle deposits, and documents are securely versioned in the workspace. In the event of a coordination dispute, files and escrow are automatically frozen to prevent tampering while our team reviews the evidence.',
-      color: 'from-emerald-500 to-emerald-700',
+      color: 'bg-[#14861F]',
       badge: 'Assets'
     },
     {
       icon: UserCheck,
       title: 'Identity Verification — Coming Soon',
       description: 'Identity verification (KYC) is Coming Soon and is not yet available to either role. For now, accounts go through basic checks: full name, confirmed email and a confirmed phone number, visible in account settings. There is no public verified badge, and no government identity documents are collected today. Referral rewards that depend on KYC are on hold while verification is not live; project-based Grow Coin credits still follow the published rules for completed, settled projects. The green PRO badge on a profile means an active Premium subscription only — it is never an identity check or a ranking boost.',
-      color: 'from-orange-500 to-orange-600',
+      color: 'bg-orange-500',
       badge: 'Coming Soon'
     },
     {
       icon: History,
       title: 'Real-Time Audit Trails',
       description: 'Every status change on tasks, chat histories, milestone funding, deliveries and releases is logged and timestamped. Our resolution team uses these complete audits to settle disputes fairly and quickly.',
-      color: 'from-amber-500 to-orange-600',
+      color: 'bg-amber-500',
       badge: 'Auditing'
     },
     {
@@ -43,7 +43,7 @@ export function SafetyPage() {
       icon: ShieldCheck,
       title: 'Outside-Payment Protection',
       description: 'All payments must happen through Growlanzo Escrow. Paying or being asked to pay outside the platform is a policy violation — report it from your workspace and repeat violations lead to suspension or permanent ban.',
-      color: 'from-teal-500 to-teal-700',
+      color: 'bg-[#14861F]',
       badge: 'Protection'
     },
   ];

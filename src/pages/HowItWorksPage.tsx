@@ -11,25 +11,25 @@ export function HowItWorksPage() {
       icon: FileText,
       title: '1. Specify Requirements',
       description: 'Define your project scope, budget limits, required skills, and deliverables in our easy wizard. No complex specs needed.',
-      color: 'from-emerald-500 to-emerald-700'
+      color: 'bg-[#14861F]'
     },
     {
       icon: Cpu,
       title: '2. Get AI Matches',
       description: 'Our matching algorithm analyzes freelancer skills, rates, availability and recommends the top 3 instant fits. Matching is merit-based for every account.',
-      color: 'from-emerald-500 to-teal-600'
+      color: 'bg-[#14861F]'
     },
     {
       icon: Lock,
       title: '3. Secure Escrow Pool',
       description: 'Fund the project milestone escrow. Payments remain locked securely until you audit and approve completed work.',
-      color: 'from-amber-500 to-orange-600'
+      color: 'bg-amber-500'
     },
     {
       icon: Handshake,
       title: '4. Synced Canvas Co-working',
       description: 'Use the shared Kanban board, focus-locked scratchpad, live code rooms, and instant messenger to align without switching apps.',
-      color: 'from-teal-500 to-teal-700'
+      color: 'bg-[#14861F]'
     }
   ];
 
@@ -38,25 +38,25 @@ export function HowItWorksPage() {
       icon: Briefcase,
       title: '1. Build Onboarding Profile',
       description: 'Fill in your skill tags, rate ranges, and link your GitHub or PenTool portfolios to feed our matching algorithm.',
-      color: 'from-orange-500 to-orange-600'
+      color: 'bg-orange-500'
     },
     {
       icon: Sparkles,
       title: '2. Receive Direct Invites',
       description: 'Skip typing long covers letters. Vetted matches place you directly onto client dashboards for immediate hire invites.',
-      color: 'from-emerald-500 to-teal-600'
+      color: 'bg-[#14861F]'
     },
     {
       icon: Lock,
       title: '3. Escrow-Funded Milestones',
       description: 'Start work only after the client has funded the milestone escrow. You are notified as soon as the funds are locked.',
-      color: 'from-amber-500 to-orange-600'
+      color: 'bg-amber-500'
     },
     {
       icon: Handshake,
       title: '4. Deliver & Get Paid',
       description: 'Complete milestones on the synced canvas. Once the client approves a milestone (or the fixed 24-hour review window after delivery ends without a response), the payout less the 5% platform fee is released to your wallet.',
-      color: 'from-teal-500 to-teal-700'
+      color: 'bg-[#14861F]'
     }
   ];
 

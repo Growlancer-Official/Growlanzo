@@ -8,21 +8,21 @@ export function PhilosophyPage() {
       icon: Cpu,
       title: 'AI-Augmented, Human-Driven',
       description: 'We reject standard automated text-filters. We use state-of-the-art matching engines to read requirements, match them to verifiable portfolios, and skip hours of bids review. But humans remain the creators, the final voice, and the pilots.',
-      color: 'from-emerald-500 to-teal-600',
+      color: 'bg-[#14861F]',
       badge: 'Technology'
     },
     {
       icon: Scale,
       title: 'Symmetrical Fairness & Escrow',
       description: 'We believe both freelancer hours and client capital are equally sacred. The agreed amount is set aside in Growlanzo\u2019s escrow ledger before work begins, so it cannot be spent elsewhere, and it is released only after the buyer approves the delivered work.',
-      color: 'from-emerald-500 to-emerald-700',
+      color: 'bg-[#14861F]',
       badge: 'Trust & Safety'
     },
     {
       icon: Heart,
       title: 'Real-Time Co-Working Synced Canvas',
       description: 'The era of sending emails, off-platform chat messages, spreadsheets, and separate task boards back and forth is over. Growlanzo workspaces keep task boards, shared notes and project updates side by side in one place.',
-      color: 'from-orange-500 to-orange-600',
+      color: 'bg-orange-500',
       badge: 'Collaboration'
     },
   ];

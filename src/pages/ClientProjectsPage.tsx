@@ -305,7 +305,7 @@ export function ClientProjectsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl from-amber-500 to-orange-600 flex items-center justify-center shadow-amber-500/20 flex-shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center shadow-amber-500/20 flex-shrink-0">
             <FolderKanban className="w-5 h-5 text-white" />
           </div>
           <div className="min-w-0">

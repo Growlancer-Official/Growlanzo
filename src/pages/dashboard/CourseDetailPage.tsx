@@ -252,7 +252,7 @@ export function CourseDetailPage() {
             <span className="font-bold text-[#14861F]">{percent}%</span>
           </div>
           <div className="mt-1.5 h-2 rounded-full bg-white ring-1 ring-slate-200">
-            <div className="h-full rounded-full bg-[#EAF5EA]0 transition-all" style={{ width: `${percent}%` }} />
+            <div className="h-full rounded-full bg-[#14861F] transition-all" style={{ width: `${percent}%` }} />
           </div>
           <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-[#6A716B]">
             <Sparkles className="w-3.5 h-3.5 text-emerald-500" />

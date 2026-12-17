@@ -519,7 +519,7 @@ export function ContestDetailPage() {
                         const cert = certificates.find(c => c.submission_id === sub.id) || certificates.find(c => c.place === sub.rank);
                         if (!cert) return null;
                         const isMe = user?.id === sub.freelancer_id;
-                        const rankColor = sub.rank === 1 ? 'from-yellow-400 to-amber-500' : sub.rank === 2 ? 'from-slate-300 to-slate-400' : 'from-orange-300 to-orange-500';
+                        const rankColor = sub.rank === 1 ? 'bg-yellow-500' : sub.rank === 2 ? 'from-slate-300 to-slate-400' : 'bg-orange-500';
                         return (
                           <div key={sub.id} className={`rounded-xl border ${isMe ? 'border-amber-300 bg-amber-50/60' : 'border-slate-200 bg-slate-50'} p-4 flex items-center gap-3`}>
                             <div className={`shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br ${rankColor} flex items-center justify-center text-lg font-black text-white shadow`}>

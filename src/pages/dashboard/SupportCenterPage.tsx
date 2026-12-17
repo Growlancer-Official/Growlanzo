@@ -44,7 +44,7 @@ export default function SupportCenterPage() {
       {/* Header — same emerald language as every other support surface */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl from-emerald-500 to-emerald-700">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14861F]">
             <Headphones className="h-5 w-5 text-white" />
           </div>
           <div>
@@ -55,7 +55,7 @@ export default function SupportCenterPage() {
           </div>
         </div>
         <span className="inline-flex items-center gap-2 self-start rounded-full border border-[#C9E6CC] bg-[#EAF5EA] px-3 py-1 text-xs font-semibold text-[#14861F]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#EAF5EA]0" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#14861F]" />
           AI Support online · any language
         </span>
       </div>

@@ -42,7 +42,7 @@ export function ClientTeamProjectsPage() {
     <div className="space-y-1.5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center ">
+          <div className="w-10 h-10 shrink-0 rounded-xl bg-[#14861F] flex items-center justify-center ">
             <Users className="w-5 h-5 text-white" />
           </div>
           <div>

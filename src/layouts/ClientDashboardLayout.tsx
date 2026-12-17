@@ -360,7 +360,7 @@ export function ClientDashboardLayout() {
                       <span className="font-medium text-sm">{link.label}</span>
                       {badgeCount && (
                         <span className={`ml-auto text-white text-[10px] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center font-bold ${
-                          link.id === 'notifications' ? 'bg-[#EAF5EA]0' : 'bg-orange-500'
+                          link.id === 'notifications' ? 'bg-[#14861F]' : 'bg-orange-500'
                         }`}>
                           {badgeCount}
                         </span>
@@ -501,7 +501,7 @@ export function ClientDashboardLayout() {
                     <span className="font-medium text-sm">{link.label}</span>
                     {badgeCount && (
                       <span className={`ml-auto text-white text-[10px] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center font-bold ${
-                        link.id === 'notifications' ? 'bg-[#EAF5EA]0' : 'bg-orange-500'
+                        link.id === 'notifications' ? 'bg-[#14861F]' : 'bg-orange-500'
                       }`}>
                         {badgeCount}
                       </span>
@@ -635,7 +635,7 @@ export function ClientDashboardLayout() {
           <div className="flex items-center gap-1 sm:gap-2 md:gap-4 shrink-0">
             {/* AI Match Engine Badge - hidden on mobile, shown on md+ */}
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#EAF5EA] rounded-full border border-[#C9E6CC]">
-              <div className="h-2 w-2 rounded-full bg-[#EAF5EA]0 animate-pulse"></div>
+              <div className="h-2 w-2 rounded-full bg-[#14861F] animate-pulse"></div>
               <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-widest">
                 AI Active
               </span>

@@ -396,7 +396,7 @@ export function DisputeResolutionPage() {
                   <div
                     className={`max-w-[75%] rounded-xl px-4 py-2.5 text-sm ${
                       msg.user_id === user?.id
-                        ? 'bg-[#EAF5EA]0 text-white rounded-br-md'
+                        ? 'bg-[#14861F] text-white rounded-br-md'
                         : 'bg-[#F7F6F2] text-[#0B0F0C] rounded-bl-md'
                     }`}
                   >
@@ -451,7 +451,7 @@ export function DisputeResolutionPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 from-red-500 to-red-700 rounded-xl flex items-center justify-center shadow-red-500/20">
+          <div className="w-10 h-10 bg-red-500 rounded-xl flex items-center justify-center shadow-red-500/20">
             <Scale className="w-4 h-4 text-white" />
           </div>
           <div>

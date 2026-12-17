@@ -74,7 +74,7 @@ export function SkillCertificationsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 from-amber-500 to-yellow-600 rounded-xl flex items-center justify-center shadow-amber-500/20">
+          <div className="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center shadow-amber-500/20">
             <Award className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -89,7 +89,7 @@ export function SkillCertificationsPage() {
       </div>
 
       {/* Learn & Earn — mature platform promise */}
-      <div className="from-emerald-600 to-teal-600 rounded-xl p-5 text-white">
+      <div className="bg-[#14861F] rounded-xl p-5 text-white">
         <div className="flex items-start gap-1.5">
           <div className="w-7 h-7 bg-white/15 rounded-xl flex items-center justify-center shrink-0">
             <Sparkles className="w-4 h-4 text-white" />

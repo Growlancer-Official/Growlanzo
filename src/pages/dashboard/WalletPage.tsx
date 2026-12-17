@@ -692,7 +692,7 @@ export function WalletPage() {
       {/* ── Header ── */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center ">
             <Wallet className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -760,7 +760,7 @@ export function WalletPage() {
           {/* Balance Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             {/* Available Balance */}
-            <div className="from-emerald-500 to-emerald-600 rounded-xl p-6 text-white shadow-emerald-500/10">
+            <div className="bg-[#14861F] rounded-xl p-6 text-white shadow-emerald-500/10">
               <div className="flex items-center justify-between mb-2">
                 <div className="w-8 h-8 bg-white/20 rounded-xl flex items-center justify-center">
                   <Wallet className="w-4 h-4 text-white" />

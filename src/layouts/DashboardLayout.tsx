@@ -724,7 +724,7 @@ export function DashboardLayout() {
           <div className="flex items-center gap-1 sm:gap-2 md:gap-4 shrink-0">
             {/* AI Ready Badge - hidden on mobile, shown on md+ */}
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#EAF5EA] rounded-full border border-[#C9E6CC]">
-              <span className="h-2 w-2 rounded-full bg-[#EAF5EA]0 animate-pulse"></span>
+              <span className="h-2 w-2 rounded-full bg-[#14861F] animate-pulse"></span>
               <span className="text-xs font-bold text-emerald-700">AI Ready</span>
             </div>
 

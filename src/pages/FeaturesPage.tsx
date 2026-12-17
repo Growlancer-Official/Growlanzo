@@ -8,56 +8,56 @@ export function FeaturesPage() {
       icon: Sparkles,
       title: 'AI Smart Matchmaker',
       description: 'Skip standard bids review. Our semantic matching engine auto-ranks freelancer portfolios, matching rates and availability directly to job scopes.',
-      color: 'from-emerald-400 to-teal-500',
+      color: 'bg-[#14861F]',
       badge: 'Core'
     },
     {
       icon: ShieldCheck,
       title: 'Escrow Protection',
       description: 'Funds are held in the Growlanzo escrow ledger until approved, or auto-released after the fixed 24-hour review window from delivery. A dispute freezes escrow until human review.',
-      color: 'from-emerald-400 to-emerald-500',
+      color: 'bg-[#14861F]',
       badge: 'Payment'
     },
     {
       icon: Code,
       title: 'Co-Working Canvas',
       description: 'Live shared Kanban task boards and shared notes with input focus locking to prevent editing collisions.',
-      color: 'from-orange-400 to-orange-500',
+      color: 'bg-orange-500',
       badge: 'Collaboration'
     },
     {
       icon: Calendar,
       title: 'Huddle Room Scheduler',
       description: 'Plan huddles and use the shared workspace tools in one place.',
-      color: 'from-amber-400 to-orange-500',
+      color: 'bg-amber-500',
       badge: 'Huddles'
     },
     {
       icon: Wallet,
       title: 'Flat 5% Platform Fee',
       description: 'One flat 5% commission, withheld from the freelancer payout at release. Clients pay exactly the project amount — no tiers, no markups.',
-      color: 'from-emerald-400 to-teal-500',
+      color: 'bg-[#14861F]',
       badge: 'Pricing'
     },
     {
       icon: BarChart3,
       title: 'Progress Analytics',
       description: 'Track task burndown rates and milestone releases with visual analytics.',
-      color: 'from-orange-400 to-amber-500',
+      color: 'bg-orange-500',
       badge: 'Metrics'
     },
     {
       icon: Zap,
       title: 'Instant Chat Channels',
       description: 'Secure Supabase Realtime messaging. Share files, screenshots, and logs in a locked asset vault.',
-      color: 'from-yellow-400 to-amber-500',
+      color: 'bg-yellow-500',
       badge: 'Real-time'
     },
     {
       icon: Users,
       title: 'Portfolio & Reputation',
       description: 'Your profile, service packages and real client reviews build the record clients actually hire on — merit-based for everyone.',
-      color: 'from-teal-400 to-emerald-500',
+      color: 'bg-[#14861F]',
       badge: 'Trust'
     }
   ];

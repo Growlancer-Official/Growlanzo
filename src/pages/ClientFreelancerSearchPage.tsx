@@ -278,7 +278,7 @@ export function ClientFreelancerSearchPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center shadow-orange-500/20">
             <Search className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -402,7 +402,7 @@ export function ClientFreelancerSearchPage() {
                       {f.profile?.name || f.title || 'Freelancer'}
                       {f.profile?.is_pro && <ProBadge size="xs" />}
                                           </h3>
-                    {f.availability && <span className="flex items-center gap-1 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs font-bold rounded-full"><span className="w-1.5 h-1.5 bg-[#EAF5EA]0 rounded-full animate-pulse" />Available</span>}
+                    {f.availability && <span className="flex items-center gap-1 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs font-bold rounded-full"><span className="w-1.5 h-1.5 bg-[#14861F] rounded-full animate-pulse" />Available</span>}
                   </div>
                   {f.title && <p className="text-sm text-[#6A716B]">{f.title}</p>}
                 </div>

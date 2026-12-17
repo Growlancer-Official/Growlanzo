@@ -983,14 +983,14 @@ export function ProfessionalProfilePage() {
                 <span className="text-xs font-bold text-[#14861F]">{profileCompletion}%</span>
               </div>
               <div className="w-full h-2 bg-[#F7F6F2] rounded-full overflow-hidden">
-                <div className="h-full bg-[#EAF5EA]0 rounded-full transition-all duration-500" style={{ width: `${profileCompletion}%` }} />
+                <div className="h-full bg-[#14861F] rounded-full transition-all duration-500" style={{ width: `${profileCompletion}%` }} />
               </div>
             </div>
 
             {/* Availability Toggle */}
             <div className="flex items-center justify-between p-3 bg-[#F7F6F2] rounded-xl">
               <div className="flex items-center gap-3">
-                <div className={`w-2.5 h-2.5 rounded-full ${formData.availability ? 'bg-[#EAF5EA]0' : 'bg-slate-400'}`} />
+                <div className={`w-2.5 h-2.5 rounded-full ${formData.availability ? 'bg-[#14861F]' : 'bg-slate-400'}`} />
                 <span className="text-sm font-medium text-[#0B0F0C]">{formData.availability ? 'Available' : 'Unavailable'}</span>
               </div>
             </div>
@@ -1574,7 +1574,7 @@ export function ProfessionalProfilePage() {
                     <Monitor className="w-4 h-4 text-[#6A716B]" />
                     <div><p className="font-medium text-[#0B0F0C]">Current Session</p><p className="text-sm text-[#6A716B]">{sessionInfo}</p></div>
                   </div>
-                  <span className="flex items-center gap-1 text-xs text-[#14861F] font-medium"><span className="w-2 h-2 bg-[#EAF5EA]0 rounded-full animate-pulse" /> Active now</span>
+                  <span className="flex items-center gap-1 text-xs text-[#14861F] font-medium"><span className="w-2 h-2 bg-[#14861F] rounded-full animate-pulse" /> Active now</span>
                 </div>
               </div>
 

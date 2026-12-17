@@ -775,7 +775,7 @@ export function WorkspacePage() {
           timestamp: selectedContract.updated_at || selectedContract.created_at,
           type: 'milestone',
           icon: CheckCircle2,
-          color: 'bg-[#EAF5EA]0 text-white shadow-emerald-100'
+          color: 'bg-[#14861F] text-white shadow-emerald-100'
         });
       }
     });
@@ -854,7 +854,7 @@ export function WorkspacePage() {
     return (
       <div className="space-y-4">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center ">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -889,7 +889,7 @@ export function WorkspacePage() {
       {/* Top Banner / Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white/60 border border-[#E6E3DB] p-5 rounded-xl">
         <div className="flex items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center  flex-shrink-0">
+          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center  flex-shrink-0">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
@@ -994,7 +994,7 @@ export function WorkspacePage() {
 
       {/* Platform Policy — protect both sides (full-width, client-consistent design) */}
       <div className="rounded-xl overflow-hidden border border-blue-200">
-        <div className="from-emerald-700 to-teal-700 px-2.5 py-4 flex items-center gap-1.5">
+        <div className="bg-[#14861F] px-2.5 py-4 flex items-center gap-1.5">
           <div className="w-7 h-7 bg-white/15 rounded-xl flex items-center justify-center shrink-0">
             <Shield className="w-4 h-4 text-white" />
           </div>
@@ -1665,7 +1665,7 @@ export function WorkspacePage() {
                                 selectedContract.status === 'disputed'
                                   ? 'bg-[#F7F6F2] border-[#E6E3DB] text-[#6A716B] cursor-not-allowed'
                                   : ['delivered', 'completed'].includes(milestone.status)
-                                  ? 'bg-[#EAF5EA]0 border-emerald-600 text-white'
+                                  ? 'bg-[#14861F] border-emerald-600 text-white'
                                   : 'bg-white border-slate-300 hover:border-[#14861F]'
                               }`}
                             >

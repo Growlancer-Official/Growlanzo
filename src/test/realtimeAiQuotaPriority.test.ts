@@ -156,9 +156,9 @@ describe('client mobile icons are consistent and never squashed', () => {
   it.each([['AI Matches', MATCHES_PAGE], ['Team Projects', TEAM_PAGE]])(
     '%s header uses the shared emerald tile with shrink-0',
     (_label, source) => {
-      expect(source).toContain('from-emerald-500 to-emerald-700');
+      expect(source).toContain('bg-[#14861F]');
       expect(source).toContain('shrink-0');
-      expect(source).not.toContain('from-orange-500 to-orange-600');
+      expect(source).not.toContain('bg-orange-500');
     }
   );
 });

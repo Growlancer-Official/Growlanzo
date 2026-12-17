@@ -50,7 +50,7 @@ function MilestoneProgressBar({ milestones }: { milestones: MilestoneItem[] }) {
         <div
           className={`h-2 rounded-full transition-all duration-500 ${
             progress.percent === 100
-              ? 'bg-[#EAF5EA]0'
+              ? 'bg-[#14861F]'
               : progress.percent >= 50
               ? 'bg-blue-500'
               : 'bg-amber-500'
@@ -513,7 +513,7 @@ export function ContractsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center  flex-shrink-0">
+          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center  flex-shrink-0">
             <Handshake className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
@@ -739,7 +739,7 @@ export function ContractsPage() {
                                 <div className="flex items-center gap-1.5">
                                   <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
                                     isCompleted
-                                      ? 'bg-[#EAF5EA]0 text-white'
+                                      ? 'bg-[#14861F] text-white'
                                       : isDisputed
                                       ? 'bg-red-500 text-white'
                                       : isInProgress
@@ -1133,7 +1133,7 @@ export function ContractsPage() {
                             <div className="flex items-center gap-1.5">
                               <span
                                 className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                                  isDone ? 'bg-[#EAF5EA]0 text-white' : 'bg-slate-300 text-white'
+                                  isDone ? 'bg-[#14861F] text-white' : 'bg-slate-300 text-white'
                                 }`}
                               >
                                 {isDone ? <CheckCircle2 className="w-4 h-4" /> : idx + 1}
@@ -1206,7 +1206,7 @@ export function ContractsPage() {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="p-3 from-emerald-600 to-teal-600 rounded-t-2xl">
+              <div className="p-3 bg-[#14861F] rounded-t-2xl">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-1.5">
                     <div className="w-11 h-11 bg-white/20 rounded-xl flex items-center justify-center">
@@ -1283,7 +1283,7 @@ export function ContractsPage() {
                   </div>
                   <div className="w-full bg-[#F7F6F2] rounded-full h-2.5">
                     <div
-                      className="h-2.5 rounded-full from-emerald-500 to-emerald-700 transition-all duration-500"
+                      className="h-2.5 rounded-full bg-[#14861F] transition-all duration-500"
                       style={{ width: `${releasedPct}%` }}
                     />
                   </div>
@@ -1328,7 +1328,7 @@ export function ContractsPage() {
                             <span
                               className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
                                 isReleased
-                                  ? 'bg-[#EAF5EA]0 text-white'
+                                  ? 'bg-[#14861F] text-white'
                                   : isDisputed
                                   ? 'bg-red-500 text-white'
                                   : 'bg-slate-300 text-white'

@@ -419,7 +419,7 @@ export function CreateServicePage() {
     <div className="max-w-5xl mx-auto">
       <div className="mb-4">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-orange-500/20">
             <Package className="w-4 h-4 text-white" />
           </div>
           <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">{isEditMode ? 'Edit Service' : 'Create New Service'} <InfoTip title="Create a service" text="Fill in a clear title, description, category and skills, then price all three packages — Basic, Standard and Premium — so clients can pick the scope that fits. Set realistic delivery times and include revisions. Publish to make it visible to clients instantly." /></h1>

@@ -119,7 +119,7 @@ export function ClientReferralsPage() {
               live={live}
             />
           </div>
-          <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-[#EAF5EA]0/5 rounded-full"></div>
+          <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-[#14861F]/5 rounded-full"></div>
         </div>
 
         {/* Level Progress */}
@@ -127,7 +127,7 @@ export function ClientReferralsPage() {
           <div>
             <div className="flex items-center justify-between mb-2">
               <h3 className="font-display text-xl font-bold">Your Tier Status</h3>
-              <span className="px-2.5 py-1 rounded-lg bg-[#EAF5EA]0/20 text-emerald-400 text-xs font-bold border border-[#14861F]/30 uppercase">{tier.label} Level</span>
+              <span className="px-2.5 py-1 rounded-lg bg-[#14861F]/20 text-emerald-400 text-xs font-bold border border-[#14861F]/30 uppercase">{tier.label} Level</span>
             </div>
             <p className="text-xs text-[#6A716B]">
               You've referred <span className="text-white font-bold">{totalReferrals} {totalReferrals === 1 ? 'person' : 'people'}</span> so far.
@@ -140,7 +140,7 @@ export function ClientReferralsPage() {
               <span className="text-emerald-400">{tier.band[1]}</span>
             </div>
             <div className="h-3 bg-slate-800 rounded-full overflow-hidden relative">
-              <div className="h-full bg-[#EAF5EA]0 rounded-full transition-all" style={{ width: `${tier.progress}%` }} />
+              <div className="h-full bg-[#14861F] rounded-full transition-all" style={{ width: `${tier.progress}%` }} />
             </div>
           </div>
 
@@ -153,7 +153,7 @@ export function ClientReferralsPage() {
                 Elite: <Trophy className="w-4 h-4" />,
               };
               return (
-                <div className="h-10 w-10 rounded-xl bg-[#EAF5EA]0/20 flex items-center justify-center border border-[#14861F]/30">
+                <div className="h-10 w-10 rounded-xl bg-[#14861F]/20 flex items-center justify-center border border-[#14861F]/30">
                   {tierIcons[tier.label] ?? <Award className="w-4 h-4" />}
                 </div>
               );

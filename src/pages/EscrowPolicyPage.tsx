@@ -9,31 +9,31 @@ export function EscrowPolicyPage() {
       icon: Lock,
       title: '1. Secure Funding Lock',
       description: 'The client funds the full agreed contract amount into Growlanzo Escrow — no platform fee is added on top. Freelancers receive instant alerts confirming that funds are secured before any work begins.',
-      color: 'from-emerald-500 to-emerald-600'
+      color: 'bg-[#14861F]'
     },
     {
       icon: Clock,
       title: '2. Synchronized Building',
       description: 'The freelancer works on the milestones using the live Synced Canvas. Progress is tracked via live task boards, making deliverables fully transparent.',
-      color: 'from-emerald-500 to-emerald-700'
+      color: 'bg-[#14861F]'
     },
     {
       icon: CheckCircle,
       title: '3. Verification & Release',
       description: 'Once deliverables are submitted, the client reviews them. Releasing the work moves escrow funds directly into the freelancer\'s wallet. A released payment is final — it is not refundable except in cases of verified fraud or a clear Terms violation. Work that has been delivered or approved but not yet released remains held in escrow and can still be disputed.',
-      color: 'from-orange-500 to-orange-600'
+      color: 'bg-orange-500'
     },
     {
       icon: RefreshCcw,
       title: '4. Revisions & Review Window',
       description: 'Services include a stated number of free revisions (shown on the service page). Clients may request extra revisions beyond the included amount, and freelancers may charge their published extra-revision rate or a mutually agreed price — always with the client\'s consent before extra work begins.',
-      color: 'from-amber-500 to-orange-600'
+      color: 'bg-amber-500'
     },
     {
       icon: Clock,
       title: '5. Delivery-Based Auto-Release',
       description: 'The auto-release timer starts only when the freelancer delivers the work — how many days the work took is up to you and the freelancer, never a deadline. After delivery you get a fixed 24-hour review window. Both sides see the same live countdown. If you do not respond in time, the escrow releases to the freelancer automatically, and the window cannot be extended. A client can never hold a payment hostage, and a freelancer can never be paid before delivering.',
-      color: 'from-orange-500 to-orange-600'
+      color: 'bg-orange-500'
     },
   ];
 
