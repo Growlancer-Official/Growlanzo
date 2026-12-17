@@ -229,6 +229,9 @@ function ProductWindowSection() {
               <span className="h-2 w-2 rounded-[2px] border border-slate-400" />
               app.growlanzo.com/workspace
             </div>
+            <span className="ml-auto rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] text-slate-500">
+              Sample preview
+            </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-[190px_1fr_230px]">
@@ -356,6 +359,9 @@ function ProductBentoSection() {
           title="Everything the deal needs. Nothing it does not."
           subtitle="One workspace holds the brief, the milestones, the money and the record — so the status of a payment is never a phone call."
         />
+        <p className="-mt-3 mb-8 text-center font-mono text-[10.5px] uppercase tracking-[0.08em] text-slate-400">
+          Worked examples with sample amounts, not live platform data
+        </p>
 
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
           {/* Escrow stepper — wide */}
@@ -403,7 +409,7 @@ function ProductBentoSection() {
             </p>
             <div className="mt-auto pt-6 text-[12.5px]">
               <div className="flex justify-between border-b border-dashed border-slate-200 py-2">
-                <span className="text-slate-500">Project released</span><b className="font-mono text-[11.5px] font-medium text-slate-900">₹10,000</b>
+                <span className="text-slate-500">Example · project released</span><b className="font-mono text-[11.5px] font-medium text-slate-900">₹10,000</b>
               </div>
               <div className="flex justify-between border-b border-dashed border-slate-200 py-2">
                 <span className="text-slate-500">Growlanzo fee · 5%</span><b className="font-mono text-[11.5px] font-medium text-slate-900">− ₹500</b>
