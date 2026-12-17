@@ -74,26 +74,26 @@ function ProposalMenu({
     <div className="relative" ref={ref}>
       <button
         onClick={(e) => { e.stopPropagation(); setOpen(!open); }}
-        className="inline-flex h-10 w-10 items-center justify-center hover:bg-slate-100 rounded-lg transition-colors relative z-10"
+        className="inline-flex h-10 w-10 items-center justify-center hover:bg-[#F7F6F2] rounded-lg transition-colors relative z-10"
       >
-        <MoreVertical className="w-4 h-4 text-slate-400" />
+        <MoreVertical className="w-4 h-4 text-[#6A716B]" />
       </button>
 
       {open && (
-        <div className="menu-surface absolute right-0 top-full mt-1 z-50 w-52 bg-white rounded-xl border border-slate-200 shadow-xl py-1.5 animate-in fade-in slide-in-from-top-1">
+        <div className="menu-surface absolute right-0 top-full mt-1 z-50 w-52 bg-white rounded-xl border border-[#E6E3DB] shadow-xl py-1.5 animate-in fade-in slide-in-from-top-1">
           <Link
             to={`/freelancer/${freelancerId}`}
-            className="flex items-center gap-1.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
+            className="flex items-center gap-1.5 px-4 py-2.5 text-sm text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors"
             onClick={() => setOpen(false)}
           >
-            <ExternalLink className="w-4 h-4 text-slate-400" />
+            <ExternalLink className="w-4 h-4 text-[#6A716B]" />
             <span>View Freelancer Profile</span>
           </Link>
 
           {status === 'hired' && (
             <>
-              <div className="h-px bg-slate-100 my-1.5 mx-3" />
-              <div className="flex items-center gap-1.5 px-4 py-2.5 text-sm text-emerald-700 font-medium">
+              <div className="h-px bg-[#F7F6F2] my-1.5 mx-3" />
+              <div className="flex items-center gap-1.5 px-4 py-2.5 text-sm text-[#14861F] font-medium">
                 <CheckCircle className="w-4 h-4" />
                 <span>Hired — contract created</span>
               </div>
@@ -102,10 +102,10 @@ function ProposalMenu({
 
           {status === 'pending' && (
             <>
-              <div className="h-px bg-slate-100 my-1.5 mx-3" />
+              <div className="h-px bg-[#F7F6F2] my-1.5 mx-3" />
               <button
                 onClick={() => { setOpen(false); onAccept(); }}
-                className="w-full flex items-center gap-1.5 px-4 py-2.5 text-sm text-emerald-700 hover:bg-emerald-50 transition-colors"
+                className="w-full flex items-center gap-1.5 px-4 py-2.5 text-sm text-[#14861F] hover:bg-[#EAF5EA] transition-colors"
               >
                 <CheckCircle className="w-4 h-4" />
                 <span>Accept & Hire</span>
@@ -232,13 +232,13 @@ export function ClientProposalsPage() {
         return 'bg-yellow-100 text-yellow-700';
       case 'accepted':
       case 'hired':
-        return 'bg-emerald-100 text-emerald-700';
+        return 'bg-[#EAF5EA] text-[#14861F]';
       case 'rejected':
         return 'bg-red-100 text-red-700';
       case 'withdrawn':
-        return 'bg-slate-100 text-slate-700';
+        return 'bg-[#F7F6F2] text-[#0B0F0C]';
       default:
-        return 'bg-slate-100 text-slate-700';
+        return 'bg-[#F7F6F2] text-[#0B0F0C]';
     }
   };
 
@@ -285,15 +285,15 @@ export function ClientProposalsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+          <div className="w-10 h-10 rounded-xl from-orange-500 to-red-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
             <FileText className="w-5 h-5 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Proposals <InfoTip title="Accepting a proposal" text="When you click Accept & Hire, a contract and workspace are created instantly with escrow protection built in — you only pay when you fund the escrow, and funds are released to the freelancer only after you approve the completed work." /></h1>
-          <p className="text-slate-500 mt-1">Review and manage proposals from freelancers</p>
+          <p className="text-[#6A716B] mt-1">Review and manage proposals from freelancers</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-orange-50 text-orange-700 rounded-xl shrink-0 whitespace-nowrap self-start sm:self-auto">
+        <div className="flex items-center gap-2 px-4 py-2 bg-[#F7F6F2] text-orange-700 rounded-xl shrink-0 whitespace-nowrap self-start sm:self-auto">
           <FileText className="w-4 h-4 shrink-0" />
           <span className="font-bold">
             {proposals.length} {proposals.length === 1 ? 'Proposal' : 'Proposals'}
@@ -306,15 +306,15 @@ export function ClientProposalsPage() {
       )}
 
       {/* Filter Tabs */}
-      <div className="flex gap-3 border-b border-slate-200">
+      <div className="flex gap-3 border-b border-[#E6E3DB]">
         {(['all', 'pending', 'accepted', 'rejected'] as const).map((f) => (
           <button
             key={f}
             onClick={() => setFilter(f)}
             className={`px-4 py-2 font-medium transition-colors ${
               filter === f
-                ? 'text-emerald-600 border-b-2 border-emerald-600'
-                : 'text-slate-500 hover:text-slate-700'
+                ? 'text-[#14861F] border-b-2 border-emerald-600'
+                : 'text-[#6A716B] hover:text-[#0B0F0C]'
             }`}
           >
             {f.charAt(0).toUpperCase() + f.slice(1)}
@@ -324,14 +324,14 @@ export function ClientProposalsPage() {
 
       {/* Proposals List */}
       {filteredProposals.length === 0 ? (
-        <div className="text-center py-16 px-4 bg-white rounded-xl border border-slate-100">
-          <div className="w-20 h-20 bg-slate-100 rounded-xl flex items-center justify-center mx-auto mb-2.5">
+        <div className="text-center py-16 px-4 bg-white rounded-xl border border-[#E6E3DB]">
+          <div className="w-20 h-20 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2.5">
             <FileText className="w-7 h-7 text-slate-300" />
           </div>
           <h3 className="text-xl font-bold text-slate-900 mb-2">
             {filter === 'all' ? 'No proposals yet' : `No ${filter} proposals`}
           </h3>
-          <p className="text-slate-500 max-w-sm mx-auto mb-3">
+          <p className="text-[#6A716B] max-w-sm mx-auto mb-3">
             {filter === 'all'
               ? 'Post a project to start receiving proposals from interested freelancers.'
               : `You don't have any ${filter} proposals at the moment.`}
@@ -347,7 +347,7 @@ export function ClientProposalsPage() {
           ) : (
             <Link
               to="/client/proposals"
-              className="text-emerald-600 font-medium hover:underline text-sm"
+              className="text-[#14861F] font-medium hover:underline text-sm"
             >
               View all proposals →
             </Link>
@@ -359,7 +359,7 @@ export function ClientProposalsPage() {
             {filteredProposals.map((proposal) => (
             <div
               key={proposal.id}
-              className="bg-white p-6 rounded-xl border border-slate-100 hover:shadow-md transition-shadow"
+              className="bg-white p-6 rounded-xl border border-[#E6E3DB] hover:shadow-md transition-shadow"
             >
               <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-3">
@@ -372,21 +372,21 @@ export function ClientProposalsPage() {
                       {proposal.freelancer?.avatar ? (
                         <img src={proposal.freelancer.avatar} alt={proposal.freelancer.name} />
                       ) : (
-                        <User className="w-4 h-4 text-slate-400" />
+                        <User className="w-4 h-4 text-[#6A716B]" />
                       )}
                     </div>
                   </Link>
                   <div>
                     <Link
                       to={`/freelancer/${proposal.freelancer_id}`}
-                      className="font-display font-bold text-slate-900 hover:text-emerald-600 transition-colors"
+                      className="font-display font-bold text-slate-900 hover:text-[#14861F] transition-colors"
                     >
                       <span className="flex items-center gap-1.5">
                         {proposal.freelancer?.name || 'Unknown Freelancer'}
                                                 {proposal.freelancer?.is_pro && <ProBadge size="xs" />}
                       </span>
                     </Link>
-                    <div className="flex items-center gap-1.5 text-sm text-slate-500">
+                    <div className="flex items-center gap-1.5 text-sm text-[#6A716B]">
                       <div className="flex items-center gap-1">
                         <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                         <span>
@@ -407,7 +407,7 @@ export function ClientProposalsPage() {
                               : proposal.freelancer?.freelancer_profiles;
                             return fp?.hourly_rate || 0;
                           })())}
-                          <span className="text-xs text-slate-400"> / project</span>
+                          <span className="text-xs text-[#6A716B]"> / project</span>
                         </span>
                       </div>
                     </div>
@@ -431,21 +431,21 @@ export function ClientProposalsPage() {
               </div>
 
               {proposal.project && (
-                <div className="mb-2 p-3 bg-slate-50 rounded-lg">
-                  <p className="text-sm text-slate-600">
+                <div className="mb-2 p-3 bg-[#F7F6F2] rounded-lg">
+                  <p className="text-sm text-[#0B0F0C]">
                     <span className="font-medium">Project:</span> {proposal.project.title}
                   </p>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-[#0B0F0C]">
                     <span className="font-medium">Budget:</span> {formatBudgetRange(proposal.project.budget_min, proposal.project.budget_max)}
                   </p>
                 </div>
               )}
 
-              <div className="mb-2 p-4 bg-slate-50 rounded-lg">
-                <p className="text-sm text-slate-700 line-clamp-3">{proposal.cover_letter}</p>
+              <div className="mb-2 p-4 bg-[#F7F6F2] rounded-lg">
+                <p className="text-sm text-[#0B0F0C] line-clamp-3">{proposal.cover_letter}</p>
               </div>
 
-              <div className="flex items-center gap-3 text-sm text-slate-500 mb-2">
+              <div className="flex items-center gap-3 text-sm text-[#6A716B] mb-2">
                 <div className="flex items-center gap-3">
                   <IndianRupee className="w-4 h-4" />
                   <span className="font-bold text-slate-900">{formatCurrency(proposal.bid_amount ?? proposal.proposed_rate ?? 0)}</span>
@@ -453,7 +453,7 @@ export function ClientProposalsPage() {
                     (proposal.bid_amount ?? proposal.proposed_rate ?? 0) > proposal.project.budget_max ? (
                       <span className="ml-1 px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">Above your budget</span>
                     ) : (
-                      <span className="ml-1 px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full">Within budget</span>
+                      <span className="ml-1 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs font-semibold rounded-full">Within budget</span>
                     )
                   )}
                 </div>
@@ -482,14 +482,14 @@ export function ClientProposalsPage() {
                     type="button"
                     disabled={actionId === proposal.id}
                     onClick={() => handleReject(proposal.id)}
-                    className="flex items-center gap-3 px-4 py-2 text-slate-600 font-medium rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50"
+                    className="flex items-center gap-3 px-4 py-2 text-[#0B0F0C] font-medium rounded-lg hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
                   >
                     <XCircle className="w-4 h-4" />
                     Reject
                   </button>
                   <Link
                     to="/client/matches"
-                    className="flex items-center gap-3 px-4 py-2 text-slate-600 font-medium rounded-lg hover:bg-slate-50 transition-colors"
+                    className="flex items-center gap-3 px-4 py-2 text-[#0B0F0C] font-medium rounded-lg hover:bg-[#F7F6F2] transition-colors"
                   >
                     <Eye className="w-4 h-4" />
                     Find more talent
@@ -508,7 +508,7 @@ export function ClientProposalsPage() {
           <button
             onClick={() => fetchProposals(true)}
             disabled={loadingMore}
-            className="px-3 py-3 bg-white border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-all disabled:opacity-50"
+            className="px-3 py-3 bg-white border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all disabled:opacity-50"
           >
             {loadingMore ? 'Loading...' : 'Load More Proposals'}
           </button>

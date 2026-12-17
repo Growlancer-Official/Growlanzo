@@ -264,13 +264,13 @@ export function ClientPostProjectPage() {
       )}
 
       <div className="mb-3 flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+        <div className="w-10 h-10 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
           <Briefcase className="w-5 h-5 text-white" />
         </div>
         <div>
           <h1 className="font-display text-xl font-bold text-slate-900 mb-1 flex items-center gap-2">
             {editProjectId ? 'Edit Project' : 'Post New Project'} <InfoTip title="Post a project" text="Set a clear title, budget and description so freelancers know exactly what you need. The category and skills help AI match you with the best freelancers. After posting, proposals arrive in real time — review, shortlist and hire with escrow protection on every payment." /></h1>
-        <p className="text-slate-500 text-xs sm:text-sm">
+        <p className="text-[#6A716B] text-xs sm:text-sm">
           {editProjectId
             ? 'Update your project details and regenerate AI matches'
             : 'Fill in the details to post your project and get matched with talented freelancers'}
@@ -280,22 +280,22 @@ export function ClientPostProjectPage() {
 
       <form onSubmit={handleSubmit} className="space-y-3">
         {/* Basic Information */}
-        <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-100">
+        <div className="bg-white p-3 sm:p-4 rounded-xl border border-[#E6E3DB]">
           <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
-            <Briefcase className="w-4 h-4 text-emerald-600" />
+            <Briefcase className="w-4 h-4 text-[#14861F]" />
             Basic Information
           </h2>
 
           <div className="space-y-3">
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">Project Title *</label>
+              <label className="block text-xs sm:text-sm font-medium text-[#0B0F0C] mb-1.5">Project Title *</label>
               <div className="flex items-start gap-2">
                 <input
                   type="text"
                   required
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-sm"
+                  className="flex-1 px-3 py-2.5 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-sm"
                   placeholder="e.g., Build a React Native Mobile App" aria-label="e.g., Build a React Native Mobile App" />
                 <AIGenerateModal
                   field="project_title"
@@ -313,20 +313,20 @@ export function ClientPostProjectPage() {
                   onApply={(text) => setFormData({ ...formData, title: text })}
                 />
               </div>
-              <p className="text-xs text-slate-400 mt-1.5">
+              <p className="text-xs text-[#6A716B] mt-1.5">
                 Stuck on a title? Click <span className="font-semibold text-violet-600">AI</span> — describe what you
                 want to build and get a professional title in seconds.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">Description *</label>
+              <label className="block text-xs sm:text-sm font-medium text-[#0B0F0C] mb-1.5">Description *</label>
               <textarea
                 required
                 rows={4}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none text-sm"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none text-sm"
                 placeholder="Describe your project in detail. Include requirements, deliverables, and any specific skills needed..." aria-label="Describe your project in detail. Include requirements, deliverables, and any specific skills needed..." />
               <div className="mt-2 flex items-center gap-3">
                 <AIGenerateModal
@@ -344,7 +344,7 @@ export function ClientPostProjectPage() {
                   onUsageChange={setWriterUsage}
                   onApply={(text) => setFormData({ ...formData, description: text })}
                 />
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-[#6A716B]">
                   {writerUsage
                     ? writerUsage.isPro
                       ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes this month`
@@ -356,12 +356,12 @@ export function ClientPostProjectPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Experience Level *</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Experience Level *</label>
                 <select
                   required
                   value={formData.experience_level}
                   onChange={(e) => setFormData({ ...formData, experience_level: e.target.value as 'entry' | 'intermediate' | 'expert' })}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 >
                   <option value="entry">Entry Level</option>
                   <option value="intermediate">Intermediate</option>
@@ -369,13 +369,13 @@ export function ClientPostProjectPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Deadline</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Deadline</label>
                 <input
                   type="date"
                   aria-label="Project deadline"
                   value={formData.deadline}
                   onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 />
               </div>
             </div>
@@ -383,14 +383,14 @@ export function ClientPostProjectPage() {
         </div>
 
         {/* Budget */}
-        <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-100">
+        <div className="bg-white p-3 sm:p-4 rounded-xl border border-[#E6E3DB]">
           <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
-            <IndianRupee className="w-4 h-4 text-emerald-600" />
+            <IndianRupee className="w-4 h-4 text-[#14861F]" />
             Budget
           </h2>
 
           <div className="max-w-md">
-            <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">Enter Your Budget ({currencySymbol()}) *</label>
+            <label className="block text-xs sm:text-sm font-medium text-[#0B0F0C] mb-1.5">Enter Your Budget ({currencySymbol()}) *</label>
             <input
               type="number"
               required
@@ -398,9 +398,9 @@ export function ClientPostProjectPage() {
               max="100000"
               value={formData.budget}
               onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-sm"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-sm"
               placeholder="e.g., 10000" aria-label="e.g., 10000" />
-            <p className="text-xs text-slate-400 mt-1.5">
+            <p className="text-xs text-[#6A716B] mt-1.5">
               Set the budget you're willing to pay for this project ({formatCurrency(500)} – {formatCurrency(100000)}).
               Freelancers use it to gauge scope and submit accurate proposals.
             </p>
@@ -412,24 +412,24 @@ export function ClientPostProjectPage() {
         </div>
 
         {/* Category + Skills (145 categories only, free-text skills) */}
-        <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-100">
+        <div className="bg-white p-3 sm:p-4 rounded-xl border border-[#E6E3DB]">
           <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-emerald-600" />
+            <Sparkles className="w-4 h-4 text-[#14861F]" />
             Category & Skills
           </h2>
-          <p className="text-sm text-slate-500 mb-2">
+          <p className="text-sm text-[#6A716B] mb-2">
             Pick the category for your project, then type the skills you need. Growlanzo matches freelancers by category.
           </p>
 
           {/* Industry — which business sector this project belongs to (optional) */}
           <div className="mb-5">
-            <label className="block text-sm font-medium text-slate-700 mb-2">Your Industry</label>
+            <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Your Industry</label>
             <IndustrySelect
               value={formData.industry}
               onChange={(ind) => setFormData((prev) => ({ ...prev, industry: ind }))}
               placeholder="Select the industry your business is in..."
             />
-            <p className="text-xs text-slate-400 mt-1.5">
+            <p className="text-xs text-[#6A716B] mt-1.5">
               Helps us recommend the right freelancers for projects like yours (optional)
             </p>
           </div>
@@ -445,17 +445,17 @@ export function ClientPostProjectPage() {
 
           {/* Show selected category */}
           {formData.category && (
-            <div className="mt-4 p-3 bg-emerald-50 rounded-xl">
+            <div className="mt-4 p-3 bg-[#EAF5EA] rounded-xl">
               <div className="flex items-center gap-1.5 mb-1">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span className="text-sm font-medium text-emerald-700">
+                <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
+                <span className="text-sm font-medium text-[#14861F]">
                   {formData.category}
                 </span>
               </div>
               {skillNames.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mt-2">
                   {skillNames.map(skill => (
-                    <span key={skill} className="px-2 py-1 bg-white text-emerald-700 rounded-lg text-xs font-medium border border-emerald-200">
+                    <span key={skill} className="px-2 py-1 bg-white text-[#14861F] rounded-lg text-xs font-medium border border-[#C9E6CC]">
                       {skill}
                     </span>
                   ))}
@@ -466,7 +466,7 @@ export function ClientPostProjectPage() {
         </div>
 
         {/* Visibility */}
-        <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-100">
+        <div className="bg-white p-3 sm:p-4 rounded-xl border border-[#E6E3DB]">
           <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 mb-2">Project Visibility</h2>
           <div className="space-y-4">
             {[
@@ -478,8 +478,8 @@ export function ClientPostProjectPage() {
                 key={option.value}
                 className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
                   formData.visibility === option.value
-                    ? 'border-emerald-500 bg-emerald-50'
-                    : 'border-slate-200 hover:border-slate-300'
+                    ? 'border-[#14861F] bg-[#EAF5EA]'
+                    : 'border-[#E6E3DB] hover:border-slate-300'
                 }`}
               >
                 <input
@@ -491,7 +491,7 @@ export function ClientPostProjectPage() {
                   className="mt-1" aria-label="Option" />
                 <div>
                   <p className="font-medium text-slate-900">{option.label}</p>
-                  <p className="text-sm text-slate-500">{option.desc}</p>
+                  <p className="text-sm text-[#6A716B]">{option.desc}</p>
                 </div>
               </label>
             ))}
@@ -503,7 +503,7 @@ export function ClientPostProjectPage() {
           <button
             type="button"
             onClick={() => navigate('/client/projects')}
-            className="px-4 py-2.5 text-slate-600 font-medium rounded-xl hover:bg-slate-50 transition-colors text-sm"
+            className="px-4 py-2.5 text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors text-sm"
           >
             Cancel
           </button>

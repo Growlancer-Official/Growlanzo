@@ -83,55 +83,55 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
-        <div className="p-3 border-b border-slate-100 flex items-center justify-between">
+        <div className="p-3 border-b border-[#E6E3DB] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center">
-              <Send className="w-5 h-5 text-emerald-600" />
+            <div className="w-10 h-10 bg-[#EAF5EA] rounded-xl flex items-center justify-center">
+              <Send className="w-5 h-5 text-[#14861F]" />
             </div>
             <div>
               <h3 className="font-display text-xl font-bold text-slate-900">Apply for Project</h3>
-              <p className="text-sm text-slate-500">{project.title}</p>
+              <p className="text-sm text-[#6A716B]">{project.title}</p>
             </div>
           </div>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#F7F6F2] transition-colors"
           >
-            <X className="w-5 h-5 text-slate-400" />
+            <X className="w-5 h-5 text-[#6A716B]" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-3 space-y-4">
           {/* Bid-Free Rate Section */}
-          <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-100">
+          <div className="bg-[#EAF5EA] rounded-xl p-4 border border-[#C9E6CC]">
             <div className="flex items-center gap-3 mb-3">
-              <Sparkles className="w-4 h-4 text-emerald-600" />
+              <Sparkles className="w-4 h-4 text-[#14861F]" />
               <span className="text-sm font-bold text-emerald-900">Bid-War Free Pricing</span>
             </div>
-            <p className="text-xs text-emerald-700 mb-3">
+            <p className="text-xs text-[#14861F] mb-3">
               Apply at your standard rate. No competitive bidding - clients see your rate upfront.
             </p>
             
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#0B0F0C] mb-1">
                 Your Project Price ({currencySymbol()})
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">{currencySymbol()}</span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6A716B] text-sm">{currencySymbol()}</span>
                 <input
                   type="number"
                   required
                   min={1}
                   value={proposedRate}
                   onChange={(e) => setProposedRate(e.target.value)}
-                  className="w-full pl-7 pr-3 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm"
+                  className="w-full pl-7 pr-3 py-2 bg-white border border-[#E6E3DB] rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] text-sm"
                   placeholder={freelancerRate?.toString() || '50'} aria-label="Number" />
               </div>
               {withinBudget && (
-                <p className="text-xs text-emerald-600 mt-1 flex items-center gap-1">
+                <p className="text-xs text-[#14861F] mt-1 flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Within the client's budget — strong chance of winning
                 </p>
               )}
@@ -143,16 +143,16 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
             </div>
             
             {project.budget_min && project.budget_max && (
-              <p className="text-xs text-slate-600 mt-2">
+              <p className="text-xs text-[#0B0F0C] mt-2">
                 Client budget: {formatBudgetRange(project.budget_min, project.budget_max)}
               </p>
             )}
 
             {/* Smart pricing notes — fixed bids, fair for both sides */}
             {baseFitsBudget && (
-              <div className="mt-3 flex items-start gap-3 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-                <p className="text-xs text-emerald-800">
+              <div className="mt-3 flex items-start gap-3 bg-[#EAF5EA] border border-[#C9E6CC] rounded-lg px-3 py-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#14861F] mt-0.5 shrink-0" />
+                <p className="text-xs text-[#0B0F0C]">
                   <span className="font-semibold">Great fit:</span> your base rate of {formatCurrency(baseRate)} is within the client's budget ({formatCurrency(clientBudget)}) — bid confidently at your standard price.
                 </p>
               </div>
@@ -188,7 +188,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label className="block text-sm font-medium text-[#0B0F0C] mb-2">
               Estimated Duration (days)
             </label>
             <input
@@ -197,12 +197,12 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
               min={1}
               value={estimatedDuration}
               onChange={(e) => setEstimatedDuration(e.target.value)}
-              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+              className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
               placeholder="14" aria-label="14" />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label className="block text-sm font-medium text-[#0B0F0C] mb-2">
               Cover Message
             </label>
             <textarea
@@ -210,7 +210,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
               rows={5}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
+              className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] resize-none"
               placeholder="Introduce yourself and explain why you're the best fit for this project..." aria-label="Introduce yourself and explain why you're the best fit for this project..." />
             <div className="mt-2 flex items-center gap-3">
               <AIGenerateModal
@@ -226,7 +226,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
                 onUsageChange={setWriterUsage}
                 onApply={(text) => setMessage(text)}
               />
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-[#6A716B]">
                 {writerUsage
                   ? writerUsage.isPro
                     ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes this month`
@@ -240,7 +240,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-3 border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-colors"
+              className="flex-1 px-4 py-3 border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors"
             >
               Cancel
             </button>
@@ -806,9 +806,9 @@ export function ProjectFeedPage() {
   const categories = ['all', ...catNames];
 
   const getMatchScoreColor = (score: number) => {
-    if (score >= 85) return 'bg-emerald-500 text-white';
+    if (score >= 85) return 'bg-[#EAF5EA]0 text-white';
     if (score >= 70) return 'bg-blue-500 text-white';
-    if (score >= 50) return 'bg-orange-500 text-white';
+    if (score >= 50) return 'bg-[#F7F6F2]0 text-white';
     return 'bg-slate-400 text-white';
   };
 
@@ -821,12 +821,12 @@ export function ProjectFeedPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">AI Project Feed <InfoTip title="How to win projects here" text="Each card shows how well the project fits your profile (% Match). Tap Apply Now with your rate and a short cover message — the client reviews proposals in real time. Once you're hired, the button becomes Contract Active and work happens in the workspace with escrow protection. Matching improves as you complete your profile." /></h1>
-            <p className="text-slate-500 text-xs sm:text-xs">
+            <p className="text-[#6A716B] text-xs sm:text-xs">
               {skills.length > 0
                 ? `${matches.length} open projects — matched to your ${skills.length} skills first`
                 : `${matches.length} open projects — add skills to your profile to get AI-matched first`}
@@ -837,20 +837,20 @@ export function ProjectFeedPage() {
         {/* Search & Filter */}
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6A716B]" />
             <input
               type="text"
               placeholder="Search projects..."
               aria-label="Search projects"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 w-48"
+              className="pl-8 pr-3 py-1.5 bg-white border border-[#E6E3DB] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] w-48"
             />
           </div>
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+            className="px-3 py-1.5 bg-white border border-[#E6E3DB] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
           >
             <option value="all">All Categories</option>
             {categories.filter(c => c !== 'all').map((category) => (
@@ -864,19 +864,19 @@ export function ProjectFeedPage() {
 
       {/* New Match Alert */}
       {newMatchAlert && (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 flex items-center gap-3 animate-in slide-in-from-top">
-          <div className="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center">
-            <Zap className="w-4 h-4 text-emerald-600" />
+        <div className="bg-[#EAF5EA] border border-[#C9E6CC] rounded-lg p-2.5 flex items-center gap-3 animate-in slide-in-from-top">
+          <div className="w-8 h-8 bg-[#EAF5EA] rounded-full flex items-center justify-center">
+            <Zap className="w-4 h-4 text-[#14861F]" />
           </div>
           <div className="flex-1">
             <p className="font-medium text-emerald-900 text-xs">{newMatchAlert}</p>
-            <p className="text-xs text-emerald-600">New AI-powered match just added!</p>
+            <p className="text-xs text-[#14861F]">New AI-powered match just added!</p>
           </div>
           <button
             onClick={() => setNewMatchAlert(null)}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-emerald-100 transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#EAF5EA] transition-colors"
           >
-            <X className="w-4 h-4 text-emerald-600" />
+            <X className="w-4 h-4 text-[#14861F]" />
           </button>
         </div>
       )}
@@ -892,17 +892,17 @@ export function ProjectFeedPage() {
       {/* Skills Tags */}
       {skills.length > 0 && (
         <div className="flex items-center gap-3 flex-wrap">
-          <span className="text-xs text-slate-500">Your skills:</span>
+          <span className="text-xs text-[#6A716B]">Your skills:</span>
           {skills.slice(0, 5).map((skill) => (
             <span
               key={skill}
-              className="px-2 py-0.5 bg-slate-100 text-slate-700 text-xs rounded-full"
+              className="px-2 py-0.5 bg-[#F7F6F2] text-[#0B0F0C] text-xs rounded-full"
             >
               {skill}
             </span>
           ))}
           {skills.length > 5 && (
-            <span className="px-2 py-0.5 bg-slate-100 text-slate-500 text-xs rounded-full">
+            <span className="px-2 py-0.5 bg-[#F7F6F2] text-[#6A716B] text-xs rounded-full">
               +{skills.length - 5} more
             </span>
           )}
@@ -918,7 +918,7 @@ export function ProjectFeedPage() {
               .map((match) => (
             <div
               key={match.id}
-              className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-all"
+              className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm hover:shadow-md transition-all"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1">
@@ -928,7 +928,7 @@ export function ProjectFeedPage() {
                       {match.project?.title || 'Untitled Project'}
                     </h3>
                     {match.id.startsWith('open-') ? (
-                      <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-slate-100 text-slate-500">
+                      <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-[#F7F6F2] text-[#6A716B]">
                         Browse
                       </span>
                     ) : (
@@ -943,12 +943,12 @@ export function ProjectFeedPage() {
                   </div>
 
                   {/* Description */}
-                  <p className="text-slate-600 mb-1.5 line-clamp-4 text-xs">
+                  <p className="text-[#0B0F0C] mb-1.5 line-clamp-4 text-xs">
                     {match.project?.description || ''}
                   </p>
 
                   {/* Meta Info */}
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 mb-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#6A716B] mb-1.5">
                     <span className="flex items-center gap-1">
                       <Wallet className="w-3.5 h-3.5" />
                       {formatBudgetRange(match.project?.budget_min, match.project?.budget_max)}
@@ -962,7 +962,7 @@ export function ProjectFeedPage() {
                       {match.project?.experience_level || 'Any'}
                     </span>
                     {match.skill_score && match.skill_score > 0 && (
-                      <span className="flex items-center gap-1 text-emerald-600">
+                      <span className="flex items-center gap-1 text-[#14861F]">
                         <CheckCircle2 className="w-4 h-4" />
                         {match.skill_score} skills match score
                       </span>
@@ -977,15 +977,15 @@ export function ProjectFeedPage() {
                           key={skill}
                           className={`px-2 py-1 text-xs rounded-lg ${
                             skills.includes(skill)
-                              ? 'bg-emerald-100 text-emerald-700 font-medium'
-                              : 'bg-slate-100 text-slate-600'
+                              ? 'bg-[#EAF5EA] text-[#14861F] font-medium'
+                              : 'bg-[#F7F6F2] text-[#0B0F0C]'
                           }`}
                         >
                           {skill}
                         </span>
                       ))}
                       {match.project.skills_required.length > 5 && (
-                        <span className="px-2 py-1 text-xs bg-slate-100 text-slate-500 rounded-lg">
+                        <span className="px-2 py-1 text-xs bg-[#F7F6F2] text-[#6A716B] rounded-lg">
                           +{match.project.skills_required.length - 5}
                         </span>
                       )}
@@ -993,16 +993,16 @@ export function ProjectFeedPage() {
                   )}
 
                   {/* Client Info */}
-                  <div className="flex items-center gap-3 text-sm text-slate-500">
+                  <div className="flex items-center gap-3 text-sm text-[#6A716B]">
                     <span>Posted by</span>
-                    <span className="font-medium text-slate-700">
+                    <span className="font-medium text-[#0B0F0C]">
                       {match.project.client?.name || 'Client'}
                     </span>
                     {(match.project.client as any)?.rating && Number((match.project.client as any).rating) > 0 && (
                       <span className="flex items-center gap-1">
                         <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                        <span className="font-semibold text-slate-700">{Number((match.project.client as any).rating).toFixed(1)}</span>
-                        <span className="text-slate-400">({(match.project.client as any).total_reviews || 0})</span>
+                        <span className="font-semibold text-[#0B0F0C]">{Number((match.project.client as any).rating).toFixed(1)}</span>
+                        <span className="text-[#6A716B]">({(match.project.client as any).total_reviews || 0})</span>
                       </span>
                     )}
                   </div>
@@ -1027,7 +1027,7 @@ export function ProjectFeedPage() {
                         return (
                           <button
                             disabled
-                            className="px-6 py-3 bg-slate-100 text-slate-500 font-medium rounded-xl cursor-not-allowed inline-flex items-center justify-center gap-3"
+                            className="px-6 py-3 bg-[#F7F6F2] text-[#6A716B] font-medium rounded-xl cursor-not-allowed inline-flex items-center justify-center gap-3"
                           >
                             <CheckCircle2 className="w-4 h-4" />
                             {label}
@@ -1048,7 +1048,7 @@ export function ProjectFeedPage() {
                       return (
                         <button
                           disabled
-                          className="px-6 py-3 bg-slate-100 text-slate-500 font-medium rounded-xl cursor-not-allowed inline-flex items-center justify-center gap-3"
+                          className="px-6 py-3 bg-[#F7F6F2] text-[#6A716B] font-medium rounded-xl cursor-not-allowed inline-flex items-center justify-center gap-3"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                           Applied
@@ -1068,7 +1068,7 @@ export function ProjectFeedPage() {
                   {!contractInfoMap.has(match.project_id) && (
                     <button
                       onClick={() => handleDecline(match.id, match.project_id)}
-                      className="px-6 py-3 border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-colors"
+                      className="px-6 py-3 border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors"
                     >
                       Not Interested
                     </button>
@@ -1086,33 +1086,33 @@ export function ProjectFeedPage() {
           />
         </>
       ) : !hasProfile ? (
-        <div className="bg-white rounded-xl p-12 border border-slate-100 text-center shadow-sm max-w-2xl mx-auto">
+        <div className="bg-white rounded-xl p-12 border border-[#E6E3DB] text-center shadow-sm max-w-2xl mx-auto">
           <div className="w-20 h-20 bg-violet-50 text-violet-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <Sparkles className="w-10 h-10 animate-pulse" />
           </div>
           <h3 className="font-display text-2xl font-bold text-slate-900 mb-3">
             Unlock Your Real-Time Matchmaker Feed!
           </h3>
-          <p className="text-slate-600 max-w-md mx-auto mb-4 text-sm leading-relaxed">
+          <p className="text-[#0B0F0C] max-w-md mx-auto mb-4 text-sm leading-relaxed">
             Growlanzo uses a state-of-the-art match scoring engine to hook you up with high-paying client contracts automatically. To unlock your matching projects, you need to complete your professional profile setup first.
           </p>
           <Link
             to="/dashboard/profile"
-            className="inline-flex items-center px-8 py-3.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-bold rounded-xl hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-violet-500/20"
+            className="inline-flex items-center px-8 py-3.5 from-violet-600 to-fuchsia-600 text-white font-bold rounded-xl hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-violet-500/20"
           >
             Create Your Profile Now
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </div>
       ) : (
-        <div className="bg-white rounded-xl p-12 border border-slate-100 text-center">
-          <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-2">
-            <Sparkles className="w-10 h-10 text-slate-400" />
+        <div className="bg-white rounded-xl p-12 border border-[#E6E3DB] text-center">
+          <div className="w-20 h-20 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
+            <Sparkles className="w-10 h-10 text-[#6A716B]" />
           </div>
           <h3 className="font-display text-xl font-bold text-slate-900 mb-2">
             No matches found
           </h3>
-          <p className="text-slate-500 max-w-md mx-auto mb-3">
+          <p className="text-[#6A716B] max-w-md mx-auto mb-3">
             {searchQuery || selectedCategory !== 'all'
               ? 'Try adjusting your search or filters to find more projects.'
               : 'Complete your profile with more skills to get better AI-powered matches.'}

@@ -100,12 +100,12 @@ export function ClientContestCreatePage() {
   return (
     <div className="space-y-1.5">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-xl from-amber-500 to-orange-600 flex items-center justify-center">
           <Trophy className="w-5 h-5 text-white" />
         </div>
         <div>
           <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Create Contest <InfoTip title="Tips for a successful contest" text="Set a clear brief with specific deliverables so freelancers know exactly what to submit. A fair prize attracts quality entries — 2nd/3rd prizes are optional but encourage more submissions. The deadline controls how long entries are accepted, then you review and award the winner. Skills shown help freelancers decide if they're a fit." /></h1>
-          <p className="text-slate-500 text-xs">Post a design or development contest and receive competing submissions</p>
+          <p className="text-[#6A716B] text-xs">Post a design or development contest and receive competing submissions</p>
         </div>
       </div>
 
@@ -113,43 +113,43 @@ export function ClientContestCreatePage() {
 
       <form onSubmit={handleSubmit} className="space-y-3">
         {/* Basic Information */}
-        <div className="bg-white p-4 rounded-xl border border-slate-100">
+        <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
           <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-            <FileText className="w-4 h-4 text-emerald-600" />
+            <FileText className="w-4 h-4 text-[#14861F]" />
             Contest Details
           </h2>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Contest Title *</label>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Contest Title *</label>
               <input
                 type="text"
                 required
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 placeholder="e.g., Design a Modern Logo for Our Tech Startup" aria-label="e.g., Design a Modern Logo for Our Tech Startup" />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Description *</label>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Description *</label>
               <textarea
                 required
                 rows={6}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
                 placeholder="Describe what you're looking for. Include requirements, deliverables, and any specific details..." aria-label="Describe what you're looking for. Include requirements, deliverables, and any specific details..." />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Category *</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Category *</label>
                 <select
                   required
                   value={formData.category}
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 >
                   <option value="">Select category</option>
                   {CONTEST_CATEGORIES.map((cat) => (
@@ -159,12 +159,12 @@ export function ClientContestCreatePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Contest Type *</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Contest Type *</label>
                 <select
                   required
                   value={formData.contest_type}
                   onChange={(e) => setFormData({ ...formData, contest_type: e.target.value as typeof formData.contest_type })}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 >
                   <option value="design">Design</option>
                   <option value="development">Development</option>
@@ -178,16 +178,16 @@ export function ClientContestCreatePage() {
         </div>
 
         {/* Prize & Timeline */}
-        <div className="bg-white p-4 rounded-xl border border-slate-100">
+        <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
           <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-            <IndianRupee className="w-4 h-4 text-emerald-600" />
+            <IndianRupee className="w-4 h-4 text-[#14861F]" />
             Prizes & Timeline
           </h2>
 
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">1st Prize ({currencySymbol()}) *</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-2">1st Prize ({currencySymbol()}) *</label>
                 <input
                   type="number"
                   required
@@ -195,33 +195,33 @@ export function ClientContestCreatePage() {
                   value={formData.prize_amount}
                   onChange={(e) => setFormData({ ...formData, prize_amount: e.target.value })}
                   aria-label="First prize amount"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                   placeholder="500"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">2nd Prize ({currencySymbol()})</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-2">2nd Prize ({currencySymbol()})</label>
                 <input
                   type="number"
                   min="0"
                   value={formData.second_prize}
                   onChange={(e) => setFormData({ ...formData, second_prize: e.target.value })}
                   aria-label="Second prize amount"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                   placeholder="250"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">3rd Prize ({currencySymbol()})</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-2">3rd Prize ({currencySymbol()})</label>
                 <input
                   type="number"
                   min="0"
                   value={formData.third_prize}
                   onChange={(e) => setFormData({ ...formData, third_prize: e.target.value })}
                   aria-label="Third prize amount"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                   placeholder="100"
                 />
               </div>
@@ -234,25 +234,25 @@ export function ClientContestCreatePage() {
                 third_prize: parseFloat(formData.third_prize) || 0,
               };
               return (
-                <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-4">
-                  <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 mb-2">
+                <div className="rounded-xl border border-[#C9E6CC] bg-[#EAF5EA]/60 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wide text-[#14861F] mb-2">
                     Prize split &amp; platform fee
                   </p>
                   <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
                     <div>
-                      <dt className="text-slate-600">You fund in escrow</dt>
-                      <dd className="font-bold text-emerald-700">{currencySymbol()}{contestClientTotal(preview).toLocaleString()}</dd>
+                      <dt className="text-[#0B0F0C]">You fund in escrow</dt>
+                      <dd className="font-bold text-[#14861F]">{currencySymbol()}{contestClientTotal(preview).toLocaleString()}</dd>
                     </div>
                     <div>
-                      <dt className="text-slate-600">Winners receive (95%)</dt>
+                      <dt className="text-[#0B0F0C]">Winners receive (95%)</dt>
                       <dd className="font-bold text-slate-900">{currencySymbol()}{(contestPrizePool(preview) - contestPlatformFee(preview)).toLocaleString()}</dd>
                     </div>
                     <div>
-                      <dt className="text-slate-600">Platform fee (5%)</dt>
+                      <dt className="text-[#0B0F0C]">Platform fee (5%)</dt>
                       <dd className="font-bold text-slate-900">{currencySymbol()}{contestPlatformFee(preview).toLocaleString()}</dd>
                     </div>
                   </dl>
-                  <p className="mt-2 text-xs text-emerald-800">
+                  <p className="mt-2 text-xs text-[#0B0F0C]">
                     You pay the prize pool only — nothing on top. The flat 5% comes out of the win, the same rule as
                     every contract. Funded money sits in escrow until you award winners.
                   </p>
@@ -262,7 +262,7 @@ export function ClientContestCreatePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">End Date *</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-2">End Date *</label>
                 <input
                   type="date"
                   required
@@ -270,19 +270,19 @@ export function ClientContestCreatePage() {
                   value={formData.end_date}
                   onChange={(e) => setFormData({ ...formData, end_date: e.target.value })}
                   aria-label="Contest end date"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Max Submissions (0 = unlimited)</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Max Submissions (0 = unlimited)</label>
                 <input
                   type="number"
                   min="0"
                   value={formData.max_submissions}
                   onChange={(e) => setFormData({ ...formData, max_submissions: e.target.value })}
                   aria-label="Maximum submissions per participant (0 means unlimited)"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                   placeholder="0"
                 />
               </div>
@@ -291,9 +291,9 @@ export function ClientContestCreatePage() {
         </div>
 
         {/* Skills */}
-        <div className="bg-white p-4 rounded-xl border border-slate-100">
+        <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
           <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-            <Tag className="w-4 h-4 text-emerald-600" />
+            <Tag className="w-4 h-4 text-[#14861F]" />
             Required Skills
           </h2>
 
@@ -304,7 +304,7 @@ export function ClientContestCreatePage() {
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleCustomSkill())}
-                className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 placeholder="Type a skill and press Enter" aria-label="Type a skill and press Enter" />
               <button
                 type="button"
@@ -325,8 +325,8 @@ export function ClientContestCreatePage() {
                 onClick={() => handleAddSkill(skill)}
                 className={`px-4 py-2 rounded-full border transition-colors ${
                   formData.skills_required.includes(skill)
-                    ? 'bg-emerald-100 border-emerald-300 text-emerald-700'
-                    : 'bg-white border-slate-200 text-slate-600 hover:border-emerald-300'
+                    ? 'bg-[#EAF5EA] border-emerald-300 text-[#14861F]'
+                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-emerald-300'
                 }`}
               >
                 {skill}
@@ -335,12 +335,12 @@ export function ClientContestCreatePage() {
           </div>
 
           {formData.skills_required.length > 0 && (
-            <div className="flex flex-wrap gap-3 p-4 bg-slate-50 rounded-xl">
-              <span className="text-sm font-medium text-slate-700">Selected:</span>
+            <div className="flex flex-wrap gap-3 p-4 bg-[#F7F6F2] rounded-xl">
+              <span className="text-sm font-medium text-[#0B0F0C]">Selected:</span>
               {formData.skills_required.map((skill) => (
                 <span
                   key={skill}
-                  className="px-3 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full flex items-center gap-1"
+                  className="px-3 py-1 bg-[#EAF5EA] text-[#14861F] text-sm font-medium rounded-full flex items-center gap-1"
                 >
                   {skill}
                   <button
@@ -361,7 +361,7 @@ export function ClientContestCreatePage() {
           <button
             type="button"
             onClick={() => navigate('/client/contests')}
-            className="px-3 py-3 text-slate-600 font-medium rounded-xl hover:bg-slate-50 transition-colors"
+            className="px-3 py-3 text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors"
           >
             Cancel
           </button>

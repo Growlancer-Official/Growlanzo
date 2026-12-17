@@ -366,7 +366,7 @@ const handleSubmit = async () => {
       <div className="max-w-2xl mx-auto mt-8 text-center">
         <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-2" />
         <h2 className="text-xl font-bold text-slate-900 mb-2">Test Not Found</h2>
-        <p className="text-slate-500 mb-3">{error}</p>
+        <p className="text-[#6A716B] mb-3">{error}</p>
         <button onClick={() => navigate('/dashboard/certifications')} className="px-6 py-3 bg-emerald-600 text-white rounded-xl font-medium hover:bg-emerald-700">
           Back to Certifications
         </button>
@@ -387,7 +387,7 @@ const handleSubmit = async () => {
       {/* Back button */}
       <button
         onClick={() => navigate('/dashboard/certifications')}
-        className="flex items-center gap-3 text-sm text-slate-500 hover:text-emerald-600 transition-colors"
+        className="flex items-center gap-3 text-sm text-[#6A716B] hover:text-[#14861F] transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to Certifications
@@ -400,7 +400,7 @@ const handleSubmit = async () => {
             <XCircle className="w-8 h-8 text-red-500" />
           </div>
           <h1 className="font-display text-xl font-bold text-slate-900 mb-2">Test Blocked</h1>
-          <p className="text-slate-600 mb-3 max-w-md mx-auto">
+          <p className="text-[#0B0F0C] mb-3 max-w-md mx-auto">
             {blockedMsg || 'You are not eligible to take this test right now.'}
           </p>
           <div className="flex justify-center gap-3">
@@ -416,9 +416,9 @@ const handleSubmit = async () => {
 
       {/* Intro Phase */}
       {phase === 'intro' && !eligibilityLoaded && (
-        <div className="bg-white rounded-xl border border-slate-200 p-4 text-center">
-          <Loader2 className="w-10 h-10 animate-spin text-emerald-600 mx-auto" />
-          <p className="text-slate-500 mt-4">Checking test eligibility…</p>
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
+          <Loader2 className="w-10 h-10 animate-spin text-[#14861F] mx-auto" />
+          <p className="text-[#6A716B] mt-4">Checking test eligibility…</p>
         </div>
       )}
 
@@ -429,7 +429,7 @@ const handleSubmit = async () => {
             <XCircle className="w-8 h-8 text-red-500" />
           </div>
           <h1 className="font-display text-xl font-bold text-slate-900 mb-2">Test Not Available</h1>
-          <p className="text-slate-600 mb-3 max-w-md mx-auto">{blockedMsg}</p>
+          <p className="text-[#0B0F0C] mb-3 max-w-md mx-auto">{blockedMsg}</p>
           <button
             onClick={() => navigate('/dashboard/certifications')}
             className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
@@ -441,24 +441,24 @@ const handleSubmit = async () => {
 
       {/* Intro Phase */}
       {phase === 'intro' && eligibilityLoaded && eligibilityAllowed && (
-        <div className="bg-white rounded-xl border border-slate-200 p-4 text-center">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
           <div className={`w-16 h-16 rounded-xl ${levelInfo.bgColor} flex items-center justify-center mx-auto mb-3`}>
             <Award className={`w-8 h-8 ${levelInfo.color}`} />
           </div>
           <h1 className="font-display text-xl font-bold text-slate-900 mb-2">{test.skill}</h1>
-          <p className="text-slate-500 mb-3">{test.description}</p>
+          <p className="text-[#6A716B] mb-3">{test.description}</p>
           <div className="grid grid-cols-3 gap-3 mb-8 max-w-sm mx-auto">
-            <div className="p-3 bg-slate-50 rounded-xl">
+            <div className="p-3 bg-[#F7F6F2] rounded-xl">
               <p className="text-xl font-bold text-slate-900">{test.question_count}</p>
-              <p className="text-xs text-slate-500">Questions</p>
+              <p className="text-xs text-[#6A716B]">Questions</p>
             </div>
-            <div className="p-3 bg-slate-50 rounded-xl">
+            <div className="p-3 bg-[#F7F6F2] rounded-xl">
               <p className="text-xl font-bold text-slate-900">{test.time_limit_minutes}</p>
-              <p className="text-xs text-slate-500">Minutes</p>
+              <p className="text-xs text-[#6A716B]">Minutes</p>
             </div>
-            <div className="p-3 bg-slate-50 rounded-xl">
+            <div className="p-3 bg-[#F7F6F2] rounded-xl">
               <p className="text-xl font-bold text-slate-900">{test.passing_score}%</p>
-              <p className="text-xs text-slate-500">Passing</p>
+              <p className="text-xs text-[#6A716B]">Passing</p>
             </div>
           </div>
           <div className={`inline-flex items-center gap-3 px-4 py-2 rounded-full ${levelInfo.bgColor} ${levelInfo.color} mb-3`}>
@@ -486,7 +486,7 @@ const handleSubmit = async () => {
 
       {/* Taking Phase */}
       {phase === 'taking' && (
-        <div className="bg-white rounded-xl border border-slate-200 p-8">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-8">
           {/* Anti-cheat observation banner */}
           <div className={`mb-3 flex items-start gap-3.5 p-3 rounded-xl border ${showViolationWarning ? 'bg-red-50 border-red-200' : 'bg-amber-50 border-amber-200'} transition-colors`}>
             {showViolationWarning ? (
@@ -509,17 +509,17 @@ const handleSubmit = async () => {
           {/* Progress & Timer */}
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-3">
-              <span className="text-sm font-medium text-slate-500">Question {currentQuestion + 1} of {questions.length}</span>
-              <span className="text-xs text-slate-400">({answeredCount}/{questions.length} answered)</span>
+              <span className="text-sm font-medium text-[#6A716B]">Question {currentQuestion + 1} of {questions.length}</span>
+              <span className="text-xs text-[#6A716B]">({answeredCount}/{questions.length} answered)</span>
             </div>
-            <div className={`flex items-center gap-3 text-sm font-medium ${timeLeft < 60 ? 'text-red-600' : 'text-slate-600'}`}>
+            <div className={`flex items-center gap-3 text-sm font-medium ${timeLeft < 60 ? 'text-red-600' : 'text-[#0B0F0C]'}`}>
               <Clock className="w-4 h-4" />
               {formatTime(timeLeft)}
             </div>
           </div>
 
           {/* Progress bar */}
-          <div className="w-full bg-slate-100 rounded-full h-2 mb-3">
+          <div className="w-full bg-[#F7F6F2] rounded-full h-2 mb-3">
             <div className="bg-emerald-600 h-2 rounded-full transition-all" style={{ width: `${(answeredCount / questions.length) * 100}%` }} />
           </div>
 
@@ -536,19 +536,19 @@ const handleSubmit = async () => {
                 onClick={() => handleAnswer(idx)}
                 className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
                   answers[currentQuestion] === idx
-                    ? 'border-emerald-500 bg-emerald-50'
-                    : 'border-slate-200 hover:border-slate-300 bg-white'
+                    ? 'border-[#14861F] bg-[#EAF5EA]'
+                    : 'border-[#E6E3DB] hover:border-slate-300 bg-white'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
                     answers[currentQuestion] === idx
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-slate-100 text-slate-600'
+                      : 'bg-[#F7F6F2] text-[#0B0F0C]'
                   }`}>
                     {String.fromCharCode(65 + idx)}
                   </div>
-                  <span className="text-slate-800">{option}</span>
+                  <span className="text-[#0B0F0C]">{option}</span>
                 </div>
               </button>
             ))}
@@ -559,7 +559,7 @@ const handleSubmit = async () => {
             <button
               onClick={handlePrev}
               disabled={currentQuestion === 0}
-              className="px-6 py-3 border border-slate-200 text-slate-700 rounded-xl font-medium hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="px-6 py-3 border border-[#E6E3DB] text-[#0B0F0C] rounded-xl font-medium hover:bg-[#F7F6F2] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               Previous
             </button>
@@ -584,14 +584,14 @@ const handleSubmit = async () => {
 
       {/* Complete Phase */}
       {phase === 'complete' && (
-        <div className="bg-white rounded-xl border border-slate-200 p-4 text-center">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
           <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-3 ${
-            passed ? 'bg-emerald-100' : 'bg-red-100'
+            passed ? 'bg-[#EAF5EA]' : 'bg-red-100'
           }`}>
             {recording ? (
-              <Loader2 className="w-10 h-10 animate-spin text-emerald-600" />
+              <Loader2 className="w-10 h-10 animate-spin text-[#14861F]" />
             ) : passed ? (
-              <CheckCircle2 className="w-10 h-10 text-emerald-600" />
+              <CheckCircle2 className="w-10 h-10 text-[#14861F]" />
             ) : (
               <XCircle className="w-10 h-10 text-red-500" />
             )}
@@ -599,7 +599,7 @@ const handleSubmit = async () => {
           <h2 className="text-xl font-bold text-slate-900 mb-2">
             {passed ? 'Congratulations!' : 'Keep Practicing'}
           </h2>
-          <p className="text-slate-500 mb-3">
+          <p className="text-[#6A716B] mb-3">
             {passed
               ? `You passed the ${test.skill} assessment!`
               : `You scored ${score}%, but needed ${test.passing_score}% to pass.`}
@@ -613,7 +613,7 @@ const handleSubmit = async () => {
           )}
           <div className="flex items-center justify-center gap-3 mb-8">
             <span className="text-4xl font-bold text-slate-900">{score}%</span>
-            <span className="text-slate-400">Score</span>
+            <span className="text-[#6A716B]">Score</span>
           </div>
           {passed && (
             <div className={`inline-flex items-center gap-3 px-4 py-2 rounded-full ${levelInfo.bgColor} ${levelInfo.color} mb-3`}>
@@ -637,7 +637,7 @@ const handleSubmit = async () => {
                   setScore(0);
                   setTimeLeft(test.time_limit_minutes * 60);
                 }}
-                className="px-6 py-3 bg-slate-100 text-slate-700 font-medium rounded-xl hover:bg-slate-200 transition-colors"
+                className="px-6 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-slate-200 transition-colors"
               >
                 Retry Test
               </button>

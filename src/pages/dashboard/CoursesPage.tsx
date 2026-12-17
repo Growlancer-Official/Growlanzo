@@ -25,7 +25,7 @@ import {
 } from '../../lib/courses';
 
 const LEVEL_STYLE: Record<string, string> = {
-  beginner: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  beginner: 'bg-[#EAF5EA] text-[#14861F] ring-emerald-200',
   intermediate: 'bg-blue-50 text-blue-700 ring-blue-200',
   advanced: 'bg-amber-50 text-amber-700 ring-amber-200',
 };
@@ -95,12 +95,12 @@ export function CoursesPage() {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center shrink-0">
             <GraduationCap className="w-5 h-5 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900">Courses</h1>
-            <p className="text-slate-500 text-xs mt-0.5 max-w-2xl">
+            <p className="text-[#6A716B] text-xs mt-0.5 max-w-2xl">
               Curated, module-wise tracks matched to the skills on your profile. Finish a course and it
               appears on your public profile for clients to see.
             </p>
@@ -108,7 +108,7 @@ export function CoursesPage() {
         </div>
         <Link
           to="/dashboard/profile"
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="inline-flex items-center gap-2 self-start rounded-xl border border-[#E6E3DB] bg-white px-3 py-2 text-xs font-semibold text-[#0B0F0C] hover:bg-[#F7F6F2]"
         >
           <Target className="w-3.5 h-3.5" /> Edit my skills
         </Link>
@@ -121,9 +121,9 @@ export function CoursesPage() {
           { label: 'Completed', value: completedCount },
           { label: 'Lessons done', value: lessonsDone },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+          <div key={stat.label} className="rounded-xl border border-[#E6E3DB] bg-white p-3 shadow-sm">
             <p className="text-xl font-bold text-slate-900">{stat.value}</p>
-            <p className="text-[11px] text-slate-500">{stat.label}</p>
+            <p className="text-[11px] text-[#6A716B]">{stat.label}</p>
           </div>
         ))}
       </div>
@@ -139,14 +139,14 @@ export function CoursesPage() {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center py-16 text-slate-400">
+        <div className="flex items-center justify-center py-16 text-[#6A716B]">
           <Loader2 className="w-5 h-5 animate-spin" />
         </div>
       ) : ordered.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
+        <div className="rounded-xl border border-[#E6E3DB] bg-white p-10 text-center">
           <BookOpen className="w-8 h-8 text-slate-300 mx-auto" />
           <h2 className="mt-3 font-display text-lg font-bold text-slate-900">{error ? 'Could not load courses' : 'Courses are being prepared'}</h2>
-          <p className="mt-1 text-sm text-slate-500">{error ? 'The catalog could not be loaded. Please try again.' : 'The catalog could not be loaded right now. Please try again shortly.'}</p>
+          <p className="mt-1 text-sm text-[#6A716B]">{error ? 'The catalog could not be loaded. Please try again.' : 'The catalog could not be loaded right now. Please try again shortly.'}</p>
           {error && (
             <button
               onClick={() => { setLoading(true); void load(); }}
@@ -176,7 +176,7 @@ export function CoursesPage() {
               <div
                 key={course.id}
                 className={`flex flex-col rounded-xl border bg-white p-4 shadow-sm transition-colors ${
-                  completed ? 'border-emerald-200' : isMatched && skills.length > 0 ? 'border-emerald-100' : 'border-slate-200'
+                  completed ? 'border-[#C9E6CC]' : isMatched && skills.length > 0 ? 'border-[#C9E6CC]' : 'border-[#E6E3DB]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -190,7 +190,7 @@ export function CoursesPage() {
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1 ${LEVEL_STYLE[course.level]}`}>
                         {course.level}
                       </span>
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                      <span className="rounded-full bg-[#F7F6F2] px-2 py-0.5 text-[10px] font-semibold text-[#0B0F0C]">
                         {course.category}
                       </span>
                       {isMatched && skills.length > 0 && (
@@ -200,42 +200,42 @@ export function CoursesPage() {
                       )}
                     </div>
                     <h2 className="mt-2 font-display text-base font-bold text-slate-900 leading-snug">{course.title}</h2>
-                    <p className="mt-1 text-xs text-slate-500 leading-relaxed">{course.summary}</p>
+                    <p className="mt-1 text-xs text-[#6A716B] leading-relaxed">{course.summary}</p>
                   </div>
-                  {completed && <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />}
+                  {completed && <CheckCircle2 className="w-6 h-6 text-[#14861F] shrink-0" />}
                 </div>
 
                 {matchKeys.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">For your</span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#6A716B]">For your</span>
                     {matchKeys.slice(0, 4).map((skill) => (
-                      <span key={skill} className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700">
+                      <span key={skill} className="rounded-md bg-[#EAF5EA] px-1.5 py-0.5 text-[10px] font-medium text-[#14861F]">
                         {skill}
                       </span>
                     ))}
                   </div>
                 )}
 
-                <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] text-[#6A716B]">
                   <span className="inline-flex items-center gap-1"><Layers className="w-3.5 h-3.5" /> {course.modules.length} modules</span>
                   <span className="inline-flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" /> {lessons} lessons</span>
                   <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {totalMinutes(course)} min</span>
                   <span className="inline-flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5" /> Final test</span>
                 </div>
 
-                <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-                  <span className="font-semibold text-slate-700">Outcome: </span>{course.outcome}
+                <p className="mt-3 rounded-lg bg-[#F7F6F2] px-3 py-2 text-[11px] text-[#0B0F0C]">
+                  <span className="font-semibold text-[#0B0F0C]">Outcome: </span>{course.outcome}
                 </p>
 
                 <div className="mt-auto pt-3">
                   {started && !completed && (
                     <div className="mb-2">
-                      <div className="flex items-center justify-between text-[11px] text-slate-500">
+                      <div className="flex items-center justify-between text-[11px] text-[#6A716B]">
                         <span>{done} of {lessons} lessons</span>
-                        <span className="font-semibold text-emerald-700">{percent}%</span>
+                        <span className="font-semibold text-[#14861F]">{percent}%</span>
                       </div>
-                      <div className="mt-1 h-1.5 rounded-full bg-slate-100">
-                        <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${percent}%` }} />
+                      <div className="mt-1 h-1.5 rounded-full bg-[#F7F6F2]">
+                        <div className="h-full rounded-full bg-[#EAF5EA]0 transition-all" style={{ width: `${percent}%` }} />
                       </div>
                     </div>
                   )}
@@ -243,7 +243,7 @@ export function CoursesPage() {
                     to={`/dashboard/courses/${course.slug}`}
                     className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                       completed
-                        ? 'border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                        ? 'border border-[#C9E6CC] bg-[#EAF5EA] text-[#14861F] hover:bg-[#EAF5EA]'
                         : 'bg-emerald-600 text-white hover:bg-emerald-700'
                     }`}
                   >

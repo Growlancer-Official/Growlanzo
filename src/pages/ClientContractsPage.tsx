@@ -153,7 +153,7 @@ export function ClientContractsPage() {
         return 'bg-yellow-100 text-yellow-700';
       case 'active':
       case 'in_progress':
-        return 'bg-emerald-100 text-emerald-700';
+        return 'bg-[#EAF5EA] text-[#14861F]';
       case 'completed':
         return 'bg-blue-100 text-blue-700';
       case 'cancelled':
@@ -161,7 +161,7 @@ export function ClientContractsPage() {
       case 'disputed':
         return 'bg-orange-100 text-orange-700';
       default:
-        return 'bg-slate-100 text-slate-700';
+        return 'bg-[#F7F6F2] text-[#0B0F0C]';
     }
   };
 
@@ -173,7 +173,7 @@ export function ClientContractsPage() {
     <div className="space-y-1.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
+          <div className="w-10 h-10 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
             <FileText className="w-5 h-5 text-white" />
           </div>
           <div className="min-w-0">
@@ -184,10 +184,10 @@ export function ClientContractsPage() {
               text="1) Accept a proposal or a freelancer accepts your invite → contract is Pending. 2) You fund escrow → contract becomes Active and the freelancer starts work. 3) The freelancer delivers in the Workspace → you review and approve. 4) Funds release from escrow only after your approval. Your money is safe until you're happy with the work."
             />
           </h1>
-          <p className="text-slate-500 mt-1">Manage active and completed contracts with freelancers</p>
+          <p className="text-[#6A716B] mt-1">Manage active and completed contracts with freelancers</p>
           </div>
         </div>
-        <div className="flex items-center gap-3 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-xl flex-shrink-0">
+        <div className="flex items-center gap-3 px-4 py-2 bg-[#EAF5EA] text-[#14861F] rounded-xl flex-shrink-0">
           <Handshake className="w-4 h-4" />
           <span className="font-bold">{contracts.length} Contracts</span>
         </div>
@@ -195,7 +195,7 @@ export function ClientContractsPage() {
 
       <InfoTip title="Your money is protected until you approve" text="A contract is only active after escrow is funded. The freelancer can't touch the funds — they release only when you approve the delivered work. If you're not satisfied, request a revision or raise a dispute instead of paying outside the platform. Never pay a freelancer directly; it voids Growlanzo's protection." />
 
-      <div className="flex gap-3 border-b border-slate-200 overflow-x-auto">
+      <div className="flex gap-3 border-b border-[#E6E3DB] overflow-x-auto">
         {(['all', 'active', 'completed', 'pending'] as const).map((f) => (
           <button
             key={f}
@@ -203,8 +203,8 @@ export function ClientContractsPage() {
             onClick={() => { userTouchedFilter.current = true; setFilter(f); }}
             className={`px-4 py-2 font-medium transition-colors ${
               filter === f
-                ? 'text-emerald-600 border-b-2 border-emerald-600'
-                : 'text-slate-500 hover:text-slate-700'
+                ? 'text-[#14861F] border-b-2 border-emerald-600'
+                : 'text-[#6A716B] hover:text-[#0B0F0C]'
             }`}
           >
             {f.charAt(0).toUpperCase() + f.slice(1)}
@@ -213,14 +213,14 @@ export function ClientContractsPage() {
       </div>
 
       {filteredContracts.length === 0 ? (
-        <div className="text-center py-16 px-4 bg-white rounded-xl border border-slate-100">
-          <div className="w-20 h-20 bg-slate-100 rounded-xl flex items-center justify-center mx-auto mb-2.5">
+        <div className="text-center py-16 px-4 bg-white rounded-xl border border-[#E6E3DB]">
+          <div className="w-20 h-20 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2.5">
             <Handshake className="w-7 h-7 text-slate-300" />
           </div>
           <h3 className="text-xl font-bold text-slate-900 mb-2">
             {filter === 'all' ? 'No contracts yet' : `No ${filter} contracts`}
           </h3>
-          <p className="text-slate-500 max-w-sm mx-auto mb-3">
+          <p className="text-[#6A716B] max-w-sm mx-auto mb-3">
             {filter === 'all'
               ? 'Contracts are created when you accept a proposal or a freelancer accepts your invite. Then you can manage milestones, escrow, and payments here.'
               : `You don't have any ${filter} contracts at the moment.`}
@@ -236,7 +236,7 @@ export function ClientContractsPage() {
               </Link>
               <Link
                 to="/client/matches"
-                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-white border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-all"
+                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-white border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all"
               >
                 <Users className="w-4 h-4" />
                 Find Freelancers
@@ -245,7 +245,7 @@ export function ClientContractsPage() {
           ) : (
             <Link
               to="/client/contracts"
-              className="text-emerald-600 font-medium hover:underline text-sm"
+              className="text-[#14861F] font-medium hover:underline text-sm"
             >
               View all contracts →
             </Link>
@@ -258,7 +258,7 @@ export function ClientContractsPage() {
             return (
               <div
                 key={contract.id}
-                className="bg-white p-6 rounded-xl border border-slate-100 hover:shadow-md transition-shadow"
+                className="bg-white p-6 rounded-xl border border-[#E6E3DB] hover:shadow-md transition-shadow"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
                   <div className="flex items-center gap-3 min-w-0">
@@ -266,7 +266,7 @@ export function ClientContractsPage() {
                       {contract.freelancer?.avatar ? (
                         <img src={contract.freelancer.avatar} alt={contract.freelancer.name} className="w-full h-full object-cover" />
                       ) : (
-                        <User className="w-4 h-4 text-slate-400" />
+                        <User className="w-4 h-4 text-[#6A716B]" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -277,7 +277,7 @@ export function ClientContractsPage() {
                         </span>
                       </h3>
                       {contract.project && (
-                        <p className="text-sm text-slate-500 truncate">{contract.project.title}</p>
+                        <p className="text-sm text-[#6A716B] truncate">{contract.project.title}</p>
                       )}
                     </div>
                   </div>
@@ -291,26 +291,26 @@ export function ClientContractsPage() {
                 </div>
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-2 text-sm">
-                  <div className="flex items-center gap-3 text-slate-600">
+                  <div className="flex items-center gap-3 text-[#0B0F0C]">
                     <IndianRupee className="w-4 h-4" />
                     <span className="font-medium text-slate-900">
                       {formatCurrency(Number(contract.amount))}
                     </span>
                   </div>
                   {contract.start_date && (
-                    <div className="flex items-center gap-3 text-slate-600">
+                    <div className="flex items-center gap-3 text-[#0B0F0C]">
                       <Calendar className="w-4 h-4" />
                       <span>Started: {new Date(contract.start_date).toLocaleDateString()}</span>
                     </div>
                   )}
                   {contract.end_date && (
-                    <div className="flex items-center gap-3 text-slate-600">
+                    <div className="flex items-center gap-3 text-[#0B0F0C]">
                       <Clock className="w-4 h-4" />
                       <span>Ends: {new Date(contract.end_date).toLocaleDateString()}</span>
                     </div>
                   )}
                   {escrow && (
-                    <div className="flex items-center gap-3 text-slate-600">
+                    <div className="flex items-center gap-3 text-[#0B0F0C]">
                       <FileText className="w-4 h-4" />
                       <span>
                         Escrow: {formatCurrency(escrow.amount)} ({escrow.status})
@@ -330,7 +330,7 @@ export function ClientContractsPage() {
                   {!escrow && (
                     <Link
                       to={`/client/workspace?contract=${contract.id}&fund=1`}
-                      className="flex items-center gap-3 px-4 py-2 bg-emerald-50 text-emerald-700 font-semibold rounded-lg border border-emerald-200 hover:bg-emerald-100"
+                      className="flex items-center gap-3 px-4 py-2 bg-[#EAF5EA] text-[#14861F] font-semibold rounded-lg border border-[#C9E6CC] hover:bg-[#EAF5EA]"
                     >
                       <IndianRupee className="w-4 h-4" />
                       Fund Escrow
@@ -338,7 +338,7 @@ export function ClientContractsPage() {
                   )}
                   <Link
                     to="/client/payments"
-                    className="flex items-center gap-3 px-4 py-2 text-slate-600 font-medium rounded-lg hover:bg-slate-50"
+                    className="flex items-center gap-3 px-4 py-2 text-[#0B0F0C] font-medium rounded-lg hover:bg-[#F7F6F2]"
                   >
                     <IndianRupee className="w-4 h-4" />
                     Payments
@@ -346,7 +346,7 @@ export function ClientContractsPage() {
                   {(contract.status === 'active' || contract.status === 'in_progress') && (
                     <Link
                       to={`/client/workspace?contract=${contract.id}`}
-                      className="flex items-center gap-3 px-4 py-2 text-slate-600 font-medium rounded-lg hover:bg-slate-50"
+                      className="flex items-center gap-3 px-4 py-2 text-[#0B0F0C] font-medium rounded-lg hover:bg-[#F7F6F2]"
                     >
                       <AlertCircle className="w-4 h-4" />
                       Report Issue
@@ -365,7 +365,7 @@ export function ClientContractsPage() {
           <button
             onClick={() => fetchContracts(true)}
             disabled={loadingMore}
-            className="px-3 py-3 bg-white border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-all disabled:opacity-50"
+            className="px-3 py-3 bg-white border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all disabled:opacity-50"
           >
             {loadingMore ? 'Loading...' : 'Load More Contracts'}
           </button>

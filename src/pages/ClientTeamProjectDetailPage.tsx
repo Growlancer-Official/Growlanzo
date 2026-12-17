@@ -11,10 +11,10 @@ import { ConfirmModal } from '../components/ConfirmModal';
 import { PageSkeleton } from '../components/PageSkeleton';
 
 const ROLE_STATUS_META: Record<string, { label: string; cls: string }> = {
-  open:     { label: 'Open',     cls: 'bg-emerald-100 text-emerald-700' },
+  open:     { label: 'Open',     cls: 'bg-[#EAF5EA] text-[#14861F]' },
   matched:  { label: 'Matched',  cls: 'bg-violet-100 text-violet-700' },
   filled:   { label: 'Filled',   cls: 'bg-sky-100 text-sky-700' },
-  cancelled:{ label: 'Cancelled',cls: 'bg-slate-100 text-slate-500' },
+  cancelled:{ label: 'Cancelled',cls: 'bg-[#F7F6F2] text-[#6A716B]' },
 };
 
 export function ClientTeamProjectDetailPage() {
@@ -207,7 +207,7 @@ export function ClientTeamProjectDetailPage() {
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
         <AlertCircle className="w-8 h-8 text-red-400 mx-auto mb-2" />
         <h1 className="font-display text-xl font-bold text-slate-900 mb-2">Could not load this team project</h1>
-        <p className="text-slate-500 mb-3">{error || 'Not found'}</p>
+        <p className="text-[#6A716B] mb-3">{error || 'Not found'}</p>
         <Link to="/client/team-projects" className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-emerald-600 text-white font-semibold transition-all hover:bg-emerald-700">
           <ArrowLeft className="w-4 h-4" /> Back to Team Projects
         </Link>
@@ -217,7 +217,7 @@ export function ClientTeamProjectDetailPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-4">
-      <button onClick={() => navigate('/client/team-projects')} className="text-sm text-slate-500 hover:text-slate-800 mb-2 flex items-center gap-1">
+      <button onClick={() => navigate('/client/team-projects')} className="text-sm text-[#6A716B] hover:text-[#0B0F0C] mb-2 flex items-center gap-1">
         <ArrowLeft className="w-4 h-4" /> Back to Team Projects
       </button>
 
@@ -229,25 +229,25 @@ export function ClientTeamProjectDetailPage() {
             </div>
             <h1 className="font-display text-xl font-bold text-slate-900">{project.title}</h1>
           </div>
-          <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${project.status === 'open' ? 'bg-emerald-100 text-emerald-700' : project.status === 'in_progress' ? 'bg-violet-100 text-violet-700' : project.status === 'completed' ? 'bg-sky-100 text-sky-700' : 'bg-slate-100 text-slate-500'}`}>
+          <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${project.status === 'open' ? 'bg-[#EAF5EA] text-[#14861F]' : project.status === 'in_progress' ? 'bg-violet-100 text-violet-700' : project.status === 'completed' ? 'bg-sky-100 text-sky-700' : 'bg-[#F7F6F2] text-[#6A716B]'}`}>
             {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
           </span>
         </div>
         <Link
           to={`/client/team-projects/create?edit=${project.id}`}
-          className="inline-flex items-center gap-3 px-4 py-2 rounded-xl border border-emerald-600 text-emerald-600 text-sm font-semibold hover:bg-emerald-50"
+          className="inline-flex items-center gap-3 px-4 py-2 rounded-xl border border-emerald-600 text-[#14861F] text-sm font-semibold hover:bg-[#EAF5EA]"
         >
           <Plus className="w-4 h-4" /> Add Role
         </Link>
       </div>
 
-      {project.description && <p className="text-slate-600 whitespace-pre-wrap mb-3">{project.description}</p>}
+      {project.description && <p className="text-[#0B0F0C] whitespace-pre-wrap mb-3">{project.description}</p>}
 
       {/* Roles grid */}
       <div className="grid gap-3 sm:grid-cols-2 mb-4">
         {roles.length === 0 && (
           <div className="sm:col-span-2 text-center py-10 bg-white rounded-xl border border-dashed border-slate-300">
-            <p className="text-slate-500 mb-3">No roles yet — add the team roles you need.</p>
+            <p className="text-[#6A716B] mb-3">No roles yet — add the team roles you need.</p>
             <Link to={`/client/team-projects/create?edit=${project.id}`} className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-medium transition-colors hover:bg-emerald-700">
               <Plus className="w-4 h-4" /> Add First Role
             </Link>
@@ -257,15 +257,15 @@ export function ClientTeamProjectDetailPage() {
           const meta = ROLE_STATUS_META[role.status] || ROLE_STATUS_META.open;
           const contract = contracts[role.id];
           return (
-            <div key={role.id} className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-1.5">
+            <div key={role.id} className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-5 space-y-1.5">
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold text-slate-900">{role.role_title}</h3>
                 <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${meta.cls}`}>{meta.label}</span>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#6A716B]">
                 {role.required_skills.length > 0 ? role.required_skills.join(' · ') : 'No skills listed'}
               </p>
-              <p className="text-sm font-semibold text-slate-700">
+              <p className="text-sm font-semibold text-[#0B0F0C]">
                 {role.budget_range_min || role.budget_range_max ? (
                   <>
                     {formatCurrency(role.budget_range_min ?? 0)}{role.budget_range_max && role.budget_range_max !== role.budget_range_min ? ` – ${formatCurrency(role.budget_range_max)}` : ''}
@@ -275,15 +275,15 @@ export function ClientTeamProjectDetailPage() {
 
               {/* Suggested freelancers */}
               {(role.suggested_freelancers || []).length > 0 && (
-                <div className="space-y-1.5 max-h-40 overflow-y-auto border-t border-slate-100 pt-2">
+                <div className="space-y-1.5 max-h-40 overflow-y-auto border-t border-[#E6E3DB] pt-2">
                   {(role.suggested_freelancers as any[]).slice(0, 5).map((s) => (
-                    <div key={s.freelancer_id} className="flex items-center justify-between gap-3 p-2 rounded-lg bg-slate-50">
+                    <div key={s.freelancer_id} className="flex items-center justify-between gap-3 p-2 rounded-lg bg-[#F7F6F2]">
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-slate-800 truncate">{s.name}</p>
-                        <p className="text-xs text-slate-500">{s.match_score}% match{s.verification_status === 'verified' ? ' · ✓ verified' : ''}</p>
+                        <p className="text-sm font-medium text-[#0B0F0C] truncate">{s.name}</p>
+                        <p className="text-xs text-[#6A716B]">{s.match_score}% match{s.verification_status === 'verified' ? ' · ✓ verified' : ''}</p>
                       </div>
                       {role.matched_freelancer_id === s.freelancer_id ? (
-                        <span className="inline-flex items-center gap-1 text-xs text-emerald-600 font-semibold shrink-0">
+                        <span className="inline-flex items-center gap-1 text-xs text-[#14861F] font-semibold shrink-0">
                           <CheckCircle2 className="w-4 h-4" /> Selected
                         </span>
                       ) : (
@@ -331,16 +331,16 @@ export function ClientTeamProjectDetailPage() {
       </div>
 
       {/* Transparency breakdown */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-6">
         <h2 className="font-semibold text-slate-900 mb-1">Spend Breakdown</h2>
-        <p className="text-xs text-slate-500 mb-2">
+        <p className="text-xs text-[#6A716B] mb-2">
           Har contract independent hai. Growlanzo ka flat 5% commission freelancer ke payout se katta hai —
           aapke total mein kuch add nahi hota, aur koi alag team fee nahi hai.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-left text-xs text-slate-500 uppercase tracking-wider">
+              <tr className="border-b border-[#E6E3DB] text-left text-xs text-[#6A716B] uppercase tracking-wider">
                 <th className="py-2 pr-4">Role</th>
                 <th className="py-2 pr-4">Freelancer</th>
                 <th className="py-2 pr-4 text-right">Amount</th>
@@ -351,19 +351,19 @@ export function ClientTeamProjectDetailPage() {
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.role.id} className="border-b border-slate-100">
-                  <td className="py-2.5 pr-4 font-medium text-slate-800">{r.role.role_title}</td>
-                  <td className="py-2.5 pr-4 text-slate-600">
+                <tr key={r.role.id} className="border-b border-[#E6E3DB]">
+                  <td className="py-2.5 pr-4 font-medium text-[#0B0F0C]">{r.role.role_title}</td>
+                  <td className="py-2.5 pr-4 text-[#0B0F0C]">
                     {r.role.matched_freelancer_id ? (
                       <span className="inline-flex items-center gap-1">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Matched
                       </span>
                     ) : (
-                      <span className="text-slate-400">—</span>
+                      <span className="text-[#6A716B]">—</span>
                     )}
                   </td>
                   <td className="py-2.5 pr-4 text-right">{r.amount > 0 ? formatCurrency(r.amount) : '—'}</td>
-                  <td className="py-2.5 pr-4 text-right text-slate-600">{r.amount > 0 ? formatCurrency(r.commission) : '—'}</td>
+                  <td className="py-2.5 pr-4 text-right text-[#0B0F0C]">{r.amount > 0 ? formatCurrency(r.commission) : '—'}</td>
                   <td className="py-2.5 pr-4 text-right font-semibold">{r.amount > 0 ? formatCurrency(r.total) : '—'}</td>
                   <td className="py-2.5">
                     <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${(ROLE_STATUS_META[r.role.status] || ROLE_STATUS_META.open).cls}`}>
@@ -374,11 +374,11 @@ export function ClientTeamProjectDetailPage() {
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-slate-200 font-bold text-slate-900">
+              <tr className="border-t-2 border-[#E6E3DB] font-bold text-slate-900">
                 <td className="py-3 pr-4" colSpan={2}>Project Total</td>
                 <td className="py-3 pr-4 text-right">{formatCurrency(totals.amount)}</td>
-                <td className="py-3 pr-4 text-right text-slate-600">{formatCurrency(totals.commission)}</td>
-                <td className="py-3 pr-4 text-right text-emerald-700">{formatCurrency(totals.total)}</td>
+                <td className="py-3 pr-4 text-right text-[#0B0F0C]">{formatCurrency(totals.commission)}</td>
+                <td className="py-3 pr-4 text-right text-[#14861F]">{formatCurrency(totals.total)}</td>
                 <td className="py-3"></td>
               </tr>
             </tfoot>

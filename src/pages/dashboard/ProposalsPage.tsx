@@ -153,7 +153,7 @@ export function ProposalsPage() {
         );
       case 'accepted':
         return (
-          <span className="flex items-center gap-1 px-3 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full">
+          <span className="flex items-center gap-1 px-3 py-1 bg-[#EAF5EA] text-[#14861F] text-sm font-medium rounded-full">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Accepted
           </span>
@@ -208,12 +208,12 @@ export function ProposalsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
             <FileText className="w-4 h-4 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">My Proposals <InfoTip title="What each status means" text="Pending Review — the client hasn't responded yet. Accepted — the client selected your proposal; a contract is created from this workspace. Hired — escrow is ready to be funded and work has started. You can withdraw a pending proposal anytime, but once accepted it's locked in." /></h1>
-            <p className="text-slate-500">
+            <p className="text-[#6A716B]">
               {proposals.length} proposal{proposals.length !== 1 ? 's' : ''} submitted
             </p>
           </div>
@@ -230,54 +230,54 @@ export function ProposalsPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
+        <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xl font-bold text-orange-600">{pendingCount}</p>
-              <p className="text-sm text-slate-500">Pending Review</p>
+              <p className="text-sm text-[#6A716B]">Pending Review</p>
             </div>
-            <div className="w-10 h-10 bg-orange-50 rounded-xl flex items-center justify-center">
+            <div className="w-10 h-10 bg-[#F7F6F2] rounded-xl flex items-center justify-center">
               <Clock className="w-4 h-4 text-orange-500" />
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
+        <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xl font-bold text-emerald-600">{acceptedCount}</p>
-              <p className="text-sm text-slate-500">Accepted</p>
+              <p className="text-xl font-bold text-[#14861F]">{acceptedCount}</p>
+              <p className="text-sm text-[#6A716B]">Accepted</p>
             </div>
-            <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center">
+            <div className="w-10 h-10 bg-[#EAF5EA] rounded-xl flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
+        <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xl font-bold text-slate-600">{rejectedCount}</p>
-              <p className="text-sm text-slate-500">Not Selected</p>
+              <p className="text-xl font-bold text-[#0B0F0C]">{rejectedCount}</p>
+              <p className="text-sm text-[#6A716B]">Not Selected</p>
             </div>
-            <div className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center">
-              <XCircle className="w-4 h-4 text-slate-500" />
+            <div className="w-10 h-10 bg-[#F7F6F2] rounded-xl flex items-center justify-center">
+              <XCircle className="w-4 h-4 text-[#6A716B]" />
             </div>
           </div>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-3 border-b border-slate-200 overflow-x-auto">
+      <div className="flex items-center gap-3 border-b border-[#E6E3DB] overflow-x-auto">
         <button
           onClick={() => setActiveTab('pending')}
           className={`px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'pending'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           Pending Review
           {pendingCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-orange-500 text-white text-xs rounded-full">
+            <span className="ml-2 px-2 py-0.5 bg-[#F7F6F2]0 text-white text-xs rounded-full">
               {pendingCount}
             </span>
           )}
@@ -289,13 +289,13 @@ export function ProposalsPage() {
           onClick={() => setActiveTab('accepted')}
           className={`px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'accepted'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           Accepted
           {acceptedCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs rounded-full">
+            <span className="ml-2 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs rounded-full">
               {acceptedCount}
             </span>
           )}
@@ -307,13 +307,13 @@ export function ProposalsPage() {
           onClick={() => setActiveTab('hired')}
           className={`px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'hired'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           Hired
           {hiredCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs rounded-full">
+            <span className="ml-2 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs rounded-full">
               {hiredCount}
             </span>
           )}
@@ -325,13 +325,13 @@ export function ProposalsPage() {
           onClick={() => setActiveTab('rejected')}
           className={`px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'rejected'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           Not Selected
           {rejectedCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">
+            <span className="ml-2 px-2 py-0.5 bg-[#F7F6F2] text-[#0B0F0C] text-xs rounded-full">
               {rejectedCount}
             </span>
           )}
@@ -351,7 +351,7 @@ export function ProposalsPage() {
             return (
               <div
                 key={proposal.id}
-                className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm"
+                className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm"
               >
                 <div className="flex items-start gap-1.5">
                   {/* Project Info */}
@@ -363,15 +363,15 @@ export function ProposalsPage() {
                       {getStatusBadge(proposal.status)}
                     </div>
 
-                    <p className="text-slate-600 mb-2 line-clamp-4">
+                    <p className="text-[#0B0F0C] mb-2 line-clamp-4">
                       {proposal.project?.description || 'No description provided'}
                     </p>
 
                     {/* Meta Info */}
-                    <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 mb-2">
+                    <div className="flex flex-wrap items-center gap-3 text-sm text-[#6A716B] mb-2">
                       <span className="flex items-center gap-1">
                         <User className="w-4 h-4" />
-                        Client: <span className="font-medium text-slate-700 flex items-center gap-1">
+                        Client: <span className="font-medium text-[#0B0F0C] flex items-center gap-1">
                           {proposal.project?.client?.name || 'Client'}
                                                     {/* Renders nothing when the client has no reviews — a
                               stale profile rating used to print a bare "(0)" right
@@ -387,7 +387,7 @@ export function ProposalsPage() {
                         Submitted {new Date(proposal.created_at || '').toLocaleDateString()}
                       </span>
                       {daysSince === 0 ? (
-                        <span className="text-emerald-600 font-medium">Today</span>
+                        <span className="text-[#14861F] font-medium">Today</span>
                       ) : daysSince === 1 ? (
                         <span className="text-orange-600 font-medium">Yesterday</span>
                       ) : (
@@ -400,20 +400,20 @@ export function ProposalsPage() {
 
                     {/* Proposal Details */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-2">
-                      <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
-                        <p className="text-xs text-emerald-600 mb-1 font-medium">Your Rate</p>
+                      <div className="p-3 bg-[#EAF5EA] rounded-xl border border-[#C9E6CC]">
+                        <p className="text-xs text-[#14861F] mb-1 font-medium">Your Rate</p>
                         <p className="text-xl font-bold text-slate-900">
                           {proposal.proposed_rate ? formatCurrency(proposal.proposed_rate) : 'N/A'}
                         </p>
                       </div>
-                      <div className="p-3 bg-slate-50 rounded-xl">
-                        <p className="text-xs text-slate-500 mb-1">Duration</p>
+                      <div className="p-3 bg-[#F7F6F2] rounded-xl">
+                        <p className="text-xs text-[#6A716B] mb-1">Duration</p>
                         <p className="text-xl font-bold text-slate-900">
                           {proposal.estimated_duration} days
                         </p>
                       </div>
-                      <div className="p-3 bg-slate-50 rounded-xl">
-                        <p className="text-xs text-slate-500 mb-1">Client Budget</p>
+                      <div className="p-3 bg-[#F7F6F2] rounded-xl">
+                        <p className="text-xs text-[#6A716B] mb-1">Client Budget</p>
                         <p className="text-xl font-bold text-slate-900">
                           {formatBudgetRange(proposal.project?.budget_min, proposal.project?.budget_max)}
                         </p>
@@ -421,12 +421,12 @@ export function ProposalsPage() {
                     </div>
 
                     {/* Your Message */}
-                    <div className="p-4 bg-slate-50 rounded-xl">
+                    <div className="p-4 bg-[#F7F6F2] rounded-xl">
                       <div className="flex items-center gap-3 mb-2">
-                        <MessageSquare className="w-4 h-4 text-slate-400" />
-                        <span className="text-sm font-medium text-slate-700">Your proposal message:</span>
+                        <MessageSquare className="w-4 h-4 text-[#6A716B]" />
+                        <span className="text-sm font-medium text-[#0B0F0C]">Your proposal message:</span>
                       </div>
-                      <p className="text-sm text-slate-600 italic">"{proposal.message}"</p>
+                      <p className="text-sm text-[#0B0F0C] italic">"{proposal.message}"</p>
                     </div>
                   </div>
 
@@ -446,7 +446,7 @@ export function ProposalsPage() {
                           )}
                           Withdraw
                         </button>
-                        <p className="text-xs text-slate-400 text-center">
+                        <p className="text-xs text-[#6A716B] text-center">
                           Client is reviewing
                         </p>
                       </>
@@ -462,10 +462,10 @@ export function ProposalsPage() {
                     )}
                     {proposal.status === 'rejected' && (
                       <div className="text-center">
-                        <p className="text-sm text-slate-500 mb-2">Client chose another freelancer</p>
+                        <p className="text-sm text-[#6A716B] mb-2">Client chose another freelancer</p>
                         <Link
                           to="/dashboard/feed"
-                          className="text-sm text-emerald-600 hover:text-emerald-700 font-medium"
+                          className="text-sm text-[#14861F] hover:text-[#14861F] font-medium"
                         >
                           Find Similar Projects
                         </Link>
@@ -482,7 +482,7 @@ export function ProposalsPage() {
               <button
                 onClick={() => { setLoadingMore(true); fetchProposals(true); }}
                 disabled={loadingMore}
-                className="flex items-center gap-3 px-3 py-3 bg-white border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-all disabled:opacity-50"
+                className="flex items-center gap-3 px-3 py-3 bg-white border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all disabled:opacity-50"
               >
                 {loadingMore ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Loading...</>
@@ -494,9 +494,9 @@ export function ProposalsPage() {
           )}
         </>
       ) : (
-        <div className="bg-white rounded-xl p-12 border border-slate-100 text-center">
-          <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-2">
-            <FileText className="w-7 h-7 text-slate-400" />
+        <div className="bg-white rounded-xl p-12 border border-[#E6E3DB] text-center">
+          <div className="w-20 h-20 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
+            <FileText className="w-7 h-7 text-[#6A716B]" />
           </div>
           <h3 className="font-display text-xl font-bold text-slate-900 mb-2">
             {activeTab === 'pending'
@@ -507,7 +507,7 @@ export function ProposalsPage() {
               ? 'No hired proposals yet'
               : 'No rejected proposals'}
           </h3>
-          <p className="text-slate-500 max-w-md mx-auto mb-3">
+          <p className="text-[#6A716B] max-w-md mx-auto mb-3">
             {activeTab === 'pending'
               ? 'You have no proposals waiting for client review. Browse projects and submit proposals.'
               : activeTab === 'accepted'

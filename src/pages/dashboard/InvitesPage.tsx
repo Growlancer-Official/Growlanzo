@@ -240,7 +240,7 @@ export function InvitesPage() {
         );
       case 'accepted':
         return (
-          <span className="flex items-center gap-1 px-3 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full">
+          <span className="flex items-center gap-1 px-3 py-1 bg-[#EAF5EA] text-[#14861F] text-sm font-medium rounded-full">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Accepted
           </span>
@@ -254,7 +254,7 @@ export function InvitesPage() {
         );
       case 'expired':
         return (
-          <span className="flex items-center gap-1 px-3 py-1 bg-slate-100 text-slate-600 text-sm font-medium rounded-full">
+          <span className="flex items-center gap-1 px-3 py-1 bg-[#F7F6F2] text-[#0B0F0C] text-sm font-medium rounded-full">
             <AlertCircle className="w-3.5 h-3.5" />
             Expired
           </span>
@@ -278,20 +278,20 @@ export function InvitesPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
             <Mail className="w-4 h-4 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Project Invites <InfoTip title="How invites work" text="A client personally invited you to their project. Accept — a contract is created with escrow protection and you can start working. Decline — the invite is closed and the client is notified. Invites expire after the deadline shown on each card." /></h1>
-            <p className="text-slate-500 mt-1">
+            <p className="text-[#6A716B] mt-1">
               Clients have invited you to {pendingCount} project{pendingCount !== 1 ? 's' : ''}
             </p>
           </div>
         </div>
 
         {pendingCount > 0 && (
-          <div className="flex items-center gap-3 px-4 py-2 bg-orange-50 rounded-xl border border-orange-100">
-            <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
+          <div className="flex items-center gap-3 px-4 py-2 bg-[#F7F6F2] rounded-xl border border-orange-100">
+            <span className="w-2 h-2 bg-[#F7F6F2]0 rounded-full animate-pulse"></span>
             <span className="text-sm font-medium text-orange-700">
               {pendingCount} pending response{pendingCount !== 1 ? 's' : ''}
             </span>
@@ -319,18 +319,18 @@ export function InvitesPage() {
       )}
 
       {/* Tabs */}
-      <div className="flex items-center gap-3 border-b border-slate-200">
+      <div className="flex items-center gap-3 border-b border-[#E6E3DB]">
         <button
           onClick={() => setActiveTab('pending')}
           className={`px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'pending'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           Pending
           {pendingCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-orange-500 text-white text-xs rounded-full">
+            <span className="ml-2 px-2 py-0.5 bg-[#F7F6F2]0 text-white text-xs rounded-full">
               {pendingCount}
             </span>
           )}
@@ -342,13 +342,13 @@ export function InvitesPage() {
           onClick={() => setActiveTab('accepted')}
           className={`px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'accepted'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           Accepted
           {acceptedCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs rounded-full">
+            <span className="ml-2 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs rounded-full">
               {acceptedCount}
             </span>
           )}
@@ -360,13 +360,13 @@ export function InvitesPage() {
           onClick={() => setActiveTab('declined')}
           className={`px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'declined'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           Declined
           {declinedCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">
+            <span className="ml-2 px-2 py-0.5 bg-[#F7F6F2] text-[#0B0F0C] text-xs rounded-full">
               {declinedCount}
             </span>
           )}
@@ -382,12 +382,12 @@ export function InvitesPage() {
           {filteredInvites.map((invite) => (
             <div
               key={invite.id}
-              className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm"
+              className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm"
             >
               <div className="flex items-start gap-1.5">
                 {/* Client Avatar */}
                 <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center overflow-hidden">
+                  <div className="w-10 h-10 bg-[#F7F6F2] rounded-full flex items-center justify-center overflow-hidden">
                     {invite.profiles?.avatar ? (
                       <img
                         src={invite.profiles.avatar}
@@ -399,7 +399,7 @@ export function InvitesPage() {
                         }}
                       />
                     ) : (
-                      <User className="w-7 h-7 text-slate-400" />
+                      <User className="w-7 h-7 text-[#6A716B]" />
                     )}
                   </div>
                 </div>
@@ -416,21 +416,21 @@ export function InvitesPage() {
                         {getStatusBadge(invite.status)}
                       </div>
                       
-                      <p className="text-slate-600 mb-2">
+                      <p className="text-[#0B0F0C] mb-2">
                         {invite.projects.description}
                       </p>
 
                       {/* Client Info */}
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 mb-2">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#6A716B] mb-2">
                         <span className="flex items-center gap-1">
                           <User className="w-4 h-4" />
-                          Invited by <span className="font-medium text-slate-700 flex items-center gap-1">
+                          Invited by <span className="font-medium text-[#0B0F0C] flex items-center gap-1">
                             {invite.profiles?.name}
                                                         {(invite.profiles as any)?.rating && Number((invite.profiles as any).rating) > 0 && (
                               <span className="flex items-center gap-1 text-xs">
                                 <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                                <span className="font-semibold text-slate-700">{Number((invite.profiles as any).rating).toFixed(1)}</span>
-                                <span className="text-slate-400">({(invite.profiles as any).total_reviews || 0})</span>
+                                <span className="font-semibold text-[#0B0F0C]">{Number((invite.profiles as any).rating).toFixed(1)}</span>
+                                <span className="text-[#6A716B]">({(invite.profiles as any).total_reviews || 0})</span>
                               </span>
                             )}
                           </span>
@@ -449,24 +449,24 @@ export function InvitesPage() {
 
                       {/* Project Details */}
                       <div className="flex items-center gap-1.5 text-sm">
-                        <span className="flex items-center gap-1 text-slate-600">
-                          <Wallet className="w-4 h-4 text-slate-400" />
+                        <span className="flex items-center gap-1 text-[#0B0F0C]">
+                          <Wallet className="w-4 h-4 text-[#6A716B]" />
                           {formatBudgetRange(invite.projects.budget_min, invite.projects.budget_max)}
                         </span>
-                        <span className="flex items-center gap-1 text-slate-600">
-                          <Briefcase className="w-4 h-4 text-slate-400" />
+                        <span className="flex items-center gap-1 text-[#0B0F0C]">
+                          <Briefcase className="w-4 h-4 text-[#6A716B]" />
                           {invite.projects.experience_level}
                         </span>
                       </div>
 
                       {/* Message from client */}
                       {invite.message && (
-                        <div className="mt-4 p-4 bg-slate-50 rounded-xl">
+                        <div className="mt-4 p-4 bg-[#F7F6F2] rounded-xl">
                           <div className="flex items-center gap-3 mb-2">
-                            <MessageSquare className="w-4 h-4 text-slate-400" />
-                            <span className="text-sm font-medium text-slate-700">Message from client:</span>
+                            <MessageSquare className="w-4 h-4 text-[#6A716B]" />
+                            <span className="text-sm font-medium text-[#0B0F0C]">Message from client:</span>
                           </div>
-                          <p className="text-sm text-slate-600 italic">"{invite.message}"</p>
+                          <p className="text-sm text-[#0B0F0C] italic">"{invite.message}"</p>
                         </div>
                       )}
                     </div>
@@ -490,7 +490,7 @@ export function InvitesPage() {
                           <button
                             onClick={() => handleDeclineInvite(invite.id)}
                             disabled={processingInvite === invite.id}
-                            className="px-3 py-3 border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-50"
+                            className="px-3 py-3 border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
                           >
                             Decline
                           </button>
@@ -498,7 +498,7 @@ export function InvitesPage() {
                       ) : invite.status === 'accepted' ? (
                         <Link
                           to="/dashboard/contracts"
-                          className="px-3 py-3 bg-emerald-50 text-emerald-700 font-medium rounded-xl hover:bg-emerald-100 transition-colors inline-flex items-center gap-3"
+                          className="px-3 py-3 bg-[#EAF5EA] text-[#14861F] font-medium rounded-xl hover:bg-[#EAF5EA] transition-colors inline-flex items-center gap-3"
                         >
                           View Contract
                           <ArrowRight className="w-4 h-4" />
@@ -512,9 +512,9 @@ export function InvitesPage() {
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-xl p-12 border border-slate-100 text-center">
-          <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-2">
-            <Mail className="w-7 h-7 text-slate-400" />
+        <div className="bg-white rounded-xl p-12 border border-[#E6E3DB] text-center">
+          <div className="w-20 h-20 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
+            <Mail className="w-7 h-7 text-[#6A716B]" />
           </div>
           <h3 className="font-display text-xl font-bold text-slate-900 mb-2">
             {activeTab === 'pending'
@@ -523,7 +523,7 @@ export function InvitesPage() {
               ? 'No accepted invites'
               : 'No declined invites'}
           </h3>
-          <p className="text-slate-500 max-w-md mx-auto">
+          <p className="text-[#6A716B] max-w-md mx-auto">
             {activeTab === 'pending'
               ? 'When clients invite you to their projects, they will appear here.'
               : activeTab === 'accepted'

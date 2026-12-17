@@ -44,18 +44,18 @@ export default function SupportCenterPage() {
       {/* Header — same emerald language as every other support surface */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 shadow-sm">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl from-emerald-500 to-emerald-700 shadow-sm">
             <Headphones className="h-5 w-5 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900">Support</h1>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6A716B]">
               Solved in the app, in real time. No email, no ticket needed.
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-2 self-start rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+        <span className="inline-flex items-center gap-2 self-start rounded-full border border-[#C9E6CC] bg-[#EAF5EA] px-3 py-1 text-xs font-semibold text-[#14861F]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#EAF5EA]0" />
           AI Support online · any language
         </span>
       </div>
@@ -75,11 +75,11 @@ export default function SupportCenterPage() {
           <SupportReviewPanel userId={user?.id ?? null} sessionId={sessionId} />
 
           {/* Extra support: only for a member the AI could not fix */}
-          <section aria-labelledby="human-support" className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <section aria-labelledby="human-support" className="rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] p-4">
             <h2 id="human-support" className="flex items-center gap-2 font-display text-sm font-bold text-slate-900">
-              <LifeBuoy className="h-4 w-4 text-emerald-600" /> AI could not fix it?
+              <LifeBuoy className="h-4 w-4 text-[#14861F]" /> AI could not fix it?
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1 text-xs leading-relaxed text-[#0B0F0C]">
               If AI support could not solve your issue, save it as a ticket. A human reads it in the same
               place, and every reply lands in your account — no mailbox needed.
             </p>
@@ -91,11 +91,11 @@ export default function SupportCenterPage() {
             </Link>
             <a
               href="mailto:support@growlanzo.com?subject=Support%20request%20from%20Growlanzo"
-              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100"
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-[#0B0F0C] transition-colors hover:bg-[#F7F6F2]"
             >
               Or email support@growlanzo.com
             </a>
-            <p className="mt-2 text-[11px] text-slate-500">
+            <p className="mt-2 text-[11px] text-[#6A716B]">
               The conversation and your rating stay in the app. Never send a password, OTP or card number.
             </p>
           </section>

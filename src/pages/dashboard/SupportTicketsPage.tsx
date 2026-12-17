@@ -18,28 +18,28 @@ import {
 import { acknowledgementSla, resolutionSla, type SlaStatus } from '../../lib/supportSla';
 
 const PRIORITIES: { value: TicketPriority; label: string; color: string }[] = [
-  { value: 'low', label: 'Low', color: 'bg-slate-100 text-slate-600' },
+  { value: 'low', label: 'Low', color: 'bg-[#F7F6F2] text-[#0B0F0C]' },
   { value: 'normal', label: 'Normal', color: 'bg-blue-100 text-blue-700' },
   { value: 'high', label: 'High', color: 'bg-amber-100 text-amber-700' },
   { value: 'urgent', label: 'Urgent', color: 'bg-red-100 text-red-700' },
 ];
 
 const STATUS_CONFIG: Record<string, { label: string; color: string }> = {
-  open: { label: 'Open', color: 'bg-emerald-100 text-emerald-700' },
+  open: { label: 'Open', color: 'bg-[#EAF5EA] text-[#14861F]' },
   acknowledged: { label: 'Acknowledged', color: 'bg-sky-100 text-sky-700' },
   in_progress: { label: 'In progress', color: 'bg-blue-100 text-blue-700' },
   awaiting_user: { label: 'Awaiting your reply', color: 'bg-amber-100 text-amber-800' },
   escalated: { label: 'Escalated', color: 'bg-orange-100 text-orange-700' },
-  resolved: { label: 'Resolved', color: 'bg-slate-100 text-slate-600' },
-  closed: { label: 'Closed', color: 'bg-slate-100 text-slate-500' },
+  resolved: { label: 'Resolved', color: 'bg-[#F7F6F2] text-[#0B0F0C]' },
+  closed: { label: 'Closed', color: 'bg-[#F7F6F2] text-[#6A716B]' },
 };
 
 const SLA_STYLES: Record<string, string> = {
-  on_track: 'bg-emerald-50 text-emerald-700 border-emerald-100',
+  on_track: 'bg-[#EAF5EA] text-[#14861F] border-[#C9E6CC]',
   due_soon: 'bg-amber-50 text-amber-800 border-amber-200',
   breached: 'bg-red-50 text-red-700 border-red-200',
-  met: 'bg-slate-50 text-slate-500 border-slate-200',
-  not_applicable: 'bg-slate-50 text-slate-500 border-slate-200',
+  met: 'bg-[#F7F6F2] text-[#6A716B] border-[#E6E3DB]',
+  not_applicable: 'bg-[#F7F6F2] text-[#6A716B] border-[#E6E3DB]',
 };
 
 function SlaChip({ sla }: { sla: SlaStatus }) {
@@ -301,7 +301,7 @@ export default function SupportTicketsPage() {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center">
             <Headphones className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -309,9 +309,9 @@ export default function SupportTicketsPage() {
               Support Tickets
               <InfoTip title="How support works" text="Open a ticket and keep one saved conversation with AI help and the human support team. Acknowledgement target: 1 hour. Target resolution: 24 hours. If more time is needed, we explain why and give a revised time. A ticket is resolved only when you confirm the fix or support records a verified resolution." />
             </h1>
-            <p className="text-slate-500 text-xs">
+            <p className="text-[#6A716B] text-xs">
               Acknowledge in 1 hour · resolve in 24 hours (target) · email copy sent to you
-              {isPro && <span className="ml-2 font-semibold text-emerald-600">· Priority support active</span>}
+              {isPro && <span className="ml-2 font-semibold text-[#14861F]">· Priority support active</span>}
             </p>
           </div>
         </div>
@@ -326,31 +326,31 @@ export default function SupportTicketsPage() {
 
       <SupportSlaCommitment />
 
-      <div className={`rounded-xl border p-4 ${isPro ? 'border-amber-200 bg-amber-50' : 'border-slate-200 bg-white'}`}>
+      <div className={`rounded-xl border p-4 ${isPro ? 'border-amber-200 bg-amber-50' : 'border-[#E6E3DB] bg-white'}`}>
         <div className="flex flex-col sm:flex-row sm:items-start gap-3">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isPro ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-600'}`}>
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isPro ? 'bg-amber-100 text-amber-700' : 'bg-[#EAF5EA] text-[#14861F]'}`}>
             <Headphones className="w-5 h-5" />
           </div>
           <div className="min-w-0 flex-1">
             <h2 className="font-display font-bold text-slate-900 flex flex-wrap items-center gap-2">
               {isPro ? 'Priority support' : 'Basic support'}
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${isPro ? 'bg-amber-200 text-amber-900' : 'bg-slate-100 text-slate-600'}`}>
+              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${isPro ? 'bg-amber-200 text-amber-900' : 'bg-[#F7F6F2] text-[#0B0F0C]'}`}>
                 {isPro ? 'Premium included' : 'Free plan'}
               </span>
             </h2>
-            <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+            <p className="text-sm text-[#0B0F0C] mt-1 max-w-2xl">
               {isPro
                 ? 'Priority lane: the team is alerted when you open this ticket and picks it up first. AI answers instantly, 24/7, and a human follow-up lands in the same ticket.'
                 : 'Tickets, the AI assistant and the Help Centre are included on every plan. The assistant answers in seconds, 24/7, and the team follows up in the same ticket.'}
             </p>
             <div className="flex flex-wrap items-center gap-2 mt-3">
-              <Link to={isFreelancer ? '/dashboard/help-center' : '/client/help-center'} className="inline-flex items-center gap-2 px-3 py-1.5 border border-slate-200 text-slate-700 font-medium text-xs rounded-lg hover:bg-slate-50 transition-colors">
+              <Link to={isFreelancer ? '/dashboard/help-center' : '/client/help-center'} className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E6E3DB] text-[#0B0F0C] font-medium text-xs rounded-lg hover:bg-[#F7F6F2] transition-colors">
                 <HelpCircle className="w-3.5 h-3.5" /> Help Centre
               </Link>
               <Link to={isFreelancer ? '/dashboard/ai-assistant' : '/client/ai-assistant'} className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-600 text-white font-semibold text-xs rounded-lg hover:bg-emerald-700 transition-all">
                 <Bot className="w-3.5 h-3.5" /> Ask the AI assistant
               </Link>
-              <a href="mailto:support@growlanzo.com" className="inline-flex items-center gap-2 px-3 py-1.5 border border-slate-200 text-slate-700 font-medium text-xs rounded-lg hover:bg-slate-50 transition-colors">
+              <a href="mailto:support@growlanzo.com" className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E6E3DB] text-[#0B0F0C] font-medium text-xs rounded-lg hover:bg-[#F7F6F2] transition-colors">
                 <MessageSquare className="w-3.5 h-3.5" /> support@growlanzo.com
               </a>
             </div>
@@ -359,26 +359,26 @@ export default function SupportTicketsPage() {
       </div>
 
       {showForm && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-4">
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-display text-lg font-bold text-slate-900">Submit a support request</h2>
-            <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-600" aria-label="Close form">
+            <button onClick={() => setShowForm(false)} className="text-[#6A716B] hover:text-[#0B0F0C]" aria-label="Close form">
               <ChevronUp className="w-5 h-5" />
             </button>
           </div>
 
           {createdRef ? (
-            <div className="space-y-3 p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+            <div className="space-y-3 p-4 bg-[#EAF5EA] rounded-xl border border-[#C9E6CC]">
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                <span className="text-emerald-700 font-medium">Ticket {createdRef} created.</span>
+                <CheckCircle2 className="w-5 h-5 text-[#14861F]" />
+                <span className="text-[#14861F] font-medium">Ticket {createdRef} created.</span>
               </div>
-              <p className="text-sm text-emerald-800">
+              <p className="text-sm text-[#0B0F0C]">
                 We will acknowledge within 1 hour and aim to resolve within 24 hours. A copy with the ticket ID is on its way to your email.
               </p>
               <div className="flex gap-2">
                 <button type="button" onClick={() => { setCreatedRef(''); setShowForm(false); }} className="px-4 py-2 bg-emerald-600 text-white font-semibold text-sm rounded-xl hover:bg-emerald-700">View my tickets</button>
-                <button type="button" onClick={() => setCreatedRef('')} className="px-4 py-2 border border-emerald-200 text-emerald-800 font-medium text-sm rounded-xl hover:bg-emerald-100">New request</button>
+                <button type="button" onClick={() => setCreatedRef('')} className="px-4 py-2 border border-[#C9E6CC] text-[#0B0F0C] font-medium text-sm rounded-xl hover:bg-[#EAF5EA]">New request</button>
               </div>
             </div>
           ) : (
@@ -391,7 +391,7 @@ export default function SupportTicketsPage() {
               )}
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="ticket-subject">Subject</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1" htmlFor="ticket-subject">Subject</label>
                 <input
                   id="ticket-subject"
                   type="text"
@@ -400,17 +400,17 @@ export default function SupportTicketsPage() {
                   placeholder="Brief description of your issue"
                   required
                   maxLength={160}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent" aria-label="Brief description of your issue" />
+                  className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent" aria-label="Brief description of your issue" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="ticket-category">Category</label>
+                  <label className="block text-sm font-medium text-[#0B0F0C] mb-1" htmlFor="ticket-category">Category</label>
                   <select
                     id="ticket-category"
                     value={category}
                     onChange={(e) => setCategory(e.target.value as TicketCategory)}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   >
                     {SUPPORT_CATEGORIES.map((c) => (
                       <option key={c.value} value={c.value}>{c.label}</option>
@@ -418,18 +418,18 @@ export default function SupportTicketsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="ticket-priority">Priority</label>
+                  <label className="block text-sm font-medium text-[#0B0F0C] mb-1" htmlFor="ticket-priority">Priority</label>
                   <select
                     id="ticket-priority"
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as TicketPriority)}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   >
                     {priorityOptions.map((p) => (
                       <option key={p.value} value={p.value}>{p.label}</option>
                     ))}
                   </select>
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-[11px] text-[#6A716B]">
                     {isPro
                       ? 'High is applied automatically for Premium; Urgent is yours to choose.'
                       : 'Free plan tickets are handled in the normal queue. High/Urgent handling is part of Priority support.'}
@@ -438,7 +438,7 @@ export default function SupportTicketsPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="ticket-description">Description</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1" htmlFor="ticket-description">Description</label>
                 <textarea
                   id="ticket-description"
                   value={description}
@@ -447,23 +447,23 @@ export default function SupportTicketsPage() {
                   required
                   rows={5}
                   maxLength={8000}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-y" aria-label="Explain the issue in detail. Include error messages and steps to reproduce. Do not include passwords, OTPs or full card numbers." />
+                  className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-y" aria-label="Explain the issue in detail. Include error messages and steps to reproduce. Do not include passwords, OTPs or full card numbers." />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="ticket-files">Screenshots or files (optional)</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1" htmlFor="ticket-files">Screenshots or files (optional)</label>
                 <input
                   id="ticket-files"
                   type="file" aria-label="Upload file"
                   multiple
                   onChange={(e) => pickFiles(e.target.files, setCreateFiles)}
-                  className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-emerald-700 file:font-semibold hover:file:bg-emerald-100"
+                  className="block w-full text-sm text-[#0B0F0C] file:mr-3 file:rounded-lg file:border-0 file:bg-[#EAF5EA] file:px-3 file:py-2 file:text-[#14861F] file:font-semibold hover:file:bg-[#EAF5EA]"
                 />
-                <p className="mt-1 text-[11px] text-slate-500">Up to 5 files, 10 MB each. Images, PDF, TXT, CSV, ZIP, DOC/DOCX.</p>
+                <p className="mt-1 text-[11px] text-[#6A716B]">Up to 5 files, 10 MB each. Images, PDF, TXT, CSV, ZIP, DOC/DOCX.</p>
                 {createFiles.length > 0 && (
                   <ul className="mt-2 space-y-1">
                     {createFiles.map((file) => (
-                      <li key={file.name} className="flex items-center gap-2 text-xs text-slate-600"><Paperclip className="w-3 h-3" /> {file.name} ({(file.size / 1024).toFixed(0)} KB)</li>
+                      <li key={file.name} className="flex items-center gap-2 text-xs text-[#0B0F0C]"><Paperclip className="w-3 h-3" /> {file.name} ({(file.size / 1024).toFixed(0)} KB)</li>
                     ))}
                   </ul>
                 )}
@@ -479,7 +479,7 @@ export default function SupportTicketsPage() {
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   {submitting ? 'Submitting…' : 'Submit request'}
                 </button>
-                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 border border-slate-200 text-slate-600 font-medium text-sm rounded-xl hover:bg-slate-50 transition-colors">
+                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 border border-[#E6E3DB] text-[#0B0F0C] font-medium text-sm rounded-xl hover:bg-[#F7F6F2] transition-colors">
                   Cancel
                 </button>
               </div>
@@ -493,12 +493,12 @@ export default function SupportTicketsPage() {
           <PageSkeleton showStats={false} cards={false} />
         </div>
       ) : tickets.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mx-auto mb-3">
-            <LifeBuoy className="w-6 h-6 text-emerald-600" />
+        <div className="text-center py-12 bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
+          <div className="w-12 h-12 rounded-xl bg-[#EAF5EA] flex items-center justify-center mx-auto mb-3">
+            <LifeBuoy className="w-6 h-6 text-[#14861F]" />
           </div>
           <h3 className="font-display text-lg font-bold text-slate-900 mb-1">No tickets yet</h3>
-          <p className="text-slate-500 text-xs mb-4 max-w-sm mx-auto">
+          <p className="text-[#6A716B] text-xs mb-4 max-w-sm mx-auto">
             {isFreelancer
               ? "You have not submitted any support tickets. Basic support is included on the free plan."
               : "You have not submitted any support tickets. We are here to help."}
@@ -519,20 +519,20 @@ export default function SupportTicketsPage() {
             const isClosed = ticket.status === 'resolved' || ticket.status === 'closed';
 
             return (
-              <div key={ticket.id} className="bg-white rounded-xl border border-slate-200 shadow-sm">
+              <div key={ticket.id} className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
                 <button
                   onClick={() => toggleExpand(ticket.id)}
                   aria-expanded={isExpanded}
-                  className="w-full flex items-center justify-between p-3 text-left hover:bg-slate-50/50 transition-colors"
+                  className="w-full flex items-center justify-between p-3 text-left hover:bg-[#F7F6F2]/50 transition-colors"
                 >
                   <div className="flex items-center gap-4 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
-                      <MessageSquare className="w-5 h-5 text-slate-500" />
+                    <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] flex items-center justify-center flex-shrink-0">
+                      <MessageSquare className="w-5 h-5 text-[#6A716B]" />
                     </div>
                     <div className="min-w-0">
                       <h3 className="font-semibold text-slate-900 truncate">{ticket.subject}</h3>
-                      <div className="flex items-center gap-x-3 gap-y-1 mt-1 text-xs text-slate-500 flex-wrap">
-                        <span className="font-mono font-semibold text-slate-600">{ticket.ticket_ref || ticket.id.slice(0, 8).toUpperCase()}</span>
+                      <div className="flex items-center gap-x-3 gap-y-1 mt-1 text-xs text-[#6A716B] flex-wrap">
+                        <span className="font-mono font-semibold text-[#0B0F0C]">{ticket.ticket_ref || ticket.id.slice(0, 8).toUpperCase()}</span>
                         <span className={`px-2 py-0.5 rounded-full font-medium ${status.color}`}>{status.label}</span>
                         <span>{SUPPORT_CATEGORIES.find(c => c.value === ticket.category)?.label || ticket.category}</span>
                         <span>{new Date(ticket.created_at).toLocaleDateString()}</span>
@@ -545,39 +545,39 @@ export default function SupportTicketsPage() {
                       )}
                     </div>
                   </div>
-                  {isExpanded ? <ChevronUp className="w-5 h-5 text-slate-400 flex-shrink-0" /> : <ChevronDown className="w-5 h-5 text-slate-400 flex-shrink-0" />}
+                  {isExpanded ? <ChevronUp className="w-5 h-5 text-[#6A716B] flex-shrink-0" /> : <ChevronDown className="w-5 h-5 text-[#6A716B] flex-shrink-0" />}
                 </button>
 
                 {isExpanded && (
-                  <div className="px-4 pb-4 border-t border-slate-100 pt-3 space-y-3">
-                    <div className="rounded-xl border border-slate-200 p-3 sm:p-4 bg-slate-50">
-                      <p className="text-xs font-semibold text-slate-500 mb-1">Your issue</p>
-                      <p className="text-sm text-slate-700 whitespace-pre-wrap break-words">{ticket.description}</p>
+                  <div className="px-4 pb-4 border-t border-[#E6E3DB] pt-3 space-y-3">
+                    <div className="rounded-xl border border-[#E6E3DB] p-3 sm:p-4 bg-[#F7F6F2]">
+                      <p className="text-xs font-semibold text-[#6A716B] mb-1">Your issue</p>
+                      <p className="text-sm text-[#0B0F0C] whitespace-pre-wrap break-words">{ticket.description}</p>
                       {ticket.escalation_reason && (
                         <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-2 text-xs text-amber-800">{ticket.escalation_reason}</p>
                       )}
                     </div>
 
                     {threadLoading && !(ticketThreads[ticket.id]?.length) ? (
-                      <div className="flex items-center gap-2 text-sm text-slate-500 py-3"><Loader2 className="w-4 h-4 animate-spin" /> Loading conversation…</div>
+                      <div className="flex items-center gap-2 text-sm text-[#6A716B] py-3"><Loader2 className="w-4 h-4 animate-spin" /> Loading conversation…</div>
                     ) : (
                       <div className="space-y-2" aria-live="polite" aria-label="Support conversation">
                         {(ticketThreads[ticket.id] || []).map((message) => (
-                          <div key={message.id} className={`max-w-[92%] rounded-xl p-3 ${message.sender_type === 'assistant' ? 'mr-auto bg-emerald-50 border border-emerald-100' : message.sender_type === 'support' ? 'mr-auto bg-sky-50 border border-sky-100' : 'ml-auto bg-white border border-slate-200'}`}>
-                            <p className="text-[11px] font-semibold text-slate-500 mb-1">
+                          <div key={message.id} className={`max-w-[92%] rounded-xl p-3 ${message.sender_type === 'assistant' ? 'mr-auto bg-[#EAF5EA] border border-[#C9E6CC]' : message.sender_type === 'support' ? 'mr-auto bg-sky-50 border border-sky-100' : 'ml-auto bg-white border border-[#E6E3DB]'}`}>
+                            <p className="text-[11px] font-semibold text-[#6A716B] mb-1">
                               {message.sender_type === 'assistant' ? 'Growlanzo AI Support' : message.sender_type === 'support' ? 'Growlanzo Support' : 'You'}
                             </p>
-                            <p className="text-sm text-slate-700 whitespace-pre-wrap break-words">{message.message}</p>
-                            <time className="block text-[10px] text-slate-400 mt-1">{new Date(message.created_at).toLocaleString()}</time>
+                            <p className="text-sm text-[#0B0F0C] whitespace-pre-wrap break-words">{message.message}</p>
+                            <time className="block text-[10px] text-[#6A716B] mt-1">{new Date(message.created_at).toLocaleString()}</time>
                           </div>
                         ))}
                         {files.length > 0 && (
-                          <div className="rounded-xl border border-slate-200 bg-white p-3">
-                            <p className="text-[11px] font-semibold text-slate-500 mb-1.5">Attachments</p>
+                          <div className="rounded-xl border border-[#E6E3DB] bg-white p-3">
+                            <p className="text-[11px] font-semibold text-[#6A716B] mb-1.5">Attachments</p>
                             <ul className="space-y-1">
                               {files.map((file) => (
                                 <li key={file.id}>
-                                  <button type="button" onClick={() => void handleDownload(file)} className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:underline">
+                                  <button type="button" onClick={() => void handleDownload(file)} className="inline-flex items-center gap-1.5 text-xs font-medium text-[#14861F] hover:underline">
                                     <Download className="w-3 h-3" /> {file.file_name} ({(file.file_size / 1024).toFixed(0)} KB)
                                   </button>
                                 </li>
@@ -597,20 +597,20 @@ export default function SupportTicketsPage() {
 
                     {isClosed ? (
                       <div className="flex flex-wrap items-center gap-2">
-                        <button type="button" onClick={() => void handleReopen(ticket)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-white">
+                        <button type="button" onClick={() => void handleReopen(ticket)} className="inline-flex items-center gap-2 rounded-xl border border-[#E6E3DB] px-3 py-2 text-sm font-semibold text-[#0B0F0C] hover:bg-white">
                           <ArrowUpRight className="w-4 h-4" /> Reopen ticket
                         </button>
-                        <p className="text-xs text-slate-500">Reopening restarts the 24-hour resolution target.</p>
+                        <p className="text-xs text-[#6A716B]">Reopening restarts the 24-hour resolution target.</p>
                       </div>
                     ) : (
                       <form onSubmit={(event) => { event.preventDefault(); void handleReply(ticket); }} className="space-y-2">
-                        <textarea id={`reply-${ticket.id}`} aria-label="Reply to support" value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={3} maxLength={8000} placeholder="Describe what is still wrong or ask a follow-up question…" className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y" />
+                        <textarea id={`reply-${ticket.id}`} aria-label="Reply to support" value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={3} maxLength={8000} placeholder="Describe what is still wrong or ask a follow-up question…" className="w-full rounded-xl border border-[#E6E3DB] bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y" />
                         <div className="flex flex-wrap items-center gap-2">
-                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white">
+                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E6E3DB] px-3 py-2 text-xs font-semibold text-[#0B0F0C] hover:bg-white">
                             <Paperclip className="w-3.5 h-3.5" /> Attach
                             <input type="file" aria-label="Upload file" multiple className="sr-only" onChange={(e) => pickFiles(e.target.files, setReplyFiles)} />
                           </label>
-                          {replyFiles.length > 0 && <span className="text-xs text-slate-500">{replyFiles.length} file(s) ready</span>}
+                          {replyFiles.length > 0 && <span className="text-xs text-[#6A716B]">{replyFiles.length} file(s) ready</span>}
                           <button type="submit" disabled={threadSending || !replyText.trim()} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
                             {threadSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                             {threadSending ? 'Sending…' : 'Send to support'}
@@ -620,15 +620,15 @@ export default function SupportTicketsPage() {
                               <button type="button" onClick={() => void handleResolve(ticket)} className="inline-flex items-center gap-1 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800">
                                 <CheckCircle2 className="w-3.5 h-3.5" /> Yes, it is fixed
                               </button>
-                              <button type="button" onClick={() => setConfirmResolveId(null)} className="rounded-xl px-2 py-2 text-xs font-semibold text-slate-500 hover:text-slate-700">Cancel</button>
+                              <button type="button" onClick={() => setConfirmResolveId(null)} className="rounded-xl px-2 py-2 text-xs font-semibold text-[#6A716B] hover:text-[#0B0F0C]">Cancel</button>
                             </span>
                           ) : (
-                            <button type="button" onClick={() => setConfirmResolveId(ticket.id)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-white">
+                            <button type="button" onClick={() => setConfirmResolveId(ticket.id)} className="inline-flex items-center gap-2 rounded-xl border border-[#E6E3DB] px-3 py-2 text-sm font-semibold text-[#0B0F0C] hover:bg-white">
                               <CheckCircle2 className="w-4 h-4" /> My issue is resolved
                             </button>
                           ))}
                         </div>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[#6A716B]">
                           AI cannot access or change your account, payment, or verification. For those issues the human team follows up in this same ticket.
                           Never send passwords, OTPs or card numbers.
                         </p>
@@ -636,18 +636,18 @@ export default function SupportTicketsPage() {
                     )}
 
                     {(ticket.status === 'resolved' || ticket.status === 'closed') && (
-                      <div className="rounded-xl border border-slate-200 bg-white p-3">
+                      <div className="rounded-xl border border-[#E6E3DB] bg-white p-3">
                         {ratingSent ? (
-                          <p className="text-xs font-semibold text-emerald-700">Thanks for your feedback. It helps improve Growlanzo AI Support.</p>
+                          <p className="text-xs font-semibold text-[#14861F]">Thanks for your feedback. It helps improve Growlanzo AI Support.</p>
                         ) : (
                           <>
-                            <p className="text-xs font-semibold text-slate-600">Rate this support experience (1-5)</p>
+                            <p className="text-xs font-semibold text-[#0B0F0C]">Rate this support experience (1-5)</p>
                             <div className="mt-2 flex gap-1">
                               {[1, 2, 3, 4, 5].map((n) => (
-                                <button key={n} type="button" onClick={() => setRating(n)} className={`h-8 w-8 rounded-lg text-sm font-semibold ${rating >= n ? 'bg-amber-400 text-white' : 'bg-slate-100 text-slate-600'}`}>{n}</button>
+                                <button key={n} type="button" onClick={() => setRating(n)} className={`h-8 w-8 rounded-lg text-sm font-semibold ${rating >= n ? 'bg-amber-400 text-white' : 'bg-[#F7F6F2] text-[#0B0F0C]'}`}>{n}</button>
                               ))}
                             </div>
-                            <textarea value={review} onChange={(e) => setReview(e.target.value)} placeholder="Optional: what went well or what could improve?" className="mt-2 w-full rounded-lg border border-slate-200 p-2 text-xs" rows={2} aria-label="Optional: what went well or what could improve?" />
+                            <textarea value={review} onChange={(e) => setReview(e.target.value)} placeholder="Optional: what went well or what could improve?" className="mt-2 w-full rounded-lg border border-[#E6E3DB] p-2 text-xs" rows={2} aria-label="Optional: what went well or what could improve?" />
                             <button type="button" onClick={() => void handleRate(ticket)} disabled={rating === 0} className="mt-2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">Submit rating</button>
                           </>
                         )}
@@ -655,16 +655,16 @@ export default function SupportTicketsPage() {
                     )}
 
                     {events.length > 0 && (
-                      <details className="rounded-xl border border-slate-200 bg-white p-3">
-                        <summary className="cursor-pointer text-xs font-semibold text-slate-600">Ticket history</summary>
+                      <details className="rounded-xl border border-[#E6E3DB] bg-white p-3">
+                        <summary className="cursor-pointer text-xs font-semibold text-[#0B0F0C]">Ticket history</summary>
                         <ol className="mt-2 space-y-1.5">
                           {events.map((event) => (
-                            <li key={event.id} className="flex items-start gap-2 text-xs text-slate-500">
-                              <ShieldCheck className="w-3 h-3 mt-0.5 text-slate-400 shrink-0" />
+                            <li key={event.id} className="flex items-start gap-2 text-xs text-[#6A716B]">
+                              <ShieldCheck className="w-3 h-3 mt-0.5 text-[#6A716B] shrink-0" />
                               <span>
-                                <span className="font-medium text-slate-600">{event.action.replace(/_/g, ' ')}</span>
+                                <span className="font-medium text-[#0B0F0C]">{event.action.replace(/_/g, ' ')}</span>
                                 {event.to_status ? ` → ${event.to_status.replace(/_/g, ' ')}` : ''}
-                                <span className="text-slate-400"> · {new Date(event.created_at).toLocaleString()}</span>
+                                <span className="text-[#6A716B]"> · {new Date(event.created_at).toLocaleString()}</span>
                               </span>
                             </li>
                           ))}
@@ -672,7 +672,7 @@ export default function SupportTicketsPage() {
                       </details>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6A716B]">
                       <span>Ticket: <span className="font-mono">{ticket.ticket_ref || ticket.id.slice(0, 8)}</span></span>
                       <span>Created: {new Date(ticket.created_at).toLocaleString()}</span>
                       {ticket.resolution_due_at && !isClosed && <span>Target: {new Date(ticket.resolution_due_at).toLocaleString()}</span>}

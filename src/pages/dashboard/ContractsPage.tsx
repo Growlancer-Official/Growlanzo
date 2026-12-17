@@ -41,16 +41,16 @@ function MilestoneProgressBar({ milestones }: { milestones: MilestoneItem[] }) {
   return (
     <div className="w-full">
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-xs font-medium text-slate-600">
+        <span className="text-xs font-medium text-[#0B0F0C]">
           Milestones: {progress.completed}/{progress.total}
         </span>
-        <span className="text-xs font-bold text-slate-700">{progress.percent}%</span>
+        <span className="text-xs font-bold text-[#0B0F0C]">{progress.percent}%</span>
       </div>
-      <div className="w-full bg-slate-100 rounded-full h-2">
+      <div className="w-full bg-[#F7F6F2] rounded-full h-2">
         <div
           className={`h-2 rounded-full transition-all duration-500 ${
             progress.percent === 100
-              ? 'bg-emerald-500'
+              ? 'bg-[#EAF5EA]0'
               : progress.percent >= 50
               ? 'bg-blue-500'
               : 'bg-amber-500'
@@ -111,7 +111,7 @@ function EscrowStatusBadge({ balance }: { balance: EscrowState['balance'] | unde
       <FundingTooltip
         label="Released"
         icon={<Shield className="w-3.5 h-3.5" />}
-        classes="bg-emerald-100 text-emerald-700"
+        classes="bg-[#EAF5EA] text-[#14861F]"
         tooltip="The full escrow amount has been released to your wallet. This contract is complete — nothing further is held."
       />
     );
@@ -122,7 +122,7 @@ function EscrowStatusBadge({ balance }: { balance: EscrowState['balance'] | unde
       <FundingTooltip
         label="Fully Funded"
         icon={<Shield className="w-3.5 h-3.5" />}
-        classes="bg-emerald-100 text-emerald-700"
+        classes="bg-[#EAF5EA] text-[#14861F]"
         tooltip="The client has deposited the FULL contract amount into escrow. This money is protected by Growlanzo and is released to you only after the client approves your completed work."
       />
     );
@@ -141,7 +141,7 @@ function EscrowStatusBadge({ balance }: { balance: EscrowState['balance'] | unde
     <FundingTooltip
         label="Not Funded"
         icon={<IndianRupee className="w-3.5 h-3.5" />}
-        classes="bg-slate-100 text-slate-500"
+        classes="bg-[#F7F6F2] text-[#6A716B]"
         tooltip="The client has not deposited any money into escrow yet. You are not required to start working before escrow is funded — once the client funds it, the payment is protected on both sides."
       />
   );
@@ -415,7 +415,7 @@ export function ContractsPage() {
         );
       case 'completed':
         return (
-          <span className="flex items-center gap-1 px-3 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full">
+          <span className="flex items-center gap-1 px-3 py-1 bg-[#EAF5EA] text-[#14861F] text-sm font-medium rounded-full">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Completed
           </span>
@@ -513,21 +513,21 @@ export function ContractsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
             <Handshake className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2 flex-wrap">My Contracts <InfoTip title="How contracts & money work" text="1) Client hires you → contract is Pending. 2) Client funds escrow → contract becomes Active. 3) You deliver work in the Workspace → client approves. 4) Funds release to your wallet. If the client doesn't respond after delivery, funds auto-release after the review window. Everything stays protected in escrow — no payment ever happens outside Growlanzo." /></h1>
-            <p className="text-slate-500">
+            <p className="text-[#6A716B]">
               {activeCount} active contract{activeCount !== 1 ? 's' : ''}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <div className="px-4 py-2 bg-emerald-50 rounded-xl border border-emerald-100">
-            <p className="text-xs text-emerald-600">Total Earnings</p>
-            <p className="text-xl font-bold text-emerald-700">{formatCurrency(totalEarnings)}</p>
+          <div className="px-4 py-2 bg-[#EAF5EA] rounded-xl border border-[#C9E6CC]">
+            <p className="text-xs text-[#14861F]">Total Earnings</p>
+            <p className="text-xl font-bold text-[#14861F]">{formatCurrency(totalEarnings)}</p>
           </div>
           <div className="px-4 py-2 bg-blue-50 rounded-xl border border-blue-100">
             <p className="text-xs text-blue-600">Escrow Held</p>
@@ -541,13 +541,13 @@ export function ContractsPage() {
 
       {/* Tabs — workflow order: All → Active → Pending → Completed.
           Wrap (not horizontal scroll) on mobile so no tab is ever cut off. */}
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-0 border-b border-slate-200">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-0 border-b border-[#E6E3DB]">
         <button
           onClick={() => { userTouchedFilter.current = true; setActiveTab('all'); }}
           className={`px-3 sm:px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'all'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           All
@@ -559,8 +559,8 @@ export function ContractsPage() {
           onClick={() => { userTouchedFilter.current = true; setActiveTab('active'); }}
           className={`px-3 sm:px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'active'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           Active
@@ -577,8 +577,8 @@ export function ContractsPage() {
           onClick={() => { userTouchedFilter.current = true; setActiveTab('pending'); }}
           className={`px-3 sm:px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'pending'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           Pending
@@ -595,13 +595,13 @@ export function ContractsPage() {
           onClick={() => { userTouchedFilter.current = true; setActiveTab('completed'); }}
           className={`px-3 sm:px-4 py-3 text-sm font-medium transition-colors relative ${
             activeTab === 'completed'
-              ? 'text-emerald-600'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'text-[#14861F]'
+              : 'text-[#6A716B] hover:text-[#0B0F0C]'
           }`}
         >
           Completed
           {completedCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs rounded-full">
+            <span className="ml-2 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs rounded-full">
               {completedCount}
             </span>
           )}
@@ -623,7 +623,7 @@ export function ContractsPage() {
             return (
               <div
                 key={contract.id}
-                className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm hover:shadow-md transition-shadow cursor-pointer"
                 onClick={() => setSelectedContract(selectedContract?.id === contract.id ? null : contract)}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -638,10 +638,10 @@ export function ContractsPage() {
                     </div>
 
                     {/* Client Info */}
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 mb-2">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#6A716B] mb-2">
                       <span className="flex items-center gap-1">
                         <User className="w-4 h-4" />
-                        Client: <span className="font-medium text-slate-700 flex items-center gap-1">
+                        Client: <span className="font-medium text-[#0B0F0C] flex items-center gap-1">
                           {contract.profiles?.name}
                                                   </span>
                       </span>
@@ -659,13 +659,13 @@ export function ContractsPage() {
 
                     {/* Financial Details — 2-col grid on mobile so ₹ tiles stay readable */}
                     <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-2">
-                      <div className="p-3 bg-slate-50 rounded-xl">
-                        <p className="text-xs text-slate-500 mb-1">Contract Value</p>
+                      <div className="p-3 bg-[#F7F6F2] rounded-xl">
+                        <p className="text-xs text-[#6A716B] mb-1">Contract Value</p>
                         <p className="text-xl font-bold text-slate-900">{formatCurrency(contract.amount)}</p>
                       </div>
-                      <div className="p-3 bg-emerald-50 rounded-xl">
-                        <p className="text-xs text-emerald-600 mb-1">Your Earnings (after 5% fee)</p>
-                        <p className="text-xl font-bold text-emerald-700">{formatCurrency(netEarnings(contract))}</p>
+                      <div className="p-3 bg-[#EAF5EA] rounded-xl">
+                        <p className="text-xs text-[#14861F] mb-1">Your Earnings (after 5% fee)</p>
+                        <p className="text-xl font-bold text-[#14861F]">{formatCurrency(netEarnings(contract))}</p>
                       </div>
                       <div className="p-3 bg-blue-50 rounded-xl">
                         <p className="text-xs text-blue-600 mb-1">Platform Fee (5%, deducted from payout)</p>
@@ -678,23 +678,23 @@ export function ContractsPage() {
                       {/* Escrow Balance Indicator */}
                       <div className={`p-3 rounded-xl max-sm:col-span-2 ${
                         balance?.isReleased || balance?.isFullyFunded
-                          ? 'bg-emerald-50'
+                          ? 'bg-[#EAF5EA]'
                           : balance && balance.fundedAmount > 0
                           ? 'bg-amber-50'
-                          : 'bg-slate-50'
+                          : 'bg-[#F7F6F2]'
                       }`}>
-                        <p className="text-xs text-slate-500 mb-1">Escrow</p>
+                        <p className="text-xs text-[#6A716B] mb-1">Escrow</p>
                         <p className={`text-xl font-bold ${
                           balance?.isReleased || balance?.isFullyFunded
-                            ? 'text-emerald-700'
+                            ? 'text-[#14861F]'
                             : balance && balance.fundedAmount > 0
                             ? 'text-amber-700'
-                            : 'text-slate-500'
+                            : 'text-[#6A716B]'
                         }`}>
                           {formatCurrency(balance?.heldAmount || 0)}
                         </p>
                         {balance && (
-                          <p className="text-xs mt-0.5 text-slate-400">
+                          <p className="text-xs mt-0.5 text-[#6A716B]">
                             {balance.isReleased
                               ? 'Released to wallet'
                               : balance.isFullyFunded
@@ -717,7 +717,7 @@ export function ContractsPage() {
                     {/* Milestones */}
                     {contractMilestones.length > 0 && (
                       <div className="mb-2">
-                        <p className="text-sm font-medium text-slate-700 mb-2">Milestones</p>
+                        <p className="text-sm font-medium text-[#0B0F0C] mb-2">Milestones</p>
                         <div className="space-y-4">
                           {contractMilestones.map((milestone, idx) => {
                             const mStatus = String(milestone.status || 'pending').toLowerCase();
@@ -730,21 +730,21 @@ export function ContractsPage() {
                                 key={idx}
                                 className={`flex items-center justify-between p-3 rounded-lg ${
                                   isCompleted
-                                    ? 'bg-emerald-50'
+                                    ? 'bg-[#EAF5EA]'
                                     : isDisputed
                                     ? 'bg-red-50'
-                                    : 'bg-slate-50'
+                                    : 'bg-[#F7F6F2]'
                                 }`}
                               >
                                 <div className="flex items-center gap-1.5">
                                   <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
                                     isCompleted
-                                      ? 'bg-emerald-500 text-white'
+                                      ? 'bg-[#EAF5EA]0 text-white'
                                       : isDisputed
                                       ? 'bg-red-500 text-white'
                                       : isInProgress
                                       ? 'bg-blue-500 text-white'
-                                      : 'bg-slate-200 text-slate-600'
+                                      : 'bg-slate-200 text-[#0B0F0C]'
                                   }`}>
                                     {isCompleted ? (
                                       <CheckCircle2 className="w-4 h-4" />
@@ -755,13 +755,13 @@ export function ContractsPage() {
                                     )}
                                   </span>
                                   <div>
-                                    <span className="text-sm text-slate-700">{milestone.title || `Milestone ${idx + 1}`}</span>
+                                    <span className="text-sm text-[#0B0F0C]">{milestone.title || `Milestone ${idx + 1}`}</span>
                                     <span className={`ml-2 text-xs font-medium capitalize ${
                                       isCompleted
-                                        ? 'text-emerald-600'
+                                        ? 'text-[#14861F]'
                                         : isDisputed
                                         ? 'text-red-600'
-                                        : 'text-slate-400'
+                                        : 'text-[#6A716B]'
                                     }`}>
                                       {mStatus.replace('_', ' ')}
                                     </span>
@@ -815,10 +815,10 @@ export function ContractsPage() {
 
                     {/* Escrow Balance Summary */}
                     {balance && (
-                      <div className="mb-2 p-3 bg-slate-50 rounded-lg">
+                      <div className="mb-2 p-3 bg-[#F7F6F2] rounded-lg">
                         <div className="flex items-center justify-between text-sm">
-                          <span className="text-slate-600 font-medium">Escrow Summary</span>
-                          <span className="text-xs text-slate-400">
+                          <span className="text-[#0B0F0C] font-medium">Escrow Summary</span>
+                          <span className="text-xs text-[#6A716B]">
                             {balance.milestoneCount > 0
                               ? `${balance.fundedMilestoneCount} of ${balance.milestoneCount} milestones funded`
                               : 'Full contract escrow'}
@@ -826,15 +826,15 @@ export function ContractsPage() {
                         </div>
                         <div className="grid grid-cols-3 gap-1.5 mt-2">
                           <div>
-                            <p className="text-xs text-slate-500">Funded</p>
+                            <p className="text-xs text-[#6A716B]">Funded</p>
                             <p className="text-sm font-bold text-slate-900">{formatCurrency(balance.fundedAmount)}</p>
                           </div>
                           <div>
-                            <p className="text-xs text-slate-500">Held</p>
-                            <p className="text-sm font-bold text-emerald-700">{formatCurrency(balance.heldAmount)}</p>
+                            <p className="text-xs text-[#6A716B]">Held</p>
+                            <p className="text-sm font-bold text-[#14861F]">{formatCurrency(balance.heldAmount)}</p>
                           </div>
                           <div>
-                            <p className="text-xs text-slate-500">Released</p>
+                            <p className="text-xs text-[#6A716B]">Released</p>
                             <p className="text-sm font-bold text-blue-700">{formatCurrency(balance.releasedAmount)}</p>
                           </div>
                         </div>
@@ -876,7 +876,7 @@ export function ContractsPage() {
                     </div>
                   </div>
 
-                  <ChevronRight className={`w-5 h-5 text-slate-400 transition-transform ${selectedContract?.id === contract.id ? 'rotate-90' : ''}`} />
+                  <ChevronRight className={`w-5 h-5 text-[#6A716B] transition-transform ${selectedContract?.id === contract.id ? 'rotate-90' : ''}`} />
                 </div>
               </div>
             );
@@ -887,7 +887,7 @@ export function ContractsPage() {
               <button
                 onClick={() => { setLoadingMore(true); fetchContracts(true); }}
                 disabled={loadingMore}
-                className="flex items-center gap-3 px-3 py-3 bg-white border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-all disabled:opacity-50"
+                className="flex items-center gap-3 px-3 py-3 bg-white border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all disabled:opacity-50"
               >
                 {loadingMore ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Loading...</>
@@ -899,9 +899,9 @@ export function ContractsPage() {
           )}
         </>
       ) : (
-        <div className="bg-white rounded-xl p-12 border border-slate-100 text-center">
-          <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-2">
-            <Handshake className="w-7 h-7 text-slate-400" />
+        <div className="bg-white rounded-xl p-12 border border-[#E6E3DB] text-center">
+          <div className="w-20 h-20 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
+            <Handshake className="w-7 h-7 text-[#6A716B]" />
           </div>
           <h3 className="font-display text-xl font-bold text-slate-900 mb-2">
             {activeTab === 'active'
@@ -912,7 +912,7 @@ export function ContractsPage() {
               ? 'No completed contracts yet'
               : 'No contracts'}
           </h3>
-          <p className="text-slate-500 max-w-md mx-auto mb-3">
+          <p className="text-[#6A716B] max-w-md mx-auto mb-3">
             {activeTab === 'active'
               ? 'You have no active contracts. Submit proposals to get hired!'
               : activeTab === 'pending'
@@ -934,7 +934,7 @@ export function ContractsPage() {
       {/* Dispute Modal */}
       {disputeModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
           onClick={() => { setDisputeModal(null); setDisputeReason(''); }}
         >
           <div
@@ -948,7 +948,7 @@ export function ContractsPage() {
               <h3 className="text-xl font-bold text-slate-900">Dispute Milestone</h3>
             </div>
 
-            <p className="text-sm text-slate-600 mb-2">
+            <p className="text-sm text-[#0B0F0C] mb-2">
               Are you sure you want to dispute milestone "{milestones(
                 contracts.find((c) => c.id === disputeModal.contractId)?.milestones
               )[disputeModal.idx]?.title || `Milestone ${disputeModal.idx + 1}`}"?
@@ -956,21 +956,21 @@ export function ContractsPage() {
             </p>
 
             <div className="mb-2">
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-2">
                 Reason for Dispute
               </label>
               <textarea
                 value={disputeReason}
                 onChange={(e) => setDisputeReason(e.target.value)}
                 placeholder="Describe the issue with this milestone..."
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-none"
+                className="w-full px-3 py-2 border border-[#E6E3DB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-none"
                 rows={3} aria-label="Describe the issue with this milestone..." />
             </div>
 
             <div className="flex gap-1.5">
               <button
                 onClick={() => { setDisputeModal(null); setDisputeReason(''); }}
-                className="flex-1 py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors text-sm"
+                className="flex-1 py-2.5 px-4 bg-[#F7F6F2] hover:bg-slate-200 text-[#0B0F0C] font-medium rounded-lg transition-colors text-sm"
               >
                 Cancel
               </button>
@@ -1005,7 +1005,7 @@ export function ContractsPage() {
 
         return (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
             onClick={() => setContractModalContract(null)}
           >
             <div
@@ -1013,7 +1013,7 @@ export function ContractsPage() {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="p-3 bg-gradient-to-r from-slate-800 to-slate-900 rounded-t-2xl">
+              <div className="p-3 from-slate-800 to-slate-900 rounded-t-2xl">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-1.5">
                     <div className="w-11 h-11 bg-white/15 rounded-xl flex items-center justify-center">
@@ -1038,8 +1038,8 @@ export function ContractsPage() {
                 <div className="flex flex-wrap items-center gap-1.5">
                   {getStatusBadge(cc.status || 'active')}
                   {cBalance && <EscrowStatusBadge balance={cBalance} />}
-                  <span className="text-sm text-slate-500">
-                    Client: <span className="font-semibold text-slate-800 flex items-center gap-1">
+                  <span className="text-sm text-[#6A716B]">
+                    Client: <span className="font-semibold text-[#0B0F0C] flex items-center gap-1">
                       {cc.profiles?.name || '—'}
                                           </span>
                   </span>
@@ -1047,13 +1047,13 @@ export function ContractsPage() {
 
                 {/* Money breakdown */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-                  <div className="p-4 bg-slate-50 rounded-xl">
-                    <p className="text-xs text-slate-500 mb-1">Contract Value</p>
+                  <div className="p-4 bg-[#F7F6F2] rounded-xl">
+                    <p className="text-xs text-[#6A716B] mb-1">Contract Value</p>
                     <p className="text-xl font-bold text-slate-900">{formatCurrency(cc.amount)}</p>
                   </div>
-                  <div className="p-4 bg-emerald-50 rounded-xl">
-                    <p className="text-xs text-emerald-600 mb-1">Your Earnings (after 5% fee)</p>
-                    <p className="text-xl font-bold text-emerald-700">{formatCurrency(netEarnings(cc))}</p>
+                  <div className="p-4 bg-[#EAF5EA] rounded-xl">
+                    <p className="text-xs text-[#14861F] mb-1">Your Earnings (after 5% fee)</p>
+                    <p className="text-xl font-bold text-[#14861F]">{formatCurrency(netEarnings(cc))}</p>
                   </div>
                   <div className="p-4 bg-blue-50 rounded-xl">
                     <p className="text-xs text-blue-600 mb-1">Platform Fee (5%, deducted from payout)</p>
@@ -1062,9 +1062,9 @@ export function ContractsPage() {
                 </div>
 
                 {/* Commission note — withheld from the payout, never added to the client */}
-                <div className="flex items-start gap-3 p-3 bg-emerald-50 border border-emerald-100 rounded-xl">
-                  <Shield className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-                  <p className="text-xs text-emerald-700 leading-relaxed">
+                <div className="flex items-start gap-3 p-3 bg-[#EAF5EA] border border-[#C9E6CC] rounded-xl">
+                  <Shield className="w-4 h-4 text-[#14861F] mt-0.5 shrink-0" />
+                  <p className="text-xs text-[#14861F] leading-relaxed">
                     <strong>You keep 95% of your contract value.</strong> Growlanzo&apos;s flat 5% commission is deducted
                     once, when the payment is released to your wallet. The client pays exactly the agreed
                     amount — nothing is added to their invoice.
@@ -1073,10 +1073,10 @@ export function ContractsPage() {
 
                 {/* Escrow summary */}
                 {cBalance && (
-                  <div className="p-4 bg-slate-50 rounded-xl">
+                  <div className="p-4 bg-[#F7F6F2] rounded-xl">
                     <div className="flex items-center justify-between mb-3">
-                      <p className="text-sm font-medium text-slate-700">Escrow Summary</p>
-                      <span className="text-xs text-slate-400">
+                      <p className="text-sm font-medium text-[#0B0F0C]">Escrow Summary</p>
+                      <span className="text-xs text-[#6A716B]">
                         {cBalance.milestoneCount > 0
                           ? `${cBalance.fundedMilestoneCount} of ${cBalance.milestoneCount} milestones funded`
                           : 'Full contract escrow'}
@@ -1084,15 +1084,15 @@ export function ContractsPage() {
                     </div>
                     <div className="grid grid-cols-3 gap-1.5">
                       <div>
-                        <p className="text-xs text-slate-500">Funded</p>
-                        <p className="text-sm font-bold text-emerald-700">{formatCurrency(cBalance.fundedAmount)}</p>
+                        <p className="text-xs text-[#6A716B]">Funded</p>
+                        <p className="text-sm font-bold text-[#14861F]">{formatCurrency(cBalance.fundedAmount)}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-slate-500">Held</p>
+                        <p className="text-xs text-[#6A716B]">Held</p>
                         <p className="text-sm font-bold text-slate-900">{formatCurrency(cBalance.heldAmount)}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-slate-500">Released</p>
+                        <p className="text-xs text-[#6A716B]">Released</p>
                         <p className="text-sm font-bold text-blue-700">{formatCurrency(cBalance.releasedAmount)}</p>
                       </div>
                     </div>
@@ -1101,24 +1101,24 @@ export function ContractsPage() {
 
                 {/* Timeline */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-sm">
-                  <div className="p-3 bg-slate-50 rounded-xl">
-                    <p className="text-xs text-slate-500 mb-0.5">Created</p>
-                    <p className="font-medium text-slate-800">{safeFormatDate(cc.created_at) || '—'}</p>
+                  <div className="p-3 bg-[#F7F6F2] rounded-xl">
+                    <p className="text-xs text-[#6A716B] mb-0.5">Created</p>
+                    <p className="font-medium text-[#0B0F0C]">{safeFormatDate(cc.created_at) || '—'}</p>
                   </div>
-                  <div className="p-3 bg-slate-50 rounded-xl">
-                    <p className="text-xs text-slate-500 mb-0.5">Started</p>
-                    <p className="font-medium text-slate-800">{safeFormatDate(cc.start_date) || '—'}</p>
+                  <div className="p-3 bg-[#F7F6F2] rounded-xl">
+                    <p className="text-xs text-[#6A716B] mb-0.5">Started</p>
+                    <p className="font-medium text-[#0B0F0C]">{safeFormatDate(cc.start_date) || '—'}</p>
                   </div>
-                  <div className="p-3 bg-slate-50 rounded-xl">
-                    <p className="text-xs text-slate-500 mb-0.5">Deadline / Ends</p>
-                    <p className="font-medium text-slate-800">{safeFormatDate(cc.end_date) || '—'}</p>
+                  <div className="p-3 bg-[#F7F6F2] rounded-xl">
+                    <p className="text-xs text-[#6A716B] mb-0.5">Deadline / Ends</p>
+                    <p className="font-medium text-[#0B0F0C]">{safeFormatDate(cc.end_date) || '—'}</p>
                   </div>
                 </div>
 
                 {/* Milestones */}
                 {cMilestones.length > 0 && (
                   <div>
-                    <p className="text-sm font-medium text-slate-700 mb-2">Milestones ({cMilestones.length})</p>
+                    <p className="text-sm font-medium text-[#0B0F0C] mb-2">Milestones ({cMilestones.length})</p>
                     <div className="space-y-4 pr-1">
                       {cMilestones.map((m, idx) => {
                         const mStatus = String(m.status || 'pending').toLowerCase();
@@ -1127,18 +1127,18 @@ export function ContractsPage() {
                           <div
                             key={idx}
                             className={`flex items-center justify-between p-3 rounded-xl border ${
-                              isDone ? 'bg-emerald-50 border-emerald-100' : 'bg-slate-50 border-slate-100'
+                              isDone ? 'bg-[#EAF5EA] border-[#C9E6CC]' : 'bg-[#F7F6F2] border-[#E6E3DB]'
                             }`}
                           >
                             <div className="flex items-center gap-1.5">
                               <span
                                 className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                                  isDone ? 'bg-emerald-500 text-white' : 'bg-slate-300 text-white'
+                                  isDone ? 'bg-[#EAF5EA]0 text-white' : 'bg-slate-300 text-white'
                                 }`}
                               >
                                 {isDone ? <CheckCircle2 className="w-4 h-4" /> : idx + 1}
                               </span>
-                              <span className="text-sm text-slate-700">{m.title || `Milestone ${idx + 1}`}</span>
+                              <span className="text-sm text-[#0B0F0C]">{m.title || `Milestone ${idx + 1}`}</span>
                             </div>
                             <span className="text-sm font-bold text-slate-900">{formatCurrency(m.amount || 0)}</span>
                           </div>
@@ -1162,7 +1162,7 @@ export function ContractsPage() {
                       setContractModalContract(null);
                       setEscrowModalContract(cc);
                     }}
-                    className="flex-1 py-3 border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-3"
+                    className="flex-1 py-3 border border-[#E6E3DB] hover:bg-[#F7F6F2] text-[#0B0F0C] text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-3"
                   >
                     <Shield className="w-4 h-4" />
                     Escrow Details
@@ -1198,7 +1198,7 @@ export function ContractsPage() {
 
         return (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
             onClick={() => setEscrowModalContract(null)}
           >
             <div
@@ -1206,7 +1206,7 @@ export function ContractsPage() {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="p-3 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-t-2xl">
+              <div className="p-3 from-emerald-600 to-teal-600 rounded-t-2xl">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-1.5">
                     <div className="w-11 h-11 bg-white/20 rounded-xl flex items-center justify-center">
@@ -1229,13 +1229,13 @@ export function ContractsPage() {
               <div className="p-3">
                 {/* Contract breakdown */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 mb-2.5">
-                  <div className="p-4 bg-slate-50 rounded-xl">
-                    <p className="text-xs text-slate-500 mb-1">Contract Value</p>
+                  <div className="p-4 bg-[#F7F6F2] rounded-xl">
+                    <p className="text-xs text-[#6A716B] mb-1">Contract Value</p>
                     <p className="text-xl font-bold text-slate-900">{formatCurrency(ec.amount)}</p>
                   </div>
-                  <div className="p-4 bg-emerald-50 rounded-xl">
-                    <p className="text-xs text-emerald-600 mb-1">Your Earnings (after 5% fee)</p>
-                    <p className="text-xl font-bold text-emerald-700">{formatCurrency(netEarnings(ec))}</p>
+                  <div className="p-4 bg-[#EAF5EA] rounded-xl">
+                    <p className="text-xs text-[#14861F] mb-1">Your Earnings (after 5% fee)</p>
+                    <p className="text-xl font-bold text-[#14861F]">{formatCurrency(netEarnings(ec))}</p>
                   </div>
                   <div className="p-4 bg-blue-50 rounded-xl">
                     <p className="text-xs text-blue-600 mb-1">Platform Fee (5%, deducted from payout)</p>
@@ -1244,9 +1244,9 @@ export function ContractsPage() {
                 </div>
 
                 {/* Commission note — withheld from the payout, never added to the client */}
-                <div className="flex items-start gap-3 p-3 bg-emerald-50 border border-emerald-100 rounded-xl mb-2.5">
-                  <Shield className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-                  <p className="text-xs text-emerald-700 leading-relaxed">
+                <div className="flex items-start gap-3 p-3 bg-[#EAF5EA] border border-[#C9E6CC] rounded-xl mb-2.5">
+                  <Shield className="w-4 h-4 text-[#14861F] mt-0.5 shrink-0" />
+                  <p className="text-xs text-[#14861F] leading-relaxed">
                     <strong>You keep 95% of your contract value.</strong> Growlanzo&apos;s flat 5% commission is deducted
                     once, when the payment is released to your wallet. The client pays exactly the agreed
                     amount — nothing is added to their invoice.
@@ -1256,34 +1256,34 @@ export function ContractsPage() {
                 {/* Escrow status + funding progress */}
                 <div className="mb-2.5">
                   <div className="flex items-center justify-between mb-3">
-                    <p className="text-sm font-medium text-slate-700">Escrow Status</p>
+                    <p className="text-sm font-medium text-[#0B0F0C]">Escrow Status</p>
                     <EscrowStatusBadge balance={balance} />
                   </div>
 
                   <div className="mb-2">
                     <div className="flex items-center justify-between text-sm mb-1.5">
-                      <span className="font-medium text-slate-700">Funding Progress</span>
-                      <span className="font-bold text-emerald-600">{fundedPct}%</span>
+                      <span className="font-medium text-[#0B0F0C]">Funding Progress</span>
+                      <span className="font-bold text-[#14861F]">{fundedPct}%</span>
                     </div>
-                    <div className="w-full bg-slate-100 rounded-full h-2.5">
+                    <div className="w-full bg-[#F7F6F2] rounded-full h-2.5">
                       <div
-                        className="h-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500"
+                        className="h-2.5 rounded-full from-emerald-500 to-teal-500 transition-all duration-500"
                         style={{ width: `${fundedPct}%` }}
                       />
                     </div>
-                    <div className="flex justify-between mt-1 text-xs text-slate-400">
+                    <div className="flex justify-between mt-1 text-xs text-[#6A716B]">
                       <span>{formatCurrency(funded)} funded</span>
                       <span>{formatCurrency(totalAmount)} contract value</span>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between text-sm mb-1.5 mt-4">
-                    <span className="font-medium text-slate-700">Release Progress</span>
+                    <span className="font-medium text-[#0B0F0C]">Release Progress</span>
                     <span className="font-bold text-blue-600">{releasedPct}%</span>
                   </div>
-                  <div className="w-full bg-slate-100 rounded-full h-2.5">
+                  <div className="w-full bg-[#F7F6F2] rounded-full h-2.5">
                     <div
-                      className="h-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700 transition-all duration-500"
+                      className="h-2.5 rounded-full from-emerald-500 to-emerald-700 transition-all duration-500"
                       style={{ width: `${releasedPct}%` }}
                     />
                   </div>
@@ -1291,9 +1291,9 @@ export function ContractsPage() {
 
                 {/* Funded / Held / Released */}
                 <div className="grid grid-cols-3 gap-1.5 mb-2.5">
-                  <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-xl">
-                    <p className="text-xs text-emerald-600 font-medium mb-1">Funded</p>
-                    <p className="text-xl font-bold text-emerald-700">{formatCurrency(funded)}</p>
+                  <div className="p-4 bg-[#EAF5EA] border border-[#C9E6CC] rounded-xl">
+                    <p className="text-xs text-[#14861F] font-medium mb-1">Funded</p>
+                    <p className="text-xl font-bold text-[#14861F]">{formatCurrency(funded)}</p>
                   </div>
                   <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl">
                     <p className="text-xs text-blue-600 font-medium mb-1">Held in Escrow</p>
@@ -1306,7 +1306,7 @@ export function ContractsPage() {
                 </div>
 
                 {/* Milestones breakdown */}
-                <p className="text-sm font-medium text-slate-700 mb-2">Milestone Breakdown</p>
+                <p className="text-sm font-medium text-[#0B0F0C] mb-2">Milestone Breakdown</p>
                 {escrowMilestones.length > 0 ? (
                   <div className="space-y-4 mb-2.5">
                     {escrowMilestones.map((m, idx) => {
@@ -1318,17 +1318,17 @@ export function ContractsPage() {
                           key={idx}
                           className={`flex items-center justify-between p-3 rounded-xl border ${
                             isReleased
-                              ? 'bg-emerald-50 border-emerald-100'
+                              ? 'bg-[#EAF5EA] border-[#C9E6CC]'
                               : isDisputed
                               ? 'bg-red-50 border-red-100'
-                              : 'bg-slate-50 border-slate-100'
+                              : 'bg-[#F7F6F2] border-[#E6E3DB]'
                           }`}
                         >
                           <div className="flex items-center gap-1.5">
                             <span
                               className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
                                 isReleased
-                                  ? 'bg-emerald-500 text-white'
+                                  ? 'bg-[#EAF5EA]0 text-white'
                                   : isDisputed
                                   ? 'bg-red-500 text-white'
                                   : 'bg-slate-300 text-white'
@@ -1343,8 +1343,8 @@ export function ContractsPage() {
                               )}
                             </span>
                             <div>
-                              <p className="text-sm font-medium text-slate-800">{m.title || `Milestone ${idx + 1}`}</p>
-                              <p className="text-xs text-slate-500 capitalize">{mStatus.replace('_', ' ')}</p>
+                              <p className="text-sm font-medium text-[#0B0F0C]">{m.title || `Milestone ${idx + 1}`}</p>
+                              <p className="text-xs text-[#6A716B] capitalize">{mStatus.replace('_', ' ')}</p>
                             </div>
                           </div>
                           <span className="text-sm font-bold text-slate-900">{formatCurrency(m.amount || 0)}</span>
@@ -1353,7 +1353,7 @@ export function ContractsPage() {
                     })}
                   </div>
                 ) : (
-                  <div className="text-sm text-slate-500 text-center py-4 bg-slate-50 rounded-xl mb-2.5">
+                  <div className="text-sm text-[#6A716B] text-center py-4 bg-[#F7F6F2] rounded-xl mb-2.5">
                     This contract has no milestones — the full amount is protected as a single escrow.
                   </div>
                 )}

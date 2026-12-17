@@ -244,7 +244,7 @@ export function TimeTrackingPage() {
     switch (status) {
       case 'running': return <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full font-medium flex items-center gap-1"><span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />Running</span>;
       case 'submitted': return <span className="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs rounded-full font-medium"><Clock className="w-3.5 h-3.5 inline mr-1" />Pending</span>;
-      case 'approved': return <span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs rounded-full font-medium"><CheckCircle2 className="w-3.5 h-3.5 inline mr-1" />Approved</span>;
+      case 'approved': return <span className="px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs rounded-full font-medium"><CheckCircle2 className="w-3.5 h-3.5 inline mr-1" />Approved</span>;
       case 'rejected': return <span className="px-2 py-0.5 bg-red-100 text-red-700 text-xs rounded-full font-medium">Rejected</span>;
       default: return null;
     }
@@ -254,12 +254,12 @@ export function TimeTrackingPage() {
     <div className="max-w-5xl mx-auto space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
             <Timer className="w-4 h-4 text-white" />
           </div>
           <div>
           <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Time Tracking <InfoTip title="How time tracking works" text="Start the timer while you work (or add a manual entry for past hours) — every session is submitted to the client for approval in real time. Approved hours count toward your payout; Pending hours are waiting on the client's review. Only log real, honest work hours — entries above 16 hours/day are flagged." /></h1>
-          <p className="text-slate-500 mt-1">Log hours on hourly contracts</p>
+          <p className="text-[#6A716B] mt-1">Log hours on hourly contracts</p>
           </div>
         </div>
       </div>
@@ -268,7 +268,7 @@ export function TimeTrackingPage() {
       {contracts.length > 0 && (
         <div className="flex gap-3 overflow-x-auto pb-2">
           {contracts.map((c) => (
-            <button key={c.id} onClick={() => setActiveContract(c.id)} className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-colors ${activeContract === c.id ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
+            <button key={c.id} onClick={() => setActiveContract(c.id)} className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-colors ${activeContract === c.id ? 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC]' : 'bg-white border border-[#E6E3DB] text-[#0B0F0C] hover:bg-[#F7F6F2]'}`}>
               <Briefcase className="w-4 h-4 inline mr-1.5" />{c.title}
             </button>
           ))}
@@ -276,33 +276,33 @@ export function TimeTrackingPage() {
       )}
 
       {contracts.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-xl border border-slate-100">
+        <div className="text-center py-16 bg-white rounded-xl border border-[#E6E3DB]">
           <Timer className="w-12 h-12 text-slate-300 mx-auto mb-4" />
           <h3 className="text-xl font-bold text-slate-900 mb-2">No hourly contracts</h3>
-          <p className="text-slate-500">Time tracking is available for hourly contracts.</p>
+          <p className="text-[#6A716B]">Time tracking is available for hourly contracts.</p>
         </div>
       ) : (
         <>
           {/* Stats */}
           <div className="grid grid-cols-3 gap-4">
-            <div className="bg-white rounded-xl border border-slate-100 p-4 text-center">
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
               <p className="text-2xl font-bold text-slate-900">{totalHours.toFixed(1)}h</p>
-              <p className="text-xs text-slate-500">Total Hours</p>
+              <p className="text-xs text-[#6A716B]">Total Hours</p>
             </div>
-            <div className="bg-white rounded-xl border border-slate-100 p-4 text-center">
-              <p className="text-2xl font-bold text-emerald-600">{approvedHours.toFixed(1)}h</p>
-              <p className="text-xs text-slate-500">Approved</p>
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
+              <p className="text-2xl font-bold text-[#14861F]">{approvedHours.toFixed(1)}h</p>
+              <p className="text-xs text-[#6A716B]">Approved</p>
             </div>
-            <div className="bg-white rounded-xl border border-slate-100 p-4 text-center">
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
               <p className="text-2xl font-bold text-amber-600">{pendingHours.toFixed(1)}h</p>
-              <p className="text-xs text-slate-500">Pending</p>
+              <p className="text-xs text-[#6A716B]">Pending</p>
             </div>
           </div>
 
           {/* Tabs */}
-          <div className="flex gap-3 border-b border-slate-200">
+          <div className="flex gap-3 border-b border-[#E6E3DB]">
             {([{ id: 'timer' as const, label: 'Timer' }, { id: 'manual' as const, label: 'Manual Entry' }, { id: 'history' as const, label: 'History' }]).map((tab) => (
-              <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-4 py-3 text-sm font-medium relative ${activeTab === tab.id ? 'text-emerald-600' : 'text-slate-500 hover:text-slate-700'}`}>
+              <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-4 py-3 text-sm font-medium relative ${activeTab === tab.id ? 'text-[#14861F]' : 'text-[#6A716B] hover:text-[#0B0F0C]'}`}>
                 {tab.label}
                 {activeTab === tab.id && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600" />}
               </button>
@@ -311,10 +311,10 @@ export function TimeTrackingPage() {
 
           {/* Timer Tab */}
           {activeTab === 'timer' && (
-            <div className="bg-white rounded-xl border border-slate-200 p-4 text-center">
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
               <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-bold text-slate-900 mb-6 tracking-wider">{formatElapsed(elapsed)}</div>
               {isTracking && (
-                <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What are you working on?" className="w-full max-w-md px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm mb-4 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What are you working on?" />
+                <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What are you working on?" className="w-full max-w-md px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-4 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What are you working on?" />
               )}
               <div className="flex justify-center gap-3">
                 {!isTracking ? (
@@ -332,19 +332,19 @@ export function TimeTrackingPage() {
 
           {/* Manual Entry Tab */}
           {activeTab === 'manual' && (
-            <div className="bg-white rounded-xl border border-slate-200 p-4 max-w-md">
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 max-w-md">
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Hours</label>
-                  <input type="number" step="0.25" min="0.25" value={manualHours} onChange={(e) => setManualHours(e.target.value)} placeholder="e.g. 3.5" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 3.5" />
+                  <label className="block text-sm font-medium text-[#0B0F0C] mb-1">Hours</label>
+                  <input type="number" step="0.25" min="0.25" value={manualHours} onChange={(e) => setManualHours(e.target.value)} placeholder="e.g. 3.5" className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 3.5" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Date</label>
-                  <input type="date" value={manualDate} onChange={(e) => setManualDate(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Date" />
+                  <label className="block text-sm font-medium text-[#0B0F0C] mb-1">Date</label>
+                  <input type="date" value={manualDate} onChange={(e) => setManualDate(e.target.value)} className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Date" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
-                  <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What did you work on?" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What did you work on?" />
+                  <label className="block text-sm font-medium text-[#0B0F0C] mb-1">Description</label>
+                  <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What did you work on?" className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What did you work on?" />
                 </div>
                 <button onClick={submitManualEntry} disabled={!manualHours} className="w-full py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50">
                   Submit Time Entry
@@ -357,22 +357,22 @@ export function TimeTrackingPage() {
           {activeTab === 'history' && (
             <div className="space-y-4">
               {loading ? (
-                <div className="flex items-center justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-emerald-600" /></div>
+                <div className="flex items-center justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-[#14861F]" /></div>
               ) : timeEntries.length === 0 ? (
-                <div className="text-center py-12 bg-white rounded-xl border border-slate-100">
+                <div className="text-center py-12 bg-white rounded-xl border border-[#E6E3DB]">
                   <Clock className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                  <p className="text-slate-500">No time entries yet</p>
+                  <p className="text-[#6A716B]">No time entries yet</p>
                 </div>
               ) : (
                 timeEntries.map((entry) => (
-                  <div key={entry.id} className="bg-white rounded-xl border border-slate-100 p-4 flex items-center justify-between">
+                  <div key={entry.id} className="bg-white rounded-xl border border-[#E6E3DB] p-4 flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <div className="text-center min-w-[50px]">
                         <p className="text-xl font-bold text-slate-900">{entry.hours}h</p>
                       </div>
                       <div>
                         <p className="font-medium text-slate-900 text-sm">{entry.description}</p>
-                        <p className="text-xs text-slate-400">{new Date(entry.created_at).toLocaleDateString()}</p>
+                        <p className="text-xs text-[#6A716B]">{new Date(entry.created_at).toLocaleDateString()}</p>
                       </div>
                     </div>
                     {getStatusBadge(entry.status)}

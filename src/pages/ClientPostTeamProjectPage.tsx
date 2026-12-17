@@ -274,11 +274,11 @@ export function ClientPostTeamProjectPage() {
   if (loadingEdit) {
     return (
       <div className="space-y-1.5">
-        <button onClick={() => navigate('/client/team-projects')} className="text-sm text-slate-500 hover:text-slate-800 mb-2 flex items-center gap-1">
+        <button onClick={() => navigate('/client/team-projects')} className="text-sm text-[#6A716B] hover:text-[#0B0F0C] mb-2 flex items-center gap-1">
           ← Back to Team Projects
         </button>
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
             <Users className="w-5 h-5 text-white" />
           </div>
           <h1 className="font-display text-xl font-bold text-slate-900">Loading project…</h1>
@@ -290,12 +290,12 @@ export function ClientPostTeamProjectPage() {
   if (loadError) {
     return (
       <div className="space-y-1.5">
-        <button onClick={() => navigate('/client/team-projects')} className="text-sm text-slate-500 hover:text-slate-800 mb-2 flex items-center gap-1">
+        <button onClick={() => navigate('/client/team-projects')} className="text-sm text-[#6A716B] hover:text-[#0B0F0C] mb-2 flex items-center gap-1">
           ← Back to Team Projects
         </button>
         <div className="bg-white rounded-xl p-6 border border-red-200">
           <p className="text-sm font-semibold text-red-700 mb-1">Could not load this project</p>
-          <p className="text-sm text-slate-500">{loadError}</p>
+          <p className="text-sm text-[#6A716B]">{loadError}</p>
         </div>
       </div>
     );
@@ -303,34 +303,34 @@ export function ClientPostTeamProjectPage() {
 
   return (
     <div className="space-y-1.5">
-      <button onClick={() => navigate('/client/team-projects')} className="text-sm text-slate-500 hover:text-slate-800 mb-2 flex items-center gap-1">
+      <button onClick={() => navigate('/client/team-projects')} className="text-sm text-[#6A716B] hover:text-[#0B0F0C] mb-2 flex items-center gap-1">
         ← Back to Team Projects
       </button>
 
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
+        <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
           <Users className="w-5 h-5 text-white" />
         </div>
         <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">{editingId ? 'Edit Team Project' : 'Post a Team Project'} <InfoTip title="How team projects work" text="Each role gets an independent contract — its own escrow, milestones and dispute. One member's issue never affects the rest of the team. Commission (5%) is withheld from each freelancer's payout per contract — never added to your total, and there is no separate team fee." />      </h1>
       </div>
-      <p className="text-slate-600 mb-3">
+      <p className="text-[#0B0F0C] mb-3">
         Hire a whole team for bigger projects — Designer, Developer, Writer — all in one place. Each freelancer has their <strong>own protected escrow</strong>.
       </p>
 
       <form onSubmit={handleCreateProject} className="space-y-4">
         {/* Project basics */}
-        <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+        <div className="bg-white rounded-xl p-6 border border-[#E6E3DB] shadow-sm">
           <h2 className="font-semibold text-slate-900 mb-2">Project Details</h2>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">Project Title *</label>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Project Title *</label>
               <div className="flex items-start gap-2">
                 <input
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Build our company website + branding"
-                  className="flex-1 min-w-0 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. Build our company website + branding" />
+                  className="flex-1 min-w-0 px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. Build our company website + branding" />
                 <AIGenerateModal
                   field="project_title"
                   triggerLabel="AI"
@@ -349,19 +349,19 @@ export function ClientPostTeamProjectPage() {
                   onApply={(text) => setTitle(text)}
                 />
               </div>
-              <p className="text-xs text-slate-400 mt-1.5">
+              <p className="text-xs text-[#6A716B] mt-1.5">
                 Stuck on a title? Click <span className="font-semibold text-violet-600">AI</span> — describe what the
                 team should build and get a professional title in seconds.
               </p>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">Description</label>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Description</label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={4}
                 placeholder="What are you building? Share the goal, timeline and anything the team should know."
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What are you building? Share the goal, timeline and anything the team should know." />
+                className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What are you building? Share the goal, timeline and anything the team should know." />
               <div className="mt-2 flex items-center gap-3 flex-wrap">
                 <AIGenerateModal
                   field="project_description"
@@ -380,7 +380,7 @@ export function ClientPostTeamProjectPage() {
                   onUsageChange={setWriterUsage}
                   onApply={(text) => setDescription(text)}
                 />
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-[#6A716B]">
                   {writerUsage
                     ? writerUsage.isPro
                       ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes this month`
@@ -390,13 +390,13 @@ export function ClientPostTeamProjectPage() {
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">Total Budget Estimate ({currencySymbol()})</label>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Total Budget Estimate ({currencySymbol()})</label>
               <input
                 type="number"
                 value={totalBudgetEstimate}
                 onChange={(e) => setTotalBudgetEstimate(e.target.value)}
                 placeholder="Optional — overall project budget"
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Optional — overall project budget" />
+                className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Optional — overall project budget" />
             </div>
           </div>
         </div>
@@ -408,57 +408,57 @@ export function ClientPostTeamProjectPage() {
             <button
               type="button"
               onClick={addRole}
-              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl border border-emerald-600 text-emerald-600 text-sm font-medium hover:bg-emerald-50 transition-colors"
+              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl border border-emerald-600 text-[#14861F] text-sm font-medium hover:bg-[#EAF5EA] transition-colors"
             >
               <Plus className="w-4 h-4" /> Add Role
             </button>
           </div>
 
           {roles.map((role, idx) => (
-            <div key={role.key} className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div key={role.key} className="bg-white rounded-xl p-5 border border-[#E6E3DB] shadow-sm space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Role {idx + 1}</span>
-                <button type="button" onClick={() => removeRole(role.key)} disabled={roles.length <= 1} aria-label={`Remove role ${idx + 1}`} className="text-slate-400 hover:text-red-500 disabled:opacity-30">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#6A716B]">Role {idx + 1}</span>
+                <button type="button" onClick={() => removeRole(role.key)} disabled={roles.length <= 1} aria-label={`Remove role ${idx + 1}`} className="text-[#6A716B] hover:text-red-500 disabled:opacity-30">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Role Title *</label>
+                  <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Role Title *</label>
                   <input
                     type="text"
                     value={role.role_title}
                     onChange={(e) => updateRole(role.key, { role_title: e.target.value })}
                     placeholder="e.g. UI/UX Designer"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. UI/UX Designer" />
+                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. UI/UX Designer" />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Required Skills (comma separated)</label>
+                  <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Required Skills (comma separated)</label>
                   <input
                     type="text"
                     value={role.required_skills}
                     onChange={(e) => updateRole(role.key, { required_skills: e.target.value, matched: false })}
                     placeholder="e.g. Figma, UI Design, Prototyping"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. Figma, UI Design, Prototyping" />
+                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. Figma, UI Design, Prototyping" />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Budget Min ({currencySymbol()})</label>
+                  <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Budget Min ({currencySymbol()})</label>
                   <input
                     type="number"
                     value={role.budget_min}
                     onChange={(e) => updateRole(role.key, { budget_min: e.target.value, matched: false })}
                     placeholder="e.g. 5000"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 5000" />
+                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 5000" />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Budget Max ({currencySymbol()})</label>
+                  <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Budget Max ({currencySymbol()})</label>
                   <input
                     type="number"
                     value={role.budget_max}
                     onChange={(e) => updateRole(role.key, { budget_max: e.target.value, matched: false })}
                     placeholder="e.g. 15000"
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 15000" />
+                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 15000" />
                 </div>
               </div>
 
@@ -474,7 +474,7 @@ export function ClientPostTeamProjectPage() {
                   {role.matching ? 'Matching...' : 'Find AI Matches'}
                 </button>
                 {role.matched && (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-[#14861F] font-medium">
                     <CheckCircle2 className="w-4 h-4" /> {role.suggestions.length} suggested
                   </span>
                 )}
@@ -487,30 +487,30 @@ export function ClientPostTeamProjectPage() {
 
               {/* Suggested freelancers — role-scoped, never cross-role */}
               {role.suggestions.length > 0 && (
-                <div className="border-t border-slate-100 pt-4">
-                  <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-3">Suggested Freelancers for this role</p>
+                <div className="border-t border-[#E6E3DB] pt-4">
+                  <p className="text-xs font-medium text-[#6A716B] uppercase tracking-wider mb-3">Suggested Freelancers for this role</p>
                   <div className="space-y-4 max-h-64 overflow-y-auto">
                     {role.suggestions.slice(0, 6).map((s) => (
-                      <div key={s.freelancer_id} className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/50">
+                      <div key={s.freelancer_id} className="flex items-center justify-between gap-3 p-3 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50">
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="w-9 h-9 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center font-bold text-sm shrink-0">
                             {(s.name || '?').charAt(0).toUpperCase()}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-slate-800 truncate">{s.name}</p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-sm font-semibold text-[#0B0F0C] truncate">{s.name}</p>
+                            <p className="text-xs text-[#6A716B]">
                               {s.match_score}% match{s.skill_score >= 70 ? ' · strong skill overlap' : ''}
                               {s.verification_status === 'verified' ? ' · ✓ verified' : ''}
                             </p>
                           </div>
                         </div>
                         {s.hourly_rate > 0 && (
-                          <span className="text-xs font-medium text-slate-600 shrink-0">From {formatCurrency(s.hourly_rate)} / project</span>
+                          <span className="text-xs font-medium text-[#0B0F0C] shrink-0">From {formatCurrency(s.hourly_rate)} / project</span>
                         )}
                       </div>
                     ))}
                   </div>
-                  <p className="text-xs text-slate-400 mt-2">
+                  <p className="text-xs text-[#6A716B] mt-2">
                     Save the project first, then invite freelancers from the team project page.
                   </p>
                 </div>
@@ -520,7 +520,7 @@ export function ClientPostTeamProjectPage() {
         </div>
 
         <div className="flex items-center justify-end gap-3">
-          <button type="button" onClick={() => navigate('/client/team-projects')} className="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+          <button type="button" onClick={() => navigate('/client/team-projects')} className="px-5 py-3 rounded-xl border border-slate-300 text-[#0B0F0C] text-sm font-semibold hover:bg-[#F7F6F2]">
             Cancel
           </button>
           <button

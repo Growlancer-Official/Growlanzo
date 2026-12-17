@@ -54,21 +54,21 @@ function InviteMenu({
     <div className="relative" ref={ref}>
       <button
         onClick={(e) => { e.stopPropagation(); setOpen(!open); }}
-        className="inline-flex h-10 w-10 items-center justify-center hover:bg-slate-100 rounded-lg transition-colors relative z-10"
+        className="inline-flex h-10 w-10 items-center justify-center hover:bg-[#F7F6F2] rounded-lg transition-colors relative z-10"
       >
-        <MoreVertical className="w-4 h-4 text-slate-400" />
+        <MoreVertical className="w-4 h-4 text-[#6A716B]" />
       </button>
 
       {open && (
-        <div className="menu-surface absolute right-0 top-full mt-1 z-50 w-48 bg-white rounded-xl border border-slate-200 shadow-xl py-1.5 animate-in fade-in slide-in-from-top-1">
+        <div className="menu-surface absolute right-0 top-full mt-1 z-50 w-48 bg-white rounded-xl border border-[#E6E3DB] shadow-xl py-1.5 animate-in fade-in slide-in-from-top-1">
           <button
             onClick={() => { setOpen(false); onResend(); }}
-            className="w-full flex items-center gap-1.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
+            className="w-full flex items-center gap-1.5 px-4 py-2.5 text-sm text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors"
           >
-            <RefreshCw className="w-4 h-4 text-slate-400" />
+            <RefreshCw className="w-4 h-4 text-[#6A716B]" />
             <span>Resend Invite</span>
           </button>
-          <div className="h-px bg-slate-100 my-1.5 mx-3" />
+          <div className="h-px bg-[#F7F6F2] my-1.5 mx-3" />
           <button
             onClick={() => { setOpen(false); onCancel(); }}
             className="w-full flex items-center gap-1.5 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
@@ -134,13 +134,13 @@ export function ClientInvitesPage() {
       case 'pending':
         return 'bg-yellow-100 text-yellow-700';
       case 'accepted':
-        return 'bg-emerald-100 text-emerald-700';
+        return 'bg-[#EAF5EA] text-[#14861F]';
       case 'declined':
         return 'bg-red-100 text-red-700';
       case 'expired':
-        return 'bg-slate-100 text-slate-700';
+        return 'bg-[#F7F6F2] text-[#0B0F0C]';
       default:
-        return 'bg-slate-100 text-slate-700';
+        return 'bg-[#F7F6F2] text-[#0B0F0C]';
     }
   };
 
@@ -157,12 +157,12 @@ export function ClientInvitesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+          <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
             <MailCheck className="w-5 h-5 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Invites <InfoTip title="What happens after you invite a freelancer" text="The freelancer sees your invite in real time and can Accept (a contract + workspace is created instantly with escrow protection) or Decline. You can Cancel a pending invite anytime or Resend it to give the freelancer a gentle nudge. Invites auto-expire after the shown deadline." /></h1>
-          <p className="text-slate-500 mt-1">Manage invitations sent to freelancers</p>
+          <p className="text-[#6A716B] mt-1">Manage invitations sent to freelancers</p>
           </div>
         </div>
         <Link
@@ -175,15 +175,15 @@ export function ClientInvitesPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex gap-3 border-b border-slate-200">
+      <div className="flex gap-3 border-b border-[#E6E3DB]">
         {(['all', 'pending', 'accepted', 'declined'] as const).map((f) => (
           <button
             key={f}
             onClick={() => setFilter(f)}
             className={`px-4 py-2 font-medium transition-colors ${
               filter === f
-                ? 'text-emerald-600 border-b-2 border-emerald-600'
-                : 'text-slate-500 hover:text-slate-700'
+                ? 'text-[#14861F] border-b-2 border-emerald-600'
+                : 'text-[#6A716B] hover:text-[#0B0F0C]'
             }`}
           >
             {f.charAt(0).toUpperCase() + f.slice(1)}
@@ -193,14 +193,14 @@ export function ClientInvitesPage() {
 
       {/* Invites List */}
       {filteredInvites.length === 0 ? (
-        <div className="text-center py-16 px-4 bg-white rounded-xl border border-slate-100">
-          <div className="w-20 h-20 bg-slate-100 rounded-xl flex items-center justify-center mx-auto mb-2.5">
+        <div className="text-center py-16 px-4 bg-white rounded-xl border border-[#E6E3DB]">
+          <div className="w-20 h-20 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2.5">
             <MailCheck className="w-7 h-7 text-slate-300" />
           </div>
           <h3 className="text-xl font-bold text-slate-900 mb-2">
             {filter === 'all' ? 'No invites yet' : `No ${filter} invites`}
           </h3>
-          <p className="text-slate-500 max-w-sm mx-auto mb-3">
+          <p className="text-[#6A716B] max-w-sm mx-auto mb-3">
             {filter === 'all'
               ? 'Browse AI-matched freelancers and send them personalized project invitations.'
               : `You don't have any ${filter} invites at the moment.`}
@@ -216,7 +216,7 @@ export function ClientInvitesPage() {
           ) : (
             <Link
               to="/client/invites"
-              className="text-emerald-600 font-medium hover:underline text-sm"
+              className="text-[#14861F] font-medium hover:underline text-sm"
             >
               View all invites →
             </Link>
@@ -230,7 +230,7 @@ export function ClientInvitesPage() {
               <div
                 key={invite.id}
                 className={`bg-white p-6 rounded-xl border ${
-                  expired ? 'border-slate-200 opacity-60' : 'border-slate-100'
+                  expired ? 'border-[#E6E3DB] opacity-60' : 'border-[#E6E3DB]'
                 } hover:shadow-md transition-shadow`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
@@ -247,7 +247,7 @@ export function ClientInvitesPage() {
                           }}
                         />
                       ) : (
-                        <MailCheck className="w-4 h-4 text-slate-400" />
+                        <MailCheck className="w-4 h-4 text-[#6A716B]" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -255,7 +255,7 @@ export function ClientInvitesPage() {
                         {invite.freelancer?.name || 'Unknown Freelancer'}
                                                 {invite.freelancer?.is_pro && <ProBadge size="xs" />}
                       </h3>
-                      <p className="text-sm text-slate-500 truncate">{invite.freelancer?.email}</p>
+                      <p className="text-sm text-[#6A716B] truncate">{invite.freelancer?.email}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -271,20 +271,20 @@ export function ClientInvitesPage() {
                 </div>
 
                 {invite.project && (
-                  <div className="mb-2 p-3 bg-slate-50 rounded-lg">
-                    <p className="text-sm text-slate-600">
+                  <div className="mb-2 p-3 bg-[#F7F6F2] rounded-lg">
+                    <p className="text-sm text-[#0B0F0C]">
                       <span className="font-medium">Project:</span> {invite.project.title}
                     </p>
                   </div>
                 )}
 
                 {invite.message && (
-                  <div className="mb-2 p-3 bg-slate-50 rounded-lg">
-                    <p className="text-sm text-slate-600 italic">"{invite.message}"</p>
+                  <div className="mb-2 p-3 bg-[#F7F6F2] rounded-lg">
+                    <p className="text-sm text-[#0B0F0C] italic">"{invite.message}"</p>
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 mb-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#6A716B] mb-2">
                   <div className="flex items-center gap-3">
                     <Calendar className="w-4 h-4" />
                     <span>Sent: {new Date(invite.created_at).toLocaleDateString()}</span>
@@ -303,7 +303,7 @@ export function ClientInvitesPage() {
                       type="button"
                       disabled={actionId === invite.id}
                       onClick={() => void handleCancel(invite.id)}
-                      className="flex items-center gap-3 px-4 py-2 text-slate-600 font-medium rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50"
+                      className="flex items-center gap-3 px-4 py-2 text-[#0B0F0C] font-medium rounded-lg hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
                     >
                       <X className="w-4 h-4" />
                       Cancel Invite
@@ -312,7 +312,7 @@ export function ClientInvitesPage() {
                       type="button"
                       disabled={actionId === invite.id}
                       onClick={() => void handleResend(invite.id)}
-                      className="flex items-center gap-3 px-4 py-2 text-slate-600 font-medium rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50"
+                      className="flex items-center gap-3 px-4 py-2 text-[#0B0F0C] font-medium rounded-lg hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
                     >
                       <Send className="w-4 h-4" />
                       Resend

@@ -241,7 +241,7 @@ export function NotificationsCenterPage() {
     return (
       <div
         key={notification.id}
-        className={`p-5 hover:bg-slate-50/80 transition-all duration-200 ${
+        className={`p-5 hover:bg-[#F7F6F2]/80 transition-all duration-200 ${
           !notification.read ? 'bg-blue-50/40' : ''
         } ${isAnimatingOut ? 'opacity-0 -translate-y-2 scale-95' : 'opacity-100 translate-y-0 scale-100'}`}
       >
@@ -251,25 +251,25 @@ export function NotificationsCenterPage() {
           </div>
           <div className="flex-1 min-w-0 break-words">
             <div className="flex items-start justify-between gap-1.5">
-              <p className={`text-sm ${notification.read ? 'text-slate-700' : 'font-semibold text-slate-900'}`}>
+              <p className={`text-sm ${notification.read ? 'text-[#0B0F0C]' : 'font-semibold text-slate-900'}`}>
                 {notification.title}
               </p>
               {!notification.read && (
                 <span className="w-2.5 h-2.5 bg-blue-500 rounded-full flex-shrink-0 mt-1" />
               )}
             </div>
-            <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{notification.message}</p>
+            <p className="text-sm text-[#0B0F0C] mt-1.5 leading-relaxed">{notification.message}</p>
             <div className="flex items-center gap-1.5 mt-2.5">
-              <span className="text-xs text-slate-400 flex items-center gap-1">
+              <span className="text-xs text-[#6A716B] flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
                 {formatTime(notification.created_at)}
               </span>
               {notification.type && (
-                <span className="text-xs text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs text-[#6A716B] bg-[#F7F6F2] px-2.5 py-0.5 rounded-full">
                   {notificationService.getNotificationTypeLabel(notification.type)}
                 </span>
               )}
-              <span className="inline-flex items-center gap-1 text-xs text-slate-400 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-full font-mono">
+              <span className="inline-flex items-center gap-1 text-xs text-[#6A716B] bg-[#F7F6F2] border border-[#E6E3DB] px-2 py-0.5 rounded-full font-mono">
                 Ref: {notification.id.slice(0, 8).toUpperCase()}
                 <button
                   onClick={() => {
@@ -277,7 +277,7 @@ export function NotificationsCenterPage() {
                     setCopiedRef(notification.id);
                     setTimeout(() => setCopiedRef(prev => prev === notification.id ? null : prev), 1500);
                   }}
-                  className="-my-2 inline-flex h-10 w-10 items-center justify-center text-slate-400 hover:text-emerald-600 transition-colors"
+                  className="-my-2 inline-flex h-10 w-10 items-center justify-center text-[#6A716B] hover:text-[#14861F] transition-colors"
                   aria-label="Copy reference ID"
                   title="Copy reference ID — use this when contacting support"
                 >
@@ -299,7 +299,7 @@ export function NotificationsCenterPage() {
           {!notification.read && (
             <button
               onClick={() => handleMarkAsRead(notification.id)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-emerald-600 px-2.5 py-1.5 rounded-lg hover:bg-emerald-50 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6A716B] hover:text-[#14861F] px-2.5 py-1.5 rounded-lg hover:bg-[#EAF5EA] transition-colors"
             >
               <Check className="w-4 h-4" />
               Mark as read
@@ -308,7 +308,7 @@ export function NotificationsCenterPage() {
           {notification.archived ? (
             <button
               onClick={() => handleRestore(notification.id)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-amber-50 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6A716B] hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-amber-50 transition-colors"
             >
               <ArchiveRestore className="w-4 h-4" />
               Restore
@@ -316,7 +316,7 @@ export function NotificationsCenterPage() {
           ) : (
             <button
               onClick={() => handleArchive(notification.id)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-indigo-600 px-2.5 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6A716B] hover:text-indigo-600 px-2.5 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors"
             >
               <Archive className="w-4 h-4" />
               Archive
@@ -324,7 +324,7 @@ export function NotificationsCenterPage() {
           )}
           <button
             onClick={() => handleDelete(notification.id)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-red-600 px-2.5 py-1.5 rounded-lg hover:bg-red-50 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6A716B] hover:text-red-600 px-2.5 py-1.5 rounded-lg hover:bg-red-50 transition-colors"
           >
             <Trash2 className="w-4 h-4" />
             Delete
@@ -346,8 +346,8 @@ export function NotificationsCenterPage() {
 
     return sections.map(section => (
       <div key={section.label}>
-        <div className="px-2.5 py-2.5 bg-slate-50 border-b border-slate-100">
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+        <div className="px-2.5 py-2.5 bg-[#F7F6F2] border-b border-[#E6E3DB]">
+          <span className="text-xs font-bold text-[#6A716B] uppercase tracking-wider">
             {section.label}
           </span>
         </div>
@@ -366,12 +366,12 @@ export function NotificationsCenterPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 rounded-xl from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <BellRing className="w-4 h-4 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Notifications <InfoTip title="Stay on top of everything" text="Payment, escrow, contract, message and review updates arrive here in real time. Every notification has a reference ID — copy it and quote it when contacting support for faster help. Use Archive to tidy up, and enable push notifications below for instant alerts on this device." /></h1>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-[#6A716B]">
               {unreadCount > 0
                 ? `You have ${unreadCount} unread notification${unreadCount === 1 ? '' : 's'}`
                 : 'You are all caught up'}
@@ -391,7 +391,7 @@ export function NotificationsCenterPage() {
           {activeTab !== 'archived' && unreadCount > 0 && (
             <button
               onClick={handleMarkAllAsRead}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 rounded-xl transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#14861F] bg-[#EAF5EA] hover:bg-[#EAF5EA] rounded-xl transition-colors"
             >
               <Check className="w-4 h-4" />
               Mark all read
@@ -401,9 +401,9 @@ export function NotificationsCenterPage() {
       </div>
 
       {/* Tabs + Filter */}
-      <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center gap-1.5">
-          <div className="flex gap-1 bg-slate-100 rounded-xl p-1">
+      <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm overflow-hidden">
+        <div className="p-4 border-b border-[#E6E3DB] flex flex-col sm:flex-row sm:items-center gap-1.5">
+          <div className="flex gap-1 bg-[#F7F6F2] rounded-xl p-1">
             {TABS.map(tab => (
               <button
                 key={tab.id}
@@ -411,7 +411,7 @@ export function NotificationsCenterPage() {
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === tab.id
                     ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-700'
+                    : 'text-[#6A716B] hover:text-[#0B0F0C]'
                 }`}
               >
                 <tab.icon className="w-4 h-4" />
@@ -429,14 +429,14 @@ export function NotificationsCenterPage() {
             <div className="relative sm:ml-auto" ref={filterRef}>
               <button
                 onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-xl transition-colors"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#0B0F0C] bg-[#F7F6F2] hover:bg-slate-200 px-3 py-2 rounded-xl transition-colors"
               >
                 <Filter className="w-4 h-4" />
                 {filterType ? notificationService.getNotificationTypeLabel(filterType) : 'All Types'}
                 <ChevronDown className="w-4 h-4" />
               </button>
               {showFilterDropdown && (
-                <div className="menu-surface absolute right-0 top-full mt-1.5 bg-white rounded-xl shadow-xl border border-slate-100 z-10 min-w-[180px] py-1.5 animate-in fade-in slide-in-from-top-1 duration-150 max-h-72 overflow-y-auto">
+                <div className="menu-surface absolute right-0 top-full mt-1.5 bg-white rounded-xl shadow-xl border border-[#E6E3DB] z-10 min-w-[180px] py-1.5 animate-in fade-in slide-in-from-top-1 duration-150 max-h-72 overflow-y-auto">
                   {filterOptions.map(opt => (
                     <button
                       key={opt.label}
@@ -444,8 +444,8 @@ export function NotificationsCenterPage() {
                         setFilterType(opt.value);
                         setShowFilterDropdown(false);
                       }}
-                      className={`w-full text-left px-4 py-2 text-xs hover:bg-slate-50 transition-colors ${
-                        filterType === opt.value ? 'text-emerald-600 font-semibold' : 'text-slate-600'
+                      className={`w-full text-left px-4 py-2 text-xs hover:bg-[#F7F6F2] transition-colors ${
+                        filterType === opt.value ? 'text-[#14861F] font-semibold' : 'text-[#0B0F0C]'
                       }`}
                     >
                       {opt.label}
@@ -468,20 +468,20 @@ export function NotificationsCenterPage() {
               {activeTab === 'archived' ? (
                 <>
                   <Archive className="w-8 h-8 text-slate-200 mx-auto mb-3" />
-                  <p className="text-slate-500 font-semibold">No archived notifications</p>
-                  <p className="text-xs text-slate-400 mt-1">Archived notifications will appear here</p>
+                  <p className="text-[#6A716B] font-semibold">No archived notifications</p>
+                  <p className="text-xs text-[#6A716B] mt-1">Archived notifications will appear here</p>
                 </>
               ) : activeTab === 'unread' ? (
                 <>
                   <BellOff className="w-8 h-8 text-slate-200 mx-auto mb-3" />
-                  <p className="text-slate-500 font-semibold">All caught up!</p>
-                  <p className="text-xs text-slate-400 mt-1">No unread notifications right now</p>
+                  <p className="text-[#6A716B] font-semibold">All caught up!</p>
+                  <p className="text-xs text-[#6A716B] mt-1">No unread notifications right now</p>
                 </>
               ) : (
                 <>
                   <Bell className="w-8 h-8 text-slate-200 mx-auto mb-3" />
-                  <p className="text-slate-500 font-semibold">No notifications yet</p>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-[#6A716B] font-semibold">No notifications yet</p>
+                  <p className="text-xs text-[#6A716B] mt-1">
                     Payment, escrow, contract and message updates will show up here in real time
                   </p>
                 </>
@@ -496,10 +496,10 @@ export function NotificationsCenterPage() {
 
         {/* Push footer */}
         {'Notification' in window && Notification.permission === 'default' && (
-          <div className="p-4 border-t border-slate-100 bg-gradient-to-r from-slate-50 to-emerald-50/60">
+          <div className="p-4 border-t border-[#E6E3DB] from-slate-50 to-emerald-50/60">
             <button
               onClick={handleRequestPushPermission}
-              className="w-full flex items-center justify-center gap-3 text-xs font-medium text-slate-600 hover:text-blue-600 py-2 rounded-xl hover:bg-blue-50 transition-colors"
+              className="w-full flex items-center justify-center gap-3 text-xs font-medium text-[#0B0F0C] hover:text-blue-600 py-2 rounded-xl hover:bg-blue-50 transition-colors"
             >
               <Smartphone className="w-4 h-4" />
               Enable push notifications for real-time alerts

@@ -161,12 +161,12 @@ export function PortfolioPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
             <Image className="w-4 h-4 text-white" />
           </div>
           <div>
           <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Portfolio <InfoTip title="Showcase work that wins clients" text="Add 3-5 of your best completed projects with clear titles and descriptions — clients view this on your public profile before contacting you. Feature your standout work with the star button. Updates appear on your public profile in real time." /></h1>
-          <p className="text-slate-500 mt-1">Showcase your best work to potential clients</p>
+          <p className="text-[#6A716B] mt-1">Showcase your best work to potential clients</p>
           </div>
         </div>
         <button
@@ -183,12 +183,12 @@ export function PortfolioPage() {
 
       {/* Add / Edit Form */}
       {showForm && (
-        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-6 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-xl font-semibold text-slate-900">
               {editingId ? 'Edit Project' : 'New Project'}
             </h2>
-            <button onClick={resetForm} aria-label="Reset form" className="text-slate-400 hover:text-slate-600 transition-colors">
+            <button onClick={resetForm} aria-label="Reset form" className="text-[#6A716B] hover:text-[#0B0F0C] transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -196,34 +196,34 @@ export function PortfolioPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {/* Title */}
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Title *</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Title *</label>
                 <input
                   type="text"
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
                   required
                   placeholder="e.g. E-commerce Dashboard Redesign"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all" aria-label="e.g. E-commerce Dashboard Redesign" />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all" aria-label="e.g. E-commerce Dashboard Redesign" />
               </div>
 
               {/* Description */}
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Description</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Description</label>
                 <textarea
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
                   rows={3}
                   placeholder="Describe the project, your role, and key achievements..."
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all resize-none" aria-label="Describe the project, your role, and key achievements..." />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all resize-none" aria-label="Describe the project, your role, and key achievements..." />
               </div>
 
               {/* Category */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Category</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Category</label>
                 <select
                   value={formCategory}
                   onChange={(e) => setFormCategory(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all bg-white"
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all bg-white"
                 >
                   <option value="">Select category</option>
                   {options.map((cat) => (
@@ -247,46 +247,46 @@ export function PortfolioPage() {
 
               {/* Project URL */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Project URL</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Project URL</label>
                 <input
                   type="url"
                   value={formProjectUrl}
                   onChange={(e) => setFormProjectUrl(e.target.value)}
                   placeholder="https://myproject.com"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all" aria-label="https://myproject.com" />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all" aria-label="https://myproject.com" />
               </div>
 
               {/* Tags */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Tags (comma separated)</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Tags (comma separated)</label>
                 <input
                   type="text"
                   value={formTags}
                   onChange={(e) => setFormTags(e.target.value)}
                   placeholder="react, tailwind, stripe"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all" aria-label="react, tailwind, stripe" />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all" aria-label="react, tailwind, stripe" />
               </div>
 
               {/* Technologies */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Technologies (comma separated)</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Technologies (comma separated)</label>
                 <input
                   type="text"
                   value={formTechnologies}
                   onChange={(e) => setFormTechnologies(e.target.value)}
                   placeholder="React, Node.js, PostgreSQL"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all" aria-label="React, Node.js, PostgreSQL" />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all" aria-label="React, Node.js, PostgreSQL" />
               </div>
 
               {/* Media URLs */}
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Additional Media URLs (one per line)</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Additional Media URLs (one per line)</label>
                 <textarea
                   value={formMediaUrls}
                   onChange={(e) => setFormMediaUrls(e.target.value)}
                   rows={3}
                   placeholder="https://example.com/screenshot1.png&#10;https://example.com/screenshot2.png"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all resize-none" aria-label="https://example.com/screenshot1.png&#10;https://example.com/screenshot2.png" />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all resize-none" aria-label="https://example.com/screenshot1.png&#10;https://example.com/screenshot2.png" />
               </div>
             </div>
 
@@ -294,7 +294,7 @@ export function PortfolioPage() {
               <button
                 type="button"
                 onClick={resetForm}
-                className="px-2.5 py-2.5 text-slate-600 hover:bg-slate-50 rounded-xl transition-colors"
+                className="px-2.5 py-2.5 text-[#0B0F0C] hover:bg-[#F7F6F2] rounded-xl transition-colors"
               >
                 Cancel
               </button>
@@ -313,7 +313,7 @@ export function PortfolioPage() {
 
       {/* Portfolio Grid */}
       {items.length === 0 && !showForm ? (
-        <div className="bg-white rounded-xl border border-slate-100 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
           <EmptyState
             icon={<Image className="w-10 h-10" />}
             title="No portfolio items yet"
@@ -337,10 +337,10 @@ export function PortfolioPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all group"
+              className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm hover:shadow-md transition-all group"
             >
               {/* Thumbnail */}
-              <div className="relative aspect-video bg-slate-50 overflow-hidden">
+              <div className="relative aspect-video bg-[#F7F6F2] overflow-hidden">
                 {item.image_url ? (
                   <img
                     src={item.image_url}
@@ -361,25 +361,25 @@ export function PortfolioPage() {
                 <div className="absolute top-3 right-3 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button
                     onClick={() => handleToggleFeatured(item)}
-                    className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
+                    className="p-2 bg-white/90 rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
                     title={item.is_featured ? 'Remove featured' : 'Mark as featured'}
                   >
                     {item.is_featured ? (
                       <StarOff className="w-4 h-4 text-amber-500" />
                     ) : (
-                      <Star className="w-4 h-4 text-slate-400" />
+                      <Star className="w-4 h-4 text-[#6A716B]" />
                     )}
                   </button>
                   <button
                     onClick={() => openEditForm(item)}
-                    className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
+                    className="p-2 bg-white/90 rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
                     title="Edit"
                   >
-                    <Edit3 className="w-4 h-4 text-slate-600" />
+                    <Edit3 className="w-4 h-4 text-[#0B0F0C]" />
                   </button>
                   <button
                     onClick={() => setDeleteConfirm(item.id)}
-                    className="p-2 bg-white/90 backdrop-blur-sm rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
+                    className="p-2 bg-white/90 rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
                     title="Delete"
                   >
                     <Trash2 className="w-4 h-4 text-red-500" />
@@ -391,7 +391,7 @@ export function PortfolioPage() {
               <div className="p-5">
                 <h3 className="font-semibold text-slate-900 mb-1 line-clamp-3">{item.title}</h3>
                 {item.description && (
-                  <p className="text-sm text-slate-500 mb-3 line-clamp-4">{item.description}</p>
+                  <p className="text-sm text-[#6A716B] mb-3 line-clamp-4">{item.description}</p>
                 )}
 
                 {/* Tags */}
@@ -400,13 +400,13 @@ export function PortfolioPage() {
                     {item.tags.slice(0, 4).map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-100"
+                        className="px-2 py-0.5 bg-[#F7F6F2] text-[#0B0F0C] text-xs rounded-md border border-[#E6E3DB]"
                       >
                         {tag}
                       </span>
                     ))}
                     {item.tags.length > 4 && (
-                      <span className="px-2 py-0.5 text-slate-400 text-xs">
+                      <span className="px-2 py-0.5 text-[#6A716B] text-xs">
                         +{item.tags.length - 4}
                       </span>
                     )}
@@ -414,7 +414,7 @@ export function PortfolioPage() {
                 )}
 
                 {/* Category & Links */}
-                <div className="flex items-center justify-between text-xs text-slate-400">
+                <div className="flex items-center justify-between text-xs text-[#6A716B]">
                   {item.category ? (
                     <span className="flex items-center gap-1">
                       <Tag className="w-3.5 h-3.5" />
@@ -428,7 +428,7 @@ export function PortfolioPage() {
                       href={item.project_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-emerald-600 hover:text-emerald-700 transition-colors"
+                      className="flex items-center gap-1 text-[#14861F] hover:text-[#14861F] transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       Live
@@ -453,7 +453,7 @@ export function PortfolioPage() {
           >
             <button
               onClick={() => setPreviewIndex(null)}
-              className="absolute top-4 right-4 z-10 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors min-h-11 min-w-11"
+              className="absolute top-4 right-4 z-10 p-2 bg-white/90 rounded-full hover:bg-white transition-colors min-h-11 min-w-11"
             >
               <X className="w-4 h-4" />
             </button>
@@ -461,13 +461,13 @@ export function PortfolioPage() {
               <img
                 src={items[previewIndex].image_url!}
                 alt={items[previewIndex].title}
-                className="w-full max-h-[70vh] object-contain bg-slate-50"
+                className="w-full max-h-[70vh] object-contain bg-[#F7F6F2]"
               />
             )}
             <div className="p-3">
               <h3 className="text-xl font-semibold text-slate-900">{items[previewIndex].title}</h3>
               {items[previewIndex].description && (
-                <p className="text-slate-500 mt-2">{items[previewIndex].description}</p>
+                <p className="text-[#6A716B] mt-2">{items[previewIndex].description}</p>
               )}
             </div>
             <div className="absolute left-4 top-1/2 -translate-y-1/2">
@@ -477,7 +477,7 @@ export function PortfolioPage() {
                     e.stopPropagation();
                     setPreviewIndex(previewIndex - 1);
                   }}
-                  className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
+                  className="p-2 bg-white/90 rounded-full hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -490,7 +490,7 @@ export function PortfolioPage() {
                     e.stopPropagation();
                     setPreviewIndex(previewIndex + 1);
                   }}
-                  className="p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
+                  className="p-2 bg-white/90 rounded-full hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>

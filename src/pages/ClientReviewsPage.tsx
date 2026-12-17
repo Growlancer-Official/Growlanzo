@@ -97,7 +97,7 @@ export function ClientReviewsPage() {
   );
 
   if (loading) {
-    return <div className="flex items-center justify-center min-h-[60vh]"><Loader2 className="w-8 h-8 animate-spin text-emerald-600" /></div>;
+    return <div className="flex items-center justify-center min-h-[60vh]"><Loader2 className="w-8 h-8 animate-spin text-[#14861F]" /></div>;
   }
 
   return (
@@ -105,23 +105,23 @@ export function ClientReviewsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center shadow-lg shadow-yellow-500/20">
+          <div className="w-10 h-10 rounded-xl from-yellow-500 to-amber-600 flex items-center justify-center shadow-lg shadow-yellow-500/20">
             <Star className="w-5 h-5 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Reviews <InfoTip title="How ratings work" text="Freelancers rate you after a completed contract — on quality, communication, timeliness and professionalism. Your overall rating shows next to your name everywhere, so reply to reviews with the Reply button to build trust. New reviews appear here in real time." /></h1>
-          <p className="text-slate-500 mt-1">Reviews from freelancers you've worked with</p>
+          <p className="text-[#6A716B] mt-1">Reviews from freelancers you've worked with</p>
           </div>
         </div>
       </div>
 
 
       {/* Stats */}
-      <div className="bg-white rounded-xl border border-slate-100 p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-1.5">
+      <div className="bg-white rounded-xl border border-[#E6E3DB] p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-1.5">
         <div className="text-center sm:flex-shrink-0">
           <p className="text-4xl font-bold text-slate-900">{averageRating > 0 ? averageRating.toFixed(1) : '—'}</p>
           <RatingStars rating={averageRating} />
-          <p className="text-sm text-slate-500 mt-1">{totalReviews} review{totalReviews !== 1 ? 's' : ''}</p>
+          <p className="text-sm text-[#6A716B] mt-1">{totalReviews} review{totalReviews !== 1 ? 's' : ''}</p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1">
           {[
@@ -139,8 +139,8 @@ export function ClientReviewsPage() {
             return (
               <div key={dim.key} className="text-center">
                 <p className="text-xl font-bold text-slate-900">{avg > 0 ? avg.toFixed(1) : '—'}</p>
-                <p className="text-xs text-slate-500">{dim.label}</p>
-                <div className="w-full bg-slate-100 rounded-full h-1.5 mt-1">
+                <p className="text-xs text-[#6A716B]">{dim.label}</p>
+                <div className="w-full bg-[#F7F6F2] rounded-full h-1.5 mt-1">
                   <div className="bg-amber-400 h-1.5 rounded-full" style={{ width: `${(avg / 5) * 100}%` }} />
                 </div>
               </div>
@@ -151,21 +151,21 @@ export function ClientReviewsPage() {
 
       {/* Reviews List */}
       {reviews.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-xl border border-slate-100">
+        <div className="text-center py-16 bg-white rounded-xl border border-[#E6E3DB]">
           <Star className="w-8 h-8 text-slate-300 mx-auto mb-2" />
           <h3 className="text-xl font-bold text-slate-900 mb-2">No reviews yet</h3>
-          <p className="text-slate-500">Reviews from freelancers will appear here after completed projects.</p>
+          <p className="text-[#6A716B]">Reviews from freelancers will appear here after completed projects.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {reviews.map((review) => (
-            <div key={review.id} className="bg-white rounded-xl border border-slate-100 p-6">
+            <div key={review.id} className="bg-white rounded-xl border border-[#E6E3DB] p-6">
               <div className="flex items-start gap-3">
-                <div className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center flex-shrink-0">
+                <div className="w-7 h-7 rounded-full bg-[#F7F6F2] flex items-center justify-center flex-shrink-0">
                   {review.reviewer?.avatar ? (
                     <img src={review.reviewer.avatar} alt="" className="w-full h-full rounded-full object-cover" />
                   ) : (
-                    <User className="w-4 h-4 text-slate-400" />
+                    <User className="w-4 h-4 text-[#6A716B]" />
                   )}
                 </div>
                 <div className="flex-1">
@@ -177,12 +177,12 @@ export function ClientReviewsPage() {
                       </p>
                       <RatingStars rating={review.rating ?? 0} />
                     </div>
-                    <span className="text-xs text-slate-400">{new Date(review.created_at).toLocaleDateString()}</span>
+                    <span className="text-xs text-[#6A716B]">{new Date(review.created_at).toLocaleDateString()}</span>
                   </div>
                   {review.comment && (
-                    <p className="text-sm text-slate-600 mb-3">{review.comment}</p>
+                    <p className="text-sm text-[#0B0F0C] mb-3">{review.comment}</p>
                   )}
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#6A716B]">
                     {[
                       { label: 'Quality', value: review.quality_rating },
                       { label: 'Communication', value: review.communication_rating },
@@ -192,7 +192,7 @@ export function ClientReviewsPage() {
                       <span key={d.label}>{d.label}: {d.value}/5</span>
                     ))}
                   </div>
-                  <button onClick={() => { setReplyModal(review.id); setReplyText(''); }} className="mt-3 text-xs text-emerald-600 font-medium hover:text-emerald-700 flex items-center gap-1">
+                  <button onClick={() => { setReplyModal(review.id); setReplyText(''); }} className="mt-3 text-xs text-[#14861F] font-medium hover:text-[#14861F] flex items-center gap-1">
                     <MessageSquare className="w-4 h-4" /> Reply
                   </button>
                 </div>
@@ -207,9 +207,9 @@ export function ClientReviewsPage() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={() => setReplyModal(null)}>
           <div className="bg-white rounded-xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-slate-900 mb-2">Reply to Review</h3>
-            <textarea value={replyText} onChange={(e) => setReplyText(e.target.value)} placeholder="Write your reply..." rows={4} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm mb-2 resize-none focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Write your reply..." />
+            <textarea value={replyText} onChange={(e) => setReplyText(e.target.value)} placeholder="Write your reply..." rows={4} className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 resize-none focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Write your reply..." />
             <div className="flex gap-1.5">
-              <button onClick={() => setReplyModal(null)} className="flex-1 px-4 py-2.5 border border-slate-200 text-slate-700 rounded-xl text-sm font-medium hover:bg-slate-50">Cancel</button>
+              <button onClick={() => setReplyModal(null)} className="flex-1 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] rounded-xl text-sm font-medium hover:bg-[#F7F6F2]">Cancel</button>
               <button onClick={() => handleReply(replyModal)} disabled={!replyText.trim() || submittingReply} className="flex-1 px-4 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-medium hover:bg-emerald-700 disabled:opacity-50 flex items-center justify-center gap-3">
                 {submittingReply ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 Reply

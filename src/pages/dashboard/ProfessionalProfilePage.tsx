@@ -870,12 +870,12 @@ export function ProfessionalProfilePage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shrink-0">
+          <div className="w-10 h-10 from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shrink-0">
             <User className="w-4 h-4 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Professional Profile <InfoTip title="A complete profile wins more work" text="Clients see this profile before deciding to hire you. Fill every section — title, bio, skills, rate, portfolio — and the completion bar above turns green. A 100% profile gets higher AI match scores, shows your Verified and Pro badges, and ranks higher in client search. Changes save instantly and sync across all your sessions in real time." /></h1>
-            <p className="text-slate-500 text-sm">Complete your profile to get better AI matches</p>
+            <p className="text-[#6A716B] text-sm">Complete your profile to get better AI matches</p>
           </div>
         </div>
         {activeTab === 'profile' && (
@@ -886,7 +886,7 @@ export function ProfessionalProfilePage() {
               </button>
             ) : (
               <>
-                <button onClick={() => setIsEditing(false)} className="px-4 py-2.5 border border-slate-200 text-slate-600 font-medium rounded-xl hover:bg-slate-50 transition-colors text-sm">Cancel</button>
+                <button onClick={() => setIsEditing(false)} className="px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors text-sm">Cancel</button>
                 <button onClick={handleProfileSave} disabled={saving} className="px-2.5 py-2.5 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 flex items-center gap-3 text-sm">
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   Save Changes
@@ -915,7 +915,7 @@ export function ProfessionalProfilePage() {
 
       {/* Messages */}
       {successMessage && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-700 text-sm flex items-center gap-3">
+        <div className="p-4 bg-[#EAF5EA] border border-[#C9E6CC] rounded-xl text-[#14861F] text-sm flex items-center gap-3">
           <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> {successMessage}
         </div>
       )}
@@ -929,7 +929,7 @@ export function ProfessionalProfilePage() {
         {/* ── LEFT SIDEBAR: Profile Card + Tab Navigation ── */}
         <div className="lg:col-span-1 space-y-4">
           {/* Profile Card */}
-          <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm text-center">
+          <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm text-center">
             <div className="relative w-24 h-24 mx-auto mb-2">
               {profile?.avatar ? (
                 <div className="w-full h-full rounded-full overflow-hidden">
@@ -937,8 +937,8 @@ export function ProfessionalProfilePage() {
                     style={{ objectPosition: 'center 20%', filter: 'brightness(1.05) contrast(1.02)' }} />
                 </div>
               ) : (
-                <div className="w-full h-full rounded-full bg-slate-100 flex items-center justify-center">
-                  <User className="w-7 h-7 text-slate-400" />
+                <div className="w-full h-full rounded-full bg-[#F7F6F2] flex items-center justify-center">
+                  <User className="w-7 h-7 text-[#6A716B]" />
                 </div>
               )}
               <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleAvatarUpload} className="hidden" aria-label="File upload" />
@@ -957,57 +957,57 @@ export function ProfessionalProfilePage() {
               {formData.name || 'Your Name'}
                             {isPro && <ProBadge size="xs" />}
             </h2>
-            <p className="text-sm text-slate-500 mb-1">{formData.title || 'Freelancer'}</p>
-            <p className="text-xs text-slate-400 mb-2">{profile?.role === 'freelancer' ? 'Freelancer Account' : 'User Account'}</p>
+            <p className="text-sm text-[#6A716B] mb-1">{formData.title || 'Freelancer'}</p>
+            <p className="text-xs text-[#6A716B] mb-2">{profile?.role === 'freelancer' ? 'Freelancer Account' : 'User Account'}</p>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 mb-2">
+            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#E6E3DB] mb-2">
               <div>
                 <p className="text-xl font-bold text-slate-900">{freelancerProfile?.rating ? Number(freelancerProfile.rating).toFixed(1) : '—'}</p>
-                <p className="text-xs text-slate-500">Rating</p>
+                <p className="text-xs text-[#6A716B]">Rating</p>
               </div>
               <div>
                 <p className="text-xl font-bold text-slate-900">{freelancerProfile?.experience ? Number(freelancerProfile.experience) : '—'}</p>
-                <p className="text-xs text-slate-500">Years</p>
+                <p className="text-xs text-[#6A716B]">Years</p>
               </div>
               <div>
                 <p className="text-xl font-bold text-slate-900">{formData.skills.length}</p>
-                <p className="text-xs text-slate-500">Skills</p>
+                <p className="text-xs text-[#6A716B]">Skills</p>
               </div>
             </div>
 
             {/* Completion Bar */}
             <div className="mb-2">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-xs font-medium text-slate-600">Profile</span>
-                <span className="text-xs font-bold text-emerald-600">{profileCompletion}%</span>
+                <span className="text-xs font-medium text-[#0B0F0C]">Profile</span>
+                <span className="text-xs font-bold text-[#14861F]">{profileCompletion}%</span>
               </div>
-              <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                <div className="h-full bg-emerald-500 rounded-full transition-all duration-500" style={{ width: `${profileCompletion}%` }} />
+              <div className="w-full h-2 bg-[#F7F6F2] rounded-full overflow-hidden">
+                <div className="h-full bg-[#EAF5EA]0 rounded-full transition-all duration-500" style={{ width: `${profileCompletion}%` }} />
               </div>
             </div>
 
             {/* Availability Toggle */}
-            <div className="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+            <div className="flex items-center justify-between p-3 bg-[#F7F6F2] rounded-xl">
               <div className="flex items-center gap-3">
-                <div className={`w-2.5 h-2.5 rounded-full ${formData.availability ? 'bg-emerald-500' : 'bg-slate-400'}`} />
-                <span className="text-sm font-medium text-slate-700">{formData.availability ? 'Available' : 'Unavailable'}</span>
+                <div className={`w-2.5 h-2.5 rounded-full ${formData.availability ? 'bg-[#EAF5EA]0' : 'bg-slate-400'}`} />
+                <span className="text-sm font-medium text-[#0B0F0C]">{formData.availability ? 'Available' : 'Unavailable'}</span>
               </div>
             </div>
           </div>
 
           {/* Tab Navigation */}
-          <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-2 sticky top-4">
+          <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-2 sticky top-4">
             <nav className="space-y-0.5">
               {tabs.map(({ id, label, icon: Icon, desc }) => (
                 <button key={id} onClick={() => { setActiveTab(id); if (id === 'profile') setIsEditing(false); }}
                   className={`flex items-center gap-1.5 w-full px-3 py-2.5 rounded-xl font-medium transition-all text-left ${
-                    activeTab === id ? 'bg-emerald-50 text-emerald-600 shadow-sm' : 'text-slate-600 hover:bg-slate-50'
+                    activeTab === id ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm' : 'text-[#0B0F0C] hover:bg-[#F7F6F2]'
                   }`}>
                   <Icon className="w-4 h-4 flex-shrink-0" />
                   <div className="flex-1 min-w-0 break-words">
                     <p className="text-sm font-semibold">{label}</p>
-                    <p className="text-xs text-slate-400 truncate">{desc}</p>
+                    <p className="text-xs text-[#6A716B] truncate">{desc}</p>
                   </div>
                 </button>
               ))}
@@ -1022,35 +1022,35 @@ export function ProfessionalProfilePage() {
           {activeTab === 'profile' && (
             <>
               {/* Bio */}
-              <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
+              <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
                 <h3 className="font-display text-xl font-bold text-slate-900 mb-2">About</h3>
                 {isEditing ? (
                   <textarea value={formData.bio} onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                    rows={4} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none"
+                    rows={4} className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] resize-none"
                     placeholder="Tell clients about yourself..." aria-label="Tell clients about yourself..." />
                 ) : (
-                  <p className="text-slate-600 leading-relaxed">{formData.bio || 'No bio added yet. Edit your profile to add a description.'}</p>
+                  <p className="text-[#0B0F0C] leading-relaxed">{formData.bio || 'No bio added yet. Edit your profile to add a description.'}</p>
                 )}
               </div>
 
               {isEditing && (
                 <>
                   {/* Title */}
-                  <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Professional Title</h3>
                     <input type="text" value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                       placeholder="e.g., Full Stack Developer, UI/UX Designer" aria-label="e.g., Full Stack Developer, UI/UX Designer" />
                   </div>
 
                   {/* Professional Info */}
-                  <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Professional Info</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">Starting Budget per Project ({currencySymbol()})</label>
+                        <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Starting Budget per Project ({currencySymbol()})</label>
                         <div className="relative">
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">{currencySymbol()}</span>
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6A716B]">{currencySymbol()}</span>
                           <input
                             type="number"
                             step="0.01"
@@ -1065,12 +1065,12 @@ export function ProfessionalProfilePage() {
                               const parsed = raw === '' ? 0 : parseFloat(raw);
                               setFormData({ ...formData, hourly_rate: Number.isFinite(parsed) && parsed >= 0 ? parsed : 0 });
                             }}
-                            className="w-full pl-8 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="15000" aria-label="15000" />
+                            className="w-full pl-8 pr-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="15000" aria-label="15000" />
                         </div>
-                        <p className="text-xs text-slate-400 mt-1.5">One fixed price per project — the "from" price clients see on your profile. Growlanzo has no hourly billing.</p>
+                        <p className="text-xs text-[#6A716B] mt-1.5">One fixed price per project — the "from" price clients see on your profile. Growlanzo has no hourly billing.</p>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">Years of Experience</label>
+                        <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Years of Experience</label>
                         <input
                           type="number"
                           min="0"
@@ -1086,33 +1086,33 @@ export function ProfessionalProfilePage() {
                             const parsed = raw === '' ? 0 : parseFloat(raw);
                             setFormData({ ...formData, experience: Number.isFinite(parsed) && parsed >= 0 ? parsed : 0 });
                           }}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g. 5 or 2.5" aria-label="e.g. 5 or 2.5" />
+                          className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g. 5 or 2.5" aria-label="e.g. 5 or 2.5" />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">Location</label>
+                        <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Location</label>
                         <div className="relative">
-                          <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                          <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
                           <input type="text" value={formData.location} onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                            className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="City, Country" aria-label="City, Country" />
+                            className="w-full pl-12 pr-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="City, Country" aria-label="City, Country" />
                         </div>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">Portfolio URL</label>
+                        <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Portfolio URL</label>
                         <input type="url" value={formData.portfolio_url} onChange={(e) => setFormData({ ...formData, portfolio_url: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="https://yourportfolio.com" aria-label="https://yourportfolio.com" />
+                          className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="https://yourportfolio.com" aria-label="https://yourportfolio.com" />
                       </div>
                     </div>
                   </div>
 
                   {/* Categories + Free-text Skills */}
-                  <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Categories & Skills</h3>
-                    <p className="text-xs text-slate-500 mb-2">
+                    <p className="text-xs text-[#6A716B] mb-2">
                       Pick up to 3 categories — Growlanzo matches you to projects by category. Add your own skills freely.
                     </p>
 
                     {/* Category → Skills picker (145 categories, no subcategory/skill hierarchy) */}
-                    <div className="mb-2 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <div className="mb-2 p-4 bg-[#F7F6F2] rounded-xl border border-[#E6E3DB]">
                       <CategoryPicker
                         mode="freelancer"
                         maxCategories={3}
@@ -1126,12 +1126,12 @@ export function ProfessionalProfilePage() {
                     {/* Free-text skill input (quick add) */}
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={skillInput} onChange={(e) => setSkillInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addSkill())}
-                        className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., React, Node.js, Python" aria-label="e.g., React, Node.js, Python" />
+                        className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., React, Node.js, Python" aria-label="e.g., React, Node.js, Python" />
                       <button type="button" onClick={addSkill} className="px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors">Add</button>
                     </div>
                     <div className="flex flex-wrap gap-3">
                       {formData.skills.map(skill => (
-                        <span key={skill} className="flex items-center gap-3 px-3 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-sm font-medium">
+                        <span key={skill} className="flex items-center gap-3 px-3 py-1 bg-[#EAF5EA] text-[#14861F] rounded-lg text-sm font-medium">
                           {skill}
                           <button type="button" onClick={() => removeSkill(skill)} className="hover:text-emerald-900">×</button>
                         </span>
@@ -1140,11 +1140,11 @@ export function ProfessionalProfilePage() {
                   </div>
 
                   {/* Languages */}
-                  <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Languages</h3>
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={languageInput} onChange={(e) => setLanguageInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addLanguage())}
-                        className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., English, Spanish" aria-label="e.g., English, Spanish" />
+                        className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., English, Spanish" aria-label="e.g., English, Spanish" />
                       <button type="button" onClick={addLanguage} className="px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors">Add</button>
                     </div>
                     <div className="flex flex-wrap gap-3">
@@ -1158,19 +1158,19 @@ export function ProfessionalProfilePage() {
                   </div>
 
                   {/* Education */}
-                  <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Education</h3>
                     <textarea rows={2} value={formData.education} onChange={(e) => setFormData({ ...formData, education: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
                       placeholder="e.g., B.S. Computer Science, MIT" aria-label="e.g., B.S. Computer Science, MIT" />
                   </div>
 
                   {/* Certifications */}
-                  <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
                     <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Certifications</h3>
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={certInput} onChange={(e) => setCertInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCert())}
-                        className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., AWS Certified" aria-label="e.g., AWS Certified" />
+                        className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., AWS Certified" aria-label="e.g., AWS Certified" />
                       <button type="button" onClick={addCert} className="px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors">Add</button>
                     </div>
                     <div className="flex flex-wrap gap-3">
@@ -1184,10 +1184,10 @@ export function ProfessionalProfilePage() {
                   </div>
 
                   {/* Availability */}
-                  <div className="flex items-center gap-1.5 p-4 bg-slate-50 rounded-xl">
+                  <div className="flex items-center gap-1.5 p-4 bg-[#F7F6F2] rounded-xl">
                     <input type="checkbox" checked={formData.availability} onChange={(e) => setFormData({ ...formData, availability: e.target.checked })}
-                      className="w-4 h-4 text-emerald-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
-                    <label className="flex-1 text-sm font-medium text-slate-700 cursor-pointer">I'm available to take new projects</label>
+                      className="w-4 h-4 text-[#14861F] rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
+                    <label className="flex-1 text-sm font-medium text-[#0B0F0C] cursor-pointer">I'm available to take new projects</label>
                   </div>
                 </>
               )}
@@ -1196,40 +1196,40 @@ export function ProfessionalProfilePage() {
               {!isEditing && (
                 <>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
-                    <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
-                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-slate-500">Professional Info</h3>
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Professional Info</h3>
                       <div className="space-y-1.5">
-                        <div><span className="text-xs text-slate-400">Title</span><p className="font-medium">{formData.title || 'Not set'}</p></div>
-                        <div><span className="text-xs text-slate-400">Starting Budget</span><p className="font-medium">{formData.hourly_rate ? `${formatCurrency(Number(formData.hourly_rate))} / project` : 'Not set'}</p></div>
-                        <div><span className="text-xs text-slate-400">Experience</span><p className="font-medium">{formData.experience ? `${formData.experience} years` : 'Not set'}</p></div>
-                        <div><span className="text-xs text-slate-400">Location</span><p className="font-medium">{formData.location || 'Not set'}</p></div>
-                        <div><span className="text-xs text-slate-400">Portfolio</span><p className="font-medium">{formData.portfolio_url ? <a href={formData.portfolio_url} target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:underline">{formData.portfolio_url}</a> : 'Not set'}</p></div>
+                        <div><span className="text-xs text-[#6A716B]">Title</span><p className="font-medium">{formData.title || 'Not set'}</p></div>
+                        <div><span className="text-xs text-[#6A716B]">Starting Budget</span><p className="font-medium">{formData.hourly_rate ? `${formatCurrency(Number(formData.hourly_rate))} / project` : 'Not set'}</p></div>
+                        <div><span className="text-xs text-[#6A716B]">Experience</span><p className="font-medium">{formData.experience ? `${formData.experience} years` : 'Not set'}</p></div>
+                        <div><span className="text-xs text-[#6A716B]">Location</span><p className="font-medium">{formData.location || 'Not set'}</p></div>
+                        <div><span className="text-xs text-[#6A716B]">Portfolio</span><p className="font-medium">{formData.portfolio_url ? <a href={formData.portfolio_url} target="_blank" rel="noopener noreferrer" className="text-[#14861F] hover:underline">{formData.portfolio_url}</a> : 'Not set'}</p></div>
                       </div>
                     </div>
-                    <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
-                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-slate-500">Education & Certs</h3>
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Education & Certs</h3>
                       <div className="space-y-4">
                         <div>
-                          <span className="text-xs text-slate-400">Education</span>
+                          <span className="text-xs text-[#6A716B]">Education</span>
                           <p className="font-medium mt-1">{formData.education || 'Not set yet'}</p>
                           {!formData.education && (
-                            <p className="text-xs text-slate-400 mt-1">Add your educational background to build trust with clients</p>
+                            <p className="text-xs text-[#6A716B] mt-1">Add your educational background to build trust with clients</p>
                           )}
                         </div>
-                        <div className="pt-2 border-t border-slate-100">
-                          <span className="text-xs text-slate-400">Certifications</span>
+                        <div className="pt-2 border-t border-[#E6E3DB]">
+                          <span className="text-xs text-[#6A716B]">Certifications</span>
                           <div className="flex flex-wrap gap-1.5 mt-2">
-                            {formData.certifications.length > 0 ? formData.certifications.map(c => <span key={c} className="px-2 py-0.5 bg-purple-100 text-purple-700 rounded text-xs font-medium">{c}</span>) : <p className="text-sm text-slate-400">No certifications added yet</p>}
+                            {formData.certifications.length > 0 ? formData.certifications.map(c => <span key={c} className="px-2 py-0.5 bg-purple-100 text-purple-700 rounded text-xs font-medium">{c}</span>) : <p className="text-sm text-[#6A716B]">No certifications added yet</p>}
                           </div>
                           {formData.certifications.length === 0 && (
-                            <p className="text-xs text-slate-400 mt-1">Add certifications to showcase your expertise</p>
+                            <p className="text-xs text-[#6A716B] mt-1">Add certifications to showcase your expertise</p>
                           )}
                         </div>
                         {/* Quick tip — fills remaining space naturally */}
-                        <div className="pt-2 border-t border-slate-100">
-                          <div className="flex items-start gap-3 text-xs text-slate-500">
+                        <div className="pt-2 border-t border-[#E6E3DB]">
+                          <div className="flex items-start gap-3 text-xs text-[#6A716B]">
                             <Info className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
-                            <span>Profiles with certifications get <strong className="text-slate-700">3x more</strong> client invitations. Add yours by clicking <strong className="text-emerald-600">Edit Profile</strong>.</span>
+                            <span>Profiles with certifications get <strong className="text-[#0B0F0C]">3x more</strong> client invitations. Add yours by clicking <strong className="text-[#14861F]">Edit Profile</strong>.</span>
                           </div>
                         </div>
                       </div>
@@ -1237,51 +1237,51 @@ export function ProfessionalProfilePage() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
-                    <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
-                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-slate-500">Categories</h3>
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Categories</h3>
                       <div className="flex flex-wrap gap-3">
-                        {selectedCategoryNames.length > 0 ? selectedCategoryNames.map(c => <span key={c} className="px-3 py-1 bg-purple-100 text-purple-700 rounded-lg text-sm">{c}</span>) : <p className="text-slate-400">No categories selected</p>}
+                        {selectedCategoryNames.length > 0 ? selectedCategoryNames.map(c => <span key={c} className="px-3 py-1 bg-purple-100 text-purple-700 rounded-lg text-sm">{c}</span>) : <p className="text-[#6A716B]">No categories selected</p>}
                       </div>
                       {selectedCategoryNames.length === 0 && (
-                        <p className="text-xs text-slate-400 mt-2">Pick categories to get AI-matched to projects</p>
+                        <p className="text-xs text-[#6A716B] mt-2">Pick categories to get AI-matched to projects</p>
                       )}
                     </div>
-                    <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
-                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-slate-500">Skills</h3>
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Skills</h3>
                       <div className="flex flex-wrap gap-3">
-                        {formData.skills.length > 0 ? [...formData.skills].sort((a, b) => a.localeCompare(b)).map(s => <span key={s} className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-sm">{s}</span>) : <p className="text-slate-400">No skills added</p>}
+                        {formData.skills.length > 0 ? [...formData.skills].sort((a, b) => a.localeCompare(b)).map(s => <span key={s} className="px-3 py-1 bg-[#EAF5EA] text-[#14861F] rounded-lg text-sm">{s}</span>) : <p className="text-[#6A716B]">No skills added</p>}
                       </div>
                       {formData.skills.length === 0 && (
-                        <p className="text-xs text-slate-400 mt-2">Add skills to get better AI project matches</p>
+                        <p className="text-xs text-[#6A716B] mt-2">Add skills to get better AI project matches</p>
                       )}
                     </div>
-                    <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm md:col-span-2">
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm md:col-span-2">
                       <div className="flex items-center justify-between gap-3 mb-3">
-                        <h3 className="font-bold text-slate-900 text-sm uppercase tracking-wider text-slate-500 flex items-center gap-2">
-                          <GraduationCap className="w-4 h-4 text-emerald-600" /> Courses
+                        <h3 className="font-bold text-slate-900 text-sm uppercase tracking-wider text-[#6A716B] flex items-center gap-2">
+                          <GraduationCap className="w-4 h-4 text-[#14861F]" /> Courses
                         </h3>
-                        <Link to="/dashboard/courses" className="text-xs font-semibold text-emerald-700 hover:underline">
+                        <Link to="/dashboard/courses" className="text-xs font-semibold text-[#14861F] hover:underline">
                           Browse courses
                         </Link>
                       </div>
                       {learning.completed.length === 0 && learning.active === 0 ? (
-                        <p className="text-sm text-slate-400">
+                        <p className="text-sm text-[#6A716B]">
                           No courses yet. Skill-matched tracks appear on the Courses page, and a finished
                           course is shown to clients on your public profile.
                         </p>
                       ) : (
                         <div className="space-y-2">
                           {learning.active > 0 && (
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-[#6A716B]">
                               {learning.active} course{learning.active === 1 ? '' : 's'} in progress.
                             </p>
                           )}
                           {learning.completed.map((completion) => (
-                            <div key={completion.id} className="flex items-start gap-2 rounded-lg bg-emerald-50 px-3 py-2">
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                            <div key={completion.id} className="flex items-start gap-2 rounded-lg bg-[#EAF5EA] px-3 py-2">
+                              <CheckCircle2 className="w-4 h-4 text-[#14861F] mt-0.5 shrink-0" />
                               <div className="min-w-0">
                                 <p className="text-sm font-semibold text-slate-900">{completion.course?.title || 'Completed course'}</p>
-                                <p className="text-[11px] text-slate-500">
+                                <p className="text-[11px] text-[#6A716B]">
                                   {completion.lessons_completed} lessons · visible to clients on your public profile
                                 </p>
                               </div>
@@ -1290,13 +1290,13 @@ export function ProfessionalProfilePage() {
                         </div>
                       )}
                     </div>
-                    <div className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm">
-                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-slate-500">Languages</h3>
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Languages</h3>
                       <div className="flex flex-wrap gap-3">
-                        {formData.languages.length > 0 ? formData.languages.map(l => <span key={l} className="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg text-sm">{l}</span>) : <p className="text-slate-400">No languages added</p>}
+                        {formData.languages.length > 0 ? formData.languages.map(l => <span key={l} className="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg text-sm">{l}</span>) : <p className="text-[#6A716B]">No languages added</p>}
                       </div>
                       {formData.languages.length === 0 && (
-                        <p className="text-xs text-slate-400 mt-2">Multilingual freelancers get hired 40% more</p>
+                        <p className="text-xs text-[#6A716B] mt-2">Multilingual freelancers get hired 40% more</p>
                       )}
                     </div>
                   </div>
@@ -1304,33 +1304,33 @@ export function ProfessionalProfilePage() {
               )}
 
               {/* Bottom Tips — fills blank space */}
-              <div className="bg-gradient-to-br from-emerald-50 to-white rounded-xl p-3 border border-emerald-100 shadow-sm">
+              <div className="from-emerald-50 to-white rounded-xl p-3 border border-[#C9E6CC] shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-1.5">
                   <div className="flex items-start gap-1.5">
-                    <div className="w-8 h-8 bg-emerald-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-                      <Star className="w-4 h-4 text-emerald-600" />
+                    <div className="w-8 h-8 bg-[#EAF5EA] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                      <Star className="w-4 h-4 text-[#14861F]" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-sm mb-1">Complete Your Profile</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">A complete profile gives clients more reasons to invite you. Add skills, portfolio, and certifications.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">A complete profile gives clients more reasons to invite you. Add skills, portfolio, and certifications.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
-                    <div className="w-8 h-8 bg-emerald-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <div className="w-8 h-8 bg-[#EAF5EA] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-sm mb-1">Verify Your Skills</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Take skill tests to earn verified badges. Clients trust verified freelancers 3x more.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Take skill tests to earn verified badges. Clients trust verified freelancers 3x more.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
-                    <div className="w-8 h-8 bg-emerald-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-                      <Bell className="w-4 h-4 text-emerald-600" />
+                    <div className="w-8 h-8 bg-[#EAF5EA] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                      <Bell className="w-4 h-4 text-[#14861F]" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-sm mb-1">Stay Active</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Keep your availability updated. Active freelancers appear first in AI matches and client searches.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Keep your availability updated. Active freelancers appear first in AI matches and client searches.</p>
                     </div>
                   </div>
                 </div>
@@ -1342,17 +1342,17 @@ export function ProfessionalProfilePage() {
           {activeTab === 'account' && (
             <>
               <SupportHelpCard role="freelancer" />
-              <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
                 <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
-                  <Settings className="w-4 h-4 text-emerald-600" /> Account Settings
+                  <Settings className="w-4 h-4 text-[#14861F]" /> Account Settings
                 </h2>
                 <form onSubmit={handleAccountSave} className="space-y-1.5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">Full Name</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Full Name</label>
                       <input type="text" value={accountData.name} onChange={(e) => setAccountData({ ...accountData, name: e.target.value })}
                         disabled={nameLock.locked}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed" placeholder="Your full name" aria-label="Your full name" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all disabled:bg-[#F7F6F2] disabled:text-[#6A716B] disabled:cursor-not-allowed" placeholder="Your full name" aria-label="Your full name" />
                       {nameLock.locked && (
                         <p className="text-xs text-amber-600 mt-1 flex items-center gap-1">
                           <Lock className="w-3.5 h-3.5" /> Name locked for security — you can change it on {nameLock.unlockDate}.
@@ -1360,41 +1360,41 @@ export function ProfessionalProfilePage() {
                       )}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">Email</label>
-                      <input type="email" value={accountData.email} disabled className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 cursor-not-allowed" aria-label="Email" />
-                      <p className="text-xs text-slate-400 mt-1">Email cannot be changed here. Contact support.</p>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Email</label>
+                      <input type="email" value={accountData.email} disabled className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] text-[#6A716B] cursor-not-allowed" aria-label="Email" />
+                      <p className="text-xs text-[#6A716B] mt-1">Email cannot be changed here. Contact support.</p>
                       <EmailVerificationCard showEmail={false} className="mt-2" />
                     </div>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">Username</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Username</label>
                       <input type="text" value={accountData.username} onChange={(e) => setAccountData({ ...accountData, username: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="your-username" aria-label="your-username" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="your-username" aria-label="your-username" />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">Phone</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Phone</label>
                       <input type="tel" value={accountData.phone} onChange={(e) => setAccountData({ ...accountData, phone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="+1 (555) 000-0000" aria-label="+1 (555) 000-0000" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="+1 (555) 000-0000" aria-label="+1 (555) 000-0000" />
                     </div>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2 flex items-center gap-3"><Clock className="w-4 h-4" /> Timezone</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-2 flex items-center gap-3"><Clock className="w-4 h-4" /> Timezone</label>
                       <select value={accountData.timezone} onChange={(e) => setAccountData({ ...accountData, timezone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
                         {timezones.map(tz => <option key={tz} value={tz}>{tz}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2 flex items-center gap-3"><Languages className="w-4 h-4" /> Language</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-2 flex items-center gap-3"><Languages className="w-4 h-4" /> Language</label>
                       <select value={accountData.language} onChange={(e) => setAccountData({ ...accountData, language: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
                         {languageOptions.map(lang => <option key={lang.code} value={lang.code}>{lang.label}</option>)}
                       </select>
                     </div>
                   </div>
-                  <div className="flex justify-end pt-4 border-t border-slate-100">
+                  <div className="flex justify-end pt-4 border-t border-[#E6E3DB]">
                     <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50">
                       {saving ? <><Loader2 className="w-4 h-4 animate-spin" /> Saving...</> : <><Save className="w-4 h-4" /> Save Changes</>}
                     </button>
@@ -1403,7 +1403,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Account Tips — fills blank space */}
-              <div className="bg-gradient-to-br from-emerald-50 to-white rounded-xl p-3 border border-emerald-100 shadow-sm">
+              <div className="from-emerald-50 to-white rounded-xl p-3 border border-[#C9E6CC] shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1411,7 +1411,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Profile Completeness</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Adding your timezone helps clients know your availability hours for real-time collaboration.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Adding your timezone helps clients know your availability hours for real-time collaboration.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
@@ -1420,7 +1420,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Language Preference</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Set your preferred language to receive AI matches and notifications in your language.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Set your preferred language to receive AI matches and notifications in your language.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
@@ -1429,7 +1429,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Account Security</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Visit the Security tab to enable 2FA and protect your account from unauthorized access.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Visit the Security tab to enable 2FA and protect your account from unauthorized access.</p>
                     </div>
                   </div>
                 </div>
@@ -1440,20 +1440,20 @@ export function ProfessionalProfilePage() {
           {/* ═══ SECURITY TAB ═══ */}
           {activeTab === 'security' && (
             <div className="space-y-1.5">
-              <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
                 <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
-                  <Lock className="w-4 h-4 text-emerald-600" /> Change Password
+                  <Lock className="w-4 h-4 text-[#14861F]" /> Change Password
                 </h2>
                 <form onSubmit={handlePasswordChange} className="space-y-4">
-                  <p className="text-sm text-slate-500 bg-slate-50 rounded-xl p-4">
+                  <p className="text-sm text-[#6A716B] bg-[#F7F6F2] rounded-xl p-4">
                     For security, you'll be asked to confirm your identity before the password is changed.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">New Password</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-2">New Password</label>
                       <div className="relative">
                         <input type={securityData.showNewPassword ? 'text' : 'password'} value={securityData.newPassword} onChange={(e) => setSecurityData({ ...securityData, newPassword: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all pr-10" aria-label="Text input" />
+                          className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all pr-10" aria-label="Text input" />
                         <button type="button" onClick={() => setSecurityData({ ...securityData, showNewPassword: !securityData.showNewPassword })}
                           aria-label={securityData.showNewPassword ? 'Hide new password' : 'Show new password'}
                           className="absolute right-4 top-1/2 -translate-y-1/2">
@@ -1462,20 +1462,20 @@ export function ProfessionalProfilePage() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">Confirm Password</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Confirm Password</label>
                       <input type="password" autoComplete="new-password" value={securityData.confirmPassword} onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Password" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Password" />
                     </div>
                   </div>
-                  <label className="flex items-center gap-1.5 p-4 bg-slate-50 rounded-xl cursor-pointer">
+                  <label className="flex items-center gap-1.5 p-4 bg-[#F7F6F2] rounded-xl cursor-pointer">
                     <input
                       type="checkbox"
                       checked={signOutOthers}
                       onChange={(e) => setSignOutOthers(e.target.checked)}
-                      className="w-4 h-4 text-emerald-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
+                      className="w-4 h-4 text-[#14861F] rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
                     <div>
                       <p className="font-medium text-slate-900 text-sm">Sign out all other sessions</p>
-                      <p className="text-xs text-slate-500">Log out every other device after the password change</p>
+                      <p className="text-xs text-[#6A716B]">Log out every other device after the password change</p>
                     </div>
                   </label>
                   <button type="submit" disabled={saving} className="w-full inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50">
@@ -1485,16 +1485,16 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* 2FA */}
-              <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
                 <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                  <Shield className="w-4 h-4 text-emerald-600" /> Two-Factor Authentication
+                  <Shield className="w-4 h-4 text-[#14861F]" /> Two-Factor Authentication
                 </h2>
-                <p className="text-slate-600 mb-2">{twoFactorEnabled ? '2FA is enabled. Your account is more secure.' : 'Add an extra layer of security with 2FA.'}</p>
+                <p className="text-[#0B0F0C] mb-2">{twoFactorEnabled ? '2FA is enabled. Your account is more secure.' : 'Add an extra layer of security with 2FA.'}</p>
                 {!showQrCode && !showRecoveryCodes && (
                   twoFactorEnabled ? (
-                    <div className="flex items-center gap-1.5 p-4 bg-emerald-50 rounded-xl border border-emerald-200">
-                      <Shield className="w-4 h-4 text-emerald-600" />
-                      <div className="flex-1"><p className="font-medium text-emerald-800">2FA is Active</p><p className="text-sm text-emerald-600">Protected by two-factor authentication</p></div>
+                    <div className="flex items-center gap-1.5 p-4 bg-[#EAF5EA] rounded-xl border border-[#C9E6CC]">
+                      <Shield className="w-4 h-4 text-[#14861F]" />
+                      <div className="flex-1"><p className="font-medium text-[#0B0F0C]">2FA is Active</p><p className="text-sm text-[#14861F]">Protected by two-factor authentication</p></div>
                       {!confirmDisable2FA ? (
                         <button onClick={handleDisable2FA} disabled={twoFactorLoading} className="px-4 py-2 text-sm font-medium text-red-600 bg-white border border-red-200 rounded-xl hover:bg-red-50 transition-colors">Disable</button>
                       ) : (
@@ -1506,13 +1506,13 @@ export function ProfessionalProfilePage() {
                             maxLength={6}
                             inputMode="numeric"
                             autoFocus
-                            className="w-28 px-3 py-2 text-sm text-center font-mono border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="6-digit code" />
+                            className="w-28 px-3 py-2 text-sm text-center font-mono border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="6-digit code" />
                           <button onClick={() => void performDisable2FA()} disabled={twoFactorLoading}
                             className="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded-xl hover:bg-red-600 transition-colors disabled:opacity-50">
                             {twoFactorLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirm'}
                           </button>
                           <button onClick={() => { setConfirmDisable2FA(false); setTwoFactorCode(''); }}
-                            className="px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition-colors">Cancel</button>
+                            className="px-3 py-2 text-sm font-medium text-[#0B0F0C] hover:bg-[#F7F6F2] rounded-xl transition-colors">Cancel</button>
                         </div>
                       )}
                     </div>
@@ -1526,23 +1526,23 @@ export function ProfessionalProfilePage() {
                 )}
                 {showQrCode && (
                   <div className="space-y-4">
-                    <div className="flex justify-center p-6 bg-white border-2 border-dashed border-slate-200 rounded-xl">
+                    <div className="flex justify-center p-6 bg-white border-2 border-dashed border-[#E6E3DB] rounded-xl">
                       <div className="text-center">
-                        {qrCodeUrl ? <img src={qrCodeUrl} alt="QR Code" className="w-48 h-48 mx-auto" /> : <div className="w-48 h-48 bg-slate-100 rounded-lg flex items-center justify-center"><QrCode className="w-16 h-16 text-slate-400" /></div>}
-                        <p className="text-sm text-slate-500 mt-3">Scan with your authenticator app</p>
+                        {qrCodeUrl ? <img src={qrCodeUrl} alt="QR Code" className="w-48 h-48 mx-auto" /> : <div className="w-48 h-48 bg-[#F7F6F2] rounded-lg flex items-center justify-center"><QrCode className="w-16 h-16 text-[#6A716B]" /></div>}
+                        <p className="text-sm text-[#6A716B] mt-3">Scan with your authenticator app</p>
                       </div>
                     </div>
                     {twoFactorSecret && (
-                      <div className="p-4 bg-slate-50 rounded-xl">
-                        <p className="text-sm font-medium text-slate-700 mb-2">Or enter manually:</p>
-                        <code className="block p-3 bg-white border border-slate-200 rounded-lg text-sm font-mono text-center select-all">{twoFactorSecret}</code>
+                      <div className="p-4 bg-[#F7F6F2] rounded-xl">
+                        <p className="text-sm font-medium text-[#0B0F0C] mb-2">Or enter manually:</p>
+                        <code className="block p-3 bg-white border border-[#E6E3DB] rounded-lg text-sm font-mono text-center select-all">{twoFactorSecret}</code>
                       </div>
                     )}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">Verify Code</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Verify Code</label>
                       <div className="flex gap-3">
                         <input type="text" value={twoFactorCode} onChange={(e) => setTwoFactorCode(e.target.value)} placeholder="000000" maxLength={6}
-                          className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-center text-lg font-mono tracking-widest" aria-label="000000" />
+                          className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-center text-lg font-mono tracking-widest" aria-label="000000" />
                         <button onClick={handleVerify2FA} disabled={twoFactorLoading || twoFactorCode.length !== 6}
                           className="px-3 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50">{twoFactorLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Verify'}</button>
                       </div>
@@ -1564,22 +1564,22 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Active Sessions */}
-              <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
                 <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                  <Monitor className="w-4 h-4 text-emerald-600" /> Active Sessions
+                  <Monitor className="w-4 h-4 text-[#14861F]" /> Active Sessions
                 </h2>
-                <p className="text-sm text-slate-600 mb-2">You have {activeSessions} active session{activeSessions !== 1 ? 's' : ''}</p>
-                <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                <p className="text-sm text-[#0B0F0C] mb-2">You have {activeSessions} active session{activeSessions !== 1 ? 's' : ''}</p>
+                <div className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
                   <div className="flex items-center gap-1.5">
-                    <Monitor className="w-4 h-4 text-slate-400" />
-                    <div><p className="font-medium text-slate-900">Current Session</p><p className="text-sm text-slate-500">{sessionInfo}</p></div>
+                    <Monitor className="w-4 h-4 text-[#6A716B]" />
+                    <div><p className="font-medium text-slate-900">Current Session</p><p className="text-sm text-[#6A716B]">{sessionInfo}</p></div>
                   </div>
-                  <span className="flex items-center gap-1 text-xs text-emerald-600 font-medium"><span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" /> Active now</span>
+                  <span className="flex items-center gap-1 text-xs text-[#14861F] font-medium"><span className="w-2 h-2 bg-[#EAF5EA]0 rounded-full animate-pulse" /> Active now</span>
                 </div>
               </div>
 
               {/* Security Tips — fills blank space */}
-              <div className="bg-gradient-to-br from-amber-50 to-white rounded-xl p-3 border border-amber-100 shadow-sm">
+              <div className="from-amber-50 to-white rounded-xl p-3 border border-amber-100 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-amber-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1587,7 +1587,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Strong Passwords</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Use a mix of letters, numbers, and symbols. Never reuse passwords across different sites.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Use a mix of letters, numbers, and symbols. Never reuse passwords across different sites.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
@@ -1596,7 +1596,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Enable 2FA</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Two-factor authentication adds an extra layer of security. Highly recommended for all accounts.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Two-factor authentication adds an extra layer of security. Highly recommended for all accounts.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
@@ -1605,7 +1605,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Monitor Sessions</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Regularly check your active sessions and sign out from devices you no longer use.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Regularly check your active sessions and sign out from devices you no longer use.</p>
                     </div>
                   </div>
                 </div>
@@ -1616,20 +1616,20 @@ export function ProfessionalProfilePage() {
           {/* ═══ NOTIFICATIONS TAB ═══ */}
           {activeTab === 'notifications' && (
             <>
-              <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
                 <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
-                  <Bell className="w-4 h-4 text-emerald-600" /> Notification Preferences
+                  <Bell className="w-4 h-4 text-[#14861F]" /> Notification Preferences
                 </h2>
                 <div className="space-y-4 mb-3">
                   {Object.entries(notifications).map(([key, value]) => (
-                    <div key={key} className="p-4 border border-slate-200 rounded-xl">
+                    <div key={key} className="p-4 border border-[#E6E3DB] rounded-xl">
                       <p className="font-medium text-slate-900 mb-3 capitalize">{key}</p>
                       <div className="flex flex-wrap gap-3">
                         {Object.entries(value).map(([type, enabled]) => (
                           <label key={type} className="flex items-center gap-3 cursor-pointer">
                             <input type="checkbox" checked={enabled} onChange={(e) => setNotifications({ ...notifications, [key]: { ...value, [type]: e.target.checked } })}
-                              className="w-4 h-4 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
-                            <span className="text-sm text-slate-600 capitalize">{type === 'inApp' ? 'In-App' : type === 'push' ? 'Push' : 'Email'}</span>
+                              className="w-4 h-4 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
+                            <span className="text-sm text-[#0B0F0C] capitalize">{type === 'inApp' ? 'In-App' : type === 'push' ? 'Push' : 'Email'}</span>
                           </label>
                         ))}
                       </div>
@@ -1644,7 +1644,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Notifications Tips — fills blank space */}
-              <div className="bg-gradient-to-br from-orange-50 to-white rounded-xl p-3 border border-orange-100 shadow-sm">
+              <div className="from-orange-50 to-white rounded-xl p-3 border border-orange-100 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-purple-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1652,7 +1652,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Stay Updated</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Enable push notifications to get instant updates about new proposals, messages, and projects.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Enable push notifications to get instant updates about new proposals, messages, and projects.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
@@ -1661,7 +1661,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Email Digests</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Email notifications ensure you never miss important updates even when you're away from the platform.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Email notifications ensure you never miss important updates even when you're away from the platform.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
@@ -1670,7 +1670,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Control Frequency</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">You can fine-tune which notifications you receive for each category. Disable what you don't need.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">You can fine-tune which notifications you receive for each category. Disable what you don't need.</p>
                     </div>
                   </div>
                 </div>
@@ -1681,9 +1681,9 @@ export function ProfessionalProfilePage() {
           {/* ═══ PRIVACY TAB ═══ */}
           {activeTab === 'privacy' && (
             <>
-              <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
                 <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
-                  <Globe className="w-4 h-4 text-emerald-600" /> Privacy Settings
+                  <Globe className="w-4 h-4 text-[#14861F]" /> Privacy Settings
                 </h2>
                                   <div className="space-y-1.5">
                     {/* Honest state: these controls are a preview and are NOT
@@ -1696,9 +1696,9 @@ export function ProfessionalProfilePage() {
                       on this page, and you can email support@growlanzo.com for a privacy request.
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">Profile Visibility</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Profile Visibility</label>
                     <select value={privacy.profileVisibility} disabled aria-disabled="true"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 outline-none">
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] text-[#6A716B] outline-none">
                       <option value="public">Public — Anyone can view your profile</option>
                       <option value="clients_only">Clients Only — Only clients can see you</option>
                       <option value="private">Private — Hidden from search</option>
@@ -1710,17 +1710,17 @@ export function ProfessionalProfilePage() {
                     { key: 'showActiveProjects', label: 'Show Active Projects', desc: 'Display your active projects' },
                     { key: 'allowDirectMessages', label: 'Allow Direct Messages', desc: 'Let clients message you directly' },
                   ].map(({ key, label, desc }) => (
-                    <div key={key} className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
-                      <div><p className="font-medium text-slate-900">{label}</p><p className="text-sm text-slate-600">{desc}</p></div>
+                    <div key={key} className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
+                      <div><p className="font-medium text-slate-900">{label}</p><p className="text-sm text-[#0B0F0C]">{desc}</p></div>
                       <input type="checkbox" checked={(privacy as any)[key]} disabled aria-disabled="true" readOnly
-                        className="w-4 h-4 text-emerald-600 rounded border-slate-300 opacity-60" aria-label="Checkbox" />
+                        className="w-4 h-4 text-[#14861F] rounded border-slate-300 opacity-60" aria-label="Checkbox" />
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Privacy Tips — fills blank space */}
-              <div className="bg-gradient-to-br from-sky-50 to-white rounded-xl p-3 border border-sky-100 shadow-sm">
+              <div className="from-sky-50 to-white rounded-xl p-3 border border-sky-100 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-sky-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1728,7 +1728,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Profile Visibility</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Choose who can discover your profile. Public profiles get the most client matches.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Choose who can discover your profile. Public profiles get the most client matches.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
@@ -1737,7 +1737,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Online Status</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Showing your online status helps clients know when you're available for quick responses.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Showing your online status helps clients know when you're available for quick responses.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
@@ -1746,7 +1746,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Direct Messages</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Keep DMs open to receive project invitations directly from interested clients.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Keep DMs open to receive project invitations directly from interested clients.</p>
                     </div>
                   </div>
                 </div>
@@ -1757,12 +1757,12 @@ export function ProfessionalProfilePage() {
           {/* ═══ PAYOUT TAB ═══ */}
           {activeTab === 'payout' && (
             <>
-              <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
                 <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
-                  <IndianRupee className="w-4 h-4 text-emerald-600" /> Payout Methods
+                  <IndianRupee className="w-4 h-4 text-[#14861F]" /> Payout Methods
                 </h2>
                 {payoutMethodsLoading && (
-                  <div className="flex items-center justify-center py-4 mb-3"><Loader2 className="w-4 h-4 animate-spin text-emerald-600" /><span className="ml-3 text-sm text-slate-500">Loading...</span></div>
+                  <div className="flex items-center justify-center py-4 mb-3"><Loader2 className="w-4 h-4 animate-spin text-[#14861F]" /><span className="ml-3 text-sm text-[#6A716B]">Loading...</span></div>
                 )}
                 {payoutMethodsError && (
                   <div className="p-4 bg-red-50 border border-red-200 rounded-xl mb-3 flex items-center gap-3">
@@ -1773,22 +1773,22 @@ export function ProfessionalProfilePage() {
                 {!payoutMethodsLoading && payoutMethods.length > 0 ? (
                   <div className="space-y-1.5 mb-3">
                     {payoutMethods.map(method => (
-                      <div key={method.id} className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                      <div key={method.id} className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
                         <div className="flex items-center gap-1.5">
                           <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${method.type === 'paypal' ? 'bg-blue-100' : method.type === 'upi' ? 'bg-violet-100' : 'bg-green-100'}`}>
                             {method.type === 'paypal' ? <span className="text-blue-600 font-bold text-sm">P</span> : method.type === 'upi' ? <span className="text-violet-600 font-bold text-sm">U</span> : <Briefcase className="w-4 h-4 text-green-600" />}
                           </div>
                           <div><p className="font-medium text-slate-900">{method.type === 'paypal' ? 'PayPal' : method.type === 'upi' ? `UPI — ${method.upi_id || ''}` : `Bank — ${method.bank_name || ''}`}</p>
-                          <p className="text-sm text-slate-500">{method.type === 'paypal' ? method.email : method.type === 'upi' ? method.upi_id : `${method.account_holder_name || ''} ••••${method.account_number?.slice(-4) || ''}`}</p></div>
+                          <p className="text-sm text-[#6A716B]">{method.type === 'paypal' ? method.email : method.type === 'upi' ? method.upi_id : `${method.account_holder_name || ''} ••••${method.account_number?.slice(-4) || ''}`}</p></div>
                         </div>
                         <div className="flex items-center gap-3">
-                          {method.is_default && <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-lg font-medium">Default</span>}
-                          {!method.is_default && <button onClick={() => handleSetDefaultPayout(method.id)} className="text-xs text-slate-500 hover:text-emerald-600 font-medium">Set Default</button>}
+                          {method.is_default && <span className="text-xs bg-[#EAF5EA] text-[#14861F] px-2 py-1 rounded-lg font-medium">Default</span>}
+                          {!method.is_default && <button onClick={() => handleSetDefaultPayout(method.id)} className="text-xs text-[#6A716B] hover:text-[#14861F] font-medium">Set Default</button>}
                           {confirmDeletePayout === method.id ? (
                             <div className="flex items-center gap-1">
                               <button onClick={() => handleRemovePayout(method.id)} disabled={deletingPayoutId === method.id}
                                 className="text-xs px-2 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium disabled:opacity-50">{deletingPayoutId === method.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Confirm'}</button>
-                              <button onClick={() => setConfirmDeletePayout(null)} className="text-xs px-2 py-1 bg-slate-200 text-slate-600 rounded-lg hover:bg-slate-300 font-medium">Cancel</button>
+                              <button onClick={() => setConfirmDeletePayout(null)} className="text-xs px-2 py-1 bg-slate-200 text-[#0B0F0C] rounded-lg hover:bg-slate-300 font-medium">Cancel</button>
                             </div>
                           ) : (
                             <button onClick={() => setConfirmDeletePayout(method.id)} className="text-xs text-red-500 hover:text-red-700 font-medium">Remove</button>
@@ -1798,7 +1798,7 @@ export function ProfessionalProfilePage() {
                     ))}
                   </div>
                 ) : !payoutMethodsLoading ? (
-                  <div className="text-center py-4 text-slate-500 mb-3">
+                  <div className="text-center py-4 text-[#6A716B] mb-3">
                     <IndianRupee className="w-8 h-8 mx-auto mb-3 text-slate-300" />
                     <p className="font-medium">No payout methods added yet</p>
                     <p className="text-sm">Add a payout method to receive payments</p>
@@ -1806,13 +1806,13 @@ export function ProfessionalProfilePage() {
                 ) : null}
 
                 {showAddPayout ? (
-                  <div className="p-4 border-2 border-dashed border-slate-200 rounded-xl">
+                  <div className="p-4 border-2 border-dashed border-[#E6E3DB] rounded-xl">
                     <h3 className="font-medium text-slate-900 mb-2">Add Payout Method</h3>
                     <div className="space-y-4">
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">Method Type</label>
+                        <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Method Type</label>
                         <select value={newPayout.type} onChange={(e) => setNewPayout({ ...newPayout, type: e.target.value as any })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                          className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
                           <option value="upi">UPI (Recommended)</option>
                           <option value="bank">Bank Account</option>
                           <option value="paypal">PayPal (Coming Soon)</option>
@@ -1827,37 +1827,37 @@ export function ProfessionalProfilePage() {
                       )}
                       {newPayout.type === 'upi' && (
                         <div>
-                          <label className="block text-sm font-medium text-slate-700 mb-2">UPI ID <span className="text-red-400">*</span></label>
+                          <label className="block text-sm font-medium text-[#0B0F0C] mb-2">UPI ID <span className="text-red-400">*</span></label>
                           <input type="text" value={newPayout.upiId} onChange={(e) => setNewPayout({ ...newPayout, upiId: e.target.value })}
-                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="yourname@upi" aria-label="yourname@upi" />
-                          <p className="text-xs text-slate-400 mt-1">e.g. yourname@okhdfcbank, yourname@ybl — paid via RazorpayX (INR)</p>
+                            className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="yourname@upi" aria-label="yourname@upi" />
+                          <p className="text-xs text-[#6A716B] mt-1">e.g. yourname@okhdfcbank, yourname@ybl — paid via RazorpayX (INR)</p>
                         </div>
                       )}
                       {newPayout.type === 'bank' && (
                         <>
                           <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">Account Holder Name <span className="text-red-400">*</span></label>
-                            <input type="text" value={newPayout.accountHolderName} onChange={(e) => setNewPayout({ ...newPayout, accountHolderName: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
+                            <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Account Holder Name <span className="text-red-400">*</span></label>
+                            <input type="text" value={newPayout.accountHolderName} onChange={(e) => setNewPayout({ ...newPayout, accountHolderName: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                              <label className="block text-sm font-medium text-slate-700 mb-2">Bank Name</label>
-                              <input type="text" value={newPayout.bankName} onChange={(e) => setNewPayout({ ...newPayout, bankName: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g. HDFC Bank" aria-label="e.g. HDFC Bank" />
+                              <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Bank Name</label>
+                              <input type="text" value={newPayout.bankName} onChange={(e) => setNewPayout({ ...newPayout, bankName: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g. HDFC Bank" aria-label="e.g. HDFC Bank" />
                             </div>
                             <div>
-                              <label className="block text-sm font-medium text-slate-700 mb-2">IFSC Code <span className="text-red-400">*</span></label>
-                              <input type="text" value={newPayout.ifscCode} onChange={(e) => setNewPayout({ ...newPayout, ifscCode: e.target.value.toUpperCase() })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all uppercase" placeholder="HDFC0001234" aria-label="HDFC0001234" />
+                              <label className="block text-sm font-medium text-[#0B0F0C] mb-2">IFSC Code <span className="text-red-400">*</span></label>
+                              <input type="text" value={newPayout.ifscCode} onChange={(e) => setNewPayout({ ...newPayout, ifscCode: e.target.value.toUpperCase() })} className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all uppercase" placeholder="HDFC0001234" aria-label="HDFC0001234" />
                             </div>
                           </div>
                           <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">Account Number <span className="text-red-400">*</span></label>
-                            <input type="text" value={newPayout.accountNumber} onChange={(e) => setNewPayout({ ...newPayout, accountNumber: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
+                            <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Account Number <span className="text-red-400">*</span></label>
+                            <input type="text" value={newPayout.accountNumber} onChange={(e) => setNewPayout({ ...newPayout, accountNumber: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
                           </div>
-                          <p className="text-xs text-slate-400 mt-1">Bank transfers are processed via RazorpayX (INR)</p>
+                          <p className="text-xs text-[#6A716B] mt-1">Bank transfers are processed via RazorpayX (INR)</p>
                         </>
                       )}
                       <div className="flex gap-3">
-                        <button onClick={() => setShowAddPayout(false)} className="flex-1 px-4 py-3 bg-slate-100 text-slate-700 font-medium rounded-xl hover:bg-slate-200 transition-colors">Cancel</button>
+                        <button onClick={() => setShowAddPayout(false)} className="flex-1 px-4 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-slate-200 transition-colors">Cancel</button>
                         <button onClick={handleAddPayout} disabled={addingPayout} className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50">
                           {addingPayout ? <Loader2 className="w-4 h-4 animate-spin" /> : <IndianRupee className="w-4 h-4" />}
                           {addingPayout ? 'Adding...' : 'Add Method'}
@@ -1867,14 +1867,14 @@ export function ProfessionalProfilePage() {
                   </div>
                 ) : (
                   <button onClick={() => setShowAddPayout(true)} disabled={payoutMethodsLoading}
-                    className="flex items-center gap-3 px-4 py-3 border-2 border-dashed border-slate-200 rounded-xl text-slate-500 hover:text-emerald-600 hover:border-emerald-300 transition-all w-full justify-center disabled:opacity-50">
+                    className="flex items-center gap-3 px-4 py-3 border-2 border-dashed border-[#E6E3DB] rounded-xl text-[#6A716B] hover:text-[#14861F] hover:border-emerald-300 transition-all w-full justify-center disabled:opacity-50">
                     <IndianRupee className="w-4 h-4" /> Add Payout Method
                   </button>
                 )}
               </div>
 
               {/* Payout Tips — fills blank space */}
-              <div className="bg-gradient-to-br from-green-50 to-white rounded-xl p-3 border border-green-100 shadow-sm">
+              <div className="from-green-50 to-white rounded-xl p-3 border border-green-100 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-green-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1882,7 +1882,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Quick Payouts</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">Set up your preferred payout method to receive payments quickly once a project milestone is completed.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">Set up your preferred payout method to receive payments quickly once a project milestone is completed.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
@@ -1891,7 +1891,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Multiple Methods</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">You can add multiple payout methods and set one as default for automatic payments.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">You can add multiple payout methods and set one as default for automatic payments.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
@@ -1900,7 +1900,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-900 text-xs mb-1">Secure Transactions</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">All transactions are processed securely via encrypted channels. Your financial data is protected.</p>
+                      <p className="text-xs text-[#6A716B] leading-relaxed">All transactions are processed securely via encrypted channels. Your financial data is protected.</p>
                     </div>
                   </div>
                 </div>
@@ -1910,7 +1910,7 @@ export function ProfessionalProfilePage() {
 
           {/* ═══ DELETION TAB ═══ */}
           {activeTab === 'deletion' && (
-            <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+            <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
               <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
                 <Trash2 className="w-4 h-4 text-red-500" /> Delete Account
               </h2>
@@ -1921,13 +1921,13 @@ export function ProfessionalProfilePage() {
                     <p className="text-sm text-red-700">Deleting your account will permanently remove all your data including projects, contracts, messages, and payment history.</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Why are you leaving? (optional)</label>
-                    <textarea rows={3} value={deletionReason} onChange={(e) => setDeletionReason(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all resize-none" placeholder="Help us improve..." aria-label="Help us improve..." />
+                    <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Why are you leaving? (optional)</label>
+                    <textarea rows={3} value={deletionReason} onChange={(e) => setDeletionReason(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all resize-none" placeholder="Help us improve..." aria-label="Help us improve..." />
                   </div>
-                  <div className="p-4 bg-slate-50 rounded-xl">
+                  <div className="p-4 bg-[#F7F6F2] rounded-xl">
                     <label className="flex items-start gap-1.5 cursor-pointer">
                       <input type="checkbox" checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-1 w-4 h-4 text-red-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
-                      <div><p className="font-medium text-slate-900">I understand this action is irreversible</p><p className="text-sm text-slate-500">I confirm permanent deletion</p></div>
+                      <div><p className="font-medium text-slate-900">I understand this action is irreversible</p><p className="text-sm text-[#6A716B]">I confirm permanent deletion</p></div>
                     </label>
                   </div>
                   <button onClick={() => setDeletionStep('confirm')} disabled={!acceptedTerms} className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-red-600 text-white font-semibold rounded-xl hover:bg-red-700 transition-all disabled:opacity-50">
@@ -1943,9 +1943,9 @@ export function ProfessionalProfilePage() {
                     <p className="text-sm text-red-700 mt-1">Type <strong>DELETE</strong> below to confirm</p>
                   </div>
                   <input type="text" value={deletionConfirm} onChange={(e) => setDeletionConfirm(e.target.value)} placeholder="Type DELETE to confirm"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-center text-xl font-bold" aria-label="Type DELETE to confirm" />
+                    className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-center text-xl font-bold" aria-label="Type DELETE to confirm" />
                   <div className="flex gap-1.5">
-                    <button onClick={() => { setDeletionStep('initial'); setDeletionConfirm(''); }} className="flex-1 px-3 py-3 bg-slate-100 text-slate-700 font-medium rounded-xl hover:bg-slate-200 transition-all">Cancel</button>
+                    <button onClick={() => { setDeletionStep('initial'); setDeletionConfirm(''); }} className="flex-1 px-3 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-slate-200 transition-all">Cancel</button>
                     <button onClick={handleRequestDeletion} disabled={deletionConfirm !== 'DELETE'}
                       className="flex-1 inline-flex items-center justify-center gap-3 px-3 py-3 bg-red-600 text-white font-semibold rounded-xl hover:bg-red-700 transition-all disabled:opacity-50">
                       {(deletionStep as string) === 'processing' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}

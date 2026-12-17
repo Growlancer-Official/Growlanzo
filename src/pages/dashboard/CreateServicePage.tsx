@@ -31,8 +31,8 @@ export interface ServiceAddon {
 }
 
 const TIER_META: Record<ServicePackage['tier'], { label: string; hint: string; accent: string }> = {
-  basic:    { label: 'Basic',    hint: 'Essential — your entry offer for most clients', accent: 'border-slate-200 bg-slate-50/50' },
-  standard: { label: 'Standard', hint: 'Most popular — best value for typical projects', accent: 'border-emerald-200 bg-emerald-50/40' },
+  basic:    { label: 'Basic',    hint: 'Essential — your entry offer for most clients', accent: 'border-[#E6E3DB] bg-[#F7F6F2]/50' },
+  standard: { label: 'Standard', hint: 'Most popular — best value for typical projects', accent: 'border-[#C9E6CC] bg-[#EAF5EA]/40' },
   premium:  { label: 'Premium',  hint: 'Full package — for clients who want everything', accent: 'border-violet-200 bg-violet-50/40' },
 };
 
@@ -419,25 +419,25 @@ export function CreateServicePage() {
     <div className="max-w-5xl mx-auto">
       <div className="mb-4">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
             <Package className="w-4 h-4 text-white" />
           </div>
           <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">{isEditMode ? 'Edit Service' : 'Create New Service'} <InfoTip title="Create a service" text="Fill in a clear title, description, category and skills, then price all three packages — Basic, Standard and Premium — so clients can pick the scope that fits. Set realistic delivery times and include revisions. Publish to make it visible to clients instantly." /></h1>
         </div>
-        <p className="text-slate-500">{isEditMode
+        <p className="text-[#6A716B]">{isEditMode
           ? 'Update your service — changes go live instantly for clients'
           : 'Create a professional service offering to attract clients and grow your business'}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Service Image */}
-        <div className="bg-white p-4 rounded-xl border border-slate-100 p-4">
+        <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
           <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-            <Image className="w-4 h-4 text-emerald-600" />
+            <Image className="w-4 h-4 text-[#14861F]" />
             Service Image
           </h2>
           <div className="space-y-1">
-            <p className="text-xs text-emerald-600 font-medium">
+            <p className="text-xs text-[#14861F] font-medium">
               A great cover image helps your service stand out in search results. Recommended: bright, clean, and relevant to your service.
             </p>
           </div>
@@ -453,9 +453,9 @@ export function CreateServicePage() {
         </div>
 
         {/* Basic Information */}
-        <div className="bg-white p-4 rounded-xl border border-slate-100 p-4">
+        <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
           <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-            <Briefcase className="w-4 h-4 text-emerald-600" />
+            <Briefcase className="w-4 h-4 text-[#14861F]" />
             Basic Information
           </h2>
 
@@ -475,14 +475,14 @@ export function CreateServicePage() {
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Service Title *</label>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Service Title *</label>
               <div className="flex items-start gap-3">
                 <input
                   type="text"
                   required
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                   placeholder="e.g., I will build a professional React website for your business" aria-label="e.g., I will build a professional React website for your business" />
                 <AIGenerateModal
                   field="service_title"
@@ -498,9 +498,9 @@ export function CreateServicePage() {
                   onApply={(text) => setFormData({ ...formData, title: text })}
                 />
               </div>
-              <p className="text-xs text-slate-500 mt-1">Make it descriptive and keyword-rich for better visibility</p>
+              <p className="text-xs text-[#6A716B] mt-1">Make it descriptive and keyword-rich for better visibility</p>
               {writerUsage && !aiLimitReached && aiRemaining !== null && (
-                <p className="text-xs text-emerald-600 font-medium mt-1.5 flex items-center gap-1">
+                <p className="text-xs text-[#14861F] font-medium mt-1.5 flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" /> {aiRemaining} of {writerUsage.limit} free AI writes left this month
                 </p>
               )}
@@ -512,13 +512,13 @@ export function CreateServicePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Description *</label>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Description *</label>
               <textarea
                 required
                 rows={8}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
                 placeholder="Describe your service in detail. Include what you deliver, your process, and what makes you unique..." aria-label="Describe your service in detail. Include what you deliver, your process, and what makes you unique..." />
               <div className="mt-2 flex items-center gap-3">
                 <AIGenerateModal
@@ -533,7 +533,7 @@ export function CreateServicePage() {
                   onUsageChange={setWriterUsage}
                   onApply={(text) => setFormData({ ...formData, description: text })}
                 />
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-[#6A716B]">
                   {writerUsage
                     ? writerUsage.isPro
                       ? `Pro: ${writerUsage.used}/${writerUsage.limit} AI writes this month`
@@ -541,16 +541,16 @@ export function CreateServicePage() {
                     : 'Free: 10/month · Pro: 1,000/month'}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-1">Minimum 150 characters recommended for better SEO</p>
+              <p className="text-xs text-[#6A716B] mt-1">Minimum 150 characters recommended for better SEO</p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Category *</label>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Category *</label>
               <select
                 required
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
               >
                 <option value="">Select category</option>
                 {categories.map((cat) => (
@@ -564,13 +564,13 @@ export function CreateServicePage() {
         </div>
 
         {/* Skills for this service */}
-        <div className="bg-white p-4 rounded-xl border border-slate-100">
+        <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
           <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-            <Sparkles className="w-4 h-4 text-emerald-600" />
+            <Sparkles className="w-4 h-4 text-[#14861F]" />
             Skills for This Service
-            <span className="text-xs font-normal text-slate-400">(recommended)</span>
+            <span className="text-xs font-normal text-[#6A716B]">(recommended)</span>
           </h2>
-          <p className="text-xs text-slate-500 mb-3">
+          <p className="text-xs text-[#6A716B] mb-3">
             Add the skills behind this service — e.g. React, Figma, SEO. The AI writer uses them to
             tailor your title & description, and clients see exactly what you deliver.
           </p>
@@ -578,7 +578,7 @@ export function CreateServicePage() {
           {/* Quick-add from the freelancer's own profile skills */}
           {profileSkills.some((s) => !formData.skills.some((x) => x.toLowerCase() === s.toLowerCase())) && (
             <div className="mb-3">
-              <p className="text-xs font-medium text-slate-500 mb-1.5">Quick add from your profile:</p>
+              <p className="text-xs font-medium text-[#6A716B] mb-1.5">Quick add from your profile:</p>
               <div className="flex flex-wrap gap-2">
                 {profileSkills
                   .filter((s) => !formData.skills.some((x) => x.toLowerCase() === s.toLowerCase()))
@@ -588,7 +588,7 @@ export function CreateServicePage() {
                       key={s}
                       type="button"
                       onClick={() => handleAddSkill(s)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-100 text-slate-600 hover:text-emerald-700 text-xs font-medium border border-slate-200 hover:border-emerald-300 transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F7F6F2] hover:bg-[#EAF5EA] text-[#0B0F0C] hover:text-[#14861F] text-xs font-medium border border-[#E6E3DB] hover:border-emerald-300 transition-colors"
                     >
                       <Plus className="w-3 h-3" />
                       {s}
@@ -604,7 +604,7 @@ export function CreateServicePage() {
               value={skillInput}
               onChange={(e) => setSkillInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddSkill(skillInput))}
-              className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+              className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
               placeholder="Type a skill and press Enter — e.g., React Native, Figma, SEO" aria-label="Type a skill and press Enter — e.g., React Native, Figma, SEO" />
             <button
               type="button"
@@ -617,12 +617,12 @@ export function CreateServicePage() {
           </div>
 
           {formData.skills.length > 0 ? (
-            <div className="flex flex-wrap gap-3 p-4 bg-slate-50 rounded-xl">
-              <span className="text-sm font-medium text-slate-700">Skills:</span>
+            <div className="flex flex-wrap gap-3 p-4 bg-[#F7F6F2] rounded-xl">
+              <span className="text-sm font-medium text-[#0B0F0C]">Skills:</span>
               {formData.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="px-3 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full flex items-center gap-1"
+                  className="px-3 py-1 bg-[#EAF5EA] text-[#14861F] text-sm font-medium rounded-full flex items-center gap-1"
                 >
                   {skill}
                   <button
@@ -637,22 +637,22 @@ export function CreateServicePage() {
               ))}
             </div>
           ) : (
-            <p className="text-xs text-slate-400">No skills added yet — clients can't filter or find your service by skill until you add at least one.</p>
+            <p className="text-xs text-[#6A716B]">No skills added yet — clients can't filter or find your service by skill until you add at least one.</p>
           )}
         </div>
 
         {/* Pricing & Delivery — FINAL MODEL: 3 package tiers + addons */}
-        <div className="bg-white p-4 rounded-xl border border-slate-100 p-4">
+        <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
           <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-            <IndianRupee className="w-4 h-4 text-emerald-600" />
+            <IndianRupee className="w-4 h-4 text-[#14861F]" />
             Packages & Pricing
           </h2>
 
-          <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 flex items-start gap-3.5 mb-4">
-            <Shield className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+          <div className="p-4 rounded-xl border border-[#C9E6CC] bg-[#EAF5EA]/50 flex items-start gap-3.5 mb-4">
+            <Shield className="w-4 h-4 text-[#14861F] mt-0.5 flex-shrink-0" />
             <div>
               <p className="text-sm font-semibold text-slate-900">3 packages — Basic, Standard & Premium (all required)</p>
-              <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+              <p className="text-xs text-[#0B0F0C] mt-0.5 leading-relaxed">
                 Price every tier so clients can compare and pick the scope that fits — just like the big marketplaces.
                 Packages are completely free and never affect your ranking. The client pays exactly the published
                 package price; Growlanzo's flat 5% commission is deducted when your payout is released (you keep 95%).
@@ -680,40 +680,40 @@ export function CreateServicePage() {
 
                   <div>
                     <h3 className="font-bold text-slate-900">{meta.label} <span className="text-red-400">*</span></h3>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{meta.hint}</p>
+                    <p className="text-[11px] text-[#6A716B] mt-0.5">{meta.hint}</p>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1">Price</label>
+                    <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Price</label>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-slate-400 font-bold">{currencySymbol()}</span>
+                      <span className="text-[#6A716B] font-bold">{currencySymbol()}</span>
                       <input
                         type="number"
                         min="0"
                         step="1"
                         value={pkg.price > 0 ? pkg.price : ''}
                         onChange={(e) => updatePackage(pkg.tier, { price: parseFloat(e.target.value) || 0 })}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white font-bold text-slate-900"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white font-bold text-slate-900"
                         placeholder="e.g. 500"
                         required aria-label="e.g. 500" />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1">Package name (optional)</label>
+                    <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Package name (optional)</label>
                     <input
                       type="text"
                       value={pkg.title}
                       onChange={(e) => updatePackage(pkg.tier, { title: e.target.value })}
                       aria-label={`${meta.label} package — custom name (optional)`}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
+                      className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
                       placeholder={meta.label}
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-xs font-medium text-slate-600 mb-1">Delivery (days)</label>
+                      <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Delivery (days)</label>
                       <input
                         type="number"
                         aria-label={`${meta.label} package — delivery time in days`}
@@ -723,11 +723,11 @@ export function CreateServicePage() {
                           const v = e.target.value;
                           updatePackage(pkg.tier, { delivery_days: v === '' ? 0 : Math.max(0, parseInt(v) || 0) });
                         }}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-slate-600 mb-1">Revisions</label>
+                      <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Revisions</label>
                       <input
                         type="number"
                         aria-label={`${meta.label} package — number of revisions`}
@@ -737,14 +737,14 @@ export function CreateServicePage() {
                           const v = e.target.value;
                           updatePackage(pkg.tier, { revisions: v === '' ? 0 : Math.max(0, parseInt(v) || 0) });
                         }}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
                       />
                     </div>
                   </div>
 
                   {/* Deliverables — what this package includes */}
                   <div className="flex-1">
-                    <label className="block text-xs font-medium text-slate-600 mb-1">What's included</label>
+                    <label className="block text-xs font-medium text-[#0B0F0C] mb-1">What's included</label>
                     <div className="space-y-2">
                       {pkg.deliverables.map((d, i) => (
                         <div key={i} className="flex gap-2">
@@ -753,13 +753,13 @@ export function CreateServicePage() {
                             value={d}
                             onChange={(e) => updatePackageDeliverable(pkg.tier, i, e.target.value)}
                             aria-label={`${meta.label} package — deliverable ${i + 1}`}
-                            className="flex-1 px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white text-sm"
+                            className="flex-1 px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white text-sm"
                             placeholder={i === 0 ? `e.g., ${meta.label} design with 3 pages` : 'Another deliverable'}
                           />
                           <button
                             type="button"
                             onClick={() => removeDeliverable(pkg.tier, i)}
-                            className="px-2 text-slate-400 hover:text-red-500 transition-colors"
+                            className="px-2 text-[#6A716B] hover:text-red-500 transition-colors"
                             title="Remove deliverable"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -769,7 +769,7 @@ export function CreateServicePage() {
                       <button
                         type="button"
                         onClick={() => addDeliverable(pkg.tier)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-emerald-600 bg-white border border-emerald-200 rounded-lg hover:bg-emerald-50 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#14861F] bg-white border border-[#C9E6CC] rounded-lg hover:bg-[#EAF5EA] transition-colors"
                       >
                         <Plus className="w-4 h-4" />
                         Add deliverable
@@ -782,9 +782,9 @@ export function CreateServicePage() {
           </div>
 
           {/* Milestone mode */}
-          <div className="mt-5 p-4 rounded-xl border border-slate-200 bg-white">
+          <div className="mt-5 p-4 rounded-xl border border-[#E6E3DB] bg-white">
             <p className="text-sm font-semibold text-slate-900 mb-1.5 flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-emerald-600" />
+              <Layers className="w-4 h-4 text-[#14861F]" />
               Milestone structure
             </p>
             <div className="flex flex-wrap gap-3">
@@ -794,7 +794,7 @@ export function CreateServicePage() {
                 className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
                   formData.milestone_mode === 'single'
                     ? 'bg-emerald-600 border-emerald-600 text-white'
-                    : 'bg-white border-slate-200 text-slate-600 hover:border-emerald-300'
+                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-emerald-300'
                 }`}
               >
                 Single milestone (recommended)
@@ -805,25 +805,25 @@ export function CreateServicePage() {
                 className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
                   formData.milestone_mode === 'multi'
                     ? 'bg-emerald-600 border-emerald-600 text-white'
-                    : 'bg-white border-slate-200 text-slate-600 hover:border-emerald-300'
+                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-emerald-300'
                 }`}
               >
                 One milestone per deliverable
               </button>
             </div>
-            <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+            <p className="text-xs text-[#6A716B] mt-2 leading-relaxed">
               Single: the full package amount is released on delivery. Multi: the amount splits across deliverables
               and each releases as it's delivered. Every milestone has the same escrow protection + fixed 24-hour auto-release.
             </p>
           </div>
 
           {/* Addons */}
-          <div className="mt-5 p-4 rounded-xl border border-slate-200 bg-white">
+          <div className="mt-5 p-4 rounded-xl border border-[#E6E3DB] bg-white">
             <p className="text-sm font-semibold text-slate-900 mb-1.5 flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-emerald-600" />
+              <Zap className="w-4 h-4 text-[#14861F]" />
               Add-ons (optional paid extras)
             </p>
-            <p className="text-xs text-slate-500 mb-3 leading-relaxed">
+            <p className="text-xs text-[#6A716B] mb-3 leading-relaxed">
               Offer extras clients can add at checkout — faster delivery, extra revisions, or anything else you sell.
             </p>
             <div className="flex flex-wrap gap-3 mb-3">
@@ -851,7 +851,7 @@ export function CreateServicePage() {
                 onChange={(e) => setAddonInput({ ...addonInput, title: e.target.value })}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddAddon())}
                 aria-label="Add-on name"
-                className="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 placeholder="e.g., 48-hour fast delivery"
               />
               <input
@@ -862,7 +862,7 @@ export function CreateServicePage() {
                 onChange={(e) => setAddonInput({ ...addonInput, price: e.target.value })}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddAddon())}
                 aria-label="Add-on price"
-                className="w-28 px-3 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="w-28 px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 placeholder={`Price ${currencySymbol()}`}
               />
               <button
@@ -888,13 +888,13 @@ export function CreateServicePage() {
           </div>
 
           {/* 💜 Accept Tips — professional way to win more orders */}
-          <div className="mt-5 p-4 rounded-xl border border-slate-200 bg-white">
+          <div className="mt-5 p-4 rounded-xl border border-[#E6E3DB] bg-white">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
                   <span aria-hidden>💜</span> Accept Tips
                 </p>
-                <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                <p className="text-xs text-[#6A716B] mt-0.5 leading-relaxed">
                   Clients can add an optional tip at checkout — happy clients tip generously and it builds goodwill.
                 </p>
               </div>
@@ -917,9 +917,9 @@ export function CreateServicePage() {
         </div>
 
         {/* Service Features */}
-        <div className="bg-white p-4 rounded-xl border border-slate-100 p-4">
+        <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
           <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-            <Sparkles className="w-4 h-4 text-emerald-600" />
+            <Sparkles className="w-4 h-4 text-[#14861F]" />
             Service Features
           </h2>
 
@@ -930,7 +930,7 @@ export function CreateServicePage() {
                 value={featureInput}
                 onChange={(e) => setFeatureInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddFeature())}
-                className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 placeholder="e.g., Responsive design, SEO optimization, 24/7 support" aria-label="e.g., Responsive design, SEO optimization, 24/7 support" />
               <button
                 type="button"
@@ -944,12 +944,12 @@ export function CreateServicePage() {
           </div>
 
           {formData.features.length > 0 && (
-            <div className="flex flex-wrap gap-3 p-4 bg-slate-50 rounded-xl">
-              <span className="text-sm font-medium text-slate-700">Features:</span>
+            <div className="flex flex-wrap gap-3 p-4 bg-[#F7F6F2] rounded-xl">
+              <span className="text-sm font-medium text-[#0B0F0C]">Features:</span>
               {formData.features.map((feature) => (
                 <span
                   key={feature}
-                  className="px-3 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full flex items-center gap-1"
+                  className="px-3 py-1 bg-[#EAF5EA] text-[#14861F] text-sm font-medium rounded-full flex items-center gap-1"
                 >
                   <Zap className="w-3.5 h-3.5" />
                   {feature}
@@ -973,9 +973,9 @@ export function CreateServicePage() {
         </div>
 
         {/* Tags */}
-        <div className="bg-white p-4 rounded-xl border border-slate-100 p-4">
+        <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
           <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-            <Tag className="w-4 h-4 text-emerald-600" />
+            <Tag className="w-4 h-4 text-[#14861F]" />
             Search Tags
           </h2>
 
@@ -986,7 +986,7 @@ export function CreateServicePage() {
                 value={tagInput}
                 onChange={(e) => setTagInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleCustomTag())}
-                className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                 placeholder="Type a tag and press Enter" aria-label="Type a tag and press Enter" />
               <button
                 type="button"
@@ -1007,8 +1007,8 @@ export function CreateServicePage() {
                 onClick={() => handleAddTag(tag)}
                 className={`px-4 py-2 rounded-full border transition-colors ${
                   formData.tags.includes(tag)
-                    ? 'bg-emerald-100 border-emerald-300 text-emerald-700'
-                    : 'bg-white border-slate-200 text-slate-600 hover:border-emerald-300'
+                    ? 'bg-[#EAF5EA] border-emerald-300 text-[#14861F]'
+                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-emerald-300'
                 }`}
               >
                 {tag}
@@ -1017,12 +1017,12 @@ export function CreateServicePage() {
           </div>
 
           {formData.tags.length > 0 && (
-            <div className="flex flex-wrap gap-3 p-4 bg-slate-50 rounded-xl">
-              <span className="text-sm font-medium text-slate-700">Selected:</span>
+            <div className="flex flex-wrap gap-3 p-4 bg-[#F7F6F2] rounded-xl">
+              <span className="text-sm font-medium text-[#0B0F0C]">Selected:</span>
               {formData.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full flex items-center gap-1"
+                  className="px-3 py-1 bg-[#EAF5EA] text-[#14861F] text-sm font-medium rounded-full flex items-center gap-1"
                 >
                   {tag}
                   <button
@@ -1039,21 +1039,21 @@ export function CreateServicePage() {
         </div>
 
         {/* Requirements */}
-        <div className="bg-white p-4 rounded-xl border border-slate-100 p-4">
+        <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
           <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-            <Shield className="w-4 h-4 text-emerald-600" />
+            <Shield className="w-4 h-4 text-[#14861F]" />
             Client Requirements
           </h2>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">What do you need from the client?</label>
+            <label className="block text-sm font-medium text-[#0B0F0C] mb-2">What do you need from the client?</label>
             <textarea
               rows={4}
               value={formData.requirements}
               onChange={(e) => setFormData({ ...formData, requirements: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
               placeholder="e.g., Brand assets, content, access to hosting, project brief, timeline requirements..." aria-label="e.g., Brand assets, content, access to hosting, project brief, timeline requirements..." />
-            <p className="text-xs text-slate-500 mt-1">List any materials or information you need from the client to start the project</p>
+            <p className="text-xs text-[#6A716B] mt-1">List any materials or information you need from the client to start the project</p>
           </div>
         </div>
 
@@ -1062,7 +1062,7 @@ export function CreateServicePage() {
           <button
             type="button"
             onClick={() => navigate('/dashboard/services')}
-            className="px-6 py-3 text-slate-600 font-medium rounded-xl hover:bg-slate-50 transition-colors"
+            className="px-6 py-3 text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors"
           >
             Cancel
           </button>

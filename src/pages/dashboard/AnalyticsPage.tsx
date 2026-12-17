@@ -87,12 +87,12 @@ export function AnalyticsPage() {
     trendLabel?: string;
     color: string;
   }) => (
-    <div className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm hover:shadow-md transition-all">
+    <div className="bg-white rounded-xl border border-[#E6E3DB] p-5 shadow-sm hover:shadow-md transition-all">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-slate-500 mb-1">{label}</p>
+          <p className="text-sm text-[#6A716B] mb-1">{label}</p>
           <p className={`text-2xl font-bold ${color}`}>{value}</p>
-          {sublabel && <p className="text-xs text-slate-400 mt-1">{sublabel}</p>}
+          {sublabel && <p className="text-xs text-[#6A716B] mt-1">{sublabel}</p>}
         </div>
         <div className={`p-3 rounded-xl ${color.replace('text-', 'bg-').replace('-600', '-50').replace('-500', '-50').replace('-700', '-100')}`}>
           <Icon className={`w-5 h-5 ${color}`} />
@@ -105,7 +105,7 @@ export function AnalyticsPage() {
           ) : trend === 'down' ? (
             <ArrowDown className="w-3.5 h-3.5 text-red-500" />
           ) : null}
-          <span className={trend === 'up' ? 'text-emerald-600' : trend === 'down' ? 'text-red-500' : 'text-slate-400'}>
+          <span className={trend === 'up' ? 'text-[#14861F]' : trend === 'down' ? 'text-red-500' : 'text-[#6A716B]'}>
             {trendLabel}
           </span>
         </div>
@@ -118,7 +118,7 @@ export function AnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <BarChart3 className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -129,19 +129,19 @@ export function AnalyticsPage() {
                 text="All metrics update in real time as contracts, proposals, reviews and payments happen. Success Rate = completed contracts ÷ total contracts. Proposal conversion = accepted proposals ÷ proposals sent. Use the 7d/30d/90d/1y buttons to change the view. Amounts are shown in your country's currency. Every freelancer gets this dashboard free; Premium adds the advanced trend, funnel and category breakdown below it."
               />
             </h1>
-            <p className="text-slate-500 mt-1">Track your performance and growth</p>
+            <p className="text-[#6A716B] mt-1">Track your performance and growth</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={fetchAnalytics}
-            className="p-2.5 text-slate-500 hover:text-slate-700 hover:bg-slate-50 rounded-xl transition-colors min-h-11 min-w-11"
+            className="p-2.5 text-[#6A716B] hover:text-[#0B0F0C] hover:bg-[#F7F6F2] rounded-xl transition-colors min-h-11 min-w-11"
             aria-label="Refresh analytics"
             title="Refresh"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
-          <div className="flex bg-slate-100 rounded-xl p-1 flex-shrink-0">
+          <div className="flex bg-[#F7F6F2] rounded-xl p-1 flex-shrink-0">
             {(['7d', '30d', '90d', '1y'] as const).map((t) => (
               <button
                 key={t}
@@ -149,7 +149,7 @@ export function AnalyticsPage() {
                 className={`px-3 py-2 text-xs font-medium rounded-lg transition-all min-h-[36px] ${
                   timeframe === t
                     ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-700'
+                    : 'text-[#6A716B] hover:text-[#0B0F0C]'
                 }`}
               >
                 {t}
@@ -168,7 +168,7 @@ export function AnalyticsPage() {
               label="Wallet balance"
               value={format(data.totalEarnings)}
               sublabel={`${format(data.monthlyEarnings)} credited this period`}
-              color="text-emerald-600"
+              color="text-[#14861F]"
             />
             <MetricCard
               icon={TrendingUp}
@@ -193,17 +193,17 @@ export function AnalyticsPage() {
           </div>
 
           {/* Earnings Chart */}
-          <div className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
+          <div className="bg-white rounded-xl border border-[#E6E3DB] p-5 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-5">
               <div>
                 <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-1.5">
                   Earnings Overview
                   <InfoTip text="Revenue trend and the monthly breakdown for the last 6 months. Every figure follows your country's currency." />
                 </h2>
-                <p className="text-sm text-slate-500">Monthly earnings for the past 6 months</p>
+                <p className="text-sm text-[#6A716B]">Monthly earnings for the past 6 months</p>
               </div>
               <span
-                className="inline-flex items-center gap-1.5 self-start rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700"
+                className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#C9E6CC] bg-[#EAF5EA] px-3 py-1 text-xs font-semibold text-[#14861F]"
                 title={
                   currencySource === 'profile'
                     ? 'Set from the country on your profile'
@@ -284,30 +284,30 @@ export function AnalyticsPage() {
           </div>
 
           {/* Project Matches */}
-          <div className="bg-white rounded-xl border border-slate-100 p-4 shadow-sm">
+          <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 shadow-sm">
             <div className="flex items-center justify-between mb-2">
               <div>
                 <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-1.5">
                   AI Project Matches
                   <InfoTip text="How well your profile matches available projects." />
                 </h2>
-                <p className="text-sm text-slate-500">Projects matched to your skills</p>
+                <p className="text-sm text-[#6A716B]">Projects matched to your skills</p>
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl p-4">
+              <div className="from-emerald-50 to-teal-50 rounded-xl p-4">
                 <p className="text-xl font-bold text-violet-600">{data.newMatches}</p>
                 <p className="text-sm text-violet-600/70">New Matches</p>
               </div>
-              <div className="bg-gradient-to-r from-orange-50 to-amber-50 rounded-xl p-4">
+              <div className="from-orange-50 to-amber-50 rounded-xl p-4">
                 <p className="text-xl font-bold text-blue-600">{data.totalMatches}</p>
                 <p className="text-sm text-blue-600/70">Total Matches</p>
               </div>
-              <div className="bg-gradient-to-r from-emerald-50 to-green-50 rounded-xl p-4">
-                <p className="text-xl font-bold text-emerald-600">
+              <div className="from-emerald-50 to-green-50 rounded-xl p-4">
+                <p className="text-xl font-bold text-[#14861F]">
                   {data.totalProposals > 0 ? Math.round((data.acceptedProposals / data.totalProposals) * 100) : 0}%
                 </p>
-                <p className="text-sm text-emerald-600/70">Proposal Acceptance</p>
+                <p className="text-sm text-[#14861F]/70">Proposal Acceptance</p>
               </div>
             </div>
           </div>
@@ -317,7 +317,7 @@ export function AnalyticsPage() {
       {data && !isPremium && (
         /* Honest upgrade card: Premium really does unlock the section below,
            so this is an offer, not a fake locked panel over data they own. */
-        <div className="rounded-xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="rounded-xl border border-[#C9E6CC] from-emerald-50 to-teal-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-start gap-3 min-w-0">
             <div className="h-10 w-10 shrink-0 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
               <Gem className="w-5 h-5" />
@@ -327,7 +327,7 @@ export function AnalyticsPage() {
                 Advanced analytics is a Premium feature
                 <Crown className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
               </h2>
-              <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+              <p className="text-xs text-[#0B0F0C] mt-0.5 leading-relaxed">
                 Earnings and views trends, the full proposal funnel, your rating breakdown and your top
                 paying categories — all real-time, all included with Premium. Everything above stays free
                 for every freelancer.
@@ -344,14 +344,14 @@ export function AnalyticsPage() {
       )}
 
       {data && isPremium && advanced && (
-        <section className="rounded-xl border border-emerald-200 bg-white shadow-sm overflow-hidden">
-          <div className="px-5 py-4 border-b border-emerald-100 bg-gradient-to-r from-emerald-50 to-teal-50 flex flex-wrap items-center gap-2">
-            <Gem className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+        <section className="rounded-xl border border-[#C9E6CC] bg-white shadow-sm overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#C9E6CC] from-emerald-50 to-teal-50 flex flex-wrap items-center gap-2">
+            <Gem className="w-4 h-4 text-[#14861F]" aria-hidden="true" />
             <h2 className="text-lg font-semibold text-slate-900">Advanced analytics</h2>
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
               <Crown className="w-3 h-3" aria-hidden="true" /> Premium
             </span>
-            <span className="text-xs text-slate-500">Compared with the previous {timeframe} — updates live</span>
+            <span className="text-xs text-[#6A716B]">Compared with the previous {timeframe} — updates live</span>
           </div>
 
           <div className="p-5 space-y-5">
@@ -372,7 +372,7 @@ export function AnalyticsPage() {
                         ? 'Slower than last period'
                         : 'Flat'
                 }
-                color="text-emerald-600"
+                color="text-[#14861F]"
               />
               <MetricCard
                 icon={Eye}
@@ -410,9 +410,9 @@ export function AnalyticsPage() {
                   { label: 'Avg bid', value: format(advanced.avgBidAmount) },
                   { label: 'Accepted value', value: format(advanced.acceptedBidValue) },
                 ].map((cell) => (
-                  <div key={cell.label} className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+                  <div key={cell.label} className="rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] p-3">
                     <p className="text-lg font-bold text-slate-900 tabular-nums">{cell.value}</p>
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{cell.label}</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6A716B]">{cell.label}</p>
                   </div>
                 ))}
               </div>
@@ -422,18 +422,18 @@ export function AnalyticsPage() {
             <div>
               <h3 className="text-sm font-bold text-slate-900 mb-2">Top categories by completed value</h3>
               {advanced.topCategories.length === 0 ? (
-                <p className="text-xs text-slate-500 rounded-xl border border-dashed border-slate-200 p-4">
+                <p className="text-xs text-[#6A716B] rounded-xl border border-dashed border-[#E6E3DB] p-4">
                   No completed contracts with a readable category in this period yet — this fills in as
                   contracts complete.
                 </p>
               ) : (
-                <ul className="divide-y divide-slate-100 rounded-xl border border-slate-100">
+                <ul className="divide-y divide-slate-100 rounded-xl border border-[#E6E3DB]">
                   {advanced.topCategories.map((cat) => (
                     <li key={cat.category} className="flex items-center justify-between gap-3 px-4 py-3">
-                      <span className="text-sm font-medium text-slate-700 truncate">{cat.category}</span>
+                      <span className="text-sm font-medium text-[#0B0F0C] truncate">{cat.category}</span>
                       <span className="text-sm font-bold text-slate-900 tabular-nums shrink-0">
                         {format(cat.earnings)}
-                        <span className="ml-2 text-xs font-medium text-slate-400">{cat.contracts} contract{cat.contracts === 1 ? '' : 's'}</span>
+                        <span className="ml-2 text-xs font-medium text-[#6A716B]">{cat.contracts} contract{cat.contracts === 1 ? '' : 's'}</span>
                       </span>
                     </li>
                   ))}

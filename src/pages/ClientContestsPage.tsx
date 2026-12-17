@@ -71,8 +71,8 @@ export function ClientContestsPage() {
       case 'active': return 'bg-green-100 text-green-700';
       case 'judging': return 'bg-yellow-100 text-yellow-700';
       case 'completed': return 'bg-blue-100 text-blue-700';
-      case 'draft': return 'bg-slate-100 text-slate-700';
-      default: return 'bg-slate-100 text-slate-700';
+      case 'draft': return 'bg-[#F7F6F2] text-[#0B0F0C]';
+      default: return 'bg-[#F7F6F2] text-[#0B0F0C]';
     }
   };
 
@@ -102,12 +102,12 @@ export function ClientContestsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl from-amber-500 to-orange-600 flex items-center justify-center">
             <Trophy className="w-5 h-5 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">My Contests <InfoTip title="How contests work" text="Post a prize and a brief, then fund the prize (escrowed + 5% fee) — freelancers can only submit once the prize is protected. After the deadline the contest moves to Judging, you pick 1st/2nd/3rd, and prizes are released to the winners' wallets in real time. Entries, votes and results are all public for transparency." /></h1>
-            <p className="text-slate-500 text-xs">Manage your design and development contests</p>
+            <p className="text-[#6A716B] text-xs">Manage your design and development contests</p>
           </div>
         </div>
         <Link
@@ -121,38 +121,38 @@ export function ClientContestsPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="bg-white p-3 rounded-xl border border-slate-100">
+        <div className="bg-white p-3 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
-            <div className="p-2 bg-emerald-100 rounded-lg"><Trophy className="w-3.5 h-3.5 text-emerald-600" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{stats.total}</p><p className="text-xs text-slate-500">Total</p></div>
+            <div className="p-2 bg-[#EAF5EA] rounded-lg"><Trophy className="w-3.5 h-3.5 text-[#14861F]" /></div>
+            <div><p className="text-lg font-bold text-slate-900">{stats.total}</p><p className="text-xs text-[#6A716B]">Total</p></div>
           </div>
         </div>
 
-        <div className="bg-white p-3 rounded-xl border border-slate-100">
+        <div className="bg-white p-3 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
             <div className="p-2 bg-green-100 rounded-lg"><Clock className="w-3.5 h-3.5 text-green-600" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{stats.active}</p><p className="text-xs text-slate-500">Active</p></div>
+            <div><p className="text-lg font-bold text-slate-900">{stats.active}</p><p className="text-xs text-[#6A716B]">Active</p></div>
           </div>
         </div>
 
-        <div className="bg-white p-3 rounded-xl border border-slate-100">
+        <div className="bg-white p-3 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
-            <div className="p-2 bg-emerald-100 rounded-lg"><IndianRupee className="w-3.5 h-3.5 text-emerald-600" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{formatCurrency(stats.totalPrize)}</p><p className="text-xs text-slate-500">Prizes</p></div>
+            <div className="p-2 bg-[#EAF5EA] rounded-lg"><IndianRupee className="w-3.5 h-3.5 text-[#14861F]" /></div>
+            <div><p className="text-lg font-bold text-slate-900">{formatCurrency(stats.totalPrize)}</p><p className="text-xs text-[#6A716B]">Prizes</p></div>
           </div>
         </div>
 
-        <div className="bg-white p-3 rounded-xl border border-slate-100">
+        <div className="bg-white p-3 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
             <div className="p-2 bg-blue-100 rounded-lg"><Users className="w-3.5 h-3.5 text-blue-600" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{stats.totalSubmissions}</p><p className="text-xs text-slate-500">Submissions</p></div>
+            <div><p className="text-lg font-bold text-slate-900">{stats.totalSubmissions}</p><p className="text-xs text-[#6A716B]">Submissions</p></div>
           </div>
         </div>
       </div>
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-2">
-        <Filter className="w-4 h-4 text-slate-400" />
+        <Filter className="w-4 h-4 text-[#6A716B]" />
         {(['all', 'active', 'judging', 'completed', 'draft'] as StatusFilter[]).map((status) => (
           <button
             key={status}
@@ -160,7 +160,7 @@ export function ClientContestsPage() {
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
               statusFilter === status
                 ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-slate-200'
             }`}
           >
             {status === 'all' ? 'All' : status.charAt(0).toUpperCase() + status.slice(1)}
@@ -176,13 +176,13 @@ export function ClientContestsPage() {
       {/* Contests List */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="animate-spin h-8 w-8 text-emerald-600" />
+          <Loader2 className="animate-spin h-8 w-8 text-[#14861F]" />
         </div>
       ) : filteredContests.length === 0 ? (
-        <div className="bg-white rounded-xl border border-slate-200 p-4 text-center">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
           <Trophy className="w-12 h-12 text-slate-300 mx-auto mb-2" />
           <h3 className="text-lg font-bold text-slate-900 mb-1">No contests yet</h3>
-          <p className="text-slate-500 text-xs mb-3">Create your first contest to start receiving submissions</p>
+          <p className="text-[#6A716B] text-xs mb-3">Create your first contest to start receiving submissions</p>
           <Link
             to="/client/contests/create"
             className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all"
@@ -197,18 +197,18 @@ export function ClientContestsPage() {
             {filteredContests
               .slice((page - 1) * pageSize, page * pageSize)
               .map((contest) => (
-            <div key={contest.id} className="bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md transition-all">
+            <div key={contest.id} className="bg-white rounded-xl border border-[#E6E3DB] p-4 hover:shadow-md transition-all">
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                 <div className="flex-1">
                   <div className="flex items-center gap-1.5 mb-2">
                     <span className={`px-3 py-1 rounded-full text-xs font-bold ${getStatusColor(contest.status)}`}>
                       {contest.status.charAt(0).toUpperCase() + contest.status.slice(1)}
                     </span>
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#EAF5EA] text-[#14861F]">
                       {contest.contest_type.charAt(0).toUpperCase() + contest.contest_type.slice(1)}
                     </span>
                     {contest.prize_funded ? (
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center gap-1">
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC] flex items-center gap-1">
                         <ShieldCheck className="w-4 h-4" /> Escrowed
                       </span>
                     ) : (
@@ -220,27 +220,27 @@ export function ClientContestsPage() {
                   
                   <Link
                     to={`/contests/${contest.id}`}
-                    className="font-display text-xl font-bold text-slate-900 hover:text-emerald-600 transition-colors"
+                    className="font-display text-xl font-bold text-slate-900 hover:text-[#14861F] transition-colors"
                   >
                     {contest.title}
                   </Link>
                   
-                  <p className="text-slate-500 text-sm mt-1 line-clamp-3">{contest.description}</p>
+                  <p className="text-[#6A716B] text-sm mt-1 line-clamp-3">{contest.description}</p>
                   
                   <div className="flex flex-wrap items-center gap-3 mt-3 text-sm">
-                    <div className="flex items-center gap-1 text-slate-500">
+                    <div className="flex items-center gap-1 text-[#6A716B]">
                       <Calendar className="w-4 h-4" />
                       Ends {new Date(contest.end_date).toLocaleDateString()}
                     </div>
-                    <div className="flex items-center gap-1 text-slate-500">
+                    <div className="flex items-center gap-1 text-[#6A716B]">
                       <Clock className="w-4 h-4" />
                       {getTimeRemaining(contest.end_date)}
                     </div>
-                    <div className="flex items-center gap-1 text-slate-500">
+                    <div className="flex items-center gap-1 text-[#6A716B]">
                       <Users className="w-4 h-4" />
                       {contest.submission_count} submissions
                     </div>
-                    <div className="flex items-center gap-1 text-emerald-600 font-semibold">
+                    <div className="flex items-center gap-1 text-[#14861F] font-semibold">
                       <IndianRupee className="w-4 h-4" />
                       {contest.prize_amount.toLocaleString()}
                     </div>
@@ -270,7 +270,7 @@ export function ClientContestsPage() {
                   )}
                   <Link
                     to={`/contests/${contest.id}`}
-                    className="p-3 bg-slate-100 hover:bg-emerald-100 text-slate-600 hover:text-emerald-600 rounded-xl transition-colors"
+                    className="p-3 bg-[#F7F6F2] hover:bg-[#EAF5EA] text-[#0B0F0C] hover:text-[#14861F] rounded-xl transition-colors"
                     title="View"
                   >
                     <Eye className="w-4 h-4" />
@@ -278,7 +278,7 @@ export function ClientContestsPage() {
                   {!contest.prize_funded && contest.status !== 'completed' && contest.status !== 'cancelled' && (
                     <button
                       onClick={() => setDeleteConfirm(contest.id)}
-                      className="p-3 bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 rounded-xl transition-colors"
+                      className="p-3 bg-[#F7F6F2] hover:bg-red-100 text-[#0B0F0C] hover:text-red-600 rounded-xl transition-colors"
                       title="Delete"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -287,7 +287,7 @@ export function ClientContestsPage() {
                   {contest.prize_funded && !contest.prize_released && contest.status !== 'completed' && contest.status !== 'cancelled' && (
                     <button
                       onClick={() => setDeleteConfirm(contest.id)}
-                      className="p-3 bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-600 rounded-xl transition-colors"
+                      className="p-3 bg-[#F7F6F2] hover:bg-amber-100 text-[#0B0F0C] hover:text-amber-600 rounded-xl transition-colors"
                       title="Cancel and refund the escrowed prize"
                     >
                       <RotateCcw className="w-4 h-4" />

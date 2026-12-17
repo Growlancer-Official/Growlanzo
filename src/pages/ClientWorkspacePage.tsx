@@ -749,7 +749,7 @@ export function ClientWorkspacePage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[80vh]">
-        <Loader2 className="animate-spin h-8 w-8 text-emerald-600" />
+        <Loader2 className="animate-spin h-8 w-8 text-[#14861F]" />
       </div>
     )
   }
@@ -758,20 +758,20 @@ export function ClientWorkspacePage() {
     return (
       <div className="space-y-4">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Workspace <InfoTip title="Workspace overview" text="Your active contracts live here — milestones, deliverables, messaging, escrow payments and file sharing. Each contract is independent; work with multiple freelancers simultaneously without any overlap." /></h1>
-            <p className="text-slate-500">Manage your active projects</p>
+            <p className="text-[#6A716B]">Manage your active projects</p>
           </div>
         </div>
-        <div className="bg-white rounded-xl p-12 border border-slate-100 text-center">
-          <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-2">
-            <Briefcase className="w-7 h-7 text-slate-400" />
+        <div className="bg-white rounded-xl p-12 border border-[#E6E3DB] text-center">
+          <div className="w-20 h-20 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
+            <Briefcase className="w-7 h-7 text-[#6A716B]" />
           </div>
           <h3 className="font-display text-xl font-bold text-slate-900 mb-2">No Active Contracts</h3>
-          <p className="text-slate-500 max-w-md mx-auto mb-3">
+          <p className="text-[#6A716B] max-w-md mx-auto mb-3">
             You don't have any active contracts yet. Post a project and hire a freelancer to get started!
           </p>
         </div>
@@ -782,7 +782,7 @@ export function ClientWorkspacePage() {
   if (!selectedContract && contracts.length > 0) {
     return (
       <div className="flex items-center justify-center min-h-[80vh]">
-        <Loader2 className="animate-spin h-8 w-8 text-emerald-600" />
+        <Loader2 className="animate-spin h-8 w-8 text-[#14861F]" />
       </div>
     )
   }
@@ -790,23 +790,23 @@ export function ClientWorkspacePage() {
   return (
     <div className="space-y-1.5">
       {/* Top Banner / Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white/60 backdrop-blur-md border border-slate-100 p-5 rounded-xl shadow-sm">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white/60 border border-[#E6E3DB] p-5 rounded-xl shadow-sm">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-slate-900">Collaboration Workspace</h1>
-            <p className="text-sm text-slate-500">
-              Working with <span className="font-semibold text-slate-700">{selectedContract?.freelancer?.name || 'Freelancer'}</span>
+            <p className="text-sm text-[#6A716B]">
+              Working with <span className="font-semibold text-[#0B0F0C]">{selectedContract?.freelancer?.name || 'Freelancer'}</span>
               {(selectedContract?.freelancer as any)?.is_pro && (
                 <ProBadge size="xs" className="ml-1" />
               )}
               {freelancerRating !== null && freelancerReviewCount > 0 && (
-                <span className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-600">
+                <span className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-[#0B0F0C]">
                   <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
                   {freelancerRating.toFixed(1)}
-                  <span className="text-slate-400 font-medium">({freelancerReviewCount})</span>
+                  <span className="text-[#6A716B] font-medium">({freelancerReviewCount})</span>
                 </span>
               )}
               {freelancerCerts.length > 0 && (
@@ -822,12 +822,12 @@ export function ClientWorkspacePage() {
                     </span>
                   ))}
                   {freelancerCerts.length > 3 && (
-                    <span className="text-xs font-bold text-slate-500">+{freelancerCerts.length - 3} more</span>
+                    <span className="text-xs font-bold text-[#6A716B]">+{freelancerCerts.length - 3} more</span>
                   )}
                 </span>
               )}
               {selectedContract?.escrow_funded && (
-                <span className="ml-2 inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full">
+                <span className="ml-2 inline-flex items-center gap-1 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs font-bold rounded-full">
                   <ShieldCheck className="w-4 h-4" />
                   Escrow Funded
                 </span>
@@ -837,13 +837,13 @@ export function ClientWorkspacePage() {
         </div>
 
         {/* Dynamic Nav Tabs */}
-        <div className="flex items-center bg-slate-100/80 p-1.5 rounded-xl border border-slate-200/50 self-start lg:self-center">
+        <div className="flex items-center bg-[#F7F6F2]/80 p-1.5 rounded-xl border border-[#E6E3DB]/50 self-start lg:self-center">
           <button
             onClick={() => setActiveTab('chat')}
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
               activeTab === 'chat'
-                ? 'bg-white text-emerald-600 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#14861F] shadow-sm'
+                : 'text-[#0B0F0C] hover:text-slate-900'
             }`}
           >
             <MessageSquare className="w-4 h-4" />
@@ -854,8 +854,8 @@ export function ClientWorkspacePage() {
             onClick={() => setActiveTab('canvas')}
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
               activeTab === 'canvas'
-                ? 'bg-white text-emerald-600 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#14861F] shadow-sm'
+                : 'text-[#0B0F0C] hover:text-slate-900'
             }`}
           >
             <Laptop className="w-4 h-4" />
@@ -866,8 +866,8 @@ export function ClientWorkspacePage() {
             onClick={() => setActiveTab('milestones')}
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
               activeTab === 'milestones'
-                ? 'bg-white text-emerald-600 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#14861F] shadow-sm'
+                : 'text-[#0B0F0C] hover:text-slate-900'
             }`}
           >
             <ClipboardList className="w-4 h-4" />
@@ -879,7 +879,7 @@ export function ClientWorkspacePage() {
         <div className="flex flex-wrap items-center gap-3">
           {selectedContract?.status === 'completed' &&
             (reviewedContractIds.has(selectedContract.id) ? (
-              <span className="inline-flex items-center gap-3 px-4 py-2.5 bg-emerald-50 text-emerald-700 rounded-xl text-sm font-medium">
+              <span className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#EAF5EA] text-[#14861F] rounded-xl text-sm font-medium">
                 <Check className="w-4 h-4" />
                 Review Submitted
               </span>
@@ -932,7 +932,7 @@ export function ClientWorkspacePage() {
                 window.history.pushState(null, '', `/client/workspace/${contract.id}`)
               }
             }}
-            className="px-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm"
+            className="px-4 py-2.5 bg-white border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] text-sm"
           >
             {contracts.map((contract) => (
               <option key={contract.id} value={contract.id}>
@@ -945,7 +945,7 @@ export function ClientWorkspacePage() {
 
       {/* Platform Policy — protect both sides (full-width) */}
       <div className="rounded-xl overflow-hidden border border-blue-200 shadow-sm">
-        <div className="bg-gradient-to-r from-emerald-700 to-teal-700 px-2.5 py-4 flex items-center gap-1.5">
+        <div className="from-emerald-700 to-teal-700 px-2.5 py-4 flex items-center gap-1.5">
           <div className="w-7 h-7 bg-white/15 rounded-xl flex items-center justify-center shrink-0">
             <Shield className="w-4 h-4 text-white" />
           </div>
@@ -956,19 +956,19 @@ export function ClientWorkspacePage() {
         </div>
         <div className="bg-blue-50/60 px-2.5 py-4 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
           <div className="flex items-start gap-3.5">
-            <div className="w-4 h-4 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 mt-0.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <div className="w-4 h-4 rounded-full bg-[#EAF5EA] flex items-center justify-center shrink-0 mt-0.5">
+              <ShieldCheck className="w-4 h-4 text-[#14861F]" />
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-xs text-[#0B0F0C] leading-relaxed">
               <span className="font-bold text-slate-900">Escrow Protection.</span> All payments are held in
               Growlanzo’s escrow ledger — release funds to the freelancer only after you approve the complete work.
             </p>
           </div>
           <div className="flex items-start gap-3.5">
-            <div className="w-4 h-4 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 mt-0.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <div className="w-4 h-4 rounded-full bg-[#EAF5EA] flex items-center justify-center shrink-0 mt-0.5">
+              <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-xs text-[#0B0F0C] leading-relaxed">
               <span className="font-bold text-slate-900">Release escrow only after approving work.</span> Review every
               deliverable before releasing — once released, funds go to the freelancer. Approve only when you are fully
               satisfied with the delivered work.
@@ -978,7 +978,7 @@ export function ClientWorkspacePage() {
             <div className="w-4 h-4 rounded-full bg-violet-100 flex items-center justify-center shrink-0 mt-0.5">
               <Clock className="w-4 h-4 text-violet-600" />
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-xs text-[#0B0F0C] leading-relaxed">
               <span className="font-bold text-slate-900">Review window & auto-release.</span> Once a freelancer delivers,
               a fixed <strong>24-hour</strong> review window starts and a live timer shows on both sides. If you don't
               respond in time, the escrow{' '}
@@ -990,7 +990,7 @@ export function ClientWorkspacePage() {
             <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center shrink-0 mt-0.5">
               <AlertTriangle className="w-4 h-4 text-red-600" />
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-xs text-[#0B0F0C] leading-relaxed">
               <span className="font-bold text-slate-900">You cannot pay freelancers outside Growlanzo.</span> All payments
               must happen through Growlanzo Escrow. Paying outside the platform is a violation of our policy — the
               freelancer can report it, and repeat violations lead to <span className="font-bold text-red-600">suspension
@@ -1001,7 +1001,7 @@ export function ClientWorkspacePage() {
             <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center shrink-0 mt-0.5">
               <AlertTriangle className="w-4 h-4 text-red-600" />
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-xs text-[#0B0F0C] leading-relaxed">
               <span className="font-bold text-slate-900">Freelancer asks for outside payment? Report them.</span>
               Freelancers requesting off-platform payments can be{' '}
               <span className="font-bold text-red-600">suspended or permanently banned</span>. Your money stays protected.
@@ -1011,7 +1011,7 @@ export function ClientWorkspacePage() {
             <div className="w-4 h-4 rounded-full bg-blue-100 flex items-center justify-center shrink-0 mt-0.5">
               <RotateCcw className="w-4 h-4 text-blue-600" />
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-xs text-[#0B0F0C] leading-relaxed">
               <span className="font-bold text-slate-900">Refunds.</span> If work is not delivered or you are not satisfied,
               raise a <span className="font-medium">refund request / dispute</span> from this workspace. The escrowed amount
               is refunded to you when the freelancer accepts or when our team rules in your favour.
@@ -1021,7 +1021,7 @@ export function ClientWorkspacePage() {
             <div className="w-4 h-4 rounded-full bg-indigo-100 flex items-center justify-center shrink-0 mt-0.5">
               <CheckCircle2 className="w-4 h-4 text-indigo-600" />
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-xs text-[#0B0F0C] leading-relaxed">
               <span className="font-bold text-slate-900">Revisions.</span> Your service includes free revisions
               (shown before you order). If you request more, the freelancer may charge their published extra-revision
               rate or a mutually agreed price. Agree on the price before extra work begins — never ask freelancers
@@ -1029,10 +1029,10 @@ export function ClientWorkspacePage() {
             </p>
           </div>
           <div className="flex items-start gap-3.5">
-            <div className="w-4 h-4 rounded-full bg-slate-100 flex items-center justify-center shrink-0 mt-0.5">
-              <Shield className="w-4 h-4 text-slate-600" />
+            <div className="w-4 h-4 rounded-full bg-[#F7F6F2] flex items-center justify-center shrink-0 mt-0.5">
+              <Shield className="w-4 h-4 text-[#0B0F0C]" />
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-xs text-[#0B0F0C] leading-relaxed">
               <span className="font-bold text-slate-900">Legal.</span> All payments, refunds and disputes are governed by
               Growlanzo's Terms of Service, Escrow Policy and Refund Policy. These rules apply to every project on the platform.
             </p>
@@ -1049,19 +1049,19 @@ export function ClientWorkspacePage() {
               {activeTab === 'chat' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-1.5">
                   {/* Messages */}
-                  <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 shadow-sm flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
-                    <div className="p-4 border-b border-slate-100 bg-slate-50/50 rounded-t-2xl flex items-center gap-1.5">
-                      <div className="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center shrink-0">
+                  <div className="lg:col-span-2 bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
+                    <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl flex items-center gap-1.5">
+                      <div className="w-8 h-8 bg-[#EAF5EA] text-[#14861F] rounded-full flex items-center justify-center shrink-0">
                         <MessageSquare className="w-4 h-4" />
                       </div>
                       <div>
                         <h3 className="font-semibold text-slate-900">Project Chat Room</h3>
-                        <p className="text-xs text-slate-500">Secure real-time correspondence with {selectedContract.freelancer?.name}</p>
+                        <p className="text-xs text-[#6A716B]">Secure real-time correspondence with {selectedContract.freelancer?.name}</p>
                       </div>
                     </div>
                     <div className="flex-1 overflow-y-auto p-4 space-y-4">
                         {messages.length === 0 && (
-                          <div className="flex flex-col items-center justify-center h-full text-slate-400">
+                          <div className="flex flex-col items-center justify-center h-full text-[#6A716B]">
                             <MessageSquare className="h-12 w-12 mb-3 opacity-50" />
                             <p>No messages yet. Start the conversation!</p>
                           </div>
@@ -1075,17 +1075,17 @@ export function ClientWorkspacePage() {
                               className={`max-w-[80%] rounded-xl px-4 py-2.5 ${
                                 msg.sender_id === user?.id
                                   ? 'bg-emerald-600 text-white rounded-br-md'
-                                  : 'bg-slate-100 text-slate-900 rounded-bl-md'
+                                  : 'bg-[#F7F6F2] text-slate-900 rounded-bl-md'
                               }`}
                             >
                               {msg.sender_id !== user?.id && (
-                                <p className="text-xs font-medium text-slate-500 mb-1">
+                                <p className="text-xs font-medium text-[#6A716B] mb-1">
                                   {msg.sender?.name || 'Unknown'}
                                 </p>
                               )}
                               <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
                               <p className={`text-xs mt-1 ${
-                                msg.sender_id === user?.id ? 'text-emerald-200' : 'text-slate-400'
+                                msg.sender_id === user?.id ? 'text-emerald-200' : 'text-[#6A716B]'
                               }`}>
                                 {safeFormatTime(msg.created_at, { hour: '2-digit', minute: '2-digit' })}
                               </p>
@@ -1096,7 +1096,7 @@ export function ClientWorkspacePage() {
                       </div>
 
                       {/* Message Input */}
-                      <div className="p-4 border-t border-slate-100 bg-slate-50/50 rounded-b-2xl">
+                      <div className="p-4 border-t border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-b-2xl">
                         <div className="flex items-center gap-3">
                           <button
                             onClick={() => {
@@ -1104,7 +1104,7 @@ export function ClientWorkspacePage() {
                               setUploadError(null)
                               setUploadBlocked(false)
                             }}
-                            className="p-2 text-slate-400 hover:text-slate-600 transition-colors min-h-11 min-w-11"
+                            className="p-2 text-[#6A716B] hover:text-[#0B0F0C] transition-colors min-h-11 min-w-11"
                             title="Attach file"
                           >
                             <Paperclip className="h-5 w-5" />
@@ -1120,7 +1120,7 @@ export function ClientWorkspacePage() {
                               }
                             }}
                             placeholder="Type your message..."
-                            className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Type your message..." />
+                            className="flex-1 px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Type your message..." />
                           <button
                             onClick={() => void handleSendMessage()}
                             disabled={!newMessage.trim() || sendingMessage}
@@ -1138,8 +1138,8 @@ export function ClientWorkspacePage() {
                     </div>
 
                   {/* Shared Assets */}
-                  <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
-                    <div className="p-4 border-b border-slate-100 bg-slate-50/50 rounded-t-2xl">
+                  <div className="bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
+                    <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl">
                       <div className="flex items-center justify-between">
                         <h3 className="font-semibold text-slate-900 flex items-center gap-3">
                           <FileText className="h-4 w-4" />
@@ -1151,7 +1151,7 @@ export function ClientWorkspacePage() {
                             setUploadError(null)
                             setUploadBlocked(false)
                           }}
-                          className="text-sm text-emerald-600 hover:text-emerald-700"
+                          className="text-sm text-[#14861F] hover:text-[#14861F]"
                         >
                           + Upload
                         </button>
@@ -1159,15 +1159,15 @@ export function ClientWorkspacePage() {
                     </div>
                     <div className="flex-1 overflow-y-auto">
                       {contractFiles.length === 0 ? (
-                        <div className="p-4 text-center text-slate-500 text-sm">
-                          <FileText className="h-8 w-8 mx-auto mb-2 opacity-50 text-slate-400" />
+                        <div className="p-4 text-center text-[#6A716B] text-sm">
+                          <FileText className="h-8 w-8 mx-auto mb-2 opacity-50 text-[#6A716B]" />
                           <p>No files shared yet</p>
                         </div>
                       ) : (
                         contractFiles.map((file: any) => (
                           <div
                             key={file.id}
-                            className="p-4 border-b border-slate-200 hover:bg-slate-100 transition-colors"
+                            className="p-4 border-b border-[#E6E3DB] hover:bg-[#F7F6F2] transition-colors"
                           >
                             <div className="flex items-start justify-between">
                               <div className="flex-1 min-w-0 break-words">
@@ -1175,11 +1175,11 @@ export function ClientWorkspacePage() {
                                   {file.file_name || file.name}
                                 </p>
                                 {file.description && (
-                                  <p className="text-xs text-slate-500 mt-0.5 truncate">
+                                  <p className="text-xs text-[#6A716B] mt-0.5 truncate">
                                     {file.description}
                                   </p>
                                 )}
-                                <p className="text-xs text-slate-400 mt-1">
+                                <p className="text-xs text-[#6A716B] mt-1">
                                   {file.file_size
                                     ? `${(file.file_size / 1024).toFixed(1)} KB`
                                     : ''}
@@ -1190,7 +1190,7 @@ export function ClientWorkspacePage() {
                                   href={file.public_url || file.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="p-1.5 text-slate-400 hover:text-emerald-600 transition-colors"
+                                  className="p-1.5 text-[#6A716B] hover:text-[#14861F] transition-colors"
                                   title="Download"
                                 >
                                   <Download className="h-4 w-4" />
@@ -1198,7 +1198,7 @@ export function ClientWorkspacePage() {
                                 {file.uploaded_by === user?.id && (
                                   <button
                                     onClick={() => void handleDeleteFile(file.id)}
-                                    className="p-1.5 text-slate-400 hover:text-red-600 transition-colors min-h-11 min-w-11"
+                                    className="p-1.5 text-[#6A716B] hover:text-red-600 transition-colors min-h-11 min-w-11"
                                     title="Delete"
                                   >
                                     <Trash2 className="h-4 w-4" />
@@ -1218,8 +1218,8 @@ export function ClientWorkspacePage() {
               {activeTab === 'canvas' && (
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-1.5">
                   {/* Live Task Board */}
-                  <div className="lg:col-span-3 bg-white rounded-xl border border-slate-200/80 shadow-sm flex flex-col">
-                    <div className="p-4 border-b border-slate-100 bg-slate-50/50 rounded-t-2xl">
+                  <div className="lg:col-span-3 bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col">
+                    <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl">
                       <h3 className="font-semibold text-slate-900 flex items-center gap-3">
                         <ClipboardList className="h-4 w-4" />
                         Live Task Board
@@ -1239,8 +1239,8 @@ export function ClientWorkspacePage() {
                   </div>
 
                   {/* Collaborative Scratchpad */}
-                  <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 shadow-sm flex flex-col">
-                    <div className="p-4 border-b border-slate-100 bg-slate-50/50 rounded-t-2xl">
+                  <div className="lg:col-span-2 bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col">
+                    <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl">
                       <div className="flex items-center justify-between">
                         <h3 className="font-semibold text-slate-900 flex items-center gap-3">
                           <FileText className="h-4 w-4" />
@@ -1251,7 +1251,7 @@ export function ClientWorkspacePage() {
                             ? 'text-green-600'
                             : notesSaveStatus === 'saving'
                             ? 'text-yellow-600'
-                            : 'text-slate-400'
+                            : 'text-[#6A716B]'
                         }`}>
                           {notesSaveStatus === 'saved' && <><Check className="h-3 w-3" /> Saved</>}
                           {notesSaveStatus === 'saving' && <><Loader2 className="h-3 w-3 animate-spin" /> Saving...</>}
@@ -1264,7 +1264,7 @@ export function ClientWorkspacePage() {
                         value={notesText}
                         onChange={handleNoteChange}
                         placeholder="Share notes, ideas, or requirements with your freelancer..."
-                        className="w-full h-[calc(100vh-24rem)] p-4 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Share notes, ideas, or requirements with your freelancer..." />
+                        className="w-full h-[calc(100vh-24rem)] p-4 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Share notes, ideas, or requirements with your freelancer..." />
                     </div>
                   </div>
                 </div>
@@ -1274,7 +1274,7 @@ export function ClientWorkspacePage() {
               {activeTab === 'milestones' && (
                 <div className="space-y-1.5">
                   {/* Timeline */}
-                  <div className="bg-white rounded-xl border border-slate-200/80 p-6">
+                  <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-6">
                     <h3 className="text-lg font-semibold text-slate-900 mb-2">
                       Contract Timeline
                     </h3>
@@ -1287,11 +1287,11 @@ export function ClientWorkspacePage() {
                               ? 'bg-green-100'
                               : event.status === 'current'
                               ? 'bg-amber-100'
-                              : 'bg-slate-100'
+                              : 'bg-[#F7F6F2]'
                           }`}>
-                            {event.icon === 'file' && <FileText className={`h-4 w-4 ${event.status === 'completed' ? 'text-green-600' : 'text-slate-400'}`} />}
-                            {event.icon === 'rupee' && <IndianRupee className={`h-4 w-4 ${event.status === 'completed' ? 'text-green-600' : event.status === 'current' ? 'text-amber-600' : 'text-slate-400'}`} />}
-                            {event.icon === 'check' && <CheckCircle2 className={`h-4 w-4 ${event.status === 'completed' ? 'text-green-600' : event.status === 'current' ? 'text-amber-600' : 'text-slate-400'}`} />}
+                            {event.icon === 'file' && <FileText className={`h-4 w-4 ${event.status === 'completed' ? 'text-green-600' : 'text-[#6A716B]'}`} />}
+                            {event.icon === 'rupee' && <IndianRupee className={`h-4 w-4 ${event.status === 'completed' ? 'text-green-600' : event.status === 'current' ? 'text-amber-600' : 'text-[#6A716B]'}`} />}
+                            {event.icon === 'check' && <CheckCircle2 className={`h-4 w-4 ${event.status === 'completed' ? 'text-green-600' : event.status === 'current' ? 'text-amber-600' : 'text-[#6A716B]'}`} />}
                             {event.icon === 'alert' && <AlertCircle className="h-4 w-4 text-red-500" />}
                           </div>
                           <div className="flex-1 pt-1">
@@ -1300,11 +1300,11 @@ export function ClientWorkspacePage() {
                                 ? 'text-green-700'
                                 : event.status === 'current'
                                 ? 'text-amber-700'
-                                : 'text-slate-500'
+                                : 'text-[#6A716B]'
                             }`}>
                               {event.title}
                             </h4>
-                            <p className="text-sm text-slate-500 mt-0.5">{event.description}</p>
+                            <p className="text-sm text-[#6A716B] mt-0.5">{event.description}</p>
                           </div>
                         </div>
                       ))}
@@ -1312,12 +1312,12 @@ export function ClientWorkspacePage() {
                   </div>
 
                   {/* Milestones */}
-                  <div className="bg-white rounded-xl border border-slate-200/80 p-6">
+                  <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-6">
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="text-lg font-semibold text-slate-900">
                         Milestones
                       </h3>
-                      <span className="text-sm text-slate-500">
+                      <span className="text-sm text-[#6A716B]">
                         {milestoneProgress.completed} of {milestoneProgress.total} completed
                       </span>
                     </div>
@@ -1334,7 +1334,7 @@ export function ClientWorkspacePage() {
                         <Clock className="h-4 w-4 text-violet-600" />
                         Review window: 24 hours (fixed)
                       </p>
-                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                      <p className="text-xs text-[#0B0F0C] mt-1 leading-relaxed">
                         After delivery you have exactly 24 hours to review and release early. If you do not respond, the
                         escrow releases to the freelancer automatically. Both sides see the same live countdown, and the
                         window cannot be extended.
@@ -1345,7 +1345,7 @@ export function ClientWorkspacePage() {
                       {milestones.map((milestone, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center justify-between p-3 bg-slate-50 rounded-lg"
+                          className="flex items-center justify-between p-3 bg-[#F7F6F2] rounded-lg"
                         >
                           <div className="flex items-center gap-1.5">
                             <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
@@ -1366,7 +1366,7 @@ export function ClientWorkspacePage() {
                                 {milestone.title}
                               </p>
                               {milestone.description && (
-                                <p className="text-xs text-slate-500 mt-0.5">
+                                <p className="text-xs text-[#6A716B] mt-0.5">
                                   {milestone.description}
                                 </p>
                               )}
@@ -1386,7 +1386,7 @@ export function ClientWorkspacePage() {
                             <p className="text-sm font-medium text-slate-900">
                               {formatCurrency(milestone.amount)}
                             </p>
-                            <p className="text-xs text-slate-500 capitalize">
+                            <p className="text-xs text-[#6A716B] capitalize">
                               {milestone.status === 'in_progress' ? 'In Progress' : milestone.status === 'delivered' ? 'Delivered' : milestone.status}
                             </p>
                           </div>
@@ -1394,7 +1394,7 @@ export function ClientWorkspacePage() {
                       ))}
                       {milestones.length === 0 && (
                         <div className="text-center py-4">
-                          <p className="text-sm text-slate-500">
+                          <p className="text-sm text-[#6A716B]">
                             Full contract escrow — no milestones.
                           </p>
                           {(selectedContract as any).delivered_at ? (
@@ -1405,7 +1405,7 @@ export function ClientWorkspacePage() {
                               itemLabel="Full project"
                             />
                           ) : (
-                            <p className="text-xs text-slate-400 mt-1">
+                            <p className="text-xs text-[#6A716B] mt-1">
                               Once the freelancer delivers, a fixed 24-hour review window starts and both sides see the same live timer.
                             </p>
                           )}
@@ -1415,24 +1415,24 @@ export function ClientWorkspacePage() {
                   </div>
 
                   {/* Escrow Actions */}
-                  <div className="bg-white rounded-xl border border-slate-200/80 p-6">
+                  <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-6">
                     <h3 className="text-lg font-semibold text-slate-900 mb-2">
                       Escrow & Payment
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                      <div className="p-4 bg-slate-50 rounded-lg">
-                        <p className="text-sm text-slate-500 mb-1">Total Amount</p>
+                      <div className="p-4 bg-[#F7F6F2] rounded-lg">
+                        <p className="text-sm text-[#6A716B] mb-1">Total Amount</p>
                         <p className="text-xl font-bold text-slate-900">
                           {formatCurrency(selectedContract.amount)}
                         </p>
                       </div>
-                      <div className="p-4 bg-slate-50 rounded-lg">
-                        <p className="text-sm text-slate-500 mb-1">Status</p>
+                      <div className="p-4 bg-[#F7F6F2] rounded-lg">
+                        <p className="text-sm text-[#6A716B] mb-1">Status</p>
                         <div className="flex items-center gap-3 mt-1">
                           {selectedContract.escrow_funded ? (
                             <ShieldCheck className="h-5 w-5 text-green-500" />
                           ) : (
-                            <Lock className="h-5 w-5 text-slate-400" />
+                            <Lock className="h-5 w-5 text-[#6A716B]" />
                           )}
                           <p className="text-lg font-semibold text-slate-900">
                             {/* After a full release the escrow row flips to
@@ -1447,8 +1447,8 @@ export function ClientWorkspacePage() {
                           </p>
                         </div>
                       </div>
-                      <div className="p-4 bg-slate-50 rounded-lg">
-                        <p className="text-sm text-slate-500 mb-1">Contract Status</p>
+                      <div className="p-4 bg-[#F7F6F2] rounded-lg">
+                        <p className="text-sm text-[#6A716B] mb-1">Contract Status</p>
                         <p className="text-lg font-semibold text-slate-900 capitalize">
                           {selectedContract.status.replace('_', ' ')}
                         </p>
@@ -1492,7 +1492,7 @@ export function ClientWorkspacePage() {
                         <button
                           onClick={() => setShowRefundModal(true)}
                           disabled={!!activeRefund}
-                          className="inline-flex items-center px-3 py-3 bg-slate-100 text-slate-700 rounded-xl hover:bg-slate-200 disabled:opacity-50 transition-colors font-medium"
+                          className="inline-flex items-center px-3 py-3 bg-[#F7F6F2] text-[#0B0F0C] rounded-xl hover:bg-slate-200 disabled:opacity-50 transition-colors font-medium"
                         >
                           <RotateCcw className="h-5 w-5 mr-2" />
                           {activeRefund ? 'Refund In Progress' : 'Cancel Project / Request Refund'}
@@ -1501,7 +1501,7 @@ export function ClientWorkspacePage() {
                       {selectedContract.status !== 'disputed' && !isFrozen && selectedContract.status !== 'completed' && !activeRevision && (
                         <button
                           onClick={() => setShowRevisionModal(true)}
-                          className="inline-flex items-center px-3 py-3 bg-emerald-50 text-emerald-700 rounded-xl hover:bg-emerald-100 transition-colors font-medium"
+                          className="inline-flex items-center px-3 py-3 bg-[#EAF5EA] text-[#14861F] rounded-xl hover:bg-[#EAF5EA] transition-colors font-medium"
                         >
                           <RefreshCw className="h-5 w-5 mr-2" />
                           Request Extra Revision
@@ -1512,26 +1512,26 @@ export function ClientWorkspacePage() {
 
                   {/* Extra Revision Panel */}
                   {revisionRequests.length > 0 && (
-                    <div className="bg-white rounded-xl border border-slate-200/80 p-6">
+                    <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-6">
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-3">
-                          <RefreshCw className="h-5 w-5 text-emerald-600" />
+                          <RefreshCw className="h-5 w-5 text-[#14861F]" />
                           <h3 className="text-lg font-semibold text-slate-900">Extra Revisions</h3>
                         </div>
                       </div>
                       <div className="space-y-1.5">
                         {revisionRequests.map((req) => (
-                          <div key={req.id} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                          <div key={req.id} className="rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/60 p-4">
                             <div className="flex items-start justify-between gap-1.5">
                               <div className="min-w-0">
                                 <p className="text-sm font-medium text-slate-900">
                                   {req.revision_count} revision{req.revision_count > 1 ? 's' : ''} ·{' '}
-                                  <span className="text-emerald-600 font-semibold">{formatCurrency(Number(req.total_amount))}</span>
+                                  <span className="text-[#14861F] font-semibold">{formatCurrency(Number(req.total_amount))}</span>
                                 </p>
-                                <p className="text-xs text-slate-500 mt-1 line-clamp-4">{req.reason}</p>
+                                <p className="text-xs text-[#6A716B] mt-1 line-clamp-4">{req.reason}</p>
                               </div>
                               <div className="flex flex-col items-end gap-3 shrink-0">
-                                <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${req.status === 'paid' ? 'bg-emerald-100 text-emerald-700' : req.status === 'accepted' ? 'bg-blue-100 text-blue-700' : req.status === 'pending_freelancer' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'}`}>
+                                <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${req.status === 'paid' ? 'bg-[#EAF5EA] text-[#14861F]' : req.status === 'accepted' ? 'bg-blue-100 text-blue-700' : req.status === 'pending_freelancer' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'}`}>
                                   {req.status === 'paid' ? 'Paid — In Escrow' : req.status === 'accepted' ? 'Accepted — Awaiting Payment' : req.status === 'pending_freelancer' ? 'Awaiting Freelancer' : 'Declined'}
                                 </span>
                                 {req.status === 'accepted' && (
@@ -1558,7 +1558,7 @@ export function ClientWorkspacePage() {
 
                   {/* Refunds & Cancellation Panel */}
                   {(refundRequests.length > 0 || selectedContract.cancellation_status === 'pending_freelancer') && (
-                    <div className="bg-white rounded-xl border border-slate-200/80 p-6">
+                    <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-6">
                       <div className="flex items-center justify-between mb-2">
                         <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-3">
                           <RotateCcw className="h-5 w-5 text-amber-500" />
@@ -1572,11 +1572,11 @@ export function ClientWorkspacePage() {
                       </div>
 
                       {refundRequests.map(req => (
-                        <div key={req.id} className="p-4 bg-slate-50 rounded-xl mb-2">
+                        <div key={req.id} className="p-4 bg-[#F7F6F2] rounded-xl mb-2">
                           <div className="flex items-center justify-between flex-wrap gap-3">
                             <div>
                               <p className="text-sm font-semibold text-slate-900">{req.reason}</p>
-                              <p className="text-xs text-slate-500 mt-0.5 capitalize">
+                              <p className="text-xs text-[#6A716B] mt-0.5 capitalize">
                                 {req.request_type.replace(/_/g, ' ')}
                               </p>
                             </div>
@@ -1584,7 +1584,7 @@ export function ClientWorkspacePage() {
                               <p className="text-sm font-bold text-slate-900">
                                 {formatCurrency(Number(req.refund_amount))}
                               </p>
-                              <p className="text-xs text-slate-500 capitalize">{req.status.replace(/_/g, ' ')}</p>
+                              <p className="text-xs text-[#6A716B] capitalize">{req.status.replace(/_/g, ' ')}</p>
                             </div>
                           </div>
                         </div>
@@ -1593,7 +1593,7 @@ export function ClientWorkspacePage() {
                       {refundHistory.length > 0 && (
                         <div>
                           <p className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-3">
-                            <History className="h-4 w-4 text-slate-400" />
+                            <History className="h-4 w-4 text-[#6A716B]" />
                             Timeline
                           </p>
                           <div className="relative">
@@ -1604,9 +1604,9 @@ export function ClientWorkspacePage() {
                                   <RotateCcw className="h-3 w-3 text-amber-600" />
                                 </div>
                                 <div className="flex-1 pt-0.5">
-                                  <p className="text-sm font-medium text-slate-800 capitalize">{ev.event.replace(/_/g, ' ')}</p>
-                                  {ev.note && <p className="text-xs text-slate-500 mt-0.5">{ev.note}</p>}
-                                  <p className="text-xs text-slate-400 mt-0.5">
+                                  <p className="text-sm font-medium text-[#0B0F0C] capitalize">{ev.event.replace(/_/g, ' ')}</p>
+                                  {ev.note && <p className="text-xs text-[#6A716B] mt-0.5">{ev.note}</p>}
+                                  <p className="text-xs text-[#6A716B] mt-0.5">
                                     {new Date(ev.created_at).toLocaleString()}
                                   </p>
                                 </div>
@@ -1624,9 +1624,9 @@ export function ClientWorkspacePage() {
 
       {/* File Upload Modal */}
       {showUploadModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-md my-auto max-h-[calc(100vh-2rem)] overflow-y-auto">
-            <div className="flex items-center justify-between p-3 border-b border-slate-200">
+            <div className="flex items-center justify-between p-3 border-b border-[#E6E3DB]">
               <h3 className="text-lg font-semibold text-slate-900">Upload File</h3>
               <button
                 onClick={() => {
@@ -1636,14 +1636,14 @@ export function ClientWorkspacePage() {
                   setUploadError(null)
                   setUploadBlocked(false)
                 }}
-                className="p-1 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
+                className="p-1 hover:bg-[#F7F6F2] rounded-lg transition-colors min-h-11 min-w-11"
               >
-                <X className="h-5 w-5 text-slate-500" />
+                <X className="h-5 w-5 text-[#6A716B]" />
               </button>
             </div>
             <div className="p-3 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1">
                   File
                 </label>
                 <input
@@ -1674,7 +1674,7 @@ export function ClientWorkspacePage() {
                       }
                     }
                   }}
-                  className="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" aria-label="File upload" />
+                  className="w-full text-sm text-[#6A716B] file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-[#EAF5EA] file:text-[#14861F] hover:file:bg-[#EAF5EA]" aria-label="File upload" />
                 {uploadError && (
                   <p className="mt-2 flex items-start gap-1.5 text-xs text-red-600">
                     <AlertCircle className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
@@ -1683,7 +1683,7 @@ export function ClientWorkspacePage() {
                 )}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1">
                   Description (optional)
                 </label>
                 <input
@@ -1691,10 +1691,10 @@ export function ClientWorkspacePage() {
                   value={fileDescription}
                   onChange={e => setFileDescription(e.target.value)}
                   placeholder="Brief description of the file..."
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Brief description of the file..." />
+                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Brief description of the file..." />
               </div>
             </div>
-            <div className="flex items-center justify-end gap-1.5 p-3 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-1.5 p-3 border-t border-[#E6E3DB]">
               <button
                 onClick={() => {
                   setShowUploadModal(false)
@@ -1703,7 +1703,7 @@ export function ClientWorkspacePage() {
                   setUploadError(null)
                   setUploadBlocked(false)
                 }}
-                className="px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-xl transition-colors"
+                className="px-4 py-2.5 text-sm font-medium text-[#0B0F0C] hover:bg-[#F7F6F2] rounded-xl transition-colors"
               >
                 Cancel
               </button>
@@ -1726,9 +1726,9 @@ export function ClientWorkspacePage() {
 
       {/* Raise Dispute Modal */}
       {showDisputeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg my-auto max-h-[calc(100vh-2rem)] overflow-y-auto">
-            <div className="flex items-center justify-between p-3 border-b border-slate-200">
+            <div className="flex items-center justify-between p-3 border-b border-[#E6E3DB]">
               <h3 className="text-lg font-semibold text-slate-900">Raise a Dispute</h3>
               <button
                 onClick={() => {
@@ -1736,20 +1736,20 @@ export function ClientWorkspacePage() {
                   setDisputeReason('')
                   setDisputeDescription('')
                 }}
-                className="p-1 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
+                className="p-1 hover:bg-[#F7F6F2] rounded-lg transition-colors min-h-11 min-w-11"
               >
-                <X className="h-5 w-5 text-slate-500" />
+                <X className="h-5 w-5 text-[#6A716B]" />
               </button>
             </div>
             <div className="p-3 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1">
                   Reason <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={disputeReason}
                   onChange={e => setDisputeReason(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
+                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
                 >
                   <option value="">Select a reason...</option>
                   <option value="incomplete_work">Incomplete Work</option>
@@ -1761,7 +1761,7 @@ export function ClientWorkspacePage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1">
                   Description
                 </label>
                 <textarea
@@ -1769,17 +1769,17 @@ export function ClientWorkspacePage() {
                   onChange={e => setDisputeDescription(e.target.value)}
                   placeholder="Provide details about the issue..."
                   rows={4}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Provide details about the issue..." />
+                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Provide details about the issue..." />
               </div>
             </div>
-            <div className="flex items-center justify-end gap-1.5 p-3 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-1.5 p-3 border-t border-[#E6E3DB]">
               <button
                 onClick={() => {
                   setShowDisputeModal(false)
                   setDisputeReason('')
                   setDisputeDescription('')
                 }}
-                className="px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-xl transition-colors"
+                className="px-4 py-2.5 text-sm font-medium text-[#0B0F0C] hover:bg-[#F7F6F2] rounded-xl transition-colors"
               >
                 Cancel
               </button>
@@ -1802,9 +1802,9 @@ export function ClientWorkspacePage() {
 
       {/* Request Refund / Cancel Project Modal */}
       {showRefundModal && selectedContract && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg my-auto max-h-[calc(100vh-2rem)] overflow-y-auto">
-            <div className="flex items-center justify-between p-3 border-b border-slate-200">
+            <div className="flex items-center justify-between p-3 border-b border-[#E6E3DB]">
               <h3 className="text-lg font-semibold text-slate-900">Cancel Project / Request Refund</h3>
               <button
                 onClick={() => {
@@ -1812,9 +1812,9 @@ export function ClientWorkspacePage() {
                   setRefundReason('')
                   setRefundDescription('')
                 }}
-                className="p-1 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
+                className="p-1 hover:bg-[#F7F6F2] rounded-lg transition-colors min-h-11 min-w-11"
               >
-                <X className="h-5 w-5 text-slate-500" />
+                <X className="h-5 w-5 text-[#6A716B]" />
               </button>
             </div>
             <div className="p-3 space-y-4">
@@ -1825,12 +1825,12 @@ export function ClientWorkspacePage() {
               </div>
 
               {/* How refunds work — genuine-client path clarity */}
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
+              <div className="p-4 bg-[#EAF5EA] border border-[#C9E6CC] rounded-xl">
                 <p className="text-xs font-bold text-emerald-900 mb-2 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4" />
                   Your money is always protected — how refunds work here
                 </p>
-                <ul className="space-y-1.5 text-xs text-emerald-800 leading-relaxed">
+                <ul className="space-y-1.5 text-xs text-[#0B0F0C] leading-relaxed">
                   <li className="flex items-start gap-1.5">
                     <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                     <span><strong>Work not started</strong> — your escrow refunds automatically, in full, with no platform fee.</span>
@@ -1850,13 +1850,13 @@ export function ClientWorkspacePage() {
                 </ul>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1">
                   Reason <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={refundReason}
                   onChange={e => setRefundReason(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
+                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
                 >
                   <option value="">Select a reason...</option>
                   <option value="changed_mind">Changed my mind before work started</option>
@@ -1869,7 +1869,7 @@ export function ClientWorkspacePage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1">
                   Description
                 </label>
                 <textarea
@@ -1877,17 +1877,17 @@ export function ClientWorkspacePage() {
                   onChange={e => setRefundDescription(e.target.value)}
                   placeholder="Provide details..."
                   rows={4}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Provide details..." />
+                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Provide details..." />
               </div>
             </div>
-            <div className="flex items-center justify-end gap-1.5 p-3 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-1.5 p-3 border-t border-[#E6E3DB]">
               <button
                 onClick={() => {
                   setShowRefundModal(false)
                   setRefundReason('')
                   setRefundDescription('')
                 }}
-                className="px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-xl transition-colors"
+                className="px-4 py-2.5 text-sm font-medium text-[#0B0F0C] hover:bg-[#F7F6F2] rounded-xl transition-colors"
               >
                 Cancel
               </button>
@@ -1910,19 +1910,19 @@ export function ClientWorkspacePage() {
 
       {/* Request Extra Revision Modal — compact & responsive */}
       {showRevisionModal && selectedContract && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-md my-auto max-h-[calc(100vh-2rem)] overflow-y-auto">
-            <div className="flex items-center justify-between p-4 sm:p-3 border-b border-slate-200 sticky top-0 bg-white z-10">
+            <div className="flex items-center justify-between p-4 sm:p-3 border-b border-[#E6E3DB] sticky top-0 bg-white z-10">
               <h3 className="text-base sm:text-lg font-semibold text-slate-900">Request Extra Revision</h3>
               <button
                 onClick={() => setShowRevisionModal(false)}
-                className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
+                className="p-1.5 hover:bg-[#F7F6F2] rounded-lg transition-colors min-h-11 min-w-11"
               >
-                <X className="h-5 w-5 text-slate-500" />
+                <X className="h-5 w-5 text-[#6A716B]" />
               </button>
             </div>
             <div className="p-4 sm:p-5 space-y-4">
-              <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 sm:p-4 text-xs sm:text-sm text-emerald-800 leading-relaxed">
+              <div className="rounded-xl bg-[#EAF5EA] border border-[#C9E6CC] p-3 sm:p-4 text-xs sm:text-sm text-[#0B0F0C] leading-relaxed">
                 <p className="font-medium flex items-center gap-1.5">
                   <Info className="h-4 w-4 shrink-0" />
                   How extra revisions work
@@ -1934,34 +1934,34 @@ export function ClientWorkspacePage() {
                 </p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Number of revisions *</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Number of revisions *</label>
                 <select
                   value={revisionCount}
                   onChange={(e) => setRevisionCount(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-[#14861F] outline-none"
                 >
                   {[1, 2, 3, 5, 10].map((n) => (
                     <option key={n} value={n}>{n}</option>
                   ))}
                 </select>
-                <p className="text-xs text-slate-500 mt-1.5">
+                <p className="text-xs text-[#6A716B] mt-1.5">
                   The freelancer will quote a total price for these revisions based on their published extra-revision rate.
                 </p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">What needs to change? *</label>
+                <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">What needs to change? *</label>
                 <textarea
                   value={revisionReason}
                   onChange={(e) => setRevisionReason(e.target.value)}
                   rows={3}
                   placeholder="Describe the changes you need (min 5 characters)..."
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none resize-none" aria-label="Describe the changes you need (min 5 characters)..." />
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-[#14861F] outline-none resize-none" aria-label="Describe the changes you need (min 5 characters)..." />
               </div>
             </div>
-            <div className="flex items-center justify-end gap-1.5 p-4 sm:p-3 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-1.5 p-4 sm:p-3 border-t border-[#E6E3DB]">
               <button
                 onClick={() => setShowRevisionModal(false)}
-                className="px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-xl transition-colors"
+                className="px-4 py-2.5 text-sm font-medium text-[#0B0F0C] hover:bg-[#F7F6F2] rounded-xl transition-colors"
               >
                 Cancel
               </button>
@@ -1984,20 +1984,20 @@ export function ClientWorkspacePage() {
 
       {/* Fund Escrow Modal — compact & responsive */}
       {showFundEscrow && selectedContract && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-md my-auto max-h-[calc(100vh-2rem)] overflow-y-auto">
-            <div className="flex items-center justify-between p-4 sm:p-3 border-b border-slate-200 sticky top-0 bg-white z-10">
+            <div className="flex items-center justify-between p-4 sm:p-3 border-b border-[#E6E3DB] sticky top-0 bg-white z-10">
               <h3 className="text-base sm:text-lg font-semibold text-slate-900">Fund Escrow</h3>
               <button
                 onClick={() => setShowFundEscrow(false)}
-                className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
+                className="p-1.5 hover:bg-[#F7F6F2] rounded-lg transition-colors min-h-11 min-w-11"
                 aria-label="Close"
               >
-                <X className="h-5 w-5 text-slate-500" />
+                <X className="h-5 w-5 text-[#6A716B]" />
               </button>
             </div>
             <div className="px-4 sm:px-2.5 pt-4">
-              <p className="text-sm text-slate-500 mb-3">
+              <p className="text-sm text-[#6A716B] mb-3">
                 Fund the escrow account for{' '}
                 <span className="font-semibold text-slate-900">
                   {formatCurrency(selectedContract.amount)}
@@ -2152,7 +2152,7 @@ function TasksSection({
             }
           }}
           placeholder="Add a new task..."
-          className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Add a new task..." />
+          className="flex-1 px-4 py-2 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Add a new task..." />
         <button
           onClick={() => void handleLocalAdd()}
           disabled={!taskInput.trim()}
@@ -2167,7 +2167,7 @@ function TasksSection({
         {['todo', 'in_progress', 'completed'].map(status => (
           <div
             key={status}
-            className="bg-slate-50 rounded-xl p-3"
+            className="bg-[#F7F6F2] rounded-xl p-3"
             onDragOver={e => e.preventDefault()}
             onDrop={e => {
               e.preventDefault()
@@ -2179,7 +2179,7 @@ function TasksSection({
               setDragIndex(null)
             }}
           >
-            <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <h4 className="text-xs font-semibold text-[#6A716B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
               {status === 'todo' ? 'To Do' : status.replace('_', ' ')}
             </h4>
             <div className="space-y-4">
@@ -2192,7 +2192,7 @@ function TasksSection({
                     onDragStart={() => handleDragStart(tasks.indexOf(task))}
                     onDragOver={e => handleDragOver(e, tasks.indexOf(task))}
                     onDragEnd={handleDragEnd}
-                    className={`bg-white rounded-lg p-3 shadow-sm border border-slate-200 cursor-grab active:cursor-grabbing ${
+                    className={`bg-white rounded-lg p-3 shadow-sm border border-[#E6E3DB] cursor-grab active:cursor-grabbing ${
                       dragIndex === tasks.indexOf(task) ? 'opacity-50' : ''
                     }`}
                   >
@@ -2209,7 +2209,7 @@ function TasksSection({
                       {status !== 'todo' && (
                         <button
                           onClick={() => void handleLocalStatusChange(task.id, 'todo')}
-                          className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors"
+                          className="text-xs px-2 py-0.5 rounded-full bg-[#F7F6F2] text-[#0B0F0C] hover:bg-slate-200 transition-colors"
                         >
                           ← To Do
                         </button>

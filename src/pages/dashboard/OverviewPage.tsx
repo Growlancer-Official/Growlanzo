@@ -487,7 +487,7 @@ export function OverviewPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <LayoutDashboard className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -496,7 +496,7 @@ export function OverviewPage() {
             {isFreelancer && isPro && <ProBadge size="md" />}
             <InfoTip title="Your dashboard" text="This is your personal command center — contracts, proposals, earnings, AI matches and notifications all in one place. Everything updates in real time as activity happens across the platform." />
           </h1>
-          <p className="text-slate-500 text-xs sm:text-sm mt-0.5">
+          <p className="text-[#6A716B] text-xs sm:text-sm mt-0.5">
             {isFreelancer
               ? "Here's your freelancing overview."
               : 'Manage your projects and freelancers.'}
@@ -508,16 +508,16 @@ export function OverviewPage() {
       {/* Quick Stats Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {quickStats.slice(0, 4).map((stat, index) => (
-          <div key={index} className="bg-white p-2.5 sm:p-3 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-all duration-300">
-            <p className="flex items-center gap-1 text-slate-500 text-xs sm:text-xs font-medium">
+          <div key={index} className="bg-white p-2.5 sm:p-3 rounded-xl shadow-sm border border-[#E6E3DB] hover:shadow-md transition-all duration-300">
+            <p className="flex items-center gap-1 text-[#6A716B] text-xs sm:text-xs font-medium">
               {stat.label}
               {stat.hint && <InfoTip text={stat.hint} />}
             </p>
             <p className="text-xl font-bold text-slate-900 mt-0.5">{stat.value}</p>
             {stat.change && (
               <p className={`text-[10px] sm:text-xs mt-0.5 ${
-                stat.changeType === 'positive' ? 'text-emerald-600' :
-                stat.changeType === 'negative' ? 'text-red-600' : 'text-slate-500'
+                stat.changeType === 'positive' ? 'text-[#14861F]' :
+                stat.changeType === 'negative' ? 'text-red-600' : 'text-[#6A716B]'
               }`}>
                 {stat.change}
               </p>
@@ -532,7 +532,7 @@ export function OverviewPage() {
         <div className="lg:col-span-2 space-y-4">
           {/* AI Recommendations / Projects */}
           {isFreelancer ? (
-            <div className="bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 rounded-xl p-3 text-white shadow-md">
+            <div className="from-emerald-500 via-teal-600 to-emerald-600 rounded-xl p-3 text-white shadow-md">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-7 h-7 bg-white/20 rounded-lg flex items-center justify-center shrink-0">
@@ -547,7 +547,7 @@ export function OverviewPage() {
                 </div>
                 <Link
                   to="/dashboard/feed"
-                  className="                  w-full sm:w-auto text-center self-start sm:self-auto bg-white text-emerald-600 px-2.5 py-1 rounded-lg text-xs font-semibold hover:bg-emerald-50 transition-all duration-200 flex items-center justify-center gap-1.5"
+                  className="                  w-full sm:w-auto text-center self-start sm:self-auto bg-white text-[#14861F] px-2.5 py-1 rounded-lg text-xs font-semibold hover:bg-[#EAF5EA] transition-all duration-200 flex items-center justify-center gap-1.5"
                 >
                   View All <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -584,7 +584,7 @@ export function OverviewPage() {
               )}
             </div>
           ) : (
-            <div className="bg-gradient-to-br from-emerald-500 via-teal-600 to-emerald-600 rounded-xl p-3 text-white shadow-md">
+            <div className="from-emerald-500 via-teal-600 to-emerald-600 rounded-xl p-3 text-white shadow-md">
               <div className="flex items-center gap-3 mb-1.5">
                 <Sparkles className="w-4 h-4 animate-workflow-pulse" />
                 <h3 className="text-xs font-semibold flex items-center gap-1.5">
@@ -596,7 +596,7 @@ export function OverviewPage() {
               </p>
               <Link
                 to="/client/ai-assistant"
-                className="inline-block bg-white text-emerald-600 px-2.5 py-1 rounded-lg font-medium text-xs hover:bg-emerald-50 transition-all duration-200"
+                className="inline-block bg-white text-[#14861F] px-2.5 py-1 rounded-lg font-medium text-xs hover:bg-[#EAF5EA] transition-all duration-200"
               >
                 Chat with AI — Free
               </Link>
@@ -604,12 +604,12 @@ export function OverviewPage() {
           )}
 
           {/* Recent Activity */}
-          <div className="bg-white rounded-xl p-3 sm:p-4 border border-slate-100">
+          <div className="bg-white rounded-xl p-3 sm:p-4 border border-[#E6E3DB]">
             <div className="flex items-center justify-between mb-2">
               <h2 className="text-xs sm:text-sm font-semibold text-slate-900">Recent Activity</h2>
               <Link
                 to={isFreelancer ? '/dashboard/contracts' : '/client/contracts'}
-                className="text-emerald-600 font-medium text-sm hover:underline"
+                className="text-[#14861F] font-medium text-sm hover:underline"
               >
                 View All
               </Link>
@@ -618,9 +618,9 @@ export function OverviewPage() {
             {activities.length > 0 ? (
               <div className="space-y-2">
                 {activities.map((activity) => (
-                  <div key={activity.id} className="flex items-start gap-3.5 p-1.5 hover:bg-slate-50 rounded-lg transition-colors">
+                  <div key={activity.id} className="flex items-start gap-3.5 p-1.5 hover:bg-[#F7F6F2] rounded-lg transition-colors">
                     <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
-                      activity.type === 'contract' ? 'bg-emerald-100 text-emerald-600' :
+                      activity.type === 'contract' ? 'bg-[#EAF5EA] text-[#14861F]' :
                       activity.type === 'proposal' ? 'bg-blue-100 text-blue-600' :
                       activity.type === 'project' ? 'bg-orange-100 text-orange-600' :
                       'bg-purple-100 text-purple-600'
@@ -629,9 +629,9 @@ export function OverviewPage() {
                     </div>
                     <div className="flex-1 min-w-0 break-words">
                       <p className="font-medium text-slate-900 text-xs sm:text-xs">{activity.title}</p>
-                      <p className="text-xs text-slate-500">{activity.description}</p>
+                      <p className="text-xs text-[#6A716B]">{activity.description}</p>
                     </div>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-[#6A716B]">
                       {safeFormatDate(activity.timestamp)}
                     </span>
                   </div>
@@ -639,14 +639,14 @@ export function OverviewPage() {
               </div>
             ) : (
               <div className="text-center py-4">
-                <p className="text-slate-500 text-xs">
+                <p className="text-[#6A716B] text-xs">
                   {isFreelancer
                     ? 'No recent activity. Start by submitting proposals!'
                     : 'No recent activity. Post a project to get started!'}
                 </p>
                 <Link
                   to={isFreelancer ? '/dashboard/feed' : '/client/post'}
-                  className="inline-block mt-1.5 text-emerald-600 font-medium text-xs hover:underline"
+                  className="inline-block mt-1.5 text-[#14861F] font-medium text-xs hover:underline"
                 >
                   {isFreelancer ? 'Browse Projects' : 'Post a Project'}
                 </Link>
@@ -658,46 +658,46 @@ export function OverviewPage() {
         {/* Right Column - 1/3 */}
         <div className="space-y-4">
           {/* Quick Actions */}
-          <div className="bg-white rounded-xl p-3 border border-slate-100">
+          <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
             <h3 className="font-semibold text-slate-900 text-xs mb-2">Quick Actions</h3>
             <div className="space-y-2">
               {isFreelancer ? (
                 <>
                   <Link
                     to="/dashboard/feed"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
                   >
-                    <Briefcase className="w-4 h-4 text-slate-600" />
-                    <span className="font-medium text-slate-700 text-xs">Find Projects</span>
+                    <Briefcase className="w-4 h-4 text-[#0B0F0C]" />
+                    <span className="font-medium text-[#0B0F0C] text-xs">Find Projects</span>
                   </Link>
                   <Link
                     to="/dashboard/proposals"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
                   >
-                    <FileText className="w-4 h-4 text-slate-600" />
-                    <span className="font-medium text-slate-700 text-xs">My Proposals</span>
+                    <FileText className="w-4 h-4 text-[#0B0F0C]" />
+                    <span className="font-medium text-[#0B0F0C] text-xs">My Proposals</span>
                   </Link>
                   <Link
                     to="/dashboard/invites"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
                   >
-                    <MessageSquare className="w-4 h-4 text-slate-600" />
-                    <span className="font-medium text-slate-700 text-xs">Invites ({stats.pendingInvites})</span>
+                    <MessageSquare className="w-4 h-4 text-[#0B0F0C]" />
+                    <span className="font-medium text-[#0B0F0C] text-xs">Invites ({stats.pendingInvites})</span>
                   </Link>
                   <Link
                     to="/dashboard/wallet"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
                   >
-                    <Wallet className="w-4 h-4 text-slate-600" />
-                    <span className="font-medium text-slate-700 text-xs">Earnings</span>
+                    <Wallet className="w-4 h-4 text-[#0B0F0C]" />
+                    <span className="font-medium text-[#0B0F0C] text-xs">Earnings</span>
                   </Link>
                   {isFeatureEnabled('contests') && (
                     <Link
                       to="/contests"
-                      className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 hover:shadow-sm transition-all duration-200"
+                      className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
                     >
                       <Trophy className="w-4 h-4 text-amber-500" />
-                      <span className="font-medium text-slate-700 text-xs">Contests</span>
+                      <span className="font-medium text-[#0B0F0C] text-xs">Contests</span>
                     </Link>
                   )}
                 </>
@@ -705,31 +705,31 @@ export function OverviewPage() {
                 <>
                   <Link
                     to="/client/post"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
                   >
-                    <Plus className="w-4 h-4 text-slate-600" />
-                    <span className="font-medium text-slate-700 text-xs">Post a Project</span>
+                    <Plus className="w-4 h-4 text-[#0B0F0C]" />
+                    <span className="font-medium text-[#0B0F0C] text-xs">Post a Project</span>
                   </Link>
                   <Link
                     to="/client/matches"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
                   >
-                    <Users className="w-4 h-4 text-slate-600" />
-                    <span className="font-medium text-slate-700 text-xs">Find Talent</span>
+                    <Users className="w-4 h-4 text-[#0B0F0C]" />
+                    <span className="font-medium text-[#0B0F0C] text-xs">Find Talent</span>
                   </Link>
                   <Link
                     to="/client/contracts"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
                   >
-                    <FileText className="w-4 h-4 text-slate-600" />
-                    <span className="font-medium text-slate-700 text-xs">Contracts</span>
+                    <FileText className="w-4 h-4 text-[#0B0F0C]" />
+                    <span className="font-medium text-[#0B0F0C] text-xs">Contracts</span>
                   </Link>
                   <Link
                     to="/client/payments"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
                   >
-                    <CreditCard className="w-4 h-4 text-slate-600" />
-                    <span className="font-medium text-slate-700 text-xs">Payments</span>
+                    <CreditCard className="w-4 h-4 text-[#0B0F0C]" />
+                    <span className="font-medium text-[#0B0F0C] text-xs">Payments</span>
                   </Link>
                 </>
               )}
@@ -763,7 +763,7 @@ export function OverviewPage() {
                 })
               : [];
             return (
-              <div className="bg-white rounded-xl p-3 border border-slate-100">
+              <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="flex items-center gap-1.5 font-semibold text-slate-900">
                     Your Position
@@ -776,21 +776,21 @@ export function OverviewPage() {
                     {levelInfo.label}
                   </span>
                 </div>
-                <p className="text-xs text-slate-500">{levelInfo.description}</p>
+                <p className="text-xs text-[#6A716B]">{levelInfo.description}</p>
 
                 {/* Live performance metrics */}
                 <div className="mt-2 grid grid-cols-3 gap-1.5">
-                  <div className="rounded-lg bg-slate-50 border border-slate-100 p-1.5 text-center">
+                  <div className="rounded-lg bg-[#F7F6F2] border border-[#E6E3DB] p-1.5 text-center">
                     <p className="text-xs font-bold text-slate-900">{sellerInfo.completedProjects}</p>
-                    <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wide">Completed</p>
+                    <p className="text-[10px] text-[#6A716B] font-medium uppercase tracking-wide">Completed</p>
                   </div>
-                  <div className="rounded-lg bg-slate-50 border border-slate-100 p-1.5 text-center">
+                  <div className="rounded-lg bg-[#F7F6F2] border border-[#E6E3DB] p-1.5 text-center">
                     <p className="text-xs font-bold text-slate-900">{sellerInfo.rating.toFixed(1)}</p>
-                    <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wide">Rating</p>
+                    <p className="text-[10px] text-[#6A716B] font-medium uppercase tracking-wide">Rating</p>
                   </div>
-                  <div className="rounded-lg bg-slate-50 border border-slate-100 p-1.5 text-center">
+                  <div className="rounded-lg bg-[#F7F6F2] border border-[#E6E3DB] p-1.5 text-center">
                     <p className="text-xs font-bold text-slate-900">{sellerInfo.completionRate}%</p>
-                    <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wide">Completion</p>
+                    <p className="text-[10px] text-[#6A716B] font-medium uppercase tracking-wide">Completion</p>
                   </div>
                 </div>
 
@@ -798,12 +798,12 @@ export function OverviewPage() {
                   <>
                     <div className="mt-2">
                       <div className="flex justify-between text-[10px] mb-0.5">
-                        <span className="font-medium text-slate-600">Progress to {nextInfo.label}</span>
-                        <span className="font-bold text-emerald-600">{Number.isFinite(progress.percent) ? progress.percent : 0}%</span>
+                        <span className="font-medium text-[#0B0F0C]">Progress to {nextInfo.label}</span>
+                        <span className="font-bold text-[#14861F]">{Number.isFinite(progress.percent) ? progress.percent : 0}%</span>
                       </div>
-                      <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                      <div className="w-full bg-[#F7F6F2] rounded-full h-2 overflow-hidden">
                         <div
-                          className="h-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-700"
+                          className="h-2 rounded-full from-emerald-500 to-teal-500 transition-all duration-700"
                           style={{ width: `${Number.isFinite(progress.percent) ? Math.min(100, progress.percent) : 0}%` }}
                         />
                       </div>
@@ -813,25 +813,25 @@ export function OverviewPage() {
                         <li key={req.label} className="text-[10px] flex items-center gap-1.5">
                           <span
                             className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${
-                              req.met ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-400'
+                              req.met ? 'bg-[#EAF5EA] text-[#14861F]' : 'bg-[#F7F6F2] text-[#6A716B]'
                             }`}
                           >
                             {req.met ? <Check className="w-2.5 h-2.5" /> : <span className="w-1.5 h-1.5 rounded-full bg-current" />}
                           </span>
-                          <span className={req.met ? 'text-slate-700 font-medium' : 'text-slate-500'}>{req.label}</span>
+                          <span className={req.met ? 'text-[#0B0F0C] font-medium' : 'text-[#6A716B]'}>{req.label}</span>
                         </li>
                       ))}
                     </ul>
                   </>
                 ) : (
-                  <p className="text-xs text-emerald-600 mt-2 font-medium">🎉 Highest level achieved!</p>
+                  <p className="text-xs text-[#14861F] mt-2 font-medium">🎉 Highest level achieved!</p>
                 )}
               </div>
             );
           })()}
 
           {/* Notifications */}
-          <div className="bg-white rounded-xl p-3 border border-slate-100">
+          <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
             <div className="flex items-center justify-between mb-1.5">
               <h3 className="font-semibold text-slate-900 text-xs">Notifications</h3>
               {stats.unreadNotifications > 0 && (
@@ -840,14 +840,14 @@ export function OverviewPage() {
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6A716B]">
               {isFreelancer
                 ? 'Stay updated with your latest project activities.'
                 : 'Stay informed about proposals and contract updates.'}
             </p>
             <Link
               to={isFreelancer ? '/dashboard/notifications' : '/client/contracts'}
-              className="block mt-1.5 text-emerald-600 font-medium text-xs hover:underline"
+              className="block mt-1.5 text-[#14861F] font-medium text-xs hover:underline"
             >
               View Details →
             </Link>
@@ -859,7 +859,7 @@ export function OverviewPage() {
 
       {/* AI Assistant & Support */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="bg-gradient-to-br from-emerald-500 via-teal-600 to-emerald-600 rounded-xl p-3 text-white shadow-md">
+        <div className="from-emerald-500 via-teal-600 to-emerald-600 rounded-xl p-3 text-white shadow-md">
           <div className="flex items-center gap-3 mb-1.5">
             <div className="h-7 w-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
               <Bot className="w-4 h-4" />
@@ -877,7 +877,7 @@ export function OverviewPage() {
           </p>
           <Link
             to={isFreelancer ? '/dashboard/ai-assistant' : '/client/ai-assistant'}
-            className="inline-flex items-center gap-1.5 bg-white text-emerald-700 px-2.5 py-1 rounded-lg font-semibold text-xs hover:bg-emerald-50 transition-colors"
+            className="inline-flex items-center gap-1.5 bg-white text-[#14861F] px-2.5 py-1 rounded-lg font-semibold text-xs hover:bg-[#EAF5EA] transition-colors"
           >
             <Bot className="w-3.5 h-3.5" />
             Chat with AI
@@ -885,30 +885,30 @@ export function OverviewPage() {
           </Link>
         </div>
 
-        <div className="bg-white rounded-xl p-3 border border-slate-100">
+        <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
           <div className="flex items-center gap-3 mb-1.5">
             <div className="h-7 w-7 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
               <Headphones className="w-4 h-4 text-orange-600" />
             </div>
             <div>
               <h3 className="text-xs font-bold text-slate-900">Support & Help</h3>
-              <p className="text-slate-500 text-[10px]">Payments, verification, disputes, account issues</p>
+              <p className="text-[#6A716B] text-[10px]">Payments, verification, disputes, account issues</p>
             </div>
           </div>
-          <p className="text-slate-600 text-xs leading-relaxed mb-2">
+          <p className="text-[#0B0F0C] text-xs leading-relaxed mb-2">
             Guided AI support for account and payment issues.
           </p>
           <div className="flex flex-wrap gap-1">
             <Link
               to={isFreelancer ? '/dashboard/ai-assistant' : '/client/ai-assistant'}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs hover:bg-slate-200 transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F7F6F2] text-[#0B0F0C] font-semibold text-xs hover:bg-slate-200 transition-colors"
             >
               <Headphones className="w-3.5 h-3.5" />
               AI Support
             </Link>
             <Link
               to="/help-center"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#E6E3DB] text-[#0B0F0C] font-semibold text-xs hover:bg-[#F7F6F2] transition-colors"
             >
               Help Center
             </Link>

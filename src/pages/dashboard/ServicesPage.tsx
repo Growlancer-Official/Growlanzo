@@ -185,12 +185,12 @@ export function ServicesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
             <Package className="w-4 h-4 text-white" />
           </div>
           <div>
           <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">My Services <InfoTip title="Get more orders from your services" text="Views grow when clients browse, orders count after a service purchase is completed, and your rating updates after each review — all in real time. Edit any service with the pencil icon — changes go live instantly." /></h1>
-          <p className="text-slate-500 mt-1">Manage your service offerings</p>
+          <p className="text-[#6A716B] mt-1">Manage your service offerings</p>
           </div>
         </div>
         <button
@@ -204,18 +204,18 @@ export function ServicesPage() {
 
       {/* Stats — 2×2 on phones (4-across crushes each card to ~80px), 4-across from sm up */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white p-4 sm:p-6 rounded-xl border border-slate-100">
+        <div className="bg-white p-4 sm:p-6 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
-            <div className="p-2.5 sm:p-3 bg-emerald-100 rounded-xl">
-              <Package className="w-4 h-4 text-emerald-600" />
+            <div className="p-2.5 sm:p-3 bg-[#EAF5EA] rounded-xl">
+              <Package className="w-4 h-4 text-[#14861F]" />
             </div>
             <div className="min-w-0">
               <p className="text-xl font-bold text-slate-900">{services.length}</p>
-              <p className="text-xs sm:text-sm text-slate-500">Total Services</p>
+              <p className="text-xs sm:text-sm text-[#6A716B]">Total Services</p>
             </div>
           </div>
         </div>
-        <div className="bg-white p-4 sm:p-6 rounded-xl border border-slate-100">
+        <div className="bg-white p-4 sm:p-6 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
             <div className="p-2.5 sm:p-3 bg-blue-100 rounded-xl">
               <Eye className="w-4 h-4 text-blue-600" />
@@ -224,11 +224,11 @@ export function ServicesPage() {
               <p className="text-xl font-bold text-slate-900">
                 {services.reduce((sum, s) => sum + (s.views || 0), 0)}
               </p>
-              <p className="text-xs sm:text-sm text-slate-500">Total Views</p>
+              <p className="text-xs sm:text-sm text-[#6A716B]">Total Views</p>
             </div>
           </div>
         </div>
-        <div className="bg-white p-4 sm:p-6 rounded-xl border border-slate-100">
+        <div className="bg-white p-4 sm:p-6 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
             <div className="p-2.5 sm:p-3 bg-orange-100 rounded-xl">
               <ShoppingBag className="w-4 h-4 text-orange-600" />
@@ -237,11 +237,11 @@ export function ServicesPage() {
               <p className="text-xl font-bold text-slate-900">
                 {services.reduce((sum, s) => sum + (s.orders || 0), 0)}
               </p>
-              <p className="text-xs sm:text-sm text-slate-500">Total Orders</p>
+              <p className="text-xs sm:text-sm text-[#6A716B]">Total Orders</p>
             </div>
           </div>
         </div>
-        <div className="bg-white p-4 sm:p-6 rounded-xl border border-slate-100">
+        <div className="bg-white p-4 sm:p-6 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
             <div className="p-2.5 sm:p-3 bg-purple-100 rounded-xl">
               <Star className="w-4 h-4 text-purple-600" />
@@ -252,7 +252,7 @@ export function ServicesPage() {
                   ? (services.reduce((sum, s) => sum + (s.rating || 0), 0) / services.length).toFixed(1)
                   : '—'}
               </p>
-              <p className="text-xs sm:text-sm text-slate-500">Avg Rating</p>
+              <p className="text-xs sm:text-sm text-[#6A716B]">Avg Rating</p>
             </div>
           </div>
         </div>
@@ -261,20 +261,20 @@ export function ServicesPage() {
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
           <input
             type="text"
             placeholder="Search services..."
             aria-label="Search my services"
             value={searchTerm}
             onChange={e => handleSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="w-full pl-10 pr-4 py-2 border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
         <select
           value={filterStatus}
           onChange={e => handleFilterChange(e.target.value)}
-          className="px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="px-4 py-2 border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
         >
           <option value="all">All Status</option>
           <option value="active">Active</option>
@@ -283,7 +283,7 @@ export function ServicesPage() {
         <select
           value={filterCategory}
           onChange={(e) => { setFilterCategory(e.target.value); setPage(1); }}
-          className="px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="px-4 py-2 border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
         >
           <option value="all">All Categories</option>
           {services
@@ -310,11 +310,11 @@ export function ServicesPage() {
               .map(service => (
             <div
               key={service.id}
-              className="bg-white rounded-xl border border-slate-100 hover:shadow-lg transition-shadow"
+              className="bg-white rounded-xl border border-[#E6E3DB] hover:shadow-lg transition-shadow"
             >
               {/* Cover Image */}
               {'image_url' in service && (service as unknown as Record<string, unknown>).image_url ? (
-                <div className="relative aspect-video bg-slate-50 overflow-hidden group">
+                <div className="relative aspect-video bg-[#F7F6F2] overflow-hidden group">
                   <img
                     src={(service as unknown as Record<string, string>).image_url}
                     alt={service.title}
@@ -326,7 +326,7 @@ export function ServicesPage() {
               <div className="p-3">
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex-1">
-                    <span className="inline-block px-2 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 mb-2">
+                    <span className="inline-block px-2 py-1 text-xs font-semibold rounded-lg bg-[#F7F6F2] text-[#0B0F0C] mb-2">
                       {service.category}
                     </span>
                     <h3 className="font-semibold text-slate-900 line-clamp-4">{service.title}</h3>
@@ -337,9 +337,9 @@ export function ServicesPage() {
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-500 line-clamp-3 mb-2">{service.description}</p>
+                <p className="text-sm text-[#6A716B] line-clamp-3 mb-2">{service.description}</p>
 
-                <div className="flex items-center gap-3 mb-3 text-sm text-slate-500">
+                <div className="flex items-center gap-3 mb-3 text-sm text-[#6A716B]">
                   <div className="flex items-center gap-1">
                     <IndianRupee className="w-4 h-4" />
                     <span className="font-semibold text-slate-900">
@@ -383,7 +383,7 @@ export function ServicesPage() {
                       </span>
                     ))}
                     {service.skills.length > 4 && (
-                      <span className="text-xs text-slate-400">+{service.skills.length - 4} more</span>
+                      <span className="text-xs text-[#6A716B]">+{service.skills.length - 4} more</span>
                     )}
                   </div>
                 )}
@@ -393,20 +393,20 @@ export function ServicesPage() {
                     {service.tags.slice(0, 3).map(tag => (
                       <span
                         key={tag}
-                        className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-lg bg-emerald-50 text-emerald-700"
+                        className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-lg bg-[#EAF5EA] text-[#14861F]"
                       >
                         <Tag className="w-3.5 h-3.5" />
                         {tag}
                       </span>
                     ))}
                     {service.tags.length > 3 && (
-                      <span className="text-xs text-slate-400">+{service.tags.length - 3} more</span>
+                      <span className="text-xs text-[#6A716B]">+{service.tags.length - 3} more</span>
                     )}
                   </div>
                 )}
 
-                <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                <div className="flex items-center justify-between pt-4 border-t border-[#E6E3DB]">
+                  <div className="flex items-center gap-1.5 text-xs text-[#6A716B]">
                     <span className="flex items-center gap-1">
                       <Eye className="w-3.5 h-3.5" />
                       {service.views || 0}
@@ -421,8 +421,8 @@ export function ServicesPage() {
                       onClick={() => handleToggleStatus(service)}
                       className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
                         service.status === 'active'
-                          ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          ? 'bg-[#EAF5EA] text-[#14861F] hover:bg-emerald-200'
+                          : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-slate-200'
                       }`}
                     >
                       {service.status === 'active' ? 'Active' : 'Inactive'}
@@ -430,13 +430,13 @@ export function ServicesPage() {
                     <button
                       onClick={() => navigate(`/dashboard/services/edit/${service.id}`)}
                       title="Edit service"
-                      className="inline-flex h-9 w-9 items-center justify-center text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
+                      className="inline-flex h-9 w-9 items-center justify-center text-[#6A716B] hover:text-[#14861F] hover:bg-[#EAF5EA] rounded-lg transition-colors"
                     >
                       <Pencil className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => setDeleteConfirm(service.id)}
-                      className="inline-flex h-9 w-9 items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                      className="inline-flex h-9 w-9 items-center justify-center text-[#6A716B] hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
