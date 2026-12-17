@@ -130,8 +130,8 @@ function HeroSection({
       />
 
       <div className={`${CONTAINER} relative`}>
-        <div className="mx-auto max-w-3xl rounded-2xl bg-white/40 p-5 text-center backdrop-blur-sm ring-1 ring-white/40 sm:p-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
+        <div className="mx-auto max-w-3xl rounded-2xl bg-white/30 p-5 text-center backdrop-blur-[2px] ring-1 ring-white/30 sm:p-7">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-900">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 ring-[3px] ring-emerald-500/15" />
             Escrow-protected payments on every project
           </div>
@@ -140,7 +140,7 @@ function HeroSection({
             The workspace where freelance work gets paid.
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-slate-900 sm:text-lg">
             Post a project, fund it once, and approve milestones as they land. Growlanzo holds the
             money in between. Clients pay ₹0 in platform fees. Freelancers pay 5% only when they get paid.
           </p>
@@ -156,7 +156,7 @@ function HeroSection({
             </button>
           </div>
 
-          <div className="mt-4 font-mono text-[11px] tracking-[0.02em] text-slate-500">
+          <div className="mt-4 font-mono text-[11px] font-semibold tracking-[0.02em] text-slate-900">
             Free to start · 14-day Pro trial · No card required
           </div>
 
