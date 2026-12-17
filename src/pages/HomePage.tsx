@@ -667,52 +667,6 @@ function UniqueFeaturesSection() {
 // ═══════════════════════════════════════════════════════════════
 // How it works — crystal-clear looping video walkthrough
 // ═══════════════════════════════════════════════════════════════
-function _HowItWorksVideoSection() {
-  return (
-    <section className={SECTION_PADDING}>
-      <div className={CONTAINER}>
-        <SectionHeading
-          center
-          eyebrow="How it works"
-          title="See Growlanzo in action"
-          subtitle="A quick walkthrough of how clients and freelancers work together on Growlanzo."
-        />
-
-        <div className="mx-auto max-w-5xl rounded-xl border border-[#E6E3DB] bg-white p-2 sm:p-2.5">
-          <div className="overflow-hidden rounded-xl bg-slate-950">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              controls={false}
-              aria-label="Growlanzo how it works walkthrough"
-              className="block w-full h-auto"
-            >
-              <source src="/videos/how-it-works.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════════
-// Live Services — real supply, updated in real time
-// ═══════════════════════════════════════════════════════════════
-interface LiveService {
-  id: string;
-  title: string;
-  category: string | null;
-  image_url: string | null;
-  price: number;
-  packages?: unknown;
-  created_at: string;
-  freelancer?: { name: string | null; avatar: string | null; is_pro: boolean | null } | null;
-}
-
 function timeAgo(iso: string): string {
   const s = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
   if (s < 60) return 'just now';
@@ -723,6 +677,17 @@ function timeAgo(iso: string): string {
   const d = Math.floor(h / 24);
   if (d < 7) return `${d} day${d > 1 ? 's' : ''} ago`;
   return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+interface LiveService {
+  id: string;
+  title: string;
+  category: string | null;
+  image_url: string | null;
+  price: number;
+  packages?: unknown;
+  created_at: string;
+  freelancer?: { name: string | null; avatar: string | null; is_pro: boolean | null } | null;
 }
 
 function LiveServicesSection() {
@@ -932,98 +897,6 @@ function HowItWorksSection() {
 // ═══════════════════════════════════════════════════════════════
 // Both sides — one contract that protects clients and freelancers
 // ═══════════════════════════════════════════════════════════════
-function _BothSidesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
-  const clientPoints = [
-    { title: 'Shortlist in minutes', desc: 'Ranked on fit, with the reasons shown — not a wall of proposals.' },
-    { title: 'Escrow before work', desc: 'You fund the agreed amount once. It releases only when you approve.' },
-    { title: 'One workspace', desc: 'Milestones, files, feedback and approvals stay on the contract.' },
-    { title: 'Nothing added at checkout', desc: 'No platform fee, no buyer premium, no surprise line items.' },
-  ];
-
-  const freelancerPoints = [
-    { title: 'Work that fits', desc: 'Your profile is matched to relevant briefs instead of constant bidding.' },
-    { title: 'Keep 95%', desc: 'One flat 5%, deducted when the payout is released. Nothing upfront.' },
-    { title: 'Paid on delivery', desc: 'Approved work releases from escrow; a silent client cannot hold it forever.' },
-    { title: 'Packages stay free', desc: 'Basic, Standard and Premium packages cost nothing to publish.' },
-  ];
-
-  return (
-    <section className={SECTION_PADDING}>
-      <div className={CONTAINER}>
-        <SectionHeading
-          eyebrow="Built for both sides"
-          title="The same contract protects both of you"
-          subtitle="One escrow, one scope, one set of milestones — so neither side has to trust the other's screenshots or inbox."
-        />
-
-        <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
-          {/* Clients */}
-          <div className={`${CARD} p-6 sm:p-8`}>
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6A716B]">For clients</div>
-                <div className="mt-1.5 font-display text-[22px] font-bold tracking-[-0.02em] text-[#0B0F0C]">Hire without the guesswork</div>
-              </div>
-              <span className="hidden shrink-0 rounded-md border border-[#E6E3DB] px-2 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-[#6A716B] sm:inline-block">₹0 platform fee</span>
-            </div>
-
-            <ul className="mt-6">
-              {clientPoints.map((p, i) => (
-                <li key={p.title} className="flex gap-4 border-t border-[#F7F6F2] py-3.5 first:border-t-0 first:pt-0">
-                  <span className="mt-0.5 font-mono text-[10px] text-[#6A716B]">0{i + 1}</span>
-                  <div>
-                    <div className="text-sm font-semibold text-[#0B0F0C]">{p.title}</div>
-                    <div className="mt-0.5 text-sm leading-relaxed text-[#6A716B]">{p.desc}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <button onClick={() => onOpenSignup('client')} className="gz-btn-primary mt-7 h-11 px-5 text-sm">
-              Post a project
-              <ArrowRight className="ml-1.5 h-4 w-4" />
-            </button>
-          </div>
-
-          {/* Freelancers — near-black console card */}
-          <div className="rounded-xl bg-[#0B0F0C] p-6 text-[#F5F4EF] sm:p-8">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#F5F4EF]/45">For freelancers</div>
-                <div className="mt-1.5 font-display text-[22px] font-bold tracking-[-0.02em]">Get paid for the work</div>
-              </div>
-              <span className="hidden shrink-0 rounded-md border border-white/15 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-[#F5F4EF]/60 sm:inline-block">5% flat, on release</span>
-            </div>
-
-            <ul className="mt-6">
-              {freelancerPoints.map((p, i) => (
-                <li key={p.title} className="flex gap-4 border-t border-white/10 py-3.5 first:border-t-0 first:pt-0">
-                  <span className="mt-0.5 font-mono text-[10px] text-[#24BA35]">0{i + 1}</span>
-                  <div>
-                    <div className="text-sm font-semibold text-white">{p.title}</div>
-                    <div className="mt-0.5 text-sm leading-relaxed text-[#F5F4EF]/60">{p.desc}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <button
-              onClick={() => onOpenSignup('freelancer')}
-              className="mt-7 inline-flex h-11 items-center justify-center rounded-lg bg-white px-5 text-sm font-bold text-[#0B0F0C] transition-colors hover:bg-[#F7F6F2]"
-            >
-              Create a freelancer profile
-              <ArrowRight className="ml-1.5 h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════════
-// Categories
-// ═══════════════════════════════════════════════════════════════
 function CategoriesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
   const { categories, loading, error, refresh } = useCategories();
 
@@ -1078,53 +951,6 @@ function CategoriesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
 
 // ═══════════════════════════════════════════════════════════════
 // Team projects — the one differentiator that needs explaining
-// ═══════════════════════════════════════════════════════════════
-function _TeamProjectsSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
-  const perks = [
-    ['Independent contracts', 'One per role, never a mega-contract.'],
-    ['Per-role escrow', 'Each role is funded and released on its own.'],
-    ['Same 5%', 'Per contract — there is no separate team fee.'],
-    ['Shared workspace', 'The client sees every role in one project.'],
-  ];
-
-  return (
-    <section className={SECTION_PADDING}>
-      <div className={CONTAINER}>
-        <div className={`${CARD} p-6 sm:p-8 lg:p-10`}>
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <div className="gz-eyebrow">Team Projects</div>
-              <h2 className="mt-3 font-display text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0F0C] sm:text-3xl lg:text-[36px]">
-                Hire a whole team without one contract covering everyone
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#6A716B] sm:text-[15px]">
-                Add each role once. Every freelancer gets their own contract, their own escrow and
-                their own milestones — so one delayed member never freezes the rest of the team.
-              </p>
-              <button onClick={() => onOpenSignup('client')} className="gz-btn-primary mt-6 h-11 px-5 text-sm">
-                Post a team project
-                <ArrowRight className="ml-1.5 h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="grid w-full shrink-0 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:w-[430px]">
-              {perks.map(([title, desc], i) => (
-                <div key={title} className="rounded-lg border border-[#E6E3DB] bg-[#F7F6F2] p-4">
-                  <span className="mb-2 block font-mono text-[9px] tracking-[0.08em] text-[#14861F]">0{i + 1}</span>
-                  <div className="text-sm font-semibold text-[#0B0F0C]">{title}</div>
-                  <div className="mt-0.5 text-xs leading-relaxed text-[#6A716B]">{desc}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════════
-// Pricing — the actual numbers, not "transparent pricing" fluff
 // ═══════════════════════════════════════════════════════════════
 function PricingSection() {
   const tiers = [
