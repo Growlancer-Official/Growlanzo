@@ -367,7 +367,7 @@ export function AdminDisputesPage() {
 
       {/* ── Detail Drawer ─────────────────────────────────────── */}
       {detailDispute && (
-        <div className="fixed inset-0 z-50 bg-black/70  overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm overflow-y-auto">
           <div className="min-h-full flex items-start justify-end">
             <div className="w-full max-w-2xl bg-slate-900 min-h-screen border-l border-white/10 p-6 space-y-6">
               <div className="flex items-center justify-between">
@@ -455,7 +455,7 @@ export function AdminDisputesPage() {
                   </div>
                 ) : (
                   <button onClick={() => detailDispute.contract?.frozen_at ? void handleFreeze() : setShowFreezeInput(true)}
-                    className={'w-full py-2.5 rounded-xl text-[10px] font-bold uppercase flex items-center justify-center gap-1 transition-all ' + (detailDispute.contract?.frozen_at ? 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20' : 'bg-[#0B0F0C]/10 text-[#0B0F0C] hover:bg-[#0B0F0C]/20')}>
+                    className={'w-full py-2.5 rounded-xl text-[10px] font-bold uppercase flex items-center justify-center gap-1 transition-all ' + (detailDispute.contract?.frozen_at ? 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20' : 'bg-blue-500/10 text-blue-400 hover:bg-blue-500/20')}>
                     {detailDispute.contract?.frozen_at ? <><Unlock className="w-3 h-3" /> Unfreeze Contract</> : <><Snowflake className="w-3 h-3" /> Freeze Contract + Wallets</>}
                   </button>
                 )}

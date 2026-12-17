@@ -528,7 +528,7 @@ export function AdminUsersPage() {
                             <MoreHorizontal className="w-3.5 h-3.5" />
                           </button>
                           {openDropdown === user.id && (
-                            <div className="absolute right-0 top-full mt-1 bg-slate-800 rounded-xl border border-slate-700  z-50 min-w-[200px] py-1 animate-in fade-in slide-in-from-top-2">
+                            <div className="absolute right-0 top-full mt-1 bg-slate-800 rounded-xl border border-slate-700 shadow-2xl z-50 min-w-[200px] py-1 animate-in fade-in slide-in-from-top-2">
                               {/* View Profile */}
                               <button onClick={() => handleViewProfile(user.id)}
                                 className="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-slate-300 hover:bg-white/5 hover:text-white transition-colors">
@@ -613,7 +613,7 @@ export function AdminUsersPage() {
       {/* Templated email modal */}
       {emailModalUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-slate-800 border border-slate-700 p-6 ">
+          <div className="w-full max-w-lg rounded-2xl bg-slate-800 border border-slate-700 p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-bold text-white">Send template email</h2>
               <button onClick={() => setEmailModalUser(null)} className="text-slate-400 hover:text-white text-lg leading-none">×</button>

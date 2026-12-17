@@ -128,28 +128,28 @@ export function AdminWaitlistPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-slate-800/60 rounded-2xl p-5 border border-white/10 ">
+        <div className="bg-slate-800/60 rounded-2xl p-5 border border-white/10 shadow-sm">
           <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3">
             <Users className="w-5 h-5" />
           </div>
           <p className="text-2xl font-bold text-white">{totalEntries}</p>
           <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">Total Signups</p>
         </div>
-        <div className="bg-slate-800/60 rounded-2xl p-5 border border-white/10 ">
-          <div className="w-10 h-10 rounded-xl bg-[#0B0F0C]/10 text-[#0B0F0C] flex items-center justify-center mb-3">
+        <div className="bg-slate-800/60 rounded-2xl p-5 border border-white/10 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-3">
             <Globe className="w-5 h-5" />
           </div>
           <p className="text-2xl font-bold text-white">{totalCountries}</p>
           <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">Countries Reached</p>
         </div>
-        <div className="bg-slate-800/60 rounded-2xl p-5 border border-white/10 ">
-          <div className="w-10 h-10 rounded-xl bg-[#0B0F0C]/10 text-[#0B0F0C] flex items-center justify-center mb-3">
+        <div className="bg-slate-800/60 rounded-2xl p-5 border border-white/10 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3">
             <MapPin className="w-5 h-5" />
           </div>
           <p className="text-2xl font-bold text-white truncate">{topCountry}</p>
           <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">Top Country</p>
         </div>
-        <div className="bg-slate-800/60 rounded-2xl p-5 border border-white/10 ">
+        <div className="bg-slate-800/60 rounded-2xl p-5 border border-white/10 shadow-sm">
           <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-3">
             <Mail className="w-5 h-5" />
           </div>
@@ -159,7 +159,7 @@ export function AdminWaitlistPage() {
       </div>
 
       {/* Country Breakdown */}
-      <div className="bg-slate-800/60 rounded-2xl border border-white/10  p-6">
+      <div className="bg-slate-800/60 rounded-2xl border border-white/10 shadow-sm p-6">
         <h2 className="font-bold text-white mb-4 flex items-center gap-2">
           <Globe className="w-4 h-4 text-emerald-400" />
           Interest by Country
@@ -210,7 +210,7 @@ export function AdminWaitlistPage() {
       </div>
 
       {/* Entries Table */}
-      <div className="bg-slate-800/60 rounded-2xl border border-white/10  overflow-hidden">
+      <div className="bg-slate-800/60 rounded-2xl border border-white/10 shadow-sm overflow-hidden">
         <div className="p-5 border-b border-white/10 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />

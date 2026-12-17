@@ -90,7 +90,7 @@ export function AdminDataIsolationPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-gradient-to-br from-rose-500 to-red-600 rounded-xl flex items-center justify-center  ">
+          <div className="w-12 h-12 bg-gradient-to-br from-rose-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shadow-rose-500/20">
             <ShieldAlert className="w-6 h-6 text-white" />
           </div>
           <div>
@@ -167,7 +167,7 @@ export function AdminDataIsolationPage() {
       )}
 
       {/* Deletion failures */}
-      <div className="bg-slate-800/60 rounded-2xl border border-white/10  overflow-hidden">
+      <div className="bg-slate-800/60 rounded-2xl border border-white/10 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between">
           <div>
             <h3 className="font-bold text-white">Deletion Failures Log</h3>
