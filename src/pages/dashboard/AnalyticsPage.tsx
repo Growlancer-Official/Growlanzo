@@ -87,19 +87,13 @@ export function AnalyticsPage() {
     trendLabel?: string;
     color: string;
   }) => (
-    <div className="bg-white rounded-xl border border-[#E6E3DB] p-5 transition-all">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm text-[#6A716B] mb-1">{label}</p>
-          <p className={`text-2xl font-bold ${color}`}>{value}</p>
-          {sublabel && <p className="text-xs text-[#6A716B] mt-1">{sublabel}</p>}
-        </div>
-        <div className={`p-3 rounded-xl ${color.replace('text-', 'bg-').replace('-600', '-50').replace('-500', '-50').replace('-700', '-100')}`}>
-          <Icon className={`w-5 h-5 ${color}`} />
-        </div>
-      </div>
+    <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 transition-all">
+      <Icon className="w-4 h-4 text-[#14861F] mb-2" />
+      <p className="text-xl font-bold text-[#0B0F0C]">{value}</p>
+      <p className="text-xs text-[#6A716B]">{label}</p>
+      {sublabel && <p className="text-[10px] text-[#6A716B] mt-1">{sublabel}</p>}
       {trend && trendLabel && (
-        <div className="flex items-center gap-1 mt-3 text-xs">
+        <div className="flex items-center gap-1 mt-2 text-xs">
           {trend === 'up' ? (
             <ArrowUp className="w-3.5 h-3.5 text-[#14861F]" />
           ) : trend === 'down' ? (
@@ -345,7 +339,7 @@ export function AnalyticsPage() {
 
       {data && isPremium && advanced && (
         <section className="rounded-xl border border-[#C9E6CC] bg-white overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#C9E6CC] bg-[#14861F] flex flex-wrap items-center gap-2">
+          <div className="px-5 py-4 border-b border-[#C9E6CC] bg-white flex flex-wrap items-center gap-2">
             <Gem className="w-4 h-4 text-white" aria-hidden="true" />
             <h2 className="text-lg font-semibold text-[#0B0F0C]">Advanced analytics</h2>
             <span className="inline-flex items-center gap-1 rounded-full bg-[#14861F] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
