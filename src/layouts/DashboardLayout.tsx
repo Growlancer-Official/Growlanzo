@@ -394,7 +394,7 @@ export function DashboardLayout() {
     <div className="flex min-h-[100dvh] bg-[#F7F6F2]">
       <a
         href="#main-content"
-        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-lg bg-emerald-600 px-4 py-2 text-white shadow-lg focus:translate-y-0"
+        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-lg bg-emerald-600 px-4 py-2 text-white focus:translate-y-0"
       >
         Skip to main content
       </a>
@@ -453,7 +453,7 @@ export function DashboardLayout() {
                     onClick={() => setMobileNavOpen(false)}
                     className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                       isActive(link.path)
-                        ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                        ? 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC]'
                         : 'text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F]'
                     }`}
                   >
@@ -482,7 +482,7 @@ export function DashboardLayout() {
                 onClick={() => setMobileNavOpen(false)}
                 className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
-                    ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                    ? 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC]'
                     : 'text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F]'
                 }`}
               >
@@ -503,7 +503,7 @@ export function DashboardLayout() {
                 onClick={() => setMobileNavOpen(false)}
                 className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
-                    ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                    ? 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC]'
                     : 'text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F]'
                 }`}
               >
@@ -579,7 +579,7 @@ export function DashboardLayout() {
                     to={link.path}
                     className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                       isActive(link.path)
-                        ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                        ? 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC]'
                         : 'text-[#6A716B] hover:bg-[#F7F6F2] hover:text-[#14861F]'
                     }`}
                   >
@@ -609,7 +609,7 @@ export function DashboardLayout() {
                 to={link.path}
                 className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
-                    ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                    ? 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC]'
                     : 'text-[#6A716B] hover:bg-[#F7F6F2] hover:text-[#14861F]'
                 }`}
               >
@@ -627,7 +627,7 @@ export function DashboardLayout() {
                 to={link.path}
                 className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
-                    ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                    ? 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC]'
                     : 'text-[#6A716B] hover:bg-[#F7F6F2] hover:text-[#14861F]'
                 }`}
               >

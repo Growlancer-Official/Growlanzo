@@ -257,7 +257,7 @@ export function ClientTeamProjectDetailPage() {
           const meta = ROLE_STATUS_META[role.status] || ROLE_STATUS_META.open;
           const contract = contracts[role.id];
           return (
-            <div key={role.id} className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-5 space-y-1.5">
+            <div key={role.id} className="bg-white rounded-xl border border-[#E6E3DB] p-5 space-y-1.5">
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold text-[#0B0F0C]">{role.role_title}</h3>
                 <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${meta.cls}`}>{meta.label}</span>
@@ -331,7 +331,7 @@ export function ClientTeamProjectDetailPage() {
       </div>
 
       {/* Transparency breakdown */}
-      <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-6">
+      <div className="bg-white rounded-xl border border-[#E6E3DB] p-6">
         <h2 className="font-semibold text-[#0B0F0C] mb-1">Spend Breakdown</h2>
         <p className="text-xs text-[#6A716B] mb-2">
           Har contract independent hai. Growlanzo ka flat 5% commission freelancer ke payout se katta hai —

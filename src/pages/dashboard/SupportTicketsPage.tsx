@@ -359,7 +359,7 @@ export default function SupportTicketsPage() {
       </div>
 
       {showForm && (
-        <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-4">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-4">
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-display text-lg font-bold text-[#0B0F0C]">Submit a support request</h2>
             <button onClick={() => setShowForm(false)} className="text-[#6A716B] hover:text-[#0B0F0C]" aria-label="Close form">
@@ -493,7 +493,7 @@ export default function SupportTicketsPage() {
           <PageSkeleton showStats={false} cards={false} />
         </div>
       ) : tickets.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
+        <div className="text-center py-12 bg-white rounded-xl border border-[#E6E3DB]">
           <div className="w-12 h-12 rounded-xl bg-[#EAF5EA] flex items-center justify-center mx-auto mb-3">
             <LifeBuoy className="w-6 h-6 text-[#14861F]" />
           </div>
@@ -519,7 +519,7 @@ export default function SupportTicketsPage() {
             const isClosed = ticket.status === 'resolved' || ticket.status === 'closed';
 
             return (
-              <div key={ticket.id} className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
+              <div key={ticket.id} className="bg-white rounded-xl border border-[#E6E3DB]">
                 <button
                   onClick={() => toggleExpand(ticket.id)}
                   aria-expanded={isExpanded}

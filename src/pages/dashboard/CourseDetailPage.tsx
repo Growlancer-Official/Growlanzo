@@ -231,7 +231,7 @@ export function CourseDetailPage() {
         <ArrowLeft className="w-3.5 h-3.5" /> All courses
       </Link>
 
-      <div className="rounded-xl border border-[#E6E3DB] bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-[#E6E3DB] bg-white p-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF5EA] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#14861F] ring-1 ring-emerald-200">
             <GraduationCap className="w-3 h-3" /> {course.category}
@@ -291,7 +291,7 @@ export function CourseDetailPage() {
           const moduleDone = module.lessons.filter((lesson) => state.completedLessonIds.has(lesson.id)).length;
           const isOpen = openModule === module.id;
           return (
-            <div key={module.id} className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white shadow-sm">
+            <div key={module.id} className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
               <button
                 type="button"
                 onClick={() => setOpenModule(isOpen ? null : module.id)}
@@ -373,7 +373,7 @@ export function CourseDetailPage() {
       </div>
 
       {/* ── Final test ─────────────────────────────────────────────────── */}
-      <div className="rounded-xl border border-[#E6E3DB] bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-[#E6E3DB] bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#14861F]" />

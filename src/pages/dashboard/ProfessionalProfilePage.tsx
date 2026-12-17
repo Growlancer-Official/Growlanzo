@@ -870,7 +870,7 @@ export function ProfessionalProfilePage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center shadow-lg shrink-0">
+          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center shrink-0">
             <User className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -929,7 +929,7 @@ export function ProfessionalProfilePage() {
         {/* ── LEFT SIDEBAR: Profile Card + Tab Navigation ── */}
         <div className="lg:col-span-1 space-y-4">
           {/* Profile Card */}
-          <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm text-center">
+          <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] text-center">
             <div className="relative w-24 h-24 mx-auto mb-2">
               {profile?.avatar ? (
                 <div className="w-full h-full rounded-full overflow-hidden">
@@ -943,7 +943,7 @@ export function ProfessionalProfilePage() {
               )}
               <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleAvatarUpload} className="hidden" aria-label="File upload" />
               <button onClick={() => fileInputRef.current?.click()} disabled={uploadingAvatar} aria-label="Upload profile photo"
-                className="absolute bottom-0 right-0 w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-50 shadow-lg">
+                className="absolute bottom-0 right-0 w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-50">
                 {uploadingAvatar ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
               </button>
 
@@ -997,12 +997,12 @@ export function ProfessionalProfilePage() {
           </div>
 
           {/* Tab Navigation */}
-          <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-2 sticky top-4">
+          <div className="bg-white rounded-xl border border-[#E6E3DB] p-2 sticky top-4">
             <nav className="space-y-0.5">
               {tabs.map(({ id, label, icon: Icon, desc }) => (
                 <button key={id} onClick={() => { setActiveTab(id); if (id === 'profile') setIsEditing(false); }}
                   className={`flex items-center gap-1.5 w-full px-3 py-2.5 rounded-xl font-medium transition-all text-left ${
-                    activeTab === id ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm' : 'text-[#0B0F0C] hover:bg-[#F7F6F2]'
+                    activeTab === id ? 'bg-[#EAF5EA] text-[#14861F]' : 'text-[#0B0F0C] hover:bg-[#F7F6F2]'
                   }`}>
                   <Icon className="w-4 h-4 flex-shrink-0" />
                   <div className="flex-1 min-w-0 break-words">
@@ -1022,7 +1022,7 @@ export function ProfessionalProfilePage() {
           {activeTab === 'profile' && (
             <>
               {/* Bio */}
-              <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+              <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                 <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">About</h3>
                 {isEditing ? (
                   <textarea value={formData.bio} onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
@@ -1036,7 +1036,7 @@ export function ProfessionalProfilePage() {
               {isEditing && (
                 <>
                   {/* Title */}
-                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                     <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Professional Title</h3>
                     <input type="text" value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
@@ -1044,7 +1044,7 @@ export function ProfessionalProfilePage() {
                   </div>
 
                   {/* Professional Info */}
-                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                     <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Professional Info</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <div>
@@ -1105,7 +1105,7 @@ export function ProfessionalProfilePage() {
                   </div>
 
                   {/* Categories + Free-text Skills */}
-                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                     <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Categories & Skills</h3>
                     <p className="text-xs text-[#6A716B] mb-2">
                       Pick up to 3 categories — Growlanzo matches you to projects by category. Add your own skills freely.
@@ -1140,7 +1140,7 @@ export function ProfessionalProfilePage() {
                   </div>
 
                   {/* Languages */}
-                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                     <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Languages</h3>
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={languageInput} onChange={(e) => setLanguageInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addLanguage())}
@@ -1158,7 +1158,7 @@ export function ProfessionalProfilePage() {
                   </div>
 
                   {/* Education */}
-                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                     <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Education</h3>
                     <textarea rows={2} value={formData.education} onChange={(e) => setFormData({ ...formData, education: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
@@ -1166,7 +1166,7 @@ export function ProfessionalProfilePage() {
                   </div>
 
                   {/* Certifications */}
-                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                  <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                     <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Certifications</h3>
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={certInput} onChange={(e) => setCertInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCert())}
@@ -1196,7 +1196,7 @@ export function ProfessionalProfilePage() {
               {!isEditing && (
                 <>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
-                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                       <h3 className="font-bold text-[#0B0F0C] mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Professional Info</h3>
                       <div className="space-y-1.5">
                         <div><span className="text-xs text-[#6A716B]">Title</span><p className="font-medium">{formData.title || 'Not set'}</p></div>
@@ -1206,7 +1206,7 @@ export function ProfessionalProfilePage() {
                         <div><span className="text-xs text-[#6A716B]">Portfolio</span><p className="font-medium">{formData.portfolio_url ? <a href={formData.portfolio_url} target="_blank" rel="noopener noreferrer" className="text-[#14861F] hover:underline">{formData.portfolio_url}</a> : 'Not set'}</p></div>
                       </div>
                     </div>
-                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                       <h3 className="font-bold text-[#0B0F0C] mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Education & Certs</h3>
                       <div className="space-y-4">
                         <div>
@@ -1237,7 +1237,7 @@ export function ProfessionalProfilePage() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
-                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                       <h3 className="font-bold text-[#0B0F0C] mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Categories</h3>
                       <div className="flex flex-wrap gap-3">
                         {selectedCategoryNames.length > 0 ? selectedCategoryNames.map(c => <span key={c} className="px-3 py-1 bg-purple-100 text-purple-700 rounded-lg text-sm">{c}</span>) : <p className="text-[#6A716B]">No categories selected</p>}
@@ -1246,7 +1246,7 @@ export function ProfessionalProfilePage() {
                         <p className="text-xs text-[#6A716B] mt-2">Pick categories to get AI-matched to projects</p>
                       )}
                     </div>
-                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                       <h3 className="font-bold text-[#0B0F0C] mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Skills</h3>
                       <div className="flex flex-wrap gap-3">
                         {formData.skills.length > 0 ? [...formData.skills].sort((a, b) => a.localeCompare(b)).map(s => <span key={s} className="px-3 py-1 bg-[#EAF5EA] text-[#14861F] rounded-lg text-sm">{s}</span>) : <p className="text-[#6A716B]">No skills added</p>}
@@ -1255,7 +1255,7 @@ export function ProfessionalProfilePage() {
                         <p className="text-xs text-[#6A716B] mt-2">Add skills to get better AI project matches</p>
                       )}
                     </div>
-                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm md:col-span-2">
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] md:col-span-2">
                       <div className="flex items-center justify-between gap-3 mb-3">
                         <h3 className="font-bold text-[#0B0F0C] text-sm uppercase tracking-wider text-[#6A716B] flex items-center gap-2">
                           <GraduationCap className="w-4 h-4 text-[#14861F]" /> Courses
@@ -1290,7 +1290,7 @@ export function ProfessionalProfilePage() {
                         </div>
                       )}
                     </div>
-                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+                    <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                       <h3 className="font-bold text-[#0B0F0C] mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Languages</h3>
                       <div className="flex flex-wrap gap-3">
                         {formData.languages.length > 0 ? formData.languages.map(l => <span key={l} className="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg text-sm">{l}</span>) : <p className="text-[#6A716B]">No languages added</p>}
@@ -1304,7 +1304,7 @@ export function ProfessionalProfilePage() {
               )}
 
               {/* Bottom Tips — fills blank space */}
-              <div className="from-emerald-50 to-white rounded-xl p-3 border border-[#C9E6CC] shadow-sm">
+              <div className="from-emerald-50 to-white rounded-xl p-3 border border-[#C9E6CC]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-1.5">
                   <div className="flex items-start gap-1.5">
                     <div className="w-8 h-8 bg-[#EAF5EA] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1342,7 +1342,7 @@ export function ProfessionalProfilePage() {
           {activeTab === 'account' && (
             <>
               <SupportHelpCard role="freelancer" />
-              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
                 <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                   <Settings className="w-4 h-4 text-[#14861F]" /> Account Settings
                 </h2>
@@ -1403,7 +1403,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Account Tips — fills blank space */}
-              <div className="from-emerald-50 to-white rounded-xl p-3 border border-[#C9E6CC] shadow-sm">
+              <div className="from-emerald-50 to-white rounded-xl p-3 border border-[#C9E6CC]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1440,7 +1440,7 @@ export function ProfessionalProfilePage() {
           {/* ═══ SECURITY TAB ═══ */}
           {activeTab === 'security' && (
             <div className="space-y-1.5">
-              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
                 <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                   <Lock className="w-4 h-4 text-[#14861F]" /> Change Password
                 </h2>
@@ -1485,7 +1485,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* 2FA */}
-              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
                 <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
                   <Shield className="w-4 h-4 text-[#14861F]" /> Two-Factor Authentication
                 </h2>
@@ -1564,7 +1564,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Active Sessions */}
-              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
                 <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
                   <Monitor className="w-4 h-4 text-[#14861F]" /> Active Sessions
                 </h2>
@@ -1579,7 +1579,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Security Tips — fills blank space */}
-              <div className="from-amber-50 to-white rounded-xl p-3 border border-amber-100 shadow-sm">
+              <div className="from-amber-50 to-white rounded-xl p-3 border border-amber-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-amber-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1616,7 +1616,7 @@ export function ProfessionalProfilePage() {
           {/* ═══ NOTIFICATIONS TAB ═══ */}
           {activeTab === 'notifications' && (
             <>
-              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
                 <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                   <Bell className="w-4 h-4 text-[#14861F]" /> Notification Preferences
                 </h2>
@@ -1644,7 +1644,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Notifications Tips — fills blank space */}
-              <div className="from-orange-50 to-white rounded-xl p-3 border border-orange-100 shadow-sm">
+              <div className="from-orange-50 to-white rounded-xl p-3 border border-orange-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-purple-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1681,7 +1681,7 @@ export function ProfessionalProfilePage() {
           {/* ═══ PRIVACY TAB ═══ */}
           {activeTab === 'privacy' && (
             <>
-              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
                 <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                   <Globe className="w-4 h-4 text-[#14861F]" /> Privacy Settings
                 </h2>
@@ -1720,7 +1720,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Privacy Tips — fills blank space */}
-              <div className="from-sky-50 to-white rounded-xl p-3 border border-sky-100 shadow-sm">
+              <div className="from-sky-50 to-white rounded-xl p-3 border border-sky-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-sky-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1757,7 +1757,7 @@ export function ProfessionalProfilePage() {
           {/* ═══ PAYOUT TAB ═══ */}
           {activeTab === 'payout' && (
             <>
-              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
+              <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
                 <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                   <IndianRupee className="w-4 h-4 text-[#14861F]" /> Payout Methods
                 </h2>
@@ -1874,7 +1874,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Payout Tips — fills blank space */}
-              <div className="from-green-50 to-white rounded-xl p-3 border border-green-100 shadow-sm">
+              <div className="from-green-50 to-white rounded-xl p-3 border border-green-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-green-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1910,7 +1910,7 @@ export function ProfessionalProfilePage() {
 
           {/* ═══ DELETION TAB ═══ */}
           {activeTab === 'deletion' && (
-            <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
+            <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
               <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                 <Trash2 className="w-4 h-4 text-red-500" /> Delete Account
               </h2>

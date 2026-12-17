@@ -692,7 +692,7 @@ export function WalletPage() {
       {/* ── Header ── */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center ">
             <Wallet className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -760,7 +760,7 @@ export function WalletPage() {
           {/* Balance Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             {/* Available Balance */}
-            <div className="from-emerald-500 to-emerald-600 rounded-xl p-6 text-white shadow-lg shadow-emerald-500/10">
+            <div className="from-emerald-500 to-emerald-600 rounded-xl p-6 text-white shadow-emerald-500/10">
               <div className="flex items-center justify-between mb-2">
                 <div className="w-8 h-8 bg-white/20 rounded-xl flex items-center justify-center">
                   <Wallet className="w-4 h-4 text-white" />
@@ -779,7 +779,7 @@ export function WalletPage() {
             </div>
 
             {/* Pending Balance */}
-            <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+            <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
               <div className="flex items-center justify-between mb-2">
                 <div className="w-8 h-8 bg-amber-50 rounded-xl flex items-center justify-center">
                   <Clock className="w-4 h-4 text-amber-500" />
@@ -798,7 +798,7 @@ export function WalletPage() {
             </div>
 
             {/* Escrow Balance */}
-            <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+            <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
               <div className="flex items-center justify-between mb-2">
                 <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
                   <Shield className="w-4 h-4 text-blue-500" />
@@ -817,7 +817,7 @@ export function WalletPage() {
             </div>
 
             {/* Total Withdrawn */}
-            <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+            <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
               <div className="flex items-center justify-between mb-2">
                 <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
                   <ArrowUpRight className="w-4 h-4 text-blue-500" />
@@ -840,7 +840,7 @@ export function WalletPage() {
               earnings streams are never confused. Spending happens on the
               referral page (server-validated, idempotent); cash withdrawal is
               not open yet and is labelled "coming soon" there. */}
-          <div className="flex flex-col gap-3 rounded-xl border border-amber-200 from-amber-50 to-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-xl border border-amber-200 from-amber-50 to-white p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <GrowCoinIcon size={40} />
               <div>
@@ -866,7 +866,7 @@ export function WalletPage() {
           </div>
 
           {/* Quick Actions */}
-          <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+          <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
             <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Quick Actions</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
@@ -905,7 +905,7 @@ export function WalletPage() {
           </div>
 
           {/* Recent Transactions */}
-          <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
+          <div className="bg-white rounded-xl border border-[#E6E3DB]">
             <div className="p-3 border-b border-[#E6E3DB] flex items-center justify-between">
               <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Recent Withdrawals</h3>
               {withdrawals.length > 5 && (
@@ -993,7 +993,7 @@ export function WalletPage() {
       {/* TAB 2 — TRANSACTIONS                    */}
       {/* ════════════════════════════════════════ */}
       {activeTab === 'transactions' && (
-        <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E6E3DB]">
           {/* Header + Filters */}
           <div className="p-3 border-b border-[#E6E3DB]">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -1144,7 +1144,7 @@ export function WalletPage() {
         <div className="max-w-2xl mx-auto">
           {/* Success state */}
           {withdrawSuccess ? (
-            <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-4 text-center">
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
               <div className="w-16 h-16 bg-[#EAF5EA] rounded-full flex items-center justify-center mx-auto mb-2">
                 <CheckCircle2 className="w-8 h-8 text-[#14861F]" />
               </div>
@@ -1181,7 +1181,7 @@ export function WalletPage() {
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-6">
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-6">
               <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-3">
                 Withdraw Funds
               </h3>
@@ -1422,7 +1422,7 @@ export function WalletPage() {
       {activeTab === 'payout-methods' && (
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-1.5">
           {/* Left side — Saved Methods */}
-          <div className="lg:col-span-3 bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
+          <div className="lg:col-span-3 bg-white rounded-xl border border-[#E6E3DB]">
             <div className="p-3 border-b border-[#E6E3DB] flex items-center justify-between">
               <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Saved Payout Methods</h3>
               <button
@@ -1559,7 +1559,7 @@ export function WalletPage() {
           {/* Right side — Add Method Form */}
           <div className="lg:col-span-2">
             {addingMethod && (
-              <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-6">
+              <div className="bg-white rounded-xl border border-[#E6E3DB] p-6">
                 <div className="flex items-center justify-between mb-2.5">
                   <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Add Method</h3>
                   <button
@@ -1718,7 +1718,7 @@ export function WalletPage() {
 
             {/* Tips card */}
             {!addingMethod && (
-              <div className="from-slate-50 to-white rounded-xl border border-[#E6E3DB] shadow-sm p-6">
+              <div className="from-slate-50 to-white rounded-xl border border-[#E6E3DB] p-6">
                 <h4 className="font-semibold text-[#0B0F0C] mb-3">💡 Payout Tips</h4>
                 <ul className="space-y-4 text-sm text-[#0B0F0C]">
                   <li className="flex items-start gap-3">
@@ -1750,7 +1750,7 @@ export function WalletPage() {
 
       {/* TAB 5 — INVOICES (auto-generated on escrow release) */}
       {activeTab === 'invoices' && (
-        <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E6E3DB]">
           <div className="p-3 border-b border-[#E6E3DB]">
             <div className="flex items-center justify-between gap-3">
               <div>

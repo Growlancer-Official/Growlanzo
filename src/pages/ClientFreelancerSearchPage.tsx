@@ -278,7 +278,7 @@ export function ClientFreelancerSearchPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-orange-500/20">
             <Search className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -391,7 +391,7 @@ export function ClientFreelancerSearchPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {freelancers.map((f) => (
-            <div key={f.id} className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm hover:shadow-md transition-all">
+            <div key={f.id} className="bg-white rounded-xl p-3 border border-[#E6E3DB] transition-all">
               <div className="flex items-start gap-1.5 mb-3">
                 <div className="w-8 h-8 rounded-xl overflow-hidden bg-[#F7F6F2] flex-shrink-0">
                   {f.profile?.avatar ? <img src={f.profile.avatar} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center font-bold text-[#6A716B]">{(f.profile?.name || f.title || 'U')[0]}</div>}

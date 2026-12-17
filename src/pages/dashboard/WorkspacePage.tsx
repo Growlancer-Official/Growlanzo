@@ -854,7 +854,7 @@ export function WorkspacePage() {
     return (
       <div className="space-y-4">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center ">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -887,9 +887,9 @@ export function WorkspacePage() {
   return (
     <div className="space-y-1.5">
       {/* Top Banner / Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white/60 border border-[#E6E3DB] p-5 rounded-xl shadow-sm">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white/60 border border-[#E6E3DB] p-5 rounded-xl">
         <div className="flex items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center  flex-shrink-0">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
@@ -916,7 +916,7 @@ export function WorkspacePage() {
             onClick={() => setActiveTab('chat')}
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 whitespace-nowrap ${
               activeTab === 'chat'
-                ? 'bg-white text-[#14861F] shadow-sm'
+                ? 'bg-white text-[#14861F]'
                 : 'text-[#0B0F0C] hover:text-[#0B0F0C]'
             }`}
           >
@@ -928,7 +928,7 @@ export function WorkspacePage() {
             onClick={() => setActiveTab('canvas')}
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 whitespace-nowrap ${
               activeTab === 'canvas'
-                ? 'bg-white text-[#14861F] shadow-sm'
+                ? 'bg-white text-[#14861F]'
                 : 'text-[#0B0F0C] hover:text-[#0B0F0C]'
             }`}
           >
@@ -940,7 +940,7 @@ export function WorkspacePage() {
             onClick={() => setActiveTab('milestones')}
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 whitespace-nowrap ${
               activeTab === 'milestones'
-                ? 'bg-white text-[#14861F] shadow-sm'
+                ? 'bg-white text-[#14861F]'
                 : 'text-[#0B0F0C] hover:text-[#0B0F0C]'
             }`}
           >
@@ -993,7 +993,7 @@ export function WorkspacePage() {
       </div>
 
       {/* Platform Policy — protect both sides (full-width, client-consistent design) */}
-      <div className="rounded-xl overflow-hidden border border-blue-200 shadow-sm">
+      <div className="rounded-xl overflow-hidden border border-blue-200">
         <div className="from-emerald-700 to-teal-700 px-2.5 py-4 flex items-center gap-1.5">
           <div className="w-7 h-7 bg-white/15 rounded-xl flex items-center justify-center shrink-0">
             <Shield className="w-4 h-4 text-white" />
@@ -1203,7 +1203,7 @@ export function WorkspacePage() {
           {activeTab === 'chat' && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-1.5">
               {/* Left Column - Chat Room */}
-              <div className="lg:col-span-2 bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col h-[400px] sm:h-[500px] lg:h-[400px] sm:h-[500px] lg:h-[600px]">
+              <div className="lg:col-span-2 bg-white rounded-xl border border-[#E6E3DB]/80 flex flex-col h-[400px] sm:h-[500px] lg:h-[400px] sm:h-[500px] lg:h-[600px]">
                 {/* Chat Header */}
                 <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl">
                   <div className="flex items-center gap-1.5">
@@ -1280,7 +1280,7 @@ export function WorkspacePage() {
               </div>
 
               {/* Right Column - Deliverables & Assets Locker */}
-              <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-5 shadow-sm space-y-5 h-[400px] sm:h-[500px] lg:h-[600px] flex flex-col">
+              <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-5 space-y-5 h-[400px] sm:h-[500px] lg:h-[600px] flex flex-col">
                 <div className="flex items-center justify-between pb-3 border-b border-[#E6E3DB]">
                   <div>
                     <h3 className="font-semibold text-[#0B0F0C]">Shared Asset Locker</h3>
@@ -1305,8 +1305,8 @@ export function WorkspacePage() {
                 <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
                   {contractFiles.length > 0 ? (
                     contractFiles.map((file) => (
-                      <div key={file.id} className="flex items-center gap-1.5 p-3 bg-[#F7F6F2]/80 border border-[#E6E3DB] rounded-xl hover:border-[#E6E3DB] transition-all shadow-sm">
-                        <div className="w-7 h-7 bg-white border border-[#E6E3DB] rounded-lg flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
+                      <div key={file.id} className="flex items-center gap-1.5 p-3 bg-[#F7F6F2]/80 border border-[#E6E3DB] rounded-xl hover:border-[#E6E3DB] transition-all">
+                        <div className="w-7 h-7 bg-white border border-[#E6E3DB] rounded-lg flex items-center justify-center text-xl flex-shrink-0">
                           {fileUploadService.getFileIcon(file.file_type)}
                         </div>
                         <div className="flex-1 min-w-0 break-words">
@@ -1351,7 +1351,7 @@ export function WorkspacePage() {
           {activeTab === 'canvas' && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-1.5">
               {/* Shared Live Task Board */}
-              <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-5 shadow-sm space-y-4 flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
+              <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-5 space-y-4 flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
                 <div className="flex items-center justify-between pb-3 border-b border-[#E6E3DB]">
                   <div>
                     <h3 className="font-semibold text-[#0B0F0C] flex items-center gap-3">
@@ -1486,7 +1486,7 @@ export function WorkspacePage() {
               </div>
 
               {/* Collaborative Scratchpad / Notes */}
-              <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-5 shadow-sm space-y-4 flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
+              <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-5 space-y-4 flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
                 <div className="flex items-center justify-between pb-3 border-b border-[#E6E3DB]">
                   <div>
                     <h3 className="font-semibold text-[#0B0F0C] flex items-center gap-3">
@@ -1497,7 +1497,7 @@ export function WorkspacePage() {
                   </div>
                   
                   {/* Save Indicator */}
-                  <div className="text-xs flex items-center gap-1.5 font-medium px-2 py-0.5 rounded-md border border-[#E6E3DB]/60 shadow-sm bg-[#F7F6F2]">
+                  <div className="text-xs flex items-center gap-1.5 font-medium px-2 py-0.5 rounded-md border border-[#E6E3DB]/60 bg-[#F7F6F2]">
                     {notesSaveStatus === 'saving' && (
                       <span className="text-indigo-600 flex items-center gap-1">
                         <Loader2 className="w-3.5 h-3.5 animate-spin" /> Saving...
@@ -1536,7 +1536,7 @@ export function WorkspacePage() {
               {/* Financial Dashboard details (Left 2 spans) */}
               <div className="lg:col-span-2 space-y-1.5">
                 {/* Project Milestone Card */}
-                <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]/80 shadow-sm">
+                <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]/80">
                   <div className="flex items-start justify-between mb-2 pb-3 border-b border-[#E6E3DB]">
                     <div>
                       <h3 className="font-semibold text-[#0B0F0C] text-lg">
@@ -1611,7 +1611,7 @@ export function WorkspacePage() {
 
                 {/* Auto-release protection — delivered milestones can never be held hostage */}
                 {milestones.length > 0 && (
-                  <div className="rounded-xl overflow-hidden border border-violet-200 shadow-sm">
+                  <div className="rounded-xl overflow-hidden border border-violet-200">
                     <div className="from-violet-600 to-fuchsia-600 px-2.5 py-3.5 flex items-center gap-1.5">
                       <div className="w-9 h-9 bg-white/15 rounded-xl flex items-center justify-center shrink-0">
                         <ShieldCheck className="w-4 h-4 text-white" />
@@ -1635,7 +1635,7 @@ export function WorkspacePage() {
                 )}
 
                 {/* Milestones list */}
-                <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]/80 shadow-sm">
+                <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]/80">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-semibold text-[#0B0F0C]">Contract Milestones</h3>
                     <span className="text-xs text-[#6A716B]">
@@ -1746,7 +1746,7 @@ export function WorkspacePage() {
               </div>
 
               {/* Chronological Project Timeline (Right Column) */}
-              <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-5 shadow-sm space-y-4 flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
+              <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-5 space-y-4 flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
                 <div className="pb-3 border-b border-[#E6E3DB]">
                   <h3 className="font-semibold text-[#0B0F0C] flex items-center gap-3">
                     <Clock className="w-4 h-4 text-[#14861F]" />
@@ -1763,10 +1763,10 @@ export function WorkspacePage() {
                     getTimelineEvents().map(event => (
                       <div key={event.id} className="relative flex items-start gap-3 animate-scale-in">
                         {/* Timeline event icon */}
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 shadow-md ${event.color}`}>
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${event.color}`}>
                           <event.icon className="w-4 h-4" />
                         </div>
-                        <div className="flex-1 min-w-0 bg-[#F7F6F2]/60 border border-[#E6E3DB] rounded-xl p-3 hover:bg-[#F7F6F2] hover:border-[#E6E3DB] transition-all shadow-sm">
+                        <div className="flex-1 min-w-0 bg-[#F7F6F2]/60 border border-[#E6E3DB] rounded-xl p-3 hover:bg-[#F7F6F2] hover:border-[#E6E3DB] transition-all">
                           <span className="text-[10px] text-[#6A716B] font-semibold block mb-0.5 uppercase tracking-wider">
                             {safeFormatDateTime(event.timestamp, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                           </span>
@@ -1846,7 +1846,7 @@ export function WorkspacePage() {
                 <button
                   type="submit"
                   disabled={!selectedFile || uploadingFile}
-                  className="flex-1 py-2.5 px-4 bg-emerald-600 text-white text-xs font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/10"
+                  className="flex-1 py-2.5 px-4 bg-emerald-600 text-white text-xs font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shadow-emerald-600/10"
                 >
                   {uploadingFile ? (
                     <>

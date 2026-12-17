@@ -87,7 +87,7 @@ export function AnalyticsPage() {
     trendLabel?: string;
     color: string;
   }) => (
-    <div className="bg-white rounded-xl border border-[#E6E3DB] p-5 shadow-sm hover:shadow-md transition-all">
+    <div className="bg-white rounded-xl border border-[#E6E3DB] p-5 transition-all">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm text-[#6A716B] mb-1">{label}</p>
@@ -118,7 +118,7 @@ export function AnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center ">
             <BarChart3 className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -148,7 +148,7 @@ export function AnalyticsPage() {
                 onClick={() => setTimeframe(t)}
                 className={`px-3 py-2 text-xs font-medium rounded-lg transition-all min-h-[36px] ${
                   timeframe === t
-                    ? 'bg-white text-[#0B0F0C] shadow-sm'
+                    ? 'bg-white text-[#0B0F0C]'
                     : 'text-[#6A716B] hover:text-[#0B0F0C]'
                 }`}
               >
@@ -193,7 +193,7 @@ export function AnalyticsPage() {
           </div>
 
           {/* Earnings Chart */}
-          <div className="bg-white rounded-xl border border-[#E6E3DB] p-5 shadow-sm">
+          <div className="bg-white rounded-xl border border-[#E6E3DB] p-5">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-5">
               <div>
                 <h2 className="text-lg font-semibold text-[#0B0F0C] flex items-center gap-1.5">
@@ -284,7 +284,7 @@ export function AnalyticsPage() {
           </div>
 
           {/* Project Matches */}
-          <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 shadow-sm">
+          <div className="bg-white rounded-xl border border-[#E6E3DB] p-4">
             <div className="flex items-center justify-between mb-2">
               <div>
                 <h2 className="text-lg font-semibold text-[#0B0F0C] flex items-center gap-1.5">
@@ -344,7 +344,7 @@ export function AnalyticsPage() {
       )}
 
       {data && isPremium && advanced && (
-        <section className="rounded-xl border border-[#C9E6CC] bg-white shadow-sm overflow-hidden">
+        <section className="rounded-xl border border-[#C9E6CC] bg-white overflow-hidden">
           <div className="px-5 py-4 border-b border-[#C9E6CC] from-emerald-50 to-teal-50 flex flex-wrap items-center gap-2">
             <Gem className="w-4 h-4 text-[#14861F]" aria-hidden="true" />
             <h2 className="text-lg font-semibold text-[#0B0F0C]">Advanced analytics</h2>

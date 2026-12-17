@@ -185,7 +185,7 @@ export function ServicesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-orange-500/20">
             <Package className="w-4 h-4 text-white" />
           </div>
           <div>

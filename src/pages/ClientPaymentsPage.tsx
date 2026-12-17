@@ -396,7 +396,7 @@ export function ClientPaymentsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[#14861F] flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#14861F] flex items-center justify-center  flex-shrink-0">
             <Wallet className="w-5 h-5 text-white" />
           </div>
           <div className="min-w-0">
@@ -414,7 +414,7 @@ export function ClientPaymentsPage() {
       </div>
 
       {/* Wallet — add funds to test the escrow workflow */}
-      <div className="from-emerald-600 via-emerald-600 to-teal-600 rounded-xl p-6 text-white shadow-lg shadow-emerald-600/20 relative overflow-hidden">
+      <div className="from-emerald-600 via-emerald-600 to-teal-600 rounded-xl p-6 text-white shadow-emerald-600/20 relative overflow-hidden">
         <div className="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full" />
         <div className="absolute right-10 bottom-4 w-6 h-6 bg-white/10 rounded-full" />
         <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 relative">
@@ -455,7 +455,7 @@ export function ClientPaymentsPage() {
                 setTopupSuccess(null);
                 setShowAddFunds(true);
               }}
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-white text-[#14861F] font-bold rounded-xl hover:bg-[#EAF5EA] transition-all shadow-md"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-white text-[#14861F] font-bold rounded-xl hover:bg-[#EAF5EA] transition-all"
             >
               <PlusCircle className="w-4 h-4" />
               Add Funds
@@ -590,7 +590,7 @@ export function ClientPaymentsPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-1.5">
-        <div className="bg-white p-6 rounded-xl border border-[#E6E3DB] shadow-sm">
+        <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-[#6A716B] text-xs font-bold uppercase tracking-widest">
               Total Spent
@@ -608,7 +608,7 @@ export function ClientPaymentsPage() {
           </p>
         </div>
 
-        <div className="bg-white p-6 rounded-xl border border-[#E6E3DB] shadow-sm">
+        <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-[#6A716B] text-xs font-bold uppercase tracking-widest">
               In Escrow
@@ -626,7 +626,7 @@ export function ClientPaymentsPage() {
           </p>
         </div>
 
-        <div className="bg-white p-6 rounded-xl border border-[#E6E3DB] shadow-sm">
+        <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-[#6A716B] text-xs font-bold uppercase tracking-widest">
               Refunds
@@ -646,7 +646,7 @@ export function ClientPaymentsPage() {
       </div>
 
       {/* ===== Razorpay Saved Cards Section ===== */}
-      <div className="bg-white p-6 rounded-xl border border-[#E6E3DB] shadow-sm">
+      <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-3">
             <Shield className="w-4 h-4 text-[#14861F]" />
@@ -1165,7 +1165,7 @@ export function ClientPaymentsPage() {
       )}
 
       {/* Invoices & Receipts — auto-generated on escrow release */}
-      <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
+      <div className="bg-white rounded-xl border border-[#E6E3DB]">
         <div className="p-3 border-b border-[#E6E3DB] flex items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Invoices & Receipts</h3>

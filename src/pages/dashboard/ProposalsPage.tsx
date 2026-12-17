@@ -208,7 +208,7 @@ export function ProposalsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-orange-500/20">
             <FileText className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -230,7 +230,7 @@ export function ProposalsPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+        <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xl font-bold text-orange-600">{pendingCount}</p>
@@ -241,7 +241,7 @@ export function ProposalsPage() {
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+        <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xl font-bold text-[#14861F]">{acceptedCount}</p>
@@ -252,7 +252,7 @@ export function ProposalsPage() {
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
+        <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xl font-bold text-[#0B0F0C]">{rejectedCount}</p>
@@ -351,7 +351,7 @@ export function ProposalsPage() {
             return (
               <div
                 key={proposal.id}
-                className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm"
+                className="bg-white rounded-xl p-3 border border-[#E6E3DB]"
               >
                 <div className="flex items-start gap-1.5">
                   {/* Project Info */}

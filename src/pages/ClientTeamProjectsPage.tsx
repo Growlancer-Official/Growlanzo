@@ -42,7 +42,7 @@ export function ClientTeamProjectsPage() {
     <div className="space-y-1.5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center ">
             <Users className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -85,7 +85,7 @@ export function ClientTeamProjectsPage() {
               <Link
                 key={p.id}
                 to={`/client/team-projects/${p.id}`}
-                className="block bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-5 hover:border-violet-300 hover:shadow-md transition-all group"
+                className="block bg-white rounded-xl border border-[#E6E3DB] p-5 hover:border-violet-300 transition-all group"
               >
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="min-w-0">

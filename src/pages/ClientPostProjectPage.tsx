@@ -264,7 +264,7 @@ export function ClientPostProjectPage() {
       )}
 
       <div className="mb-3 flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+        <div className="w-10 h-10 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center ">
           <Briefcase className="w-5 h-5 text-white" />
         </div>
         <div>

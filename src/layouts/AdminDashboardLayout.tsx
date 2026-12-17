@@ -311,7 +311,7 @@ export function AdminDashboardLayout() {
                 title={item.label}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all ${
                   isSectionActive
-                    ? 'bg-emerald-500/10 text-emerald-400 shadow-sm'
+                    ? 'bg-emerald-500/10 text-emerald-400'
                     : 'text-slate-400 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -330,7 +330,7 @@ export function AdminDashboardLayout() {
     <div className="flex min-h-[100dvh] bg-[#0F172A] text-slate-100">
       <a
         href="#main-content"
-        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-lg bg-emerald-600 px-4 py-2 text-white shadow-lg focus:translate-y-0"
+        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-lg bg-emerald-600 px-4 py-2 text-white focus:translate-y-0"
       >
         Skip to main content
       </a>

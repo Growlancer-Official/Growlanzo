@@ -161,7 +161,7 @@ export function PortfolioPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-orange-500/20 shrink-0">
             <Image className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -183,7 +183,7 @@ export function PortfolioPage() {
 
       {/* Add / Edit Form */}
       {showForm && (
-        <div className="bg-white rounded-xl border border-[#E6E3DB] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-6">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-xl font-semibold text-[#0B0F0C]">
               {editingId ? 'Edit Project' : 'New Project'}
@@ -313,7 +313,7 @@ export function PortfolioPage() {
 
       {/* Portfolio Grid */}
       {items.length === 0 && !showForm ? (
-        <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E6E3DB]">
           <EmptyState
             icon={<Image className="w-10 h-10" />}
             title="No portfolio items yet"
@@ -337,7 +337,7 @@ export function PortfolioPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm hover:shadow-md transition-all group"
+              className="bg-white rounded-xl border border-[#E6E3DB] transition-all group"
             >
               {/* Thumbnail */}
               <div className="relative aspect-video bg-[#F7F6F2] overflow-hidden">
@@ -361,7 +361,7 @@ export function PortfolioPage() {
                 <div className="absolute top-3 right-3 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button
                     onClick={() => handleToggleFeatured(item)}
-                    className="p-2 bg-white/90 rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
+                    className="p-2 bg-white/90 rounded-lg hover:bg-white transition-colors min-h-11 min-w-11"
                     title={item.is_featured ? 'Remove featured' : 'Mark as featured'}
                   >
                     {item.is_featured ? (
@@ -372,14 +372,14 @@ export function PortfolioPage() {
                   </button>
                   <button
                     onClick={() => openEditForm(item)}
-                    className="p-2 bg-white/90 rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
+                    className="p-2 bg-white/90 rounded-lg hover:bg-white transition-colors min-h-11 min-w-11"
                     title="Edit"
                   >
                     <Edit3 className="w-4 h-4 text-[#0B0F0C]" />
                   </button>
                   <button
                     onClick={() => setDeleteConfirm(item.id)}
-                    className="p-2 bg-white/90 rounded-lg hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
+                    className="p-2 bg-white/90 rounded-lg hover:bg-white transition-colors min-h-11 min-w-11"
                     title="Delete"
                   >
                     <Trash2 className="w-4 h-4 text-red-500" />
@@ -477,7 +477,7 @@ export function PortfolioPage() {
                     e.stopPropagation();
                     setPreviewIndex(previewIndex - 1);
                   }}
-                  className="p-2 bg-white/90 rounded-full hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
+                  className="p-2 bg-white/90 rounded-full hover:bg-white transition-colors min-h-11 min-w-11"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -490,7 +490,7 @@ export function PortfolioPage() {
                     e.stopPropagation();
                     setPreviewIndex(previewIndex + 1);
                   }}
-                  className="p-2 bg-white/90 rounded-full hover:bg-white shadow-sm transition-colors min-h-11 min-w-11"
+                  className="p-2 bg-white/90 rounded-full hover:bg-white transition-colors min-h-11 min-w-11"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>

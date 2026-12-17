@@ -487,7 +487,7 @@ export function OverviewPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center ">
             <LayoutDashboard className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -508,7 +508,7 @@ export function OverviewPage() {
       {/* Quick Stats Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {quickStats.slice(0, 4).map((stat, index) => (
-          <div key={index} className="bg-white p-2.5 sm:p-3 rounded-xl shadow-sm border border-[#E6E3DB] hover:shadow-md transition-all duration-300">
+          <div key={index} className="bg-white p-2.5 sm:p-3 rounded-xl border border-[#E6E3DB] transition-all duration-300">
             <p className="flex items-center gap-1 text-[#6A716B] text-xs sm:text-xs font-medium">
               {stat.label}
               {stat.hint && <InfoTip text={stat.hint} />}
@@ -532,7 +532,7 @@ export function OverviewPage() {
         <div className="lg:col-span-2 space-y-4">
           {/* AI Recommendations / Projects */}
           {isFreelancer ? (
-            <div className="bg-[#14861F] rounded-xl p-3 text-white shadow-md">
+            <div className="bg-[#14861F] rounded-xl p-3 text-white">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-7 h-7 bg-white/20 rounded-lg flex items-center justify-center shrink-0">
@@ -584,7 +584,7 @@ export function OverviewPage() {
               )}
             </div>
           ) : (
-            <div className="bg-[#14861F] rounded-xl p-3 text-white shadow-md">
+            <div className="bg-[#14861F] rounded-xl p-3 text-white">
               <div className="flex items-center gap-3 mb-1.5">
                 <Sparkles className="w-4 h-4 animate-workflow-pulse" />
                 <h3 className="text-xs font-semibold flex items-center gap-1.5">
@@ -665,28 +665,28 @@ export function OverviewPage() {
                 <>
                   <Link
                     to="/dashboard/feed"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all duration-200"
                   >
                     <Briefcase className="w-4 h-4 text-[#0B0F0C]" />
                     <span className="font-medium text-[#0B0F0C] text-xs">Find Projects</span>
                   </Link>
                   <Link
                     to="/dashboard/proposals"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all duration-200"
                   >
                     <FileText className="w-4 h-4 text-[#0B0F0C]" />
                     <span className="font-medium text-[#0B0F0C] text-xs">My Proposals</span>
                   </Link>
                   <Link
                     to="/dashboard/invites"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all duration-200"
                   >
                     <MessageSquare className="w-4 h-4 text-[#0B0F0C]" />
                     <span className="font-medium text-[#0B0F0C] text-xs">Invites ({stats.pendingInvites})</span>
                   </Link>
                   <Link
                     to="/dashboard/wallet"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all duration-200"
                   >
                     <Wallet className="w-4 h-4 text-[#0B0F0C]" />
                     <span className="font-medium text-[#0B0F0C] text-xs">Earnings</span>
@@ -694,7 +694,7 @@ export function OverviewPage() {
                   {isFeatureEnabled('contests') && (
                     <Link
                       to="/contests"
-                      className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
+                      className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all duration-200"
                     >
                       <Trophy className="w-4 h-4 text-amber-500" />
                       <span className="font-medium text-[#0B0F0C] text-xs">Contests</span>
@@ -705,28 +705,28 @@ export function OverviewPage() {
                 <>
                   <Link
                     to="/client/post"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all duration-200"
                   >
                     <Plus className="w-4 h-4 text-[#0B0F0C]" />
                     <span className="font-medium text-[#0B0F0C] text-xs">Post a Project</span>
                   </Link>
                   <Link
                     to="/client/matches"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all duration-200"
                   >
                     <Users className="w-4 h-4 text-[#0B0F0C]" />
                     <span className="font-medium text-[#0B0F0C] text-xs">Find Talent</span>
                   </Link>
                   <Link
                     to="/client/contracts"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all duration-200"
                   >
                     <FileText className="w-4 h-4 text-[#0B0F0C]" />
                     <span className="font-medium text-[#0B0F0C] text-xs">Contracts</span>
                   </Link>
                   <Link
                     to="/client/payments"
-                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all duration-200"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all duration-200"
                   >
                     <CreditCard className="w-4 h-4 text-[#0B0F0C]" />
                     <span className="font-medium text-[#0B0F0C] text-xs">Payments</span>
@@ -859,7 +859,7 @@ export function OverviewPage() {
 
       {/* AI Assistant & Support */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="bg-[#14861F] rounded-xl p-3 text-white shadow-md">
+        <div className="bg-[#14861F] rounded-xl p-3 text-white">
           <div className="flex items-center gap-3 mb-1.5">
             <div className="h-7 w-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
               <Bot className="w-4 h-4" />

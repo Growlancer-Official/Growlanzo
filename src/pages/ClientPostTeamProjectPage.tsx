@@ -278,7 +278,7 @@ export function ClientPostTeamProjectPage() {
           ← Back to Team Projects
         </button>
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-orange-500/20">
             <Users className="w-5 h-5 text-white" />
           </div>
           <h1 className="font-display text-xl font-bold text-[#0B0F0C]">Loading project…</h1>
@@ -308,7 +308,7 @@ export function ClientPostTeamProjectPage() {
       </button>
 
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
+        <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-orange-500/20">
           <Users className="w-5 h-5 text-white" />
         </div>
         <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">{editingId ? 'Edit Team Project' : 'Post a Team Project'} <InfoTip title="How team projects work" text="Each role gets an independent contract — its own escrow, milestones and dispute. One member's issue never affects the rest of the team. Commission (5%) is withheld from each freelancer's payout per contract — never added to your total, and there is no separate team fee." />      </h1>
@@ -319,7 +319,7 @@ export function ClientPostTeamProjectPage() {
 
       <form onSubmit={handleCreateProject} className="space-y-4">
         {/* Project basics */}
-        <div className="bg-white rounded-xl p-6 border border-[#E6E3DB] shadow-sm">
+        <div className="bg-white rounded-xl p-6 border border-[#E6E3DB]">
           <h2 className="font-semibold text-[#0B0F0C] mb-2">Project Details</h2>
           <div className="space-y-4">
             <div>
@@ -415,7 +415,7 @@ export function ClientPostTeamProjectPage() {
           </div>
 
           {roles.map((role, idx) => (
-            <div key={role.key} className="bg-white rounded-xl p-5 border border-[#E6E3DB] shadow-sm space-y-4">
+            <div key={role.key} className="bg-white rounded-xl p-5 border border-[#E6E3DB] space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-widest text-[#6A716B]">Role {idx + 1}</span>
                 <button type="button" onClick={() => removeRole(role.key)} disabled={roles.length <= 1} aria-label={`Remove role ${idx + 1}`} className="text-[#6A716B] hover:text-red-500 disabled:opacity-30">
@@ -526,7 +526,7 @@ export function ClientPostTeamProjectPage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 disabled:opacity-60 shadow-lg"
+            className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 disabled:opacity-60"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
             {saving ? (editingId ? 'Saving...' : 'Creating...') : (editingId ? 'Save Changes' : 'Create Team Project')}

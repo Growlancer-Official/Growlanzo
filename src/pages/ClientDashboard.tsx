@@ -282,7 +282,7 @@ export default function ClientDashboard() {
       {profileCompletion && (
         <Link
           to="/client/settings"
-          className="block bg-white rounded-xl border border-[#E6E3DB] p-4 hover:border-emerald-300 hover:shadow-sm transition-all"
+          className="block bg-white rounded-xl border border-[#E6E3DB] p-4 hover:border-emerald-300 transition-all"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
@@ -315,7 +315,7 @@ export default function ClientDashboard() {
           <Link
             key={index}
             to={stat.link}
-            className="bg-white p-3 rounded-xl shadow-sm border border-[#E6E3DB] hover:shadow-md hover:border-[#C9E6CC] transition-all group"
+            className="bg-white p-3 rounded-xl border border-[#E6E3DB] hover:border-[#C9E6CC] transition-all group"
           >
             <div className="flex items-center justify-between mb-2">
               <div className={`w-8 h-8 rounded-lg ${stat.color} flex items-center justify-center`}>
@@ -330,14 +330,14 @@ export default function ClientDashboard() {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-xl shadow-sm border border-[#E6E3DB] p-4">
+      <div className="bg-white rounded-xl border border-[#E6E3DB] p-4">
         <h2 className="text-xs font-semibold text-[#0B0F0C] mb-3">Quick Actions</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {quickActions.map((action) => (
             <Link
               key={action.path}
               to={action.path}
-              className="flex flex-col items-center p-3 rounded-xl border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] hover:shadow-sm transition-all"
+              className="flex flex-col items-center p-3 rounded-xl border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all"
             >
               <div className={`w-9 h-9 ${action.color} rounded-lg flex items-center justify-center mb-2`}>
                 <action.icon className="w-4 h-4 text-white" />
@@ -491,7 +491,7 @@ export default function ClientDashboard() {
       {/* AI Matching + Proposals */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {/* Live AI Recommended Freelancers — updates the moment a match is written */}
-        <div className="bg-[#14861F] rounded-xl p-4 text-white shadow-md">
+        <div className="bg-[#14861F] rounded-xl p-4 text-white">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 animate-pulse" />

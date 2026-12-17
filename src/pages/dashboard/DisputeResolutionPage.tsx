@@ -280,7 +280,7 @@ export function DisputeResolutionPage() {
         </button>
 
         {/* Header Card */}
-        <div className="bg-white rounded-xl border border-[#E6E3DB] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-6">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-2">
             <div>
               <div className="flex items-center gap-1.5 mb-2">
@@ -325,7 +325,7 @@ export function DisputeResolutionPage() {
         </div>
 
         {/* Description */}
-        <div className="bg-white rounded-xl border border-[#E6E3DB] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-6">
           <h3 className="font-semibold text-[#0B0F0C] mb-2">Description</h3>
           <p className="text-[#0B0F0C] text-sm leading-relaxed">
             {selectedDispute.description || 'No description provided.'}
@@ -342,7 +342,7 @@ export function DisputeResolutionPage() {
 
         {/* Resolution Outcome (terminal statuses) */}
         {TERMINAL_STATUSES.includes(selectedDispute.status) && (
-          <div className={`bg-white rounded-xl border p-6 shadow-sm ${
+          <div className={`bg-white rounded-xl border p-6 ${
             selectedDispute.status === 'resolved_released' ? 'border-[#C9E6CC]' : selectedDispute.status === 'cancelled' ? 'border-[#E6E3DB]' : 'border-rose-100'
           }`}>
             <div className="flex items-center gap-3 mb-3">
@@ -375,7 +375,7 @@ export function DisputeResolutionPage() {
         )}
 
         {/* Messages */}
-        <div className="bg-white rounded-xl border border-[#E6E3DB] p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-6">
           <div className="flex items-center gap-3 mb-2">
             <MessageCircle className="w-4 h-4 text-[#6A716B]" />
             <h3 className="font-semibold text-[#0B0F0C]">Discussion Thread</h3>
@@ -451,7 +451,7 @@ export function DisputeResolutionPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 from-red-500 to-red-700 rounded-xl flex items-center justify-center shadow-lg shadow-red-500/20">
+          <div className="w-10 h-10 from-red-500 to-red-700 rounded-xl flex items-center justify-center shadow-red-500/20">
             <Scale className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -499,7 +499,7 @@ export function DisputeResolutionPage() {
 
       {/* Empty state */}
       {disputes.length === 0 ? (
-        <div className="bg-white rounded-xl border border-[#E6E3DB] p-16 text-center shadow-sm">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] p-16 text-center">
           <div className="w-16 h-16 bg-[#EAF5EA] rounded-full flex items-center justify-center mx-auto mb-2">
             <Shield className="w-8 h-8 text-emerald-500" />
           </div>
@@ -558,7 +558,7 @@ export function DisputeResolutionPage() {
                   <button
                     key={dispute.id}
                     onClick={() => handleSelectDispute(dispute)}
-                    className="w-full text-left bg-white rounded-xl border border-[#E6E3DB] p-5 shadow-sm hover:shadow-md hover:border-[#E6E3DB] transition-all group"
+                    className="w-full text-left bg-white rounded-xl border border-[#E6E3DB] p-5 hover:border-[#E6E3DB] transition-all group"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">

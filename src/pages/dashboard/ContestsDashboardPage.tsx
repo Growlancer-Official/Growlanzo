@@ -152,7 +152,7 @@ export function ContestsDashboardPage() {
             <Link
               key={contest.id}
               to={`/contests/${contest.id}`}
-              className="group bg-white rounded-xl border border-[#E6E3DB] hover:shadow-md hover:border-[#C9E6CC] transition-all"
+              className="group bg-white rounded-xl border border-[#E6E3DB] hover:border-[#C9E6CC] transition-all"
             >
               <div className="p-3">
                 <div className="flex items-center justify-between mb-2">

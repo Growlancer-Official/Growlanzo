@@ -366,7 +366,7 @@ export function NotificationsCenterPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 rounded-xl bg-[#14861F] flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 rounded-xl bg-[#14861F] flex items-center justify-center ">
             <BellRing className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -401,7 +401,7 @@ export function NotificationsCenterPage() {
       </div>
 
       {/* Tabs + Filter */}
-      <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl border border-[#E6E3DB] overflow-hidden">
         <div className="p-4 border-b border-[#E6E3DB] flex flex-col sm:flex-row sm:items-center gap-1.5">
           <div className="flex gap-1 bg-[#F7F6F2] rounded-xl p-1">
             {TABS.map(tab => (
@@ -410,7 +410,7 @@ export function NotificationsCenterPage() {
                 onClick={() => { setActiveTab(tab.id); setFilterType(null); }}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === tab.id
-                    ? 'bg-white text-[#0B0F0C] shadow-sm'
+                    ? 'bg-white text-[#0B0F0C]'
                     : 'text-[#6A716B] hover:text-[#0B0F0C]'
                 }`}
               >
@@ -436,7 +436,7 @@ export function NotificationsCenterPage() {
                 <ChevronDown className="w-4 h-4" />
               </button>
               {showFilterDropdown && (
-                <div className="menu-surface absolute right-0 top-full mt-1.5 bg-white rounded-xl shadow-xl border border-[#E6E3DB] z-10 min-w-[180px] py-1.5 animate-in fade-in slide-in-from-top-1 duration-150 max-h-72 overflow-y-auto">
+                <div className="menu-surface absolute right-0 top-full mt-1.5 bg-white rounded-xl border border-[#E6E3DB] z-10 min-w-[180px] py-1.5 animate-in fade-in slide-in-from-top-1 duration-150 max-h-72 overflow-y-auto">
                   {filterOptions.map(opt => (
                     <button
                       key={opt.label}

@@ -181,7 +181,7 @@ export function ClientMatchesPage() {
       <div className="space-y-1.5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+            <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center ">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -193,7 +193,7 @@ export function ClientMatchesPage() {
           </div>
         </div>
 
-        <div className="text-center py-16 bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
+        <div className="text-center py-16 bg-white rounded-xl border border-[#E6E3DB]">
           <div className="h-20 w-20 rounded-xl bg-[#EAF5EA] flex items-center justify-center mx-auto mb-3">
             <Briefcase className="w-7 h-7 text-[#14861F]" />
           </div>
@@ -219,7 +219,7 @@ export function ClientMatchesPage() {
     return (
       <div className="space-y-1.5">
       <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+            <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center ">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -284,7 +284,7 @@ export function ClientMatchesPage() {
                 Team Projects): 40px, rounded-xl, emerald-500→700. This state used
                 w-8/rounded-lg/emerald-600, so opening one project's matches
                 visibly changed the icon the founder kept reporting. */}
-            <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+            <div className="w-10 h-10 shrink-0 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center ">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <Link
@@ -376,7 +376,7 @@ export function ClientMatchesPage() {
           {visibleMatches.map((match) => (
             <div
               key={match.id}
-              className="bg-white p-6 rounded-xl border border-[#E6E3DB] hover:shadow-md transition-shadow"
+              className="bg-white p-6 rounded-xl border border-[#E6E3DB] transition-shadow"
             >
               {/* Match Score Badge */}
               <div className="flex items-center justify-between mb-2">

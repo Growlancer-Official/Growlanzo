@@ -278,7 +278,7 @@ export function InvitesPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-orange-500/20">
             <Mail className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -382,7 +382,7 @@ export function InvitesPage() {
           {filteredInvites.map((invite) => (
             <div
               key={invite.id}
-              className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm"
+              className="bg-white rounded-xl p-3 border border-[#E6E3DB]"
             >
               <div className="flex items-start gap-1.5">
                 {/* Client Avatar */}

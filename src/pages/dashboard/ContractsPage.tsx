@@ -83,7 +83,7 @@ function FundingTooltip({ label, icon, classes, tooltip }: {
         role="tooltip"
         className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 z-50 opacity-0 group-hover:opacity-100 transition-opacity duration-150"
       >
-        <span className="block bg-slate-900 text-white text-xs leading-relaxed rounded-xl px-3.5 py-2.5 shadow-xl">
+        <span className="block bg-slate-900 text-white text-xs leading-relaxed rounded-xl px-3.5 py-2.5">
           {tooltip}
         </span>
         <span className="block w-0 h-0 mx-auto border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-slate-900" />
@@ -513,7 +513,7 @@ export function ContractsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center  flex-shrink-0">
             <Handshake className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
@@ -623,7 +623,7 @@ export function ContractsPage() {
             return (
               <div
                 key={contract.id}
-                className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                className="bg-white rounded-xl p-3 border border-[#E6E3DB] transition-shadow cursor-pointer"
                 onClick={() => setSelectedContract(selectedContract?.id === contract.id ? null : contract)}
               >
                 <div className="flex items-start justify-between gap-3">

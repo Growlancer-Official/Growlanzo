@@ -121,7 +121,7 @@ export function CoursesPage() {
           { label: 'Completed', value: completedCount },
           { label: 'Lessons done', value: lessonsDone },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-xl border border-[#E6E3DB] bg-white p-3 shadow-sm">
+          <div key={stat.label} className="rounded-xl border border-[#E6E3DB] bg-white p-3">
             <p className="text-xl font-bold text-[#0B0F0C]">{stat.value}</p>
             <p className="text-[11px] text-[#6A716B]">{stat.label}</p>
           </div>
@@ -175,7 +175,7 @@ export function CoursesPage() {
             return (
               <div
                 key={course.id}
-                className={`flex flex-col rounded-xl border bg-white p-4 shadow-sm transition-colors ${
+                className={`flex flex-col rounded-xl border bg-white p-4 transition-colors ${
                   completed ? 'border-[#C9E6CC]' : isMatched && skills.length > 0 ? 'border-[#C9E6CC]' : 'border-[#E6E3DB]'
                 }`}
               >

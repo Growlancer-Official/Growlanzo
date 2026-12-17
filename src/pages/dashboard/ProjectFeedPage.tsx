@@ -821,7 +821,7 @@ export function ProjectFeedPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center ">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -918,7 +918,7 @@ export function ProjectFeedPage() {
               .map((match) => (
             <div
               key={match.id}
-              className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm hover:shadow-md transition-all"
+              className="bg-white rounded-xl p-3 border border-[#E6E3DB] transition-all"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1">
@@ -1086,7 +1086,7 @@ export function ProjectFeedPage() {
           />
         </>
       ) : !hasProfile ? (
-        <div className="bg-white rounded-xl p-12 border border-[#E6E3DB] text-center shadow-sm max-w-2xl mx-auto">
+        <div className="bg-white rounded-xl p-12 border border-[#E6E3DB] text-center max-w-2xl mx-auto">
           <div className="w-20 h-20 bg-violet-50 text-violet-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <Sparkles className="w-10 h-10 animate-pulse" />
           </div>
@@ -1098,7 +1098,7 @@ export function ProjectFeedPage() {
           </p>
           <Link
             to="/dashboard/profile"
-            className="inline-flex items-center px-8 py-3.5 from-violet-600 to-fuchsia-600 text-white font-bold rounded-xl hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-violet-500/20"
+            className="inline-flex items-center px-8 py-3.5 from-violet-600 to-fuchsia-600 text-white font-bold rounded-xl hover:scale-105 active:scale-95 transition-transform shadow-violet-500/20"
           >
             Create Your Profile Now
             <ArrowRight className="w-4 h-4 ml-2" />

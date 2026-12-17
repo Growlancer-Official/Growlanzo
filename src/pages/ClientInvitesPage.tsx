@@ -60,7 +60,7 @@ function InviteMenu({
       </button>
 
       {open && (
-        <div className="menu-surface absolute right-0 top-full mt-1 z-50 w-48 bg-white rounded-xl border border-[#E6E3DB] shadow-xl py-1.5 animate-in fade-in slide-in-from-top-1">
+        <div className="menu-surface absolute right-0 top-full mt-1 z-50 w-48 bg-white rounded-xl border border-[#E6E3DB] py-1.5 animate-in fade-in slide-in-from-top-1">
           <button
             onClick={() => { setOpen(false); onResend(); }}
             className="w-full flex items-center gap-1.5 px-4 py-2.5 text-sm text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors"
@@ -157,7 +157,7 @@ export function ClientInvitesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+          <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-orange-500/20 shrink-0">
             <MailCheck className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -231,7 +231,7 @@ export function ClientInvitesPage() {
                 key={invite.id}
                 className={`bg-white p-6 rounded-xl border ${
                   expired ? 'border-[#E6E3DB] opacity-60' : 'border-[#E6E3DB]'
-                } hover:shadow-md transition-shadow`}
+                } transition-shadow`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
                   <div className="flex items-center gap-3 min-w-0">

@@ -159,7 +159,7 @@ export function ClientContestsPage() {
             onClick={() => { setStatusFilter(status); setPage(1); }}
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
               statusFilter === status
-                ? 'bg-emerald-600 text-white shadow-md'
+                ? 'bg-emerald-600 text-white'
                 : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
             }`}
           >
@@ -197,7 +197,7 @@ export function ClientContestsPage() {
             {filteredContests
               .slice((page - 1) * pageSize, page * pageSize)
               .map((contest) => (
-            <div key={contest.id} className="bg-white rounded-xl border border-[#E6E3DB] p-4 hover:shadow-md transition-all">
+            <div key={contest.id} className="bg-white rounded-xl border border-[#E6E3DB] p-4 transition-all">
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                 <div className="flex-1">
                   <div className="flex items-center gap-1.5 mb-2">

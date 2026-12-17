@@ -74,7 +74,7 @@ export function SkillCertificationsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 from-amber-500 to-yellow-600 rounded-xl flex items-center justify-center shadow-lg shadow-amber-500/20">
+          <div className="w-10 h-10 from-amber-500 to-yellow-600 rounded-xl flex items-center justify-center shadow-amber-500/20">
             <Award className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -89,7 +89,7 @@ export function SkillCertificationsPage() {
       </div>
 
       {/* Learn & Earn — mature platform promise */}
-      <div className="from-emerald-600 to-teal-600 rounded-xl p-5 text-white shadow-sm">
+      <div className="from-emerald-600 to-teal-600 rounded-xl p-5 text-white">
         <div className="flex items-start gap-1.5">
           <div className="w-7 h-7 bg-white/15 rounded-xl flex items-center justify-center shrink-0">
             <Sparkles className="w-4 h-4 text-white" />
@@ -160,7 +160,7 @@ export function SkillCertificationsPage() {
             const isLocked = (test as any).locked;
 
             return (
-              <div key={test.id} className={`bg-white rounded-xl border p-5 ${isLocked ? 'border-[#E6E3DB] opacity-60' : 'border-[#E6E3DB] hover:shadow-md'} transition-all`}>
+              <div key={test.id} className={`bg-white rounded-xl border p-5 ${isLocked ? 'border-[#E6E3DB] opacity-60' : 'border-[#E6E3DB]'} transition-all`}>
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div className="flex items-center gap-1.5 min-w-0 flex-1">
                     <div className={`p-2.5 rounded-xl flex-shrink-0 ${levelInfo.bgColor}`}><Icon className={`w-5 h-5 ${levelInfo.color}`} /></div>

@@ -173,7 +173,7 @@ export function ClientContractsPage() {
     <div className="space-y-1.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
+          <div className="w-10 h-10 rounded-xl from-emerald-500 to-emerald-700 flex items-center justify-center  flex-shrink-0">
             <FileText className="w-5 h-5 text-white" />
           </div>
           <div className="min-w-0">
@@ -258,7 +258,7 @@ export function ClientContractsPage() {
             return (
               <div
                 key={contract.id}
-                className="bg-white p-6 rounded-xl border border-[#E6E3DB] hover:shadow-md transition-shadow"
+                className="bg-white p-6 rounded-xl border border-[#E6E3DB] transition-shadow"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
                   <div className="flex items-center gap-3 min-w-0">

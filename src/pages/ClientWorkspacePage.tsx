@@ -758,7 +758,7 @@ export function ClientWorkspacePage() {
     return (
       <div className="space-y-4">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center ">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -790,9 +790,9 @@ export function ClientWorkspacePage() {
   return (
     <div className="space-y-1.5">
       {/* Top Banner / Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white/60 border border-[#E6E3DB] p-5 rounded-xl shadow-sm">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white/60 border border-[#E6E3DB] p-5 rounded-xl">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
+          <div className="w-10 h-10 from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center  flex-shrink-0">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -842,7 +842,7 @@ export function ClientWorkspacePage() {
             onClick={() => setActiveTab('chat')}
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
               activeTab === 'chat'
-                ? 'bg-white text-[#14861F] shadow-sm'
+                ? 'bg-white text-[#14861F]'
                 : 'text-[#0B0F0C] hover:text-[#0B0F0C]'
             }`}
           >
@@ -854,7 +854,7 @@ export function ClientWorkspacePage() {
             onClick={() => setActiveTab('canvas')}
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
               activeTab === 'canvas'
-                ? 'bg-white text-[#14861F] shadow-sm'
+                ? 'bg-white text-[#14861F]'
                 : 'text-[#0B0F0C] hover:text-[#0B0F0C]'
             }`}
           >
@@ -866,7 +866,7 @@ export function ClientWorkspacePage() {
             onClick={() => setActiveTab('milestones')}
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
               activeTab === 'milestones'
-                ? 'bg-white text-[#14861F] shadow-sm'
+                ? 'bg-white text-[#14861F]'
                 : 'text-[#0B0F0C] hover:text-[#0B0F0C]'
             }`}
           >
@@ -944,7 +944,7 @@ export function ClientWorkspacePage() {
       </div>
 
       {/* Platform Policy — protect both sides (full-width) */}
-      <div className="rounded-xl overflow-hidden border border-blue-200 shadow-sm">
+      <div className="rounded-xl overflow-hidden border border-blue-200">
         <div className="from-emerald-700 to-teal-700 px-2.5 py-4 flex items-center gap-1.5">
           <div className="w-7 h-7 bg-white/15 rounded-xl flex items-center justify-center shrink-0">
             <Shield className="w-4 h-4 text-white" />
@@ -1049,7 +1049,7 @@ export function ClientWorkspacePage() {
               {activeTab === 'chat' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-1.5">
                   {/* Messages */}
-                  <div className="lg:col-span-2 bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
+                  <div className="lg:col-span-2 bg-white rounded-xl border border-[#E6E3DB]/80 flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
                     <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl flex items-center gap-1.5">
                       <div className="w-8 h-8 bg-[#EAF5EA] text-[#14861F] rounded-full flex items-center justify-center shrink-0">
                         <MessageSquare className="w-4 h-4" />
@@ -1138,7 +1138,7 @@ export function ClientWorkspacePage() {
                     </div>
 
                   {/* Shared Assets */}
-                  <div className="bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
+                  <div className="bg-white rounded-xl border border-[#E6E3DB]/80 flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
                     <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl">
                       <div className="flex items-center justify-between">
                         <h3 className="font-semibold text-[#0B0F0C] flex items-center gap-3">
@@ -1218,7 +1218,7 @@ export function ClientWorkspacePage() {
               {activeTab === 'canvas' && (
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-1.5">
                   {/* Live Task Board */}
-                  <div className="lg:col-span-3 bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col">
+                  <div className="lg:col-span-3 bg-white rounded-xl border border-[#E6E3DB]/80 flex flex-col">
                     <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl">
                       <h3 className="font-semibold text-[#0B0F0C] flex items-center gap-3">
                         <ClipboardList className="h-4 w-4" />
@@ -1239,7 +1239,7 @@ export function ClientWorkspacePage() {
                   </div>
 
                   {/* Collaborative Scratchpad */}
-                  <div className="lg:col-span-2 bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col">
+                  <div className="lg:col-span-2 bg-white rounded-xl border border-[#E6E3DB]/80 flex flex-col">
                     <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl">
                       <div className="flex items-center justify-between">
                         <h3 className="font-semibold text-[#0B0F0C] flex items-center gap-3">
@@ -2192,7 +2192,7 @@ function TasksSection({
                     onDragStart={() => handleDragStart(tasks.indexOf(task))}
                     onDragOver={e => handleDragOver(e, tasks.indexOf(task))}
                     onDragEnd={handleDragEnd}
-                    className={`bg-white rounded-lg p-3 shadow-sm border border-[#E6E3DB] cursor-grab active:cursor-grabbing ${
+                    className={`bg-white rounded-lg p-3 border border-[#E6E3DB] cursor-grab active:cursor-grabbing ${
                       dragIndex === tasks.indexOf(task) ? 'opacity-50' : ''
                     }`}
                   >
