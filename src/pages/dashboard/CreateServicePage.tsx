@@ -588,7 +588,7 @@ export function CreateServicePage() {
                       key={s}
                       type="button"
                       onClick={() => handleAddSkill(s)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F7F6F2] hover:bg-[#EAF5EA] text-[#0B0F0C] hover:text-[#14861F] text-xs font-medium border border-[#E6E3DB] hover:border-emerald-300 transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F7F6F2] hover:bg-[#EAF5EA] text-[#0B0F0C] hover:text-[#14861F] text-xs font-medium border border-[#E6E3DB] hover:border-[#EAF5EA] transition-colors"
                     >
                       <Plus className="w-3 h-3" />
                       {s}
@@ -610,7 +610,7 @@ export function CreateServicePage() {
               type="button"
               onClick={() => handleAddSkill(skillInput)}
               aria-label="Add skill"
-              className="px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+              className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -628,7 +628,7 @@ export function CreateServicePage() {
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(skill)}
-                    className="hover:text-emerald-900 ml-1"
+                    className="hover:text-[#0B0F0C] ml-1"
                     aria-label={`Remove ${skill}`}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -669,11 +669,11 @@ export function CreateServicePage() {
                 <div
                   key={pkg.tier}
                   className={`relative rounded-xl border p-4 flex flex-col gap-3 ${meta.accent} ${
-                    isPopular ? 'border-emerald-300 ring-2 ring-emerald-100' : ''
+                    isPopular ? 'border-[#EAF5EA] ring-2 ring-emerald-100' : ''
                   }`}
                 >
                   {isPopular && (
-                    <span className="absolute -top-2.5 right-3 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                    <span className="absolute -top-2.5 right-3 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#14861F] text-white">
                       Most Popular
                     </span>
                   )}
@@ -793,8 +793,8 @@ export function CreateServicePage() {
                 onClick={() => setFormData({ ...formData, milestone_mode: 'single' })}
                 className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
                   formData.milestone_mode === 'single'
-                    ? 'bg-emerald-600 border-emerald-600 text-white'
-                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-emerald-300'
+                    ? 'bg-[#14861F] border-[#14861F] text-white'
+                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-[#EAF5EA]'
                 }`}
               >
                 Single milestone (recommended)
@@ -804,8 +804,8 @@ export function CreateServicePage() {
                 onClick={() => setFormData({ ...formData, milestone_mode: 'multi' })}
                 className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
                   formData.milestone_mode === 'multi'
-                    ? 'bg-emerald-600 border-emerald-600 text-white'
-                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-emerald-300'
+                    ? 'bg-[#14861F] border-[#14861F] text-white'
+                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-[#EAF5EA]'
                 }`}
               >
                 One milestone per deliverable
@@ -869,7 +869,7 @@ export function CreateServicePage() {
                 type="button"
                 onClick={handleAddAddon}
                 aria-label="Add add-on"
-                className="px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-colors inline-flex items-center justify-center gap-3"
+                className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors inline-flex items-center justify-center gap-3"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -905,7 +905,7 @@ export function CreateServicePage() {
                 aria-label="Accept tips from clients"
                 onClick={() => setFormData({ ...formData, accepts_tips: !formData.accepts_tips })}
                 className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors flex-shrink-0 ${
-                  formData.accepts_tips ? 'bg-emerald-600' : 'bg-slate-300'
+                  formData.accepts_tips ? 'bg-[#14861F]' : 'bg-[#F7F6F2]'
                 }`}
               >
                 <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
@@ -936,7 +936,7 @@ export function CreateServicePage() {
                 type="button"
                 onClick={handleAddFeature}
                 aria-label="Add feature"
-                className="px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+                className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -956,7 +956,7 @@ export function CreateServicePage() {
                   <button
                     type="button"
                     onClick={() => handleRemoveFeature(feature)}
-                    className="hover:text-emerald-900 ml-1"
+                    className="hover:text-[#0B0F0C] ml-1"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -992,7 +992,7 @@ export function CreateServicePage() {
                 type="button"
                 onClick={handleCustomTag}
                 aria-label="Add tag"
-                className="px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+                className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -1007,8 +1007,8 @@ export function CreateServicePage() {
                 onClick={() => handleAddTag(tag)}
                 className={`px-4 py-2 rounded-full border transition-colors ${
                   formData.tags.includes(tag)
-                    ? 'bg-[#EAF5EA] border-emerald-300 text-[#14861F]'
-                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-emerald-300'
+                    ? 'bg-[#EAF5EA] border-[#EAF5EA] text-[#14861F]'
+                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-[#EAF5EA]'
                 }`}
               >
                 {tag}
@@ -1028,7 +1028,7 @@ export function CreateServicePage() {
                   <button
                     type="button"
                     onClick={() => handleRemoveTag(tag)}
-                    className="hover:text-emerald-900"
+                    className="hover:text-[#0B0F0C]"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -1069,7 +1069,7 @@ export function CreateServicePage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>

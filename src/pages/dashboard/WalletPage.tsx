@@ -706,7 +706,7 @@ export function WalletPage() {
             fetchTransactions(0, true);
             fetchPayoutMethods();
           }}
-          className="inline-flex items-center gap-3 px-4 py-2.5 bg-white border border-[#E6E3DB] rounded-xl text-sm font-medium text-[#0B0F0C] hover:bg-[#F7F6F2] hover:border-slate-300 transition-colors"
+          className="inline-flex items-center gap-3 px-4 py-2.5 bg-white border border-[#E6E3DB] rounded-xl text-sm font-medium text-[#0B0F0C] hover:bg-[#F7F6F2] hover:border-[#E6E3DB] transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -728,8 +728,8 @@ export function WalletPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-2.5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                 activeTab === tab.id
-                  ? 'border-emerald-600 text-[#14861F]'
-                  : 'border-transparent text-[#6A716B] hover:text-[#0B0F0C] hover:border-slate-300'
+                  ? 'border-[#14861F] text-[#14861F]'
+                  : 'border-transparent text-[#6A716B] hover:text-[#0B0F0C] hover:border-[#E6E3DB]'
               }`}
             >
               <tab.icon className="w-4 h-4" />
@@ -775,7 +775,7 @@ export function WalletPage() {
                 </span>
               </div>
               <p className="text-xl font-bold">{formatCurrency(availableBalance)}</p>
-              <p className="text-emerald-100 text-sm mt-1">Ready for withdrawal</p>
+              <p className="text-[#EAF5EA] text-sm mt-1">Ready for withdrawal</p>
             </div>
 
             {/* Pending Balance */}
@@ -977,7 +977,7 @@ export function WalletPage() {
                 {availableBalance > 0 && (
                   <button
                     onClick={() => setActiveTab('withdraw')}
-                    className="inline-flex items-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-colors"
+                    className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     Withdraw Funds
@@ -1008,7 +1008,7 @@ export function WalletPage() {
                     setTxFilterStatus(e.target.value);
                     setTxPage(0);
                   }}
-                  className="px-3 py-2 bg-white border border-[#E6E3DB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                  className="px-3 py-2 bg-white border border-[#E6E3DB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
                 >
                   <option value="all">All Status</option>
                   <option value="pending">Pending</option>
@@ -1168,7 +1168,7 @@ export function WalletPage() {
                     fetchOverview();
                     fetchTransactions(0, true);
                   }}
-                  className="px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+                  className="px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
                 >
                   Done
                 </button>
@@ -1214,7 +1214,7 @@ export function WalletPage() {
                         min={1}
                         max={availableBalance}
                         step="0.01"
-                        className="w-full pl-8 pr-4 py-3.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-xl font-bold text-[#0B0F0C] focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                        className="w-full pl-8 pr-4 py-3.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-xl font-bold text-[#0B0F0C] focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
                         placeholder="0.00" aria-label="0.00" />
                     </div>
                     <div className="flex items-center justify-between mt-1.5">
@@ -1246,7 +1246,7 @@ export function WalletPage() {
                             className={`flex items-center gap-3 p-4 border rounded-xl cursor-pointer transition-colors ${
                               selectedMethodId === method.id
                                 ? 'border-[#14861F] bg-[#EAF5EA]/50'
-                                : 'border-[#E6E3DB] hover:border-slate-300 hover:bg-[#F7F6F2]'
+                                : 'border-[#E6E3DB] hover:border-[#E6E3DB] hover:bg-[#F7F6F2]'
                             }`}
                           >
                             <input
@@ -1255,7 +1255,7 @@ export function WalletPage() {
                               value={method.id}
                               checked={selectedMethodId === method.id}
                               onChange={() => setSelectedMethodId(method.id)}
-                              className="w-4 h-4 text-[#14861F] focus:ring-emerald-500" aria-label="Option" />
+                              className="w-4 h-4 text-[#14861F] focus:ring-[#14861F]" aria-label="Option" />
                             <div className="w-8 h-8 bg-[#F7F6F2] rounded-lg flex items-center justify-center shrink-0">
                               {method.type === 'paypal' ? (
                                 <IndianRupee className="w-4 h-4 text-blue-600" />
@@ -1349,7 +1349,7 @@ export function WalletPage() {
                       setShowReview(true);
                     }}
                     disabled={!withdrawAmount || parseFloat(withdrawAmount) <= 0 || !selectedMethodId}
-                    className="w-full py-3.5 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full py-3.5 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Review Withdrawal
                   </button>
@@ -1397,7 +1397,7 @@ export function WalletPage() {
                       type="button"
                       onClick={handleWithdrawSubmit}
                       disabled={withdrawProcessing}
-                      className="flex-1 py-3.5 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                      className="flex-1 py-3.5 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                     >
                       {withdrawProcessing ? (
                         <>
@@ -1430,7 +1430,7 @@ export function WalletPage() {
                   setAddingMethod(!addingMethod);
                   setMethodError(null);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Add Method
@@ -1581,7 +1581,7 @@ export function WalletPage() {
                     className={`flex flex-col items-center justify-center gap-1 py-3 rounded-xl border text-sm font-medium transition-colors ${
                       newMethodType === 'upi'
                         ? 'border-[#14861F] bg-[#EAF5EA] text-[#14861F]'
-                        : 'border-[#E6E3DB] text-[#0B0F0C] hover:border-slate-300'
+                        : 'border-[#E6E3DB] text-[#0B0F0C] hover:border-[#E6E3DB]'
                     }`}
                   >
                     <Smartphone className="w-4 h-4" />
@@ -1593,7 +1593,7 @@ export function WalletPage() {
                     className={`flex flex-col items-center justify-center gap-1 py-3 rounded-xl border text-sm font-medium transition-colors ${
                       newMethodType === 'bank'
                         ? 'border-[#14861F] bg-[#EAF5EA] text-[#14861F]'
-                        : 'border-[#E6E3DB] text-[#0B0F0C] hover:border-slate-300'
+                        : 'border-[#E6E3DB] text-[#0B0F0C] hover:border-[#E6E3DB]'
                     }`}
                   >
                     <Landmark className="w-4 h-4" />
@@ -1605,7 +1605,7 @@ export function WalletPage() {
                     className={`flex flex-col items-center justify-center gap-1 py-3 rounded-xl border text-sm font-medium transition-colors ${
                       newMethodType === 'paypal'
                         ? 'border-amber-400 bg-amber-50 text-amber-700'
-                        : 'border-[#E6E3DB] text-[#6A716B] hover:border-slate-300'
+                        : 'border-[#E6E3DB] text-[#6A716B] hover:border-[#E6E3DB]'
                     }`}
                     title="PayPal withdrawals are coming soon"
                   >
@@ -1632,7 +1632,7 @@ export function WalletPage() {
                         type="text"
                         value={newMethodUpiId}
                         onChange={(e) => setNewMethodUpiId(e.target.value)}
-                        className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                        className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
                         placeholder="username@upi" aria-label="username@upi" />
                       <p className="text-xs text-[#6A716B] mt-1.5">e.g. yourname@okhdfcbank — paid via RazorpayX (INR)</p>
                     </div>
@@ -1646,7 +1646,7 @@ export function WalletPage() {
                           type="text"
                           value={newMethodAccountHolder}
                           onChange={(e) => setNewMethodAccountHolder(e.target.value)}
-                          className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                          className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
                           placeholder="Your full name" aria-label="Your full name" />
                       </div>
                       <div>
@@ -1657,7 +1657,7 @@ export function WalletPage() {
                           type="text"
                           value={newMethodBankName}
                           onChange={(e) => setNewMethodBankName(e.target.value)}
-                          className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                          className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
                           placeholder="Bank of America" aria-label="Bank of America" />
                       </div>
                       <div>
@@ -1668,7 +1668,7 @@ export function WalletPage() {
                           type="text"
                           value={newMethodAccountNumber}
                           onChange={(e) => setNewMethodAccountNumber(e.target.value)}
-                          className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                          className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
                           placeholder="****5678" aria-label="****5678" />
                       </div>
                       <div>
@@ -1679,7 +1679,7 @@ export function WalletPage() {
                           type="text"
                           value={newMethodIfscCode}
                           onChange={(e) => setNewMethodIfscCode(e.target.value.toUpperCase())}
-                          className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                          className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
                           placeholder="SBIN0001234" aria-label="SBIN0001234" />
                       </div>
                       <div>
@@ -1690,7 +1690,7 @@ export function WalletPage() {
                           type="text"
                           value={newMethodUpiId}
                           onChange={(e) => setNewMethodUpiId(e.target.value)}
-                          className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                          className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
                           placeholder="username@upi" aria-label="username@upi" />
                       </div>
                     </>
@@ -1701,7 +1701,7 @@ export function WalletPage() {
                     type="button"
                     onClick={handleAddPayoutMethod}
                     disabled={newMethodSaving}
-                    className="w-full py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                    className="w-full py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                   >
                     {newMethodSaving ? (
                       <>
@@ -1722,23 +1722,23 @@ export function WalletPage() {
                 <h4 className="font-semibold text-[#0B0F0C] mb-3">💡 Payout Tips</h4>
                 <ul className="space-y-4 text-sm text-[#0B0F0C]">
                   <li className="flex items-start gap-3">
-                    <span className="text-emerald-500 mt-0.5">•</span>
+                    <span className="text-[#14861F] mt-0.5">•</span>
                     <span>Add at least one payout method before withdrawing</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-emerald-500 mt-0.5">•</span>
+                    <span className="text-[#14861F] mt-0.5">•</span>
                     <span>UPI & Bank withdrawals via RazorpayX are processed in INR, usually within 24 hours</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-emerald-500 mt-0.5">•</span>
+                    <span className="text-[#14861F] mt-0.5">•</span>
                     <span>Bank transfers may take 3-5 business days</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-emerald-500 mt-0.5">•</span>
+                    <span className="text-[#14861F] mt-0.5">•</span>
                     <span>Set a default method for faster withdrawals</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-emerald-500 mt-0.5">•</span>
+                    <span className="text-[#14861F] mt-0.5">•</span>
                     <span>A {(WITHDRAWAL_FEE_RATE * 100).toFixed(1)}% processing fee applies</span>
                   </li>
                 </ul>

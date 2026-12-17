@@ -167,7 +167,7 @@ export function ClientInvitesPage() {
         </div>
         <Link
           to="/client/matches"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all shrink-0 whitespace-nowrap self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all shrink-0 whitespace-nowrap self-start sm:self-auto"
         >
           <Send className="w-4 h-4 shrink-0" />
           Send New Invite
@@ -182,7 +182,7 @@ export function ClientInvitesPage() {
             onClick={() => setFilter(f)}
             className={`px-4 py-2 font-medium transition-colors ${
               filter === f
-                ? 'text-[#14861F] border-b-2 border-emerald-600'
+                ? 'text-[#14861F] border-b-2 border-[#14861F]'
                 : 'text-[#6A716B] hover:text-[#0B0F0C]'
             }`}
           >
@@ -195,7 +195,7 @@ export function ClientInvitesPage() {
       {filteredInvites.length === 0 ? (
         <div className="text-center py-16 px-4 bg-white rounded-xl border border-[#E6E3DB]">
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2.5">
-            <MailCheck className="w-7 h-7 text-slate-300" />
+            <MailCheck className="w-7 h-7 text-[#6A716B]" />
           </div>
           <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">
             {filter === 'all' ? 'No invites yet' : `No ${filter} invites`}
@@ -208,7 +208,7 @@ export function ClientInvitesPage() {
           {filter === 'all' ? (
             <Link
               to="/client/matches"
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
             >
               <Plus className="w-4 h-4" />
               Send an Invite

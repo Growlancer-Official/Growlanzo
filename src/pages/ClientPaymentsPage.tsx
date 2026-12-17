@@ -406,7 +406,7 @@ export function ClientPaymentsPage() {
         </div>
         <Link
           to="/client/workspace?fund=1"
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all flex-shrink-0"
+          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all flex-shrink-0"
         >
           <Plus className="w-4 h-4" />
           Fund Escrow
@@ -423,27 +423,27 @@ export function ClientPaymentsPage() {
               <Wallet className="w-7 h-7 text-white" />
             </div>
             <div>
-              <p className="text-emerald-100 text-xs font-medium uppercase tracking-widest flex items-center gap-1.5">
+              <p className="text-[#EAF5EA] text-xs font-medium uppercase tracking-widest flex items-center gap-1.5">
                 Wallet Balance
                 <InfoTip
                   text="Money you've added to your Growlanzo wallet. Use it to fund escrow instantly — funds never expire and are fully refundable if no work has started."
                   title="Wallet Balance"
                   align="left"
                   tone="emerald"
-                  className="[&_svg]:text-emerald-100 [&_svg]:hover:text-white"
+                  className="[&_svg]:text-[#EAF5EA] [&_svg]:hover:text-white"
                 />
               </p>
               <div className="flex items-center gap-1.5">
                 <p className="text-xl font-bold mt-1">
                   {walletLoading ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-emerald-100 inline" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#EAF5EA] inline" />
                   ) : (
                     formatCurrency(walletBalance)
                   )}
                 </p>
                 <span className="text-xs bg-white/20 px-2 py-0.5 rounded-full font-medium">INR</span>
               </div>
-              <p className="text-emerald-100/90 text-sm mt-1">
+              <p className="text-[#EAF5EA]/90 text-sm mt-1">
                 Use your wallet to fund escrow — no card needed each time
               </p>
             </div>
@@ -475,10 +475,10 @@ export function ClientPaymentsPage() {
       {showAddFunds && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="absolute inset-0 bg-slate-900/60"
+            className="absolute inset-0 bg-[#0B0F0C]/60"
             onClick={() => setShowAddFunds(false)}
           />
-          <div className="relative w-full max-w-md bg-white rounded-xl shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-md bg-white rounded-xl  max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 pb-0">
               <h2 className="font-display text-xl font-bold text-[#0B0F0C]">Add Funds to Wallet</h2>
               <button
@@ -515,7 +515,7 @@ export function ClientPaymentsPage() {
                   max={100000}
                   value={addFundsAmount}
                   onChange={(e) => setAddFundsAmount(e.target.value)}
-                  className="w-full pl-8 pr-4 py-3.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-xl font-bold text-[#0B0F0C] focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                  className="w-full pl-8 pr-4 py-3.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-xl font-bold text-[#0B0F0C] focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
                   placeholder="1000" aria-label="1000" />
               </div>
               <div className="flex items-center gap-3 mb-2.5">
@@ -527,7 +527,7 @@ export function ClientPaymentsPage() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                       Number(addFundsAmount) === amt
                         ? 'border-[#14861F] bg-[#EAF5EA] text-[#14861F]'
-                        : 'border-[#E6E3DB] text-[#0B0F0C] hover:border-slate-300'
+                        : 'border-[#E6E3DB] text-[#0B0F0C] hover:border-[#E6E3DB]'
                     }`}
                   >
                     {formatCurrency(amt)}
@@ -668,7 +668,7 @@ export function ClientPaymentsPage() {
             {savedCards.map((card) => (
               <div
                 key={card.id}
-                className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-emerald-300 transition-all"
+                className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-[#EAF5EA] transition-all"
               >
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-3">
@@ -727,7 +727,7 @@ export function ClientPaymentsPage() {
 
         {!savedCardsLoading && savedCards.length === 0 && (
           <div className="text-center py-4 text-[#6A716B] mb-2">
-            <Shield className="w-8 h-8 mx-auto mb-3 text-slate-300" />
+            <Shield className="w-8 h-8 mx-auto mb-3 text-[#6A716B]" />
             <p className="font-medium">No saved cards yet</p>
             <p className="text-sm mt-1">Save a card during your next escrow payment for one-click checkout</p>
           </div>
@@ -744,7 +744,7 @@ export function ClientPaymentsPage() {
           {!showAddPaymentMethod && (
             <button
               onClick={() => setShowAddPaymentMethod(true)}
-              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-all"
+              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-all"
             >
               <PlusCircle className="w-4 h-4" />
               Add Reference
@@ -782,8 +782,8 @@ export function ClientPaymentsPage() {
                 key={method.id}
                 className={`p-4 rounded-xl border transition-all ${
                   method.is_default
-                    ? 'border-emerald-300 bg-[#EAF5EA]/50'
-                    : 'border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-slate-300'
+                    ? 'border-[#EAF5EA] bg-[#EAF5EA]/50'
+                    : 'border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-[#E6E3DB]'
                 }`}
               >
                 <div className="flex items-start justify-between mb-2">
@@ -793,7 +793,7 @@ export function ClientPaymentsPage() {
                     ) : method.type === 'paypal' ? (
                       <IndianRupee className="w-4 h-4 text-blue-500" />
                     ) : (
-                      <Building2 className="w-4 h-4 text-green-600" />
+                      <Building2 className="w-4 h-4 text-[#14861F]" />
                     )}
                     <span className="font-medium text-[#0B0F0C] text-sm capitalize">{method.type.replace('_', ' ')}</span>
                     {method.is_default && (
@@ -818,7 +818,7 @@ export function ClientPaymentsPage() {
                       </button>
                       <button
                         onClick={() => setConfirmDeletePaymentMethod(null)}
-                        className="text-xs px-2 py-1 bg-[#F7F6F2] text-[#0B0F0C] rounded-lg hover:bg-slate-300 font-medium"
+                        className="text-xs px-2 py-1 bg-[#F7F6F2] text-[#0B0F0C] rounded-lg hover:bg-[#F7F6F2] font-medium"
                       >
                         Cancel
                       </button>
@@ -872,7 +872,7 @@ export function ClientPaymentsPage() {
 
         {!paymentMethodsLoading && paymentMethods.length === 0 && !showAddPaymentMethod && (
           <div className="text-center py-4 text-[#6A716B]">
-            <CreditCard className="w-8 h-8 mx-auto mb-3 text-slate-300" />
+            <CreditCard className="w-8 h-8 mx-auto mb-3 text-[#6A716B]" />
             <p className="font-medium">No payment method references saved</p>
             <p className="text-sm mt-1">Add a payment method for record-keeping purposes</p>
           </div>
@@ -1005,7 +1005,7 @@ export function ClientPaymentsPage() {
                   onChange={(e) =>
                     setNewPaymentMethod({ ...newPaymentMethod, isDefault: e.target.checked })
                   }
-                  className="w-4 h-4 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
+                  className="w-4 h-4 text-[#14861F] rounded border-[#E6E3DB]" aria-label="Checkbox" />
                 <label htmlFor="makeDefault" className="text-sm text-[#0B0F0C]">
                   Set as default payment method
                 </label>
@@ -1024,7 +1024,7 @@ export function ClientPaymentsPage() {
                 <button
                   onClick={handleAddPaymentMethod}
                   disabled={addingPaymentMethod}
-                  className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {addingPaymentMethod ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1047,7 +1047,7 @@ export function ClientPaymentsPage() {
             onClick={() => setFilter(f)}
             className={`px-4 py-2 font-medium transition-colors ${
               filter === f
-                ? 'text-[#14861F] border-b-2 border-emerald-600'
+                ? 'text-[#14861F] border-b-2 border-[#14861F]'
                 : 'text-[#6A716B] hover:text-[#0B0F0C]'
             }`}
           >
@@ -1072,7 +1072,7 @@ export function ClientPaymentsPage() {
       {filteredTransactions.length === 0 ? (
         <div className="text-center py-16 px-4 bg-white rounded-xl border border-[#E6E3DB]">
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2.5">
-            <CreditCard className="w-7 h-7 text-slate-300" />
+            <CreditCard className="w-7 h-7 text-[#6A716B]" />
           </div>
           <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">
             {filter === 'all' ? 'No transactions yet' : `No ${filter} transactions`}
@@ -1085,7 +1085,7 @@ export function ClientPaymentsPage() {
           {filter === 'all' && (
             <Link
               to="/client/contracts"
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
             >
               <FileText className="w-4 h-4" />
               View Contracts

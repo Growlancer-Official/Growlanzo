@@ -195,7 +195,7 @@ export function ServicesPage() {
         </div>
         <button
           onClick={() => navigate('/dashboard/services/create')}
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors font-semibold"
+          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] transition-colors font-semibold"
         >
           <Plus className="w-4 h-4" />
           Create Service
@@ -268,13 +268,13 @@ export function ServicesPage() {
             aria-label="Search my services"
             value={searchTerm}
             onChange={e => handleSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="w-full pl-10 pr-4 py-2 border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]"
           />
         </div>
         <select
           value={filterStatus}
           onChange={e => handleFilterChange(e.target.value)}
-          className="px-4 py-2 border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="px-4 py-2 border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]"
         >
           <option value="all">All Status</option>
           <option value="active">Active</option>
@@ -283,7 +283,7 @@ export function ServicesPage() {
         <select
           value={filterCategory}
           onChange={(e) => { setFilterCategory(e.target.value); setPage(1); }}
-          className="px-4 py-2 border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="px-4 py-2 border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]"
         >
           <option value="all">All Categories</option>
           {services
@@ -310,7 +310,7 @@ export function ServicesPage() {
               .map(service => (
             <div
               key={service.id}
-              className="bg-white rounded-xl border border-[#E6E3DB] hover:shadow-lg transition-shadow"
+              className="bg-white rounded-xl border border-[#E6E3DB] hover: transition-shadow"
             >
               {/* Cover Image */}
               {'image_url' in service && (service as unknown as Record<string, unknown>).image_url ? (
@@ -421,7 +421,7 @@ export function ServicesPage() {
                       onClick={() => handleToggleStatus(service)}
                       className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
                         service.status === 'active'
-                          ? 'bg-[#EAF5EA] text-[#14861F] hover:bg-emerald-200'
+                          ? 'bg-[#EAF5EA] text-[#14861F] hover:bg-[#EAF5EA]'
                           : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
                       }`}
                     >

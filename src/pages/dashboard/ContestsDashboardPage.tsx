@@ -40,7 +40,7 @@ export function ContestsDashboardPage() {
       case 'design': return 'bg-purple-100 text-purple-700';
       case 'development': return 'bg-blue-100 text-blue-700';
       case 'writing': return 'bg-orange-100 text-orange-700';
-      case 'marketing': return 'bg-green-100 text-green-700';
+      case 'marketing': return 'bg-[#EAF5EA] text-[#14861F]';
       default: return 'bg-[#F7F6F2] text-[#0B0F0C]';
     }
   };
@@ -100,7 +100,7 @@ export function ContestsDashboardPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Search contests"
             placeholder="Search contests..."
-            className="w-full pl-9 pr-3 py-2 bg-white border border-[#E6E3DB] rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="w-full pl-9 pr-3 py-2 bg-white border border-[#E6E3DB] rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#14861F]"
           />
         </div>
         <div className="flex gap-2 overflow-x-auto" role="tablist" aria-label="Contest categories">
@@ -110,7 +110,7 @@ export function ContestsDashboardPage() {
             onClick={() => setSelectedGroup('all')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
               selectedGroup === 'all'
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-[#14861F] text-white'
                 : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
             }`}
           >
@@ -126,7 +126,7 @@ export function ContestsDashboardPage() {
                 onClick={() => setSelectedGroup(group.key)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                   selectedGroup === group.key
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-[#14861F] text-white'
                     : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
                 }`}
               >

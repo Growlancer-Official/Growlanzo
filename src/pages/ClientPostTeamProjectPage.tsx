@@ -330,7 +330,7 @@ export function ClientPostTeamProjectPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Build our company website + branding"
-                  className="flex-1 min-w-0 px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. Build our company website + branding" />
+                  className="flex-1 min-w-0 px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="e.g. Build our company website + branding" />
                 <AIGenerateModal
                   field="project_title"
                   triggerLabel="AI"
@@ -361,7 +361,7 @@ export function ClientPostTeamProjectPage() {
                 onChange={(e) => setDescription(e.target.value)}
                 rows={4}
                 placeholder="What are you building? Share the goal, timeline and anything the team should know."
-                className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What are you building? Share the goal, timeline and anything the team should know." />
+                className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="What are you building? Share the goal, timeline and anything the team should know." />
               <div className="mt-2 flex items-center gap-3 flex-wrap">
                 <AIGenerateModal
                   field="project_description"
@@ -396,7 +396,7 @@ export function ClientPostTeamProjectPage() {
                 value={totalBudgetEstimate}
                 onChange={(e) => setTotalBudgetEstimate(e.target.value)}
                 placeholder="Optional — overall project budget"
-                className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Optional — overall project budget" />
+                className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="Optional — overall project budget" />
             </div>
           </div>
         </div>
@@ -408,7 +408,7 @@ export function ClientPostTeamProjectPage() {
             <button
               type="button"
               onClick={addRole}
-              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl border border-emerald-600 text-[#14861F] text-sm font-medium hover:bg-[#EAF5EA] transition-colors"
+              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl border border-[#14861F] text-[#14861F] text-sm font-medium hover:bg-[#EAF5EA] transition-colors"
             >
               <Plus className="w-4 h-4" /> Add Role
             </button>
@@ -431,7 +431,7 @@ export function ClientPostTeamProjectPage() {
                     value={role.role_title}
                     onChange={(e) => updateRole(role.key, { role_title: e.target.value })}
                     placeholder="e.g. UI/UX Designer"
-                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. UI/UX Designer" />
+                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="e.g. UI/UX Designer" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Required Skills (comma separated)</label>
@@ -440,7 +440,7 @@ export function ClientPostTeamProjectPage() {
                     value={role.required_skills}
                     onChange={(e) => updateRole(role.key, { required_skills: e.target.value, matched: false })}
                     placeholder="e.g. Figma, UI Design, Prototyping"
-                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. Figma, UI Design, Prototyping" />
+                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="e.g. Figma, UI Design, Prototyping" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Budget Min ({currencySymbol()})</label>
@@ -449,7 +449,7 @@ export function ClientPostTeamProjectPage() {
                     value={role.budget_min}
                     onChange={(e) => updateRole(role.key, { budget_min: e.target.value, matched: false })}
                     placeholder="e.g. 5000"
-                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 5000" />
+                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="e.g. 5000" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#0B0F0C] mb-1">Budget Max ({currencySymbol()})</label>
@@ -458,7 +458,7 @@ export function ClientPostTeamProjectPage() {
                     value={role.budget_max}
                     onChange={(e) => updateRole(role.key, { budget_max: e.target.value, matched: false })}
                     placeholder="e.g. 15000"
-                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 15000" />
+                    className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="e.g. 15000" />
                 </div>
               </div>
 
@@ -468,7 +468,7 @@ export function ClientPostTeamProjectPage() {
                   type="button"
                   onClick={() => runMatchForRole(role)}
                   disabled={role.matching}
-                  className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 disabled:opacity-60 transition-colors"
+                  className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl bg-[#14861F] text-white text-sm font-medium hover:bg-[#14861F] disabled:opacity-60 transition-colors"
                 >
                   {role.matching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                   {role.matching ? 'Matching...' : 'Find AI Matches'}
@@ -520,13 +520,13 @@ export function ClientPostTeamProjectPage() {
         </div>
 
         <div className="flex items-center justify-end gap-3">
-          <button type="button" onClick={() => navigate('/client/team-projects')} className="px-5 py-3 rounded-xl border border-slate-300 text-[#0B0F0C] text-sm font-semibold hover:bg-[#F7F6F2]">
+          <button type="button" onClick={() => navigate('/client/team-projects')} className="px-5 py-3 rounded-xl border border-[#E6E3DB] text-[#0B0F0C] text-sm font-semibold hover:bg-[#F7F6F2]">
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 disabled:opacity-60"
+            className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-[#14861F] text-white text-sm font-bold hover:bg-[#14861F] disabled:opacity-60"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
             {saving ? (editingId ? 'Saving...' : 'Creating...') : (editingId ? 'Save Changes' : 'Create Team Project')}

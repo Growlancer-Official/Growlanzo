@@ -394,13 +394,13 @@ export function DashboardLayout() {
     <div className="flex min-h-[100dvh] bg-[#F7F6F2]">
       <a
         href="#main-content"
-        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-lg bg-emerald-600 px-4 py-2 text-white focus:translate-y-0"
+        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-lg bg-[#14861F] px-4 py-2 text-white focus:translate-y-0"
       >
         Skip to main content
       </a>
       {/* Mobile Drawer Overlay */}
       <div
-        className={`fixed inset-0 bg-slate-900/40 z-40 transition-opacity duration-200 lg:hidden ${mobileNavOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        className={`fixed inset-0 bg-[#0B0F0C]/40 z-40 transition-opacity duration-200 lg:hidden ${mobileNavOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         onClick={() => setMobileNavOpen(false)}
       />
 
@@ -415,7 +415,7 @@ export function DashboardLayout() {
           </Link>
           <button
             onClick={() => setMobileNavOpen(false)}
-            className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] text-slate-600 hover:bg-slate-100 transition-all"
+            className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] text-[#6A716B] hover:bg-[#F7F6F2] transition-all"
             aria-label="Close navigation"
           >
             <X className="w-5 h-5" />
@@ -454,7 +454,7 @@ export function DashboardLayout() {
                     className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                       isActive(link.path)
                         ? 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC]'
-                        : 'text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F]'
+                        : 'text-[#0B0F0C] hover:bg-[#F7F6F2] hover:text-[#14861F]'
                     }`}
                   >
                     <link.icon className="w-5 h-5 shrink-0" />
@@ -483,7 +483,7 @@ export function DashboardLayout() {
                 className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
                     ? 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC]'
-                    : 'text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F]'
+                    : 'text-[#0B0F0C] hover:bg-[#F7F6F2] hover:text-[#14861F]'
                 }`}
               >
                 <link.icon className="w-5 h-5 shrink-0" />
@@ -504,7 +504,7 @@ export function DashboardLayout() {
                 className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
                     ? 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC]'
-                    : 'text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F]'
+                    : 'text-[#0B0F0C] hover:bg-[#F7F6F2] hover:text-[#14861F]'
                 }`}
               >
                 <link.icon className="w-5 h-5 shrink-0" />
@@ -516,7 +516,7 @@ export function DashboardLayout() {
           <div className="mt-4 pt-3 border-t border-[#E6E3DB] space-y-1">              <Link
               to="/"
               onClick={() => setMobileNavOpen(false)}
-              className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F] transition-all duration-200"
+              className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-[#0B0F0C] hover:bg-[#F7F6F2] hover:text-[#14861F] transition-all duration-200"
             >
               <Home className="w-4 h-4" />
               <span className="font-medium text-sm">Homepage</span>
@@ -641,7 +641,7 @@ export function DashboardLayout() {
         {/* AI Boost Card */}
         <div className="mt-4">
           <div className="bg-[#EAF5EA] rounded-xl p-3.5 border border-[#C9E6CC]">
-            <p className="text-xs text-emerald-800 font-semibold mb-1">AI Boost Active</p>
+            <p className="text-xs text-[#14861F] font-semibold mb-1">AI Boost Active</p>
             <p className="text-[11px] text-[#14861F] leading-relaxed mb-2.5">
               {newMatchCount > 0
                 ? `Your profile has ${newMatchCount} strong AI match${newMatchCount === 1 ? '' : 'es'} right now.`
@@ -649,7 +649,7 @@ export function DashboardLayout() {
             </p>
             <Link
               to="/dashboard/feed"
-              className="block w-full py-2 bg-emerald-600 text-white text-xs font-bold rounded-lg hover:bg-emerald-700 transition-colors text-center"
+              className="block w-full py-2 bg-[#14861F] text-white text-xs font-bold rounded-lg hover:bg-[#14861F] transition-colors text-center"
             >
               View Matches
             </Link>
@@ -681,14 +681,14 @@ export function DashboardLayout() {
           <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
             <button
               onClick={() => setMobileNavOpen(true)}
-              className="lg:hidden inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#E6E3DB] bg-white text-slate-600 hover:bg-[#F7F6F2] transition-all shrink-0"
+              className="lg:hidden inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#E6E3DB] bg-white text-[#6A716B] hover:bg-[#F7F6F2] transition-all shrink-0"
               aria-label="Open navigation"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="lg:hidden min-w-0 flex-1 px-1">
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#6A716B] leading-none">Freelancer Dashboard</p>
-              <p className="mt-1 text-sm font-bold text-slate-800 truncate">{sectionLabel}</p>
+              <p className="mt-1 text-sm font-bold text-[#0B0F0C] truncate">{sectionLabel}</p>
             </div>
             <div className="hidden sm:flex items-center gap-4 flex-1 min-w-0">
               <div className="relative w-full max-w-xs md:max-w-sm group">
@@ -704,7 +704,7 @@ export function DashboardLayout() {
                   }}
                   placeholder="Search projects, contracts..."
                   aria-label="Search projects"
-                  className="w-full pl-4 pr-10 sm:pr-12 py-2 sm:py-2.5 bg-[#F7F6F2] rounded-xl border border-[#E6E3DB] focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm"
+                  className="w-full pl-4 pr-10 sm:pr-12 py-2 sm:py-2.5 bg-[#F7F6F2] rounded-xl border border-[#E6E3DB] focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] transition-all text-sm"
                 />
                 <button
                   onClick={() => {
@@ -725,7 +725,7 @@ export function DashboardLayout() {
             {/* AI Ready Badge - hidden on mobile, shown on md+ */}
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#EAF5EA] rounded-full border border-[#C9E6CC]">
               <span className="h-2 w-2 rounded-full bg-[#14861F] animate-pulse"></span>
-              <span className="text-xs font-bold text-emerald-700">AI Ready</span>
+              <span className="text-xs font-bold text-[#14861F]">AI Ready</span>
             </div>
 
             {/* Light KYC nudge — disappears in real time once verified. */}
@@ -740,7 +740,7 @@ export function DashboardLayout() {
             {/* User Menu */}
             <button aria-label="Open account menu" className="flex items-center justify-center gap-1 sm:gap-3 min-h-11 min-w-11 pl-1 pr-1 sm:pr-3 py-1 hover:bg-[#F7F6F2] rounded-full transition-all group">
               {user?.avatar ? (
-                <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full overflow-hidden border-2 border-emerald-500/20 group-hover:border-emerald-500 transition-all">
+                <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full overflow-hidden border-2 border-[#14861F]/20 group-hover:border-[#14861F] transition-all">
                   <img
                     src={user.avatar}
                     alt={user.name || 'User'}
@@ -752,7 +752,7 @@ export function DashboardLayout() {
                   />
                 </div>
               ) : (
-                <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-slate-100 flex items-center justify-center border-2 border-emerald-500/20">
+                <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-[#F7F6F2] flex items-center justify-center border-2 border-[#14861F]/20">
                   <User className="w-4 h-4 sm:w-5 sm:h-5 text-[#6A716B]" />
                 </div>
               )}

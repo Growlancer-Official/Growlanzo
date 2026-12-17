@@ -131,24 +131,24 @@ export function SkillCertificationsPage() {
       <div className="flex items-center gap-3 border-b border-[#E6E3DB]">
         <button onClick={() => setActiveTab('available')} className={`pb-3 text-sm font-medium relative ${activeTab === 'available' ? 'text-[#14861F]' : 'text-[#6A716B] hover:text-[#0B0F0C]'}`}>
           Available Tests
-          {activeTab === 'available' && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600" />}
+          {activeTab === 'available' && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]" />}
         </button>
         <button onClick={() => setActiveTab('earned')} className={`pb-3 text-sm font-medium relative ${activeTab === 'earned' ? 'text-[#14861F]' : 'text-[#6A716B] hover:text-[#0B0F0C]'}`}>
           Earned Badges
-          {activeTab === 'earned' && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600" />}
+          {activeTab === 'earned' && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]" />}
         </button>
       </div>
 
       {/* All assessments note */}
       <div className="flex items-center gap-3 text-sm text-[#6A716B]">
-        <Sparkles className="w-4 h-4 text-emerald-500" />
+        <Sparkles className="w-4 h-4 text-[#14861F]" />
         <span>All skill assessments are available — pick any to earn a verified badge, in real time.</span>
       </div>
 
       {/* Search */}
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
-        <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} aria-label="Search skills" placeholder="Search skills..." className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} aria-label="Search skills" placeholder="Search skills..." className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" />
       </div>
 
       {/* Available Tests */}
@@ -183,7 +183,7 @@ export function SkillCertificationsPage() {
                     <Lock className="w-4 h-4" /> Already Passed
                   </button>
                 ) : (
-                  <Link to={`/dashboard/certifications/${test.id}`} className="block w-full py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-medium text-center hover:bg-emerald-700 transition-colors">
+                  <Link to={`/dashboard/certifications/${test.id}`} className="block w-full py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium text-center hover:bg-[#14861F] transition-colors">
                     Take Test
                   </Link>
                 )}
@@ -198,10 +198,10 @@ export function SkillCertificationsPage() {
         <div>
           {filteredCerts.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-xl border border-[#E6E3DB]">
-              <Award className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+              <Award className="w-8 h-8 text-[#6A716B] mx-auto mb-2" />
               <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">No certifications yet</h3>
               <p className="text-[#6A716B] mb-3">Take skill tests to earn verified badges.</p>
-              <button onClick={() => setActiveTab('available')} className="px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors">Browse Tests</button>
+              <button onClick={() => setActiveTab('available')} className="px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors">Browse Tests</button>
             </div>
           ) : (
             <div className="space-y-1.5">

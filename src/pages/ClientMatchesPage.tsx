@@ -203,7 +203,7 @@ export function ClientMatchesPage() {
           </p>
           <Link
             to="/client/post"
-            className="inline-flex items-center justify-center gap-3 px-8 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all"
+            className="inline-flex items-center justify-center gap-3 px-8 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
           >
             <Plus className="w-4 h-4" />
             Create Your First Project
@@ -238,7 +238,7 @@ export function ClientMatchesPage() {
                 <Link
                   key={p.id}
                   to={`/client/matches?project_id=${p.id}`}
-                  className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl border border-[#E6E3DB] hover:border-emerald-400 hover:bg-[#EAF5EA]/50 transition-all group"
+                  className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl border border-[#E6E3DB] hover:border-[#24BA35] hover:bg-[#EAF5EA]/50 transition-all group"
                 >
                   <div className="flex items-center gap-1.5">
                     <div className="h-10 w-10 rounded-xl bg-[#EAF5EA] flex items-center justify-center">
@@ -251,7 +251,7 @@ export function ClientMatchesPage() {
                       </p>
                     </div>
                   </div>
-                  <Sparkles className="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors" />
+                  <Sparkles className="w-4 h-4 text-[#6A716B] group-hover:text-[#14861F] transition-colors" />
                 </Link>
               ))}
             </div>
@@ -260,7 +260,7 @@ export function ClientMatchesPage() {
               <p className="text-[#6A716B] mb-2">No projects found</p>
               <Link
                 to="/client/post"
-                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all"
+                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
               >
                 <Plus className="w-4 h-4" />
                 Post a New Project
@@ -313,7 +313,7 @@ export function ClientMatchesPage() {
           <button
             onClick={handleGenerateMatches}
             disabled={generating}
-            className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${generating ? 'animate-spin' : ''}`} />
             {generating ? 'Matching...' : 'Generate Matches'}
@@ -340,7 +340,7 @@ export function ClientMatchesPage() {
       {/* Empty State — No matches generated yet */}
       {!loading && matches.length === 0 && (
         <div className="text-center py-12 bg-white rounded-xl border border-[#E6E3DB]">
-          <Sparkles className="w-16 h-16 text-slate-300 mx-auto mb-2" />
+          <Sparkles className="w-16 h-16 text-[#6A716B] mx-auto mb-2" />
           <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">No Matches Found</h3>
           <p className="text-[#6A716B] mb-2 max-w-md mx-auto">
             {currentProject?.skills_required?.length 
@@ -356,7 +356,7 @@ export function ClientMatchesPage() {
             <button
               onClick={handleGenerateMatches}
               disabled={generating}
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-colors"
             >
               {generating ? 'Generating...' : 'Generate Matches'}
             </button>
@@ -517,7 +517,7 @@ export function ClientMatchesPage() {
                     type="button"
                     disabled={inviteBusy === match.freelancer_id}
                     onClick={() => handleInvite(match.freelancer_id)}
-                    className="flex-1 inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                    className="flex-1 inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50"
                   >
                     <Send className="w-4 h-4" />
                     {inviteBusy === match.freelancer_id ? 'Sending…' : 'Invite'}
@@ -540,7 +540,7 @@ export function ClientMatchesPage() {
       {/* All Skipped */}
       {!loading && visibleMatches.length === 0 && matches.length > 0 && (
         <div className="text-center py-12 bg-white rounded-xl border border-[#E6E3DB]">
-          <XCircle className="w-16 h-16 text-slate-300 mx-auto mb-2" />
+          <XCircle className="w-16 h-16 text-[#6A716B] mx-auto mb-2" />
           <h3 className="font-display text-lg font-medium text-[#0B0F0C] mb-2">All matches skipped</h3>
           <p className="text-[#6A716B] mb-2">
             You've skipped all {matches.length} match{matches.length !== 1 ? 'es' : ''}. Regenerate to find new freelancers.
@@ -555,7 +555,7 @@ export function ClientMatchesPage() {
             <button
               onClick={handleGenerateMatches}
               disabled={generating}
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-colors"
             >
               {generating ? 'Generating...' : 'Regenerate Matches'}
             </button>

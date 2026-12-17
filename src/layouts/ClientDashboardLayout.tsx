@@ -292,13 +292,13 @@ export function ClientDashboardLayout() {
     <div className="flex min-h-[100dvh] bg-[#F7F6F2]">
       <a
         href="#main-content"
-        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-lg bg-emerald-600 px-4 py-2 text-white focus:translate-y-0"
+        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-lg bg-[#14861F] px-4 py-2 text-white focus:translate-y-0"
       >
         Skip to main content
       </a>
       {/* Mobile Drawer Overlay */}
       <div
-        className={`fixed inset-0 bg-slate-900/40 z-40 transition-opacity duration-200 lg:hidden ${mobileNavOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        className={`fixed inset-0 bg-[#0B0F0C]/40 z-40 transition-opacity duration-200 lg:hidden ${mobileNavOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         onClick={() => setMobileNavOpen(false)}
       />
 
@@ -313,7 +313,7 @@ export function ClientDashboardLayout() {
           </Link>
           <button
             onClick={() => setMobileNavOpen(false)}
-            className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] text-slate-600 hover:bg-[#F7F6F2] transition-all"
+            className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] text-[#6A716B] hover:bg-[#F7F6F2] transition-all"
             aria-label="Close navigation"
           >
             <X className="w-5 h-5" />
@@ -592,14 +592,14 @@ export function ClientDashboardLayout() {
           <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
             <button
               onClick={() => setMobileNavOpen(true)}
-              className="lg:hidden inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#E6E3DB] bg-white text-slate-600 hover:bg-[#F7F6F2] transition-all shrink-0"
+              className="lg:hidden inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#E6E3DB] bg-white text-[#6A716B] hover:bg-[#F7F6F2] transition-all shrink-0"
               aria-label="Open navigation"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="lg:hidden min-w-0 flex-1 px-1">
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#6A716B] leading-none">Client Dashboard</p>
-              <p className="mt-1 text-sm font-bold text-slate-800 truncate">{sectionLabel}</p>
+              <p className="mt-1 text-sm font-bold text-[#0B0F0C] truncate">{sectionLabel}</p>
             </div>
             <div className="hidden sm:flex items-center gap-4 flex-1 min-w-0">
               <div className="relative w-full max-w-xs md:max-w-sm group">
@@ -615,7 +615,7 @@ export function ClientDashboardLayout() {
                   }}
                   placeholder="Search freelancers..."
                   aria-label="Search freelancers"
-                  className="w-full pl-4 pr-10 sm:pr-12 py-2 sm:py-2.5 bg-[#F7F6F2] rounded-xl border border-[#E6E3DB] focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm"
+                  className="w-full pl-4 pr-10 sm:pr-12 py-2 sm:py-2.5 bg-[#F7F6F2] rounded-xl border border-[#E6E3DB] focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] transition-all text-sm"
                 />
                 <button
                   onClick={() => {
@@ -636,7 +636,7 @@ export function ClientDashboardLayout() {
             {/* AI Match Engine Badge - hidden on mobile, shown on md+ */}
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#EAF5EA] rounded-full border border-[#C9E6CC]">
               <div className="h-2 w-2 rounded-full bg-[#14861F] animate-pulse"></div>
-              <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-widest">
+              <span className="text-[10px] font-bold text-[#14861F] uppercase tracking-widest">
                 AI Active
               </span>
             </div>
@@ -653,7 +653,7 @@ export function ClientDashboardLayout() {
             {/* User Menu */}
             <button aria-label="Open account menu" className="flex items-center justify-center gap-1 sm:gap-3 min-h-11 min-w-11 pl-1 pr-1 sm:pr-3 py-1 hover:bg-[#F7F6F2] rounded-full transition-all group">
               {user?.avatar ? (
-                <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full overflow-hidden border-2 border-emerald-500/20 group-hover:border-emerald-500 transition-all">
+                <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full overflow-hidden border-2 border-[#14861F]/20 group-hover:border-[#14861F] transition-all">
                   <img
                     src={user.avatar}
                     alt={user.name || 'Client'}
@@ -665,7 +665,7 @@ export function ClientDashboardLayout() {
                   />
                 </div>
               ) : (
-                <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-[#F7F6F2] flex items-center justify-center border-2 border-emerald-500/20">
+                <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-[#F7F6F2] flex items-center justify-center border-2 border-[#14861F]/20">
                   <User className="w-4 h-4 sm:w-5 sm:h-5 text-[#6A716B]" />
                 </div>
               )}

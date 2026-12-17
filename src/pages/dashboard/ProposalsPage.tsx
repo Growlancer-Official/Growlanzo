@@ -160,7 +160,7 @@ export function ProposalsPage() {
         );
       case 'hired':
         return (
-          <span className="flex items-center gap-1 px-3 py-1 bg-emerald-600 text-white text-sm font-medium rounded-full">
+          <span className="flex items-center gap-1 px-3 py-1 bg-[#14861F] text-white text-sm font-medium rounded-full">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Hired
           </span>
@@ -221,7 +221,7 @@ export function ProposalsPage() {
 
         <Link
           to="/dashboard/feed"
-          className="px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors flex items-center gap-3"
+          className="px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors flex items-center gap-3"
         >
           <FileText className="w-4 h-4" />
           Submit New Proposal
@@ -248,7 +248,7 @@ export function ProposalsPage() {
               <p className="text-sm text-[#6A716B]">Accepted</p>
             </div>
             <div className="w-10 h-10 bg-[#EAF5EA] rounded-xl flex items-center justify-center">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+              <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
             </div>
           </div>
         </div>
@@ -282,7 +282,7 @@ export function ProposalsPage() {
             </span>
           )}
           {activeTab === 'pending' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
         <button
@@ -300,7 +300,7 @@ export function ProposalsPage() {
             </span>
           )}
           {activeTab === 'accepted' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
         <button
@@ -318,7 +318,7 @@ export function ProposalsPage() {
             </span>
           )}
           {activeTab === 'hired' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
         <button
@@ -336,7 +336,7 @@ export function ProposalsPage() {
             </span>
           )}
           {activeTab === 'rejected' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
       </div>
@@ -454,7 +454,7 @@ export function ProposalsPage() {
                     {proposal.status === 'accepted' && (
                       <Link
                         to="/dashboard/contracts"
-                        className="px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors flex items-center justify-center gap-3"
+                        className="px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors flex items-center justify-center gap-3"
                       >
                         View Contract
                         <ArrowRight className="w-4 h-4" />
@@ -518,7 +518,7 @@ export function ProposalsPage() {
           </p>
           <Link
             to="/dashboard/feed"
-            className="inline-flex items-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+            className="inline-flex items-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
           >
             Browse Projects
             <ArrowRight className="w-4 h-4" />

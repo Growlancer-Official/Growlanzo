@@ -174,7 +174,7 @@ export function PortfolioPage() {
             resetForm();
             setShowForm(true);
           }}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors font-semibold shrink-0 whitespace-nowrap self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] transition-colors font-semibold shrink-0 whitespace-nowrap self-start sm:self-auto"
         >
           <Plus className="w-4 h-4 shrink-0" />
           Add Project
@@ -203,7 +203,7 @@ export function PortfolioPage() {
                   onChange={(e) => setFormTitle(e.target.value)}
                   required
                   placeholder="e.g. E-commerce Dashboard Redesign"
-                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all" aria-label="e.g. E-commerce Dashboard Redesign" />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] outline-none transition-all" aria-label="e.g. E-commerce Dashboard Redesign" />
               </div>
 
               {/* Description */}
@@ -214,7 +214,7 @@ export function PortfolioPage() {
                   onChange={(e) => setFormDescription(e.target.value)}
                   rows={3}
                   placeholder="Describe the project, your role, and key achievements..."
-                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all resize-none" aria-label="Describe the project, your role, and key achievements..." />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] outline-none transition-all resize-none" aria-label="Describe the project, your role, and key achievements..." />
               </div>
 
               {/* Category */}
@@ -223,7 +223,7 @@ export function PortfolioPage() {
                 <select
                   value={formCategory}
                   onChange={(e) => setFormCategory(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all bg-white"
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] outline-none transition-all bg-white"
                 >
                   <option value="">Select category</option>
                   {options.map((cat) => (
@@ -253,7 +253,7 @@ export function PortfolioPage() {
                   value={formProjectUrl}
                   onChange={(e) => setFormProjectUrl(e.target.value)}
                   placeholder="https://myproject.com"
-                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all" aria-label="https://myproject.com" />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] outline-none transition-all" aria-label="https://myproject.com" />
               </div>
 
               {/* Tags */}
@@ -264,7 +264,7 @@ export function PortfolioPage() {
                   value={formTags}
                   onChange={(e) => setFormTags(e.target.value)}
                   placeholder="react, tailwind, stripe"
-                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all" aria-label="react, tailwind, stripe" />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] outline-none transition-all" aria-label="react, tailwind, stripe" />
               </div>
 
               {/* Technologies */}
@@ -275,7 +275,7 @@ export function PortfolioPage() {
                   value={formTechnologies}
                   onChange={(e) => setFormTechnologies(e.target.value)}
                   placeholder="React, Node.js, PostgreSQL"
-                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all" aria-label="React, Node.js, PostgreSQL" />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] outline-none transition-all" aria-label="React, Node.js, PostgreSQL" />
               </div>
 
               {/* Media URLs */}
@@ -286,7 +286,7 @@ export function PortfolioPage() {
                   onChange={(e) => setFormMediaUrls(e.target.value)}
                   rows={3}
                   placeholder="https://example.com/screenshot1.png&#10;https://example.com/screenshot2.png"
-                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none transition-all resize-none" aria-label="https://example.com/screenshot1.png&#10;https://example.com/screenshot2.png" />
+                  className="w-full px-4 py-2.5 border border-[#E6E3DB] rounded-xl focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] outline-none transition-all resize-none" aria-label="https://example.com/screenshot1.png&#10;https://example.com/screenshot2.png" />
               </div>
             </div>
 
@@ -301,7 +301,7 @@ export function PortfolioPage() {
               <button
                 type="submit"
                 disabled={saving || !formTitle.trim()}
-                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-semibold"
+                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-semibold"
               >
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {editingId ? 'Update' : 'Add to Portfolio'}
@@ -324,7 +324,7 @@ export function PortfolioPage() {
                   resetForm();
                   setShowForm(true);
                 }}
-            className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors font-semibold"
+            className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] transition-colors font-semibold"
           >
             <Plus className="w-4 h-4" />
             Add Your First Project
@@ -350,7 +350,7 @@ export function PortfolioPage() {
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <Image className="w-8 h-8 text-slate-300" />
+                    <Image className="w-8 h-8 text-[#6A716B]" />
                   </div>
                 )}
                 {item.is_featured && (

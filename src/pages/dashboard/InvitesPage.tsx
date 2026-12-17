@@ -335,7 +335,7 @@ export function InvitesPage() {
             </span>
           )}
           {activeTab === 'pending' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
         <button
@@ -353,7 +353,7 @@ export function InvitesPage() {
             </span>
           )}
           {activeTab === 'accepted' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
         <button
@@ -371,7 +371,7 @@ export function InvitesPage() {
             </span>
           )}
           {activeTab === 'declined' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
       </div>
@@ -478,7 +478,7 @@ export function InvitesPage() {
                           <button
                             onClick={() => handleAcceptInvite(invite.id)}
                             disabled={processingInvite === invite.id}
-                            className="px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                            className="px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                           >
                             {processingInvite === invite.id ? (
                               <Loader2 className="w-4 h-4 animate-spin" />
@@ -533,7 +533,7 @@ export function InvitesPage() {
           {activeTab === 'pending' && (
             <Link
               to="/dashboard/feed"
-              className="mt-6 inline-flex items-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+              className="mt-6 inline-flex items-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
             >
               Browse Projects
               <ArrowRight className="w-4 h-4" />

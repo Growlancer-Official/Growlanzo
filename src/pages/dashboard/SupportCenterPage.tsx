@@ -85,13 +85,13 @@ export default function SupportCenterPage() {
             </p>
             <Link
               to={isClient ? '/client/support-tickets' : '/dashboard/support-tickets'}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14861F] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14861F]"
             >
               <Headphones className="h-4 w-4" /> Open a saved ticket
             </Link>
             <a
               href="mailto:support@growlanzo.com?subject=Support%20request%20from%20Growlanzo"
-              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-[#0B0F0C] transition-colors hover:bg-[#F7F6F2]"
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#E6E3DB] bg-white px-4 py-2 text-xs font-medium text-[#0B0F0C] transition-colors hover:bg-[#F7F6F2]"
             >
               Or email support@growlanzo.com
             </a>

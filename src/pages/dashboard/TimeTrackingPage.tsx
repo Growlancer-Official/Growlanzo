@@ -277,7 +277,7 @@ export function TimeTrackingPage() {
 
       {contracts.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-xl border border-[#E6E3DB]">
-          <Timer className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+          <Timer className="w-12 h-12 text-[#6A716B] mx-auto mb-4" />
           <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">No hourly contracts</h3>
           <p className="text-[#6A716B]">Time tracking is available for hourly contracts.</p>
         </div>
@@ -304,7 +304,7 @@ export function TimeTrackingPage() {
             {([{ id: 'timer' as const, label: 'Timer' }, { id: 'manual' as const, label: 'Manual Entry' }, { id: 'history' as const, label: 'History' }]).map((tab) => (
               <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-4 py-3 text-sm font-medium relative ${activeTab === tab.id ? 'text-[#14861F]' : 'text-[#6A716B] hover:text-[#0B0F0C]'}`}>
                 {tab.label}
-                {activeTab === tab.id && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600" />}
+                {activeTab === tab.id && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]" />}
               </button>
             ))}
           </div>
@@ -314,11 +314,11 @@ export function TimeTrackingPage() {
             <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
               <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-bold text-[#0B0F0C] mb-6 tracking-wider">{formatElapsed(elapsed)}</div>
               {isTracking && (
-                <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What are you working on?" className="w-full max-w-md px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-4 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What are you working on?" />
+                <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What are you working on?" className="w-full max-w-md px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-4 text-center focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="What are you working on?" />
               )}
               <div className="flex justify-center gap-3">
                 {!isTracking ? (
-                  <button onClick={startTracking} className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors inline-flex items-center gap-3">
+                  <button onClick={startTracking} className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors inline-flex items-center gap-3">
                     <Play className="w-5 h-5" /> Start Timer
                   </button>
                 ) : (
@@ -336,17 +336,17 @@ export function TimeTrackingPage() {
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-[#0B0F0C] mb-1">Hours</label>
-                  <input type="number" step="0.25" min="0.25" value={manualHours} onChange={(e) => setManualHours(e.target.value)} placeholder="e.g. 3.5" className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. 3.5" />
+                  <input type="number" step="0.25" min="0.25" value={manualHours} onChange={(e) => setManualHours(e.target.value)} placeholder="e.g. 3.5" className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="e.g. 3.5" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-[#0B0F0C] mb-1">Date</label>
-                  <input type="date" value={manualDate} onChange={(e) => setManualDate(e.target.value)} className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Date" />
+                  <input type="date" value={manualDate} onChange={(e) => setManualDate(e.target.value)} className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="Date" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-[#0B0F0C] mb-1">Description</label>
-                  <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What did you work on?" className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What did you work on?" />
+                  <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What did you work on?" className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="What did you work on?" />
                 </div>
-                <button onClick={submitManualEntry} disabled={!manualHours} className="w-full py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50">
+                <button onClick={submitManualEntry} disabled={!manualHours} className="w-full py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50">
                   Submit Time Entry
                 </button>
               </div>
@@ -360,7 +360,7 @@ export function TimeTrackingPage() {
                 <div className="flex items-center justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-[#14861F]" /></div>
               ) : timeEntries.length === 0 ? (
                 <div className="text-center py-12 bg-white rounded-xl border border-[#E6E3DB]">
-                  <Clock className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+                  <Clock className="w-10 h-10 text-[#6A716B] mx-auto mb-3" />
                   <p className="text-[#6A716B]">No time entries yet</p>
                 </div>
               ) : (

@@ -310,7 +310,7 @@ export function ClientContestCreatePage() {
                 type="button"
                 onClick={handleCustomSkill}
                 aria-label="Add skill"
-                className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-colors"
+                className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -325,8 +325,8 @@ export function ClientContestCreatePage() {
                 onClick={() => handleAddSkill(skill)}
                 className={`px-4 py-2 rounded-full border transition-colors ${
                   formData.skills_required.includes(skill)
-                    ? 'bg-[#EAF5EA] border-emerald-300 text-[#14861F]'
-                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-emerald-300'
+                    ? 'bg-[#EAF5EA] border-[#EAF5EA] text-[#14861F]'
+                    : 'bg-white border-[#E6E3DB] text-[#0B0F0C] hover:border-[#EAF5EA]'
                 }`}
               >
                 {skill}
@@ -346,7 +346,7 @@ export function ClientContestCreatePage() {
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(skill)}
-                    className="hover:text-emerald-900"
+                    className="hover:text-[#0B0F0C]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -368,7 +368,7 @@ export function ClientContestCreatePage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>

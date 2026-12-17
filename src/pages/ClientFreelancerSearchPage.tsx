@@ -290,7 +290,7 @@ export function ClientFreelancerSearchPage() {
           <button onClick={() => setShowFilters(!showFilters)} className="inline-flex items-center justify-center gap-3 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] text-sm font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors">
             <Filter className="w-4 h-4" /> Filters
           </button>
-          <button onClick={() => setShowSaveModal(true)} className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-colors">
+          <button onClick={() => setShowSaveModal(true)} className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors">
             <Plus className="w-4 h-4" /> Save Search
           </button>
         </div>
@@ -303,7 +303,7 @@ export function ClientFreelancerSearchPage() {
             <div key={search.id} className="flex items-center gap-1 px-3 py-1.5 bg-white border border-[#E6E3DB] rounded-xl text-sm flex-shrink-0">
               <button onClick={() => loadSavedSearch(search)} className="font-medium text-[#0B0F0C] hover:text-[#14861F] transition-colors">{search.name}</button>
               <button onClick={() => handleToggleNotify(search)} className="p-1 text-[#6A716B] hover:text-[#14861F] min-h-11 min-w-11" title={search.notify_new_results ? 'Notifications on' : 'Notifications off'}>
-                {search.notify_new_results ? <Bell className="w-4 h-4 text-emerald-500" /> : <BellOff className="w-4 h-4" />}
+                {search.notify_new_results ? <Bell className="w-4 h-4 text-[#14861F]" /> : <BellOff className="w-4 h-4" />}
               </button>
               <button onClick={() => handleDeleteSaved(search.id)} aria-label="Delete saved search" className="p-1 text-[#6A716B] hover:text-red-500 min-h-11 min-w-11">
                 <Trash2 className="w-4 h-4" />
@@ -344,7 +344,7 @@ export function ClientFreelancerSearchPage() {
       <div className="flex gap-1.5">
         <div className="flex-1 relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
-          <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} aria-label="Search freelancers by name, skill, or title" placeholder="Search by name, skill, or title..." className="w-full pl-12 pr-4 py-3 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-[#14861F]" />
+          <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} aria-label="Search freelancers by name, skill, or title" placeholder="Search by name, skill, or title..." className="w-full pl-12 pr-4 py-3 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F] focus:border-[#14861F]" />
         </div>
       </div>
 
@@ -352,14 +352,14 @@ export function ClientFreelancerSearchPage() {
       {showFilters && (
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-4">
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} className="px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} className="px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]">
               <option value="All">All Categories</option>
               {categories.map((cat) => (<option key={cat} value={cat}>{cat}</option>))}
             </select>
-            <input type="number" value={minRate} onChange={(e) => setMinRate(e.target.value)} placeholder="Min" className="px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Min" />
-            <input type="number" value={maxRate} onChange={(e) => setMaxRate(e.target.value)} placeholder="Max" className="px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Max" />
+            <input type="number" value={minRate} onChange={(e) => setMinRate(e.target.value)} placeholder="Min" className="px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="Min" />
+            <input type="number" value={maxRate} onChange={(e) => setMaxRate(e.target.value)} placeholder="Max" className="px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="Max" />
             <label className="flex items-center gap-3 px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl cursor-pointer">
-              <input type="checkbox" checked={availabilityOnly} onChange={(e) => setAvailabilityOnly(e.target.checked)} className="w-4 h-4 rounded border-slate-300 text-[#14861F]" aria-label="Checkbox" />
+              <input type="checkbox" checked={availabilityOnly} onChange={(e) => setAvailabilityOnly(e.target.checked)} className="w-4 h-4 rounded border-[#E6E3DB] text-[#14861F]" aria-label="Checkbox" />
               <span className="text-sm font-medium text-[#0B0F0C]">Available Now</span>
             </label>
           </div>
@@ -369,7 +369,7 @@ export function ClientFreelancerSearchPage() {
       {/* Sort & Count */}
       <div className="flex items-center justify-between">
         <p className="text-sm text-[#6A716B]">{loading ? 'Searching...' : `${freelancers.length} freelancer${freelancers.length !== 1 ? 's' : ''} found`}</p>
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="px-4 py-2 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        <select value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="px-4 py-2 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]">
           <option value="relevance">Best Match (Verified First)</option>
           <option value="rating">Best Rating</option>
           <option value="rate_low">Base Rate: Low to High</option>
@@ -410,7 +410,7 @@ export function ClientFreelancerSearchPage() {
               {f.seller_level && <div className="mb-2">{getSellerLevelBadge(f.seller_level)}</div>}
               <div className="flex items-center gap-1.5 text-sm mb-3">
                 {f.rating && f.rating > 0 ? <span className="flex items-center gap-1 font-semibold"><Star className="w-4 h-4 text-amber-400 fill-amber-400" />{f.rating.toFixed(1)}<span className="text-[#6A716B] font-normal">({f.total_reviews || 0})</span></span> : <span className="text-[#6A716B] text-xs">New</span>}
-                {f.completion_rate != null && <span className="flex items-center gap-1 text-[#6A716B]"><span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />{f.completion_rate}% completion</span>}
+                {f.completion_rate != null && <span className="flex items-center gap-1 text-[#6A716B]"><span className="w-1.5 h-1.5 bg-[#24BA35] rounded-full" />{f.completion_rate}% completion</span>}
               </div>
               {f.skills && f.skills.length > 0 && (
                 <div className="flex flex-wrap gap-1 mb-3">
@@ -431,7 +431,7 @@ export function ClientFreelancerSearchPage() {
                 </button>
                 <button
                   onClick={() => void openContact(f)}
-                  className="flex-1 px-3 py-2 text-xs font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors inline-flex items-center justify-center gap-1.5"
+                  className="flex-1 px-3 py-2 text-xs font-medium bg-[#14861F] text-white rounded-lg hover:bg-[#14861F] transition-colors inline-flex items-center justify-center gap-1.5"
                 >
                   <MessageSquare className="w-4 h-4" />
                   Contact
@@ -464,7 +464,7 @@ export function ClientFreelancerSearchPage() {
                 <select
                   value={selectedProject}
                   onChange={(e) => setSelectedProject(e.target.value)}
-                  className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-[#14861F]"
                 >
                   {clientProjects.map((p) => (
                     <option key={p.id} value={p.id}>{p.title}</option>
@@ -477,7 +477,7 @@ export function ClientFreelancerSearchPage() {
                   rows={3}
                   maxLength={500}
                   placeholder="Why do you want to work with them?"
-                  className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none" aria-label="Why do you want to work with them?" />
+                  className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-[#14861F] resize-none" aria-label="Why do you want to work with them?" />
               </>
             )}
 
@@ -486,7 +486,7 @@ export function ClientFreelancerSearchPage() {
               <button
                 onClick={handleSendInvite}
                 disabled={!selectedProject || sendingInvite || contactLoadingProjects}
-                className="flex-1 px-4 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-medium hover:bg-emerald-700 disabled:opacity-50 flex items-center justify-center gap-3"
+                className="flex-1 px-4 py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] disabled:opacity-50 flex items-center justify-center gap-3"
               >
                 {sendingInvite ? <Loader2 className="w-4 h-4 animate-spin" /> : <MessageSquare className="w-4 h-4" />}
                 Send Invite
@@ -501,10 +501,10 @@ export function ClientFreelancerSearchPage() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={() => setShowSaveModal(false)}>
           <div className="bg-white rounded-xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">Save This Search</h3>
-            <input type="text" value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="e.g. React developers under 500" className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. React developers under 500" />
+            <input type="text" value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="e.g. React developers under 500" className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="e.g. React developers under 500" />
             <div className="flex gap-1.5">
               <button onClick={() => setShowSaveModal(false)} className="flex-1 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] rounded-xl text-sm font-medium hover:bg-[#F7F6F2]">Cancel</button>
-              <button onClick={handleSaveSearch} disabled={!saveName.trim()} className="flex-1 px-4 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-medium hover:bg-emerald-700 disabled:opacity-50">Save Search</button>
+              <button onClick={handleSaveSearch} disabled={!saveName.trim()} className="flex-1 px-4 py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] disabled:opacity-50">Save Search</button>
             </div>
           </div>
         </div>

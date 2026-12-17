@@ -144,13 +144,13 @@ export function CoursesPage() {
         </div>
       ) : ordered.length === 0 ? (
         <div className="rounded-xl border border-[#E6E3DB] bg-white p-10 text-center">
-          <BookOpen className="w-8 h-8 text-slate-300 mx-auto" />
+          <BookOpen className="w-8 h-8 text-[#6A716B] mx-auto" />
           <h2 className="mt-3 font-display text-lg font-bold text-[#0B0F0C]">{error ? 'Could not load courses' : 'Courses are being prepared'}</h2>
           <p className="mt-1 text-sm text-[#6A716B]">{error ? 'The catalog could not be loaded. Please try again.' : 'The catalog could not be loaded right now. Please try again shortly.'}</p>
           {error && (
             <button
               onClick={() => { setLoading(true); void load(); }}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#14861F]"
             >
               Retry
             </button>
@@ -194,7 +194,7 @@ export function CoursesPage() {
                         {course.category}
                       </span>
                       {isMatched && skills.length > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#14861F] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
                           <Sparkles className="w-2.5 h-2.5" /> Match
                         </span>
                       )}
@@ -244,7 +244,7 @@ export function CoursesPage() {
                     className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                       completed
                         ? 'border border-[#C9E6CC] bg-[#EAF5EA] text-[#14861F] hover:bg-[#EAF5EA]'
-                        : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                        : 'bg-[#14861F] text-white hover:bg-[#14861F]'
                     }`}
                   >
                     {completed ? 'Review course' : started ? 'Continue course' : 'Start course'}

@@ -88,7 +88,7 @@ function ProjectMenu({
                   onClick={() => { setOpen(false); onComplete(projectId); }}
                   className="w-full flex items-center gap-1.5 px-4 py-2.5 text-sm text-[#14861F] hover:bg-[#EAF5EA] transition-colors"
                 >
-                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle className="w-4 h-4 text-[#24BA35]" />
                   <span>Mark Complete</span>
                 </button>
               )}
@@ -315,7 +315,7 @@ export function ClientProjectsPage() {
         </div>
         <Link
           to="/client/post"
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all flex-shrink-0"
+          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all flex-shrink-0"
         >
           <Plus className="w-4 h-4" />
           Post New Project
@@ -331,7 +331,7 @@ export function ClientProjectsPage() {
             onClick={() => setFilter(f)}
             className={`px-4 py-2 font-medium capitalize transition-colors ${
               filter === f
-                ? 'text-[#14861F] border-b-2 border-emerald-600'
+                ? 'text-[#14861F] border-b-2 border-[#14861F]'
                 : 'text-[#6A716B] hover:text-[#0B0F0C]'
             }`}
           >
@@ -344,7 +344,7 @@ export function ClientProjectsPage() {
       {filteredProjects.length === 0 ? (
         <div className="text-center py-16 px-4 bg-white rounded-xl border border-[#E6E3DB]">
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2.5">
-            <Briefcase className="w-7 h-7 text-slate-300" />
+            <Briefcase className="w-7 h-7 text-[#6A716B]" />
           </div>
           <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">
             {filter === 'all' ? 'No projects yet' : `No ${filter} projects`}
@@ -357,7 +357,7 @@ export function ClientProjectsPage() {
           {filter === 'all' ? (
             <Link
               to="/client/post"
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
             >
               <Plus className="w-4 h-4" />
               Post Your First Project
@@ -434,7 +434,7 @@ export function ClientProjectsPage() {
               <div className="flex gap-3 flex-wrap">
                 <Link
                   to={`/client/matches?project_id=${project.id}`}
-                  className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-colors"
+                  className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors"
                 >
                   <Eye className="w-4 h-4" />
                   AI Matches
@@ -468,7 +468,7 @@ export function ClientProjectsPage() {
       {/* Close Project Modal */}
       {showCloseModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6">
+          <div className="bg-white rounded-xl  max-w-md w-full p-6">
             <div className="flex items-center justify-center w-16 h-16 bg-orange-100 rounded-xl mb-2.5 mx-auto">
               <AlertTriangle className="w-8 h-8 text-orange-600" />
             </div>
@@ -500,7 +500,7 @@ export function ClientProjectsPage() {
       {/* Complete Project Modal */}
       {showCompleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6">
+          <div className="bg-white rounded-xl  max-w-md w-full p-6">
             <div className="flex items-center justify-center w-16 h-16 bg-[#EAF5EA] rounded-xl mb-2.5 mx-auto">
               <CheckCircle className="w-8 h-8 text-[#14861F]" />
             </div>
@@ -520,7 +520,7 @@ export function ClientProjectsPage() {
               <button
                 onClick={() => showCompleteModal && handleCompleteProject(showCompleteModal)}
                 disabled={completingId !== null}
-                className="flex-1 px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50"
               >
                 {completingId === showCompleteModal ? 'Completing...' : 'Complete Project'}
               </button>
@@ -532,7 +532,7 @@ export function ClientProjectsPage() {
       {/* Reopen Project Modal */}
       {showReopenModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6">
+          <div className="bg-white rounded-xl  max-w-md w-full p-6">
             <div className="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-xl mb-2.5 mx-auto">
               <RefreshCw className="w-8 h-8 text-blue-600" />
             </div>
@@ -552,7 +552,7 @@ export function ClientProjectsPage() {
               <button
                 onClick={() => showReopenModal && handleReopenProject(showReopenModal)}
                 disabled={reopeningId !== null}
-                className="flex-1 px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50"
               >
                 {reopeningId === showReopenModal ? 'Reopening...' : 'Reopen Project'}
               </button>

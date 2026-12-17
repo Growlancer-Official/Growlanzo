@@ -317,7 +317,7 @@ export default function SupportTicketsPage() {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-semibold text-sm rounded-xl hover:bg-emerald-700 transition-all"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-[#14861F] text-white font-semibold text-sm rounded-xl hover:bg-[#14861F] transition-all"
         >
           <Plus className="w-4 h-4" />
           New Ticket
@@ -347,7 +347,7 @@ export default function SupportTicketsPage() {
               <Link to={isFreelancer ? '/dashboard/help-center' : '/client/help-center'} className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E6E3DB] text-[#0B0F0C] font-medium text-xs rounded-lg hover:bg-[#F7F6F2] transition-colors">
                 <HelpCircle className="w-3.5 h-3.5" /> Help Centre
               </Link>
-              <Link to={isFreelancer ? '/dashboard/ai-assistant' : '/client/ai-assistant'} className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-600 text-white font-semibold text-xs rounded-lg hover:bg-emerald-700 transition-all">
+              <Link to={isFreelancer ? '/dashboard/ai-assistant' : '/client/ai-assistant'} className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#14861F] text-white font-semibold text-xs rounded-lg hover:bg-[#14861F] transition-all">
                 <Bot className="w-3.5 h-3.5" /> Ask the AI assistant
               </Link>
               <a href="mailto:support@growlanzo.com" className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E6E3DB] text-[#0B0F0C] font-medium text-xs rounded-lg hover:bg-[#F7F6F2] transition-colors">
@@ -377,7 +377,7 @@ export default function SupportTicketsPage() {
                 We will acknowledge within 1 hour and aim to resolve within 24 hours. A copy with the ticket ID is on its way to your email.
               </p>
               <div className="flex gap-2">
-                <button type="button" onClick={() => { setCreatedRef(''); setShowForm(false); }} className="px-4 py-2 bg-emerald-600 text-white font-semibold text-sm rounded-xl hover:bg-emerald-700">View my tickets</button>
+                <button type="button" onClick={() => { setCreatedRef(''); setShowForm(false); }} className="px-4 py-2 bg-[#14861F] text-white font-semibold text-sm rounded-xl hover:bg-[#14861F]">View my tickets</button>
                 <button type="button" onClick={() => setCreatedRef('')} className="px-4 py-2 border border-[#C9E6CC] text-[#0B0F0C] font-medium text-sm rounded-xl hover:bg-[#EAF5EA]">New request</button>
               </div>
             </div>
@@ -400,7 +400,7 @@ export default function SupportTicketsPage() {
                   placeholder="Brief description of your issue"
                   required
                   maxLength={160}
-                  className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent" aria-label="Brief description of your issue" />
+                  className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F] focus:border-transparent" aria-label="Brief description of your issue" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -410,7 +410,7 @@ export default function SupportTicketsPage() {
                     id="ticket-category"
                     value={category}
                     onChange={(e) => setCategory(e.target.value as TicketCategory)}
-                    className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]"
                   >
                     {SUPPORT_CATEGORIES.map((c) => (
                       <option key={c.value} value={c.value}>{c.label}</option>
@@ -423,7 +423,7 @@ export default function SupportTicketsPage() {
                     id="ticket-priority"
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as TicketPriority)}
-                    className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]"
                   >
                     {priorityOptions.map((p) => (
                       <option key={p.value} value={p.value}>{p.label}</option>
@@ -447,7 +447,7 @@ export default function SupportTicketsPage() {
                   required
                   rows={5}
                   maxLength={8000}
-                  className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-y" aria-label="Explain the issue in detail. Include error messages and steps to reproduce. Do not include passwords, OTPs or full card numbers." />
+                  className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F] focus:border-transparent resize-y" aria-label="Explain the issue in detail. Include error messages and steps to reproduce. Do not include passwords, OTPs or full card numbers." />
               </div>
 
               <div>
@@ -474,7 +474,7 @@ export default function SupportTicketsPage() {
                 <button
                   type="submit"
                   disabled={submitting || !subject.trim() || !description.trim()}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-semibold text-sm rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#14861F] text-white font-semibold text-sm rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   {submitting ? 'Submitting…' : 'Submit request'}
@@ -503,7 +503,7 @@ export default function SupportTicketsPage() {
               ? "You have not submitted any support tickets. Basic support is included on the free plan."
               : "You have not submitted any support tickets. We are here to help."}
           </p>
-          <button onClick={() => setShowForm(true)} className="inline-flex items-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all">
+          <button onClick={() => setShowForm(true)} className="inline-flex items-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all">
             <Plus className="w-4 h-4" /> Create your first ticket
           </button>
         </div>
@@ -604,20 +604,20 @@ export default function SupportTicketsPage() {
                       </div>
                     ) : (
                       <form onSubmit={(event) => { event.preventDefault(); void handleReply(ticket); }} className="space-y-2">
-                        <textarea id={`reply-${ticket.id}`} aria-label="Reply to support" value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={3} maxLength={8000} placeholder="Describe what is still wrong or ask a follow-up question…" className="w-full rounded-xl border border-[#E6E3DB] bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y" />
+                        <textarea id={`reply-${ticket.id}`} aria-label="Reply to support" value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={3} maxLength={8000} placeholder="Describe what is still wrong or ask a follow-up question…" className="w-full rounded-xl border border-[#E6E3DB] bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F] resize-y" />
                         <div className="flex flex-wrap items-center gap-2">
                           <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E6E3DB] px-3 py-2 text-xs font-semibold text-[#0B0F0C] hover:bg-white">
                             <Paperclip className="w-3.5 h-3.5" /> Attach
                             <input type="file" aria-label="Upload file" multiple className="sr-only" onChange={(e) => pickFiles(e.target.files, setReplyFiles)} />
                           </label>
                           {replyFiles.length > 0 && <span className="text-xs text-[#6A716B]">{replyFiles.length} file(s) ready</span>}
-                          <button type="submit" disabled={threadSending || !replyText.trim()} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
+                          <button type="submit" disabled={threadSending || !replyText.trim()} className="inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#14861F] disabled:opacity-50">
                             {threadSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                             {threadSending ? 'Sending…' : 'Send to support'}
                           </button>
                           {ticket.status !== 'resolved' && ticket.status !== 'closed' && (confirmResolveId === ticket.id ? (
                             <span className="inline-flex items-center gap-1.5">
-                              <button type="button" onClick={() => void handleResolve(ticket)} className="inline-flex items-center gap-1 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+                              <button type="button" onClick={() => void handleResolve(ticket)} className="inline-flex items-center gap-1 rounded-xl bg-[#0B0F0C] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0B0F0C]">
                                 <CheckCircle2 className="w-3.5 h-3.5" /> Yes, it is fixed
                               </button>
                               <button type="button" onClick={() => setConfirmResolveId(null)} className="rounded-xl px-2 py-2 text-xs font-semibold text-[#6A716B] hover:text-[#0B0F0C]">Cancel</button>
@@ -648,7 +648,7 @@ export default function SupportTicketsPage() {
                               ))}
                             </div>
                             <textarea value={review} onChange={(e) => setReview(e.target.value)} placeholder="Optional: what went well or what could improve?" className="mt-2 w-full rounded-lg border border-[#E6E3DB] p-2 text-xs" rows={2} aria-label="Optional: what went well or what could improve?" />
-                            <button type="button" onClick={() => void handleRate(ticket)} disabled={rating === 0} className="mt-2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">Submit rating</button>
+                            <button type="button" onClick={() => void handleRate(ticket)} disabled={rating === 0} className="mt-2 rounded-lg bg-[#0B0F0C] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">Submit rating</button>
                           </>
                         )}
                       </div>

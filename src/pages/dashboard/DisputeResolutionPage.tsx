@@ -347,7 +347,7 @@ export function DisputeResolutionPage() {
           }`}>
             <div className="flex items-center gap-3 mb-3">
               {selectedDispute.status === 'resolved_released' ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
               ) : selectedDispute.status === 'cancelled' ? (
                 <Ban className="w-4 h-4 text-[#6A716B]" />
               ) : (
@@ -424,11 +424,11 @@ export function DisputeResolutionPage() {
               }}
               placeholder="Type a message..."
               rows={2}
-              className="flex-1 resize-none rounded-xl border border-[#E6E3DB] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 placeholder:text-[#6A716B]" aria-label="Type a message..." />
+              className="flex-1 resize-none rounded-xl border border-[#E6E3DB] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#24BA35] placeholder:text-[#6A716B]" aria-label="Type a message..." />
             <button
               onClick={handleSendMessage}
               disabled={!newMessage.trim() || sendingMessage}
-              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {sendingMessage ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -477,7 +477,7 @@ export function DisputeResolutionPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
         <div className="bg-[#EAF5EA] border border-[#C9E6CC] rounded-xl p-4">
           <CheckCircle2 className="w-4 h-4 text-[#14861F] mb-2" />
-          <p className="text-xs font-bold text-emerald-900 mb-1">Freelancer Favour — Work Delivered</p>
+          <p className="text-xs font-bold text-[#0B0F0C] mb-1">Freelancer Favour — Work Delivered</p>
           <p className="text-xs text-[#14861F] leading-relaxed">The full escrow is released to the freelancer's wallet. Contract completes.</p>
         </div>
         <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
@@ -501,7 +501,7 @@ export function DisputeResolutionPage() {
       {disputes.length === 0 ? (
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-16 text-center">
           <div className="w-16 h-16 bg-[#EAF5EA] rounded-full flex items-center justify-center mx-auto mb-2">
-            <Shield className="w-8 h-8 text-emerald-500" />
+            <Shield className="w-8 h-8 text-[#14861F]" />
           </div>
           <h3 className="text-lg font-semibold text-[#0B0F0C] mb-2">No Disputes</h3>
           <p className="text-[#6A716B] text-sm max-w-sm mx-auto mb-3">
@@ -528,7 +528,7 @@ export function DisputeResolutionPage() {
                   className={`whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                     activeTab === tab.id
                       ? 'border-[#14861F] text-[#14861F]'
-                      : 'border-transparent text-[#6A716B] hover:text-[#0B0F0C] hover:border-slate-300'
+                      : 'border-transparent text-[#6A716B] hover:text-[#0B0F0C] hover:border-[#E6E3DB]'
                   }`}
                 >
                   {tab.label}
@@ -588,7 +588,7 @@ export function DisputeResolutionPage() {
                           )}
                         </div>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-colors flex-shrink-0 mt-1" />
+                      <ChevronRight className="w-4 h-4 text-[#6A716B] group-hover:text-[#14861F] transition-colors flex-shrink-0 mt-1" />
                     </div>
                   </button>
                 );

@@ -282,15 +282,15 @@ export function NotificationsCenterPage() {
                   title="Copy reference ID — use this when contacting support"
                 >
                   {copiedRef === notification.id ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    <Check className="w-3.5 h-3.5 text-[#14861F]" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
                 </button>
               </span>
             </div>
-            <p className="text-xs text-slate-300 mt-1.5 flex items-center gap-1">
-              <span className="w-1 h-1 bg-slate-300 rounded-full" />
+            <p className="text-xs text-[#6A716B] mt-1.5 flex items-center gap-1">
+              <span className="w-1 h-1 bg-[#F7F6F2] rounded-full" />
               Keep this reference ID — quote it when contacting support for faster help
             </p>
           </div>
@@ -461,25 +461,25 @@ export function NotificationsCenterPage() {
         <div className="divide-y divide-slate-100">
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-7 h-7 text-slate-300 animate-spin" />
+              <Loader2 className="w-7 h-7 text-[#6A716B] animate-spin" />
             </div>
           ) : notifications.length === 0 ? (
             <div className="py-20 text-center">
               {activeTab === 'archived' ? (
                 <>
-                  <Archive className="w-8 h-8 text-slate-200 mx-auto mb-3" />
+                  <Archive className="w-8 h-8 text-[#6A716B] mx-auto mb-3" />
                   <p className="text-[#6A716B] font-semibold">No archived notifications</p>
                   <p className="text-xs text-[#6A716B] mt-1">Archived notifications will appear here</p>
                 </>
               ) : activeTab === 'unread' ? (
                 <>
-                  <BellOff className="w-8 h-8 text-slate-200 mx-auto mb-3" />
+                  <BellOff className="w-8 h-8 text-[#6A716B] mx-auto mb-3" />
                   <p className="text-[#6A716B] font-semibold">All caught up!</p>
                   <p className="text-xs text-[#6A716B] mt-1">No unread notifications right now</p>
                 </>
               ) : (
                 <>
-                  <Bell className="w-8 h-8 text-slate-200 mx-auto mb-3" />
+                  <Bell className="w-8 h-8 text-[#6A716B] mx-auto mb-3" />
                   <p className="text-[#6A716B] font-semibold">No notifications yet</p>
                   <p className="text-xs text-[#6A716B] mt-1">
                     Payment, escrow, contract and message updates will show up here in real time

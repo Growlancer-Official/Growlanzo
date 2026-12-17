@@ -123,11 +123,11 @@ export function ClientReferralsPage() {
         </div>
 
         {/* Level Progress */}
-        <div className="bg-slate-900 rounded-[2rem] p-8 text-white flex flex-col justify-between">
+        <div className="bg-[#0B0F0C] rounded-[2rem] p-8 text-white flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
               <h3 className="font-display text-xl font-bold">Your Tier Status</h3>
-              <span className="px-2.5 py-1 rounded-lg bg-[#14861F]/20 text-emerald-400 text-xs font-bold border border-[#14861F]/30 uppercase">{tier.label} Level</span>
+              <span className="px-2.5 py-1 rounded-lg bg-[#14861F]/20 text-[#24BA35] text-xs font-bold border border-[#14861F]/30 uppercase">{tier.label} Level</span>
             </div>
             <p className="text-xs text-[#6A716B]">
               You've referred <span className="text-white font-bold">{totalReferrals} {totalReferrals === 1 ? 'person' : 'people'}</span> so far.
@@ -137,9 +137,9 @@ export function ClientReferralsPage() {
           <div className="my-8">
             <div className="flex justify-between text-xs font-bold text-[#6A716B] mb-2 uppercase tracking-widest">
               <span>{tier.band[0]}</span>
-              <span className="text-emerald-400">{tier.band[1]}</span>
+              <span className="text-[#24BA35]">{tier.band[1]}</span>
             </div>
-            <div className="h-3 bg-slate-800 rounded-full overflow-hidden relative">
+            <div className="h-3 bg-[#0B0F0C] rounded-full overflow-hidden relative">
               <div className="h-full bg-[#14861F] rounded-full transition-all" style={{ width: `${tier.progress}%` }} />
             </div>
           </div>
@@ -158,7 +158,7 @@ export function ClientReferralsPage() {
                 </div>
               );
             })()}
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-[#6A716B]">
               {tier.next ? (
                 <>Get <span className="font-bold text-white">{tier.remaining} more</span> to unlock {tier.next} tier perks.</>
               ) : (
@@ -195,7 +195,7 @@ export function ClientReferralsPage() {
             </p>
           </div>
           <div className="bg-white p-6 rounded-xl border border-[#E6E3DB] hover:border-[#C9E6CC] transition-all group">
-            <div className="h-12 w-12 rounded-xl bg-slate-900 flex items-center justify-center text-white mb-2.5 group-hover:scale-110 transition-transform">
+            <div className="h-12 w-12 rounded-xl bg-[#0B0F0C] flex items-center justify-center text-white mb-2.5 group-hover:scale-110 transition-transform">
               <Trophy className="w-4 h-4" />
             </div>
             <h4 className="font-bold mb-2">Leaderboard (no ranking boost)</h4>
@@ -220,21 +220,21 @@ export function ClientReferralsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-sm">
-                <CheckCircle className="text-emerald-500 mt-0.5 w-5 h-5" />
+                <CheckCircle className="text-[#14861F] mt-0.5 w-5 h-5" />
                 <div>
                   <p className="font-bold">Same Side Only</p>
                   <p className="text-xs text-[#6A716B]">same-side: a client code can only refer other clients — a freelancer account using it won't count.</p>
                 </div>
               </li>
               <li className="flex items-start gap-3 text-sm">
-                <CheckCircle className="text-emerald-500 mt-0.5 w-5 h-5" />
+                <CheckCircle className="text-[#14861F] mt-0.5 w-5 h-5" />
                 <div>
                   <p className="font-bold">A Settled Project</p>
                   <p className="text-xs text-[#6A716B]">A referred client must deliver and pay for a project. A signup alone pays nothing.</p>
                 </div>
               </li>
               <li className="flex items-start gap-3 text-sm">
-                <CheckCircle className="text-emerald-500 mt-0.5 w-5 h-5" />
+                <CheckCircle className="text-[#14861F] mt-0.5 w-5 h-5" />
                 <div>
                   <p className="font-bold">A Real Milestone — Not a Signup</p>
                   <p className="text-xs text-[#6A716B]">5 coins land for both of you when a project they complete is settled — and again on every settled project.</p>
@@ -279,7 +279,7 @@ export function ClientReferralsPage() {
                   leader.rank === 1
                     ? 'bg-[#EAF5EA] border border-[#C9E6CC]'
                     : leader.isYou
-                    ? 'bg-slate-900 text-white'
+                    ? 'bg-[#0B0F0C] text-white'
                     : 'bg-[#F7F6F2]/50'
                 }`}
               >
@@ -287,9 +287,9 @@ export function ClientReferralsPage() {
                   <span
                     className={`h-6 w-6 rounded-full text-xs font-bold flex items-center justify-center ${
                       leader.rank === 1
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bg-[#14861F] text-white'
                         : leader.isYou
-                        ? 'bg-slate-700 text-white'
+                        ? 'bg-[#0B0F0C] text-white'
                         : 'bg-[#F7F6F2] text-[#6A716B]'
                     }`}
                   >
@@ -308,7 +308,7 @@ export function ClientReferralsPage() {
                 </div>
                 <span
                   className={`text-xs font-bold ${
-                    leader.isYou ? 'text-emerald-400' : leader.rank === 1 ? 'text-[#14861F]' : 'text-[#6A716B]'
+                    leader.isYou ? 'text-[#24BA35]' : leader.rank === 1 ? 'text-[#14861F]' : 'text-[#6A716B]'
                   }`}
                 >
                   {leader.refs} Ref
@@ -318,14 +318,14 @@ export function ClientReferralsPage() {
             )}
 
             {myRank && !leaders.some((l) => l.isYou) && (
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900 text-white mt-4">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#0B0F0C] text-white mt-4">
                 <div className="flex items-center gap-1.5">
-                  <span className="h-6 w-6 rounded-full bg-slate-700 text-white text-xs font-bold flex items-center justify-center">
+                  <span className="h-6 w-6 rounded-full bg-[#0B0F0C] text-white text-xs font-bold flex items-center justify-center">
                     {myRank}
                   </span>
                   <span className="text-sm font-bold">{user?.name || 'You'} (You)</span>
                 </div>
-                <span className="text-xs font-bold text-emerald-400">{totalReferrals} Ref</span>
+                <span className="text-xs font-bold text-[#24BA35]">{totalReferrals} Ref</span>
               </div>
             )}
           </div>

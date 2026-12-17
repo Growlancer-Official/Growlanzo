@@ -808,7 +808,7 @@ export function WorkspacePage() {
             timestamp: selectedContract.updated_at || selectedContract.created_at,
             type: 'escrow',
             icon: ShieldCheck,
-            color: 'bg-emerald-600 text-white shadow-emerald-100'
+            color: 'bg-[#14861F] text-white shadow-emerald-100'
           });
         } else if (escrowRow.status === 'released') {
           events.push({
@@ -960,7 +960,7 @@ export function WorkspacePage() {
             ) : (
               <button
                 onClick={() => setReviewModalOpen(true)}
-                className="inline-flex items-center gap-3 px-4 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-medium hover:bg-emerald-700 transition-colors"
+                className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] transition-colors"
               >
                 <Star className="w-4 h-4" />
                 Leave Review
@@ -981,7 +981,7 @@ export function WorkspacePage() {
                 }
               }
             }}
-            className="px-4 py-2.5 bg-white border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] text-sm"
+            className="px-4 py-2.5 bg-white border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] text-sm"
           >
             {contracts.map((contract) => (
               <option key={contract.id} value={contract.id}>
@@ -1000,7 +1000,7 @@ export function WorkspacePage() {
           </div>
           <div>
             <p className="font-bold text-white text-sm">Growlanzo Payment, Refund & Safety Policy</p>
-            <p className="text-xs text-emerald-100">Your earnings and work are always protected — everything stays on the platform</p>
+            <p className="text-xs text-[#EAF5EA]">Your earnings and work are always protected — everything stays on the platform</p>
           </div>
         </div>
         <div className="bg-blue-50/60 px-2.5 py-4 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -1147,7 +1147,7 @@ export function WorkspacePage() {
                 <button
                   onClick={() => void handleRespondRevision(true)}
                   disabled={revisionBusy}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 disabled:opacity-50 transition-all text-sm font-medium"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-all text-sm font-medium"
                 >
                   {revisionBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                   Accept & Quote
@@ -1182,7 +1182,7 @@ export function WorkspacePage() {
                 <button
                   onClick={() => void handleRespondCancellation(true)}
                   disabled={cancellationBusy}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 disabled:opacity-50 transition-all text-sm font-medium"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-all text-sm font-medium"
                 >
                   {cancellationBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                   Accept & Refund
@@ -1231,7 +1231,7 @@ export function WorkspacePage() {
                         <div
                           className={`p-3 rounded-xl ${
                             message.sender_id === user?.id
-                              ? 'bg-emerald-600 text-white rounded-br-none'
+                              ? 'bg-[#14861F] text-white rounded-br-none'
                               : 'bg-[#F7F6F2] text-[#0B0F0C] rounded-bl-none'
                           }`}
                         >
@@ -1262,11 +1262,11 @@ export function WorkspacePage() {
                       value={newMessage}
                       onChange={(e) => setNewMessage(e.target.value)}
                       placeholder="Type a secure message..."
-                      className="flex-1 px-4 py-2.5 bg-white border border-[#E6E3DB] rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] text-sm" aria-label="Type a secure message..." />
+                      className="flex-1 px-4 py-2.5 bg-white border border-[#E6E3DB] rounded-full focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] text-sm" aria-label="Type a secure message..." />
                     <button
                       type="submit"
                       disabled={!newMessage.trim() || sendingMessage}
-                      className="w-10 h-10 shrink-0 bg-emerald-600 text-white rounded-full flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-10 h-10 shrink-0 bg-[#14861F] text-white rounded-full flex items-center justify-center hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                       aria-label="Send message"
                     >
                       {sendingMessage ? (
@@ -1337,7 +1337,7 @@ export function WorkspacePage() {
                     ))
                   ) : (
                     <div className="text-center py-12 text-[#6A716B]">
-                      <FileText className="w-8 h-8 mx-auto mb-2 text-slate-300" />
+                      <FileText className="w-8 h-8 mx-auto mb-2 text-[#6A716B]" />
                       <p className="text-xs">No files shared yet.</p>
                       <p className="text-xs text-[#6A716B] max-w-[200px] mx-auto mt-1">Upload code, templates, or assets for real-time client verification.</p>
                     </div>
@@ -1372,10 +1372,10 @@ export function WorkspacePage() {
                     value={taskInput}
                     onChange={(e) => setTaskInput(e.target.value)}
                     placeholder="Add a co-working task..."
-                    className="flex-1 px-3 py-2 border border-[#E6E3DB] rounded-xl text-xs focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] outline-none bg-[#F7F6F2]/50" aria-label="Add a co-working task..." />
+                    className="flex-1 px-3 py-2 border border-[#E6E3DB] rounded-xl text-xs focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] outline-none bg-[#F7F6F2]/50" aria-label="Add a co-working task..." />
                   <button
                     type="submit"
-                    className="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-medium flex items-center gap-1 transition-all"
+                    className="px-3 py-2 bg-[#14861F] hover:bg-[#14861F] text-white rounded-xl text-xs font-medium flex items-center gap-1 transition-all"
                   >
                     <Plus className="w-4 h-4" /> Add
                   </button>
@@ -1453,7 +1453,7 @@ export function WorkspacePage() {
                   {/* Completed List */}
                   <div>
                     <h4 className="text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
+                      <span className="w-1.5 h-1.5 bg-[#24BA35] rounded-full" />
                       <span>Completed ({getTasks().filter(t => t.status === 'completed').length})</span>
                     </h4>
                     <div className="space-y-1.5">
@@ -1520,7 +1520,7 @@ export function WorkspacePage() {
                   value={notesText}
                   onChange={(e) => handleNoteChange(e.target.value)}
                   placeholder="Collaborate on project outlines, tech stack details, credentials, or custom deadlines. Synced instantly on both sides..."
-                  className="flex-1 w-full p-4 bg-[#F7F6F2]/50 border border-[#E6E3DB] rounded-xl text-xs leading-relaxed focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] focus:outline-none resize-none font-mono" aria-label="Collaborate on project outlines, tech stack details, credentials, or custom deadlines. Synced instantly on both sides..." />
+                  className="flex-1 w-full p-4 bg-[#F7F6F2]/50 border border-[#E6E3DB] rounded-xl text-xs leading-relaxed focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] focus:outline-none resize-none font-mono" aria-label="Collaborate on project outlines, tech stack details, credentials, or custom deadlines. Synced instantly on both sides..." />
                 
                 <p className="text-xs text-[#6A716B] leading-normal flex items-start gap-1">
                   <AlertCircle className="w-3.5 h-3.5 text-[#6A716B] mt-0.5 flex-shrink-0" />
@@ -1550,7 +1550,7 @@ export function WorkspacePage() {
                           <button
                             onClick={() => void handleStartWork()}
                             disabled={startBusy}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 transition-all"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full bg-[#14861F] text-white hover:bg-[#14861F] disabled:opacity-50 transition-all"
                           >
                             {startBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
                             Start Work
@@ -1665,8 +1665,8 @@ export function WorkspacePage() {
                                 selectedContract.status === 'disputed'
                                   ? 'bg-[#F7F6F2] border-[#E6E3DB] text-[#6A716B] cursor-not-allowed'
                                   : ['delivered', 'completed'].includes(milestone.status)
-                                  ? 'bg-[#14861F] border-emerald-600 text-white'
-                                  : 'bg-white border-slate-300 hover:border-[#14861F]'
+                                  ? 'bg-[#14861F] border-[#14861F] text-white'
+                                  : 'bg-white border-[#E6E3DB] hover:border-[#14861F]'
                               }`}
                             >
                               {['delivered', 'completed'].includes(milestone.status) && <Check className="w-3.5 h-3.5" />}
@@ -1716,7 +1716,7 @@ export function WorkspacePage() {
                     </div>
                   ) : (
                     <div className="text-center py-3 border border-dashed border-[#E6E3DB] rounded-xl">
-                      <AlertCircle className="w-7 h-7 text-slate-300 mx-auto mb-2" />
+                      <AlertCircle className="w-7 h-7 text-[#6A716B] mx-auto mb-2" />
                       <p className="text-xs text-[#6A716B]">Full contract escrow — no milestones</p>
 
                       {workStarted && selectedContract.escrow_funded && selectedContract.status !== 'disputed' && selectedContract.status !== 'completed' && (
@@ -1732,7 +1732,7 @@ export function WorkspacePage() {
                             <button
                               onClick={() => void handleContractDeliver()}
                               disabled={deliverBusy}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 transition-all"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-[#14861F] text-white hover:bg-[#14861F] disabled:opacity-50 transition-all"
                             >
                               {deliverBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                               Deliver Work (starts auto-release timer)
@@ -1798,7 +1798,7 @@ export function WorkspacePage() {
 
       {showUploadModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl p-6 max-w-md w-full shadow-2xl animate-scale-in border border-[#E6E3DB]">
+          <div className="bg-white rounded-xl p-6 max-w-md w-full  animate-scale-in border border-[#E6E3DB]">
             <div className="flex items-center justify-between mb-2.5">
               <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Upload Project Deliverable</h3>
               <button 
@@ -1810,7 +1810,7 @@ export function WorkspacePage() {
             </div>
 
             <form onSubmit={handleFileUpload} className="space-y-4">
-              <div className="border-2 border-dashed border-slate-300 rounded-xl p-6 hover:border-[#14861F] hover:bg-[#EAF5EA]/20 transition-all cursor-pointer">
+              <div className="border-2 border-dashed border-[#E6E3DB] rounded-xl p-6 hover:border-[#14861F] hover:bg-[#EAF5EA]/20 transition-all cursor-pointer">
                 <input
                   type="file"
                   onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
@@ -1831,7 +1831,7 @@ export function WorkspacePage() {
                   value={fileDescription}
                   onChange={(e) => setFileDescription(e.target.value)}
                   rows={3}
-                  className="w-full px-3 py-2 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] text-xs resize-none"
+                  className="w-full px-3 py-2 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] text-xs resize-none"
                   placeholder="Explain this release or deliverable (e.g. Mockups v1, DB schema)..." aria-label="Explain this release or deliverable (e.g. Mockups v1, DB schema)..." />
               </div>
 
@@ -1846,7 +1846,7 @@ export function WorkspacePage() {
                 <button
                   type="submit"
                   disabled={!selectedFile || uploadingFile}
-                  className="flex-1 py-2.5 px-4 bg-emerald-600 text-white text-xs font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shadow-emerald-600/10"
+                  className="flex-1 py-2.5 px-4 bg-[#14861F] text-white text-xs font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shadow-emerald-600/10"
                 >
                   {uploadingFile ? (
                     <>

@@ -83,7 +83,7 @@ function FundingTooltip({ label, icon, classes, tooltip }: {
         role="tooltip"
         className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 z-50 opacity-0 group-hover:opacity-100 transition-opacity duration-150"
       >
-        <span className="block bg-slate-900 text-white text-xs leading-relaxed rounded-xl px-3.5 py-2.5">
+        <span className="block bg-[#0B0F0C] text-white text-xs leading-relaxed rounded-xl px-3.5 py-2.5">
           {tooltip}
         </span>
         <span className="block w-0 h-0 mx-auto border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-slate-900" />
@@ -552,7 +552,7 @@ export function ContractsPage() {
         >
           All
           {activeTab === 'all' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
         <button
@@ -570,7 +570,7 @@ export function ContractsPage() {
             </span>
           )}
           {activeTab === 'active' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
         <button
@@ -588,7 +588,7 @@ export function ContractsPage() {
             </span>
           )}
           {activeTab === 'pending' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
         <button
@@ -606,7 +606,7 @@ export function ContractsPage() {
             </span>
           )}
           {activeTab === 'completed' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"></span>
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
           )}
         </button>
       </div>
@@ -780,7 +780,7 @@ export function ContractsPage() {
                                         handleReleaseMilestone(contract.id, idx);
                                       }}
                                       disabled={releasingMilestone?.contractId === contract.id && releasingMilestone?.idx === idx}
-                                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-300 text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1"
+                                      className="px-3 py-1.5 bg-[#14861F] hover:bg-[#14861F] disabled:bg-[#EAF5EA] text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1"
                                     >
                                       {releasingMilestone?.contractId === contract.id && releasingMilestone?.idx === idx ? (
                                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -845,7 +845,7 @@ export function ContractsPage() {
                     <div className="flex items-center gap-1.5">
                       <Link
                         to={`/dashboard/workspace?contract=${contract.id}`}
-                        className="px-4 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-colors inline-flex items-center gap-3"
+                        className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors inline-flex items-center gap-3"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <Briefcase className="w-4 h-4" />
@@ -923,7 +923,7 @@ export function ContractsPage() {
           </p>
           <Link
             to="/dashboard/feed"
-            className="inline-flex items-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+            className="inline-flex items-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
           >
             Browse Projects
             <ArrowRight className="w-4 h-4" />
@@ -938,7 +938,7 @@ export function ContractsPage() {
           onClick={() => { setDisputeModal(null); setDisputeReason(''); }}
         >
           <div
-            className="bg-white rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl"
+            className="bg-white rounded-xl p-6 max-w-md w-full mx-4 "
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-1.5 mb-2">
@@ -963,7 +963,7 @@ export function ContractsPage() {
                 value={disputeReason}
                 onChange={(e) => setDisputeReason(e.target.value)}
                 placeholder="Describe the issue with this milestone..."
-                className="w-full px-3 py-2 border border-[#E6E3DB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-none"
+                className="w-full px-3 py-2 border border-[#E6E3DB] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F] focus:border-transparent resize-none"
                 rows={3} aria-label="Describe the issue with this milestone..." />
             </div>
 
@@ -1009,7 +1009,7 @@ export function ContractsPage() {
             onClick={() => setContractModalContract(null)}
           >
             <div
-              className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+              className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto "
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
@@ -1021,7 +1021,7 @@ export function ContractsPage() {
                     </div>
                     <div>
                       <h3 className="font-display text-xl font-bold text-white">Contract Details</h3>
-                      <p className="text-sm text-slate-300">{cc.project?.title || 'Contract'}</p>
+                      <p className="text-sm text-[#6A716B]">{cc.project?.title || 'Contract'}</p>
                     </div>
                   </div>
                   <button
@@ -1133,7 +1133,7 @@ export function ContractsPage() {
                             <div className="flex items-center gap-1.5">
                               <span
                                 className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                                  isDone ? 'bg-[#14861F] text-white' : 'bg-slate-300 text-white'
+                                  isDone ? 'bg-[#14861F] text-white' : 'bg-[#F7F6F2] text-white'
                                 }`}
                               >
                                 {isDone ? <CheckCircle2 className="w-4 h-4" /> : idx + 1}
@@ -1152,7 +1152,7 @@ export function ContractsPage() {
                 <div className="flex flex-col sm:flex-row gap-1.5 pt-2">
                   <Link
                     to={`/dashboard/workspace?contract=${cc.id}`}
-                    className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-3"
+                    className="flex-1 py-3 bg-[#14861F] hover:bg-[#14861F] text-white text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-3"
                   >
                     <Briefcase className="w-4 h-4" />
                     Open Workspace
@@ -1202,7 +1202,7 @@ export function ContractsPage() {
             onClick={() => setEscrowModalContract(null)}
           >
             <div
-              className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+              className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto "
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
@@ -1214,7 +1214,7 @@ export function ContractsPage() {
                     </div>
                     <div>
                       <h3 className="font-display text-xl font-bold text-white">Escrow Details</h3>
-                      <p className="text-sm text-emerald-100">{ec.project?.title || 'Contract'}</p>
+                      <p className="text-sm text-[#EAF5EA]">{ec.project?.title || 'Contract'}</p>
                     </div>
                   </div>
                   <button
@@ -1331,7 +1331,7 @@ export function ContractsPage() {
                                   ? 'bg-[#14861F] text-white'
                                   : isDisputed
                                   ? 'bg-red-500 text-white'
-                                  : 'bg-slate-300 text-white'
+                                  : 'bg-[#F7F6F2] text-white'
                               }`}
                             >
                               {isReleased ? (

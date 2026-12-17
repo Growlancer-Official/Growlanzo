@@ -205,10 +205,10 @@ export function CourseDetailPage() {
   if (!course) {
     return (
       <div className="rounded-xl border border-[#E6E3DB] bg-white p-10 text-center">
-        <BookOpen className="w-8 h-8 text-slate-300 mx-auto" />
+        <BookOpen className="w-8 h-8 text-[#6A716B] mx-auto" />
         <h1 className="mt-3 font-display text-lg font-bold text-[#0B0F0C]">Course not found</h1>
         <p className="mt-1 text-sm text-[#6A716B]">This course may have been unpublished or the link is wrong.</p>
-        <Link to="/dashboard/courses" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+        <Link to="/dashboard/courses" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#14861F]">
           <ArrowLeft className="w-4 h-4" /> Back to courses
         </Link>
       </div>
@@ -251,11 +251,11 @@ export function CourseDetailPage() {
             <span className="font-semibold text-[#0B0F0C]">{done} of {lessons} lessons complete</span>
             <span className="font-bold text-[#14861F]">{percent}%</span>
           </div>
-          <div className="mt-1.5 h-2 rounded-full bg-white ring-1 ring-slate-200">
+          <div className="mt-1.5 h-2 rounded-full bg-white ring-1 ring-[#E6E3DB]">
             <div className="h-full rounded-full bg-[#14861F] transition-all" style={{ width: `${percent}%` }} />
           </div>
           <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-[#6A716B]">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
+            <Sparkles className="w-3.5 h-3.5 text-[#14861F]" />
             Finish every lesson, then pass the final test. Only then does the course appear on your public profile
             with your score and study time.
           </p>
@@ -270,7 +270,7 @@ export function CourseDetailPage() {
         <div className="flex items-start gap-3 rounded-xl border border-[#C9E6CC] bg-[#EAF5EA] p-4">
           <PartyPopper className="w-5 h-5 text-[#14861F] mt-0.5" />
           <div>
-            <p className="font-display font-bold text-emerald-900">Course completed</p>
+            <p className="font-display font-bold text-[#0B0F0C]">Course completed</p>
             <p className="text-sm text-[#0B0F0C]">
               {course.title} is now on your profile as a completed course. Clients see it on your public
               profile and beside your skills.
@@ -331,7 +331,7 @@ export function CourseDetailPage() {
                           <span className="flex min-w-0 items-center gap-2.5">
                             {isDone
                               ? <CheckCircle2 className="w-4 h-4 shrink-0 text-[#14861F]" />
-                              : <span className="h-4 w-4 shrink-0 rounded-full border-2 border-slate-300" />}
+                              : <span className="h-4 w-4 shrink-0 rounded-full border-2 border-[#E6E3DB]" />}
                             <span className="truncate text-sm text-[#0B0F0C]">{lesson.title}</span>
                           </span>
                           <span className="flex shrink-0 items-center gap-2 text-[11px] text-[#6A716B]">
@@ -353,7 +353,7 @@ export function CourseDetailPage() {
                                   type="button"
                                   onClick={() => void completeLesson(lesson.id)}
                                   disabled={savingLesson === lesson.id}
-                                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                                  className="inline-flex items-center gap-2 rounded-lg bg-[#14861F] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#14861F] disabled:opacity-60"
                                 >
                                   {savingLesson === lesson.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                                   {savingLesson === lesson.id ? 'Saving…' : 'Mark lesson complete'}
@@ -397,7 +397,7 @@ export function CourseDetailPage() {
             <button
               type="button"
               onClick={() => { if (course) void loadQuiz(course.id); }}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-[#0B0F0C] hover:bg-[#F7F6F2]"
+              className="rounded-lg border border-[#E6E3DB] bg-white px-2.5 py-1 font-semibold text-[#0B0F0C] hover:bg-[#F7F6F2]"
             >
               Try again
             </button>
@@ -443,7 +443,7 @@ export function CourseDetailPage() {
                         key={optionIndex}
                         className={`flex cursor-pointer items-start gap-2 rounded-lg border px-2.5 py-2 text-xs ${
                           chosen === optionIndex
-                            ? 'border-emerald-400 bg-[#EAF5EA] text-emerald-900'
+                            ? 'border-[#24BA35] bg-[#EAF5EA] text-[#0B0F0C]'
                             : 'border-[#E6E3DB] text-[#0B0F0C] hover:bg-[#F7F6F2]'
                         }`}
                       >
@@ -465,7 +465,7 @@ export function CourseDetailPage() {
               type="button"
               onClick={() => void submitQuiz()}
               disabled={submittingQuiz}
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#14861F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#14861F] disabled:opacity-60"
             >
               {submittingQuiz ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
               {submittingQuiz ? 'Checking…' : `Submit ${quiz.questions.length} answers`}
@@ -475,7 +475,7 @@ export function CourseDetailPage() {
 
         {quizResult && (
           <div className={`mt-4 rounded-lg border p-3 ${quizResult.passed ? 'border-[#C9E6CC] bg-[#EAF5EA]' : 'border-amber-200 bg-amber-50'}`}>
-            <p className={`flex items-center gap-2 text-sm font-bold ${quizResult.passed ? 'text-emerald-900' : 'text-amber-900'}`}>
+            <p className={`flex items-center gap-2 text-sm font-bold ${quizResult.passed ? 'text-[#0B0F0C]' : 'text-amber-900'}`}>
               {quizResult.passed ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
               {quizResult.score_percent}% — {quizResult.correct_count} of {quizResult.total_count} correct
               {quizResult.passed ? ' · passed' : ' · 80% needed'}

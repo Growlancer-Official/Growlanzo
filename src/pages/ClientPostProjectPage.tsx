@@ -479,7 +479,7 @@ export function ClientPostProjectPage() {
                 className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
                   formData.visibility === option.value
                     ? 'border-[#14861F] bg-[#EAF5EA]'
-                    : 'border-[#E6E3DB] hover:border-slate-300'
+                    : 'border-[#E6E3DB] hover:border-[#E6E3DB]'
                 }`}
               >
                 <input
@@ -510,7 +510,7 @@ export function ClientPostProjectPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm"
           >
             {loading ? (
               <>

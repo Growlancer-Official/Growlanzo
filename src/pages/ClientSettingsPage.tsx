@@ -1133,18 +1133,18 @@ export function ClientSettingsPage() {
                     Company Logo
                   </label>
                   <div className="flex items-center gap-4">
-                    <div className="w-20 h-20 rounded-xl border-2 border-dashed border-slate-300 overflow-hidden flex items-center justify-center bg-white flex-shrink-0">
+                    <div className="w-20 h-20 rounded-xl border-2 border-dashed border-[#E6E3DB] overflow-hidden flex items-center justify-center bg-white flex-shrink-0">
                       {companyLogo ? (
                         <img src={companyLogo} alt="Company Logo" className="w-full h-full object-contain p-2" />
                       ) : (
-                        <Image className="w-8 h-8 text-slate-300" />
+                        <Image className="w-8 h-8 text-[#6A716B]" />
                       )}
                     </div>
                     <div className="flex-1">
                       <input ref={logoInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml" onChange={handleLogoUpload} className="hidden" aria-label="File upload" />
                       <div className="flex gap-3">
                         <button type="button" onClick={() => logoInputRef.current?.click()} disabled={uploadingLogo}
-                          className="flex items-center gap-3 px-4 py-2 bg-white border border-[#E6E3DB] rounded-xl text-sm font-medium text-[#0B0F0C] hover:bg-[#F7F6F2] hover:border-emerald-300 transition-all disabled:opacity-50">
+                          className="flex items-center gap-3 px-4 py-2 bg-white border border-[#E6E3DB] rounded-xl text-sm font-medium text-[#0B0F0C] hover:bg-[#F7F6F2] hover:border-[#EAF5EA] transition-all disabled:opacity-50">
                           {uploadingLogo ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
                           {uploadingLogo ? 'Uploading...' : 'Upload Logo'}
                         </button>
@@ -1171,7 +1171,7 @@ export function ClientSettingsPage() {
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-semibold transition-all ${
                           companyData.account_type === 'individual'
                             ? 'border-[#14861F] bg-[#EAF5EA] text-[#14861F] ring-2 ring-emerald-200'
-                            : 'border-[#E6E3DB] bg-white text-[#0B0F0C] hover:border-slate-300'
+                            : 'border-[#E6E3DB] bg-white text-[#0B0F0C] hover:border-[#E6E3DB]'
                         }`}
                       >
                         <User className="w-4 h-4" /> Individual
@@ -1182,7 +1182,7 @@ export function ClientSettingsPage() {
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-semibold transition-all ${
                           companyData.account_type === 'business'
                             ? 'border-violet-500 bg-violet-50 text-violet-700 ring-2 ring-violet-200'
-                            : 'border-[#E6E3DB] bg-white text-[#0B0F0C] hover:border-slate-300'
+                            : 'border-[#E6E3DB] bg-white text-[#0B0F0C] hover:border-[#E6E3DB]'
                         }`}
                       >
                         <Building2 className="w-4 h-4" /> Business
@@ -1284,7 +1284,7 @@ export function ClientSettingsPage() {
                   </div>
                   <div className="flex justify-end">
                     <button type="submit" disabled={saving}
-                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                       {saving ? <><Loader2 className="w-5 h-5 animate-spin" /> Saving...</> : <><Save className="w-5 h-5" /> Save Changes</>}
                     </button>
                   </div>
@@ -1357,11 +1357,11 @@ export function ClientSettingsPage() {
                               onChange={(e) => setNameDraft(e.target.value)}
                               autoFocus
                               maxLength={60}
-                              className="w-full sm:w-64 min-w-0 px-3 py-2 rounded-lg border border-emerald-300 focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium text-[#0B0F0C]" aria-label="Text input" />
+                              className="w-full sm:w-64 min-w-0 px-3 py-2 rounded-lg border border-[#EAF5EA] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium text-[#0B0F0C]" aria-label="Text input" />
                             <button
                               type="submit"
                               disabled={savingName}
-                              className="inline-flex items-center gap-1 px-3 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                              className="inline-flex items-center gap-1 px-3 py-2 bg-[#14861F] text-white rounded-lg text-xs font-semibold hover:bg-[#14861F] transition-colors disabled:opacity-50"
                             >
                               {savingName ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                               Save
@@ -1369,7 +1369,7 @@ export function ClientSettingsPage() {
                             <button
                               type="button"
                               onClick={cancelEditName}
-                              className="inline-flex items-center gap-1 px-3 py-2 bg-[#F7F6F2] text-[#0B0F0C] rounded-lg text-xs font-semibold hover:bg-slate-300 transition-colors"
+                              className="inline-flex items-center gap-1 px-3 py-2 bg-[#F7F6F2] text-[#0B0F0C] rounded-lg text-xs font-semibold hover:bg-[#F7F6F2] transition-colors"
                             >
                               <X className="w-4 h-4" />
                               Cancel
@@ -1431,7 +1431,7 @@ export function ClientSettingsPage() {
                     <button
                       type="submit"
                       disabled={changeEmailLoading}
-                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {changeEmailLoading ? (
                         <>
@@ -1483,7 +1483,7 @@ export function ClientSettingsPage() {
                   <button
                     type="submit"
                     disabled={inviteLoading}
-                    className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {inviteLoading ? (
                       <>
@@ -1614,13 +1614,13 @@ export function ClientSettingsPage() {
                       type="checkbox"
                       checked={signOutOthers}
                       onChange={(e) => setSignOutOthers(e.target.checked)}
-                      className="w-4 h-4 text-[#14861F] rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
+                      className="w-4 h-4 text-[#14861F] rounded border-[#E6E3DB] cursor-pointer" aria-label="Checkbox" />
                     <div>
                       <p className="font-medium text-[#0B0F0C] text-sm">Sign out all other sessions</p>
                       <p className="text-xs text-[#6A716B]">Log out every other device after the password change</p>
                     </div>
                   </label>
-                  <button type="submit" disabled={saving} className="w-full inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                  <button type="submit" disabled={saving} className="w-full inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                     {saving ? 'Updating...' : 'Update Password'}
                   </button>
                 </form>
@@ -1652,7 +1652,7 @@ export function ClientSettingsPage() {
                               maxLength={6}
                               inputMode="numeric"
                               autoFocus
-                              className="w-28 px-3 py-2 text-sm text-center font-mono border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="6-digit code" />
+                              className="w-28 px-3 py-2 text-sm text-center font-mono border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20" aria-label="6-digit code" />
                             <button onClick={() => void performDisable2FA()} disabled={twoFactorLoading}
                               className="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded-xl hover:bg-red-600 transition-colors disabled:opacity-50">
                               {twoFactorLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirm'}
@@ -1664,7 +1664,7 @@ export function ClientSettingsPage() {
                       </div>
                     ) : (
                       <button onClick={handleSetup2FA} disabled={twoFactorLoading}
-                        className="flex items-center gap-3 inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50">
+                        className="flex items-center gap-3 inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50">
                         {twoFactorLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <QrCode className="w-5 h-5" />}
                         {twoFactorLoading ? 'Setting up...' : 'Enable Two-Factor Authentication'}
                       </button>
@@ -1691,7 +1691,7 @@ export function ClientSettingsPage() {
                         <input type="text" value={twoFactorCode} onChange={(e) => setTwoFactorCode(e.target.value)} placeholder="000000" maxLength={6}
                           className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-center text-lg font-mono tracking-widest" aria-label="000000" />
                         <button onClick={handleVerify2FA} disabled={twoFactorLoading || twoFactorCode.length !== 6}
-                          className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                          className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                           {twoFactorLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Verify'}
                         </button>
                       </div>
@@ -1765,7 +1765,7 @@ export function ClientSettingsPage() {
                           <label key={type} className="flex items-center gap-3 cursor-pointer">
                             <input type="checkbox" checked={enabled}
                               onChange={(e) => setNotifications({ ...notifications, [key]: { ...value, [type]: e.target.checked } })}
-                              className="w-4 h-4 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
+                              className="w-4 h-4 text-[#14861F] rounded border-[#E6E3DB]" aria-label="Checkbox" />
                             <span className="text-sm text-[#0B0F0C] capitalize">{type.replace(/([A-Z])/g, ' $1').trim()}</span>
                           </label>
                         ))}
@@ -1775,7 +1775,7 @@ export function ClientSettingsPage() {
                 </div>
                 <div className="flex justify-end pt-4 border-t border-[#E6E3DB] mt-6">
                   <button onClick={handleNotificationsSave} disabled={saving}
-                    className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                    className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                     {saving ? <><Loader2 className="w-5 h-5 animate-spin" /> Saving...</> : <><Save className="w-5 h-5" /> Save Preferences</>}
                   </button>
                 </div>
@@ -1834,23 +1834,23 @@ export function ClientSettingsPage() {
                   </div>
                   <div className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
                     <div><p className="font-medium text-[#0B0F0C]">Allow Direct Messages</p><p className="text-sm text-[#0B0F0C]">Allow freelancers to contact you directly</p></div>
-                    <input type="checkbox" checked={privacy.allowDirectMessages} onChange={(e) => setPrivacy({ ...privacy, allowDirectMessages: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
+                    <input type="checkbox" checked={privacy.allowDirectMessages} onChange={(e) => setPrivacy({ ...privacy, allowDirectMessages: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-[#E6E3DB]" aria-label="Checkbox" />
                   </div>
                   <div className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
                     <div><p className="font-medium text-[#0B0F0C]">Show Online Status</p><p className="text-sm text-[#0B0F0C]">Let freelancers see when you're online</p></div>
-                    <input type="checkbox" checked={privacy.showOnlineStatus} onChange={(e) => setPrivacy({ ...privacy, showOnlineStatus: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
+                    <input type="checkbox" checked={privacy.showOnlineStatus} onChange={(e) => setPrivacy({ ...privacy, showOnlineStatus: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-[#E6E3DB]" aria-label="Checkbox" />
                   </div>
                   <div className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
                     <div><p className="font-medium text-[#0B0F0C]">Show Total Spend</p><p className="text-sm text-[#0B0F0C]">Display your total platform spending on your profile</p></div>
-                    <input type="checkbox" checked={privacy.showTotalSpend} onChange={(e) => setPrivacy({ ...privacy, showTotalSpend: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
+                    <input type="checkbox" checked={privacy.showTotalSpend} onChange={(e) => setPrivacy({ ...privacy, showTotalSpend: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-[#E6E3DB]" aria-label="Checkbox" />
                   </div>
                   <div className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
                     <div><p className="font-medium text-[#0B0F0C]">Show Active Projects</p><p className="text-sm text-[#0B0F0C]">Display your active projects on your profile</p></div>
-                    <input type="checkbox" checked={privacy.showActiveProjects} onChange={(e) => setPrivacy({ ...privacy, showActiveProjects: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
+                    <input type="checkbox" checked={privacy.showActiveProjects} onChange={(e) => setPrivacy({ ...privacy, showActiveProjects: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-[#E6E3DB]" aria-label="Checkbox" />
                   </div>
                   <div className="flex justify-end pt-4 border-t border-[#E6E3DB]">
                     <button onClick={handlePrivacySave} disabled={saving}
-                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                       {saving ? <><Loader2 className="w-5 h-5 animate-spin" /> Saving...</> : <><Save className="w-5 h-5" /> Save Privacy Settings</>}
                     </button>
                   </div>
@@ -1914,7 +1914,7 @@ export function ClientSettingsPage() {
                 ) : savedCards.length > 0 ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {savedCards.map((card) => (
-                      <div key={card.id} className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-emerald-300 transition-all">
+                      <div key={card.id} className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-[#EAF5EA] transition-all">
                         <div className="flex items-start justify-between mb-2">
                           <div className="flex items-center gap-3">
                             <CreditCard className="w-5 h-5 text-[#14861F]" />
@@ -1957,7 +1957,7 @@ export function ClientSettingsPage() {
                   </div>
                 ) : (
                   <div className="text-center py-8 text-[#6A716B]">
-                    <CreditCard className="w-10 h-10 mx-auto mb-3 text-slate-300" />
+                    <CreditCard className="w-10 h-10 mx-auto mb-3 text-[#6A716B]" />
                     <p>No saved cards yet.</p>
                     <p className="text-sm mt-1">Add a card for fast, one-click escrow payments — or pay anytime with UPI / Net Banking at checkout.</p>
                   </div>
@@ -1973,7 +1973,7 @@ export function ClientSettingsPage() {
                   Choose any of these when you fund escrow or pay at checkout — powered by Razorpay. No setup needed.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-emerald-300 transition-all">
+                  <div className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-[#EAF5EA] transition-all">
                     <div className="flex items-center gap-3 mb-1.5">
                       <Smartphone className="w-4 h-4 text-[#14861F]" />
                       <span className="font-medium text-[#0B0F0C] text-sm">UPI</span>
@@ -1981,7 +1981,7 @@ export function ClientSettingsPage() {
                     <p className="text-xs text-[#6A716B] leading-relaxed">GPay, PhonePe, Paytm & all UPI apps. Instant, zero-fee for you.</p>
                     <span className="inline-flex mt-2 items-center gap-1 text-xs font-semibold text-[#14861F] bg-[#EAF5EA] px-2 py-0.5 rounded-full"><CheckCircle className="w-4 h-4" /> Available at checkout</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-emerald-300 transition-all">
+                  <div className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-[#EAF5EA] transition-all">
                     <div className="flex items-center gap-3 mb-1.5">
                       <Landmark className="w-4 h-4 text-[#14861F]" />
                       <span className="font-medium text-[#0B0F0C] text-sm">Net Banking</span>
@@ -1989,7 +1989,7 @@ export function ClientSettingsPage() {
                     <p className="text-xs text-[#6A716B] leading-relaxed">All major Indian banks — HDFC, SBI, ICICI, Axis & more.</p>
                     <span className="inline-flex mt-2 items-center gap-1 text-xs font-semibold text-[#14861F] bg-[#EAF5EA] px-2 py-0.5 rounded-full"><CheckCircle className="w-4 h-4" /> Available at checkout</span>
                   </div>
-                  <div className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-emerald-300 transition-all">
+                  <div className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-[#EAF5EA] transition-all">
                     <div className="flex items-center gap-3 mb-1.5">
                       <Wallet className="w-4 h-4 text-[#14861F]" />
                       <span className="font-medium text-[#0B0F0C] text-sm">Wallets</span>
@@ -2046,7 +2046,7 @@ export function ClientSettingsPage() {
                   </div>
                 ) : (
                   <div className="text-center py-8 text-[#6A716B]">
-                    <Receipt className="w-10 h-10 mx-auto mb-3 text-slate-300" />
+                    <Receipt className="w-10 h-10 mx-auto mb-3 text-[#6A716B]" />
                     <p>No payments yet.</p>
                     <p className="text-sm mt-1">Your escrow and subscription payments will appear here in real time.</p>
                   </div>
@@ -2054,11 +2054,11 @@ export function ClientSettingsPage() {
               </div>
 
               {/* Billing Tips — fills blank space */}
-              <div className="from-green-50 to-white rounded-xl p-6 border border-green-100">
+              <div className="from-green-50 to-white rounded-xl p-6 border border-[#EAF5EA]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-green-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-                      <CreditCard className="w-4 h-4 text-green-600" />
+                    <div className="w-9 h-9 bg-[#EAF5EA] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                      <CreditCard className="w-4 h-4 text-[#14861F]" />
                     </div>
                     <div>
                       <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Payment Methods</p>
@@ -2066,8 +2066,8 @@ export function ClientSettingsPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-green-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-                      <Star className="w-4 h-4 text-green-600" />
+                    <div className="w-9 h-9 bg-[#EAF5EA] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                      <Star className="w-4 h-4 text-[#14861F]" />
                     </div>
                     <div>
                       <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Default Method</p>
@@ -2075,8 +2075,8 @@ export function ClientSettingsPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-green-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-                      <Lock className="w-4 h-4 text-green-600" />
+                    <div className="w-9 h-9 bg-[#EAF5EA] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                      <Lock className="w-4 h-4 text-[#14861F]" />
                     </div>
                     <div>
                       <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Secure Billing</p>
@@ -2126,7 +2126,7 @@ export function ClientSettingsPage() {
                         type="checkbox"
                         checked={deletionConfirm === 'DELETE'}
                         onChange={(e) => setDeletionConfirm(e.target.checked ? 'DELETE' : '')}
-                        className="mt-1 w-4 h-4 text-red-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
+                        className="mt-1 w-4 h-4 text-red-600 rounded border-[#E6E3DB] cursor-pointer" aria-label="Checkbox" />
                       <div>
                         <p className="font-medium text-[#0B0F0C]">I understand this action is irreversible</p>
                         <p className="text-sm text-[#6A716B]">

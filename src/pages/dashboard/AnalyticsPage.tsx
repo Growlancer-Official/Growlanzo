@@ -101,7 +101,7 @@ export function AnalyticsPage() {
       {trend && trendLabel && (
         <div className="flex items-center gap-1 mt-3 text-xs">
           {trend === 'up' ? (
-            <ArrowUp className="w-3.5 h-3.5 text-emerald-500" />
+            <ArrowUp className="w-3.5 h-3.5 text-[#14861F]" />
           ) : trend === 'down' ? (
             <ArrowDown className="w-3.5 h-3.5 text-red-500" />
           ) : null}
@@ -260,7 +260,7 @@ export function AnalyticsPage() {
               icon={Clock}
               label="On-Time Delivery"
               value={formatPercent(data.onTimeDelivery)}
-              color="text-green-600"
+              color="text-[#14861F]"
             />
             <MetricCard
               icon={Users}
@@ -319,7 +319,7 @@ export function AnalyticsPage() {
            so this is an offer, not a fake locked panel over data they own. */
         <div className="rounded-xl border border-[#C9E6CC] bg-[#14861F] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-start gap-3 min-w-0">
-            <div className="h-10 w-10 shrink-0 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+            <div className="h-10 w-10 shrink-0 rounded-xl bg-[#14861F] text-white flex items-center justify-center">
               <Gem className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -336,7 +336,7 @@ export function AnalyticsPage() {
           </div>
           <Link
             to="/dashboard/pro"
-            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors sm:ml-auto"
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#14861F] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#14861F] transition-colors sm:ml-auto"
           >
             See Premium plans <ArrowUp className="w-4 h-4" aria-hidden="true" />
           </Link>
@@ -348,7 +348,7 @@ export function AnalyticsPage() {
           <div className="px-5 py-4 border-b border-[#C9E6CC] bg-[#14861F] flex flex-wrap items-center gap-2">
             <Gem className="w-4 h-4 text-[#14861F]" aria-hidden="true" />
             <h2 className="text-lg font-semibold text-[#0B0F0C]">Advanced analytics</h2>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#14861F] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
               <Crown className="w-3 h-3" aria-hidden="true" /> Premium
             </span>
             <span className="text-xs text-[#6A716B]">Compared with the previous {timeframe} — updates live</span>

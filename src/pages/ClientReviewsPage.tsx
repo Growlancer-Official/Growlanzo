@@ -91,7 +91,7 @@ export function ClientReviewsPage() {
   const RatingStars = ({ rating }: { rating: number }) => (
     <div className="flex gap-0.5">
       {[1, 2, 3, 4, 5].map((star) => (
-        <Star key={star} className={`w-4 h-4 ${star <= Math.round(rating) ? 'text-amber-400 fill-amber-400' : 'text-slate-200'}`} />
+        <Star key={star} className={`w-4 h-4 ${star <= Math.round(rating) ? 'text-amber-400 fill-amber-400' : 'text-[#6A716B]'}`} />
       ))}
     </div>
   );
@@ -152,7 +152,7 @@ export function ClientReviewsPage() {
       {/* Reviews List */}
       {reviews.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-xl border border-[#E6E3DB]">
-          <Star className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+          <Star className="w-8 h-8 text-[#6A716B] mx-auto mb-2" />
           <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">No reviews yet</h3>
           <p className="text-[#6A716B]">Reviews from freelancers will appear here after completed projects.</p>
         </div>
@@ -207,10 +207,10 @@ export function ClientReviewsPage() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={() => setReplyModal(null)}>
           <div className="bg-white rounded-xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">Reply to Review</h3>
-            <textarea value={replyText} onChange={(e) => setReplyText(e.target.value)} placeholder="Write your reply..." rows={4} className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 resize-none focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Write your reply..." />
+            <textarea value={replyText} onChange={(e) => setReplyText(e.target.value)} placeholder="Write your reply..." rows={4} className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 resize-none focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="Write your reply..." />
             <div className="flex gap-1.5">
               <button onClick={() => setReplyModal(null)} className="flex-1 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] rounded-xl text-sm font-medium hover:bg-[#F7F6F2]">Cancel</button>
-              <button onClick={() => handleReply(replyModal)} disabled={!replyText.trim() || submittingReply} className="flex-1 px-4 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-medium hover:bg-emerald-700 disabled:opacity-50 flex items-center justify-center gap-3">
+              <button onClick={() => handleReply(replyModal)} disabled={!replyText.trim() || submittingReply} className="flex-1 px-4 py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] disabled:opacity-50 flex items-center justify-center gap-3">
                 {submittingReply ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 Reply
               </button>

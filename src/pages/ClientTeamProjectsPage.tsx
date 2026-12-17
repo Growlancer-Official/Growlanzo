@@ -54,7 +54,7 @@ export function ClientTeamProjectsPage() {
         </div>
         <Link
           to="/client/team-projects/create"
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-all"
+          className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-all"
         >
           <Plus className="w-4 h-4" /> Post a Team Project
         </Link>
@@ -67,13 +67,13 @@ export function ClientTeamProjectsPage() {
       )}
 
       {projects.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-xl border border-dashed border-slate-300">
-          <Users className="w-8 h-8 text-slate-300 mx-auto mb-3" />
+        <div className="text-center py-16 bg-white rounded-xl border border-dashed border-[#E6E3DB]">
+          <Users className="w-8 h-8 text-[#6A716B] mx-auto mb-3" />
           <h2 className="text-lg font-semibold text-[#0B0F0C] mb-1">No team projects yet</h2>
           <p className="text-[#6A716B] text-sm mb-2.5">
             Designer + Developer + Writer — sab ek project me hire karo, har ek apne contract ke saath.
           </p>
-          <Link to="/client/team-projects/create" className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-all">
+          <Link to="/client/team-projects/create" className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-all">
             <Plus className="w-4 h-4" /> Post Your First Team Project
           </Link>
         </div>
@@ -94,7 +94,7 @@ export function ClientTeamProjectsPage() {
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${meta.cls}`}>{meta.label}</span>
-                    <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-violet-500" />
+                    <ArrowRight className="w-4 h-4 text-[#6A716B] group-hover:text-violet-500" />
                   </div>
                 </div>
               </Link>

@@ -73,7 +73,7 @@ export function IdentityVerificationPage() {
             ))}
           </div>
 
-          <p className="mt-6 rounded-xl bg-[#EAF5EA] px-4 py-3 text-xs leading-relaxed text-emerald-900">
+          <p className="mt-6 rounded-xl bg-[#EAF5EA] px-4 py-3 text-xs leading-relaxed text-[#0B0F0C]">
             Hiring, applying, contracts, escrow and payouts keep working exactly as they do today. When
             verification launches, we will ask for your consent first and update the Privacy Policy before
             collecting anything new.
@@ -81,7 +81,7 @@ export function IdentityVerificationPage() {
 
           <Link
             to={backPath}
-            className="mt-6 inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+            className="mt-6 inline-flex items-center justify-center rounded-xl bg-[#0B0F0C] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B0F0C]"
           >
             Back to dashboard
           </Link>

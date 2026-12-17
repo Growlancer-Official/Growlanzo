@@ -68,7 +68,7 @@ export function ClientContestsPage() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return 'bg-green-100 text-green-700';
+      case 'active': return 'bg-[#EAF5EA] text-[#14861F]';
       case 'judging': return 'bg-yellow-100 text-yellow-700';
       case 'completed': return 'bg-blue-100 text-blue-700';
       case 'draft': return 'bg-[#F7F6F2] text-[#0B0F0C]';
@@ -112,7 +112,7 @@ export function ClientContestsPage() {
         </div>
         <Link
           to="/client/contests/create"
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all"
+          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
         >
           <Plus className="w-4 h-4" />
           Create Contest
@@ -130,7 +130,7 @@ export function ClientContestsPage() {
 
         <div className="bg-white p-3 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
-            <div className="p-2 bg-green-100 rounded-lg"><Clock className="w-3.5 h-3.5 text-green-600" /></div>
+            <div className="p-2 bg-[#EAF5EA] rounded-lg"><Clock className="w-3.5 h-3.5 text-[#14861F]" /></div>
             <div><p className="text-lg font-bold text-[#0B0F0C]">{stats.active}</p><p className="text-xs text-[#6A716B]">Active</p></div>
           </div>
         </div>
@@ -159,7 +159,7 @@ export function ClientContestsPage() {
             onClick={() => { setStatusFilter(status); setPage(1); }}
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
               statusFilter === status
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-[#14861F] text-white'
                 : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
             }`}
           >
@@ -180,12 +180,12 @@ export function ClientContestsPage() {
         </div>
       ) : filteredContests.length === 0 ? (
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
-          <Trophy className="w-12 h-12 text-slate-300 mx-auto mb-2" />
+          <Trophy className="w-12 h-12 text-[#6A716B] mx-auto mb-2" />
           <h3 className="text-lg font-bold text-[#0B0F0C] mb-1">No contests yet</h3>
           <p className="text-[#6A716B] text-xs mb-3">Create your first contest to start receiving submissions</p>
           <Link
             to="/client/contests/create"
-            className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-all"
+            className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
           >
             <Plus className="w-4 h-4" />
             Create Contest
@@ -251,7 +251,7 @@ export function ClientContestsPage() {
                   {contest.status === 'judging' && contest.prize_funded && (
                     <Link
                       to={`/contests/${contest.id}`}
-                      className="px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-all inline-flex items-center gap-1.5"
+                      className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-all inline-flex items-center gap-1.5"
                       title="Judge entries and award winners"
                     >
                       <Medal className="w-4 h-4" />
@@ -261,7 +261,7 @@ export function ClientContestsPage() {
                   {!contest.prize_funded && contest.status !== 'completed' && contest.status !== 'cancelled' && (
                     <Link
                       to={`/contests/${contest.id}`}
-                      className="px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-all inline-flex items-center gap-1.5"
+                      className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-all inline-flex items-center gap-1.5"
                       title="Fund the prize to go live"
                     >
                       <Lock className="w-4 h-4" />

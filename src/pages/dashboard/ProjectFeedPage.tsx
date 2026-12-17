@@ -109,7 +109,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
           <div className="bg-[#EAF5EA] rounded-xl p-4 border border-[#C9E6CC]">
             <div className="flex items-center gap-3 mb-3">
               <Sparkles className="w-4 h-4 text-[#14861F]" />
-              <span className="text-sm font-bold text-emerald-900">Bid-War Free Pricing</span>
+              <span className="text-sm font-bold text-[#0B0F0C]">Bid-War Free Pricing</span>
             </div>
             <p className="text-xs text-[#14861F] mb-3">
               Apply at your standard rate. No competitive bidding - clients see your rate upfront.
@@ -127,7 +127,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
                   min={1}
                   value={proposedRate}
                   onChange={(e) => setProposedRate(e.target.value)}
-                  className="w-full pl-7 pr-3 py-2 bg-white border border-[#E6E3DB] rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] text-sm"
+                  className="w-full pl-7 pr-3 py-2 bg-white border border-[#E6E3DB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] text-sm"
                   placeholder={freelancerRate?.toString() || '50'} aria-label="Number" />
               </div>
               {withinBudget && (
@@ -197,7 +197,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
               min={1}
               value={estimatedDuration}
               onChange={(e) => setEstimatedDuration(e.target.value)}
-              className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+              className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
               placeholder="14" aria-label="14" />
           </div>
 
@@ -210,7 +210,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
               rows={5}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] resize-none"
+              className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] resize-none"
               placeholder="Introduce yourself and explain why you're the best fit for this project..." aria-label="Introduce yourself and explain why you're the best fit for this project..." />
             <div className="mt-2 flex items-center gap-3">
               <AIGenerateModal
@@ -247,7 +247,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+              className="flex-1 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
             >
               {isSubmitting ? (
                 <>
@@ -809,7 +809,7 @@ export function ProjectFeedPage() {
     if (score >= 85) return 'bg-[#14861F] text-white';
     if (score >= 70) return 'bg-blue-500 text-white';
     if (score >= 50) return 'bg-orange-500 text-white';
-    return 'bg-slate-400 text-white';
+    return 'bg-[#6A716B] text-white';
   };
 
   if (loading) {
@@ -844,13 +844,13 @@ export function ProjectFeedPage() {
               aria-label="Search projects"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8 pr-3 py-1.5 bg-white border border-[#E6E3DB] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] w-48"
+              className="pl-8 pr-3 py-1.5 bg-white border border-[#E6E3DB] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] w-48"
             />
           </div>
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-1.5 bg-white border border-[#E6E3DB] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+            className="px-3 py-1.5 bg-white border border-[#E6E3DB] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F]"
           >
             <option value="all">All Categories</option>
             {categories.filter(c => c !== 'all').map((category) => (
@@ -869,7 +869,7 @@ export function ProjectFeedPage() {
             <Zap className="w-4 h-4 text-[#14861F]" />
           </div>
           <div className="flex-1">
-            <p className="font-medium text-emerald-900 text-xs">{newMatchAlert}</p>
+            <p className="font-medium text-[#0B0F0C] text-xs">{newMatchAlert}</p>
             <p className="text-xs text-[#14861F]">New AI-powered match just added!</p>
           </div>
           <button
@@ -883,8 +883,8 @@ export function ProjectFeedPage() {
 
       {/* Success Message */}
       {proposalSuccess && (
-        <div className="bg-green-50 border border-green-200 rounded-lg p-2.5 flex items-center gap-3">
-          <CheckCircle2 className="w-4 h-4 text-green-600" />
+        <div className="bg-[#EAF5EA] border border-[#EAF5EA] rounded-lg p-2.5 flex items-center gap-3">
+          <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
           <p className="font-medium text-green-900 text-xs">{proposalSuccess}</p>
         </div>
       )}
@@ -1037,7 +1037,7 @@ export function ProjectFeedPage() {
                       return (
                         <Link
                           to={`/dashboard/workspace?contract=${ci.contractId}`}
-                          className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors flex items-center justify-center gap-3"
+                          className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors flex items-center justify-center gap-3"
                         >
                           <Briefcase className="w-4 h-4" />
                           {ci.status === 'pending' ? 'View Contract' : 'Contract Active'}
@@ -1058,7 +1058,7 @@ export function ProjectFeedPage() {
                     return (
                       <button
                         onClick={() => handleApply(match)}
-                        className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors flex items-center justify-center gap-3"
+                        className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors flex items-center justify-center gap-3"
                       >
                         Apply Now
                         <ArrowRight className="w-4 h-4" />
@@ -1123,7 +1123,7 @@ export function ProjectFeedPage() {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+              className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
             >
               Clear Filters
             </button>

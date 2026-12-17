@@ -108,7 +108,7 @@ const QUESTION_BANK: Record<string, Question[]> = {
   // ─── NEW: Tailwind CSS ───────────────────────────────────────────
   'tailwind': [
     { text: 'How do you center a div using Tailwind?', options: ['text-center mx-auto', 'flex items-center justify-center', 'absolute center-0', 'block m-auto'], correctIndex: 1 },
-    { text: 'What utility creates a shadow in Tailwind?', options: ['drop-shadow', 'box-shadow', 'shadow-md', 'glow'], correctIndex: 2 },
+    { text: 'What utility creates a shadow in Tailwind?', options: ['drop-shadow', 'box-shadow', '', 'glow'], correctIndex: 2 },
     { text: 'How do you make a responsive grid?', options: ['grid grid-cols-1 md:grid-cols-3', 'flex-row responsive', 'display: responsive-grid', 'grid-template: auto'], correctIndex: 0 },
     { text: 'What does `transition-all` do?', options: ['Adds transitions to all properties', 'Creates page transitions', 'Animates elements on scroll', 'Transforms elements'], correctIndex: 0 },
     { text: 'How do you make text bold in Tailwind?', options: ['text-bold', 'font-bold', 'bold-text', 'font-700'], correctIndex: 1 },
@@ -367,7 +367,7 @@ const handleSubmit = async () => {
         <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-2" />
         <h2 className="text-xl font-bold text-[#0B0F0C] mb-2">Test Not Found</h2>
         <p className="text-[#6A716B] mb-3">{error}</p>
-        <button onClick={() => navigate('/dashboard/certifications')} className="px-6 py-3 bg-emerald-600 text-white rounded-xl font-medium hover:bg-emerald-700">
+        <button onClick={() => navigate('/dashboard/certifications')} className="px-6 py-3 bg-[#14861F] text-white rounded-xl font-medium hover:bg-[#14861F]">
           Back to Certifications
         </button>
       </div>
@@ -406,7 +406,7 @@ const handleSubmit = async () => {
           <div className="flex justify-center gap-3">
             <button
               onClick={() => navigate('/dashboard/certifications')}
-              className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+              className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
             >
               Back to Certifications
             </button>
@@ -432,7 +432,7 @@ const handleSubmit = async () => {
           <p className="text-[#0B0F0C] mb-3 max-w-md mx-auto">{blockedMsg}</p>
           <button
             onClick={() => navigate('/dashboard/certifications')}
-            className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+            className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
           >
             Back to Certifications
           </button>
@@ -478,7 +478,7 @@ const handleSubmit = async () => {
             </ul>
           </div>
 
-          <button onClick={handleStart} className="w-full max-w-xs py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors">
+          <button onClick={handleStart} className="w-full max-w-xs py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors">
             Start Test
           </button>
         </div>
@@ -520,7 +520,7 @@ const handleSubmit = async () => {
 
           {/* Progress bar */}
           <div className="w-full bg-[#F7F6F2] rounded-full h-2 mb-3">
-            <div className="bg-emerald-600 h-2 rounded-full transition-all" style={{ width: `${(answeredCount / questions.length) * 100}%` }} />
+            <div className="bg-[#14861F] h-2 rounded-full transition-all" style={{ width: `${(answeredCount / questions.length) * 100}%` }} />
           </div>
 
           {/* Question */}
@@ -537,13 +537,13 @@ const handleSubmit = async () => {
                 className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
                   answers[currentQuestion] === idx
                     ? 'border-[#14861F] bg-[#EAF5EA]'
-                    : 'border-[#E6E3DB] hover:border-slate-300 bg-white'
+                    : 'border-[#E6E3DB] hover:border-[#E6E3DB] bg-white'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
                     answers[currentQuestion] === idx
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bg-[#14861F] text-white'
                       : 'bg-[#F7F6F2] text-[#0B0F0C]'
                   }`}>
                     {String.fromCharCode(65 + idx)}
@@ -566,14 +566,14 @@ const handleSubmit = async () => {
             {currentQuestion < questions.length - 1 ? (
               <button
                 onClick={handleNext}
-                className="px-6 py-3 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 transition-colors"
+                className="px-6 py-3 bg-[#14861F] text-white rounded-xl font-semibold hover:bg-[#14861F] transition-colors"
               >
                 Next
               </button>
             ) : (
               <button
                 onClick={handleSubmit}
-                className="px-6 py-3 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 transition-colors"
+                className="px-6 py-3 bg-[#14861F] text-white rounded-xl font-semibold hover:bg-[#14861F] transition-colors"
               >
                 Submit Test
               </button>
@@ -624,7 +624,7 @@ const handleSubmit = async () => {
           <div className="flex justify-center gap-3">
             <button
               onClick={() => navigate('/dashboard/certifications')}
-              className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+              className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
             >
               Back to Certifications
             </button>
