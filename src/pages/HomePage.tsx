@@ -227,7 +227,7 @@ function ProductWindowSection() {
             </div>
             <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3.5 py-1 font-mono text-[10px] text-slate-500 sm:flex">
               <span className="h-2 w-2 rounded-[2px] border border-slate-400" />
-              app.growlanzo.com/workspace
+              www.growlanzo.com/dashboard
             </div>
             <span className="ml-auto rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] text-slate-500">
               Sample preview
