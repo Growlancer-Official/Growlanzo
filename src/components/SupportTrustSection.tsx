@@ -178,7 +178,7 @@ export function SupportTrustSection() {
               </p>
               <Link
                 to="/help-center#support-channels"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+                className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
               >
                 Get help now
               </Link>

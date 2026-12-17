@@ -160,7 +160,7 @@ function ReviewForm({
           type="button"
           onClick={() => void submit()}
           disabled={!canSubmit}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:opacity-50"
         >
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
           {existing ? 'Update review' : 'Publish review'}
@@ -219,7 +219,7 @@ export function PlatformReviewsSection() {
     const canWrite = myRole === role;
 
     return (
-      <div className="gz-glass rounded-[24px] p-4 sm:p-5">
+      <div className="gz-glass rounded-xl p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h3 className="font-display text-xl font-bold tracking-tight text-slate-900">
@@ -235,7 +235,7 @@ export function PlatformReviewsSection() {
             <button
               type="button"
               onClick={() => setFormRole(role)}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
             >
               <MessageSquarePlus className="h-4 w-4" />
               {myReview ? 'Update your review' : 'Share your experience'}

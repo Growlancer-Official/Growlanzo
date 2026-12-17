@@ -200,15 +200,15 @@ export function CategoriesSection({
             return (
               <div
                 key={cat.id}
-                className="gz-glass group rounded-2xl p-4 sm:p-5 hover:shadow-glass-lg hover:-translate-y-1 transition-all duration-200 cursor-default"
+                className="group cursor-default rounded-xl border border-slate-200 bg-white p-4 transition-colors duration-200 hover:border-slate-300 sm:p-5"
               >
-                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center ${meta.bgColor} ${meta.color} mb-3 shadow-sm group-hover:scale-110 transition-transform duration-200`}>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-slate-50 text-slate-700 mb-3 ring-1 ring-slate-200">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="flex items-center gap-3 mb-1">
                   <h2 className="font-semibold text-slate-900 text-sm leading-tight">{cat.name}</h2>
                   {catCount > 0 && (
-                    <span className="px-1.5 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-700 rounded-full flex-shrink-0">
+                    <span className="px-1.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 rounded-md flex-shrink-0">
                       {catCount}
                     </span>
                   )}
@@ -226,7 +226,7 @@ export function CategoriesSection({
       {showToggleButton && !loading && (
         <button
           onClick={() => setShowAll(!showAll)}
-          className="mt-6 w-full py-3 text-sm font-medium text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-xl border border-slate-200 hover:border-emerald-200 transition-all flex items-center justify-center gap-3 group"
+          className="mt-6 w-full py-3 text-sm font-semibold text-slate-900 hover:bg-white rounded-lg border border-slate-200 transition-all flex items-center justify-center gap-3 group bg-white"
         >
           <span className="transition-transform duration-300 inline-flex items-center gap-3">
             {showAll ? (

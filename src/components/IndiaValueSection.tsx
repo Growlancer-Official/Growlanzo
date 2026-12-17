@@ -114,7 +114,7 @@ export function IndiaValueSection() {
         </div>
 
         {/* Comparison table */}
-        <div className="gz-glass mt-6 rounded-[28px] overflow-hidden">
+        <div className="gz-glass mt-6 rounded-xl overflow-hidden">
           <div className="grid grid-cols-3 bg-slate-900 text-white text-xs sm:text-sm font-semibold">
             <div className="p-3 sm:p-4">What matters</div>
             <div className="p-3 sm:p-4 flex items-center gap-2 text-slate-300">
@@ -127,7 +127,7 @@ export function IndiaValueSection() {
           {COMPARISON.map((row, i) => (
             <div
               key={row.label}
-              className={`grid grid-cols-3 text-xs sm:text-sm ${i % 2 === 0 ? 'bg-white/40' : 'bg-white/10'}`}
+              className={`grid grid-cols-3 text-xs sm:text-sm ${i % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}`}
             >
               <div className="p-3 sm:p-4 font-medium text-slate-700">{row.label}</div>
               <div className="p-3 sm:p-4 text-slate-500 flex items-start gap-2">
@@ -196,8 +196,8 @@ function ValueCard({
     <div
       className={
         dark
-          ? 'relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white p-6 sm:p-8 shadow-[0_28px_70px_rgba(15,23,42,0.22)] ring-1 ring-white/10'
-          : 'gz-glass rounded-[28px] p-6 sm:p-8'
+          ? 'relative overflow-hidden rounded-xl bg-[#0B0F0C] text-white p-6 sm:p-8 shadow-[0_28px_70px_rgba(15,23,42,0.22)] ring-1 ring-white/10'
+          : 'gz-glass rounded-xl p-6 sm:p-8'
       }
     >
       <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest">

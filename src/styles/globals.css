@@ -589,6 +589,9 @@
   .dark :where(.bg-white\/90) {
     background-color: rgba(9, 14, 26, 0.9);
   }
+  .dark :where(.bg-white\/95) {
+    background-color: rgba(15, 23, 42, 0.95);
+  }
   .dark :where(.bg-slate-50) {
     background-color: #131f33;
   }
@@ -1464,49 +1467,40 @@ html.dark .menu-surface :where(button, a).hover\:bg-slate-100:hover {
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
-   GLASS GRADIENT DESIGN SYSTEM
+   CONSOLE DESIGN SYSTEM (Option C)
 
-   The public site sits on a soft pastel mesh (lavender base with green, orange
-   and indigo glows) and every surface on top of it is frosted glass: translucent
-   white, a white hairline, a soft ambient shadow. Brand green stays the only
-   action colour (gradient pill buttons), and headlines can carry the
-   green → orange gradient text.
+   Light, product-led system: warm off-white canvas (#FCFBF9), near-black ink,
+   1px hairlines (#E6E3DB), small radii (8–12px), black primary buttons and a
+   single green accent (#14861f / #24ba35) used only for status and small marks.
+   No glass blur, no coloured gradients, no glow shadows.
 
    The site is light-only (ThemeProvider pins it), so these rules are unlayered
    and unconditional. Everything scoped to `.gz-shell main` targets the public
-   pages that render inside MainLayout; dashboards keep their own layout but
-   inherit the glass `.card` / pill `.btn-primary` skin below.
+   pages inside MainLayout; dashboards inherit the shared `.card` / `.btn-*` /
+   `.input` skin at the bottom of this block.
    ════════════════════════════════════════════════════════════════════════════ */
 :root {
-  --gz-mesh-base: #f4f1fb;
-  --gz-glass-bg: rgba(255, 255, 255, 0.66);
-  --gz-glass-bg-strong: rgba(255, 255, 255, 0.84);
-  --gz-glass-border: rgba(255, 255, 255, 0.92);
-  --gz-glass-shadow: 0 14px 40px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  --gz-glass-shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  --gz-green-grad: linear-gradient(135deg, #24ba35 0%, #14861f 100%);
-  --gz-text-grad: linear-gradient(115deg, #0f6f1a 0%, #24ba35 46%, #f97316 100%);
+  --gz-bg: #fcfbf9;
+  --gz-surface: #ffffff;
+  --gz-surface-2: #f7f6f2;
+  --gz-ink: #0b0f0c;
+  --gz-ink-2: #2c332e;
+  --gz-muted: #6a716b;
+  --gz-line: #e6e3db;
+  --gz-line-2: #efede7;
+  --gz-green: #14861f;
+  --gz-green-bright: #24ba35;
+  --gz-radius: 12px;
+  --gz-radius-sm: 8px;
 }
 
-/* Soft gradient mesh behind the whole product. It lives on a fixed
-   pseudo-element (not body background-attachment: fixed) so it stays pinned to
-   the viewport while scrolling and behaves on mobile browsers too. */
 body {
-  background-color: var(--gz-mesh-base);
+  background-color: var(--gz-bg);
+  color: var(--gz-ink);
 }
 body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--gz-mesh-base);
-  background-image:
-    radial-gradient(900px 620px at 86% 2%, rgba(36, 186, 53, 0.24), transparent 62%),
-    radial-gradient(820px 600px at 4% 20%, rgba(249, 115, 22, 0.16), transparent 62%),
-    radial-gradient(920px 680px at 56% 88%, rgba(99, 102, 241, 0.14), transparent 64%),
-    radial-gradient(700px 520px at 92% 62%, rgba(36, 186, 53, 0.1), transparent 66%);
-  background-repeat: no-repeat;
+  display: none;
+  content: none;
 }
 
 .gz-shell {
@@ -1514,27 +1508,23 @@ body::before {
   background: transparent;
 }
 
-/* ── Glass surfaces ─────────────────────────────────────────────────────── */
+/* ── Surfaces ───────────────────────────────────────────────────────────── */
 .gz-glass {
-  background: var(--gz-glass-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid var(--gz-glass-border);
-  box-shadow: var(--gz-glass-shadow);
+  background: var(--gz-surface);
+  border: 1px solid var(--gz-line);
+  border-radius: var(--gz-radius);
+  box-shadow: 0 1px 2px rgba(11, 15, 12, 0.03);
 }
 .gz-glass-strong {
-  background: var(--gz-glass-bg-strong);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: var(--gz-glass-shadow-lg);
+  background: var(--gz-surface);
+  border: 1px solid var(--gz-line);
+  border-radius: var(--gz-radius);
+  box-shadow: 0 18px 44px -14px rgba(11, 15, 12, 0.18), 0 2px 6px rgba(11, 15, 12, 0.05);
 }
 .gz-nav {
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 /* ── Buttons ────────────────────────────────────────────────────────────── */
@@ -1542,104 +1532,86 @@ body::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  border-radius: 9999px;
-  border: 0;
-  background-color: #14861f;
-  background-image: var(--gz-green-grad);
+  gap: 0.4rem;
+  border-radius: var(--gz-radius-sm);
+  border: 1px solid var(--gz-ink);
+  background-color: var(--gz-ink);
   color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 10px 26px rgba(36, 186, 53, 0.3);
-  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  box-shadow: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .gz-btn-primary:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.05);
-  box-shadow: 0 14px 32px rgba(36, 186, 53, 0.38);
+  background-color: #202722;
+  border-color: #202722;
+  box-shadow: none;
+  transform: none;
+  filter: none;
 }
 .gz-btn-primary:active {
-  transform: translateY(0);
+  transform: none;
+  background-color: #000000;
 }
 .gz-btn-primary:disabled {
-  opacity: 0.55;
-  transform: none;
-  box-shadow: none;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 .gz-btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  background-color: rgba(255, 255, 255, 0.72);
-  color: #1e293b;
+  gap: 0.4rem;
+  border-radius: var(--gz-radius-sm);
+  border: 1px solid var(--gz-line);
+  background-color: var(--gz-surface);
+  color: var(--gz-ink);
   font-weight: 600;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  box-shadow: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .gz-btn-ghost:hover {
-  background-color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+  background-color: var(--gz-surface-2);
+  border-color: #d8d4ca;
+  box-shadow: none;
+  transform: none;
 }
 .gz-btn-primary:focus-visible,
 .gz-btn-ghost:focus-visible {
-  outline: 2px solid #24ba35;
+  outline: 2px solid var(--gz-green-bright);
   outline-offset: 2px;
 }
 
 /* ── Type + small parts ─────────────────────────────────────────────────── */
 .gz-grad-text {
-  background-image: var(--gz-text-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--gz-green);
+  -webkit-text-fill-color: currentColor;
 }
 .gz-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  background-color: rgba(255, 255, 255, 0.72);
-  padding: 0.45rem 1rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #0f6f1a;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  border-radius: 0;
+  border: 0;
+  background-color: transparent;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gz-green);
+  box-shadow: none;
 }
-
-@keyframes gzFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-.gz-float {
-  animation: gzFloat 7s ease-in-out infinite;
-}
+.gz-float,
 .gz-float-delay {
-  animation-delay: 1.4s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .gz-float,
-  .gz-float-delay {
-    animation: none;
-  }
+  animation: none;
 }
 
 /* ── Public pages (inside MainLayout) ───────────────────────────────────── */
-/* Page wrappers and full-bleed section bands go transparent so the pastel
-   mesh is the page background; the glass cards sit on top of it. */
+/* Page wrappers and full-bleed section bands sit on the flat canvas. */
 .gz-shell main > div.bg-cream,
 .gz-shell main > div.bg-slate-50 {
   background-color: transparent;
@@ -1649,70 +1621,143 @@ body::before {
   background-color: transparent;
 }
 
-/* Older public pages rendered a second header of their own. The glass pill
-   header in MainLayout is now the single site header, so any header inside
-   the public page content is hidden. */
+/* Older public pages rendered a second header of their own. MainLayout owns
+   the single site header, so any header inside page content stays hidden. */
 .gz-shell main header {
   display: none;
 }
 
-/* Legacy dark-gradient page heroes become light, centred glass heroes: the
-   same headline, eyebrow pill and subtitle, on the pastel mesh. `.gz-hero` is
-   added to those <section> elements so the copy and markup stay untouched. */
+/* Legacy dark-gradient page heroes (`.gz-hero`) become flat console heroes:
+   ink headline, mono eyebrow, muted subtitle, hairline base rule. The copy and
+   markup of every page stay untouched. */
 .gz-shell main section.gz-hero {
   background-image: none !important;
   background-color: transparent !important;
-  border-bottom-color: transparent !important;
-  color: #0f172a !important;
-  padding: clamp(1.75rem, 4vw, 3rem) 0 3.5rem !important;
+  border-bottom: 1px solid var(--gz-line) !important;
+  color: var(--gz-ink) !important;
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem) !important;
 }
 .gz-shell main section.gz-hero h1 {
-  color: #0f172a;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+  color: var(--gz-ink);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
 }
 .gz-shell main section.gz-hero h1 > span {
-  background-image: var(--gz-text-grad) !important;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--gz-green) !important;
+  -webkit-text-fill-color: var(--gz-green);
 }
 .gz-shell main section.gz-hero p {
-  color: #475569;
+  color: var(--gz-muted);
 }
 .gz-shell main section.gz-hero span[class*="bg-emerald-500/20"] {
-  background-color: rgba(255, 255, 255, 0.74);
-  border-color: rgba(255, 255, 255, 0.95);
-  color: #0f6f1a;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background-color: var(--gz-surface);
+  border: 1px solid var(--gz-line);
+  border-radius: 999px;
+  color: #3d443e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: none;
 }
 
-/* Legacy Tailwind surfaces inside public pages become frosted glass. */
+/* Bright multicolour gradient icon tiles become monochrome ink tiles. */
+.gz-shell main [class*="bg-gradient-to-"]:not(.bg-clip-text):is(
+  [class*="from-emerald-500 "],
+  [class*="from-emerald-600 "],
+  [class*="from-emerald-400 "],
+  [class*="from-orange-400 "],
+  [class*="from-amber-400 "],
+  [class*="from-teal-400 "],
+  [class*="from-blue-400 "],
+  [class*="from-purple-400 "],
+  [class*="from-pink-400 "],
+  [class*="from-yellow-400 "],
+  [class*="from-orange-500 "],
+  [class*="from-amber-500 "],
+  [class*="from-teal-500 "],
+  [class*="from-blue-500 "],
+  [class*="from-purple-500 "],
+  [class*="from-pink-500 "],
+  [class*="from-rose-500 "]
+) {
+  background-image: none !important;
+  background-color: #0b0f0c !important;
+}
+
+/* Hero decorative glow blobs are retired with the gradient heroes. */
+.gz-shell main section.gz-hero .blur-3xl {
+  display: none !important;
+}
+
+/* Solid green buttons and icon tiles become console ink buttons/tiles; soft
+   green chips (bg-emerald-50/100) keep their meaning as status tints. */
+.gz-shell main .bg-emerald-600,
+.gz-shell main .bg-emerald-500 {
+  background-color: #0b0f0c;
+}
+.gz-shell main .hover\:bg-emerald-700:hover,
+.gz-shell main .hover\:bg-emerald-600:hover {
+  background-color: #202722;
+}
+
+/* Legacy Tailwind surfaces inside public pages: solid white cards on hairlines. */
 .gz-shell main .bg-white {
-  background-color: rgba(255, 255, 255, 0.68);
+  background-color: var(--gz-surface);
+}
+.gz-shell main .bg-white\/50 {
+  background-color: rgba(255, 255, 255, 0.7);
 }
 .gz-shell main .bg-white\/60 {
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.78);
 }
 .gz-shell main .bg-white\/70 {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.88);
 }
 .gz-shell main .bg-white\/80 {
-  background-color: rgba(255, 255, 255, 0.72);
+  background-color: var(--gz-surface);
 }
 .gz-shell main .bg-slate-50 {
-  background-color: rgba(255, 255, 255, 0.42);
+  background-color: var(--gz-surface-2);
 }
-/* Flat navy panels become the deep-green gradient panels the refresh uses
-   everywhere else (pricing "For Freelancers" card, feature CTA, etc.). */
+/* Flat navy panels become the console's near-black band. */
 .gz-shell main .bg-slate-900 {
-  background-color: #0f2f22;
-  background-image: linear-gradient(135deg, #0b3d1f 0%, #0f172a 58%, #0f3d2a 100%);
+  background-color: #0b0f0c;
+  background-image: none;
+}
+/* Old emerald→teal gradient panels become the same near-black band; the
+   decorative blurred colour blobs inside them are removed. */
+.gz-shell main [class*="from-emerald-950"]:not(.gz-hero) {
+  background-image: none !important;
+  background-color: #0b0f0c !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+.gz-shell main [class*="from-emerald-950"]:not(.gz-hero) .blur-3xl {
+  display: none !important;
+}
+/* White hairlines / rings drawn for glass cards become standard hairlines. */
+.gz-shell main .border-white\/80,
+.gz-shell main .border-white\/90,
+.gz-shell main .border-white\/70 {
+  border-color: var(--gz-line);
+}
+.gz-shell main .ring-white\/80,
+.gz-shell main .ring-white\/90,
+.gz-shell main .ring-white\/95 {
+  --tw-ring-color: var(--gz-line);
+}
+/* Rounded white surfaces get the console card treatment. */
+.gz-shell main [class~="bg-white"][class*="rounded-"] {
+  border-color: var(--gz-line);
+  box-shadow: 0 1px 2px rgba(11, 15, 12, 0.03);
 }
 
-/* Dark-palette remaps for the few tinted utilities the glass refresh added, so
+/* Dark-palette remaps for tinted utilities kept from the earlier refresh, so
    the (dormant) dark remap stays complete and src/test/darkThemeCoverage passes. */
 .dark :where(.bg-orange-100\/80, .bg-violet-100\/80) {
   background-color: rgba(40, 32, 82, 0.8);
@@ -1738,42 +1783,34 @@ body::before {
 html.dark :where(.hover\:bg-white\/70):hover {
   background-color: #16233a;
 }
-.gz-shell main [class~="bg-white"][class*="rounded-"] {
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  border-color: rgba(255, 255, 255, 0.9);
-  box-shadow: var(--gz-glass-shadow);
-}
 
 /* ── Shared component classes (also used by dashboards) ─────────────────── */
 .card {
-  border-radius: 1.25rem;
-  background-color: var(--gz-glass-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid var(--gz-glass-border);
-  box-shadow: var(--gz-glass-shadow);
+  border-radius: var(--gz-radius);
+  background-color: var(--gz-surface);
+  border: 1px solid var(--gz-line);
+  box-shadow: 0 1px 2px rgba(11, 15, 12, 0.04);
 }
 .btn-primary {
-  border-radius: 9999px;
-  background-color: #14861f;
-  background-image: var(--gz-green-grad);
+  border-radius: var(--gz-radius-sm);
+  background-color: var(--gz-ink);
+  background-image: none;
   font-weight: 700;
-  box-shadow: 0 10px 26px rgba(36, 186, 53, 0.28);
+  box-shadow: none;
 }
 .btn-primary:hover {
-  background-color: #0f6f1a;
-  filter: brightness(1.05);
-  box-shadow: 0 14px 30px rgba(36, 186, 53, 0.36);
+  background-color: #202722;
+  filter: none;
+  box-shadow: none;
 }
 .btn-secondary,
 .btn-outline {
-  border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.75);
-  border-color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  border-radius: var(--gz-radius-sm);
+  background-color: var(--gz-surface);
+  border-color: var(--gz-line);
+  box-shadow: none;
 }
 .input {
-  border-radius: 0.9rem;
-  background-color: rgba(255, 255, 255, 0.78);
+  border-radius: var(--gz-radius-sm);
+  background-color: var(--gz-surface);
 }

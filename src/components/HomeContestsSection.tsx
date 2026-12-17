@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, IndianRupee, Sparkles, Trophy, Users } from 'lucide-react';
+import { ArrowRight, Clock, IndianRupee, Users } from 'lucide-react';
 import { contestService, contestGroupLabel, contestPrizePool, getTimeRemaining, type Contest } from '../lib/contests';
 import { formatCurrency } from '../lib/currency';
 
@@ -31,91 +31,76 @@ export function HomeContestsSection() {
   if (loading) return null;
 
   return (
-    <section className="relative py-6 sm:py-8">
-      <div className="relative max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
-        <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white px-5 sm:px-8 lg:px-10 py-8 sm:py-10 shadow-[0_28px_70px_rgba(15,23,42,0.25)] ring-1 ring-white/10">
-          <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none" aria-hidden="true" />
-          <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-orange-400/10 blur-3xl pointer-events-none" aria-hidden="true" />
-
-          <div className="relative">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
-              <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-400/15 text-amber-200 text-[11px] font-bold uppercase tracking-widest border border-amber-400/25">
-                  <Trophy className="w-3.5 h-3.5" /> Contests
-                </span>
-                <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
-                  Win real prize money, not exposure
-                </h2>
-                <p className="mt-2 text-emerald-100/80 max-w-2xl text-sm sm:text-base leading-relaxed">
-                  Every contest prize is funded into escrow before entries open, so the winner is paid in the same
-                  product. Entries and votes stay public.
-                </p>
-              </div>
-              <Link
-                to="/contests"
-                className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white text-emerald-900 font-bold rounded-full hover:bg-emerald-50 transition-colors whitespace-nowrap text-sm shadow-lg shrink-0"
-              >
-                All contests <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            {contests.length === 0 ? (
-              <div className="rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
-                  <p className="text-white font-bold text-lg">No contest is open right now</p>
-                  <p className="text-emerald-100/75 text-sm mt-1">
-                    New design, development and writing contests open through the month — a client funds the prize
-                    before anyone competes.
-                  </p>
-                </div>
-                <Link
-                  to="/contests"
-                  className="inline-flex items-center justify-center gap-2 h-11 px-5 border border-white/25 text-white font-semibold rounded-full hover:bg-white/10 transition-colors whitespace-nowrap text-sm"
-                >
-                  See how contests work <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {contests.map((contest) => (
-                  <Link
-                    key={contest.id}
-                    to={`/contests/${contest.id}`}
-                    className="group rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-sm hover:bg-white/[0.12] hover:border-emerald-300/40 transition-all p-5 flex flex-col hover:-translate-y-0.5"
-                  >
-                    <div className="flex items-center justify-between gap-3 mb-3">
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-200 text-[11px] font-bold uppercase tracking-wide">
-                        {contestGroupLabel(contest.contest_type)}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300">
-                        <Clock className="w-3.5 h-3.5" /> {getTimeRemaining(contest.end_date)}
-                      </span>
-                    </div>
-                    <h3 className="font-bold text-white text-lg leading-snug line-clamp-2 group-hover:text-emerald-200 transition-colors">
-                      {contest.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-emerald-100/75 line-clamp-2">{contest.description}</p>
-                    <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1 text-emerald-200 font-extrabold">
-                        <IndianRupee className="w-4 h-4" />
-                        {formatCurrency(contestPrizePool(contest))}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-xs text-emerald-100/75">
-                        <Users className="w-3.5 h-3.5" /> {contest.submission_count}{' '}
-                        {contest.submission_count === 1 ? 'entry' : 'entries'}
-                      </span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-
-            <p className="mt-5 inline-flex items-center gap-2 text-xs text-emerald-100/70">
-              <Sparkles className="w-3.5 h-3.5" />
-              Winners keep 95% of every prize — Growlanzo&apos;s flat 5% is the only cut.
+    <section className="py-14 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <div className="gz-eyebrow mb-3.5">Contests</div>
+            <h2 className="font-display text-2xl font-bold leading-[1.08] tracking-[-0.032em] text-slate-900 sm:text-3xl lg:text-[40px]">
+              Win real prize money, not exposure
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+              Every contest prize is funded into escrow before entries open, so the winner is paid in the same
+              product. Entries and votes stay public.
             </p>
           </div>
+          <Link to="/contests" className="gz-btn-ghost h-10 w-fit shrink-0 px-4 text-sm">
+            All contests <ArrowRight className="ml-1.5 w-4 h-4" />
+          </Link>
         </div>
+
+        {contests.length === 0 ? (
+          <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div>
+              <p className="text-base font-bold text-slate-900">No contest is open right now</p>
+              <p className="mt-1 max-w-2xl text-sm text-slate-600">
+                New design, development and writing contests open through the month — a client funds the prize
+                before anyone competes.
+              </p>
+            </div>
+            <Link to="/contests" className="gz-btn-primary h-10 shrink-0 px-4 text-sm">
+              See how contests work <ArrowRight className="ml-1.5 w-4 h-4" />
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+            {contests.map((contest) => (
+              <Link
+                key={contest.id}
+                to={`/contests/${contest.id}`}
+                className="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-300"
+              >
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] text-emerald-700">
+                    {contestGroupLabel(contest.contest_type)}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                    <Clock className="h-3.5 w-3.5" /> {getTimeRemaining(contest.end_date)}
+                  </span>
+                </div>
+                <h3 className="line-clamp-2 text-[17px] font-bold leading-snug text-slate-900 transition-colors group-hover:text-emerald-700">
+                  {contest.title}
+                </h3>
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">{contest.description}</p>
+                <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 [margin-top:1.25rem]">
+                  <span className="inline-flex items-center gap-0.5 text-sm font-bold text-slate-900">
+                    <IndianRupee className="h-3.5 w-3.5" />
+                    {formatCurrency(contestPrizePool(contest))}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+                    <Users className="h-3.5 w-3.5" /> {contest.submission_count}{' '}
+                    {contest.submission_count === 1 ? 'entry' : 'entries'}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        <p className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.02em] text-slate-500">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          Winners keep 95% of every prize — Growlanzo&apos;s flat 5% is the only cut.
+        </p>
       </div>
     </section>
   );

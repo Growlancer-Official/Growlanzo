@@ -122,8 +122,8 @@ export function AboutPage() {
       </section>
 
       {/* Stats Panel */}
-      <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
-        <div className="gz-glass rounded-[2.5rem] p-4 sm:p-10">
+      <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 pt-10">
+        <div className="gz-glass rounded-xl p-4 sm:p-8">
           <div className="text-center space-y-4 mb-2">
             <h2 className="text-xs font-black uppercase text-emerald-600 tracking-widest flex items-center justify-center gap-1.5">
               <TrendingUp className="w-4 h-4" /> Live Platform Metrics
@@ -137,7 +137,7 @@ export function AboutPage() {
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className={`bg-cream/45 rounded-xl p-3 border border-slate-100 flex flex-col justify-between items-center text-center transition-all hover:scale-102 hover:shadow-md ${
+                className={`bg-slate-50 rounded-lg p-4 border border-slate-200 flex flex-col justify-between items-center text-center transition-colors ${
                   !ready ? 'animate-pulse' : ''
                 }`}
               >
