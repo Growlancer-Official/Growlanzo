@@ -232,7 +232,7 @@ export function PricingPage() {
 
           {loadingPlans ? (
             <div className="flex justify-center py-6">
-              <div className="h-7 w-7 border-3 border-[#E6E3DB] border-t-emerald-600 rounded-full animate-spin" />
+              <div className="h-7 w-7 border-3 border-[#E6E3DB] border-t-[#14861F] rounded-full animate-spin" />
             </div>
           ) : plans.length === 0 ? (
           /* Fallback: show hardcoded plans when DB has none */

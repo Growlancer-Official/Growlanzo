@@ -184,7 +184,7 @@ export function EscrowPolicyPage() {
             <div className="pt-4 flex flex-wrap gap-3">
               <Link
                 to="/help-center"
-                className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-emerald-950 rounded-xl hover:bg-[#F7F6F2] transition-colors text-xs "
+                className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-[#0B0F0C] rounded-xl hover:bg-[#F7F6F2] transition-colors text-xs "
               >
                 Read Mediation FAQs
               </Link>

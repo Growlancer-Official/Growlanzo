@@ -665,7 +665,7 @@ function ApplicationForm({
                         step={5}
                         value={weeklyAvailability}
                         onChange={(e) => setWeeklyAvailability(Number(e.target.value))}
-                        className="flex-1 accent-emerald-600" aria-label="Text input" />
+                        className="flex-1 accent-[#14861F]" aria-label="Text input" />
                       <span className="text-sm font-bold text-[#0B0F0C] w-8 text-right">{weeklyAvailability}h</span>
                     </div>
                   </div>

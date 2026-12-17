@@ -133,7 +133,7 @@ export function FeaturesPage() {
             </p>
             <Link
               to="/signup"
-              className="inline-flex h-12 px-8 items-center justify-center font-bold bg-white hover:bg-[#F7F6F2] text-emerald-950 rounded-xl transition-all  text-xs active:scale-[0.99]"
+              className="inline-flex h-12 px-8 items-center justify-center font-bold bg-white hover:bg-[#F7F6F2] text-[#0B0F0C] rounded-xl transition-all  text-xs active:scale-[0.99]"
             >
               Start Using Features Free
               <ArrowRight className="w-4 h-4 ml-1.5" />

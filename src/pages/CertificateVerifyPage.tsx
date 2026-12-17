@@ -66,7 +66,7 @@ function VerificationSkeleton() {
     <div className="flex flex-col items-center justify-center py-20 space-y-8">
       {/* Animated Spinner */}
       <div className="relative">
-        <div className="w-16 h-16 rounded-full border-4 border-[#24BA35] border-t-emerald-500 animate-spin" />
+        <div className="w-16 h-16 rounded-full border-4 border-[#24BA35] border-t-[#14861F] animate-spin" />
         <div className="absolute inset-0 flex items-center justify-center">
           <Shield className="w-6 h-6 text-[#24BA35] animate-pulse" />
         </div>

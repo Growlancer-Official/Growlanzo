@@ -86,7 +86,7 @@ function FundingTooltip({ label, icon, classes, tooltip }: {
         <span className="block bg-[#0B0F0C] text-white text-xs leading-relaxed rounded-xl px-3.5 py-2.5">
           {tooltip}
         </span>
-        <span className="block w-0 h-0 mx-auto border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-slate-900" />
+        <span className="block w-0 h-0 mx-auto border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-[#0B0F0C]" />
       </span>
     </span>
   );

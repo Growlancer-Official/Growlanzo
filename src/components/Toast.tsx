@@ -132,11 +132,11 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
   };
 
   const borderMap: Record<ToastType, string> = {
-    success: 'border-l-emerald-500',
+    success: 'border-l-[#14861F]',
     error: 'border-l-red-500',
     warning: 'border-l-amber-500',
     info: 'border-l-blue-500',
-    loading: 'border-l-slate-400',
+    loading: 'border-l-[#6A716B]',
   };
 
   return (

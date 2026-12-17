@@ -72,7 +72,7 @@ export function ProBadge({ size = 'sm', className = '', placement = 'top' }: Pro
         <span className="block text-[10px] font-medium opacity-80 normal-case tracking-normal">
           active subscription · never a ranking boost
         </span>
-        <span className={`absolute border-4 border-transparent ${below ? 'right-2 bottom-full border-b-slate-900' : 'left-1/2 -translate-x-1/2 top-full border-t-slate-900'}`} />
+        <span className={`absolute border-4 border-transparent ${below ? 'right-2 bottom-full border-b-[#0B0F0C]' : 'left-1/2 -translate-x-1/2 top-full border-t-[#0B0F0C]'}`} />
       </span>
     </span>
   );
