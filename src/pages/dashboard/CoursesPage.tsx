@@ -72,6 +72,16 @@ export function CoursesPage() {
     return () => { void supabase.removeChannel(channel); };
   }, [user?.id, load]);
 
+  // Live: skills changed on the profile (in another tab or after save) re-run matching.
+  useEffect(() => {
+    if (!user?.id) return;
+    const channel = supabase
+      .channel(`course-skills-${user.id}`)
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'freelancer_profiles', filter: `user_id=eq.${user.id}` }, () => { void load(); })
+      .subscribe();
+    return () => { void supabase.removeChannel(channel); };
+  }, [user?.id, load]);
+
   const ordered = useMemo(() => {
     return [...courses].sort((a, b) => {
       // The safety course is required for everyone, so it is always first.
@@ -130,17 +140,29 @@ export function CoursesPage() {
 
       {skills.length === 0 && !loading && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <p className="font-semibold">Add your skills to get a matched track</p>
+          <p className="font-semibold">Add your skills to see your courses</p>
           <p className="mt-1 text-amber-800">
-            You can browse every course below. Add skills to your profile and the tracks for your work
-            appear first — with the exact skills they cover.
+            Courses are matched to the skills on your profile. Add skills and the tracks for your work
+            appear here — with the exact skills they cover.
           </p>
+          <Link
+            to="/dashboard/profile"
+            className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#202722]"
+          >
+            <Target className="w-3.5 h-3.5" /> Add skills to my profile
+          </Link>
         </div>
       )}
 
       {loading ? (
         <div className="flex items-center justify-center py-16 text-[#6A716B]">
           <Loader2 className="w-5 h-5 animate-spin" />
+        </div>
+      ) : skills.length === 0 ? (
+        <div className="rounded-xl border border-[#E6E3DB] bg-white p-10 text-center">
+          <BookOpen className="w-8 h-8 text-[#6A716B] mx-auto" />
+          <h2 className="mt-3 font-display text-lg font-bold text-[#0B0F0C]">No courses yet</h2>
+          <p className="mt-1 text-sm text-[#6A716B]">Add skills to your profile to see courses matched to your work.</p>
         </div>
       ) : ordered.length === 0 ? (
         <div className="rounded-xl border border-[#E6E3DB] bg-white p-10 text-center">
