@@ -504,7 +504,7 @@ export function ProSubscriptionPage() {
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10  from-[#24BA35]  rounded-xl flex items-center justify-center   flex-shrink-0">
+        <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center flex-shrink-0">
           <Crown className="w-4 h-4 text-white" />
         </div>
         <div className="min-w-0">

@@ -136,7 +136,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
       {/* Dashboard header — shown when inside dashboard layout */}
       {dashboard && (
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10  from-[#24BA35] to-[#14861F] rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10  bg-[#14861F] rounded-xl flex items-center justify-center ">
             <HelpCircle className="w-4 h-4 text-white" />
           </div>
           <div>

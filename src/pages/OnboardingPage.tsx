@@ -1488,7 +1488,7 @@ export function OnboardingPage() {
                   </div>
                   <div className="w-full h-2.5 bg-[#F7F6F2] rounded-full overflow-hidden">
                     <div
-                      className="h-full  from-[#24BA35]  rounded-full transition-all duration-700"
+                      className="h-full  bg-[#24BA35] rounded-full transition-all duration-700"
                       style={{
                         width: `${
                           isFreelancer

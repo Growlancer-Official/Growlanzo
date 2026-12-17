@@ -290,7 +290,7 @@ function VerifiedCard({
           inline-block px-10 py-6 rounded-xl border 
           ${dark ? 'bg-[#0B0F0C] border-[#0B0F0C]' : 'bg-white border-[#E6E3DB]'}
         `}>
-          <div className="w-20 h-20 mx-auto mb-3 rounded-xl  from-[#24BA35] to-[#14861F] flex items-center justify-center  ">
+          <div className="w-20 h-20 mx-auto mb-3 rounded-xl  bg-[#14861F] flex items-center justify-center ">
             <User className="w-9 h-9 text-white" />
           </div>
           <p className="text-base font-bold text-[#0B0F0C] dark:text-white">Mohammed Miran Khan</p>
@@ -613,7 +613,7 @@ export function CertificateVerifyPage() {
         {/* Hero Section */}
         <div className="text-center mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="flex items-center justify-center mb-5">
-            <div className="w-16 h-16 rounded-xl  from-[#24BA35] to-[#14861F] flex items-center justify-center   ring-4 ring-[#24BA35]">
+            <div className="w-16 h-16 rounded-xl  bg-[#14861F] flex items-center justify-center  ring-4 ring-[#24BA35]">
               <Shield className="w-8 h-8 text-white" />
             </div>
           </div>
