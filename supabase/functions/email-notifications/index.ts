@@ -324,6 +324,7 @@ const EVENT_SENDER: Record<NotificationType, EmailSenderKey> = {
   verification_approved: 'info',
   verification_rejected: 'info',
   account_suspended: 'info',
+  skills_courses: 'info',
   admin_message: 'info',
 };
 
@@ -671,6 +672,44 @@ function buildAccountSuspendedHtml(name: string, reason?: string): string {
   return baseEmailHtml('Account Suspended ⚠️', body)
 }
 
+/** Skills-based courses recommended after a freelancer adds skills. */
+function buildSkillsCoursesHtml(name: string, skills: string[]): string {
+  const safeName = escapeHtml(name || 'there')
+  const skillList = skills.map((s) => escapeHtml(String(s))).trim()).filter(Boolean)
+  const skillsHtml = skillList.length
+    ? skillList.map((s) => `<span style="display:inline-block;background:#eaf5ea;color:#14861f;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin:2px;">${s}</span>`).join(' ')
+    : '<span style="color:#64748b;font-size:13px;">your new skills</span>'
+  const body = `
+    <p style="font-size: 16px; color: #0f172a; line-height: 1.7; margin: 0 0 20px;">Hi ${safeName},</p>
+    <div style="margin: 0 0 24px; padding: 20px; background: #f1fcef; border: 1px solid #89e07f; border-radius: 14px; text-align: center;">
+      <p style="font-size: 36px; margin: 0 0 8px; line-height: 1;">📚</p>
+      <h2 style="font-size: 18px; color: #10591a; margin: 0 0 4px; font-weight: 800;">New skill courses for you</h2>
+      <p style="font-size: 14px; color: #0f6f1a; margin: 0;">
+        We matched courses to the skills you just added.
+      </p>
+    </div>
+    <div style="margin: 0 0 24px; padding: 18px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+      <h3 style="font-size: 14px; color: #0f172a; margin: 0 0 10px; font-weight: 700;">Your skills</h3>
+      <p style="margin: 0 0 14px;">${skillsHtml}</p>
+      <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0;">
+        Open the courses page to start learning. Completing a course adds a verified badge to your profile and lifts your AI match score.
+      </p>
+    </div>
+    <table width="100%" cellpadding="0" cellspacing="0" style="margin: 0 0 20px;">
+      <tr><td align="center">
+        <table cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+          <tr>
+            <td style="background: #14861f; border-radius: 12px; padding: 14px 32px;" bgcolor="#14861f">
+              <a href="${APP_URL}/dashboard/courses" target="_blank" rel="noopener noreferrer" style="display: inline-block; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 700;">Browse my courses →</a>
+            </td>
+          </tr>
+        </table>
+      </td></tr>
+    </table>
+    <p style="font-size: 14px; color: #64748b; line-height: 1.7; margin: 0;">— The Growlanzo Team</p>`
+  return baseEmailHtml('Skill courses for you 📚', body)
+}
+
 /** Admin-authored message to a user, in the standard branded template. */
 function buildAdminMessageHtml(name: string, title: string, message: string, ctaLabel?: string, ctaPath?: string): string {
   const body = `
@@ -901,6 +940,11 @@ Deno.serve(async (req) => {
       case 'account_suspended': {
         subject = 'Account Suspended ⚠️'
         htmlContent = buildAccountSuspendedHtml(recipient_name, data.reason)
+        break
+      }
+      case 'skills_courses': {
+        subject = 'Skill courses matched to your new skills 📚'
+        htmlContent = buildSkillsCoursesHtml(recipient_name, Array.isArray(data.skills) ? data.skills : [])
         break
       }
       case 'admin_message': {

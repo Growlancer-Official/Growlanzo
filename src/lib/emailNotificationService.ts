@@ -23,7 +23,8 @@ type EmailType =
   | 'support_ticket_ack'
   | 'support_reply'
   | 'support_resolved'
-  | 'admin_notification';
+  | 'admin_notification'
+  | 'skills_courses';
 
 interface EmailData {
   recipient_email: string;
@@ -294,6 +295,22 @@ export const emailNotificationService = {
       recipient_email: params.recipientEmail,
       recipient_name: params.recipientName,
       reason: params.reason,
+    });
+  },
+
+  // ─── Skills-based courses ─────────────────────────────────────
+  // Triggered when a freelancer adds skills to their profile, so the
+  // matching skill courses are emailed automatically.
+
+  async skillsCourses(params: {
+    recipientEmail: string;
+    recipientName: string;
+    skills: string[];
+  }): Promise<void> {
+    await sendEmail('skills_courses', {
+      recipient_email: params.recipientEmail,
+      recipient_name: params.recipientName,
+      skills: params.skills,
     });
   },
 };

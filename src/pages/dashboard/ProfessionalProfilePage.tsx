@@ -25,6 +25,7 @@ import type { PayoutMethod } from '../../lib/withdrawal';
 import { getNameChangeLock } from '../../lib/nameChangeLock';
 import { freelancerProfileCompletion } from '../../lib/profileCompletion';
 import { courseService, type CourseCompletion } from '../../lib/courses';
+import { emailNotificationService } from '../../lib/emailNotificationService';
 
 
 
@@ -494,6 +495,17 @@ export function ProfessionalProfilePage() {
       CacheManager.invalidate(`open_projects:`);
       CacheManager.invalidate(`freelancer_proposals:${user.id}`);
       CacheManager.invalidate(`freelancer_invites:${user.id}`);
+
+      // ── Email skill-based courses when new skills are added ──
+      const prevSkills: string[] = (prevFreelancerProfile?.skills as string[]) || [];
+      const addedSkills = formData.skills.filter((s) => !prevSkills.includes(s));
+      if (addedSkills.length > 0 && accountData.email) {
+        void emailNotificationService.skillsCourses({
+          recipientEmail: accountData.email,
+          recipientName: formData.name || profile?.name || 'there',
+          skills: formData.skills,
+        });
+      }
 
       setSuccessMessage('Profile saved successfully!');
       setIsEditing(false);
