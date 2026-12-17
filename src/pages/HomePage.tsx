@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ROUTES } from '../routes';
@@ -23,7 +23,7 @@ import { validateEmail } from '../utils/validation';
 // Console design tokens (Option C) — flat warm canvas, hairlines,
 // near-black ink, small radii, one green accent.
 // ═══════════════════════════════════════════════════════════════
-const SECTION_PADDING = 'py-14 sm:py-16 lg:py-20';
+const SECTION_PADDING = 'py-6 sm:py-8 lg:py-10';
 const CONTAINER = 'mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8';
 const CARD = 'rounded-xl border border-slate-200 bg-white';
 
@@ -1398,6 +1398,7 @@ function PreviewCarousel() {
   const slides = [ProductWindowSection, ProductBentoSection, UniqueFeaturesSection];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStart = useRef<number | null>(null);
 
   useEffect(() => {
     if (paused) return;
@@ -1414,6 +1415,16 @@ function PreviewCarousel() {
           className="relative overflow-hidden rounded-2xl"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
+          onTouchStart={(e) => { touchStart.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchStart.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchStart.current;
+            touchStart.current = null;
+            if (Math.abs(dx) > 50) {
+              if (dx < 0) setIdx((i) => (i + 1) % slides.length);
+              else setIdx((i) => (i - 1 + slides.length) % slides.length);
+            }
+          }}
         >
           <div
             className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"

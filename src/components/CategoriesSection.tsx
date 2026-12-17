@@ -191,7 +191,7 @@ export function CategoriesSection({
           <p className="text-slate-500">No categories found</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3 content-start">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2 content-start">
           {displayCategories.map((cat) => {
             const meta = resolveCategoryMeta(cat.name);
             const Icon = meta.icon;
