@@ -133,7 +133,7 @@ export function ReferralsPage() {
     if (isActive) {
       return {
         container: 'text-center',
-        iconContainer: 'h-8 w-8 mx-auto rounded-lg bg-[#24BA35] text-[#24BA35] flex items-center justify-center mb-1 ring-1 ring-[#24BA35]',
+        iconContainer: 'h-8 w-8 mx-auto rounded-lg bg-[#24BA35] text-white flex items-center justify-center mb-1 ring-1 ring-[#24BA35]',
         text: 'text-[10px] font-bold text-[#24BA35]',
       };
     } else if (isCompleted) {
@@ -220,7 +220,7 @@ export function ReferralsPage() {
               <span className={levelRightColor}>{levelRangeRight}</span>
             </div>
             <div className="relative">
-              <div className="h-2 bg-[#0B0F0C] rounded-full w-full overflow-hidden">
+              <div className="h-2 bg-white/20 rounded-full w-full overflow-hidden">
                 <div className="h-full bg-[#24BA35] transition-all duration-500" style={{ width: `${progressPercent}%` }}></div>
               </div>
               <div 
@@ -321,7 +321,7 @@ export function ReferralsPage() {
                     <span>{Math.min(coins.available, GROW_COIN.premiumCost)}/{GROW_COIN.premiumCost}</span>
                   </div>
                   <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-amber-900/10">
-                    <div className="h-full rounded-full  from-[#D4AF37] to-[#F4E285] transition-all duration-500" style={{ width: `${progressToPremium}%` }} />
+                    <div className="h-full rounded-full bg-amber-400 transition-all duration-500" style={{ width: `${progressToPremium}%` }} />
                   </div>
                 </div>
               )}
@@ -373,7 +373,7 @@ export function ReferralsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="p-3 bg-[#EAF5EA] rounded-xl border border-[#EAF5EA]">
-                <div className="h-10 w-10 rounded-xl bg-[#14861F] text-white flex items-center justify-center mb-2">
+                <div className="h-10 w-10 rounded-xl bg-[#0B0F0C] text-white flex items-center justify-center mb-2">
                   <Award className="w-5 h-5" />
                 </div>
                 <h4 className="font-bold mb-2">Points &amp; Levels</h4>

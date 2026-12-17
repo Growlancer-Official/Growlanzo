@@ -122,6 +122,20 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
           userId = session.user.id;
         }
 
+        // Admin accounts are email + password only. An OAuth (GitHub/LinkedIn)
+        // session must never reach the console, even if its email happens to
+        // match an admin row (identity linking). Send it back to the login page.
+        try {
+          const { data: authUserData } = await supabase.auth.getUser();
+          const provider = authUserData?.user?.app_metadata?.provider;
+          if (provider && provider !== 'email') {
+            forceSignOut();
+            return;
+          }
+        } catch {
+          // Transient failure — do not lock out on a network blip.
+        }
+
         // Check admin status — first by ID, then fallback to email (handles ID mismatch)
         let profile: ProfileAdminRow | null = null;
 

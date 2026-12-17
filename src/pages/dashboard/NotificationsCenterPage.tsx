@@ -366,7 +366,7 @@ export function NotificationsCenterPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 rounded-xl bg-[#14861F] flex items-center justify-center ">
+          <div className="w-10 h-10 rounded-xl bg-[#0B0F0C] flex items-center justify-center ">
             <BellRing className="w-4 h-4 text-white" />
           </div>
           <div>

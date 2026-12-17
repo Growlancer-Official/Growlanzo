@@ -317,7 +317,7 @@ export function AnalyticsPage() {
       {data && !isPremium && (
         /* Honest upgrade card: Premium really does unlock the section below,
            so this is an offer, not a fake locked panel over data they own. */
-        <div className="rounded-xl border border-[#C9E6CC] bg-[#0B0F0C] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="rounded-xl border border-[#C9E6CC] bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-start gap-3 min-w-0">
             <div className="h-10 w-10 shrink-0 rounded-xl bg-[#0B0F0C] text-white flex items-center justify-center">
               <Gem className="w-5 h-5" />
@@ -346,7 +346,7 @@ export function AnalyticsPage() {
       {data && isPremium && advanced && (
         <section className="rounded-xl border border-[#C9E6CC] bg-white overflow-hidden">
           <div className="px-5 py-4 border-b border-[#C9E6CC] bg-[#14861F] flex flex-wrap items-center gap-2">
-            <Gem className="w-4 h-4 text-[#14861F]" aria-hidden="true" />
+            <Gem className="w-4 h-4 text-white" aria-hidden="true" />
             <h2 className="text-lg font-semibold text-[#0B0F0C]">Advanced analytics</h2>
             <span className="inline-flex items-center gap-1 rounded-full bg-[#14861F] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
               <Crown className="w-3 h-3" aria-hidden="true" /> Premium

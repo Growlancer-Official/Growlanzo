@@ -22,6 +22,7 @@ import {
   Image,
   Bell,
   Scale,
+  Star,
   Crown,
   Award,
   Trophy,
@@ -101,6 +102,7 @@ const sidebarGroups: SidebarGroup[] = [
 const accountLinks: SidebarLink[] = [
   { id: 'wallet', path: '/dashboard/wallet', icon: Wallet, label: 'Wallet' },
   { id: 'profile', path: '/dashboard/profile', icon: User, label: 'Profile' },
+  { id: 'reviews', path: '/dashboard/reviews', icon: Star, label: 'Reviews' },
   { id: 'identity-verification', path: '/dashboard/identity-verification', icon: ShieldCheck, label: 'Verification' },
 ];
 

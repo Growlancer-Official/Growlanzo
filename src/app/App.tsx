@@ -131,6 +131,7 @@ const ClientPaymentsPage = lazy(() => import('@pages/ClientPaymentsPage').then(m
 const ClientSettingsPage = lazy(() => import('@pages/ClientSettingsPage').then(m => ({ default: m.ClientSettingsPage })));
 const ClientFreelancerSearchPage = lazy(() => import('@pages/ClientFreelancerSearchPage').then(m => ({ default: m.ClientFreelancerSearchPage })));
 const ClientReviewsPage = lazy(() => import('@pages/ClientReviewsPage').then(m => ({ default: m.ClientReviewsPage })));
+const ReviewsPage = lazy(() => import('@pages/dashboard/ReviewsPage').then(m => ({ default: m.ReviewsPage })));
 const ClientContestsPage = lazy(() => import('@pages/ClientContestsPage').then(m => ({ default: m.ClientContestsPage })));
 const ClientContestCreatePage = lazy(() => import('@pages/ClientContestCreatePage').then(m => ({ default: m.ClientContestCreatePage })));
 const ClientReferralsPage = lazy(() => import('@pages/ClientReferralsPage').then(m => ({ default: m.ClientReferralsPage })));
@@ -362,6 +363,7 @@ function App() {
                 <Route path="services/edit/:serviceId" element={<CreateServicePage />} />
                 <Route path="portfolio" element={<PortfolioPage />} />
                 <Route path="analytics" element={<AnalyticsPage />} />
+                <Route path="reviews" element={<ReviewsPage />} />
                 <Route path="notifications" element={<NotificationsCenterPage />} />
                 {/* Old Inbox links redirect to the Notifications Center */}
                 <Route path="inbox" element={<Navigate to="notifications" replace />} />
