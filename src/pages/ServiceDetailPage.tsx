@@ -310,7 +310,7 @@ export function ServiceDetailPage() {
           name: user.name || '',
           email: user.email || '',
         },
-        theme: { color: '#14861f' },
+        theme: { color: '#14861F' },
         method: {
           card: true,
           upi: true,

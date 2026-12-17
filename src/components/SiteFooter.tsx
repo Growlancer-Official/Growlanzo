@@ -8,13 +8,13 @@ type SiteFooterProps = {
 };
 
 const FOOT_LINK =
-  'text-sm text-[#F5F4EF]/65 hover:text-white transition-colors duration-200';
+  'text-sm text-[#FCFBF9]/65 hover:text-white transition-colors duration-200';
 const FOOT_HEADING =
-  'mb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F5F4EF]/40';
+  'mb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FCFBF9]/40';
 
 export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
   return (
-    <footer className="bg-[#0B0F0C] text-[#F5F4EF]/65">
+    <footer className="bg-[#0B0F0C] text-[#FCFBF9]/65">
       <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
@@ -27,7 +27,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                 className="h-6 sm:h-7 w-auto group-hover:opacity-90 transition-opacity duration-300"
               />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#F5F4EF]/60">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#FCFBF9]/60">
               Built to reduce hiring noise, protect payments with escrow, and keep collaboration
               structured — so you can focus on the work that matters.
             </p>
@@ -39,13 +39,13 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                 <span className="text-xs font-medium text-[#E6E3DB]">Escrow protected</span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#F5F4EF]/55" />
-                <span className="text-xs font-medium text-[#F5F4EF]/75">India-First</span>
+                <MapPin className="w-3.5 h-3.5 text-[#FCFBF9]/55" />
+                <span className="text-xs font-medium text-[#FCFBF9]/75">India-First</span>
               </div>
             </div>
 
             {/* Honest plan facts, where every visitor can see them. */}
-            <p className="mt-5 max-w-sm text-xs leading-relaxed text-[#F5F4EF]/50">
+            <p className="mt-5 max-w-sm text-xs leading-relaxed text-[#FCFBF9]/50">
               <Link to="/pricing" className="font-semibold text-[#E6E3DB] hover:text-[#E6E3DB]">
                 14-day Premium trial — no card required
               </Link>{' '}
@@ -106,7 +106,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                 <button
                   type="button"
                   onClick={openConsentPreferences}
-                  className="text-sm text-[#F5F4EF]/65 hover:text-white transition-colors duration-200 underline-offset-2 hover:underline"
+                  className="text-sm text-[#FCFBF9]/65 hover:text-white transition-colors duration-200 underline-offset-2 hover:underline"
                 >
                   Cookie preferences
                 </button>
@@ -120,18 +120,18 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             {/* Copyright + legal contact */}
             <div className="text-center lg:text-left">
-              <div className="text-sm text-[#F5F4EF]/55">
+              <div className="text-sm text-[#FCFBF9]/55">
                 &copy; {new Date().getFullYear()}{' '}
-                <span className="font-semibold text-[#F5F4EF]/85">Growlanzo Private Limited (Upcoming)</span>.
+                <span className="font-semibold text-[#FCFBF9]/85">Growlanzo Private Limited (Upcoming)</span>.
                 Growlanzo is our brand name. All rights reserved.
               </div>
-              <div className="mt-2 max-w-2xl text-xs leading-relaxed text-[#F5F4EF]/40">
+              <div className="mt-2 max-w-2xl text-xs leading-relaxed text-[#FCFBF9]/40">
                 Operated from India · Support runs inside the app — every account can open a saved
                 ticket from its dashboard. The assistant replies in seconds, 24/7, and a human
                 follow-up lands on the same ticket.
               </div>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-                <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F5F4EF]/40">
+                <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FCFBF9]/40">
                   Follow us
                 </span>
                 <a
@@ -139,7 +139,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Growlanzo on X (Twitter)"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#F5F4EF]/60 hover:text-white hover:bg-white/10 transition-colors duration-200"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#FCFBF9]/60 hover:text-white hover:bg-white/10 transition-colors duration-200"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -150,7 +150,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Growlanzo on Instagram"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#F5F4EF]/60 hover:text-white hover:bg-white/10 transition-colors duration-200"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#FCFBF9]/60 hover:text-white hover:bg-white/10 transition-colors duration-200"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.844 0 3.204-.012 3.584-.069 4.844-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.844-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.844 0-3.204.013-3.583.07-4.843.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.844-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
@@ -161,7 +161,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Growlanzo on LinkedIn"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#F5F4EF]/60 hover:text-white hover:bg-white/10 transition-colors duration-200"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#FCFBF9]/60 hover:text-white hover:bg-white/10 transition-colors duration-200"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
@@ -175,7 +175,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
               {/* Payment Methods */}
               <div className="flex flex-col items-center gap-2 lg:items-end">
                 <div className="flex flex-wrap items-center justify-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2.5">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F5F4EF]/40">Payments</span>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FCFBF9]/40">Payments</span>
                   {/* Razorpay (primary) */}
                   <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Razorpay">
                     <path fill="#5B8DEF" fillRule="evenodd" d="M22.436 0l-11.91 7.773-1.174 4.276 6.625-4.297L11.65 24h4.391l6.395-24zM14.26 10.098L3.389 17.166 1.564 24h9.008l3.688-13.902Z"/>
@@ -191,7 +191,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                   {/* UPI */}
                   <span className="rounded border border-[#24BA35] bg-[#24BA35] px-1.5 py-0.5 text-[10px] font-semibold text-[#E6E3DB]">UPI</span>
                   {/* Visa */}
-                  <span className="text-xs font-black italic tracking-wide text-[#F5F4EF]/80">VISA</span>
+                  <span className="text-xs font-black italic tracking-wide text-[#FCFBF9]/80">VISA</span>
                   {/* Mastercard */}
                   <svg className="h-4 w-7 shrink-0" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mastercard">
                     <rect width="24" height="16" rx="3" fill="#fff"/>
@@ -200,13 +200,13 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                     <path d="M12 4.2a5 5 0 0 1 0 7.6 5 5 0 0 1 0-7.6z" fill="#FF5F00"/>
                   </svg>
                   {/* Net Banking */}
-                  <span className="text-xs font-medium text-[#F5F4EF]/65">Net Banking</span>
-                  <span className="text-[#F5F4EF]/20 text-xs">|</span>
-                  <span className="inline-flex items-center gap-1 text-xs text-[#F5F4EF]/55">
+                  <span className="text-xs font-medium text-[#FCFBF9]/65">Net Banking</span>
+                  <span className="text-[#FCFBF9]/20 text-xs">|</span>
+                  <span className="inline-flex items-center gap-1 text-xs text-[#FCFBF9]/55">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#E6E3DB]" /> SSL Secured
                   </span>
                 </div>
-                <span className="text-xs text-[#F5F4EF]/40">
+                <span className="text-xs text-[#FCFBF9]/40">
                   Payments processed by Razorpay · contract funds held in Growlanzo escrow
                 </span>
               </div>
@@ -222,7 +222,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                 </button>
                 <button
                   onClick={() => onOpenSignup?.('freelancer')}
-                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-white/20 px-5 text-sm font-semibold text-[#F5F4EF] transition-colors hover:bg-white/10"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-white/20 px-5 text-sm font-semibold text-[#FCFBF9] transition-colors hover:bg-white/10"
                 >
                   Join as Freelancer
                 </button>

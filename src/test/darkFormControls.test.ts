@@ -19,7 +19,7 @@ import path from 'node:path';
  *   2. The popup a `<select>` opens is painted by the browser too, and an
  *      option inside a translucent white select inherits white text — grey
  *      popup in dark, unreadable option in light. Both themes are pinned.
- *   3. Each floating menu remapped to `bg-white` (#0f172a), the SAME colour as
+ *   3. Each floating menu remapped to `bg-white` (#0F172A), the SAME colour as
  *      the card it opens from, so a dropdown read as a flat grey block. The
  *      `menu-surface` hook lifts it one tone in dark and is inert in light.
  *
@@ -89,12 +89,12 @@ describe('dark theme — native form controls', () => {
   it('pins option colours in BOTH themes (the popup is browser-painted)', () => {
     const light = CSS.match(/(^|\n)\s*option,\s*\n\s*optgroup\s*\{(?<body>[^}]*)\}/);
     expect(light, 'option/optgroup has no light-mode colour pair').toBeTruthy();
-    expect(light!.groups!.body).toMatch(/background-color:\s*#ffffff/);
-    expect(light!.groups!.body).toMatch(/color:\s*#0f172a/);
+    expect(light!.groups!.body).toMatch(/background-color:\s*#FFFFFF/);
+    expect(light!.groups!.body).toMatch(/color:\s*#0F172A/);
 
     const dark = CSS.match(/\.dark[^{}]*:where\(option,\s*optgroup\)[^{}]*\{(?<body>[^}]*)\}/);
     expect(dark, 'option/optgroup has no dark-mode colour pair').toBeTruthy();
-    expect(dark!.groups!.body).toMatch(/background-color:\s*#0f172a/);
+    expect(dark!.groups!.body).toMatch(/background-color:\s*#0F172A/);
     expect(dark!.groups!.body).toMatch(/color:\s*#e2e8f0/);
   });
 
@@ -178,7 +178,7 @@ describe('dark theme — the checks themselves are not vacuous', () => {
       .replace(/background-color: #0d1626/g, 'background-color: #121212')
       .replace(/:where\(option,\s*optgroup\)/g, ':where(option-nope, optgroup-nope)')
       .replace(/\.menu-surface/g, '.menu-panel-nope')
-      .replace(/#16233b/g, '#0f172a');
+      .replace(/#16233b/g, '#0F172A');
     expect(stripped).not.toContain('background-color: #0d1626');
     expect(/html\.dark\s+\.menu-surface\s*\{/.test(stripped)).toBe(false);
     expect(/:where\(option,\s*optgroup\)/.test(stripped)).toBe(false);

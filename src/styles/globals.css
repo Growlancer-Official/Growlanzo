@@ -20,7 +20,7 @@
     --chart-tooltip-bg: rgba(15, 23, 42, 0.94);
     --chart-tooltip-text: #f8fafc;
     --chart-shadow: rgba(15, 23, 42, 0.12);
-    --chart-point-fill: #ffffff;
+    --chart-point-fill: #FFFFFF;
   }
 
   .dark {
@@ -32,7 +32,7 @@
     --chart-tooltip-bg: rgba(2, 6, 23, 0.96);
     --chart-tooltip-text: #f1f5f9;
     --chart-shadow: rgba(0, 0, 0, 0.45);
-    --chart-point-fill: #0f172a;
+    --chart-point-fill: #0F172A;
   }
 
   * {
@@ -89,11 +89,11 @@
      opened from either palette lands on a readable pair. */
   option,
   optgroup {
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: #FFFFFF;
+    color: #0F172A;
   }
   .dark :where(option, optgroup) {
-    background-color: #0f172a;
+    background-color: #0F172A;
     color: #e2e8f0;
   }
 
@@ -189,7 +189,7 @@
     height: 1em;
     margin-left: 2px;
     vertical-align: text-bottom;
-    background-color: #24ba35;
+    background-color: #24BA35;
     border-radius: 1px;
     animation: terminalBlink 1s step-end infinite;
   }
@@ -516,7 +516,7 @@
     position: absolute;
     inset: -2px;
     border-radius: 16px;
-    background: linear-gradient(45deg, #24ba35, #3b82f6, #8b5cf6, #f97316);
+    background: linear-gradient(45deg, #24BA35, #3b82f6, #8b5cf6, #f97316);
     background-size: 400% 400%;
     animation: workflowFlow 4s ease infinite;
     opacity: 0;
@@ -572,7 +572,7 @@
     background-color: #070b14;
   }
   .dark :where(.bg-white) {
-    background-color: #0f172a;
+    background-color: #0F172A;
   }
   .dark :where(.bg-white\/50) {
     background-color: rgba(9, 14, 26, 0.5);
@@ -922,7 +922,7 @@
      `from`, `via` and `to` each set different custom properties, so they need
      separate rules — Tailwind's own compiled output for each is mirrored here. */
   .dark :where(.from-white) {
-    --tw-gradient-from: #0f172a var(--tw-gradient-from-position);
+    --tw-gradient-from: #0F172A var(--tw-gradient-from-position);
     --tw-gradient-to: rgba(15, 23, 42, 0) var(--tw-gradient-to-position);
     --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
   }
@@ -933,10 +933,10 @@
   }
   .dark :where(.via-white) {
     --tw-gradient-to: rgba(15, 23, 42, 0) var(--tw-gradient-to-position);
-    --tw-gradient-stops: var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to);
+    --tw-gradient-stops: var(--tw-gradient-from), #0F172A var(--tw-gradient-via-position), var(--tw-gradient-to);
   }
   .dark :where(.to-white) {
-    --tw-gradient-to: #0f172a var(--tw-gradient-to-position);
+    --tw-gradient-to: #0F172A var(--tw-gradient-to-position);
   }
   /* The image-upload drop zone: from-slate-100 via-slate-50 to-slate-200. Its
      `from` was already handled; the `via`/`to` were the light half of it. */
@@ -1078,7 +1078,7 @@
   /* ── Design-system components (their colours are @apply'd, so the class
      names above never appear in the DOM) ────────────────────────────────── */
   .dark :where(.card) {
-    background-color: #0f172a;
+    background-color: #0F172A;
     border-color: #1e2b42;
   }
   .dark :where(.btn-secondary, .btn-outline) {
@@ -1091,7 +1091,7 @@
     border-color: #334155;
   }
   .dark :where(.input) {
-    background-color: #0f172a;
+    background-color: #0F172A;
     border-color: #243349;
     color: #e2e8f0;
   }
@@ -1447,7 +1447,7 @@
 
    Every floating menu — the account menu, the country/industry pickers, the
    per-row "…" menus and the notification panel — remapped to `bg-white`
-   (#0f172a), which is the SAME colour as the card it opens from. Floating over
+   (#0F172A), which is the SAME colour as the card it opens from. Floating over
    near-black with only a border, it read as a flat grey block rather than a
    layer above the page.
 
@@ -1476,7 +1476,7 @@ html.dark .menu-surface :where(button, a).hover\:bg-slate-100:hover {
 
    Light, product-led system: warm off-white canvas (#FCFBF9), near-black ink,
    1px hairlines (#E6E3DB), small radii (8–12px), black primary buttons and a
-   single green accent (#14861f / #24ba35) used only for status and small marks.
+   single green accent (#14861F / #24BA35) used only for status and small marks.
    No glass blur, no coloured gradients, no glow shadows.
 
    The site is light-only (ThemeProvider pins it), so these rules are unlayered
@@ -1486,15 +1486,15 @@ html.dark .menu-surface :where(button, a).hover\:bg-slate-100:hover {
    ════════════════════════════════════════════════════════════════════════════ */
 :root {
   --gz-bg: #fcfbf9;
-  --gz-surface: #ffffff;
-  --gz-surface-2: #f7f6f2;
-  --gz-ink: #0b0f0c;
+  --gz-surface: #FFFFFF;
+  --gz-surface-2: #F7F6F2;
+  --gz-ink: #0B0F0C;
   --gz-ink-2: #2c332e;
-  --gz-muted: #6a716b;
-  --gz-line: #e6e3db;
+  --gz-muted: #6A716B;
+  --gz-line: #E6E3DB;
   --gz-line-2: #efede7;
-  --gz-green: #14861f;
-  --gz-green-bright: #24ba35;
+  --gz-green: #14861F;
+  --gz-green-bright: #24BA35;
   --gz-radius: 12px;
   --gz-radius-sm: 8px;
 }
@@ -1541,7 +1541,7 @@ body::before {
   border-radius: var(--gz-radius-sm);
   border: 1px solid var(--gz-ink);
   background-color: var(--gz-ink);
-  color: #ffffff;
+  color: #FFFFFF;
   font-weight: 700;
   box-shadow: none;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
@@ -1691,7 +1691,7 @@ body::before {
   [class*="from-rose-500 "]
 ) {
   background-image: none !important;
-  background-color: #0b0f0c !important;
+  background-color: #0B0F0C !important;
 }
 
 /* Hero decorative glow blobs are retired with the gradient heroes. */
@@ -1703,7 +1703,7 @@ body::before {
    green chips (bg-emerald-50/100) keep their meaning as status tints. */
 .gz-shell main .bg-emerald-600,
 .gz-shell main .bg-emerald-500 {
-  background-color: #0b0f0c;
+  background-color: #0B0F0C;
 }
 .gz-shell main .hover\:bg-emerald-700:hover,
 .gz-shell main .hover\:bg-emerald-600:hover {
@@ -1731,14 +1731,14 @@ body::before {
 }
 /* Flat navy panels become the console's near-black band. */
 .gz-shell main .bg-slate-900 {
-  background-color: #0b0f0c;
+  background-color: #0B0F0C;
   background-image: none;
 }
 /* Old emerald→teal gradient panels become the same near-black band; the
    decorative blurred colour blobs inside them are removed. */
 .gz-shell main [class*="from-emerald-950"]:not(.gz-hero) {
   background-image: none !important;
-  background-color: #0b0f0c !important;
+  background-color: #0B0F0C !important;
   border-radius: 16px !important;
   box-shadow: none !important;
 }

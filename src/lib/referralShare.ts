@@ -232,7 +232,7 @@ export async function createReferralInviteCard(ctx: ReferralShareContext): Promi
     );
     ctx2d.restore();
   } else {
-    ctx2d.fillStyle = '#14861f';
+    ctx2d.fillStyle = '#14861F';
     ctx2d.font = 'bold 56px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
     ctx2d.textAlign = 'center';
     ctx2d.textBaseline = 'middle';
@@ -290,7 +290,7 @@ export async function createReferralInviteCard(ctx: ReferralShareContext): Promi
   ctx2d.font = '22px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
   bullets.forEach((line, index) => {
     const y = 420 + index * 44;
-    ctx2d.fillStyle = '#24ba35';
+    ctx2d.fillStyle = '#24BA35';
     ctx2d.beginPath();
     ctx2d.arc(788, y - 7, 7, 0, Math.PI * 2);
     ctx2d.fill();
