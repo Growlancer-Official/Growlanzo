@@ -7,6 +7,8 @@ interface CategoriesSectionProps {
   /** 'browse' mode: show categories as a responsive card grid with count badges */
   /** 'select' mode: show categories as selectable cards for form fields */
   mode: 'browse' | 'select';
+  /** When true, browse mode renders as a horizontal slide carousel (homepage). */
+  carousel?: boolean;
   /** For 'select' mode: currently selected category name */
   selectedCategory?: string;
   /** For 'select' mode: callback when category is selected */
@@ -17,6 +19,7 @@ interface CategoriesSectionProps {
 
 export function CategoriesSection({
   mode,
+  carousel = false,
   selectedCategory,
   onSelectCategory,
   maxInitial = 0,
@@ -195,6 +198,68 @@ export function CategoriesSection({
     );
   }
 
+  // ─── BROWSE MODE: classic grid (non-carousel pages like /categories) ───
+  if (!carousel) {
+    return (
+      <div>
+        {loading ? (
+          <div className="flex items-center justify-center py-8">
+            <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
+          </div>
+        ) : displayCategories.length === 0 ? (
+          <div className="text-center py-8">
+            <Layers className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+            <p className="text-slate-500">No categories found</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2 content-start">
+            {displayCategories.map((cat) => {
+              const meta = resolveCategoryMeta(cat.name);
+              const Icon = meta.icon;
+              const catCount = counts[cat.name] ?? 0;
+              return (
+                <div
+                  key={cat.id}
+                  className="group cursor-default rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_4px_12px_-4px_rgba(20,134,31,0.12)] sm:p-5"
+                >
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-slate-50 text-slate-700 mb-3 ring-1 ring-slate-200 transition-colors duration-200 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:ring-emerald-200">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="flex items-center gap-3 mb-1">
+                    <h2 className="font-semibold text-slate-900 text-sm leading-tight">{cat.name}</h2>
+                    {catCount > 0 && (
+                      <span className="px-1.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 rounded-md flex-shrink-0">
+                        {catCount}
+                      </span>
+                    )}
+                  </div>
+                  {cat.description && (
+                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">{cat.description}</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {showToggleButton && !loading && (
+          <button
+            onClick={() => setShowAll(!showAll)}
+            className="mt-6 w-full py-3 text-sm font-semibold text-slate-900 hover:bg-white rounded-lg border border-slate-200 transition-all flex items-center justify-center gap-3 group bg-white"
+          >
+            <span className="transition-transform duration-300 inline-flex items-center gap-3">
+              {showAll ? (
+                <>Show Less <ChevronUp className="w-4 h-4 transition-transform duration-300 rotate-0" /></>
+              ) : (
+                <>Show All Categories ({sortedCategories.length}) <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" /></>
+              )}
+            </span>
+          </button>
+        )}
+      </div>
+    );
+  }
+
   // ─── BROWSE MODE: sliding carousel of category cards ───
   const scrollBy = (dir: -1 | 1) => {
     const el = scrollRef.current;
@@ -268,21 +333,6 @@ export function CategoriesSection({
         </div>
       )}
 
-      {/* Show More / Show Less with slide animation */}
-      {showToggleButton && !loading && (
-        <button
-          onClick={() => setShowAll(!showAll)}
-          className="mt-6 w-full py-3 text-sm font-semibold text-slate-900 hover:bg-white rounded-lg border border-slate-200 transition-all flex items-center justify-center gap-3 group bg-white"
-        >
-          <span className="transition-transform duration-300 inline-flex items-center gap-3">
-            {showAll ? (
-              <>Show Less <ChevronUp className="w-4 h-4 transition-transform duration-300 rotate-0" /></>
-            ) : (
-              <>Show All Categories ({sortedCategories.length}) <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" /></>
-            )}
-          </span>
-        </button>
-      )}
     </div>
   );
 }
