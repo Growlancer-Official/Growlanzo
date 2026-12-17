@@ -216,7 +216,7 @@ function ProductWindowSection() {
         <div
           role="img"
           aria-label="Preview of a Growlanzo project workspace: milestones held in escrow, released on approval, with an activity feed and Razorpay payment method."
-          className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(11,15,12,0.04),0_28px_60px_-18px_rgba(11,15,12,0.16),0_60px_120px_-40px_rgba(11,15,12,0.10)]"
+          className="overflow-hidden rounded-xl border border-slate-200 bg-white"
         >
           {/* Window chrome */}
           <div className="relative flex h-11 items-center border-b border-slate-200 bg-slate-50 px-4">
@@ -675,7 +675,7 @@ function HowItWorksVideoSection() {
           subtitle="A quick walkthrough of how clients and freelancers work together on Growlanzo."
         />
 
-        <div className="mx-auto max-w-5xl rounded-2xl border border-slate-200 bg-white p-2  sm:p-2.5">
+        <div className="mx-auto max-w-5xl rounded-xl border border-slate-200 bg-white p-2 sm:p-2.5">
           <div className="overflow-hidden rounded-xl bg-slate-950">
             <video
               autoPlay
@@ -1432,7 +1432,7 @@ function PreviewCarousel() {
     <section className="relative py-4 sm:py-6">
       <div className={CONTAINER}>
         <div
-          className="relative overflow-hidden rounded-2xl transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="relative overflow-hidden rounded-xl transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ height: height ? `${height}px` : undefined }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -1463,14 +1463,14 @@ function PreviewCarousel() {
           <button
             onClick={() => go(idx - 1)}
             aria-label="Previous preview"
-            className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm transition hover:bg-white"
+            className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 transition hover:bg-white"
           >
             ‹
           </button>
           <button
             onClick={() => go(idx + 1)}
             aria-label="Next preview"
-            className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm transition hover:bg-white"
+            className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 transition hover:bg-white"
           >
             ›
           </button>
