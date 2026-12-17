@@ -12,7 +12,7 @@ export function ContactPage() {
   return (
     <div className="min-h-screen bg-slate-50 font-sans pb-24">
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200/50">
+      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -28,7 +28,7 @@ export function ContactPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="gz-hero relative py-10 overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white border-b border-emerald-900/30">
+      <section className="gz-hero relative py-10 overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white border-b border-white/10">
         <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
 
@@ -38,7 +38,7 @@ export function ContactPage() {
             AI Support
           </span>
           <h1 className="font-display text-4xl sm:text-5xl font-black tracking-tight leading-none">
-            We're here to <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">help you grow</span>
+            We're here to <span className="text-emerald-300">help you grow</span>
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-medium leading-relaxed">
             Get instant answers from our AI support assistant. Real-time help whenever you need it.

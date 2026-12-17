@@ -36,7 +36,7 @@ export function PhilosophyPage() {
   return (
     <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
       {/* Symmetrical Header */}
-      <header className="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200/50">
+      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -52,7 +52,7 @@ export function PhilosophyPage() {
       </header>
 
       {/* Hero section */}
-      <section className="gz-hero relative py-24 overflow-hidden bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 text-white border-b border-emerald-900/30">
+      <section className="gz-hero relative py-24 overflow-hidden bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 text-white border-b border-white/10">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl -ml-40 -mb-20"></div>
 
@@ -62,7 +62,7 @@ export function PhilosophyPage() {
             Foundational Philosophy
           </span>
           <h1 className="font-display text-4xl sm:text-7xl font-black tracking-tight leading-none">
-            Rewriting the rules of <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">remote partnership</span>
+            Rewriting the rules of <span className="text-emerald-300">remote partnership</span>
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-medium leading-relaxed">
             Traditional freelancing is noisy, fragmented, and full of friction. Growlanzo is built from first principles to bridge the gap between clients and creators.

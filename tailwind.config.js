@@ -10,7 +10,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: '#FFF8EE',
+        cream: '#FCFBF9',
         ink: '#0F172A',
         muted: '#475569',
         // Growlanzo brand scale — sampled directly from the "zo" of the final

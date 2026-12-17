@@ -71,7 +71,7 @@ const FONT =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 
 const TONES = {
-  neutral: { accent: '#12211a', wash: '#f3f2ee', border: '#e3e0d6', text: '#3d4a41' },
+  neutral: { accent: '#0b0f0c', wash: '#f7f6f2', border: '#e6e3db', text: '#6a716b' },
   success: { accent: '#14861f', wash: '#edf7ee', border: '#cfe6d2', text: '#14531c' },
   warning: { accent: '#b45309', wash: '#fdf6e8', border: '#efdcb8', text: '#7a4a08' },
   danger: { accent: '#b3261e', wash: '#fbeeec', border: '#efd0cb', text: '#7f1d17' },
@@ -80,11 +80,11 @@ const TONES = {
 export type EmailTone = keyof typeof TONES;
 
 // Editorial palette shared by the shell and the body.
-const INK = '#12211a';
-const MUTED = '#5d6b62';
-const FAINT = '#8a938c';
-const LINE = '#e6e4dc';
-const PAPER = '#f4f3ef';
+const INK = '#0b0f0c';
+const MUTED = '#6a716b';
+const FAINT = '#8a918b';
+const LINE = '#e6e3db';
+const PAPER = '#fcfbf9';
 const CARD = '#ffffff';
 const SERIF = "Georgia, 'Times New Roman', Times, serif";
 
@@ -121,7 +121,7 @@ function footerHtml(): string {
     `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="color:#14861f;font-size:11px;text-decoration:none;padding:0 6px;">${label}</a>`;
   return `
   <tr>
-  <td style="padding:22px 34px 26px;background:#faf9f5;border-top:1px solid ${LINE};border-radius:0 0 8px 8px;">
+  <td style="padding:22px 34px 26px;background:#f7f6f2;border-top:1px solid ${LINE};border-radius:0 0 12px 12px;">
     <p style="margin:0 0 6px;color:${INK};font-size:12px;font-weight:700;">Growlanzo</p>
     <p style="margin:0 0 12px;color:${FAINT};font-size:11px;line-height:18px;">
       Escrow-protected contracts &middot; Flat 5% commission &middot; Merit-based matching<br />
@@ -174,8 +174,8 @@ export function brandedEmailHtml(params: {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${PAPER};">
     <tr>
       <td align="center" style="padding:32px 12px 40px;">
-        <table role="presentation" class="card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:${CARD};border-radius:8px;box-shadow:0 1px 2px rgba(20,40,25,.06),0 10px 30px rgba(20,40,25,.06);">
-          <tr><td style="height:4px;background:${tone.accent};font-size:0;line-height:0;border-radius:8px 8px 0 0;">&nbsp;</td></tr>
+        <table role="presentation" class="card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:${CARD};border-radius:12px;box-shadow:0 1px 2px rgba(11,15,12,.04),0 12px 28px -12px rgba(11,15,12,.10);">
+          <tr><td style="height:4px;background:${tone.accent};font-size:0;line-height:0;border-radius:12px 12px 0 0;">&nbsp;</td></tr>
           <tr>
             <td class="pad" style="padding:26px 34px 0;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -995,7 +995,7 @@ export function renderEmail(event: EmailEventKey, data: EmailData = {}): Rendere
     ? `
     <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px;">
       <tr>
-        <td style="background:${tone.accent};border-radius:4px;padding:15px 26px;" bgcolor="${tone.accent}">
+        <td style="background:${tone.accent};border-radius:8px;padding:15px 26px;" bgcolor="${tone.accent}">
           <a href="${escapeHtml(abs(cta.path))}" target="_blank" rel="noopener noreferrer"
              style="display:inline-block;color:#ffffff;text-decoration:none;font-family:${FONT};font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;">
             ${escapeHtml(cta.label)} &rarr;

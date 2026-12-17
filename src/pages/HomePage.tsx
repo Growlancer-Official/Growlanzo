@@ -3,8 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ROUTES } from '../routes';
 import {
-  ArrowRight, CheckCircle2, Clock3, IndianRupee, Loader2, LockKeyhole, Package, Search,
-  SlidersHorizontal, Sparkles, Star, Trophy,
+  ArrowRight, Bot, CheckCircle2, Clock3, IndianRupee, Loader2, LockKeyhole, Package, Search,
+  SlidersHorizontal, Sparkles, Star, Target, Trophy, Users,
 } from 'lucide-react';
 import { useCategories } from '../hooks/useCategories';
 import { useCountries } from '../hooks/useCountries';
@@ -493,6 +493,169 @@ function ProductBentoSection() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════
+// Unique to Growlanzo — sample previews of features other markets lack
+// ═══════════════════════════════════════════════════════════════
+function UniqueFeaturesSection() {
+  const aiMatches = [
+    { name: 'Meera K.', role: 'UI/UX Designer', score: '94', why: 'Past work in SaaS landing pages; available this week', pro: true },
+    { name: 'Aarav S.', role: 'Full-stack Developer', score: '88', why: 'React + Node shipping history; 4 similar projects', pro: false },
+    { name: 'Priya R.', role: 'Copywriter', score: '82', why: 'B2B SaaS tone; 12 case studies on file', pro: false },
+  ];
+
+  const teamRoles = [
+    { role: 'Product Designer', name: 'Meera K.', status: 'Funded', amt: '₹28,000', tone: 'bg-emerald-50 text-emerald-700' },
+    { role: 'Front-end Dev', name: 'Aarav S.', status: 'In escrow', amt: '₹40,000', tone: 'bg-emerald-50 text-emerald-700' },
+    { role: 'QA Engineer', name: 'Rohan V.', status: 'Pending', amt: '₹12,000', tone: 'bg-orange-50 text-orange-700' },
+  ];
+
+  return (
+    <section className={SECTION_PADDING}>
+      <div className={CONTAINER}>
+        <SectionHeading
+          eyebrow="Only on Growlanzo"
+          title="Features you will not find on other marketplaces"
+          subtitle="AI matching on both sides and per-role team contracts are built into the product — not bolted on. Every preview below uses sample data."
+        />
+
+        <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+          {/* AI matching — sample preview */}
+          <div className={`${CARD} flex flex-col overflow-hidden`}>
+            <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3">
+              <div className="flex items-center gap-2">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900">
+                  <Bot className="h-[14px] w-[14px]" />
+                </span>
+                <div>
+                  <div className="text-sm font-bold text-slate-900">AI matching, both sides</div>
+                  <div className="font-mono text-[9px] uppercase tracking-[0.08em] text-slate-400">Sample preview</div>
+                </div>
+              </div>
+              <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.06em] text-slate-500">
+                Worked example
+              </span>
+            </div>
+
+            <div className="flex-1 p-5">
+              <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 p-3.5">
+                <div className="font-mono text-[9px] uppercase tracking-[0.08em] text-slate-400">Client brief</div>
+                <div className="mt-1 text-sm font-semibold text-slate-900">Landing page redesign for a SaaS startup</div>
+                <div className="mt-1 text-[12px] text-slate-500">Budget ₹65,000 · 3 milestones · Due in 4 weeks</div>
+              </div>
+
+              <div className="mb-2 flex items-center justify-between">
+                <div className="text-xs font-bold text-slate-900">Ranked shortlist</div>
+                <div className="font-mono text-[9px] text-slate-400">Score · reason shown</div>
+              </div>
+
+              <div className="space-y-2">
+                {aiMatches.map((m) => (
+                  <div key={m.name} className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-700">
+                      {m.name.split(' ').map((p) => p[0]).join('')}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-semibold text-slate-900">{m.name}</span>
+                        {m.pro && <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[8px] font-medium text-emerald-700">PRO</span>}
+                        <span className="ml-auto font-mono text-[11px] font-bold text-emerald-700">{m.score}</span>
+                      </div>
+                      <div className="text-[11px] text-slate-500">{m.role}</div>
+                      <div className="mt-1 text-[11.5px] leading-snug text-slate-600">{m.why}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/60 px-3.5 py-2.5 text-[12px] text-emerald-800">
+                <Target className="h-3.5 w-3.5 shrink-0" />
+                <span>
+                  Freelancers see the same matching in reverse — relevant briefs reach them without bidding.
+                </span>
+              </div>
+            </div>
+
+            <div className="border-t border-slate-200 bg-slate-50 px-5 py-3 text-[11.5px] text-slate-500">
+              Ranking is based on skills, availability and past work. Payment never changes it.
+            </div>
+          </div>
+
+          {/* Team projects — sample preview */}
+          <div className={`${CARD} flex flex-col overflow-hidden`}>
+            <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3">
+              <div className="flex items-center gap-2">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900">
+                  <Users className="h-[14px] w-[14px]" />
+                </span>
+                <div>
+                  <div className="text-sm font-bold text-slate-900">Team project, per role</div>
+                  <div className="font-mono text-[9px] uppercase tracking-[0.08em] text-slate-400">Sample preview</div>
+                </div>
+              </div>
+              <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.06em] text-slate-500">
+                Worked example
+              </span>
+            </div>
+
+            <div className="flex-1 p-5">
+              <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 p-3.5">
+                <div className="font-mono text-[9px] uppercase tracking-[0.08em] text-slate-400">One project, three roles</div>
+                <div className="mt-1 text-sm font-semibold text-slate-900">E-commerce rebuild</div>
+                <div className="mt-1 text-[12px] text-slate-500">One client · three freelancers · three contracts</div>
+              </div>
+
+              <div className="mb-2 flex items-center justify-between">
+                <div className="text-xs font-bold text-slate-900">Per-role escrow</div>
+                <div className="font-mono text-[9px] text-slate-400">Funded · released on its own</div>
+              </div>
+
+              <div className="overflow-hidden rounded-lg border border-slate-200">
+                <div className="grid grid-cols-[1fr_92px_88px] gap-2 border-b border-slate-200 bg-slate-50 px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.08em] text-slate-400">
+                  <span>Role</span><span className="text-right">Amount</span><span className="text-right">Status</span>
+                </div>
+                {teamRoles.map((r) => (
+                  <div key={r.role} className="grid grid-cols-[1fr_92px_88px] items-center gap-2 border-b border-slate-100 px-3.5 py-3 last:border-b-0">
+                    <div className="min-w-0">
+                      <div className="truncate text-[12.5px] font-bold text-slate-900">{r.role}</div>
+                      <div className="truncate text-[10.5px] text-slate-400">{r.name}</div>
+                    </div>
+                    <div className="text-right font-mono text-[11px] text-slate-700">{r.amt}</div>
+                    <div className="text-right">
+                      <span className={`inline-flex rounded px-1.5 py-1 font-mono text-[8.5px] font-medium tracking-wide ${r.tone}`}>{r.status}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-2 text-[11.5px]">
+                {[
+                  ['Independent contracts', 'One per role, never a mega-contract.'],
+                  ['Per-role escrow', 'Each role funds and releases on its own.'],
+                  ['Same 5%', 'Per contract — no separate team fee.'],
+                  ['Shared workspace', 'Client sees every role in one project.'],
+                ].map(([t, d]) => (
+                  <div key={t} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <div className="text-xs font-semibold text-slate-900">{t}</div>
+                    <div className="mt-0.5 text-[11px] leading-snug text-slate-600">{d}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-t border-slate-200 bg-slate-50 px-5 py-3 text-[11.5px] text-slate-500">
+              One delayed member never freezes the rest of the team.
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-6 text-center font-mono text-[10.5px] uppercase tracking-[0.08em] text-slate-400">
+          Sample previews with worked examples — not live platform data
+        </p>
       </div>
     </section>
   );
@@ -1246,6 +1409,7 @@ export function HomePage() {
       <HeroSection onOpenSignup={handleOpenSignup} members={raw.members} countries={raw.countries} />
       <ProductWindowSection />
       <ProductBentoSection />
+      <UniqueFeaturesSection />
       <CategoriesSection onOpenSignup={handleOpenSignup} />
       <LiveServicesSection />
       <HomeContestsSection />

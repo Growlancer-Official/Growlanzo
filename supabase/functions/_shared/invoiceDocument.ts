@@ -16,14 +16,14 @@ export const BRAND = {
   support: 'support@growlanzo.com',
 }
 
-const INK = rgb(0.06, 0.09, 0.16)
-const SOFT = rgb(0.39, 0.45, 0.55)
-const LINE = rgb(0.88, 0.91, 0.94)
+const INK = rgb(0.043, 0.059, 0.047)
+const SOFT = rgb(0.416, 0.443, 0.42)
+const LINE = rgb(0.902, 0.89, 0.859)
 const PAPER = rgb(1, 1, 1)
-const DARK = rgb(0.043, 0.137, 0.102)
-const GREEN = rgb(0.063, 0.525, 0.122)
-const MINT = rgb(0.85, 0.96, 0.87)
-const MINT_INK = rgb(0.04, 0.35, 0.08)
+const DARK = rgb(0.043, 0.059, 0.047)
+const GREEN = rgb(0.078, 0.525, 0.122)
+const MINT = rgb(0.93, 0.97, 0.93)
+const MINT_INK = rgb(0.08, 0.33, 0.1)
 
 export type InvoiceRow = Record<string, unknown>
 
@@ -392,10 +392,10 @@ export function renderInvoiceHtml(m: InvoiceModel): string {
 <style>
   *{box-sizing:border-box;margin:0}
   @page{size:A4;margin:0}
-  body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#eef2f7;color:#0f172a;padding:28px 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .sheet{max-width:780px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 36px rgba(15,23,42,.10)}
+  body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fcfbf9;color:#0b0f0c;padding:28px 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(11,15,12,.04),0 12px 28px -12px rgba(11,15,12,.10)}
   .head{position:relative;display:flex;justify-content:space-between;gap:16px;padding:34px 38px 22px;color:#fff}
-  .head:before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#0b1f17 0%,#104a1a 60%,#14861f 100%)}
+  .head:before{content:'';position:absolute;inset:0;background:#0b0f0c}
   .head>*{position:relative;z-index:1}
   .brand{font-size:25px;font-weight:800;letter-spacing:-.5px}
   .brand-tag{font-size:11px;color:#bbefb4;opacity:.9;margin-top:3px}

@@ -152,7 +152,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
       {/* Public header + hero — shown on standalone /help-center page */}
       {!dashboard && (
         <>
-          <header className="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200/50">
+          <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
             <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
               <Link to="/" className="flex items-center gap-3">
                 <BrandLogo variant="wordmark" className="h-8 sm:h-9 w-auto" />
@@ -167,7 +167,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
             </div>
           </header>
 
-          <section className="gz-hero relative py-8 sm:py-24 overflow-hidden bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white border-b border-emerald-900/30">
+          <section className="gz-hero relative py-8 sm:py-24 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
             <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
             <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
 
@@ -177,7 +177,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
                 Knowledge Base
               </span>
               <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight leading-none">
-                How can we <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">help you succeed?</span>
+                How can we <span className="text-emerald-300">help you succeed?</span>
               </h1>
               <p className="text-slate-300 text-base sm:text-lg max-w-xl mx-auto font-medium">
                 Search our comprehensive, real-time guide system for questions about canvases, escrow protection, AI matching, and payouts.
