@@ -482,7 +482,7 @@ export function CreateServicePage() {
                   required
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                   placeholder="e.g., I will build a professional React website for your business" aria-label="e.g., I will build a professional React website for your business" />
                 <AIGenerateModal
                   field="service_title"
@@ -518,7 +518,7 @@ export function CreateServicePage() {
                 rows={8}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all resize-none"
                 placeholder="Describe your service in detail. Include what you deliver, your process, and what makes you unique..." aria-label="Describe your service in detail. Include what you deliver, your process, and what makes you unique..." />
               <div className="mt-2 flex items-center gap-3">
                 <AIGenerateModal
@@ -550,7 +550,7 @@ export function CreateServicePage() {
                 required
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
               >
                 <option value="">Select category</option>
                 {categories.map((cat) => (
@@ -604,7 +604,7 @@ export function CreateServicePage() {
               value={skillInput}
               onChange={(e) => setSkillInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddSkill(skillInput))}
-              className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+              className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
               placeholder="Type a skill and press Enter — e.g., React Native, Figma, SEO" aria-label="Type a skill and press Enter — e.g., React Native, Figma, SEO" />
             <button
               type="button"
@@ -669,7 +669,7 @@ export function CreateServicePage() {
                 <div
                   key={pkg.tier}
                   className={`relative rounded-xl border p-4 flex flex-col gap-3 ${meta.accent} ${
-                    isPopular ? 'border-[#EAF5EA] ring-2 ring-emerald-100' : ''
+                    isPopular ? 'border-[#EAF5EA] ring-2 ring-[#EAF5EA]' : ''
                   }`}
                 >
                   {isPopular && (
@@ -693,7 +693,7 @@ export function CreateServicePage() {
                         step="1"
                         value={pkg.price > 0 ? pkg.price : ''}
                         onChange={(e) => updatePackage(pkg.tier, { price: parseFloat(e.target.value) || 0 })}
-                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white font-bold text-[#0B0F0C]"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all bg-white font-bold text-[#0B0F0C]"
                         placeholder="e.g. 500"
                         required aria-label="e.g. 500" />
                     </div>
@@ -706,7 +706,7 @@ export function CreateServicePage() {
                       value={pkg.title}
                       onChange={(e) => updatePackage(pkg.tier, { title: e.target.value })}
                       aria-label={`${meta.label} package — custom name (optional)`}
-                      className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
+                      className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all bg-white"
                       placeholder={meta.label}
                     />
                   </div>
@@ -723,7 +723,7 @@ export function CreateServicePage() {
                           const v = e.target.value;
                           updatePackage(pkg.tier, { delivery_days: v === '' ? 0 : Math.max(0, parseInt(v) || 0) });
                         }}
-                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all bg-white"
                       />
                     </div>
                     <div>
@@ -737,7 +737,7 @@ export function CreateServicePage() {
                           const v = e.target.value;
                           updatePackage(pkg.tier, { revisions: v === '' ? 0 : Math.max(0, parseInt(v) || 0) });
                         }}
-                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all bg-white"
                       />
                     </div>
                   </div>
@@ -753,7 +753,7 @@ export function CreateServicePage() {
                             value={d}
                             onChange={(e) => updatePackageDeliverable(pkg.tier, i, e.target.value)}
                             aria-label={`${meta.label} package — deliverable ${i + 1}`}
-                            className="flex-1 px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white text-sm"
+                            className="flex-1 px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all bg-white text-sm"
                             placeholder={i === 0 ? `e.g., ${meta.label} design with 3 pages` : 'Another deliverable'}
                           />
                           <button
@@ -851,7 +851,7 @@ export function CreateServicePage() {
                 onChange={(e) => setAddonInput({ ...addonInput, title: e.target.value })}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddAddon())}
                 aria-label="Add-on name"
-                className="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 placeholder="e.g., 48-hour fast delivery"
               />
               <input
@@ -862,7 +862,7 @@ export function CreateServicePage() {
                 onChange={(e) => setAddonInput({ ...addonInput, price: e.target.value })}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddAddon())}
                 aria-label="Add-on price"
-                className="w-28 px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="w-28 px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 placeholder={`Price ${currencySymbol()}`}
               />
               <button
@@ -930,7 +930,7 @@ export function CreateServicePage() {
                 value={featureInput}
                 onChange={(e) => setFeatureInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddFeature())}
-                className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 placeholder="e.g., Responsive design, SEO optimization, 24/7 support" aria-label="e.g., Responsive design, SEO optimization, 24/7 support" />
               <button
                 type="button"
@@ -986,7 +986,7 @@ export function CreateServicePage() {
                 value={tagInput}
                 onChange={(e) => setTagInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleCustomTag())}
-                className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 placeholder="Type a tag and press Enter" aria-label="Type a tag and press Enter" />
               <button
                 type="button"
@@ -1051,7 +1051,7 @@ export function CreateServicePage() {
               rows={4}
               value={formData.requirements}
               onChange={(e) => setFormData({ ...formData, requirements: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all resize-none"
               placeholder="e.g., Brand assets, content, access to hosting, project brief, timeline requirements..." aria-label="e.g., Brand assets, content, access to hosting, project brief, timeline requirements..." />
             <p className="text-xs text-[#6A716B] mt-1">List any materials or information you need from the client to start the project</p>
           </div>

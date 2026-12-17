@@ -295,7 +295,7 @@ export function ClientPostProjectPage() {
                   required
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="flex-1 px-3 py-2.5 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-sm"
+                  className="flex-1 px-3 py-2.5 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all text-sm"
                   placeholder="e.g., Build a React Native Mobile App" aria-label="e.g., Build a React Native Mobile App" />
                 <AIGenerateModal
                   field="project_title"
@@ -326,7 +326,7 @@ export function ClientPostProjectPage() {
                 rows={4}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none text-sm"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all resize-none text-sm"
                 placeholder="Describe your project in detail. Include requirements, deliverables, and any specific skills needed..." aria-label="Describe your project in detail. Include requirements, deliverables, and any specific skills needed..." />
               <div className="mt-2 flex items-center gap-3">
                 <AIGenerateModal
@@ -361,7 +361,7 @@ export function ClientPostProjectPage() {
                   required
                   value={formData.experience_level}
                   onChange={(e) => setFormData({ ...formData, experience_level: e.target.value as 'entry' | 'intermediate' | 'expert' })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 >
                   <option value="entry">Entry Level</option>
                   <option value="intermediate">Intermediate</option>
@@ -375,7 +375,7 @@ export function ClientPostProjectPage() {
                   aria-label="Project deadline"
                   value={formData.deadline}
                   onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 />
               </div>
             </div>
@@ -398,7 +398,7 @@ export function ClientPostProjectPage() {
               max="100000"
               value={formData.budget}
               onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-              className="w-full px-3 py-2.5 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-sm"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all text-sm"
               placeholder="e.g., 10000" aria-label="e.g., 10000" />
             <p className="text-xs text-[#6A716B] mt-1.5">
               Set the budget you're willing to pay for this project ({formatCurrency(500)} – {formatCurrency(100000)}).

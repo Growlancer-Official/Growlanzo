@@ -368,7 +368,7 @@ export function ClientProposalsPage() {
                     title="View freelancer profile"
                     className="shrink-0"
                   >
-                    <div className="w-10 h-10 rounded-full bg-[#F7F6F2] flex items-center justify-center overflow-hidden hover:ring-2 hover:ring-emerald-400 transition-all">
+                    <div className="w-10 h-10 rounded-full bg-[#F7F6F2] flex items-center justify-center overflow-hidden hover:ring-2 hover:ring-[#24BA35] transition-all">
                       {proposal.freelancer?.avatar ? (
                         <img src={proposal.freelancer.avatar} alt={proposal.freelancer.name} />
                       ) : (

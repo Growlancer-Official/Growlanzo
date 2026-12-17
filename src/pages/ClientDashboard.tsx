@@ -547,7 +547,7 @@ export default function ClientDashboard() {
               </div>
               <Link
                 to="/client/matches"
-                className="inline-block text-emerald-50 text-xs font-medium hover:text-white underline underline-offset-2"
+                className="inline-block text-[#EAF5EA] text-xs font-medium hover:text-white underline underline-offset-2"
               >
                 View all matches →
               </Link>

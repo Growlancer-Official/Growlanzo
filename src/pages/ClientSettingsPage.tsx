@@ -1170,7 +1170,7 @@ export function ClientSettingsPage() {
                         onClick={() => setCompanyData({ ...companyData, account_type: 'individual' })}
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-semibold transition-all ${
                           companyData.account_type === 'individual'
-                            ? 'border-[#14861F] bg-[#EAF5EA] text-[#14861F] ring-2 ring-emerald-200'
+                            ? 'border-[#14861F] bg-[#EAF5EA] text-[#14861F] ring-2 ring-[#EAF5EA]'
                             : 'border-[#E6E3DB] bg-white text-[#0B0F0C] hover:border-[#E6E3DB]'
                         }`}
                       >
@@ -1202,7 +1202,7 @@ export function ClientSettingsPage() {
                       </label>
                       <input type="text" value={companyData.company_name} onChange={(e) => setCompanyData({ ...companyData, company_name: e.target.value })}
                         aria-label="Company name"
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="Your company name" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" placeholder="Your company name" />
                     </div>
                     {companyData.account_type === 'business' && (
                       <div>
@@ -1221,7 +1221,7 @@ export function ClientSettingsPage() {
                           className={`w-full px-4 py-3 rounded-xl border outline-none transition-all font-mono tracking-wider ${
                             gstError
                               ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-200'
-                              : 'border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200'
+                              : 'border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA]'
                           }`} aria-label="e.g. 27AABCS1234F1Z5" />
                         {gstError ? (
                           <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1">
@@ -1252,14 +1252,14 @@ export function ClientSettingsPage() {
                     <div className="relative">
                       <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
                       <input type="url" value={companyData.website} onChange={(e) => setCompanyData({ ...companyData, website: e.target.value })}
-                        className="w-full pl-12 pr-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="https://yourcompany.com" aria-label="https://yourcompany.com" />
+                        className="w-full pl-12 pr-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" placeholder="https://yourcompany.com" aria-label="https://yourcompany.com" />
                     </div>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Company Size</label>
                       <select value={companyData.size} onChange={(e) => setCompanyData({ ...companyData, size: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all">
                         <option value="1-10">1-10 employees</option>
                         <option value="11-50">11-50 employees</option>
                         <option value="51-200">51-200 employees</option>
@@ -1273,14 +1273,14 @@ export function ClientSettingsPage() {
                         <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
                         <input type="text" value={companyData.location} onChange={(e) => setCompanyData({ ...companyData, location: e.target.value })}
                           aria-label="Company location"
-                          className="w-full pl-12 pr-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="City, Country" />
+                          className="w-full pl-12 pr-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" placeholder="City, Country" />
                       </div>
                     </div>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Description</label>
                     <textarea rows={4} value={companyData.description} onChange={(e) => setCompanyData({ ...companyData, description: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none" placeholder="Tell freelancers about your company..." aria-label="Tell freelancers about your company..." />
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all resize-none" placeholder="Tell freelancers about your company..." aria-label="Tell freelancers about your company..." />
                   </div>
                   <div className="flex justify-end">
                     <button type="submit" disabled={saving}
@@ -1357,7 +1357,7 @@ export function ClientSettingsPage() {
                               onChange={(e) => setNameDraft(e.target.value)}
                               autoFocus
                               maxLength={60}
-                              className="w-full sm:w-64 min-w-0 px-3 py-2 rounded-lg border border-[#EAF5EA] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium text-[#0B0F0C]" aria-label="Text input" />
+                              className="w-full sm:w-64 min-w-0 px-3 py-2 rounded-lg border border-[#EAF5EA] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none text-sm font-medium text-[#0B0F0C]" aria-label="Text input" />
                             <button
                               type="submit"
                               disabled={savingName}
@@ -1426,7 +1426,7 @@ export function ClientSettingsPage() {
                         onChange={(e) => setNewEmail(e.target.value)}
                         placeholder="you@newcompany.com"
                         autoComplete="email"
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="you@newcompany.com" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" aria-label="you@newcompany.com" />
                     </div>
                     <button
                       type="submit"
@@ -1466,14 +1466,14 @@ export function ClientSettingsPage() {
                         onChange={(e) => setInviteEmail(e.target.value)}
                         placeholder="colleague@company.com"
                         autoComplete="off"
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="colleague@company.com" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" aria-label="colleague@company.com" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Role</label>
                       <select
                         value={inviteRole}
                         onChange={(e) => setInviteRole(e.target.value as 'freelancer' | 'client')}
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all bg-white"
                       >
                         <option value="freelancer">Freelancer</option>
                         <option value="client">Client</option>
@@ -1596,7 +1596,7 @@ export function ClientSettingsPage() {
                     <label className="block text-sm font-medium text-[#0B0F0C] mb-2">New Password</label>
                     <div className="relative">
                       <input type={securityData.showNewPassword ? 'text' : 'password'} value={securityData.newPassword} onChange={(e) => setSecurityData({ ...securityData, newPassword: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all pr-10" aria-label="Text input" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all pr-10" aria-label="Text input" />
                       <button type="button" onClick={() => setSecurityData({ ...securityData, showNewPassword: !securityData.showNewPassword })}
                         aria-label={securityData.showNewPassword ? 'Hide new password' : 'Show new password'}
                         className="absolute right-4 top-1/2 -translate-y-1/2">
@@ -1607,7 +1607,7 @@ export function ClientSettingsPage() {
                   <div>
                     <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Confirm Password</label>
                     <input type="password" autoComplete="new-password" value={securityData.confirmPassword} onChange={(e) => setSecurityData({ ...securityData, confirmPassword: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Password" />
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" aria-label="Password" />
                   </div>
                   <label className="flex items-center gap-3 p-4 bg-[#F7F6F2] rounded-xl cursor-pointer">
                     <input
@@ -1689,7 +1689,7 @@ export function ClientSettingsPage() {
                       <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Verify Code</label>
                       <div className="flex gap-3">
                         <input type="text" value={twoFactorCode} onChange={(e) => setTwoFactorCode(e.target.value)} placeholder="000000" maxLength={6}
-                          className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-center text-lg font-mono tracking-widest" aria-label="000000" />
+                          className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all text-center text-lg font-mono tracking-widest" aria-label="000000" />
                         <button onClick={handleVerify2FA} disabled={twoFactorLoading || twoFactorCode.length !== 6}
                           className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                           {twoFactorLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Verify'}
@@ -1827,7 +1827,7 @@ export function ClientSettingsPage() {
                   <div>
                     <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Profile Visibility</label>
                     <select value={privacy.profileVisibility} onChange={(e) => setPrivacy({ ...privacy, profileVisibility: e.target.value as any })}
-                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all">
                       <option value="public">Public - Anyone can see your company profile</option>
                       <option value="private">Private - Hidden from search</option>
                     </select>

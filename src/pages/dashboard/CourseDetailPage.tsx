@@ -233,7 +233,7 @@ export function CourseDetailPage() {
 
       <div className="rounded-xl border border-[#E6E3DB] bg-white p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF5EA] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#14861F] ring-1 ring-emerald-200">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF5EA] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#14861F] ring-1 ring-[#EAF5EA]">
             <GraduationCap className="w-3 h-3" /> {course.category}
           </span>
           <span className="rounded-full bg-[#F7F6F2] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#0B0F0C]">

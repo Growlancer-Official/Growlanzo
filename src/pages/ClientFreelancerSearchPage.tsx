@@ -334,7 +334,7 @@ export function ClientFreelancerSearchPage() {
         <div className={`transition-all duration-300 ease-in-out overflow-hidden ${
           showCategories ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
         }`}>
-          <div className="px-4 pb-4 border-t border-slate-50">
+          <div className="px-4 pb-4 border-t border-[#F7F6F2]">
             <CategoriesSection mode="browse" maxInitial={0} />
           </div>
         </div>

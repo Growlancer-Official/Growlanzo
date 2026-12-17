@@ -895,7 +895,7 @@ export function ClientPaymentsPage() {
                       type: e.target.value as 'card' | 'paypal' | 'bank_transfer',
                     });
                   }}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 >
                   <option value="card">Credit / Debit Card</option>
                   <option value="paypal" disabled>PayPal (Coming Soon)</option>
@@ -914,7 +914,7 @@ export function ClientPaymentsPage() {
                         onChange={(e) =>
                           setNewPaymentMethod({ ...newPaymentMethod, cardBrand: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                         placeholder="Visa, Mastercard..." aria-label="Visa, Mastercard..." />
                     </div>
                     <div>
@@ -926,7 +926,7 @@ export function ClientPaymentsPage() {
                         onChange={(e) =>
                           setNewPaymentMethod({ ...newPaymentMethod, cardLastFour: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                         placeholder="1234" aria-label="1234" />
                     </div>
                   </div>
@@ -938,7 +938,7 @@ export function ClientPaymentsPage() {
                       onChange={(e) =>
                         setNewPaymentMethod({ ...newPaymentMethod, cardExpiry: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                       placeholder="MM/YY" aria-label="MM/YY" />
                   </div>
                 </>
@@ -953,7 +953,7 @@ export function ClientPaymentsPage() {
                     onChange={(e) =>
                       setNewPaymentMethod({ ...newPaymentMethod, paypalEmail: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                     placeholder="your@email.com" aria-label="your@email.com" />
                 </div>
               )}
@@ -968,7 +968,7 @@ export function ClientPaymentsPage() {
                       onChange={(e) =>
                         setNewPaymentMethod({ ...newPaymentMethod, accountHolderName: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
+                      className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" aria-label="Text input" />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
@@ -979,7 +979,7 @@ export function ClientPaymentsPage() {
                         onChange={(e) =>
                           setNewPaymentMethod({ ...newPaymentMethod, bankName: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" aria-label="Text input" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Last 4 Digits</label>
@@ -990,7 +990,7 @@ export function ClientPaymentsPage() {
                         onChange={(e) =>
                           setNewPaymentMethod({ ...newPaymentMethod, accountNumberLastFour: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                         placeholder="1234" aria-label="1234" />
                     </div>
                   </div>

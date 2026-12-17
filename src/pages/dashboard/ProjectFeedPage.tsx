@@ -885,7 +885,7 @@ export function ProjectFeedPage() {
       {proposalSuccess && (
         <div className="bg-[#EAF5EA] border border-[#EAF5EA] rounded-lg p-2.5 flex items-center gap-3">
           <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
-          <p className="font-medium text-green-900 text-xs">{proposalSuccess}</p>
+          <p className="font-medium text-[#0B0F0C] text-xs">{proposalSuccess}</p>
         </div>
       )}
 

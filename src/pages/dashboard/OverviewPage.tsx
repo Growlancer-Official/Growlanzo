@@ -871,7 +871,7 @@ export function OverviewPage() {
               </p>
             </div>
           </div>
-          <p className="text-emerald-50 text-xs leading-relaxed mb-2">
+          <p className="text-[#EAF5EA] text-xs leading-relaxed mb-2">
             Ask anything in any language — get instant answers about how your{' '}
             {isFreelancer ? 'freelancing business' : 'projects'} work on Growlanzo.
           </p>

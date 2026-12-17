@@ -1085,7 +1085,7 @@ export function ClientWorkspacePage() {
                               )}
                               <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
                               <p className={`text-xs mt-1 ${
-                                msg.sender_id === user?.id ? 'text-emerald-200' : 'text-[#6A716B]'
+                                msg.sender_id === user?.id ? 'text-[#EAF5EA]' : 'text-[#6A716B]'
                               }`}>
                                 {safeFormatTime(msg.created_at, { hour: '2-digit', minute: '2-digit' })}
                               </p>
@@ -1350,7 +1350,7 @@ export function ClientWorkspacePage() {
                           <div className="flex items-center gap-1.5">
                             <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
                               milestone.status === 'completed'
-                                ? 'border-green-500 bg-[#EAF5EA]'
+                                ? 'border-[#14861F] bg-[#EAF5EA]'
                                 : milestone.status === 'delivered'
                                 ? 'border-violet-500 bg-violet-50'
                                 : milestone.status === 'in_progress'

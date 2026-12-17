@@ -1236,7 +1236,7 @@ export function WorkspacePage() {
                           }`}
                         >
                           <p className="text-sm">{message.content}</p>
-                          <p className={`text-xs mt-1 text-right ${message.sender_id === user?.id ? 'text-emerald-200' : 'text-[#6A716B]'}`}>
+                          <p className={`text-xs mt-1 text-right ${message.sender_id === user?.id ? 'text-[#EAF5EA]' : 'text-[#6A716B]'}`}>
                             {safeFormatTime(message.created_at, { hour: '2-digit', minute: '2-digit' })}
                           </p>
                         </div>
@@ -1574,7 +1574,7 @@ export function WorkspacePage() {
                   <div className="grid grid-cols-3 gap-3 mb-3">
                     <div className="p-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl">
                       <p className="text-xs text-[#6A716B] mb-1">Contract Budget</p>
-                      <p className="text-xl font-bold text-slate-950">{formatCurrency(selectedContract.amount)}</p>
+                      <p className="text-xl font-bold text-[#0B0F0C]">{formatCurrency(selectedContract.amount)}</p>
                     </div>
                     <div className="p-4 bg-[#EAF5EA]/50 border border-[#C9E6CC] rounded-xl">
                       <p className="text-xs text-[#14861F] mb-1">Escrow Secured</p>

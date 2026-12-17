@@ -25,7 +25,7 @@ import {
 } from '../../lib/courses';
 
 const LEVEL_STYLE: Record<string, string> = {
-  beginner: 'bg-[#EAF5EA] text-[#14861F] ring-emerald-200',
+  beginner: 'bg-[#EAF5EA] text-[#14861F] ring-[#EAF5EA]',
   intermediate: 'bg-blue-50 text-blue-700 ring-blue-200',
   advanced: 'bg-amber-50 text-amber-700 ring-amber-200',
 };

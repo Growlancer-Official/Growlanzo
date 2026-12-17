@@ -401,7 +401,7 @@ export function DisputeResolutionPage() {
                     }`}
                   >
                     <p className="leading-relaxed whitespace-pre-wrap">{msg.message}</p>
-                    <p className={`text-xs mt-1 ${msg.user_id === user?.id ? 'text-emerald-200' : 'text-[#6A716B]'}`}>
+                    <p className={`text-xs mt-1 ${msg.user_id === user?.id ? 'text-[#EAF5EA]' : 'text-[#6A716B]'}`}>
                       {formatDate(msg.created_at)}
                     </p>
                   </div>

@@ -127,7 +127,7 @@ export function ClientContestCreatePage() {
                 required
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 placeholder="e.g., Design a Modern Logo for Our Tech Startup" aria-label="e.g., Design a Modern Logo for Our Tech Startup" />
             </div>
 
@@ -138,7 +138,7 @@ export function ClientContestCreatePage() {
                 rows={6}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all resize-none"
                 placeholder="Describe what you're looking for. Include requirements, deliverables, and any specific details..." aria-label="Describe what you're looking for. Include requirements, deliverables, and any specific details..." />
             </div>
 
@@ -149,7 +149,7 @@ export function ClientContestCreatePage() {
                   required
                   value={formData.category}
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 >
                   <option value="">Select category</option>
                   {CONTEST_CATEGORIES.map((cat) => (
@@ -164,7 +164,7 @@ export function ClientContestCreatePage() {
                   required
                   value={formData.contest_type}
                   onChange={(e) => setFormData({ ...formData, contest_type: e.target.value as typeof formData.contest_type })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 >
                   <option value="design">Design</option>
                   <option value="development">Development</option>
@@ -195,7 +195,7 @@ export function ClientContestCreatePage() {
                   value={formData.prize_amount}
                   onChange={(e) => setFormData({ ...formData, prize_amount: e.target.value })}
                   aria-label="First prize amount"
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                   placeholder="500"
                 />
               </div>
@@ -208,7 +208,7 @@ export function ClientContestCreatePage() {
                   value={formData.second_prize}
                   onChange={(e) => setFormData({ ...formData, second_prize: e.target.value })}
                   aria-label="Second prize amount"
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                   placeholder="250"
                 />
               </div>
@@ -221,7 +221,7 @@ export function ClientContestCreatePage() {
                   value={formData.third_prize}
                   onChange={(e) => setFormData({ ...formData, third_prize: e.target.value })}
                   aria-label="Third prize amount"
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                   placeholder="100"
                 />
               </div>
@@ -270,7 +270,7 @@ export function ClientContestCreatePage() {
                   value={formData.end_date}
                   onChange={(e) => setFormData({ ...formData, end_date: e.target.value })}
                   aria-label="Contest end date"
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 />
               </div>
 
@@ -282,7 +282,7 @@ export function ClientContestCreatePage() {
                   value={formData.max_submissions}
                   onChange={(e) => setFormData({ ...formData, max_submissions: e.target.value })}
                   aria-label="Maximum submissions per participant (0 means unlimited)"
-                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                   placeholder="0"
                 />
               </div>
@@ -304,7 +304,7 @@ export function ClientContestCreatePage() {
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleCustomSkill())}
-                className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all"
                 placeholder="Type a skill and press Enter" aria-label="Type a skill and press Enter" />
               <button
                 type="button"
