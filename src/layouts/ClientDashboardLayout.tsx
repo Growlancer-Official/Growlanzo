@@ -376,7 +376,7 @@ export function ClientDashboardLayout() {
               onClick={() => setMobileNavOpen(false)}
               className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 mt-1 ${
                 isActive('/client/post')
-                  ? 'bg-orange-600 text-white'
+                  ? 'bg-[#0B0F0C] text-white'
                   : 'bg-orange-50 text-orange-600 border border-orange-100 hover:bg-orange-100'
               }`}
             >
@@ -517,7 +517,7 @@ export function ClientDashboardLayout() {
             to="/client/post"
             className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 mt-1 ${
               isActive('/client/post')
-                ? 'bg-orange-600 text-white'
+                ? 'bg-[#0B0F0C] text-white'
                 : 'bg-orange-50 text-orange-600 border border-orange-100 hover:bg-orange-100'
             }`}
           >

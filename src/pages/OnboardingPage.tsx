@@ -1374,7 +1374,7 @@ export function OnboardingPage() {
                 </div>
 
                 {/* Profile Summary Card */}
-                <div className="bg-gradient-to-br from-emerald-50 to-white rounded-xl p-3 border border-emerald-100 mb-3">
+                <div className="bg-gradient-to-br bg-[#F7F6F2] rounded-xl p-3 border border-emerald-100 mb-3">
                   {isFreelancer ? (
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">

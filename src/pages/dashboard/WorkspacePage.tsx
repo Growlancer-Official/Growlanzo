@@ -762,7 +762,7 @@ export function WorkspacePage() {
       timestamp: selectedContract.created_at,
       type: 'system',
       icon: Briefcase,
-      color: 'bg-indigo-500 text-white '
+      color: 'bg-[#0B0F0C] text-white '
     });
 
     // 2. Milestones completed
@@ -790,7 +790,7 @@ export function WorkspacePage() {
         timestamp: file.created_at,
         type: 'file',
         icon: FileText,
-        color: 'bg-blue-500 text-white '
+        color: 'bg-[#0B0F0C] text-white '
       });
     });
 
@@ -818,7 +818,7 @@ export function WorkspacePage() {
             timestamp: selectedContract.updated_at || selectedContract.created_at,
             type: 'escrow',
             icon: FileCheck,
-            color: 'bg-indigo-600 text-white '
+            color: 'bg-[#0B0F0C] text-white '
           });
         }
       }
@@ -1612,7 +1612,7 @@ export function WorkspacePage() {
                 {/* Auto-release protection — delivered milestones can never be held hostage */}
                 {milestones.length > 0 && (
                   <div className="rounded-xl overflow-hidden border border-violet-200">
-                    <div className="from-violet-600 to-fuchsia-600 px-2.5 py-3.5 flex items-center gap-1.5">
+                    <div className="bg-[#0B0F0C] px-2.5 py-3.5 flex items-center gap-1.5">
                       <div className="w-9 h-9 bg-white/15 rounded-xl flex items-center justify-center shrink-0">
                         <ShieldCheck className="w-4 h-4 text-white" />
                       </div>
@@ -1621,7 +1621,7 @@ export function WorkspacePage() {
                         <p className="text-xs text-violet-100">Delivered milestones release to your wallet automatically — a client can never hold your payment</p>
                       </div>
                     </div>
-                    <div className="bg-violet-50/70 px-2.5 py-3.5">
+                    <div className="bg-[#F7F6F2] px-2.5 py-3.5">
                       <p className="text-xs text-[#0B0F0C] leading-relaxed">
                         Once you deliver a milestone, the client can review and release it sooner — but if they don't
                         respond within the <span className="font-bold">review window</span>, the escrow{' '}

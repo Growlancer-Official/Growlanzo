@@ -496,7 +496,7 @@ export function NotificationsCenterPage() {
 
         {/* Push footer */}
         {'Notification' in window && Notification.permission === 'default' && (
-          <div className="p-4 border-t border-[#E6E3DB] from-slate-50 to-emerald-50/60">
+          <div className="p-4 border-t border-[#E6E3DB] bg-[#F7F6F2]">
             <button
               onClick={handleRequestPushPermission}
               className="w-full flex items-center justify-center gap-3 text-xs font-medium text-[#0B0F0C] hover:text-[#0B0F0C] py-2 rounded-xl hover:bg-blue-50 transition-colors"

@@ -488,7 +488,7 @@ export function ClientProjectsPage() {
               <button
                 onClick={() => showCloseModal && handleCloseProject(showCloseModal)}
                 disabled={closingId !== null}
-                className="flex-1 px-4 py-3 bg-orange-600 text-white font-medium rounded-xl hover:bg-orange-700 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50"
               >
                 {closingId === showCloseModal ? 'Closing...' : 'Close Project'}
               </button>

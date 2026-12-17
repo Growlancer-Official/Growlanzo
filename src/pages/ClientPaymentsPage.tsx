@@ -414,7 +414,7 @@ export function ClientPaymentsPage() {
       </div>
 
       {/* Wallet — add funds to test the escrow workflow */}
-      <div className="from-emerald-600 via-emerald-600 to-teal-600 rounded-xl p-6 text-white  relative overflow-hidden">
+      <div className="bg-[#0B0F0C] rounded-xl p-6 text-white  relative overflow-hidden">
         <div className="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full" />
         <div className="absolute right-10 bottom-4 w-6 h-6 bg-white/10 rounded-full" />
         <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 relative">

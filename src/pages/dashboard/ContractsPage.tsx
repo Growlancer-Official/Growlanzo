@@ -1013,7 +1013,7 @@ export function ContractsPage() {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="p-3 from-slate-800 to-slate-900 rounded-t-2xl">
+              <div className="p-3 bg-[#0B0F0C] rounded-t-2xl">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-1.5">
                     <div className="w-11 h-11 bg-white/15 rounded-xl flex items-center justify-center">

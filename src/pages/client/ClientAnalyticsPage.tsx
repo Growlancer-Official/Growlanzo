@@ -313,17 +313,17 @@ export function ClientAnalyticsPage() {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#0B0F0C] flex items-center gap-2 flex-wrap">
             Analytics
             {isPro && <ProBadge size="sm" />}
           </h1>
-          <p className="text-sm text-slate-500">How your hiring is going — basic numbers free for every client.</p>
+          <p className="text-sm text-[#6A716B]">How your hiring is going — basic numbers free for every client.</p>
         </div>
         <div className="flex items-center gap-2">
           <select
             value={timeframe}
             onChange={(e) => setTimeframe(e.target.value as Timeframe)}
-            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="px-3 py-2 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             aria-label="Analytics timeframe"
           >
             {TIMEFRAMES.map((t) => (
@@ -332,49 +332,49 @@ export function ClientAnalyticsPage() {
           </select>
           <button
             onClick={() => void fetchAnalytics()}
-            className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors min-h-11 min-w-11"
+            className="p-2 rounded-xl border border-[#E6E3DB] bg-white hover:bg-[#F7F6F2] transition-colors min-h-11 min-w-11"
             aria-label="Refresh analytics"
           >
-            <RefreshCw className="w-4 h-4 text-slate-500" />
+            <RefreshCw className="w-4 h-4 text-[#6A716B]" />
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {basicCards.slice(0, 4).map(({ label, value, icon: Icon }) => (
-          <div key={label} className="bg-white rounded-xl border border-slate-100 p-4 ">
+          <div key={label} className="bg-white rounded-xl border border-[#E6E3DB] p-4 ">
             <Icon className="w-4 h-4 text-emerald-600 mb-2" />
-            <p className="text-xl font-bold text-slate-900">{value}</p>
-            <p className="text-xs text-slate-500">{label}</p>
+            <p className="text-xl font-bold text-[#0B0F0C]">{value}</p>
+            <p className="text-xs text-[#6A716B]">{label}</p>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         {basicCards.slice(4).map(({ label, value, icon: Icon, hint }) => (
-          <div key={label} className="bg-white rounded-xl border border-slate-100 p-4 ">
+          <div key={label} className="bg-white rounded-xl border border-[#E6E3DB] p-4 ">
             <Icon className="w-4 h-4 text-emerald-600 mb-2" />
-            <p className="text-xl font-bold text-slate-900">{value}</p>
-            <p className="text-xs text-slate-500">{label}</p>
-            <p className="text-[10px] text-slate-400 mt-1">{hint}</p>
+            <p className="text-xl font-bold text-[#0B0F0C]">{value}</p>
+            <p className="text-xs text-[#6A716B]">{label}</p>
+            <p className="text-[10px] text-[#6A716B] mt-1">{hint}</p>
           </div>
         ))}
       </div>
 
       {isPro ? (
         <div className="space-y-4">
-          <section className="bg-white rounded-xl border border-slate-100 p-5 ">
-            <h2 className="font-display font-bold text-slate-900 mb-3">Spend trend</h2>
+          <section className="bg-white rounded-xl border border-[#E6E3DB] p-5 ">
+            <h2 className="font-display font-bold text-[#0B0F0C] mb-3">Spend trend</h2>
             <div className="flex flex-wrap items-end gap-6">
               <div>
-                <p className="text-xs text-slate-500">This period</p>
-                <p className="text-2xl font-bold text-slate-900">{formatCurrency(advanced.spendThisPeriod)}</p>
+                <p className="text-xs text-[#6A716B]">This period</p>
+                <p className="text-2xl font-bold text-[#0B0F0C]">{formatCurrency(advanced.spendThisPeriod)}</p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Previous period</p>
-                <p className="text-xl font-semibold text-slate-600">{formatCurrency(advanced.spendPreviousPeriod)}</p>
+                <p className="text-xs text-[#6A716B]">Previous period</p>
+                <p className="text-xl font-semibold text-[#6A716B]">{formatCurrency(advanced.spendPreviousPeriod)}</p>
               </div>
-              <div className={`flex items-center gap-1 text-sm font-bold ${advanced.spendDeltaPct === null ? 'text-slate-400' : advanced.spendDeltaPct >= 0 ? 'text-emerald-600' : 'text-red-500'}`}>
+              <div className={`flex items-center gap-1 text-sm font-bold ${advanced.spendDeltaPct === null ? 'text-[#6A716B]' : advanced.spendDeltaPct >= 0 ? 'text-emerald-600' : 'text-red-500'}`}>
                 {advanced.spendDeltaPct === null ? (
                   'No previous period to compare'
                 ) : (
@@ -385,13 +385,13 @@ export function ClientAnalyticsPage() {
                 )}
               </div>
             </div>
-            <p className="text-[11px] text-slate-400 mt-2">
+            <p className="text-[11px] text-[#6A716B] mt-2">
               Hires in this period: {advanced.hiresThisPeriod} · previous: {advanced.hiresPreviousPeriod}
             </p>
           </section>
 
-          <section className="bg-white rounded-xl border border-slate-100 p-5 ">
-            <h2 className="font-display font-bold text-slate-900 mb-3">Proposal funnel</h2>
+          <section className="bg-white rounded-xl border border-[#E6E3DB] p-5 ">
+            <h2 className="font-display font-bold text-[#0B0F0C] mb-3">Proposal funnel</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { label: 'Received', value: advanced.funnel.received },
@@ -399,18 +399,18 @@ export function ClientAnalyticsPage() {
                 { label: 'Declined', value: advanced.funnel.declined },
                 { label: 'Pending', value: advanced.funnel.pending },
               ].map((item) => (
-                <div key={item.label} className="rounded-xl bg-slate-50 p-3">
-                  <p className="text-lg font-bold text-slate-900">{item.value}</p>
-                  <p className="text-xs text-slate-500">{item.label}</p>
+                <div key={item.label} className="rounded-xl bg-[#F7F6F2] p-3">
+                  <p className="text-lg font-bold text-[#0B0F0C]">{item.value}</p>
+                  <p className="text-xs text-[#6A716B]">{item.label}</p>
                 </div>
               ))}
             </div>
           </section>
 
-          <section className="bg-white rounded-xl border border-slate-100 p-5 ">
-            <h2 className="font-display font-bold text-slate-900 mb-3">Top categories by spend</h2>
+          <section className="bg-white rounded-xl border border-[#E6E3DB] p-5 ">
+            <h2 className="font-display font-bold text-[#0B0F0C] mb-3">Top categories by spend</h2>
             {advanced.topCategories.length === 0 ? (
-              <p className="text-sm text-slate-500">No released payments in this period yet.</p>
+              <p className="text-sm text-[#6A716B]">No released payments in this period yet.</p>
             ) : (
               <div className="space-y-2">
                 {advanced.topCategories.map((row) => {
@@ -418,10 +418,10 @@ export function ClientAnalyticsPage() {
                   return (
                     <div key={row.category}>
                       <div className="flex items-center justify-between text-sm">
-                        <span className="font-medium text-slate-700">{row.category}</span>
-                        <span className="text-slate-500">{formatCurrency(row.spend)} · {row.contracts} hire{row.contracts === 1 ? '' : 's'}</span>
+                        <span className="font-medium text-[#2c332e]">{row.category}</span>
+                        <span className="text-[#6A716B]">{formatCurrency(row.spend)} · {row.contracts} hire{row.contracts === 1 ? '' : 's'}</span>
                       </div>
-                      <div className="mt-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                      <div className="mt-1 h-2 rounded-full bg-[#F7F6F2] overflow-hidden">
                         <div className="h-full bg-emerald-500" style={{ width: `${Math.max(4, Math.round((row.spend / max) * 100))}%` }} />
                       </div>
                     </div>
@@ -429,7 +429,7 @@ export function ClientAnalyticsPage() {
                 })}
               </div>
             )}
-            <p className="text-[11px] text-slate-400 mt-3">
+            <p className="text-[11px] text-[#6A716B] mt-3">
               Ratings you gave: {advanced.averageRatingGiven === null ? '—' : `${advanced.averageRatingGiven}/5`} ({advanced.reviewsGiven} review{advanced.reviewsGiven === 1 ? '' : 's'})
             </p>
           </section>
@@ -441,8 +441,8 @@ export function ClientAnalyticsPage() {
               <Crown className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display font-bold text-slate-900">Advanced analytics is a Premium feature</h2>
-              <p className="text-sm text-slate-600 mt-1">
+              <h2 className="font-display font-bold text-[#0B0F0C]">Advanced analytics is a Premium feature</h2>
+              <p className="text-sm text-[#6A716B] mt-1">
                 Spend trends against the previous period, the full proposal funnel, your top categories and the ratings you give — included in Client Premium at ₹199/month, payable with 199 Grow Coins at no extra charge.
               </p>
               <Link

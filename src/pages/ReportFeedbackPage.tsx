@@ -241,7 +241,7 @@ export function ReportFeedbackPage() {
             </div>
 
             {/* Support stays in the product: a report becomes a saved ticket. */}
-            <div className="bg-gradient-to-br from-emerald-50 to-white rounded-xl p-3 border border-emerald-100 ">
+            <div className="bg-gradient-to-br bg-[#F7F6F2] rounded-xl p-3 border border-emerald-100 ">
               <h2 className="font-bold text-slate-900 text-sm mb-2 flex items-center gap-3">
                 <Headphones className="w-4 h-4 text-emerald-600" /> Need a reply?
               </h2>

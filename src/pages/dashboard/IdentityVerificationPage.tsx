@@ -29,7 +29,7 @@ export function IdentityVerificationPage() {
         </div>
       </div>
 
-      <section className="relative overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white p-6 sm:p-8">
+      <section className="relative overflow-hidden rounded-xl border border-[#E6E3DB] bg-white p-6 sm:p-8">
         <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#EAF5EA]/60" aria-hidden="true" />
 
         <div className="relative">

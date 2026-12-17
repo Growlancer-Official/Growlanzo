@@ -1055,7 +1055,7 @@ export function ClientSettingsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl from-slate-500 to-gray-600 flex items-center justify-center ">
+          <div className="w-10 h-10 rounded-xl bg-[#0B0F0C] flex items-center justify-center ">
             <Settings className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -1292,7 +1292,7 @@ export function ClientSettingsPage() {
               </div>
 
               {/* Company Tips — fills blank space */}
-              <div className="from-emerald-50 to-white rounded-xl p-6 border border-[#C9E6CC]">
+              <div className="bg-[#F7F6F2] rounded-xl p-6 border border-[#C9E6CC]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1550,7 +1550,7 @@ export function ClientSettingsPage() {
               </div>
 
               {/* Account Tips — fills blank space */}
-              <div className="from-orange-50 to-white rounded-xl p-6 border border-orange-100">
+              <div className="bg-[#F7F6F2] rounded-xl p-6 border border-orange-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1715,7 +1715,7 @@ export function ClientSettingsPage() {
               </div>
 
               {/* Security Tips — fills blank space */}
-              <div className="from-amber-50 to-white rounded-xl p-6 border border-amber-100">
+              <div className="bg-[#F7F6F2] rounded-xl p-6 border border-amber-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 bg-amber-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1782,7 +1782,7 @@ export function ClientSettingsPage() {
               </div>
 
               {/* Notifications Tips — fills blank space */}
-              <div className="from-emerald-50 to-white rounded-xl p-6 border border-[#C9E6CC]">
+              <div className="bg-[#F7F6F2] rounded-xl p-6 border border-[#C9E6CC]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1858,7 +1858,7 @@ export function ClientSettingsPage() {
               </div>
 
               {/* Privacy Tips — fills blank space */}
-              <div className="from-sky-50 to-white rounded-xl p-6 border border-sky-100">
+              <div className="bg-[#F7F6F2] rounded-xl p-6 border border-sky-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -2054,7 +2054,7 @@ export function ClientSettingsPage() {
               </div>
 
               {/* Billing Tips — fills blank space */}
-              <div className="from-green-50 to-white rounded-xl p-6 border border-[#EAF5EA]">
+              <div className="bg-[#F7F6F2] rounded-xl p-6 border border-[#EAF5EA]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 bg-[#EAF5EA] rounded-xl flex items-center justify-center shrink-0 mt-0.5">

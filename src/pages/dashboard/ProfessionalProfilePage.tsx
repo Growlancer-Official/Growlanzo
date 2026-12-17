@@ -1304,7 +1304,7 @@ export function ProfessionalProfilePage() {
               )}
 
               {/* Bottom Tips — fills blank space */}
-              <div className="from-emerald-50 to-white rounded-xl p-3 border border-[#C9E6CC]">
+              <div className="bg-[#F7F6F2] rounded-xl p-3 border border-[#C9E6CC]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-1.5">
                   <div className="flex items-start gap-1.5">
                     <div className="w-8 h-8 bg-[#EAF5EA] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1403,7 +1403,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Account Tips — fills blank space */}
-              <div className="from-emerald-50 to-white rounded-xl p-3 border border-[#C9E6CC]">
+              <div className="bg-[#F7F6F2] rounded-xl p-3 border border-[#C9E6CC]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1579,7 +1579,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Security Tips — fills blank space */}
-              <div className="from-amber-50 to-white rounded-xl p-3 border border-amber-100">
+              <div className="bg-[#F7F6F2] rounded-xl p-3 border border-amber-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-amber-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1644,7 +1644,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Notifications Tips — fills blank space */}
-              <div className="from-orange-50 to-white rounded-xl p-3 border border-orange-100">
+              <div className="bg-[#F7F6F2] rounded-xl p-3 border border-orange-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1720,7 +1720,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Privacy Tips — fills blank space */}
-              <div className="from-sky-50 to-white rounded-xl p-3 border border-sky-100">
+              <div className="bg-[#F7F6F2] rounded-xl p-3 border border-sky-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
@@ -1874,7 +1874,7 @@ export function ProfessionalProfilePage() {
               </div>
 
               {/* Payout Tips — fills blank space */}
-              <div className="from-green-50 to-white rounded-xl p-3 border border-[#EAF5EA]">
+              <div className="bg-[#F7F6F2] rounded-xl p-3 border border-[#EAF5EA]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
                     <div className="w-9 h-9 bg-[#EAF5EA] rounded-xl flex items-center justify-center shrink-0 mt-0.5">

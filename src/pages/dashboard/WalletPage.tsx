@@ -840,7 +840,7 @@ export function WalletPage() {
               earnings streams are never confused. Spending happens on the
               referral page (server-validated, idempotent); cash withdrawal is
               not open yet and is labelled "coming soon" there. */}
-          <div className="flex flex-col gap-3 rounded-xl border border-amber-200 from-amber-50 to-white p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-[#F7F6F2] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <GrowCoinIcon size={40} />
               <div>
@@ -1718,7 +1718,7 @@ export function WalletPage() {
 
             {/* Tips card */}
             {!addingMethod && (
-              <div className="from-slate-50 to-white rounded-xl border border-[#E6E3DB] p-6">
+              <div className="bg-[#F7F6F2] rounded-xl border border-[#E6E3DB] p-6">
                 <h4 className="font-semibold text-[#0B0F0C] mb-3">💡 Payout Tips</h4>
                 <ul className="space-y-4 text-sm text-[#0B0F0C]">
                   <li className="flex items-start gap-3">

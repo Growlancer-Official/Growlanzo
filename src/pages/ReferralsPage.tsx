@@ -288,7 +288,7 @@ export function ReferralsPage() {
 
       {/* Grow Coins — the actual reward currency. Golden surface, deliberately
           different from the emerald referral chrome so it reads as "money". */}
-      <section className="relative overflow-hidden rounded-[2.5rem] border border-amber-200/70 bg-gradient-to-br from-amber-50 via-[#FFFBF0] to-white p-5 sm:p-7 shadow-[0_18px_50px_-24px_rgba(180,130,20,0.45)]">
+      <section className="relative overflow-hidden rounded-[2.5rem] border border-amber-200/70 bg-gradient-to-br bg-[#F7F6F2] p-5 sm:p-7 shadow-[0_18px_50px_-24px_rgba(180,130,20,0.45)]">
         <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber-300/20" aria-hidden="true" />
         <div className="relative grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
           <div className="flex items-start gap-4 sm:gap-5">
