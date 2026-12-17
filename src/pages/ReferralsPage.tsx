@@ -108,15 +108,15 @@ export function ReferralsPage() {
   if (validRefs < 3) {
     levelRangeLeft = 'STARTER (0-2)';
     levelRangeRight = 'GROWTH (3-9)';
-    levelLeftColor = 'text-[#24BA35]';
+    levelLeftColor = 'text-white';
   } else if (validRefs < 10) {
     levelRangeLeft = 'GROWTH (3-9)';
     levelRangeRight = 'PRO (10-24)';
-    levelLeftColor = 'text-[#24BA35]';
+    levelLeftColor = 'text-white';
   } else if (validRefs < 25) {
     levelRangeLeft = 'PRO (10-24)';
     levelRangeRight = 'ELITE (25+)';
-    levelLeftColor = 'text-[#24BA35]';
+    levelLeftColor = 'text-white';
   } else {
     levelRangeLeft = 'PRO (10-24)';
     levelRangeRight = 'ELITE (25+)';
@@ -211,7 +211,7 @@ export function ReferralsPage() {
         <div className="bg-[#0B0F0C] rounded-[2.5rem] p-4 text-white flex flex-col justify-between">
           <div>
             <h3 className="font-display text-xl font-bold mb-1">Level Up</h3>
-            <p className="text-xs text-[#6A716B]">Reach 25 referrals to become an Elite Referrer.</p>
+            <p className="text-xs text-white/70">Reach 25 referrals to become an Elite Referrer.</p>
           </div>
 
           <div className="space-y-3 my-8">

@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Activity, ArrowDown, ArrowUp, BarChart3, Briefcase, CheckCircle, Clock, Crown, Eye, FileText, Gem, RefreshCw, ShoppingBag, Star, TrendingUp, Users, Wallet } from 'lucide-react';
-import { InfoTip } from '../../components/InfoTip';
 import { useToast } from '../../components/Toast';
 import { PageSkeleton } from '../../components/PageSkeleton';
 import { EarningsChart } from '../../components/EarningsChart';
@@ -118,10 +117,6 @@ export function AnalyticsPage() {
           <div>
             <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">
               Analytics
-              <InfoTip
-                title="About these numbers"
-                text="All metrics update in real time as contracts, proposals, reviews and payments happen. Success Rate = completed contracts ÷ total contracts. Proposal conversion = accepted proposals ÷ proposals sent. Use the 7d/30d/90d/1y buttons to change the view. Amounts are shown in your country's currency. Every freelancer gets this dashboard free; Premium adds the advanced trend, funnel and category breakdown below it."
-              />
             </h1>
             <p className="text-[#6A716B] mt-1">Track your performance and growth</p>
           </div>
@@ -186,13 +181,14 @@ export function AnalyticsPage() {
             />
           </div>
 
+          {isPremium && (
+            <>
           {/* Earnings Chart */}
           <div className="bg-white rounded-xl border border-[#E6E3DB] p-5">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-5">
               <div>
-                <h2 className="text-lg font-semibold text-[#0B0F0C] flex items-center gap-1.5">
+                <h2 className="text-lg font-semibold text-[#0B0F0C]">
                   Earnings Overview
-                  <InfoTip text="Revenue trend and the monthly breakdown for the last 6 months. Every figure follows your country's currency." />
                 </h2>
                 <p className="text-sm text-[#6A716B]">Monthly earnings for the past 6 months</p>
               </div>
@@ -281,30 +277,31 @@ export function AnalyticsPage() {
           <div className="bg-white rounded-xl border border-[#E6E3DB] p-4">
             <div className="flex items-center justify-between mb-2">
               <div>
-                <h2 className="text-lg font-semibold text-[#0B0F0C] flex items-center gap-1.5">
+                <h2 className="text-lg font-semibold text-[#0B0F0C]">
                   AI Project Matches
-                  <InfoTip text="How well your profile matches available projects." />
                 </h2>
                 <p className="text-sm text-[#6A716B]">Projects matched to your skills</p>
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="bg-[#0B0F0C] rounded-xl p-4">
-                <p className="text-xl font-bold text-violet-600">{data.newMatches}</p>
-                <p className="text-sm text-violet-600/70">New Matches</p>
+                <p className="text-xl font-bold text-white">{data.newMatches}</p>
+                <p className="text-sm text-white/70">New Matches</p>
               </div>
               <div className="bg-[#0B0F0C] rounded-xl p-4">
-                <p className="text-xl font-bold text-blue-600">{data.totalMatches}</p>
-                <p className="text-sm text-blue-600/70">Total Matches</p>
+                <p className="text-xl font-bold text-white">{data.totalMatches}</p>
+                <p className="text-sm text-white/70">Total Matches</p>
               </div>
               <div className="bg-[#0B0F0C] rounded-xl p-4">
-                <p className="text-xl font-bold text-[#14861F]">
+                <p className="text-xl font-bold text-white">
                   {data.totalProposals > 0 ? Math.round((data.acceptedProposals / data.totalProposals) * 100) : 0}%
                 </p>
-                <p className="text-sm text-[#14861F]/70">Proposal Acceptance</p>
+                <p className="text-sm text-white/70">Proposal Acceptance</p>
               </div>
             </div>
           </div>
+            </>
+          )}
         </>
       )}
 
@@ -340,7 +337,7 @@ export function AnalyticsPage() {
       {data && isPremium && advanced && (
         <section className="rounded-xl border border-[#C9E6CC] bg-white overflow-hidden">
           <div className="px-5 py-4 border-b border-[#C9E6CC] bg-white flex flex-wrap items-center gap-2">
-            <Gem className="w-4 h-4 text-white" aria-hidden="true" />
+            <Gem className="w-4 h-4 text-[#14861F]" aria-hidden="true" />
             <h2 className="text-lg font-semibold text-[#0B0F0C]">Advanced analytics</h2>
             <span className="inline-flex items-center gap-1 rounded-full bg-[#14861F] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
               <Crown className="w-3 h-3" aria-hidden="true" /> Premium
