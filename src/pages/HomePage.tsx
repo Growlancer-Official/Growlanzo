@@ -122,7 +122,7 @@ function HeroSection({
         tabIndex={-1}
         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
       >
-        <source src="/videos/hero-bg.mp4" type="video/mp4" />
+        <source src="/videos/lv_0_20261217160535.mp4" type="video/mp4" />
       </video>
       <div
         aria-hidden="true"
