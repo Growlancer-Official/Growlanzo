@@ -1492,6 +1492,7 @@ export function HomePage() {
       <HeroSection onOpenSignup={handleOpenSignup} members={raw.members} countries={raw.countries} />
       <PreviewCarousel />
       <LiveServicesSection />
+      <HomeContestsSection />
       <CategoriesSection onOpenSignup={handleOpenSignup} />
       <HowItWorksSection />
       <PricingSection />
