@@ -106,9 +106,9 @@ export function InfoTip({ text, title, align = 'right', className = '', tone = '
   }, [open, calcPosition]);
 
   const toneClass =
-    tone === 'emerald' ? 'text-emerald-500 hover:text-emerald-700' :
+    tone === 'emerald' ? 'text-[#24BA35] hover:text-[#14861F]' :
     tone === 'amber' ? 'text-amber-500 hover:text-amber-700' :
-    'text-slate-400 hover:text-slate-600';
+    'text-[#6A716B] hover:text-[#6A716B]';
 
   return (
     <span
@@ -126,17 +126,17 @@ export function InfoTip({ text, title, align = 'right', className = '', tone = '
       {open && createPortal(
         <div
           role="tooltip"
-          className="fixed z-[9999] w-60 rounded-xl bg-slate-900 text-white  border border-slate-700/50 transition-opacity duration-100"
+          className="fixed z-[9999] w-60 rounded-xl bg-[#0B0F0C] text-white  border border-[#0B0F0C] transition-opacity duration-100"
           style={{ top: pos.top, left: pos.left }}
           onMouseEnter={handleTooltipEnter}
           onMouseLeave={handleTooltipLeave}
         >
           {title && (
-            <span className="block px-3 pt-2.5 pb-1 text-xs font-bold uppercase tracking-wide text-emerald-300">
+            <span className="block px-3 pt-2.5 pb-1 text-xs font-bold uppercase tracking-wide text-[#E6E3DB]">
               {title}
             </span>
           )}
-          <span className="block px-3 py-2 text-xs leading-relaxed font-normal text-slate-100">
+          <span className="block px-3 py-2 text-xs leading-relaxed font-normal text-[#F7F6F2]">
             {text}
           </span>
         </div>,

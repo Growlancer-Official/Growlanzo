@@ -1200,9 +1200,9 @@ export function AuthCallbackPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50">
+    <div className="min-h-screen flex items-center justify-center bg-[#F7F6F2]">
       <div className="max-w-md w-full mx-4">
-        <div className="bg-white rounded-3xl  border border-slate-200 p-8 text-center">
+        <div className="bg-white rounded-3xl  border border-[#E6E3DB] p-8 text-center">
           {/* Logo */}
           <div className="flex justify-center mb-6">
             <BrandLogo variant="full" className="h-14 w-auto" />
@@ -1211,14 +1211,14 @@ export function AuthCallbackPage() {
           {status === 'processing' && (
             <div className="animate-fade-in">
               <div className="flex justify-center mb-4">
-                <div className="h-16 w-16 rounded-2xl bg-emerald-100 flex items-center justify-center">
-                  <Loader2 className="w-8 h-8 text-emerald-600 animate-spin" />
+                <div className="h-16 w-16 rounded-2xl bg-[#EAF5EA] flex items-center justify-center">
+                  <Loader2 className="w-8 h-8 text-[#14861F] animate-spin" />
                 </div>
               </div>
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-2">
+              <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
                 {actionTitles[action]}
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-[#6A716B]">
                 {actionDescriptions[action]}
               </p>
             </div>
@@ -1227,14 +1227,14 @@ export function AuthCallbackPage() {
           {status === 'success' && (
             <div className="animate-fade-in">
               <div className="flex justify-center mb-4">
-                <div className="h-16 w-16 rounded-2xl bg-emerald-100 flex items-center justify-center">
-                  <CheckCircle2 className="w-8 h-8 text-emerald-600" />
+                <div className="h-16 w-16 rounded-2xl bg-[#EAF5EA] flex items-center justify-center">
+                  <CheckCircle2 className="w-8 h-8 text-[#14861F]" />
                 </div>
               </div>
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-2">
+              <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
                 {actionTitles[action]}
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-[#6A716B]">
                 {actionDescriptions[action]}
               </p>
             </div>
@@ -1244,14 +1244,14 @@ export function AuthCallbackPage() {
           {status === 'country_gate' && (
             <div className="animate-fade-in">
               <div className="flex justify-center mb-4">
-                <div className="h-16 w-16 rounded-2xl bg-emerald-100 flex items-center justify-center">
-                  <MapPin className="w-8 h-8 text-emerald-600" />
+                <div className="h-16 w-16 rounded-2xl bg-[#EAF5EA] flex items-center justify-center">
+                  <MapPin className="w-8 h-8 text-[#14861F]" />
                 </div>
               </div>
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-2">
+              <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
                 Where are you located?
               </h2>
-              <p className="text-sm text-slate-500 mb-6">
+              <p className="text-sm text-[#6A716B] mb-6">
                 Growlanzo is currently available in <strong>India</strong>. Select your country to continue.
               </p>
 
@@ -1261,22 +1261,22 @@ export function AuthCallbackPage() {
                 <button
                   onClick={() => handleCountrySelect('India')}
                   disabled={countryGateLoading}
-                  className="w-full flex items-center gap-4 p-4 bg-emerald-50 border-2 border-emerald-500 rounded-xl hover:bg-emerald-100 transition-colors text-left group disabled:opacity-50"
+                  className="w-full flex items-center gap-4 p-4 bg-[#EAF5EA] border-2 border-[#24BA35] rounded-xl hover:bg-[#EAF5EA] transition-colors text-left group disabled:opacity-50"
                 >
                   <span className="text-3xl">🇮🇳</span>
                   <div className="flex-1">
-                    <p className="font-bold text-slate-900">India</p>
-                    <p className="text-xs text-emerald-600 font-medium">Available now</p>
+                    <p className="font-bold text-[#0B0F0C]">India</p>
+                    <p className="text-xs text-[#14861F] font-medium">Available now</p>
                   </div>
                   {countryGateLoading ? (
-                    <Loader2 className="w-5 h-5 animate-spin text-emerald-600" />
+                    <Loader2 className="w-5 h-5 animate-spin text-[#14861F]" />
                   ) : (
-                    <ArrowRight className="w-5 h-5 text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ArrowRight className="w-5 h-5 text-[#14861F] opacity-0 group-hover:opacity-100 transition-opacity" />
                   )}
                 </button>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-3">
-                  <p className="px-1 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <div className="rounded-2xl border border-[#E6E3DB] bg-white p-3">
+                  <p className="px-1 pb-2 text-xs font-semibold uppercase tracking-wider text-[#6A716B]">
                     Or pick your country — all countries, A→Z
                   </p>
                   {/* Same component onboarding uses: the list can never drift
@@ -1291,7 +1291,7 @@ export function AuthCallbackPage() {
                     onChange={(name) => void handleCountrySelect(name)}
                     onPick={(country) => void handleCountrySelect(country.name)}
                   />
-                  <p className="px-1 pt-2 text-[11px] text-slate-400">
+                  <p className="px-1 pt-2 text-[11px] text-[#6A716B]">
                     Not India yet? Pick your country and we'll email you the moment Growlanzo
                     launches there.
                   </p>
@@ -1304,9 +1304,9 @@ export function AuthCallbackPage() {
                 </div>
               )}
 
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#6A716B]">
                 By continuing, you agree to our{' '}
-                <a href="/terms" className="text-emerald-600 hover:underline">Terms of Service</a>
+                <a href="/terms" className="text-[#14861F] hover:underline">Terms of Service</a>
               </p>
             </div>
           )}
@@ -1328,17 +1328,17 @@ export function AuthCallbackPage() {
                 </div>
               </div>
 
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-2">
+              <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
                 {mismatchView.title}
               </h2>
-              <p className="text-sm text-slate-500 mb-6">{mismatchView.message}</p>
+              <p className="text-sm text-[#6A716B] mb-6">{mismatchView.message}</p>
 
               {mismatchView.options ? (
                 mismatchView.options.map((provider) => (
                   <button
                     key={provider}
                     onClick={() => void handleMismatchRetry(provider)}
-                    className="w-full mb-2 inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+                    className="w-full mb-2 inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-colors"
                   >
                     <LogIn className="w-4 h-4" />
                     Continue with {providerDisplayName(provider)}
@@ -1347,7 +1347,7 @@ export function AuthCallbackPage() {
               ) : (
                 <button
                   onClick={() => void handleMismatchRetry(mismatchView.retryProvider)}
-                  className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-colors"
                 >
                   <LogIn className="w-4 h-4" />
                   {mismatchView.retryLabel}
@@ -1355,12 +1355,12 @@ export function AuthCallbackPage() {
               )}
               <button
                 onClick={() => safeNavigate(() => navigate('/', { replace: true }))}
-                className="mt-3 inline-flex items-center justify-center h-10 px-6 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors"
+                className="mt-3 inline-flex items-center justify-center h-10 px-6 text-sm font-medium text-[#6A716B] hover:text-[#0B0F0C] transition-colors"
               >
                 Back to home
               </button>
 
-              <p className="mt-4 text-xs text-slate-400 leading-relaxed">
+              <p className="mt-4 text-xs text-[#6A716B] leading-relaxed">
                 Growlanzo accounts are created with GitHub or LinkedIn — there is no separate
                 password account, so nothing can be lost by signing in with the right provider.
               </p>
@@ -1376,15 +1376,15 @@ export function AuthCallbackPage() {
                 </div>
               </div>
 
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-2 text-center">
+              <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 text-center">
                 This is a different account
               </h2>
 
-              <p className="text-sm text-slate-500 mb-3 leading-relaxed">
+              <p className="text-sm text-[#6A716B] mb-3 leading-relaxed">
                 {providerDisplayName(secondAttemptProvider)} signed you in as{' '}
-                <strong className="text-slate-700 break-all">{secondAccount.incomingEmail}</strong>,
+                <strong className="text-[#0B0F0C] break-all">{secondAccount.incomingEmail}</strong>,
                 but this browser already uses{' '}
-                <strong className="text-slate-700 break-all">{secondAccount.existingEmail}</strong>
+                <strong className="text-[#0B0F0C] break-all">{secondAccount.existingEmail}</strong>
                 {secondAccount.existingProvider
                   ? ` — signed in with ${providerDisplayName(secondAccount.existingProvider)}`
                   : ''}
@@ -1406,7 +1406,7 @@ export function AuthCallbackPage() {
                     secondAccount.existingProvider ?? alternateProvider(secondAttemptProvider)
                   )
                 }
-                className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-colors"
               >
                 <LogIn className="w-4 h-4" />
                 Sign in to my existing account
@@ -1414,12 +1414,12 @@ export function AuthCallbackPage() {
 
               <button
                 onClick={() => void handleSecondAccountCreate(secondAttemptProvider)}
-                className="mt-3 w-full inline-flex items-center justify-center h-11 px-6 rounded-xl bg-white text-slate-700 ring-1 ring-slate-200 font-semibold hover:bg-slate-50 hover:ring-slate-300 transition-colors"
+                className="mt-3 w-full inline-flex items-center justify-center h-11 px-6 rounded-xl bg-white text-[#0B0F0C] ring-1 ring-[#E6E3DB] font-semibold hover:bg-[#F7F6F2] hover:ring-[#E6E3DB] transition-colors"
               >
                 Create a new account with {providerDisplayName(secondAttemptProvider)}
               </button>
 
-              <p className="mt-4 text-xs text-slate-400 leading-relaxed text-center">
+              <p className="mt-4 text-xs text-[#6A716B] leading-relaxed text-center">
                 Only choose “create a new account” if you really want a separate account — for
                 example a client account alongside your freelancer one.
               </p>
@@ -1433,15 +1433,15 @@ export function AuthCallbackPage() {
                   <XCircle className="w-8 h-8 text-red-500" />
                 </div>
               </div>
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-2">
+              <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
                 {errorTitle || `Authentication failed`}
               </h2>
-              <p className="text-sm text-slate-500 mb-6">
+              <p className="text-sm text-[#6A716B] mb-6">
                 {errorMessage || 'Something went wrong. Please try again.'}
               </p>
               <button
                 onClick={() => safeNavigate(() => navigate('/?modal=login', { replace: true }))}
-                className="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+                className="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-colors"
               >
                 Back to Login
               </button>

@@ -20,14 +20,14 @@ export function NotFoundPage() {
         <div className="max-w-lg w-full text-center">
           {/* 404 Illustration */}
           <div className="mb-8">
-            <div className="inline-flex items-center justify-center h-32 w-32 rounded-full bg-emerald-50 mb-4">
-              <Search className="w-16 h-16 text-emerald-200" />
+            <div className="inline-flex items-center justify-center h-32 w-32 rounded-full bg-[#EAF5EA] mb-4">
+              <Search className="w-16 h-16 text-[#E6E3DB]" />
             </div>
-            <h1 className="font-display text-5xl sm:text-6xl font-extrabold text-slate-900 mb-2">404</h1>
-            <p className="text-xl text-slate-500">Page not found</p>
+            <h1 className="font-display text-5xl sm:text-6xl font-extrabold text-[#0B0F0C] mb-2">404</h1>
+            <p className="text-xl text-[#6A716B]">Page not found</p>
           </div>
 
-          <p className="text-slate-600 mb-8 leading-relaxed">
+          <p className="text-[#6A716B] mb-8 leading-relaxed">
             The page you're looking for doesn't exist or has been moved. 
             Check the URL or try navigating back to the homepage.
           </p>
@@ -36,14 +36,14 @@ export function NotFoundPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               to={ROUTES.HOME}
-              className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-colors"
+              className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-bold rounded-xl hover:bg-[#14861F] transition-colors"
             >
               <Home className="w-4 h-4" />
               Back to Home
             </Link>
             <button
               onClick={() => window.history.back()}
-              className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-white text-slate-700 font-bold rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-white text-[#0B0F0C] font-bold rounded-xl border border-[#E6E3DB] hover:bg-[#F7F6F2] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Go Back
@@ -51,30 +51,30 @@ export function NotFoundPage() {
           </div>
 
           {/* Helpful Links */}
-          <div className="mt-12 pt-8 border-t border-slate-200">
-            <p className="text-sm text-slate-500 mb-4">Popular pages:</p>
+          <div className="mt-12 pt-8 border-t border-[#E6E3DB]">
+            <p className="text-sm text-[#6A716B] mb-4">Popular pages:</p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link
                 to={ROUTES.HOW_IT_WORKS}
-                className="px-3 py-1.5 bg-slate-100 text-slate-600 text-sm rounded-lg hover:bg-slate-200 transition-colors"
+                className="px-3 py-1.5 bg-[#F7F6F2] text-[#6A716B] text-sm rounded-lg hover:bg-[#E6E3DB] transition-colors"
               >
                 How it Works
               </Link>
               <Link
                 to={ROUTES.FEATURES}
-                className="px-3 py-1.5 bg-slate-100 text-slate-600 text-sm rounded-lg hover:bg-slate-200 transition-colors"
+                className="px-3 py-1.5 bg-[#F7F6F2] text-[#6A716B] text-sm rounded-lg hover:bg-[#E6E3DB] transition-colors"
               >
                 Features
               </Link>
               <Link
                 to={ROUTES.PRICING}
-                className="px-3 py-1.5 bg-slate-100 text-slate-600 text-sm rounded-lg hover:bg-slate-200 transition-colors"
+                className="px-3 py-1.5 bg-[#F7F6F2] text-[#6A716B] text-sm rounded-lg hover:bg-[#E6E3DB] transition-colors"
               >
                 Pricing
               </Link>
               <Link
                 to={ROUTES.HELP_CENTER}
-                className="px-3 py-1.5 bg-slate-100 text-slate-600 text-sm rounded-lg hover:bg-slate-200 transition-colors"
+                className="px-3 py-1.5 bg-[#F7F6F2] text-[#6A716B] text-sm rounded-lg hover:bg-[#E6E3DB] transition-colors"
               >
                 Help Center
               </Link>
@@ -84,9 +84,9 @@ export function NotFoundPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-slate-200 py-6">
+      <footer className="bg-white border-t border-[#E6E3DB] py-6">
         <div className="max-w-[100rem] mx-auto px-4 text-center">
-          <p className="text-slate-400 text-sm">
+          <p className="text-[#6A716B] text-sm">
             &copy; {new Date().getFullYear()} Growlanzo. All rights reserved.
           </p>
         </div>

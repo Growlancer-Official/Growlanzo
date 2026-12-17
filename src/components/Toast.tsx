@@ -124,11 +124,11 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
   };
 
   const iconMap: Record<ToastType, ReactNode> = {
-    success: <CheckCircle2 className="w-5 h-5 text-emerald-500" />,
+    success: <CheckCircle2 className="w-5 h-5 text-[#24BA35]" />,
     error: <AlertCircle className="w-5 h-5 text-red-500" />,
     warning: <AlertTriangle className="w-5 h-5 text-amber-500" />,
-    info: <Info className="w-5 h-5 text-emerald-500" />,
-    loading: <Loader2 className="w-5 h-5 text-slate-500 animate-spin" />,
+    info: <Info className="w-5 h-5 text-[#24BA35]" />,
+    loading: <Loader2 className="w-5 h-5 text-[#6A716B] animate-spin" />,
   };
 
   const borderMap: Record<ToastType, string> = {
@@ -141,7 +141,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
 
   return (
     <div
-      className={`pointer-events-auto max-w-sm w-full bg-white rounded-xl  border border-slate-200 border-l-4 ${borderMap[toast.type]} overflow-hidden transition-all duration-200 ${
+      className={`pointer-events-auto max-w-sm w-full bg-white rounded-xl  border border-[#E6E3DB] border-l-4 ${borderMap[toast.type]} overflow-hidden transition-all duration-200 ${
         isVisible && !isExiting
           ? 'opacity-100 translate-y-0 scale-100'
           : 'opacity-0 translate-y-4 scale-95'
@@ -153,14 +153,14 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
             {iconMap[toast.type]}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-slate-900">{toast.title}</p>
+            <p className="text-sm font-semibold text-[#0B0F0C]">{toast.title}</p>
             {toast.message && (
-              <p className="text-xs text-slate-500 mt-0.5 line-clamp-2">{toast.message}</p>
+              <p className="text-xs text-[#6A716B] mt-0.5 line-clamp-2">{toast.message}</p>
             )}
             {toast.action && (
               <button
                 onClick={toast.action.onClick}
-                className="mt-2 text-xs font-medium text-emerald-600 hover:text-emerald-700 transition-colors"
+                className="mt-2 text-xs font-medium text-[#14861F] hover:text-[#14861F] transition-colors"
               >
                 {toast.action.label}
               </button>
@@ -169,7 +169,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
           <button
             onClick={handleDismiss}
             aria-label="Dismiss notification"
-            className="flex-shrink-0 p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors min-h-11 min-w-11"
+            className="flex-shrink-0 p-1 text-[#6A716B] hover:text-[#6A716B] rounded-lg hover:bg-[#F7F6F2] transition-colors min-h-11 min-w-11"
           >
             <X className="w-4 h-4" />
           </button>
@@ -177,9 +177,9 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
       </div>
       {/* Progress bar for auto-dismiss toasts */}
       {toast.duration && toast.duration < Infinity && (
-        <div className="h-0.5 bg-slate-100">
+        <div className="h-0.5 bg-[#F7F6F2]">
           <div
-            className="h-full bg-emerald-500 rounded-r-full animate-shrink"
+            className="h-full bg-[#24BA35] rounded-r-full animate-shrink"
             style={{ animationDuration: `${toast.duration}ms`, animationTimingFunction: 'linear' }}
           />
         </div>

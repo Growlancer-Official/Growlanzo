@@ -919,7 +919,7 @@ export function WalletPage() {
             </div>
 
             {withdrawals.length > 0 ? (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-[#F7F6F2]">
                 {withdrawals.slice(0, 5).map((w) => (
                   <div
                     key={w.id}
@@ -1048,7 +1048,7 @@ export function WalletPage() {
                       <th className="text-left px-3 py-3 font-medium text-[#6A716B]">Description</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-50">
+                  <tbody className="divide-y divide-[#F7F6F2]">
                     {filteredTransactions.map((tx) => (
                       <tr key={tx.id} className="hover:bg-[#F7F6F2] transition-colors">
                         <td className="px-3 py-4 text-[#0B0F0C] whitespace-nowrap">
@@ -1451,7 +1451,7 @@ export function WalletPage() {
                 <Loader2 className="w-8 h-8 animate-spin text-[#6A716B]" />
               </div>
             ) : methods.length > 0 ? (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-[#F7F6F2]">
                 {methods.map((method) => (
                   <div key={method.id} className="p-5 flex items-center gap-3 hover:bg-[#F7F6F2] transition-colors">
                     {/* Icon */}
@@ -1767,7 +1767,7 @@ export function WalletPage() {
               <p className="text-sm">No invoices yet — they appear here automatically once a client releases escrow.</p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-[#F7F6F2]">
               {invoices.map((inv) => (
                 <div key={inv.id} className="p-5 flex items-center justify-between gap-3 hover:bg-[#F7F6F2]/60 transition-colors">
                   <div className="flex items-center gap-1.5 min-w-0">

@@ -304,7 +304,7 @@ export function ClientAnalyticsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#14861F]" />
       </div>
     );
   }
@@ -323,7 +323,7 @@ export function ClientAnalyticsPage() {
           <select
             value={timeframe}
             onChange={(e) => setTimeframe(e.target.value as Timeframe)}
-            className="px-3 py-2 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="px-3 py-2 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35]"
             aria-label="Analytics timeframe"
           >
             {TIMEFRAMES.map((t) => (
@@ -343,7 +343,7 @@ export function ClientAnalyticsPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {basicCards.slice(0, 4).map(({ label, value, icon: Icon }) => (
           <div key={label} className="bg-white rounded-xl border border-[#E6E3DB] p-4 ">
-            <Icon className="w-4 h-4 text-emerald-600 mb-2" />
+            <Icon className="w-4 h-4 text-[#14861F] mb-2" />
             <p className="text-xl font-bold text-[#0B0F0C]">{value}</p>
             <p className="text-xs text-[#6A716B]">{label}</p>
           </div>
@@ -353,7 +353,7 @@ export function ClientAnalyticsPage() {
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         {basicCards.slice(4).map(({ label, value, icon: Icon, hint }) => (
           <div key={label} className="bg-white rounded-xl border border-[#E6E3DB] p-4 ">
-            <Icon className="w-4 h-4 text-emerald-600 mb-2" />
+            <Icon className="w-4 h-4 text-[#14861F] mb-2" />
             <p className="text-xl font-bold text-[#0B0F0C]">{value}</p>
             <p className="text-xs text-[#6A716B]">{label}</p>
             <p className="text-[10px] text-[#6A716B] mt-1">{hint}</p>
@@ -374,7 +374,7 @@ export function ClientAnalyticsPage() {
                 <p className="text-xs text-[#6A716B]">Previous period</p>
                 <p className="text-xl font-semibold text-[#6A716B]">{formatCurrency(advanced.spendPreviousPeriod)}</p>
               </div>
-              <div className={`flex items-center gap-1 text-sm font-bold ${advanced.spendDeltaPct === null ? 'text-[#6A716B]' : advanced.spendDeltaPct >= 0 ? 'text-emerald-600' : 'text-red-500'}`}>
+              <div className={`flex items-center gap-1 text-sm font-bold ${advanced.spendDeltaPct === null ? 'text-[#6A716B]' : advanced.spendDeltaPct >= 0 ? 'text-[#14861F]' : 'text-red-500'}`}>
                 {advanced.spendDeltaPct === null ? (
                   'No previous period to compare'
                 ) : (
@@ -435,9 +435,9 @@ export function ClientAnalyticsPage() {
           </section>
         </div>
       ) : (
-        <section className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5">
+        <section className="rounded-xl border border-[#E6E3DB] bg-[#EAF5EA] p-5">
           <div className="flex items-start gap-3">
-            <div className="h-10 w-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#EAF5EA] text-[#14861F] flex items-center justify-center flex-shrink-0">
               <Crown className="w-5 h-5" />
             </div>
             <div>
@@ -447,7 +447,7 @@ export function ClientAnalyticsPage() {
               </p>
               <Link
                 to="/client/premium"
-                className="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition-colors"
+                className="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-xl bg-[#14861F] text-white text-sm font-bold hover:bg-[#14861F] transition-colors"
               >
                 See Client Premium
               </Link>

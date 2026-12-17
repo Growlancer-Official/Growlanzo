@@ -169,7 +169,7 @@ export function AIGenerateModal({
       <button
         type="button"
         onClick={openModal}
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r bg-[#0B0F0C] text-white text-xs font-semibold hover:from-violet-700 hover:to-fuchsia-700 transition-all  ${className}`}
+        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg  bg-[#0B0F0C] text-white text-xs font-semibold hover:from-violet-700 hover:to-fuchsia-700 transition-all  ${className}`}
       >
         <Sparkles className="w-4 h-4" />
         {triggerLabel}
@@ -185,7 +185,7 @@ export function AIGenerateModal({
       maxWidth="max-w-lg"
     >
         {/* Usage info */}
-        <p className="text-xs text-slate-500 -mt-2 mb-4 flex items-center gap-1">
+        <p className="text-xs text-[#6A716B] -mt-2 mb-4 flex items-center gap-1">
           {usage ? (
             usage.isPro ? (
               <span className="inline-flex items-center gap-1 text-amber-600 font-medium">
@@ -202,17 +202,17 @@ export function AIGenerateModal({
         <div className="p-3 space-y-4">
           {/* Step 1: what do you want */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              What do you want? <span className="text-slate-400 font-normal">— describe it in your own words</span>
+            <label className="block text-sm font-medium text-[#0B0F0C] mb-2">
+              What do you want? <span className="text-[#6A716B] font-normal">— describe it in your own words</span>
             </label>
             <textarea
               rows={4}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={generating}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all resize-none text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all resize-none text-sm"
               placeholder={placeholder || FIELD_PLACEHOLDERS[field]} aria-label="Text area" />
-            <p className="text-xs text-slate-400 mt-1.5">
+            <p className="text-xs text-[#6A716B] mt-1.5">
               The AI writes in the same language you type — English, Hindi, Hinglish, anything.
             </p>
           </div>
@@ -231,8 +231,8 @@ export function AIGenerateModal({
           {/* Step 2: result */}
           {result !== null && (
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Your AI result <span className="text-slate-400 font-normal">— tweak it if you like</span>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-2">
+                Your AI result <span className="text-[#6A716B] font-normal">— tweak it if you like</span>
               </label>
               <textarea
                 rows={6}
@@ -243,7 +243,7 @@ export function AIGenerateModal({
                 <button
                   type="button"
                   onClick={apply}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
                 >
                   <Check className="w-4 h-4" /> Use this text
                 </button>
@@ -251,7 +251,7 @@ export function AIGenerateModal({
                   type="button"
                   onClick={generate}
                   disabled={generating}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] text-sm font-semibold rounded-xl hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
                 >
                   <RefreshCw className={`w-4 h-4 ${generating ? 'animate-spin' : ''}`} /> Regenerate
                 </button>
@@ -265,7 +265,7 @@ export function AIGenerateModal({
               type="button"
               onClick={generate}
               disabled={generating}
-              className="w-full inline-flex items-center justify-center gap-3 px-4 py-3 bg-gradient-to-r bg-[#0B0F0C] text-white text-sm font-bold rounded-xl hover:from-violet-700 hover:to-fuchsia-700 transition-all disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-3 px-4 py-3  bg-[#0B0F0C] text-white text-sm font-bold rounded-xl hover:from-violet-700 hover:to-fuchsia-700 transition-all disabled:opacity-60"
             >
               {generating ? (
                 <>

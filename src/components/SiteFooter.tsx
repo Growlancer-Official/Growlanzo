@@ -34,9 +34,9 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
 
             {/* Trust Badges */}
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-                <span className="text-xs font-medium text-emerald-200">Escrow protected</span>
+              <div className="inline-flex items-center gap-1.5 rounded-md border border-[#24BA35] bg-[#24BA35] px-2.5 py-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#E6E3DB]" />
+                <span className="text-xs font-medium text-[#E6E3DB]">Escrow protected</span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[#F5F4EF]/55" />
@@ -46,7 +46,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
 
             {/* Honest plan facts, where every visitor can see them. */}
             <p className="mt-5 max-w-sm text-xs leading-relaxed text-[#F5F4EF]/50">
-              <Link to="/pricing" className="font-semibold text-emerald-300 hover:text-emerald-200">
+              <Link to="/pricing" className="font-semibold text-[#E6E3DB] hover:text-[#E6E3DB]">
                 14-day Premium trial — no card required
               </Link>{' '}
               for freelancers and clients. In-app support (saved tickets, AI assistant, Help Center) is
@@ -189,7 +189,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                     <span className="rounded border border-amber-400/25 bg-amber-400/10 px-1 py-px text-[9px] font-bold uppercase tracking-wide text-amber-200">Coming</span>
                   </span>
                   {/* UPI */}
-                  <span className="rounded border border-emerald-400/25 bg-emerald-400/10 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-200">UPI</span>
+                  <span className="rounded border border-[#24BA35] bg-[#24BA35] px-1.5 py-0.5 text-[10px] font-semibold text-[#E6E3DB]">UPI</span>
                   {/* Visa */}
                   <span className="text-xs font-black italic tracking-wide text-[#F5F4EF]/80">VISA</span>
                   {/* Mastercard */}
@@ -203,7 +203,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                   <span className="text-xs font-medium text-[#F5F4EF]/65">Net Banking</span>
                   <span className="text-[#F5F4EF]/20 text-xs">|</span>
                   <span className="inline-flex items-center gap-1 text-xs text-[#F5F4EF]/55">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" /> SSL Secured
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#E6E3DB]" /> SSL Secured
                   </span>
                 </div>
                 <span className="text-xs text-[#F5F4EF]/40">
@@ -215,7 +215,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => onOpenSignup?.('client')}
-                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-white px-5 text-sm font-bold text-[#0B0F0C] transition-colors hover:bg-slate-100"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-white px-5 text-sm font-bold text-[#0B0F0C] transition-colors hover:bg-[#F7F6F2]"
                 >
                   Get Started
                   <ArrowRight className="w-4 h-4" />

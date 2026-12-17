@@ -52,17 +52,17 @@ function MilestoneStepIndicator({
   return (
     <div className="mb-3">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="font-semibold text-slate-900">Select Milestones to Fund</h3>
-        <span className="text-sm text-slate-500">
+        <h3 className="font-semibold text-[#0B0F0C]">Select Milestones to Fund</h3>
+        <span className="text-sm text-[#6A716B]">
           {progress.completed} of {progress.total} completed
         </span>
       </div>
 
       {/* Overall Progress Bar */}
       {progress.total > 0 && (
-        <div className="w-full bg-slate-100 rounded-full h-2 mb-2">
+        <div className="w-full bg-[#F7F6F2] rounded-full h-2 mb-2">
           <div
-            className="bg-emerald-500 h-2 rounded-full transition-all duration-500"
+            className="bg-[#24BA35] h-2 rounded-full transition-all duration-500"
             style={{ width: `${progress.percent}%` }}
           />
         </div>
@@ -80,12 +80,12 @@ function MilestoneStepIndicator({
               key={idx}
               className={`flex items-center gap-3 p-3 rounded-lg border transition-colors ${
                 isCompleted
-                  ? 'bg-emerald-50 border-emerald-200'
+                  ? 'bg-[#EAF5EA] border-[#E6E3DB]'
                   : isDisputed
                   ? 'bg-red-50 border-red-200'
                   : isSelected
                   ? 'bg-blue-50 border-blue-300 ring-2 ring-blue-200'
-                  : 'bg-slate-50 border-slate-200 hover:border-slate-300'
+                  : 'bg-[#F7F6F2] border-[#E6E3DB] hover:border-[#E6E3DB]'
               }`}
             >
               {/* Checkbox for selection */}
@@ -95,14 +95,14 @@ function MilestoneStepIndicator({
                   className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
                     isSelected
                       ? 'bg-blue-600 border-blue-600 text-white'
-                      : 'border-slate-300 hover:border-blue-400'
+                      : 'border-[#E6E3DB] hover:border-blue-400'
                   }`}
                 >
                   {isSelected && <CheckCircle className="w-4 h-4" />}
                 </button>
               ) : (
                 <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${
-                  isCompleted ? 'bg-emerald-500' : 'bg-red-500'
+                  isCompleted ? 'bg-[#24BA35]' : 'bg-red-500'
                 }`}>
                   {isCompleted ? (
                     <CheckCircle className="w-4 h-4 text-white" />
@@ -114,21 +114,21 @@ function MilestoneStepIndicator({
 
               {/* Milestone info */}
               <div className="flex-1 min-w-0">
-                <p className={`text-sm font-medium ${isCompleted ? 'text-emerald-800' : isDisputed ? 'text-red-800' : 'text-slate-800'}`}>
+                <p className={`text-sm font-medium ${isCompleted ? 'text-[#14861F]' : isDisputed ? 'text-red-800' : 'text-[#0B0F0C]'}`}>
                   {milestone.title || `Milestone ${idx + 1}`}
                 </p>
                 {milestone.description && (
-                  <p className="text-xs text-slate-500 truncate">{milestone.description}</p>
+                  <p className="text-xs text-[#6A716B] truncate">{milestone.description}</p>
                 )}
               </div>
 
               {/* Amount and status */}
               <div className="text-right flex-shrink-0">
-                <p className="text-sm font-semibold text-slate-900">
+                <p className="text-sm font-semibold text-[#0B0F0C]">
                   {formatCurrency(Number(milestone.amount || 0))}
                 </p>
                 <span className={`text-xs font-medium capitalize ${
-                  isCompleted ? 'text-emerald-600' : isDisputed ? 'text-red-600' : 'text-slate-400'
+                  isCompleted ? 'text-[#14861F]' : isDisputed ? 'text-red-600' : 'text-[#6A716B]'
                 }`}>
                   {isCompleted ? 'Funded' : isDisputed ? 'Disputed' : isSelected ? 'Selected' : status.replace('_', ' ')}
                 </span>
@@ -151,20 +151,20 @@ function EscrowProgressBar({ funded, total }: { funded: number; total: number })
   const remaining = Math.max(0, safeTotal - safeFunded);
 
   return (
-    <div className="p-4 bg-slate-50 rounded-lg">
+    <div className="p-4 bg-[#F7F6F2] rounded-lg">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-medium text-slate-700">Escrow Funding Progress</span>
-        <span className="text-sm font-bold text-slate-900">{formatCurrency(safeFunded)} / {formatCurrency(safeTotal)}</span>
+        <span className="text-sm font-medium text-[#0B0F0C]">Escrow Funding Progress</span>
+        <span className="text-sm font-bold text-[#0B0F0C]">{formatCurrency(safeFunded)} / {formatCurrency(safeTotal)}</span>
       </div>
-      <div className="w-full bg-slate-200 rounded-full h-3 mb-2">
+      <div className="w-full bg-[#E6E3DB] rounded-full h-3 mb-2">
         <div
           className={`h-3 rounded-full transition-all duration-500 ${
-            percent >= 100 ? 'bg-emerald-500' : percent >= 50 ? 'bg-teal-500' : 'bg-amber-500'
+            percent >= 100 ? 'bg-[#24BA35]' : percent >= 50 ? 'bg-teal-500' : 'bg-amber-500'
           }`}
           style={{ width: `${percent}%` }}
         />
       </div>
-      <div className="flex justify-between text-xs text-slate-500">
+      <div className="flex justify-between text-xs text-[#6A716B]">
         <span>{percent}% funded</span>
         {remaining > 0 && <span>{formatCurrency(remaining)} remaining</span>}
       </div>
@@ -371,28 +371,28 @@ export function EscrowPayPalPayment({
 
   return (
     <div className="p-3 sm:p-3 text-center">
-        <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-2">
-          <CheckCircle className="w-8 h-8 text-emerald-600" />
+        <div className="w-16 h-16 bg-[#EAF5EA] rounded-full flex items-center justify-center mx-auto mb-2">
+          <CheckCircle className="w-8 h-8 text-[#14861F]" />
         </div>
-        <h2 className="text-lg font-bold text-slate-900 mb-2">Payment Successful!</h2>
-        <p className="text-slate-600 mb-2">
+        <h2 className="text-lg font-bold text-[#0B0F0C] mb-2">Payment Successful!</h2>
+        <p className="text-[#6A716B] mb-2">
           Your escrow payment of <span className="font-semibold">{formatCurrency(totalAmount)}</span> has been received.
         </p>
         {milestones.length > 0 && (
-          <p className="text-sm text-slate-500 mb-3">
+          <p className="text-sm text-[#6A716B] mb-3">
             {newFundedCount > 0
               ? `${newFundedCount} milestone${newFundedCount > 1 ? 's' : ''} funded. ${totalFundedCount} of ${milestones.length} total.`
               : `${totalFundedCount} of ${milestones.length} milestones are now funded.`}
           </p>
         )}
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#6A716B]">
           The funds are now held securely in escrow. They will be released to {freelancerName} upon milestone completion and approval.
         </p>
 
         {milestones.length > 0 && totalFundedCount < milestones.length && (
           <button
             onClick={() => { setStep('select_milestones'); setSelectedMilestones(new Set()); }}
-            className="mt-6 px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg transition-colors inline-flex items-center gap-3"
+            className="mt-6 px-6 py-2.5 bg-[#14861F] hover:bg-[#14861F] text-white font-medium rounded-lg transition-colors inline-flex items-center gap-3"
           >
             <Banknote className="w-4 h-4" />
             Fund Remaining Milestones
@@ -410,10 +410,10 @@ export function EscrowPayPalPayment({
           <AlertCircle className="w-6 h-6" />
           <h2 className="text-xl font-bold">Payment Failed</h2>
         </div>
-        <p className="text-slate-600 mb-3">{error || 'Something went wrong with the payment.'}</p>
+        <p className="text-[#6A716B] mb-3">{error || 'Something went wrong with the payment.'}</p>
         <button
           onClick={() => setStep(milestones.length > 0 ? 'select_milestones' : 'review')}
-          className="w-full py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors"
+          className="w-full py-3 px-4 bg-[#F7F6F2] hover:bg-[#E6E3DB] text-[#0B0F0C] font-medium rounded-lg transition-colors"
         >
           Try Again
         </button>
@@ -430,8 +430,8 @@ export function EscrowPayPalPayment({
     return (
       <div className="p-3 sm:p-3">
         <div className="flex items-center gap-3.5 mb-2">
-          <Shield className="w-5 h-5 text-emerald-600" />
-          <h2 className="text-lg font-bold text-slate-900">Secure Payment</h2>
+          <Shield className="w-5 h-5 text-[#14861F]" />
+          <h2 className="text-lg font-bold text-[#0B0F0C]">Secure Payment</h2>
         </div>
 
         {/* Milestone indicator in payment step */}
@@ -449,22 +449,22 @@ export function EscrowPayPalPayment({
         {/* Wallet — pay escrow directly from the client's wallet balance */}
         <div className={`mb-2 p-4 rounded-xl border transition-colors ${
           walletBalance !== null && walletBalance >= totalAmount
-            ? 'border-emerald-300 bg-emerald-50'
-            : 'border-slate-200 bg-slate-50'
+            ? 'border-[#E6E3DB] bg-[#EAF5EA]'
+            : 'border-[#E6E3DB] bg-[#F7F6F2]'
         }`}>
           <div className="flex items-center justify-between gap-3 mb-2">
             <div className="flex items-center gap-3">
-              <Banknote className={`w-5 h-5 ${walletBalance !== null && walletBalance >= totalAmount ? 'text-emerald-600' : 'text-slate-400'}`} />
-              <span className="font-semibold text-slate-800">Pay from Wallet</span>
+              <Banknote className={`w-5 h-5 ${walletBalance !== null && walletBalance >= totalAmount ? 'text-[#14861F]' : 'text-[#6A716B]'}`} />
+              <span className="font-semibold text-[#0B0F0C]">Pay from Wallet</span>
             </div>
-            <span className="text-sm font-medium text-slate-600">
+            <span className="text-sm font-medium text-[#6A716B]">
               Balance:{' '}
-              <span className={walletBalance !== null && walletBalance >= totalAmount ? 'text-emerald-700 font-bold' : 'text-slate-500'}>
+              <span className={walletBalance !== null && walletBalance >= totalAmount ? 'text-[#14861F] font-bold' : 'text-[#6A716B]'}>
                 {walletLoading ? '…' : formatCurrency(walletBalance ?? 0)}
               </span>
             </span>
           </div>
-          <p className="text-xs text-slate-500 mb-3">
+          <p className="text-xs text-[#6A716B] mb-3">
             {walletBalance !== null && walletBalance >= totalAmount
               ? 'You have enough balance to fund this escrow instantly — no card needed.'
               : walletBalance !== null && walletBalance > 0
@@ -474,7 +474,7 @@ export function EscrowPayPalPayment({
           <button
             onClick={handlePayFromWallet}
             disabled={payingFromWallet || walletBalance === null || walletBalance < totalAmount}
-            className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-3"
+            className="w-full py-3 px-4 bg-[#14861F] hover:bg-[#14861F] disabled:bg-[#E6E3DB] disabled:cursor-not-allowed text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-3"
           >
             {payingFromWallet ? (
               <>
@@ -496,9 +496,9 @@ export function EscrowPayPalPayment({
         </div>
 
         <div className="flex items-center gap-3 mb-2">
-          <div className="flex-1 h-px bg-slate-200" />
-          <span className="text-xs text-slate-400 uppercase tracking-wider">or pay with card</span>
-          <div className="flex-1 h-px bg-slate-200" />
+          <div className="flex-1 h-px bg-[#E6E3DB]" />
+          <span className="text-xs text-[#6A716B] uppercase tracking-wider">or pay with card</span>
+          <div className="flex-1 h-px bg-[#E6E3DB]" />
         </div>
 
         {/* Primary: Razorpay — server recomputes the amount + platform fee */}
@@ -528,7 +528,7 @@ export function EscrowPayPalPayment({
             email: user?.email,
           }}
         />
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-[#6A716B]">
           Razorpay&apos;s standard fee (2% + 18% GST) is paid by Growlanzo — you pay exactly the agreed escrow amount.
         </p>
 
@@ -536,9 +536,9 @@ export function EscrowPayPalPayment({
         {PAYMENTS_CONFIG.paypalEnabled ? (
           <>
             <div className="flex items-center gap-3">
-              <div className="flex-1 h-px bg-slate-200" />
-              <span className="text-xs text-slate-400 uppercase tracking-wider">or pay with</span>
-              <div className="flex-1 h-px bg-slate-200" />
+              <div className="flex-1 h-px bg-[#E6E3DB]" />
+              <span className="text-xs text-[#6A716B] uppercase tracking-wider">or pay with</span>
+              <div className="flex-1 h-px bg-[#E6E3DB]" />
             </div>
             <PayPalCheckout
               orderData={{
@@ -564,24 +564,24 @@ export function EscrowPayPalPayment({
             />
           </>
         ) : (
-          <div className="flex items-center justify-between gap-3 p-4 bg-slate-50 border border-dashed border-slate-300 rounded-lg">
+          <div className="flex items-center justify-between gap-3 p-4 bg-[#F7F6F2] border border-dashed border-[#E6E3DB] rounded-lg">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-slate-200 rounded-lg flex items-center justify-center">
-                <IndianRupee className="w-5 h-5 text-slate-500" />
+              <div className="w-9 h-9 bg-[#E6E3DB] rounded-lg flex items-center justify-center">
+                <IndianRupee className="w-5 h-5 text-[#6A716B]" />
               </div>
               <div>
-                <p className="text-sm font-medium text-slate-600">PayPal</p>
-                <p className="text-xs text-slate-400">Available soon — Razorpay is the current payment method</p>
+                <p className="text-sm font-medium text-[#6A716B]">PayPal</p>
+                <p className="text-xs text-[#6A716B]">Available soon — Razorpay is the current payment method</p>
               </div>
             </div>
-            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 bg-slate-200 px-2.5 py-1 rounded-full">
+            <span className="text-xs font-semibold uppercase tracking-wide text-[#6A716B] bg-[#E6E3DB] px-2.5 py-1 rounded-full">
               Coming Soon
             </span>
           </div>
         )}
 
-        <div className="mt-6 p-4 bg-slate-50 rounded-lg">
-          <h3 className="font-semibold text-slate-900 mb-2">Payment Breakdown</h3>
+        <div className="mt-6 p-4 bg-[#F7F6F2] rounded-lg">
+          <h3 className="font-semibold text-[#0B0F0C] mb-2">Payment Breakdown</h3>
           <div className="space-y-4 text-sm">
             {selectedMilestones.size > 0 ? (
               // Per-milestone breakdown
@@ -589,23 +589,23 @@ export function EscrowPayPalPayment({
                 const ms = milestones[idx];
                 const msAmount = Number(ms?.amount || 0);
                 return (
-                  <div key={idx} className="flex justify-between text-slate-600">
+                  <div key={idx} className="flex justify-between text-[#6A716B]">
                     <span>{ms?.title || `Milestone ${idx + 1}`}</span>
                     <span>{formatCurrency(msAmount)}</span>
                   </div>
                 );
               })
             ) : (
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-[#6A716B]">
                 <span>Project Amount</span>
                 <span>{formatCurrency(fundingAmount)}</span>
               </div>
             )}
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#6A716B]">
               <span>Freelancer receives (after 5% commission)</span>
               <span>{formatCurrency(freelancerReceives)}</span>
             </div>
-            <div className="flex justify-between font-semibold text-slate-900 pt-2 border-t border-slate-200">
+            <div className="flex justify-between font-semibold text-[#0B0F0C] pt-2 border-t border-[#E6E3DB]">
               <span>Total</span>
               <span>{formatCurrency(totalAmount)}</span>
             </div>
@@ -616,7 +616,7 @@ export function EscrowPayPalPayment({
             + what this payment will add once completed. Never reads as
             "already funded" before the payment goes through. */}
         <div>
-          <div className="text-xs text-slate-500 mb-1 px-1">After this payment (projected)</div>
+          <div className="text-xs text-[#6A716B] mb-1 px-1">After this payment (projected)</div>
           <EscrowProgressBar funded={fundedAmount + fundingAmount} total={safeAmount} />
         </div>
       </div>
@@ -628,13 +628,13 @@ export function EscrowPayPalPayment({
     return (
       <div className="p-3 sm:p-3">
         <div className="flex items-center gap-3 mb-3">
-          <ListChecks className="w-6 h-6 text-emerald-600" />
-          <h2 className="text-xl font-bold text-slate-900">Select Milestones to Fund</h2>
+          <ListChecks className="w-6 h-6 text-[#14861F]" />
+          <h2 className="text-xl font-bold text-[#0B0F0C]">Select Milestones to Fund</h2>
         </div>
 
-        <div className="p-4 bg-emerald-50 rounded-lg border border-emerald-100 mb-3">
-          <h3 className="font-semibold text-emerald-900 mb-1">Secure Escrow Protection</h3>
-          <p className="text-sm text-emerald-700">
+        <div className="p-4 bg-[#EAF5EA] rounded-lg border border-[#EAF5EA] mb-3">
+          <h3 className="font-semibold text-[#14861F] mb-1">Secure Escrow Protection</h3>
+          <p className="text-sm text-[#14861F]">
             Choose which milestones to fund. Payments are held securely in escrow and released to {freelancerName} upon your approval.
           </p>
         </div>
@@ -649,26 +649,26 @@ export function EscrowPayPalPayment({
         <EscrowProgressBar funded={fundedAmount} total={safeAmount} />
 
         {/* Selected amount summary */}
-        <div className="mt-6 p-4 bg-slate-50 rounded-lg">
+        <div className="mt-6 p-4 bg-[#F7F6F2] rounded-lg">
           <div className="space-y-4 text-sm">
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#6A716B]">
               <span>Milestones Selected</span>
               <span className="font-medium">{selectedMilestones.size} of {milestones.length}</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#6A716B]">
               <span>Funding Amount</span>
-              <span className="font-semibold text-slate-900">{formatCurrency(fundingAmount)}</span>
+              <span className="font-semibold text-[#0B0F0C]">{formatCurrency(fundingAmount)}</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#6A716B]">
               <span>Freelancer receives (after 5% commission)</span>
               <span>{formatCurrency(freelancerReceives)}</span>
             </div>
-            <div className="flex justify-between font-semibold text-slate-900 pt-2 border-t border-slate-200">
+            <div className="flex justify-between font-semibold text-[#0B0F0C] pt-2 border-t border-[#E6E3DB]">
               <span>Total to Pay</span>
               <span>{formatCurrency(totalAmount)}</span>
             </div>
           </div>
-          <p className="text-xs text-emerald-700 mt-2 leading-relaxed bg-emerald-50 border border-emerald-100 rounded-lg p-2.5">
+          <p className="text-xs text-[#14861F] mt-2 leading-relaxed bg-[#EAF5EA] border border-[#EAF5EA] rounded-lg p-2.5">
             Growlanzo's 5% commission is deducted from the freelancer's payout — you pay only the project amount.
           </p>
         </div>
@@ -676,13 +676,13 @@ export function EscrowPayPalPayment({
         <div className="flex gap-3 mt-6">
           <button
             onClick={onCancel}
-            className="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors"
+            className="flex-1 py-3 px-4 bg-[#F7F6F2] hover:bg-[#E6E3DB] text-[#0B0F0C] font-medium rounded-lg transition-colors"
           >
             Cancel
           </button>
           <button
             onClick={handleProceedToReview}
-            className="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-3"
+            className="flex-1 py-3 px-4 bg-[#14861F] hover:bg-[#14861F] text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-3"
           >
             Continue to Payment
             <ChevronRight className="w-4 h-4" />
@@ -696,16 +696,16 @@ export function EscrowPayPalPayment({
   return (
     <div className="p-3 sm:p-3">
       <div className="flex items-center gap-3 mb-3">
-        <Shield className="w-6 h-6 text-emerald-600" />
-        <h2 className="text-xl font-bold text-slate-900">
+        <Shield className="w-6 h-6 text-[#14861F]" />
+        <h2 className="text-xl font-bold text-[#0B0F0C]">
           {milestones.length > 0 ? 'Escrow Payment Summary' : 'Escrow Payment'}
         </h2>
       </div>
 
       <div className="space-y-4 mb-3">
-        <div className="p-4 bg-emerald-50 rounded-lg border border-emerald-100">
-          <h3 className="font-semibold text-emerald-900 mb-1">Secure Escrow Protection</h3>
-          <p className="text-sm text-emerald-700">
+        <div className="p-4 bg-[#EAF5EA] rounded-lg border border-[#EAF5EA]">
+          <h3 className="font-semibold text-[#14861F] mb-1">Secure Escrow Protection</h3>
+          <p className="text-sm text-[#14861F]">
             Your payment is held securely in escrow and will only be released to {freelancerName} when you approve the completed work.
           </p>
         </div>
@@ -716,33 +716,33 @@ export function EscrowPayPalPayment({
         )}
 
         <div className="space-y-3">
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-[#6A716B]">
             <span>Project</span>
-            <span className="font-medium text-slate-900">{projectTitle}</span>
+            <span className="font-medium text-[#0B0F0C]">{projectTitle}</span>
           </div>
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-[#6A716B]">
             <span>Freelancer</span>
-            <span className="font-medium text-slate-900">{freelancerName}</span>
+            <span className="font-medium text-[#0B0F0C]">{freelancerName}</span>
           </div>
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-[#6A716B]">
             <span>Project Amount</span>
-            <span className="font-medium text-slate-900">{formatCurrency(safeAmount)}</span>
+            <span className="font-medium text-[#0B0F0C]">{formatCurrency(safeAmount)}</span>
           </div>
           {selectedMilestones.size > 0 && (
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#6A716B]">
               <span>Funding Amount (Selected Milestones)</span>
-              <span className="font-medium text-slate-900">{formatCurrency(fundingAmount)}</span>
+              <span className="font-medium text-[#0B0F0C]">{formatCurrency(fundingAmount)}</span>
             </div>
           )}
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-[#6A716B]">
             <span>Freelancer receives (after 5% commission)</span>
-            <span className="font-medium text-slate-900">{formatCurrency(freelancerReceives)}</span>
+            <span className="font-medium text-[#0B0F0C]">{formatCurrency(freelancerReceives)}</span>
           </div>
-          <div className="flex justify-between font-semibold text-slate-900 pt-3 border-t border-slate-200 text-lg">
+          <div className="flex justify-between font-semibold text-[#0B0F0C] pt-3 border-t border-[#E6E3DB] text-lg">
             <span>Total to Pay</span>
             <span>{formatCurrency(totalAmount)}</span>
           </div>
-          <p className="text-xs text-emerald-700 leading-relaxed bg-emerald-50 border border-emerald-100 rounded-lg p-2.5 mt-3">
+          <p className="text-xs text-[#14861F] leading-relaxed bg-[#EAF5EA] border border-[#EAF5EA] rounded-lg p-2.5 mt-3">
             Growlanzo's 5% commission is deducted from the freelancer's payout — you pay only the project amount.
           </p>
         </div>
@@ -751,14 +751,14 @@ export function EscrowPayPalPayment({
       <div className="flex gap-3">
         <button
           onClick={onCancel}
-          className="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors"
+          className="flex-1 py-3 px-4 bg-[#F7F6F2] hover:bg-[#E6E3DB] text-[#0B0F0C] font-medium rounded-lg transition-colors"
         >
           Cancel
         </button>
         <button
           onClick={handleProceedToPayment}
           disabled={isCreatingContract}
-          className="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-300 text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-3"
+          className="flex-1 py-3 px-4 bg-[#14861F] hover:bg-[#14861F] disabled:bg-[#E6E3DB] text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-3"
         >
           {isCreatingContract ? (
             <>

@@ -391,12 +391,12 @@ export const notificationService = {
     const colors: Record<string, string> = {
       proposal: 'bg-[#F7F6F2] text-[#0B0F0C]',
       invite: 'bg-[#F7F6F2] text-[#0B0F0C]',
-      contract: 'bg-emerald-100 text-emerald-600',
+      contract: 'bg-[#EAF5EA] text-[#14861F]',
       message: 'bg-[#F7F6F2] text-[#0B0F0C]',
-      payment: 'bg-green-100 text-green-600',
+      payment: 'bg-[#EAF5EA] text-[#14861F]',
       escrow: 'bg-[#F7F6F2] text-[#0B0F0C]',
       review: 'bg-[#F7F6F2] text-[#0B0F0C]',
-      system: 'bg-slate-100 text-slate-600',
+      system: 'bg-[#F7F6F2] text-[#6A716B]',
       milestone: 'bg-[#F7F6F2] text-[#0B0F0C]',
       dispute: 'bg-red-100 text-red-600',
       verification: 'bg-[#F7F6F2] text-[#0B0F0C]',
@@ -405,7 +405,7 @@ export const notificationService = {
       referral: 'bg-[#F7F6F2] text-[#0B0F0C]',
       security: 'bg-[#F7F6F2] text-[#0B0F0C]',
     };
-    return colors[type] || 'bg-slate-100 text-slate-600';
+    return colors[type] || 'bg-[#F7F6F2] text-[#6A716B]';
   },
 
   /**

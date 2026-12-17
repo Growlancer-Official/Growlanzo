@@ -121,12 +121,12 @@ function SummaryTile({
   tone: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-3">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400">{label}</p>
+    <div className="rounded-xl border border-[#F7F6F2] bg-[#F7F6F2] px-3.5 py-3">
+      <p className="text-[11px] font-medium uppercase tracking-wide text-[#6A716B]">{label}</p>
       <p className={`mt-1 truncate text-lg font-bold ${tone}`} title={value}>
         {value}
       </p>
-      {sub && <p className="text-[11px] text-slate-400">{sub}</p>}
+      {sub && <p className="text-[11px] text-[#6A716B]">{sub}</p>}
     </div>
   );
 }
@@ -182,9 +182,9 @@ export function EarningsChart({ data }: EarningsChartProps) {
 
   if (data.length === 0) {
     return (
-      <div className="flex h-40 items-center justify-center text-sm text-slate-400">
+      <div className="flex h-40 items-center justify-center text-sm text-[#6A716B]">
         <span className="inline-flex items-center gap-2">
-          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#24BA35]" />
           Waiting for earnings data
         </span>
       </div>
@@ -198,16 +198,16 @@ export function EarningsChart({ data }: EarningsChartProps) {
     summary.changePct === null ? Minus : summary.changePct >= 0 ? TrendingUp : TrendingDown;
   const trendTone =
     summary.changePct === null
-      ? 'text-slate-400'
+      ? 'text-[#6A716B]'
       : summary.changePct >= 0
-        ? 'text-emerald-500'
+        ? 'text-[#24BA35]'
         : 'text-red-500';
 
   return (
     <div className="space-y-5">
       {/* ── Summary strip ─────────────────────────────────────────────────── */}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <SummaryTile label="Total" value={format(summary.total)} tone="text-emerald-600" />
+        <SummaryTile label="Total" value={format(summary.total)} tone="text-[#14861F]" />
         <SummaryTile
           label="Monthly average"
           value={format(Math.round(summary.average))}
@@ -219,8 +219,8 @@ export function EarningsChart({ data }: EarningsChartProps) {
           sub={summary.best ? monthLabel(summary.best.month, { month: 'short' }) : undefined}
           tone="text-violet-600"
         />
-        <div className="rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-3">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+        <div className="rounded-xl border border-[#F7F6F2] bg-[#F7F6F2] px-3.5 py-3">
+          <p className="text-[11px] font-medium uppercase tracking-wide text-[#6A716B]">
             vs last month
           </p>
           <p className={`mt-1 flex items-center gap-1.5 text-lg font-bold ${trendTone}`}>
@@ -423,7 +423,7 @@ export function EarningsChart({ data }: EarningsChartProps) {
       </ul>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-slate-500">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-[#6A716B]">
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: '#24ba35' }} />
           Monthly earnings
@@ -436,7 +436,7 @@ export function EarningsChart({ data }: EarningsChartProps) {
           Trend
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#24BA35]" />
           Live updates as earnings change
         </span>
       </div>

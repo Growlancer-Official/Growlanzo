@@ -35,7 +35,7 @@ const PROVIDERS: {
     // GitHub's own dark-mode treatment: the navy button is the modal surface in
     // dark mode (both remap to the same slate), so it flips to white-on-dark.
     className:
-      'bg-slate-900 text-white hover:bg-slate-800 focus-visible:ring-slate-900/30 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 dark:focus-visible:ring-white/40',
+      'bg-[#0B0F0C] text-white hover:bg-[#0B0F0C] focus-visible:ring-[#0B0F0C] dark:bg-white dark:text-[#0B0F0C] dark:hover:bg-[#E6E3DB] dark:focus-visible:ring-white/40',
     icon: (
       <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path

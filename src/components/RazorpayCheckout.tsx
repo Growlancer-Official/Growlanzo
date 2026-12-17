@@ -154,7 +154,7 @@ export function RazorpayCheckout({
   // Success state
   if (status === 'success') {
     return (
-      <div className="flex items-center gap-3 text-emerald-600 bg-emerald-50 px-4 py-3 rounded-lg">
+      <div className="flex items-center gap-3 text-[#14861F] bg-[#EAF5EA] px-4 py-3 rounded-lg">
         <CheckCircle className="w-5 h-5" />
         <span className="font-medium">Payment successful!</span>
       </div>
@@ -171,7 +171,7 @@ export function RazorpayCheckout({
         </div>
         <button
           onClick={handleCancel}
-          className="w-full py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors"
+          className="w-full py-3 px-4 bg-[#F7F6F2] hover:bg-[#E6E3DB] text-[#0B0F0C] font-medium rounded-lg transition-colors"
         >
           Try Again
         </button>
@@ -183,8 +183,8 @@ export function RazorpayCheckout({
   if (status === 'creating' || status === 'verifying') {
     return (
       <div className="flex items-center justify-center gap-3 py-4">
-        <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
-        <span className="text-slate-600 font-medium">
+        <Loader2 className="w-6 h-6 animate-spin text-[#14861F]" />
+        <span className="text-[#6A716B] font-medium">
           {status === 'creating' ? 'Preparing payment...' : 'Verifying payment...'}
         </span>
       </div>
@@ -194,27 +194,27 @@ export function RazorpayCheckout({
   // Idle state - show payment button
   return (
     <div className={`space-y-4 ${className}`}>
-      <div className="bg-emerald-50 border border-emerald-100 rounded-lg p-4">
+      <div className="bg-[#EAF5EA] border border-[#EAF5EA] rounded-lg p-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-slate-600">Total Amount</p>
-            <p className="text-lg font-bold text-slate-900">
+            <p className="text-sm text-[#6A716B]">Total Amount</p>
+            <p className="text-lg font-bold text-[#0B0F0C]">
               {formatMoney(orderData.amount, orderData.currency || 'INR')}
             </p>
           </div>
-          <CreditCard className="w-8 h-8 text-emerald-600" />
+          <CreditCard className="w-8 h-8 text-[#14861F]" />
         </div>
       </div>
 
       {orderData.currency === 'INR' && (
-        <label className="flex items-center gap-3 p-3 rounded-lg bg-white border border-slate-200 hover:border-emerald-300 transition-colors cursor-pointer">
+        <label className="flex items-center gap-3 p-3 rounded-lg bg-white border border-[#E6E3DB] hover:border-[#E6E3DB] transition-colors cursor-pointer">
           <input
             type="checkbox"
             checked={saveCard}
             onChange={(e) => setSaveCard(e.target.checked)}
-            className="w-4 h-4 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
-          <div className="flex items-center gap-3 text-sm text-slate-700">
-            <Save className="w-4 h-4 text-emerald-500" />
+            className="w-4 h-4 text-[#14861F] rounded border-[#E6E3DB]" aria-label="Checkbox" />
+          <div className="flex items-center gap-3 text-sm text-[#0B0F0C]">
+            <Save className="w-4 h-4 text-[#24BA35]" />
             <span>
               <strong>Save card</strong> for future one-click payments
             </span>
@@ -225,7 +225,7 @@ export function RazorpayCheckout({
       <button
         onClick={handleRazorpayClick}
         disabled={isLoading}
-        className="w-full py-4 px-6 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-300 text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-3"
+        className="w-full py-4 px-6 bg-[#14861F] hover:bg-[#14861F] disabled:bg-[#E6E3DB] text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-3"
       >
         {isLoading ? (
           <>
@@ -240,7 +240,7 @@ export function RazorpayCheckout({
         )}
       </button>
 
-      <p className="text-xs text-slate-500 text-center">
+      <p className="text-xs text-[#6A716B] text-center">
         Secure payment via Razorpay. You can pay using UPI, Credit/Debit Card, Net Banking, or Wallet.
       </p>
     </div>

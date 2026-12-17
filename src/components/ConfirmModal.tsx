@@ -54,9 +54,9 @@ export function ConfirmModal({
       button: 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500',
     },
     info: {
-      iconBg: 'bg-emerald-100 text-emerald-600',
+      iconBg: 'bg-[#EAF5EA] text-[#14861F]',
       Icon: Info,
-      button: 'bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500',
+      button: 'bg-[#14861F] hover:bg-[#14861F] focus:ring-[#24BA35]',
     },
   };
 
@@ -75,14 +75,14 @@ export function ConfirmModal({
         <Icon className="w-7 h-7" />
       </div>
 
-      <h2 className="font-display text-lg font-bold text-slate-900 mb-2">{title}</h2>
-      <p className="text-slate-600 mb-6 leading-relaxed text-sm">{message}</p>
+      <h2 className="font-display text-lg font-bold text-[#0B0F0C] mb-2">{title}</h2>
+      <p className="text-[#6A716B] mb-6 leading-relaxed text-sm">{message}</p>
 
       <div className="flex gap-3">
         <button
           onClick={onClose}
           disabled={isLoading}
-          className="flex-1 px-6 py-3 text-slate-700 font-medium rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors disabled:opacity-50"
+          className="flex-1 px-6 py-3 text-[#0B0F0C] font-medium rounded-xl border border-[#E6E3DB] hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
         >
           {cancelLabel}
         </button>

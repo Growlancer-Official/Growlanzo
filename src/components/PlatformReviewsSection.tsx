@@ -27,7 +27,7 @@ function Stars({ value }: { value: number }) {
       {[1, 2, 3, 4, 5].map((n) => (
         <Star
           key={n}
-          className={`h-3.5 w-3.5 ${n <= Math.round(value) ? 'fill-amber-400 text-amber-400' : 'text-slate-200'}`}
+          className={`h-3.5 w-3.5 ${n <= Math.round(value) ? 'fill-amber-400 text-amber-400' : 'text-[#E6E3DB]'}`}
         />
       ))}
     </div>
@@ -38,23 +38,23 @@ function ReviewCard({ review }: { review: PlatformReview }) {
   const initial = (review.author?.name || 'G').charAt(0).toUpperCase();
   return (
     <figure className="gz-glass flex h-full flex-col rounded-2xl p-5">
-      <Quote className="h-5 w-5 text-emerald-500/40" aria-hidden="true" />
-      <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+      <Quote className="h-5 w-5 text-[#24BA35]" aria-hidden="true" />
+      <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-[#6A716B]">
         {review.comment}
       </blockquote>
-      <figcaption className="mt-4 flex items-center gap-3 border-t border-slate-100 pt-3">
+      <figcaption className="mt-4 flex items-center gap-3 border-t border-[#F7F6F2] pt-3">
         {review.author?.avatar ? (
           <img src={review.author.avatar} alt="" className="h-9 w-9 rounded-full object-cover" />
         ) : (
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF5EA] text-sm font-bold text-[#14861F]">
             {initial}
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{review.author?.name || 'Growlanzo member'}</p>
+          <p className="truncate text-sm font-semibold text-[#0B0F0C]">{review.author?.name || 'Growlanzo member'}</p>
           <div className="mt-0.5 flex items-center gap-2">
             <Stars value={review.rating} />
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-[#6A716B]">
               {new Date(review.created_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}
             </span>
           </div>
@@ -108,7 +108,7 @@ function ReviewForm({
 
   return (
     <ModalShell isOpen onClose={onClose} title={existing ? 'Update your review' : `Review Growlanzo as a ${role}`} maxWidth="max-w-lg">
-      <p className="mb-4 text-xs text-slate-500">
+      <p className="mb-4 text-xs text-[#6A716B]">
         Your review appears publicly on the homepage under “What our {role === 'client' ? 'clients' : 'freelancers'} say”.
       </p>
 
@@ -117,7 +117,7 @@ function ReviewForm({
       )}
 
       <div className="mb-4">
-        <p className="mb-2 text-sm font-semibold text-slate-800">Your rating <span className="text-red-500">*</span></p>
+        <p className="mb-2 text-sm font-semibold text-[#0B0F0C]">Your rating <span className="text-red-500">*</span></p>
         <div className="flex items-center gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
             <button
@@ -129,13 +129,13 @@ function ReviewForm({
               className="p-0.5 transition-transform hover:scale-110"
               aria-label={`${n} star${n > 1 ? 's' : ''}`}
             >
-              <Star className={`h-7 w-7 ${(hover || rating) >= n ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}`} />
+              <Star className={`h-7 w-7 ${(hover || rating) >= n ? 'fill-amber-400 text-amber-400' : 'text-[#E6E3DB]'}`} />
             </button>
           ))}
         </div>
       </div>
 
-      <label htmlFor="platform-review-comment" className="mb-2 block text-sm font-semibold text-slate-800">
+      <label htmlFor="platform-review-comment" className="mb-2 block text-sm font-semibold text-[#0B0F0C]">
         Your experience <span className="text-red-500">*</span>
       </label>
       <textarea
@@ -145,14 +145,14 @@ function ReviewForm({
         rows={4}
         maxLength={MAX_COMMENT}
         placeholder="What actually changed for you? Be specific and honest."
-        className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="What actually changed for you? Be specific and honest." />
-      <p className="mt-1 text-right text-xs text-slate-400">{comment.length}/{MAX_COMMENT}</p>
+        className="w-full resize-none rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3 text-sm focus:border-[#24BA35] focus:outline-none focus:ring-2 focus:ring-[#24BA35]" aria-label="What actually changed for you? Be specific and honest." />
+      <p className="mt-1 text-right text-xs text-[#6A716B]">{comment.length}/{MAX_COMMENT}</p>
 
       <div className="mt-3 flex gap-3">
         <button
           type="button"
           onClick={onClose}
-          className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+          className="flex-1 rounded-xl border border-[#E6E3DB] px-4 py-3 text-sm font-medium text-[#0B0F0C] transition-colors hover:bg-[#F7F6F2]"
         >
           Cancel
         </button>
@@ -160,7 +160,7 @@ function ReviewForm({
           type="button"
           onClick={() => void submit()}
           disabled={!canSubmit}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:opacity-50"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#0B0F0C] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#0B0F0C] disabled:opacity-50"
         >
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
           {existing ? 'Update review' : 'Publish review'}
@@ -222,10 +222,10 @@ export function PlatformReviewsSection() {
       <div className="gz-glass rounded-xl p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h3 className="font-display text-xl font-bold tracking-tight text-slate-900">
+            <h3 className="font-display text-xl font-bold tracking-tight text-[#0B0F0C]">
               What our {label} say
             </h3>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[#6A716B]">
               {list.length > 0
                 ? `${average.toFixed(1)} / 5 from ${list.length} published review${list.length === 1 ? '' : 's'}`
                 : 'No published reviews yet.'}
@@ -235,7 +235,7 @@ export function PlatformReviewsSection() {
             <button
               type="button"
               onClick={() => setFormRole(role)}
-              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#0B0F0C] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0B0F0C]"
             >
               <MessageSquarePlus className="h-4 w-4" />
               {myReview ? 'Update your review' : 'Share your experience'}
@@ -244,7 +244,7 @@ export function PlatformReviewsSection() {
             <button
               type="button"
               onClick={() => navigate('/?modal=login')}
-              className="text-xs font-semibold text-emerald-700 underline-offset-2 hover:underline"
+              className="text-xs font-semibold text-[#14861F] underline-offset-2 hover:underline"
             >
               Sign in to share yours
             </button>
@@ -253,12 +253,12 @@ export function PlatformReviewsSection() {
 
         {loading ? (
           <div className="grid gap-3 sm:grid-cols-2">
-            {[1, 2].map((i) => <div key={i} className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-slate-200/70" />)}
+            {[1, 2].map((i) => <div key={i} className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-[#E6E3DB]" />)}
           </div>
         ) : list.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white/60 p-8 text-center">
-            <Quote className="mx-auto mb-2 h-6 w-6 text-slate-300" />
-            <p className="text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-[#E6E3DB] bg-white/60 p-8 text-center">
+            <Quote className="mx-auto mb-2 h-6 w-6 text-[#E6E3DB]" />
+            <p className="text-sm text-[#6A716B]">
               Real reviews appear here after a completed contract. No invented testimonials.
             </p>
           </div>
@@ -278,10 +278,10 @@ export function PlatformReviewsSection() {
           <div className="gz-eyebrow mb-3">
             Reputation, both ways
           </div>
-          <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0F0C] sm:text-3xl lg:text-4xl">
             What our clients and freelancers say
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-2 text-sm leading-relaxed text-[#6A716B] sm:text-base">
             Published by members with at least one completed contract. New reviews appear here live.
           </p>
         </div>

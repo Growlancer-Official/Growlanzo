@@ -22,7 +22,7 @@ interface LoadingSkeletonProps {
 function Bar({ className }: { className?: string }) {
   return (
     <div
-      className={`animate-pulse rounded-lg bg-slate-200 ${className || ''}`}
+      className={`animate-pulse rounded-lg bg-[#E6E3DB] ${className || ''}`}
     />
   );
 }
@@ -31,7 +31,7 @@ function Bar({ className }: { className?: string }) {
 function Row() {
   return (
     <div className="flex items-center gap-3">
-      <div className="h-10 w-10 rounded-xl bg-slate-200 animate-pulse shrink-0" />
+      <div className="h-10 w-10 rounded-xl bg-[#E6E3DB] animate-pulse shrink-0" />
       <div className="flex-1 space-y-4">
         <Bar className="h-3 w-3/4" />
         <Bar className="h-2.5 w-1/2" />
@@ -43,7 +43,7 @@ function Row() {
 /** Stat card skeleton */
 function StatCard() {
   return (
-    <div className="bg-white rounded-xl border border-slate-100 p-3">
+    <div className="bg-white rounded-xl border border-[#F7F6F2] p-3">
       <Bar className="h-3 w-24 mb-2" />
       <Bar className="h-7 w-20 mb-1" />
       <Bar className="h-2.5 w-32" />
@@ -54,9 +54,9 @@ function StatCard() {
 /** Table row skeleton */
 function TableRow({ columns = 4 }: { columns?: number }) {
   return (
-    <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-50">
+    <div className="flex items-center gap-3 px-5 py-4 border-b border-[#F7F6F2]">
       <div className="flex items-center gap-3 flex-1">
-        <div className="h-8 w-8 rounded-lg bg-slate-200 animate-pulse shrink-0" />
+        <div className="h-8 w-8 rounded-lg bg-[#E6E3DB] animate-pulse shrink-0" />
         <div className="flex-1 space-y-1.5">
           <Bar className="h-3 w-32" />
           <Bar className="h-2.5 w-20" />
@@ -74,8 +74,8 @@ function TableRow({ columns = 4 }: { columns?: number }) {
 /** Card skeleton for grid layouts */
 function CardSkeleton() {
   return (
-    <div className="bg-white rounded-xl border border-slate-100 overflow-hidden">
-      <div className="aspect-video bg-slate-100 animate-pulse" />
+    <div className="bg-white rounded-xl border border-[#F7F6F2] overflow-hidden">
+      <div className="aspect-video bg-[#F7F6F2] animate-pulse" />
       <div className="p-3 space-y-3">
         <Bar className="h-3 w-24" />
         <Bar className="h-4 w-full" />
@@ -110,13 +110,13 @@ function FullPageSkeleton() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
         {/* Left */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="bg-slate-50 rounded-xl p-3 space-y-4">
+          <div className="bg-[#F7F6F2] rounded-xl p-3 space-y-4">
             <Bar className="h-5 w-48" />
             {Array.from({ length: 3 }).map((_, i) => (
               <Row key={i} />
             ))}
           </div>
-          <div className="bg-white rounded-xl border border-slate-100 p-3 space-y-4">
+          <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 space-y-4">
             <Bar className="h-5 w-40" />
             {Array.from({ length: 4 }).map((_, i) => (
               <Row key={i} />
@@ -125,13 +125,13 @@ function FullPageSkeleton() {
         </div>
         {/* Right */}
         <div className="space-y-4">
-          <div className="bg-white rounded-xl border border-slate-100 p-3 space-y-3">
+          <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 space-y-3">
             <Bar className="h-5 w-32" />
             {Array.from({ length: 4 }).map((_, i) => (
               <Bar key={i} className="h-12 w-full rounded-xl" />
             ))}
           </div>
-          <div className="bg-white rounded-xl border border-slate-100 p-3 space-y-3">
+          <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 space-y-3">
             <Bar className="h-5 w-28" />
             <Bar className="h-3 w-full" />
             <Bar className="h-3 w-2/3" />
@@ -156,8 +156,8 @@ function StatsGridSkeleton({ count = 4 }: { count?: number }) {
 /** Table skeleton */
 function TableSkeleton({ rows = 5, columns = 4 }: { rows?: number; columns?: number }) {
   return (
-    <div className="bg-white rounded-xl border border-slate-100 overflow-hidden">
-      <div className="px-5 py-4 border-b border-slate-100">
+    <div className="bg-white rounded-xl border border-[#F7F6F2] overflow-hidden">
+      <div className="px-5 py-4 border-b border-[#F7F6F2]">
         <div className="flex items-center justify-between">
           <Bar className="h-5 w-40" />
           <Bar className="h-4 w-24" />
@@ -195,14 +195,14 @@ function CardGridSkeleton({ count = 6 }: { count?: number }) {
 /** Chat/Inbox skeleton */
 function ChatSkeleton() {
   return (
-    <div className="flex h-[calc(100vh-12rem)] bg-white rounded-xl border border-slate-100 overflow-hidden">
+    <div className="flex h-[calc(100vh-12rem)] bg-white rounded-xl border border-[#F7F6F2] overflow-hidden">
       {/* Left panel */}
-      <div className="w-80 lg:w-96 border-r border-slate-100 p-3 space-y-4">
+      <div className="w-80 lg:w-96 border-r border-[#F7F6F2] p-3 space-y-4">
         <Bar className="h-9 w-full rounded-lg" />
         <div className="space-y-1 mt-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="flex items-center gap-3 p-3">
-              <div className="h-10 w-10 rounded-full bg-slate-200 animate-pulse shrink-0" />
+              <div className="h-10 w-10 rounded-full bg-[#E6E3DB] animate-pulse shrink-0" />
               <div className="flex-1 space-y-1.5">
                 <Bar className="h-3 w-24" />
                 <Bar className="h-2.5 w-40" />
@@ -213,7 +213,7 @@ function ChatSkeleton() {
       </div>
       {/* Right panel */}
       <div className="flex-1 hidden lg:flex flex-col">
-        <div className="p-4 border-b border-slate-100">
+        <div className="p-4 border-b border-[#F7F6F2]">
           <Bar className="h-5 w-32" />
         </div>
         <div className="flex-1 p-3 space-y-4">
@@ -226,7 +226,7 @@ function ChatSkeleton() {
             </div>
           ))}
         </div>
-        <div className="p-4 border-t border-slate-100">
+        <div className="p-4 border-t border-[#F7F6F2]">
           <Bar className="h-11 w-full rounded-xl" />
         </div>
       </div>
@@ -237,13 +237,13 @@ function ChatSkeleton() {
 /** Chart skeleton */
 function ChartSkeleton() {
   return (
-    <div className="bg-white rounded-xl border border-slate-100 p-3 space-y-4">
+    <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 space-y-4">
       <Bar className="h-5 w-40" />
       <div className="h-48 flex items-end gap-3">
         {Array.from({ length: 12 }).map((_, i) => (
           <div
             key={i}
-            className="flex-1 bg-slate-100 animate-pulse rounded-t-lg"
+            className="flex-1 bg-[#F7F6F2] animate-pulse rounded-t-lg"
             style={{ height: `${30 + Math.random() * 70}%` }}
           />
         ))}
@@ -257,13 +257,13 @@ function ProfileSkeleton() {
   return (
     <div className="max-w-2xl mx-auto space-y-3">
       <div className="flex items-center gap-3">
-        <div className="h-20 w-20 rounded-full bg-slate-200 animate-pulse" />
+        <div className="h-20 w-20 rounded-full bg-[#E6E3DB] animate-pulse" />
         <div className="space-y-4">
           <Bar className="h-5 w-40" />
           <Bar className="h-3 w-60" />
         </div>
       </div>
-      <div className="bg-white rounded-xl border border-slate-100 p-3 space-y-4.5">
+      <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 space-y-4.5">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="space-y-1.5">
             <Bar className="h-3 w-24" />
@@ -280,7 +280,7 @@ export function RouteFallback() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-cream">
       <div className="flex flex-col items-center gap-3">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-emerald-600"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#14861F]"></div>
       </div>
     </div>
   );
@@ -312,15 +312,15 @@ export function AdminDashboardFallback() {
       <div className="flex-1 space-y-3">
         {/* Header */}
         <div className="space-y-4">
-          <div className="h-4 w-32 bg-slate-700 rounded" />
-          <div className="h-8 w-64 bg-slate-700 rounded" />
+          <div className="h-4 w-32 bg-[#0B0F0C] rounded" />
+          <div className="h-8 w-64 bg-[#0B0F0C] rounded" />
         </div>
         {/* Stat cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="p-3 rounded-xl" style={{ background: '#1E293B' }}>
-              <div className="h-3 w-24 bg-slate-700 rounded mb-2" />
-              <div className="h-8 w-20 bg-slate-700 rounded" />
+              <div className="h-3 w-24 bg-[#0B0F0C] rounded mb-2" />
+              <div className="h-8 w-20 bg-[#0B0F0C] rounded" />
             </div>
           ))}
         </div>
@@ -329,14 +329,14 @@ export function AdminDashboardFallback() {
           <div className="xl:col-span-2">
             <div className="rounded-[2rem] overflow-hidden" style={{ background: '#1E293B', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
               <div className="p-3 border-b border-white/5">
-                <div className="h-5 w-40 bg-slate-700 rounded" />
+                <div className="h-5 w-40 bg-[#0B0F0C] rounded" />
               </div>
               {Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="flex items-center gap-3 p-4 border-b border-white/5">
-                  <div className="h-8 w-8 rounded-lg bg-slate-700" />
+                  <div className="h-8 w-8 rounded-lg bg-[#0B0F0C]" />
                   <div className="flex-1">
-                    <div className="h-4 w-32 bg-slate-700 rounded mb-1" />
-                    <div className="h-3 w-20 bg-slate-700 rounded" />
+                    <div className="h-4 w-32 bg-[#0B0F0C] rounded mb-1" />
+                    <div className="h-3 w-20 bg-[#0B0F0C] rounded" />
                   </div>
                 </div>
               ))}
@@ -346,10 +346,10 @@ export function AdminDashboardFallback() {
             <div className="rounded-[2rem] p-3" style={{ background: '#1E293B', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
               {Array.from({ length: 3 }).map((_, i) => (
                 <div key={i} className="flex items-start gap-3 p-4">
-                  <div className="h-8 w-8 rounded-lg bg-slate-700 shrink-0" />
+                  <div className="h-8 w-8 rounded-lg bg-[#0B0F0C] shrink-0" />
                   <div className="flex-1 space-y-4">
-                    <div className="h-3 w-36 bg-slate-700 rounded" />
-                    <div className="h-2.5 w-full bg-slate-700 rounded" />
+                    <div className="h-3 w-36 bg-[#0B0F0C] rounded" />
+                    <div className="h-2.5 w-full bg-[#0B0F0C] rounded" />
                   </div>
                 </div>
               ))}

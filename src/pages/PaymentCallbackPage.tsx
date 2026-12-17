@@ -58,25 +58,25 @@ export function PaymentCallbackPage() {
 
   const content = {
     idle: {
-      icon: <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />,
+      icon: <Loader2 className="w-6 h-6 animate-spin text-[#14861F]" />,
       title: 'Processing Payment',
       description: message,
       action: null,
     },
     processing: {
-      icon: <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />,
+      icon: <Loader2 className="w-6 h-6 animate-spin text-[#14861F]" />,
       title: 'Processing Payment',
       description: message,
       action: null,
     },
     success: {
-      icon: <CheckCircle className="w-6 h-6 text-emerald-600" />,
+      icon: <CheckCircle className="w-6 h-6 text-[#14861F]" />,
       title: 'Payment Completed',
       description: message,
       action: (
         <Link
           to={ROUTES.HOME}
-          className="inline-flex items-center justify-center gap-3 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
+          className="inline-flex items-center justify-center gap-3 rounded-full bg-[#14861F] px-6 py-3 text-sm font-semibold text-white hover:bg-[#14861F] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
@@ -90,7 +90,7 @@ export function PaymentCallbackPage() {
       action: (
         <Link
           to={ROUTES.HOME}
-          className="inline-flex items-center justify-center gap-3 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
+          className="inline-flex items-center justify-center gap-3 rounded-full bg-[#0B0F0C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0B0F0C] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
@@ -104,7 +104,7 @@ export function PaymentCallbackPage() {
       action: (
         <Link
           to={ROUTES.HOME}
-          className="inline-flex items-center justify-center gap-3 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
+          className="inline-flex items-center justify-center gap-3 rounded-full bg-[#0B0F0C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0B0F0C] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Return Home
@@ -117,14 +117,14 @@ export function PaymentCallbackPage() {
 
   return (
     <main className="min-h-screen bg-cream px-4 py-20">
-      <div className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-10 ">
+      <div className="mx-auto max-w-3xl rounded-xl border border-[#E6E3DB] bg-white p-10 ">
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-slate-100">
+          <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-[#F7F6F2]">
             {page.icon}
           </div>
           <div>
-            <h1 className="text-3xl font-display font-black text-slate-900 mb-3">{page.title}</h1>
-            <p className="text-sm text-slate-600 max-w-xl mx-auto">{page.description}</p>
+            <h1 className="text-3xl font-display font-black text-[#0B0F0C] mb-3">{page.title}</h1>
+            <p className="text-sm text-[#6A716B] max-w-xl mx-auto">{page.description}</p>
           </div>
           {page.action}
         </div>

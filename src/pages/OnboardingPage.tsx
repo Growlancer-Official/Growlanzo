@@ -605,7 +605,7 @@ export function OnboardingPage() {
   const canProceed = isFormValid();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-emerald-50/30 flex flex-col">
+    <div className="min-h-screen  from-[#F7F6F2] to-[#EAF5EA]/30 flex flex-col">
       {/* Header */}
       <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
@@ -615,7 +615,7 @@ export function OnboardingPage() {
           <button
             onClick={handleSkip}
             disabled={!emailConfirmed}
-            className="text-sm text-slate-500 hover:text-slate-700 font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="text-sm text-[#6A716B] hover:text-[#0B0F0C] font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Skip
           </button>
@@ -623,15 +623,15 @@ export function OnboardingPage() {
       </header>
 
       {/* Progress Bar */}
-      <div className="w-full h-1 bg-slate-100">
+      <div className="w-full h-1 bg-[#F7F6F2]">
         <div
-          className="h-full bg-emerald-500 transition-all duration-500 ease-out"
+          className="h-full bg-[#24BA35] transition-all duration-500 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
 
       {/* Step Dots Indicator */}
-      <div className="bg-white/50 border-b border-slate-100">
+      <div className="bg-white/50 border-b border-[#F7F6F2]">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
           {stepDots.map((s, i) => {
             const Icon = s.icon;
@@ -641,16 +641,16 @@ export function OnboardingPage() {
               <div key={s.id} className="flex items-center gap-1.5">
                 <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-all ${
                   isCurrent
-                    ? 'bg-emerald-100 text-emerald-700'
+                    ? 'bg-[#EAF5EA] text-[#14861F]'
                     : isActive
-                    ? 'bg-emerald-500 text-white'
-                    : 'bg-slate-100 text-slate-400'
+                    ? 'bg-[#24BA35] text-white'
+                    : 'bg-[#F7F6F2] text-[#6A716B]'
                 }`}>
                   <Icon className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">{s.label}</span>
                 </div>
                 {i < stepDots.length - 1 && (
-                  <div className={`w-6 h-0.5 ${isActive && i < stepIndex ? 'bg-emerald-400' : 'bg-slate-200'}`} />
+                  <div className={`w-6 h-0.5 ${isActive && i < stepIndex ? 'bg-[#24BA35]' : 'bg-[#E6E3DB]'}`} />
                 )}
               </div>
             );
@@ -662,7 +662,7 @@ export function OnboardingPage() {
       <main className="flex-1 flex items-start justify-center p-4 sm:p-3 pt-8">
         <div className="max-w-2xl w-full">
           <div
-            className={`bg-white rounded-xl p-3 sm:p-10  border border-slate-100 transition-all duration-400 ${
+            className={`bg-white rounded-xl p-3 sm:p-10  border border-[#F7F6F2] transition-all duration-400 ${
               animationDir === 'next'
                 ? 'animate-in fade-in slide-in-from-right-4'
                 : 'animate-in fade-in slide-in-from-left-4'
@@ -671,14 +671,14 @@ export function OnboardingPage() {
             {/* ═══════════ WELCOME STEP ═══════════ */}
             {step === 'welcome' && (
               <div className="text-center">
-                <div className="inline-flex items-center justify-center h-24 w-24 rounded-xl bg-emerald-100 text-emerald-600 mb-2">
+                <div className="inline-flex items-center justify-center h-24 w-24 rounded-xl bg-[#EAF5EA] text-[#14861F] mb-2">
                   <Sparkles className="w-12 h-12" />
                 </div>
 
-                <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 mb-2">
+                <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0B0F0C] mb-2">
                   Welcome to Growlanzo!
                 </h1>
-                <p className="text-slate-600 text-lg leading-relaxed mb-2 max-w-lg mx-auto">
+                <p className="text-[#6A716B] text-lg leading-relaxed mb-2 max-w-lg mx-auto">
                   Set up your profile so our AI can match you with the perfect projects — it only takes a few minutes.
                 </p>
 
@@ -688,7 +688,7 @@ export function OnboardingPage() {
                     their account type here. Choosing updates the profile role so the
                     rest of the flow (and the dashboard redirect) matches. */}
                 <div className="mb-2 text-left">
-                  <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+                  <p className="text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-3">
                     I want to...
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -697,36 +697,36 @@ export function OnboardingPage() {
                       onClick={() => { setChosenRole('freelancer'); updateUser({ role: 'freelancer' }); }}
                       className={`flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all ${
                         chosenRole === 'freelancer'
-                          ? 'border-emerald-500 bg-emerald-50 '
-                          : 'border-slate-200 bg-white hover:border-emerald-300'
+                          ? 'border-[#24BA35] bg-[#EAF5EA] '
+                          : 'border-[#E6E3DB] bg-white hover:border-[#E6E3DB]'
                       }`}
                     >
-                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${chosenRole === 'freelancer' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${chosenRole === 'freelancer' ? 'bg-[#14861F] text-white' : 'bg-[#F7F6F2] text-[#6A716B]'}`}>
                         <User className="w-5 h-5" />
                       </div>
                       <div className="flex-1">
-                        <p className="font-bold text-slate-900">Freelancer</p>
-                        <p className="text-xs text-slate-500">Offer your skills and earn</p>
+                        <p className="font-bold text-[#0B0F0C]">Freelancer</p>
+                        <p className="text-xs text-[#6A716B]">Offer your skills and earn</p>
                       </div>
-                      {chosenRole === 'freelancer' && <Check className="w-5 h-5 text-emerald-600" />}
+                      {chosenRole === 'freelancer' && <Check className="w-5 h-5 text-[#14861F]" />}
                     </button>
                     <button
                       type="button"
                       onClick={() => { setChosenRole('client'); updateUser({ role: 'client' }); }}
                       className={`flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all ${
                         chosenRole === 'client'
-                          ? 'border-emerald-500 bg-emerald-50 '
-                          : 'border-slate-200 bg-white hover:border-emerald-300'
+                          ? 'border-[#24BA35] bg-[#EAF5EA] '
+                          : 'border-[#E6E3DB] bg-white hover:border-[#E6E3DB]'
                       }`}
                     >
-                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${chosenRole === 'client' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${chosenRole === 'client' ? 'bg-[#14861F] text-white' : 'bg-[#F7F6F2] text-[#6A716B]'}`}>
                         <Building2 className="w-5 h-5" />
                       </div>
                       <div className="flex-1">
-                        <p className="font-bold text-slate-900">Client</p>
-                        <p className="text-xs text-slate-500">Hire talent for your projects</p>
+                        <p className="font-bold text-[#0B0F0C]">Client</p>
+                        <p className="text-xs text-[#6A716B]">Hire talent for your projects</p>
                       </div>
-                      {chosenRole === 'client' && <Check className="w-5 h-5 text-emerald-600" />}
+                      {chosenRole === 'client' && <Check className="w-5 h-5 text-[#14861F]" />}
                     </button>
                   </div>
                   {!chosenRole && (
@@ -738,7 +738,7 @@ export function OnboardingPage() {
                   {[
                     { icon: User, label: isFreelancer ? 'Your Profile' : 'Company Info', color: 'bg-[#F7F6F2] text-[#0B0F0C]' },
                     { icon: Briefcase, label: isFreelancer ? 'Your Skills' : 'Your Industry', color: 'bg-[#F7F6F2] text-[#0B0F0C]' },
-                    { icon: CheckCircle, label: 'Ready to Start', color: 'bg-emerald-100 text-emerald-600' },
+                    { icon: CheckCircle, label: 'Ready to Start', color: 'bg-[#EAF5EA] text-[#14861F]' },
                   ].map((item, i) => (
                     <div key={i} className={`flex items-center gap-3 p-3 rounded-xl ${item.color} text-sm font-medium`}>
                       <item.icon className="w-4 h-4 flex-shrink-0" />
@@ -750,7 +750,7 @@ export function OnboardingPage() {
                 <button
                   onClick={handleNext}
                   disabled={!chosenRole}
-                  className="inline-flex items-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all hover:scale-105 active:scale-95   disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                  className="inline-flex items-center gap-3 px-8 py-3.5 bg-[#14861F] text-white font-bold rounded-xl hover:bg-[#14861F] transition-all hover:scale-105 active:scale-95   disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                   Get Started
                   <ArrowRight className="w-4 h-4" />
@@ -766,10 +766,10 @@ export function OnboardingPage() {
                     <User className="w-6 h-6" />
                   </div>
                   <div>
-                    <h2 className="font-display text-xl font-bold text-slate-900">
+                    <h2 className="font-display text-xl font-bold text-[#0B0F0C]">
                       {isFreelancer ? 'Your Professional Profile' : 'Your Company Profile'}
                     </h2>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-[#6A716B]">
                       {isFreelancer
                         ? 'Tell clients about yourself and your expertise'
                         : 'Tell freelancers about your company and what you do'}
@@ -782,12 +782,12 @@ export function OnboardingPage() {
                     {/* Avatar / Profile Photo */}
                     <div className="flex items-center gap-3 mb-2">
                   <div className="relative">
-                    <div className="w-20 h-20 rounded-full overflow-hidden bg-slate-100 border-2 border-slate-200">
+                    <div className="w-20 h-20 rounded-full overflow-hidden bg-[#F7F6F2] border-2 border-[#E6E3DB]">
                       {freelancerForm.avatar_url ? (
                         <img src={freelancerForm.avatar_url} alt="Profile" className="w-full h-full object-cover" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <User className="w-8 h-8 text-slate-400" />
+                          <User className="w-8 h-8 text-[#6A716B]" />
                         </div>
                       )}
                     </div>
@@ -795,7 +795,7 @@ export function OnboardingPage() {
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploadingAvatar}
-                      className="absolute -bottom-1 -right-1 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-50 "
+                      className="absolute -bottom-1 -right-1 w-8 h-8 bg-[#14861F] text-white rounded-full flex items-center justify-center hover:bg-[#14861F] transition-colors disabled:opacity-50 "
                     >
                       {uploadingAvatar ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -832,39 +832,39 @@ export function OnboardingPage() {
                     />
                   </div>
                   <div>
-                    <p className="font-medium text-slate-900">Profile Photo</p>
-                    <p className="text-xs text-slate-500">Upload a professional photo to build trust with clients</p>
+                    <p className="font-medium text-[#0B0F0C]">Profile Photo</p>
+                    <p className="text-xs text-[#6A716B]">Upload a professional photo to build trust with clients</p>
                   </div>
                 </div>
 
                 {/* Professional Title */}            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">Your Name <span className="text-red-400">*</span></label>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Your Name <span className="text-red-400">*</span></label>
               <input
                 type="text"
                 value={freelancerForm.name}
                 onChange={(e) => setFreelancerForm({ ...freelancerForm, name: e.target.value })}
                 placeholder="Your full name — clients will see this on your profile"
                 maxLength={60}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Your full name — clients will see this on your profile" />
+                className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="Your full name — clients will see this on your profile" />
               <p className="text-xs text-amber-600 mt-1 flex items-center gap-1">
                 <Shield className="w-3.5 h-3.5" /> Choose your name carefully — for security, you can only change it once every 30 days.
               </p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">Professional Title <span className="text-red-400">*</span></label>
+              <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Professional Title <span className="text-red-400">*</span></label>
               <input
                 type="text"
                 value={freelancerForm.title}
                 onChange={(e) => setFreelancerForm({ ...freelancerForm, title: e.target.value })}
                     placeholder="e.g., Full Stack Developer, UI/UX Designer"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="e.g., Full Stack Developer, UI/UX Designer" />
-                  <p className="text-xs text-slate-400 mt-1">This will appear as your headline on your profile</p>
+                    className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="e.g., Full Stack Developer, UI/UX Designer" />
+                  <p className="text-xs text-[#6A716B] mt-1">This will appear as your headline on your profile</p>
                 </div>
 
                     {/* Bio */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">
                         Bio <span className="text-red-400">*</span>
                       </label>
                       <textarea
@@ -872,14 +872,14 @@ export function OnboardingPage() {
                         value={freelancerForm.bio}
                         onChange={(e) => setFreelancerForm({ ...freelancerForm, bio: e.target.value })}
                         placeholder="Describe your expertise, experience, and what makes you unique..."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none" aria-label="Describe your expertise, experience, and what makes you unique..." />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all resize-none" aria-label="Describe your expertise, experience, and what makes you unique..." />
                     </div>
 
                     {/* Experience only — pricing lives at the service-create step,
                         never during onboarding (final model). */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">Years of Experience</label>                          <input
+                        <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Years of Experience</label>                          <input
                             type="number"
                             min={0}
                             max={80}
@@ -893,19 +893,19 @@ export function OnboardingPage() {
                               setFreelancerForm({ ...freelancerForm, experience: Number.isFinite(parsed) ? Math.min(80, Math.max(0, parsed)) : 0 });
                             }}
                             placeholder="e.g. 5 or 2.5"
-                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="e.g. 5 or 2.5" />
+                            className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="e.g. 5 or 2.5" />
                       </div>
                     </div>
 
                     {/* Country / Location */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Country / Location</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Country / Location</label>
                       <CountrySelect
                         value={freelancerForm.location}
                         onChange={(country) => setFreelancerForm({ ...freelancerForm, location: country })}
                         placeholder="Select your country..."
                       />
-                      <p className="text-xs text-slate-400 mt-1">
+                      <p className="text-xs text-[#6A716B] mt-1">
                         India is live today. Pick any other country to join its waitlist — we will email
                         you the moment Growlanzo launches there, and your profile keeps working normally.
                       </p>
@@ -913,20 +913,20 @@ export function OnboardingPage() {
 
                     {/* Portfolio URL */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Portfolio URL</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Portfolio URL</label>
                       <input
                         type="url"
                         value={freelancerForm.portfolio_url}
                         onChange={(e) => setFreelancerForm({ ...freelancerForm, portfolio_url: e.target.value })}
                         placeholder="https://yourportfolio.com"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="https://yourportfolio.com" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="https://yourportfolio.com" />
                     </div>
 
                     {/* Languages */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Languages</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Languages</label>
                       <div className="relative">
-                        <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                        <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
                         <input
                           type="text"
                           value={languageInput}
@@ -956,9 +956,9 @@ export function OnboardingPage() {
                           }}
                           onBlur={() => setTimeout(() => setLanguageSuggestions([]), 150)}
                           placeholder="Add languages you speak (e.g., English, Hindi)"
-                          className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Add languages you speak (e.g., English, Hindi)" />
+                          className="w-full pl-12 pr-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="Add languages you speak (e.g., English, Hindi)" />
                         {languageSuggestions.length > 0 && (
-                          <div className="absolute z-10 top-full mt-1 left-0 right-0 bg-white border border-slate-200 rounded-xl  overflow-hidden">
+                          <div className="absolute z-10 top-full mt-1 left-0 right-0 bg-white border border-[#E6E3DB] rounded-xl  overflow-hidden">
                             {languageSuggestions.map(lang => (
                               <button
                                 key={lang}
@@ -970,7 +970,7 @@ export function OnboardingPage() {
                                   setLanguageInput('');
                                   setLanguageSuggestions([]);
                                 }}
-                                className="w-full text-left px-4 py-2.5 text-sm hover:bg-emerald-50 transition-colors"
+                                className="w-full text-left px-4 py-2.5 text-sm hover:bg-[#EAF5EA] transition-colors"
                               >{lang}</button>
                             ))}
                           </div>
@@ -981,7 +981,7 @@ export function OnboardingPage() {
                           {freelancerForm.languages.map(lang => (
                             <span
                               key={lang}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-medium"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#EAF5EA] text-[#14861F] border border-[#E6E3DB] rounded-lg text-xs font-medium"
                             >
                               {lang}
                               <button
@@ -998,15 +998,15 @@ export function OnboardingPage() {
                     </div>
 
                     {/* Availability */}
-                    <label className="flex items-center gap-3 p-4 bg-slate-50 rounded-xl cursor-pointer hover:bg-slate-100 transition-colors">
+                    <label className="flex items-center gap-3 p-4 bg-[#F7F6F2] rounded-xl cursor-pointer hover:bg-[#F7F6F2] transition-colors">
                       <input
                         type="checkbox"
                         checked={freelancerForm.availability}
                         onChange={(e) => setFreelancerForm({ ...freelancerForm, availability: e.target.checked })}
-                        className="w-5 h-5 text-emerald-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
+                        className="w-5 h-5 text-[#14861F] rounded border-[#E6E3DB] cursor-pointer" aria-label="Checkbox" />
                       <div>
-                        <span className="font-medium text-slate-900">I'm available to take new projects</span>
-                        <p className="text-xs text-slate-500">Uncheck if you're currently busy</p>
+                        <span className="font-medium text-[#0B0F0C]">I'm available to take new projects</span>
+                        <p className="text-xs text-[#6A716B]">Uncheck if you're currently busy</p>
                       </div>
                     </label>
                   </div>
@@ -1015,18 +1015,18 @@ export function OnboardingPage() {
                     {/* Company Logo */}
                     <div className="flex items-center gap-3 mb-2">
                       <div className="relative">
-                        <div className="w-20 h-20 rounded-xl overflow-hidden bg-slate-100 border-2 border-slate-200 flex items-center justify-center">
+                        <div className="w-20 h-20 rounded-xl overflow-hidden bg-[#F7F6F2] border-2 border-[#E6E3DB] flex items-center justify-center">
                           {clientForm.company_logo ? (
                             <img src={clientForm.company_logo} alt="Company logo" className="w-full h-full object-cover" />
                           ) : (
-                            <Building2 className="w-8 h-8 text-slate-400" />
+                            <Building2 className="w-8 h-8 text-[#6A716B]" />
                           )}
                         </div>
                         <button
                           type="button"
                           onClick={() => clientLogoInputRef.current?.click()}
                           disabled={uploadingClientLogo}
-                          className="absolute -bottom-1 -right-1 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-50 "
+                          className="absolute -bottom-1 -right-1 w-8 h-8 bg-[#14861F] text-white rounded-full flex items-center justify-center hover:bg-[#14861F] transition-colors disabled:opacity-50 "
                         >
                           {uploadingClientLogo ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -1064,14 +1064,14 @@ export function OnboardingPage() {
                         />
                       </div>
                       <div>
-                        <p className="font-medium text-slate-900">Company Logo</p>
-                        <p className="text-xs text-slate-500">Add your company logo to build trust (optional)</p>
+                        <p className="font-medium text-[#0B0F0C]">Company Logo</p>
+                        <p className="text-xs text-[#6A716B]">Add your company logo to build trust (optional)</p>
                       </div>
                     </div>
 
                     {/* Your Name */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">
                         Your Name <span className="text-red-400">*</span>
                       </label>
                       <input
@@ -1080,7 +1080,7 @@ export function OnboardingPage() {
                         onChange={(e) => setClientForm({ ...clientForm, name: e.target.value })}
                         placeholder="Your full name — freelancers will see this when you hire them"
                         maxLength={60}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Your full name — freelancers will see this when you hire them" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="Your full name — freelancers will see this when you hire them" />
                       <p className="text-xs text-amber-600 mt-1 flex items-center gap-1">
                         <Shield className="w-3.5 h-3.5" /> Choose your name carefully — for security, you can only change it once every 30 days.
                       </p>
@@ -1088,15 +1088,15 @@ export function OnboardingPage() {
 
                     {/* Account Type */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Account Type</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Account Type</label>
                       <div className="grid grid-cols-2 gap-3">
                         <button
                           type="button"
                           onClick={() => setClientForm({ ...clientForm, account_type: 'individual' })}
                           className={`flex items-center justify-center gap-3 px-4 py-3 rounded-xl border text-sm font-semibold transition-all ${
                             clientForm.account_type === 'individual'
-                              ? 'border-emerald-500 bg-emerald-50 text-emerald-700 ring-2 ring-emerald-200'
-                              : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                              ? 'border-[#24BA35] bg-[#EAF5EA] text-[#14861F] ring-2 ring-[#E6E3DB]'
+                              : 'border-[#E6E3DB] bg-white text-[#6A716B] hover:border-[#E6E3DB]'
                           }`}
                         >
                           <User className="w-4 h-4" /> Individual
@@ -1107,13 +1107,13 @@ export function OnboardingPage() {
                           className={`flex items-center justify-center gap-3 px-4 py-3 rounded-xl border text-sm font-semibold transition-all ${
                             clientForm.account_type === 'business'
                               ? 'border-violet-500 bg-violet-50 text-violet-700 ring-2 ring-violet-200'
-                              : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                              : 'border-[#E6E3DB] bg-white text-[#6A716B] hover:border-[#E6E3DB]'
                           }`}
                         >
                           <Building2 className="w-4 h-4" /> Business
                         </button>
                       </div>
-                      <p className="text-xs text-slate-400 mt-1.5">
+                      <p className="text-xs text-[#6A716B] mt-1.5">
                         {clientForm.account_type === 'business'
                           ? 'Companies hire with their business name — GST appears on invoices.'
                           : 'Individuals hire with their personal name.'}
@@ -1122,7 +1122,7 @@ export function OnboardingPage() {
 
                     {/* Company Name */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">
                         Company Name {clientForm.account_type === 'business' && <span className="text-red-400">*</span>}
                       </label>
                       <input
@@ -1130,13 +1130,13 @@ export function OnboardingPage() {
                         value={clientForm.company_name}
                         onChange={(e) => setClientForm({ ...clientForm, company_name: e.target.value })}
                         placeholder="Your company or brand name"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Your company or brand name" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="Your company or brand name" />
                     </div>
 
                     {/* GST Number (business only) */}
                     {clientForm.account_type === 'business' && (
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">GST Number</label>
+                        <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">GST Number</label>
                         <input
                           type="text"
                           value={clientForm.gst_number}
@@ -1151,25 +1151,25 @@ export function OnboardingPage() {
                           className={`w-full px-4 py-3 rounded-xl border outline-none transition-all font-mono tracking-wider ${
                             gstError
                               ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-200'
-                              : 'border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200'
+                              : 'border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB]'
                           }`} aria-label="e.g. 27AABCS1234F1Z5" />
                         {gstError ? (
                           <p className="text-xs text-red-600 mt-1 flex items-center gap-1">
                             <AlertTriangle className="w-3.5 h-3.5" /> {gstError}
                           </p>
                         ) : clientForm.gst_number ? (
-                          <p className="text-xs text-emerald-600 mt-1 flex items-center gap-1">
+                          <p className="text-xs text-[#14861F] mt-1 flex items-center gap-1">
                             <CheckCircle className="w-3.5 h-3.5" /> Valid GSTIN format
                           </p>
                         ) : (
-                          <p className="text-xs text-slate-400 mt-1">Optional — business invoices show your GST number.</p>
+                          <p className="text-xs text-[#6A716B] mt-1">Optional — business invoices show your GST number.</p>
                         )}
                       </div>
                     )}
 
                     {/* Industry */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Industry</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Industry</label>
                       <IndustrySelect
                         value={clientForm.industry}
                         onChange={(ind) => setClientForm({ ...clientForm, industry: ind })}
@@ -1180,11 +1180,11 @@ export function OnboardingPage() {
                     {/* Company Size & Location */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">Team Size</label>
+                        <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Team Size</label>
                         <select
                           value={clientForm.size}
                           onChange={(e) => setClientForm({ ...clientForm, size: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all"
                         >
                           <option value="">Select size...</option>
                           {/* Values MUST match the client_profiles_size_check DB constraint
@@ -1198,13 +1198,13 @@ export function OnboardingPage() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">Country / Location</label>
+                        <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Country / Location</label>
                         <CountrySelect
                           value={clientForm.location}
                           onChange={(country) => setClientForm({ ...clientForm, location: country })}
                           placeholder="Select your country..."
                         />
-                        <p className="text-xs text-slate-400 mt-1">
+                        <p className="text-xs text-[#6A716B] mt-1">
                           India is live today. Pick any other country to join its waitlist — we will email
                           you the moment Growlanzo launches there, and your profile keeps working normally.
                         </p>
@@ -1213,32 +1213,32 @@ export function OnboardingPage() {
 
                     {/* Bio / About */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Bio / About</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Bio / About</label>
                       <textarea
                         rows={4}
                         value={clientForm.description}
                         onChange={(e) => setClientForm({ ...clientForm, description: e.target.value })}
                         placeholder="Introduce yourself and your company — freelancers want to know who they'll be working with..."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none" aria-label="Introduce yourself and your company — freelancers want to know who they'll be working with..." />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all resize-none" aria-label="Introduce yourself and your company — freelancers want to know who they'll be working with..." />
                     </div>
 
                     {/* Website */}
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Website</label>
+                      <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Website</label>
                       <input
                         type="url"
                         value={clientForm.website}
                         onChange={(e) => setClientForm({ ...clientForm, website: e.target.value })}
                         placeholder="https://yourcompany.com"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="https://yourcompany.com" />
+                        className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="https://yourcompany.com" />
                     </div>
                   </div>
                 )}
 
                 {/* Referral Code (optional) */}
                 <div className="mt-6">
-                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                    Referral Code <span className="text-slate-400 font-normal">(optional)</span>
+                  <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">
+                    Referral Code <span className="text-[#6A716B] font-normal">(optional)</span>
                   </label>
                   <div className="relative">
                     <input
@@ -1246,15 +1246,15 @@ export function OnboardingPage() {
                       value={referralCode}
                       onChange={e => setReferralCode(e.target.value)}
                       placeholder="Have a Growlanzo referral code? Enter it here"
-                      className="w-full px-4 py-3 pr-10 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Have a Growlanzo referral code? Enter it here" />
+                      className="w-full px-4 py-3 pr-10 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="Have a Growlanzo referral code? Enter it here" />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2">
-                      {referralStatus === 'checking' && <Loader2 className="w-4 h-4 text-slate-400 animate-spin" />}
-                      {referralStatus === 'valid' && <Check className="w-4 h-4 text-emerald-600" />}
+                      {referralStatus === 'checking' && <Loader2 className="w-4 h-4 text-[#6A716B] animate-spin" />}
+                      {referralStatus === 'valid' && <Check className="w-4 h-4 text-[#14861F]" />}
                       {(referralStatus === 'invalid' || referralStatus === 'wrong-role') && <X className="w-4 h-4 text-red-500" />}
                     </span>
                   </div>
                   {referralStatus === 'valid' && (
-                    <p className="mt-1.5 text-xs text-emerald-600 flex items-center gap-1">
+                    <p className="mt-1.5 text-xs text-[#14861F] flex items-center gap-1">
                       <Check className="w-3.5 h-3.5" /> Valid code{referrerName ? ` — you were referred by ${referrerName}` : ''}!
                     </p>
                   )}
@@ -1269,10 +1269,10 @@ export function OnboardingPage() {
                 </div>
 
                 {/* Navigation */}
-                <div className="flex items-center justify-between gap-3 mt-8 pt-6 border-t border-slate-100">
+                <div className="flex items-center justify-between gap-3 mt-8 pt-6 border-t border-[#F7F6F2]">
                   <button
                     onClick={handleBack}
-                    className="flex items-center gap-3 px-6 py-3 text-slate-600 font-medium rounded-xl hover:bg-slate-50 transition-all"
+                    className="flex items-center gap-3 px-6 py-3 text-[#6A716B] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Back
@@ -1280,7 +1280,7 @@ export function OnboardingPage() {
                   <button
                     onClick={handleNext}
                     disabled={!canProceed}
-                    className="flex items-center gap-3 px-8 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed  "
+                    className="flex items-center gap-3 px-8 py-3 bg-[#14861F] text-white font-bold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed  "
                   >
                     Next: {isFreelancer ? 'Skills' : 'Review'}
                     <ArrowRight className="w-4 h-4" />
@@ -1297,8 +1297,8 @@ export function OnboardingPage() {
                     <Briefcase className="w-6 h-6" />
                   </div>
                   <div>
-                    <h2 className="font-display text-xl font-bold text-slate-900">Your Skills & Expertise</h2>
-                    <p className="text-sm text-slate-500">
+                    <h2 className="font-display text-xl font-bold text-[#0B0F0C]">Your Skills & Expertise</h2>
+                    <p className="text-sm text-[#6A716B]">
                       Select skills so our AI can match you with relevant projects
                     </p>
                   </div>
@@ -1323,14 +1323,14 @@ export function OnboardingPage() {
 
                     {/* Selected skills summary */}
                     {skillNames.length > 0 && (
-                      <div className="mt-6 p-4 bg-emerald-50 border border-emerald-100 rounded-xl">
+                      <div className="mt-6 p-4 bg-[#EAF5EA] border border-[#EAF5EA] rounded-xl">
                         <div className="flex items-center gap-3 mb-3">
-                          <CheckCircle className="w-5 h-5 text-emerald-600" />
-                          <span className="font-medium text-emerald-800">{skillNames.length} skills selected</span>
+                          <CheckCircle className="w-5 h-5 text-[#14861F]" />
+                          <span className="font-medium text-[#14861F]">{skillNames.length} skills selected</span>
                         </div>
                         <div className="flex flex-wrap gap-3">
                           {skillNames.map(name => (
-                            <span key={name} className="px-3 py-1.5 bg-white text-emerald-700 rounded-lg text-sm font-medium border border-emerald-200">
+                            <span key={name} className="px-3 py-1.5 bg-white text-[#14861F] rounded-lg text-sm font-medium border border-[#E6E3DB]">
                               {name}
                             </span>
                           ))}
@@ -1341,17 +1341,17 @@ export function OnboardingPage() {
                 )}
 
                 {/* Navigation — skills step is freelancer-only (clients skip it) */}
-                <div className="flex items-center justify-between gap-3 mt-8 pt-6 border-t border-slate-100">
+                <div className="flex items-center justify-between gap-3 mt-8 pt-6 border-t border-[#F7F6F2]">
                   <button
                     onClick={handleBack}
-                    className="flex items-center gap-3 px-6 py-3 text-slate-600 font-medium rounded-xl hover:bg-slate-50 transition-all"
+                    className="flex items-center gap-3 px-6 py-3 text-[#6A716B] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Back
                   </button>
                   <button
                     onClick={handleNext}
-                    className="flex items-center gap-3 px-8 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all  "
+                    className="flex items-center gap-3 px-8 py-3 bg-[#14861F] text-white font-bold rounded-xl hover:bg-[#14861F] transition-all  "
                   >
                     Next: Review
                     <ArrowRight className="w-4 h-4" />
@@ -1364,50 +1364,50 @@ export function OnboardingPage() {
             {step === 'review' && (
               <div>
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-[#EAF5EA] text-[#14861F] flex items-center justify-center">
                     <Check className="w-6 h-6" />
                   </div>
                   <div>
-                    <h2 className="font-display text-xl font-bold text-slate-900">Review Your Profile</h2>
-                    <p className="text-sm text-slate-500">Everything look good? Click Complete Setup to finish!</p>
+                    <h2 className="font-display text-xl font-bold text-[#0B0F0C]">Review Your Profile</h2>
+                    <p className="text-sm text-[#6A716B]">Everything look good? Click Complete Setup to finish!</p>
                   </div>
                 </div>
 
                 {/* Profile Summary Card */}
-                <div className="bg-gradient-to-br bg-[#F7F6F2] rounded-xl p-3 border border-emerald-100 mb-3">
+                <div className=" bg-[#F7F6F2] rounded-xl p-3 border border-[#EAF5EA] mb-3">
                   {isFreelancer ? (
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center overflow-hidden">
+                        <div className="w-16 h-16 rounded-full bg-[#EAF5EA] flex items-center justify-center overflow-hidden">
                           {freelancerForm.avatar_url ? (
                             <img src={freelancerForm.avatar_url} alt="" className="w-full h-full object-cover" />
                           ) : (
-                            <User className="w-8 h-8 text-emerald-600" />
+                            <User className="w-8 h-8 text-[#14861F]" />
                           )}
                         </div>
                         <div>
-                          <h3 className="font-bold text-lg text-slate-900">{freelancerForm.title || 'Your Title'}</h3>
-                          <p className="text-sm text-slate-500">
+                          <h3 className="font-bold text-lg text-[#0B0F0C]">{freelancerForm.title || 'Your Title'}</h3>
+                          <p className="text-sm text-[#6A716B]">
                             {freelancerForm.experience > 0 ? `${freelancerForm.experience} years experience` : 'Experience not set'} · {freelancerForm.location || 'Location not set'}
                           </p>
                         </div>
                       </div>
                       {freelancerForm.bio && (
-                        <div className="p-3 bg-white rounded-xl border border-emerald-100">
-                          <p className="text-sm text-slate-600 line-clamp-3">{freelancerForm.bio}</p>
+                        <div className="p-3 bg-white rounded-xl border border-[#EAF5EA]">
+                          <p className="text-sm text-[#6A716B] line-clamp-3">{freelancerForm.bio}</p>
                         </div>
                       )}
                       {skillNames.length > 0 && (
                         <div>
-                          <p className="text-xs font-medium text-slate-500 mb-2">Skills ({skillNames.length})</p>
+                          <p className="text-xs font-medium text-[#6A716B] mb-2">Skills ({skillNames.length})</p>
                           <div className="flex flex-wrap gap-1.5">
                             {skillNames.slice(0, 8).map(name => (
-                              <span key={name} className="px-2.5 py-1 bg-white text-emerald-700 border border-emerald-200 rounded-lg text-xs font-medium">
+                              <span key={name} className="px-2.5 py-1 bg-white text-[#14861F] border border-[#E6E3DB] rounded-lg text-xs font-medium">
                                 {name}
                               </span>
                             ))}
                             {skillNames.length > 8 && (
-                              <span className="px-2.5 py-1 bg-slate-100 text-slate-500 rounded-lg text-xs font-medium">
+                              <span className="px-2.5 py-1 bg-[#F7F6F2] text-[#6A716B] rounded-lg text-xs font-medium">
                                 +{skillNames.length - 8} more
                               </span>
                             )}
@@ -1415,13 +1415,13 @@ export function OnboardingPage() {
                         </div>
                       )}
                       {freelancerForm.location && (
-                        <div className="flex items-center gap-1.5 text-sm text-slate-500">
+                        <div className="flex items-center gap-1.5 text-sm text-[#6A716B]">
                           <MapPin className="w-4 h-4" />
                           {freelancerForm.location}
                         </div>
                       )}
                       {freelancerForm.languages.length > 0 && (
-                        <div className="flex items-center gap-1.5 text-sm text-slate-500">
+                        <div className="flex items-center gap-1.5 text-sm text-[#6A716B]">
                           <Globe className="w-4 h-4" />
                           {freelancerForm.languages.join(', ')}
                         </div>
@@ -1430,34 +1430,34 @@ export function OnboardingPage() {
                   ) : (
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-16 h-16 rounded-xl bg-emerald-100 flex items-center justify-center overflow-hidden">
+                        <div className="w-16 h-16 rounded-xl bg-[#EAF5EA] flex items-center justify-center overflow-hidden">
                           {clientForm.company_logo ? (
                             <img src={clientForm.company_logo} alt="Company logo" className="w-full h-full object-cover" />
                           ) : (
-                            <Building2 className="w-8 h-8 text-emerald-600" />
+                            <Building2 className="w-8 h-8 text-[#14861F]" />
                           )}
                         </div>
                         <div>
-                          <h3 className="font-bold text-lg text-slate-900">{clientForm.company_name || 'Your Company'}</h3>
-                          <p className="text-sm text-slate-500">
+                          <h3 className="font-bold text-lg text-[#0B0F0C]">{clientForm.company_name || 'Your Company'}</h3>
+                          <p className="text-sm text-[#6A716B]">
                             {clientForm.industry || 'Industry not set'} 
                             {clientForm.size ? ` · ${clientForm.size} people` : ''}
                           </p>
                         </div>
                       </div>
                       {clientForm.description && (
-                        <div className="p-3 bg-white rounded-xl border border-emerald-100">
-                          <p className="text-sm text-slate-600 line-clamp-3">{clientForm.description}</p>
+                        <div className="p-3 bg-white rounded-xl border border-[#EAF5EA]">
+                          <p className="text-sm text-[#6A716B] line-clamp-3">{clientForm.description}</p>
                         </div>
                       )}
                       {clientForm.location && (
-                        <div className="flex items-center gap-1.5 text-sm text-slate-500">
+                        <div className="flex items-center gap-1.5 text-sm text-[#6A716B]">
                           <MapPin className="w-4 h-4" />
                           {clientForm.location}
                         </div>
                       )}
                       {clientForm.website && (
-                        <div className="flex items-center gap-1.5 text-sm text-slate-500">
+                        <div className="flex items-center gap-1.5 text-sm text-[#6A716B]">
                           <Globe className="w-4 h-4" />
                           {clientForm.website}
                         </div>
@@ -1469,8 +1469,8 @@ export function OnboardingPage() {
                 {/* Completion Percentage */}
                 <div className="mb-3">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium text-slate-700">Profile Completion</span>
-                    <span className="text-sm font-bold text-emerald-600">
+                    <span className="text-sm font-medium text-[#0B0F0C]">Profile Completion</span>
+                    <span className="text-sm font-bold text-[#14861F]">
                       {Math.round(
                         isFreelancer
                           ? ((freelancerForm.title ? 25 : 0) +
@@ -1486,9 +1486,9 @@ export function OnboardingPage() {
                       )}%
                     </span>
                   </div>
-                  <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div className="w-full h-2.5 bg-[#F7F6F2] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-700"
+                      className="h-full  from-[#24BA35]  rounded-full transition-all duration-700"
                       style={{
                         width: `${
                           isFreelancer
@@ -1521,7 +1521,7 @@ export function OnboardingPage() {
                       type="button"
                       onClick={() => void handleSubmit(true)}
                       disabled={saving}
-                      className="mt-3 text-xs font-medium text-slate-500 underline hover:text-slate-700 disabled:opacity-50"
+                      className="mt-3 text-xs font-medium text-[#6A716B] underline hover:text-[#0B0F0C] disabled:opacity-50"
                     >
                       Not receiving the email? Complete setup now and verify later in Settings.
                     </button>
@@ -1529,10 +1529,10 @@ export function OnboardingPage() {
                 </div>
 
                 {/* Action */}
-                <div className="flex items-center justify-between gap-3 pt-6 border-t border-slate-100">
+                <div className="flex items-center justify-between gap-3 pt-6 border-t border-[#F7F6F2]">
                   <button
                     onClick={handleBack}
-                    className="flex items-center gap-3 px-6 py-3 text-slate-600 font-medium rounded-xl hover:bg-slate-50 transition-all"
+                    className="flex items-center gap-3 px-6 py-3 text-[#6A716B] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Back
@@ -1540,7 +1540,7 @@ export function OnboardingPage() {
                   <button
                     onClick={() => void handleSubmit()}
                     disabled={saving || !emailConfirmed}
-                    className="flex items-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed  "
+                    className="flex items-center gap-3 px-8 py-3.5 bg-[#14861F] text-white font-bold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed  "
                   >
                     {saving ? (
                       <>
@@ -1563,9 +1563,9 @@ export function OnboardingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-slate-200 py-4 mt-auto">
+      <footer className="bg-white border-t border-[#E6E3DB] py-4 mt-auto">
         <div className="max-w-[100rem] mx-auto px-4 text-center">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#6A716B]">
             You can always update your profile later from the Settings page
           </p>
         </div>
@@ -1581,20 +1581,20 @@ export function OnboardingPage() {
           <div className="relative bg-white rounded-xl p-4 max-w-md w-full  animate-scale-in">
             <button
               onClick={() => setShowSkipModal(false)}
-              className="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 transition-colors min-h-11 min-w-11"
+              className="absolute top-4 right-4 p-2 rounded-full hover:bg-[#F7F6F2] transition-colors min-h-11 min-w-11"
             >
-              <X className="w-5 h-5 text-slate-400" />
+              <X className="w-5 h-5 text-[#6A716B]" />
             </button>
 
             <div className="flex items-center justify-center w-16 h-16 bg-[#F7F6F2] rounded-xl mb-3 mx-auto">
               <AlertTriangle className="w-8 h-8 text-orange-600" />
             </div>
 
-            <h2 className="font-display text-2xl font-bold text-slate-900 text-center mb-3">
+            <h2 className="font-display text-2xl font-bold text-[#0B0F0C] text-center mb-3">
               Skip Profile Setup?
             </h2>
 
-            <p className="text-slate-600 text-center mb-2 leading-relaxed">
+            <p className="text-[#6A716B] text-center mb-2 leading-relaxed">
               You can skip setting up your profile for now. You can always complete it later from the Settings page, 
               but you'll need a complete profile to get AI-matched projects.
             </p>
@@ -1602,13 +1602,13 @@ export function OnboardingPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowSkipModal(false)}
-                className="flex-1 px-6 py-3 text-slate-700 font-medium rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors"
+                className="flex-1 px-6 py-3 text-[#0B0F0C] font-medium rounded-xl border border-[#E6E3DB] hover:bg-[#F7F6F2] transition-colors"
               >
                 Continue Setup
               </button>
               <button
                 onClick={confirmSkip}
-                className="flex-1 px-6 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-colors"
+                className="flex-1 px-6 py-3 bg-[#14861F] text-white font-bold rounded-xl hover:bg-[#14861F] transition-colors"
               >
                 Skip Anyway
               </button>

@@ -147,20 +147,20 @@ export function EmailVerificationCard({ className = '', showEmail = true }: Emai
 
   if (confirmed) {
     return (
-      <div className={`rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 flex items-start gap-3 ${className}`}>
-        <MailCheck className="w-5 h-5 text-emerald-600 mt-0.5 shrink-0" />
+      <div className={`rounded-xl border border-[#E6E3DB] bg-[#EAF5EA] p-4 flex items-start gap-3 ${className}`}>
+        <MailCheck className="w-5 h-5 text-[#14861F] mt-0.5 shrink-0" />
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-semibold text-emerald-900">Email verified</p>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-lg text-xs font-medium">
+            <p className="text-sm font-semibold text-[#14861F]">Email verified</p>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] rounded-lg text-xs font-medium">
               <Check className="w-3.5 h-3.5" /> Verified
             </span>
           </div>
-          {showEmail && <p className="text-xs text-emerald-800 mt-0.5 break-all">{email}</p>}
-          <p className="text-xs text-emerald-700/80 mt-1">
+          {showEmail && <p className="text-xs text-[#14861F] mt-0.5 break-all">{email}</p>}
+          <p className="text-xs text-[#14861F] mt-1">
             Payments, contracts and payouts are fully unlocked.
           </p>
-          {message?.tone === 'ok' && <p className="text-xs text-emerald-700 mt-1">{message.text}</p>}
+          {message?.tone === 'ok' && <p className="text-xs text-[#14861F] mt-1">{message.text}</p>}
         </div>
       </div>
     );
@@ -205,7 +205,7 @@ export function EmailVerificationCard({ className = '', showEmail = true }: Emai
         </div>
 
         {message && (
-          <p className={`text-xs mt-2 ${message.tone === 'err' ? 'text-red-600' : 'text-emerald-700'}`}>
+          <p className={`text-xs mt-2 ${message.tone === 'err' ? 'text-red-600' : 'text-[#14861F]'}`}>
             {message.text}
           </p>
         )}

@@ -98,7 +98,7 @@ export function OAuthReturnNotice() {
             type="button"
             onClick={() => retry(attemptProvider as OAuthProvider)}
             disabled={retrying !== null}
-            className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-60"
+            className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-[#14861F] text-white text-sm font-semibold hover:bg-[#14861F] transition-colors disabled:opacity-60"
           >
             <RotateCcw className="w-4 h-4" />
             {retrying === attemptProvider ? `Opening ${providerName}…` : `Try ${providerName} again`}
@@ -107,7 +107,7 @@ export function OAuthReturnNotice() {
             type="button"
             onClick={() => retry(otherProvider)}
             disabled={retrying !== null}
-            className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors disabled:opacity-60"
+            className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl border border-[#E6E3DB] text-[#0B0F0C] text-sm font-semibold hover:bg-[#F7F6F2] transition-colors disabled:opacity-60"
           >
             {retrying === otherProvider ? `Opening ${otherName}…` : `Continue with ${otherName} instead`}
             <ArrowRight className="w-4 h-4" />
@@ -115,15 +115,15 @@ export function OAuthReturnNotice() {
           <button
             type="button"
             onClick={dismiss}
-            className="w-full h-10 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors"
+            className="w-full h-10 text-sm font-medium text-[#6A716B] hover:text-[#0B0F0C] transition-colors"
           >
             Dismiss
           </button>
         </div>
 
-        <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-100 p-3">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-          <p className="text-xs text-slate-500 leading-relaxed">
+        <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[#F7F6F2] border border-[#F7F6F2] p-3">
+          <ShieldCheck className="w-4 h-4 text-[#14861F] shrink-0 mt-0.5" />
+          <p className="text-xs text-[#6A716B] leading-relaxed">
             No account was created and nothing on Growlanzo was changed — an unfinished sign-in
             leaves no trace. Support can see which provider was started if you need help.
           </p>

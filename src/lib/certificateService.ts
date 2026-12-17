@@ -264,7 +264,7 @@ export async function getUserCertificates(userId: string): Promise<Certificate[]
  * Certificate level display info.
  */
 export const CERT_LEVEL_STYLES: Record<string, { label: string; color: string; bg: string; border: string; icon: string }> = {
-  beginner: { label: '🏅 Beginner', color: 'text-slate-600', bg: 'bg-slate-100', border: 'border-slate-200', icon: '🌱' },
+  beginner: { label: '🏅 Beginner', color: 'text-[#6A716B]', bg: 'bg-[#F7F6F2]', border: 'border-[#E6E3DB]', icon: '🌱' },
   intermediate: { label: '🥈 Intermediate', color: 'text-blue-700', bg: 'bg-blue-100', border: 'border-blue-200', icon: '📈' },
   advanced: { label: '🥇 Advanced', color: 'text-purple-700', bg: 'bg-purple-100', border: 'border-purple-200', icon: '🚀' },
   expert: { label: '👑 Expert', color: 'text-amber-700', bg: 'bg-amber-100', border: 'border-amber-200', icon: '👑' },

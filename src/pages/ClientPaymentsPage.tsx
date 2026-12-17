@@ -1112,7 +1112,7 @@ export function ClientPaymentsPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#F7F6F2]">
                 {filteredTransactions.map((transaction) => (
                   <tr key={transaction.id} className="hover:bg-[#F7F6F2] transition-colors">
                     <td className="px-3 py-4">
@@ -1179,7 +1179,7 @@ export function ClientPaymentsPage() {
             <p className="text-sm">No invoices yet — they appear here once you release escrow on a contract.</p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#F7F6F2]">
             {invoices.map((inv: any) => (
               <div key={inv.id} className="p-5 flex items-center justify-between gap-3 hover:bg-[#F7F6F2]/60 transition-colors">
                 <div className="flex items-center gap-1.5 min-w-0">

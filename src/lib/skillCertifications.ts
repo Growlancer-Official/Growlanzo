@@ -57,7 +57,7 @@ export const AVAILABLE_SKILL_TESTS: SkillTest[] = [
 
 /** Level colors and display config */
 export const CERTIFICATION_LEVELS: Record<string, { label: string; color: string; bgColor: string; borderColor: string; icon: string }> = {
-  beginner: { label: 'Beginner', color: 'text-slate-600', bgColor: 'bg-slate-100', borderColor: 'border-slate-200', icon: '🌱' },
+  beginner: { label: 'Beginner', color: 'text-[#6A716B]', bgColor: 'bg-[#F7F6F2]', borderColor: 'border-[#E6E3DB]', icon: '🌱' },
   intermediate: { label: 'Intermediate', color: 'text-blue-700', bgColor: 'bg-blue-100', borderColor: 'border-blue-200', icon: '📈' },
   advanced: { label: 'Advanced', color: 'text-purple-700', bgColor: 'bg-purple-100', borderColor: 'border-purple-200', icon: '🚀' },
   expert: { label: 'Expert', color: 'text-amber-700', bgColor: 'bg-amber-100', borderColor: 'border-amber-200', icon: '👑' },

@@ -93,7 +93,7 @@ export function CategoriesSection({
     return (
       <div>
         {loading ? (
-          <div className="flex items-center gap-3 text-sm text-slate-400 py-4">
+          <div className="flex items-center gap-3 text-sm text-[#6A716B] py-4">
             <Loader2 className="w-4 h-4 animate-spin" />
             Loading categories...
           </div>
@@ -101,18 +101,18 @@ export function CategoriesSection({
           <>
             {/* Search */}
             <div className="relative mb-3">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6A716B]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search categories..."
-                className="w-full pl-9 pr-9 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all" aria-label="Search categories..." />
+                className="w-full pl-9 pr-9 py-2.5 text-sm border border-[#E6E3DB] rounded-xl bg-[#F7F6F2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] transition-all" aria-label="Search categories..." />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6A716B] hover:text-[#6A716B] transition-colors"
                   aria-label="Clear category search"
                 >
                   <X className="w-4 h-4" />
@@ -122,21 +122,21 @@ export function CategoriesSection({
 
             {/* A–Z line list */}
             {displayCategories.length === 0 ? (
-              <div className="border border-slate-200 rounded-xl bg-white py-8 text-center">
-                <p className="text-sm text-slate-500">
+              <div className="border border-[#E6E3DB] rounded-xl bg-white py-8 text-center">
+                <p className="text-sm text-[#6A716B]">
                   No categories found matching &quot;{searchQuery}&quot;
                 </p>
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="mt-2 text-xs font-semibold text-emerald-600 hover:text-emerald-700 transition-colors"
+                  className="mt-2 text-xs font-semibold text-[#14861F] hover:text-[#14861F] transition-colors"
                 >
                   Clear search
                 </button>
               </div>
             ) : (
-              <div className="border border-slate-200 rounded-xl bg-white overflow-hidden ">
-                <div className="max-h-80 overflow-y-auto overscroll-contain divide-y divide-slate-50">
+              <div className="border border-[#E6E3DB] rounded-xl bg-white overflow-hidden ">
+                <div className="max-h-80 overflow-y-auto overscroll-contain divide-y divide-[#F7F6F2]">
                   {displayCategories.map((cat) => {
                     const meta = resolveCategoryMeta(cat.name);
                     const Icon = meta.icon;
@@ -149,7 +149,7 @@ export function CategoriesSection({
                         onClick={() => handleCategoryClick(cat.name)}
                         aria-pressed={isSelected}
                         className={`w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors duration-150 group ${
-                          isSelected ? 'bg-emerald-50/80' : 'hover:bg-slate-50/80'
+                          isSelected ? 'bg-[#EAF5EA]' : 'hover:bg-[#F7F6F2]'
                         }`}
                       >
                         <span
@@ -159,17 +159,17 @@ export function CategoriesSection({
                         </span>
                         <span
                           className={`flex-1 min-w-0 truncate text-[13px] ${
-                            isSelected ? 'font-semibold text-emerald-800' : 'font-medium text-slate-700'
+                            isSelected ? 'font-semibold text-[#14861F]' : 'font-medium text-[#0B0F0C]'
                           }`}
                         >
                           {cat.name}
                         </span>
                         <span
                           className={`shrink-0 w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center transition-colors ${
-                            isSelected ? 'border-emerald-500' : 'border-slate-300 group-hover:border-emerald-400'
+                            isSelected ? 'border-[#24BA35]' : 'border-[#E6E3DB] group-hover:border-[#24BA35]'
                           }`}
                         >
-                          {isSelected && <span className="w-2 h-2 rounded-full bg-emerald-500" />}
+                          {isSelected && <span className="w-2 h-2 rounded-full bg-[#24BA35]" />}
                         </span>
                       </button>
                     );
@@ -183,7 +183,7 @@ export function CategoriesSection({
               <button
                 type="button"
                 onClick={() => setShowAll(!showAll)}
-                className="mt-3 w-full py-2 text-sm font-medium text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-xl transition-colors flex items-center justify-center gap-1"
+                className="mt-3 w-full py-2 text-sm font-medium text-[#14861F] hover:text-[#14861F] hover:bg-[#EAF5EA] rounded-xl transition-colors flex items-center justify-center gap-1"
               >
                 {showAll ? (
                   <>Show Less <ChevronUp className="w-4 h-4" /></>
@@ -204,12 +204,12 @@ export function CategoriesSection({
       <div>
         {loading ? (
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#14861F]" />
           </div>
         ) : displayCategories.length === 0 ? (
           <div className="text-center py-8">
-            <Layers className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <p className="text-slate-500">No categories found</p>
+            <Layers className="w-12 h-12 text-[#E6E3DB] mx-auto mb-3" />
+            <p className="text-[#6A716B]">No categories found</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2 content-start">
@@ -220,21 +220,21 @@ export function CategoriesSection({
               return (
                 <div
                   key={cat.id}
-                  className="group cursor-default rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_4px_12px_-4px_rgba(20,134,31,0.12)] sm:p-5"
+                  className="group cursor-default rounded-xl border border-[#E6E3DB] bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E6E3DB] hover: sm:p-5"
                 >
-                  <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-slate-50 text-slate-700 mb-3 ring-1 ring-slate-200 transition-colors duration-200 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:ring-emerald-200">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#F7F6F2] text-[#0B0F0C] mb-3 ring-1 ring-[#E6E3DB] transition-colors duration-200 group-hover:bg-[#EAF5EA] group-hover:text-[#14861F] group-hover:ring-[#E6E3DB]">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-3 mb-1">
-                    <h2 className="font-semibold text-slate-900 text-sm leading-tight">{cat.name}</h2>
+                    <h2 className="font-semibold text-[#0B0F0C] text-sm leading-tight">{cat.name}</h2>
                     {catCount > 0 && (
-                      <span className="px-1.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 rounded-md flex-shrink-0">
+                      <span className="px-1.5 py-0.5 text-[11px] font-bold bg-[#EAF5EA] text-[#14861F] rounded-md flex-shrink-0">
                         {catCount}
                       </span>
                     )}
                   </div>
                   {cat.description && (
-                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">{cat.description}</p>
+                    <p className="text-xs text-[#6A716B] line-clamp-2 leading-relaxed">{cat.description}</p>
                   )}
                 </div>
               );
@@ -245,7 +245,7 @@ export function CategoriesSection({
         {showToggleButton && !loading && (
           <button
             onClick={() => setShowAll(!showAll)}
-            className="mt-6 w-full py-3 text-sm font-semibold text-slate-900 hover:bg-white rounded-lg border border-slate-200 transition-all flex items-center justify-center gap-3 group bg-white"
+            className="mt-6 w-full py-3 text-sm font-semibold text-[#0B0F0C] hover:bg-white rounded-lg border border-[#E6E3DB] transition-all flex items-center justify-center gap-3 group bg-white"
           >
             <span className="transition-transform duration-300 inline-flex items-center gap-3">
               {showAll ? (
@@ -271,12 +271,12 @@ export function CategoriesSection({
     <div>
       {loading ? (
         <div className="flex items-center justify-center py-8">
-          <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
+          <Loader2 className="w-6 h-6 animate-spin text-[#14861F]" />
         </div>
       ) : displayCategories.length === 0 ? (
         <div className="text-center py-8">
-          <Layers className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-          <p className="text-slate-500">No categories found</p>
+          <Layers className="w-12 h-12 text-[#E6E3DB] mx-auto mb-3" />
+          <p className="text-[#6A716B]">No categories found</p>
         </div>
       ) : (
         <div className="relative">
@@ -294,21 +294,21 @@ export function CategoriesSection({
               return (
                 <div
                   key={cat.id}
-                  className="group snap-start shrink-0 w-44 sm:w-52 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_4px_12px_-4px_rgba(20,134,31,0.12)]"
+                  className="group snap-start shrink-0 w-44 sm:w-52 rounded-xl border border-[#E6E3DB] bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E6E3DB] hover:"
                 >
-                  <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-slate-50 text-slate-700 mb-3 ring-1 ring-slate-200 transition-colors duration-200 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:ring-emerald-200">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#F7F6F2] text-[#0B0F0C] mb-3 ring-1 ring-[#E6E3DB] transition-colors duration-200 group-hover:bg-[#EAF5EA] group-hover:text-[#14861F] group-hover:ring-[#E6E3DB]">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-2 mb-1">
-                    <h2 className="font-semibold text-slate-900 text-sm leading-tight truncate">{cat.name}</h2>
+                    <h2 className="font-semibold text-[#0B0F0C] text-sm leading-tight truncate">{cat.name}</h2>
                     {catCount > 0 && (
-                      <span className="px-1.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 rounded-md flex-shrink-0">
+                      <span className="px-1.5 py-0.5 text-[11px] font-bold bg-[#EAF5EA] text-[#14861F] rounded-md flex-shrink-0">
                         {catCount}
                       </span>
                     )}
                   </div>
                   {cat.description && (
-                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">{cat.description}</p>
+                    <p className="text-xs text-[#6A716B] line-clamp-2 leading-relaxed">{cat.description}</p>
                   )}
                 </div>
               );
@@ -319,14 +319,14 @@ export function CategoriesSection({
           <button
             onClick={() => scrollBy(-1)}
             aria-label="Previous categories"
-            className="absolute left-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm transition hover:bg-white"
+            className="absolute left-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E6E3DB] bg-white/90 text-[#0B0F0C]  transition hover:bg-white"
           >
             ‹
           </button>
           <button
             onClick={() => scrollBy(1)}
             aria-label="Next categories"
-            className="absolute right-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm transition hover:bg-white"
+            className="absolute right-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E6E3DB] bg-white/90 text-[#0B0F0C]  transition hover:bg-white"
           >
             ›
           </button>

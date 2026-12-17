@@ -83,10 +83,10 @@ export function IndiaValueSection() {
             <Globe2 className="w-3.5 h-3.5" />
             Built for India, not adapted for it
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-4">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B0F0C] mt-4">
             Dollars on other platforms. Rupees in your account on Growlanzo.
           </h2>
-          <p className="text-slate-600 mt-3 leading-relaxed">
+          <p className="text-[#6A716B] mt-3 leading-relaxed">
             India is the world's largest freelance talent pool, yet most marketplaces were designed for
             Western clients: USD pricing, hourly bids, foreign payouts. Growlanzo starts from the Indian
             side of the deal — one fixed project budget, INR settlement, and a flat 5% only when the
@@ -115,27 +115,27 @@ export function IndiaValueSection() {
 
         {/* Comparison table */}
         <div className="gz-glass mt-6 rounded-xl overflow-hidden">
-          <div className="grid grid-cols-3 bg-slate-900 text-white text-xs sm:text-sm font-semibold">
+          <div className="grid grid-cols-3 bg-[#0B0F0C] text-white text-xs sm:text-sm font-semibold">
             <div className="p-3 sm:p-4">What matters</div>
-            <div className="p-3 sm:p-4 flex items-center gap-2 text-slate-300">
+            <div className="p-3 sm:p-4 flex items-center gap-2 text-[#E6E3DB]">
               <Globe2 className="w-4 h-4 shrink-0" /> Typical global platform
             </div>
-            <div className="p-3 sm:p-4 flex items-center gap-2 text-emerald-300">
+            <div className="p-3 sm:p-4 flex items-center gap-2 text-[#E6E3DB]">
               <BadgeIndianRupee className="w-4 h-4 shrink-0" /> Growlanzo
             </div>
           </div>
           {COMPARISON.map((row, i) => (
             <div
               key={row.label}
-              className={`grid grid-cols-3 text-xs sm:text-sm ${i % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}`}
+              className={`grid grid-cols-3 text-xs sm:text-sm ${i % 2 === 0 ? 'bg-white' : 'bg-[#F7F6F2]'}`}
             >
-              <div className="p-3 sm:p-4 font-medium text-slate-700">{row.label}</div>
-              <div className="p-3 sm:p-4 text-slate-500 flex items-start gap-2">
-                <XCircle className="w-4 h-4 shrink-0 text-slate-300 mt-0.5" />
+              <div className="p-3 sm:p-4 font-medium text-[#0B0F0C]">{row.label}</div>
+              <div className="p-3 sm:p-4 text-[#6A716B] flex items-start gap-2">
+                <XCircle className="w-4 h-4 shrink-0 text-[#E6E3DB] mt-0.5" />
                 {row.global}
               </div>
-              <div className="p-3 sm:p-4 text-slate-800 flex items-start gap-2 font-medium">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500 mt-0.5" />
+              <div className="p-3 sm:p-4 text-[#0B0F0C] flex items-start gap-2 font-medium">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#24BA35] mt-0.5" />
                 {row.growlanzo}
               </div>
             </div>
@@ -149,24 +149,24 @@ export function IndiaValueSection() {
         </div>
 
         {/* Currency roadmap — India-first today, global billing next. */}
-        <div className="mt-3 rounded-xl bg-white ring-1 ring-slate-200/70 p-4 sm:p-5">
+        <div className="mt-3 rounded-xl bg-white ring-1 ring-[#E6E3DB] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-500">
-              <Coins className="w-4 h-4 text-emerald-600" /> Currency roadmap
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#6A716B]">
+              <Coins className="w-4 h-4 text-[#14861F]" /> Currency roadmap
             </p>
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF5EA] text-[#14861F] px-2.5 py-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> INR — live
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-700 px-2.5 py-1">
                 <Globe2 className="w-3.5 h-3.5" /> USD — coming soon
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 text-slate-600 px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F6F2] text-[#6A716B] px-2.5 py-1">
                 <Coins className="w-3.5 h-3.5" /> Multi-currency — next
               </span>
             </div>
           </div>
-          <p className="text-xs text-slate-500 mt-2">
+          <p className="text-xs text-[#6A716B] mt-2">
             Every contract, wallet, invoice and payout is in rupees today. USD billing is coming next,
             followed by multi-currency support — your existing INR history stays untouched.
           </p>
@@ -196,15 +196,15 @@ function ValueCard({
     <div
       className={
         dark
-          ? 'relative overflow-hidden rounded-xl bg-[#0B0F0C] text-white p-6 sm:p-8 shadow-[0_28px_70px_rgba(15,23,42,0.22)] ring-1 ring-white/10'
+          ? 'relative overflow-hidden rounded-xl bg-[#0B0F0C] text-white p-6 sm:p-8  ring-1 ring-white/10'
           : 'gz-glass rounded-xl p-6 sm:p-8'
       }
     >
       <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest">
-        <Icon className={dark ? 'w-4 h-4 text-emerald-300' : 'w-4 h-4 text-slate-400'} />
-        <span className={dark ? 'text-emerald-300' : 'text-slate-500'}>{eyebrow}</span>
+        <Icon className={dark ? 'w-4 h-4 text-[#E6E3DB]' : 'w-4 h-4 text-[#6A716B]'} />
+        <span className={dark ? 'text-[#E6E3DB]' : 'text-[#6A716B]'}>{eyebrow}</span>
       </div>
-      <h3 className={`font-display text-2xl font-bold mt-3 ${dark ? 'text-white' : 'text-slate-900'}`}>{title}</h3>
+      <h3 className={`font-display text-2xl font-bold mt-3 ${dark ? 'text-white' : 'text-[#0B0F0C]'}`}>{title}</h3>
       <ul className="mt-5 space-y-4">
         {points.map((p) => (
           <li key={p.title} className="flex gap-3">
@@ -212,14 +212,14 @@ function ValueCard({
               className={
                 dark
                   ? 'mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-white/10 flex items-center justify-center'
-                  : 'mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-emerald-50 flex items-center justify-center'
+                  : 'mt-0.5 w-8 h-8 shrink-0 rounded-lg bg-[#EAF5EA] flex items-center justify-center'
               }
             >
-              <p.icon className={dark ? 'w-4 h-4 text-emerald-300' : 'w-4 h-4 text-emerald-600'} />
+              <p.icon className={dark ? 'w-4 h-4 text-[#E6E3DB]' : 'w-4 h-4 text-[#14861F]'} />
             </span>
             <div>
-              <p className={`text-sm font-semibold ${dark ? 'text-white' : 'text-slate-900'}`}>{p.title}</p>
-              <p className={`text-sm mt-0.5 leading-relaxed ${dark ? 'text-emerald-100/80' : 'text-slate-600'}`}>{p.body}</p>
+              <p className={`text-sm font-semibold ${dark ? 'text-white' : 'text-[#0B0F0C]'}`}>{p.title}</p>
+              <p className={`text-sm mt-0.5 leading-relaxed ${dark ? 'text-[#EAF5EA]' : 'text-[#6A716B]'}`}>{p.body}</p>
             </div>
           </li>
         ))}
@@ -228,8 +228,8 @@ function ValueCard({
         to={cta.to}
         className={
           dark
-            ? 'mt-6 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-white text-emerald-900 text-sm font-bold hover:bg-emerald-50 transition-colors'
-            : 'mt-6 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition-colors'
+            ? 'mt-6 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-white text-[#14861F] text-sm font-bold hover:bg-[#EAF5EA] transition-colors'
+            : 'mt-6 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#0B0F0C] text-white text-sm font-bold hover:bg-[#0B0F0C] transition-colors'
         }
       >
         {cta.label} <ArrowRight className="w-4 h-4" />
@@ -240,13 +240,13 @@ function ValueCard({
 
 function Fact({ label, value, note }: { label: string; value: string; note: string }) {
   return (
-    <div className="rounded-xl bg-white ring-1 ring-slate-200/70 p-4 text-center">
-      <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">{label}</p>
-      <p className="font-display text-2xl font-bold text-slate-900 mt-1 flex items-center justify-center gap-1.5">
-        {value === 'Bank / UPI' ? <Banknote className="w-5 h-5 text-emerald-600" /> : null}
+    <div className="rounded-xl bg-white ring-1 ring-[#E6E3DB] p-4 text-center">
+      <p className="text-[11px] font-bold uppercase tracking-widest text-[#6A716B]">{label}</p>
+      <p className="font-display text-2xl font-bold text-[#0B0F0C] mt-1 flex items-center justify-center gap-1.5">
+        {value === 'Bank / UPI' ? <Banknote className="w-5 h-5 text-[#14861F]" /> : null}
         {value}
       </p>
-      <p className="text-xs text-slate-500 mt-1">{note}</p>
+      <p className="text-xs text-[#6A716B] mt-1">{note}</p>
     </div>
   );
 }

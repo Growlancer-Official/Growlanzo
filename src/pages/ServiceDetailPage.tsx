@@ -185,7 +185,7 @@ export function ServiceDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-cream">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#14861F]" />
       </div>
     );
   }
@@ -194,9 +194,9 @@ export function ServiceDetailPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-cream">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-slate-900 mb-2">Service Not Found</h2>
-          <p className="text-slate-500 mb-3">This service doesn't exist or is no longer available.</p>
-          <Link to="/" className="inline-flex items-center min-h-[44px] px-2 text-emerald-600 hover:underline font-medium">Go Home</Link>
+          <h2 className="text-2xl font-bold text-[#0B0F0C] mb-2">Service Not Found</h2>
+          <p className="text-[#6A716B] mb-3">This service doesn't exist or is no longer available.</p>
+          <Link to="/" className="inline-flex items-center min-h-[44px] px-2 text-[#14861F] hover:underline font-medium">Go Home</Link>
         </div>
       </div>
     );
@@ -340,9 +340,9 @@ export function ServiceDetailPage() {
   return (
     <div className="min-h-screen bg-cream">
       {/* Back Navigation */}
-      <div className="bg-white border-b border-slate-100">
+      <div className="bg-white border-b border-[#F7F6F2]">
         <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-4">
-          <Link to="/services" className="inline-flex items-center gap-3 min-h-[44px] text-sm text-slate-500 hover:text-emerald-600 transition-colors">
+          <Link to="/services" className="inline-flex items-center gap-3 min-h-[44px] text-sm text-[#6A716B] hover:text-[#14861F] transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to Services
           </Link>
@@ -351,12 +351,12 @@ export function ServiceDetailPage() {
 
       {/* Cover Image Hero */}
       {service.image_url && (
-        <div className="w-full max-h-80 overflow-hidden bg-slate-100">
+        <div className="w-full max-h-80 overflow-hidden bg-[#F7F6F2]">
           <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
             <img
               src={service.image_url}
               alt={service.title}
-              className="w-full h-64 sm:h-72 md:h-80 object-contain p-2 bg-slate-50 rounded-b-3xl "
+              className="w-full h-64 sm:h-72 md:h-80 object-contain p-2 bg-[#F7F6F2] rounded-b-3xl "
             />
           </div>
         </div>
@@ -368,8 +368,8 @@ export function ServiceDetailPage() {
           <div className="lg:col-span-2 space-y-4">
             {/* Service Header */}
             <div>
-              <div className="flex items-center gap-3 text-sm text-slate-500 mb-3">
-                <Link to="/categories" className="hover:text-emerald-600">{service.category}</Link>
+              <div className="flex items-center gap-3 text-sm text-[#6A716B] mb-3">
+                <Link to="/categories" className="hover:text-[#14861F]">{service.category}</Link>
                 {service.subcategory && (
                   <>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -377,8 +377,8 @@ export function ServiceDetailPage() {
                   </>
                 )}
               </div>
-              <h1 className="font-display text-3xl font-bold text-slate-900">{service.title}</h1>
-              <div className="flex flex-wrap items-center gap-3 mt-3 text-sm text-slate-500">
+              <h1 className="font-display text-3xl font-bold text-[#0B0F0C]">{service.title}</h1>
+              <div className="flex flex-wrap items-center gap-3 mt-3 text-sm text-[#6A716B]">
                 <span className="flex items-center gap-1">
                   <Clock className="w-4 h-4" />
                   {service.delivery_time} delivery
@@ -401,15 +401,15 @@ export function ServiceDetailPage() {
             </div>
 
             {/* Description */}
-            <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-              <h2 className="text-lg font-semibold text-slate-900 mb-3">Description</h2>
-              <div className="text-slate-600 whitespace-pre-wrap leading-relaxed">{service.description}</div>
+            <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+              <h2 className="text-lg font-semibold text-[#0B0F0C] mb-3">Description</h2>
+              <div className="text-[#6A716B] whitespace-pre-wrap leading-relaxed">{service.description}</div>
             </div>
 
             {/* Skills */}
             {Array.isArray((service as any).skills) && (service as any).skills.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-                <h2 className="text-lg font-semibold text-slate-900 mb-3">Skills</h2>
+              <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+                <h2 className="text-lg font-semibold text-[#0B0F0C] mb-3">Skills</h2>
                 <div className="flex flex-wrap gap-3">
                   {(service as any).skills.map((skill: string) => (
                     <span
@@ -425,13 +425,13 @@ export function ServiceDetailPage() {
 
             {/* Tags */}
             {service.tags && service.tags.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-                <h2 className="text-lg font-semibold text-slate-900 mb-3">Tags</h2>
+              <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+                <h2 className="text-lg font-semibold text-[#0B0F0C] mb-3">Tags</h2>
                 <div className="flex flex-wrap gap-3">
                   {service.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1.5 bg-slate-50 text-slate-600 text-sm rounded-lg border border-slate-100"
+                      className="px-3 py-1.5 bg-[#F7F6F2] text-[#6A716B] text-sm rounded-lg border border-[#F7F6F2]"
                     >
                       {tag}
                     </span>
@@ -442,19 +442,19 @@ export function ServiceDetailPage() {
 
             {/* Revision Policy — transparent to the client */}
             {(typeof service.revisions === 'number' && service.revisions > 0) || Number(service.extra_revision_price) > 0 ? (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-                <h2 className="text-lg font-semibold text-slate-900 mb-3 flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-emerald-600" />
+              <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+                <h2 className="text-lg font-semibold text-[#0B0F0C] mb-3 flex items-center gap-3">
+                  <CheckCircle className="w-5 h-5 text-[#14861F]" />
                   Revision Policy
                 </h2>
                 <div className="space-y-3">
-                  <div className="flex items-start gap-3 p-4 bg-emerald-50/50 border border-emerald-100 rounded-xl">
-                    <CheckCircle className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-3 p-4 bg-[#EAF5EA] border border-[#EAF5EA] rounded-xl">
+                    <CheckCircle className="w-5 h-5 text-[#14861F] flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-sm font-semibold text-emerald-900">
+                      <p className="text-sm font-semibold text-[#14861F]">
                         {service.revisions || 0} free revisions included
                       </p>
-                      <p className="text-xs text-emerald-700 mt-1 leading-relaxed">
+                      <p className="text-xs text-[#14861F] mt-1 leading-relaxed">
                         You can request up to {service.revisions || 0} revision(s) of the delivered work at no extra
                         cost. Revisions cover reasonable fixes to the agreed scope of the service.
                       </p>
@@ -475,11 +475,11 @@ export function ServiceDetailPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="flex items-start gap-3 p-4 bg-slate-50 border border-slate-100 rounded-xl">
-                      <Shield className="w-5 h-5 text-slate-500 flex-shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-3 p-4 bg-[#F7F6F2] border border-[#F7F6F2] rounded-xl">
+                      <Shield className="w-5 h-5 text-[#6A716B] flex-shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-sm font-semibold text-slate-800">Extra revisions</p>
-                        <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                        <p className="text-sm font-semibold text-[#0B0F0C]">Extra revisions</p>
+                        <p className="text-xs text-[#6A716B] mt-1 leading-relaxed">
                           Beyond the free revisions, any additional revision is subject to a mutually agreed price
                           between you and the freelancer. All payments stay protected by Growlanzo Escrow.
                         </p>
@@ -495,8 +495,8 @@ export function ServiceDetailPage() {
           {/* Sidebar */}
           <div className="space-y-3">
             {/* Package Selector Card — FINAL MODEL: 3 tiers + add-ons */}
-            <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-              <p className="text-sm font-bold text-slate-900 mb-3">Choose a package</p>
+            <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+              <p className="text-sm font-bold text-[#0B0F0C] mb-3">Choose a package</p>
 
               {/* Tier comparison — Fiverr-style cards */}
               <div className="space-y-4.5">
@@ -513,27 +513,27 @@ export function ServiceDetailPage() {
                       }}
                       className={`w-full text-left rounded-xl border-2 p-4 transition-all ${
                         selected
-                          ? 'border-emerald-500 bg-emerald-50/50 '
-                          : 'border-slate-200 bg-white hover:border-emerald-300'
+                          ? 'border-[#24BA35] bg-[#EAF5EA] '
+                          : 'border-[#E6E3DB] bg-white hover:border-[#E6E3DB]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <p className="font-bold text-slate-900">
+                        <p className="font-bold text-[#0B0F0C]">
                           {pkg.title || pkg.tier}
                           {isStd && (
-                            <span className="ml-1.5 align-middle text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">POPULAR</span>
+                            <span className="ml-1.5 align-middle text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#EAF5EA] text-[#14861F]">POPULAR</span>
                           )}
                         </p>
-                        <p className="text-lg font-bold text-emerald-600">{formatCurrency(Number(pkg.price) || 0)}</p>
+                        <p className="text-lg font-bold text-[#14861F]">{formatCurrency(Number(pkg.price) || 0)}</p>
                       </div>
-                      <p className="text-xs text-slate-500 mt-1">
+                      <p className="text-xs text-[#6A716B] mt-1">
                         {pkg.delivery_days ? `${pkg.delivery_days} day delivery` : 'Delivery in days'} · {pkg.revisions ?? 0} revisions
                       </p>
                       {(pkg.deliverables || []).length > 0 && (
                         <ul className="mt-2 space-y-1">
                           {pkg.deliverables.slice(0, 4).map((d, i) => (
-                            <li key={i} className="flex items-start gap-1.5 text-xs text-slate-600">
-                              <CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+                            <li key={i} className="flex items-start gap-1.5 text-xs text-[#6A716B]">
+                              <CheckCircle className="w-4 h-4 text-[#24BA35] mt-0.5 flex-shrink-0" />
                               {d}
                             </li>
                           ))}
@@ -546,8 +546,8 @@ export function ServiceDetailPage() {
 
               {/* Add-ons */}
               {addonsList.length > 0 && (
-                <div className="mt-4 pt-4 border-t border-slate-100">
-                  <p className="text-xs font-bold text-slate-700 mb-2">Add-ons (optional)</p>
+                <div className="mt-4 pt-4 border-t border-[#F7F6F2]">
+                  <p className="text-xs font-bold text-[#0B0F0C] mb-2">Add-ons (optional)</p>
                   <div className="space-y-4">
                     {addonsList.map((addon) => {
                       const checked = selectedAddonIds.includes(addon.id);
@@ -555,10 +555,10 @@ export function ServiceDetailPage() {
                         <label
                           key={addon.id}
                           className={`flex items-center justify-between gap-3 rounded-lg border px-3 py-2 cursor-pointer transition-all ${
-                            checked ? 'border-violet-300 bg-violet-50/50' : 'border-slate-200 bg-white hover:border-violet-200'
+                            checked ? 'border-violet-300 bg-violet-50/50' : 'border-[#E6E3DB] bg-white hover:border-violet-200'
                           }`}
                         >
-                          <span className="flex items-center gap-3 text-sm text-slate-700">
+                          <span className="flex items-center gap-3 text-sm text-[#0B0F0C]">
                             <input
                               type="checkbox"
                               checked={checked}
@@ -567,10 +567,10 @@ export function ServiceDetailPage() {
                                   e.target.checked ? [...prev, addon.id] : prev.filter((id) => id !== addon.id)
                                 )
                               }
-                              className="rounded border-slate-300 text-violet-600 focus:ring-violet-500" aria-label="Checkbox" />
+                              className="rounded border-[#E6E3DB] text-violet-600 focus:ring-violet-500" aria-label="Checkbox" />
                             {addon.title}
                           </span>
-                          <span className="text-sm font-semibold text-slate-800">+{formatCurrency(Number(addon.price) || 0)}</span>
+                          <span className="text-sm font-semibold text-[#0B0F0C]">+{formatCurrency(Number(addon.price) || 0)}</span>
                         </label>
                       );
                     })}
@@ -579,19 +579,19 @@ export function ServiceDetailPage() {
               )}
 
               {/* Price breakdown — transparent, informational (server re-verifies) */}
-              <div className="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-sm">
-                <div className="flex justify-between text-slate-600">
+              <div className="mt-4 pt-4 border-t border-[#F7F6F2] space-y-1.5 text-sm">
+                <div className="flex justify-between text-[#6A716B]">
                   <span>{selectedPackage?.title || 'Package'}</span>
                   <span className="font-medium">{formatCurrency(displayPrice)}</span>
                 </div>
                 {addonTotal > 0 && (
-                  <div className="flex justify-between text-slate-600">
+                  <div className="flex justify-between text-[#6A716B]">
                     <span>Add-ons</span>
                     <span className="font-medium">{formatCurrency(addonTotal)}</span>
                   </div>
                 )}
                 {tipAmount > 0 && (
-                  <div className="flex justify-between text-slate-600">
+                  <div className="flex justify-between text-[#6A716B]">
                     <span>Tip</span>
                     <span className="font-medium">{formatCurrency(tipAmount)}</span>
                   </div>
@@ -604,7 +604,7 @@ export function ServiceDetailPage() {
                     <span className="font-semibold">−{formatCurrency(coinPreview.discountInr)}</span>
                   </div>
                 )}
-                <div className="flex justify-between font-bold text-slate-900 pt-1.5 border-t border-slate-100">
+                <div className="flex justify-between font-bold text-[#0B0F0C] pt-1.5 border-t border-[#F7F6F2]">
                   <span>Total</span>
                   <span>{formatCurrency(amountAfterCoins)}</span>
                 </div>
@@ -653,7 +653,7 @@ export function ServiceDetailPage() {
               {/* 💜 Tip selector — only when the freelancer enables tips */}
               {(service as any).accepts_tips && (
                 <div className="mt-4">
-                  <p className="text-xs font-semibold text-slate-600 mb-2">Add a tip (goes 100% to the freelancer):</p>
+                  <p className="text-xs font-semibold text-[#6A716B] mb-2">Add a tip (goes 100% to the freelancer):</p>
                   <div className="flex flex-wrap gap-1.5">
                     {[0, 5, 10, 15].map(pct => (
                       <button
@@ -663,7 +663,7 @@ export function ServiceDetailPage() {
                         className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all ${
                           tipPercent === pct
                             ? 'bg-fuchsia-600 border-fuchsia-600 text-white'
-                            : 'bg-white border-slate-200 text-slate-600 hover:border-fuchsia-300'
+                            : 'bg-white border-[#E6E3DB] text-[#6A716B] hover:border-fuchsia-300'
                         }`}
                       >
                         {pct === 0 ? 'No tip' : `${pct}%`}
@@ -676,7 +676,7 @@ export function ServiceDetailPage() {
               <button
                 onClick={handleContinueToOrder}
                 disabled={addingToCart}
-                className="w-full mt-5 flex items-center justify-center gap-3 px-5 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all font-semibold  "
+                className="w-full mt-5 flex items-center justify-center gap-3 px-5 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all font-semibold  "
               >
                 {addingToCart ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -686,13 +686,13 @@ export function ServiceDetailPage() {
                 {addingToCart ? 'Processing...' : 'Continue to Order'}
               </button>
 
-              <div className="mt-4 space-y-4 text-sm text-slate-500">
+              <div className="mt-4 space-y-4 text-sm text-[#6A716B]">
                 <div className="flex items-center gap-3">
-                  <Shield className="w-4 h-4 text-emerald-500" />
+                  <Shield className="w-4 h-4 text-[#24BA35]" />
                   Payment protected by escrow
                 </div>
                 <div className="flex items-center gap-3">
-                  <CheckCircle className="w-4 h-4 text-emerald-500" />
+                  <CheckCircle className="w-4 h-4 text-[#24BA35]" />
                   You approve the work before funds release
                 </div>
               </div>
@@ -702,10 +702,10 @@ export function ServiceDetailPage() {
             {service.freelancer && (
               <Link
                 to={`/freelancer/${service.freelancer_id}`}
-                className="block bg-white rounded-xl border border-slate-100 p-3  hover: transition-all"
+                className="block bg-white rounded-xl border border-[#F7F6F2] p-3  hover: transition-all"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-lg font-medium text-slate-600 flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[#F7F6F2] flex items-center justify-center text-lg font-medium text-[#6A716B] flex-shrink-0">
                     {service.freelancer.avatar ? (
                       <img src={service.freelancer.avatar} alt="" className="w-full h-full rounded-full object-cover" />
                     ) : (
@@ -713,12 +713,12 @@ export function ServiceDetailPage() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold text-slate-900 flex items-center gap-1.5 flex-wrap">
+                    <p className="font-semibold text-[#0B0F0C] flex items-center gap-1.5 flex-wrap">
                       {service.freelancer.name || 'Freelancer'}
                                             {service.freelancer.is_pro && <ProBadge size="xs" />}
                     </p>
                     {service.freelancer.professional?.title && (
-                      <p className="text-xs text-slate-500">{service.freelancer.professional.title}</p>
+                      <p className="text-xs text-[#6A716B]">{service.freelancer.professional.title}</p>
                     )}
                   </div>
                 </div>
@@ -726,20 +726,20 @@ export function ServiceDetailPage() {
                 {service.freelancer.average_rating && service.freelancer.average_rating > 0 && (
                   <div className="flex items-center gap-1 text-sm">
                     <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                    <span className="font-medium text-slate-900">{service.freelancer.average_rating.toFixed(1)}</span>
-                    <span className="text-slate-400">({service.freelancer.total_reviews})</span>
+                    <span className="font-medium text-[#0B0F0C]">{service.freelancer.average_rating.toFixed(1)}</span>
+                    <span className="text-[#6A716B]">({service.freelancer.total_reviews})</span>
                   </div>
                 )}
 
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {(service.freelancer.professional?.skills || []).slice(0, 4).map((skill) => (
-                    <span key={skill} className="px-2 py-0.5 bg-slate-50 text-slate-600 text-xs rounded-md">
+                    <span key={skill} className="px-2 py-0.5 bg-[#F7F6F2] text-[#6A716B] text-xs rounded-md">
                       {skill}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-4 flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 active:scale-[0.98] transition-all  ">
+                <div className="mt-4 flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] active:scale-[0.98] transition-all  ">
                   <MessageSquare className="w-4 h-4" />
                   Contact Me
                   <ChevronRight className="w-4 h-4" />

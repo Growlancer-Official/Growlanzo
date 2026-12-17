@@ -57,43 +57,43 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     if (this.state.hasError) {
       const { error, componentStack, eventId } = this.state;
       return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4 sm:p-3">
-          <div className="w-full max-w-lg text-center bg-white rounded-xl  p-4 sm:p-3 border border-slate-200">
+        <div className="min-h-screen flex items-center justify-center bg-[#F7F6F2] p-4 sm:p-3">
+          <div className="w-full max-w-lg text-center bg-white rounded-xl  p-4 sm:p-3 border border-[#E6E3DB]">
             {/* Error icon */}
             <div className="mx-auto mb-2.5 w-14 h-14 rounded-xl bg-red-50 flex items-center justify-center">
               <AlertCircle className="w-7 h-7 text-red-500" />
             </div>
 
-            <h1 className="font-display text-xl sm:text-lg font-bold text-slate-900 mb-2">Something went wrong</h1>
-            <p className="text-sm sm:text-base text-slate-500 mb-2">
+            <h1 className="font-display text-xl sm:text-lg font-bold text-[#0B0F0C] mb-2">Something went wrong</h1>
+            <p className="text-sm sm:text-base text-[#6A716B] mb-2">
               We encountered an unexpected error. Our team has been notified.
             </p>
 
             {eventId && (
-              <p className="text-xs text-slate-400 mb-3 font-mono">
-                Reference: <span className="text-slate-500">{eventId}</span>
+              <p className="text-xs text-[#6A716B] mb-3 font-mono">
+                Reference: <span className="text-[#6A716B]">{eventId}</span>
               </p>
             )}
 
             {/* Collapsible technical details (dev only) */}
             {isDev && error && (
               <details className="mb-3 text-left">
-                <summary className="cursor-pointer text-xs text-slate-400 hover:text-slate-600 select-none font-medium">
+                <summary className="cursor-pointer text-xs text-[#6A716B] hover:text-[#6A716B] select-none font-medium">
                   Technical details
                 </summary>
-                <div className="mt-2 p-3 bg-slate-50 rounded-xl text-xs text-slate-600 font-mono whitespace-pre-wrap max-h-48 overflow-y-auto leading-relaxed">
-                  <strong className="text-slate-700">Error:</strong> {error.message}
+                <div className="mt-2 p-3 bg-[#F7F6F2] rounded-xl text-xs text-[#6A716B] font-mono whitespace-pre-wrap max-h-48 overflow-y-auto leading-relaxed">
+                  <strong className="text-[#0B0F0C]">Error:</strong> {error.message}
                   {error.stack && (
                     <>
                       <br /><br />
-                      <strong className="text-slate-700">Stack:</strong><br />
+                      <strong className="text-[#0B0F0C]">Stack:</strong><br />
                       {error.stack}
                     </>
                   )}
                   {componentStack && (
                     <>
                       <br /><br />
-                      <strong className="text-slate-700">Component Stack:</strong><br />
+                      <strong className="text-[#0B0F0C]">Component Stack:</strong><br />
                       {componentStack}
                     </>
                   )}
@@ -106,21 +106,21 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 active:bg-emerald-800 transition-colors "
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#14861F] text-white font-semibold text-sm hover:bg-[#14861F] active:bg-[#14861F] transition-colors "
               >
                 Try Again
               </button>
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 active:bg-slate-100 transition-colors"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl border border-[#E6E3DB] text-[#0B0F0C] font-semibold text-sm hover:bg-[#F7F6F2] active:bg-[#F7F6F2] transition-colors"
               >
                 Reload Page
               </button>
             </div>
 
             {isDev && (
-              <p className="mt-6 text-xs text-slate-400">
+              <p className="mt-6 text-xs text-[#6A716B]">
                 These details are visible in development mode only.
               </p>
             )}

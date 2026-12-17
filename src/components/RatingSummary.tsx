@@ -22,8 +22,8 @@ export function RatingSummary({
   return (
     <span className={`flex items-center gap-1 text-xs ${className}`.trim()}>
       <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-      <span className="font-semibold text-slate-700">{summary.rating}</span>
-      <span className="text-slate-400">({summary.reviews})</span>
+      <span className="font-semibold text-[#0B0F0C]">{summary.rating}</span>
+      <span className="text-[#6A716B]">({summary.reviews})</span>
     </span>
   );
 }

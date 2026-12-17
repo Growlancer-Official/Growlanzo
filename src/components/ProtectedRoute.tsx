@@ -38,34 +38,34 @@ function EmailNotVerifiedPage() {
   const providerName = getEmailProviderName(email);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50">
+    <div className="min-h-screen flex items-center justify-center bg-[#F7F6F2]">
       <div className="max-w-md w-full mx-4">
-        <div className="bg-white rounded-xl  border border-slate-200 p-4 text-center">
+        <div className="bg-white rounded-xl  border border-[#E6E3DB] p-4 text-center">
           <div className="flex justify-center mb-3">
             <BrandLogo variant="full" className="h-14 w-auto" />
           </div>
 
           <div className="flex justify-center mb-2">
-            <div className="h-10 w-10 rounded-xl bg-emerald-100 flex items-center justify-center">
-              <Mail className="w-8 h-8 text-emerald-600" />
+            <div className="h-10 w-10 rounded-xl bg-[#EAF5EA] flex items-center justify-center">
+              <Mail className="w-8 h-8 text-[#14861F]" />
             </div>
           </div>
 
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
             Email not verified
           </h2>
-          <p className="text-sm text-slate-500 mb-1">
+          <p className="text-sm text-[#6A716B] mb-1">
             Please verify your email to access your dashboard.
           </p>
-          <p className="text-sm text-slate-500 mb-3">
-            We sent a verification link to <strong className="text-slate-700">{email}</strong>
+          <p className="text-sm text-[#6A716B] mb-3">
+            We sent a verification link to <strong className="text-[#0B0F0C]">{email}</strong>
           </p>
 
           <a
             href={providerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 w-full h-12 bg-emerald-600 text-white font-semibold rounded-xl   hover:bg-emerald-700 hover: transition-all mb-2"
+            className="flex items-center justify-center gap-3 w-full h-12 bg-[#14861F] text-white font-semibold rounded-xl   hover:bg-[#14861F] hover: transition-all mb-2"
           >
             <ExternalLink className="w-4 h-4" />
             Open {providerName}
@@ -73,7 +73,7 @@ function EmailNotVerifiedPage() {
 
           <button
             onClick={logout}
-            className="text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors"
+            className="text-sm font-medium text-[#6A716B] hover:text-[#0B0F0C] transition-colors"
           >
             Back to login
           </button>

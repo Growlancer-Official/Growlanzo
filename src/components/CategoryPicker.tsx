@@ -98,7 +98,7 @@ export function CategoryPicker({
 
   if (catLoading) {
     return (
-      <div className="flex items-center gap-3 py-4 text-sm text-slate-400">
+      <div className="flex items-center gap-3 py-4 text-sm text-[#6A716B]">
         <Loader2 className="w-4 h-4 animate-spin" />
         Loading categories...
       </div>
@@ -110,7 +110,7 @@ export function CategoryPicker({
       {/* Category selection */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <p className="text-sm font-medium text-slate-700">
+          <p className="text-sm font-medium text-[#0B0F0C]">
             Select {isSingleSelect ? 'a category' : 'categories'}
             <span className="text-red-400">*</span>
           </p>
@@ -119,12 +119,12 @@ export function CategoryPicker({
               <button
                 type="button"
                 onClick={() => onCategoriesChange?.([])}
-                className="text-xs font-medium text-slate-400 hover:text-red-500 transition-colors"
+                className="text-xs font-medium text-[#6A716B] hover:text-[#6A716B] transition-colors"
               >
                 Clear all
               </button>
             )}
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-[#6A716B]">
               {selectedCategoryIds.length}/{maxCategories} selected
             </span>
           </div>
@@ -132,42 +132,42 @@ export function CategoryPicker({
 
         {/* Search */}
         <div className="relative mb-2">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6A716B]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search categories... (e.g. AI, design, marketing)"
-            className="w-full pl-9 pr-9 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all" aria-label="Search categories... (e.g. AI, design, marketing)" />
+            className="w-full pl-9 pr-9 py-2.5 text-sm border border-[#E6E3DB] rounded-xl bg-[#F7F6F2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14861F] focus:border-[#14861F] transition-all" aria-label="Search categories... (e.g. AI, design, marketing)" />
           {searchQuery ? (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6A716B] hover:text-[#0B0F0C] transition-colors"
               aria-label="Clear category search"
             >
               <X className="w-4 h-4" />
             </button>
           ) : (
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-300 pointer-events-none">
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#6A716B] pointer-events-none">
               A–Z
             </span>
           )}
         </div>
-        <p className="flex items-center gap-1.5 text-xs text-slate-400 mb-3">
+        <p className="flex items-center gap-1.5 text-xs text-[#6A716B] mb-3">
           <Layers className="w-3.5 h-3.5" />
           {categories.length} categories · listed alphabetically
         </p>
 
         {/* A–Z line list */}
-        <div className="border border-slate-200 rounded-xl bg-white overflow-hidden ">
+        <div className="border border-[#E6E3DB] rounded-xl bg-white overflow-hidden">
           <div className="max-h-80 overflow-y-auto overscroll-contain">
             {groupedCategories.map(([letter, items]) => (
               <div key={letter}>
-                <div className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur px-4 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-slate-400 border-y border-slate-100">
+                <div className="sticky top-0 z-10 bg-[#F7F6F2] px-4 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-[#6A716B] border-y border-[#E6E3DB]">
                   {letter}
                 </div>
-                <div className="divide-y divide-slate-50">
+                <div className="divide-y divide-[#E6E3DB]">
                   {items.map((cat) => {
                     const meta = resolveCategoryMeta(cat.name);
                     const Icon = meta.icon;
@@ -180,7 +180,7 @@ export function CategoryPicker({
                         aria-pressed={isSelected}
                         title={cat.name}
                         className={`w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors duration-150 group ${
-                          isSelected ? 'bg-emerald-50/80' : 'hover:bg-slate-50/80'
+                          isSelected ? 'bg-[#EAF5EA]' : 'hover:bg-[#F7F6F2]'
                         }`}
                       >
                         <span
@@ -190,7 +190,7 @@ export function CategoryPicker({
                         </span>
                         <span
                           className={`flex-1 min-w-0 truncate text-[13px] ${
-                            isSelected ? 'font-semibold text-emerald-800' : 'font-medium text-slate-700'
+                            isSelected ? 'font-semibold text-[#14861F]' : 'font-medium text-[#0B0F0C]'
                           }`}
                         >
                           {cat.name}
@@ -199,18 +199,18 @@ export function CategoryPicker({
                           /* Radio-style indicator (client / single select) */
                           <span
                             className={`shrink-0 w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center transition-colors ${
-                              isSelected ? 'border-emerald-500' : 'border-slate-300 group-hover:border-emerald-400'
+                              isSelected ? 'border-[#14861F]' : 'border-[#E6E3DB] group-hover:border-[#14861F]'
                             }`}
                           >
-                            {isSelected && <span className="w-2 h-2 rounded-full bg-emerald-500" />}
+                            {isSelected && <span className="w-2 h-2 rounded-full bg-[#24BA35]" />}
                           </span>
                         ) : (
                           /* Checkbox-style indicator (freelancer / multi select) */
                           <span
                             className={`shrink-0 w-[18px] h-[18px] rounded-[5px] border-2 flex items-center justify-center transition-colors ${
                               isSelected
-                                ? 'bg-emerald-500 border-emerald-500'
-                                : 'border-slate-300 group-hover:border-emerald-400'
+                                ? 'bg-[#24BA35] border-[#14861F]'
+                                : 'border-[#E6E3DB] group-hover:border-[#14861F]'
                             }`}
                           >
                             {isSelected && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3.5} />}
@@ -225,14 +225,14 @@ export function CategoryPicker({
 
             {filteredCategories.length === 0 && (
               <div className="px-4 py-10 text-center">
-                <Search className="w-6 h-6 text-slate-300 mx-auto mb-2" />
-                <p className="text-sm text-slate-500 mb-3">
+                <Search className="w-6 h-6 text-[#6A716B] mx-auto mb-2" />
+                <p className="text-sm text-[#6A716B] mb-3">
                   No categories found matching &quot;{searchQuery}&quot;
                 </p>
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 transition-colors"
+                  className="text-xs font-semibold text-[#14861F] hover:text-[#14861F] transition-colors"
                 >
                   Clear search
                 </button>
@@ -244,12 +244,12 @@ export function CategoryPicker({
 
       {/* Free-text skills */}
       {showSkills && (
-        <div className="border-t border-slate-100 pt-5">
+        <div className="border-t border-[#E6E3DB] pt-5">
           <div className="flex items-center gap-1.5 mb-3">
-            <Plus className="w-4 h-4 text-emerald-600" />
-            <p className="text-sm font-medium text-slate-700">Add your own skills</p>
+            <Plus className="w-4 h-4 text-[#14861F]" />
+            <p className="text-sm font-medium text-[#0B0F0C]">Add your own skills</p>
           </div>
-          <p className="text-xs text-slate-500 mb-3">
+          <p className="text-xs text-[#6A716B] mb-3">
             Type the skills you {isSingleSelect ? 'need for this project' : 'offer'} — e.g. React, Python, Figma.
             Add as many as you want.
           </p>
@@ -266,11 +266,11 @@ export function CategoryPicker({
                 }
               }}
               placeholder="Type a skill and press Enter"
-              className="flex-1 px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Type a skill and press Enter" />
+              className="flex-1 px-4 py-2.5 text-sm border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="Type a skill and press Enter" />
             <button
               type="button"
               onClick={() => addSkill(skillInput)}
-              className="px-4 py-2.5 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors"
+              className="px-4 py-2.5 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors"
               aria-label="Add skill"
             >
               <Plus className="w-4 h-4" />
@@ -278,17 +278,17 @@ export function CategoryPicker({
           </div>
 
           {selectedSkills.length > 0 ? (
-            <div className="flex flex-wrap gap-3 p-3 bg-emerald-50/60 rounded-xl">
+            <div className="flex flex-wrap gap-3 p-3 bg-[#EAF5EA] rounded-xl">
               {selectedSkills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-emerald-700 rounded-lg text-xs font-medium border border-emerald-200"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-[#14861F] rounded-lg text-xs font-medium border border-[#E6E3DB]"
                 >
                   {skill}
                   <button
                     type="button"
                     onClick={() => removeSkill(skill)}
-                    className="hover:text-emerald-900"
+                    className="hover:text-[#0B0F0C]"
                     aria-label={`Remove ${skill}`}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -297,7 +297,7 @@ export function CategoryPicker({
               ))}
             </div>
           ) : (
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#6A716B]">
               No skills added yet. Skills help you get better matches.
             </p>
           )}

@@ -299,30 +299,30 @@ export function CountrySelect({
           void requestWaitlist(country.name);
         }}
         onMouseEnter={() => setHighlightIdx(idx)}
-        className={`${rowBase} ${isHighlighted ? 'bg-slate-50' : 'hover:bg-slate-50'}`}
+        className={`${rowBase} ${isHighlighted ? 'bg-[#F7F6F2]' : 'hover:bg-[#F7F6F2]'}`}
         aria-label={`${country.name} — coming soon${waiting > 0 ? `, ${waiting} waiting` : ''}${
           isRequested ? ', you are on the waitlist' : ', tap to join the waitlist'
         }`}
       >
         <span className="text-lg opacity-70">{getFlagEmoji(country.code)}</span>
         <span className="flex-1 min-w-0">
-          <span className="block truncate text-sm text-slate-700">{country.name}</span>
+          <span className="block truncate text-sm text-[#0B0F0C]">{country.name}</span>
           {waiting > 0 && (
-            <span className="block text-[11px] text-slate-400">
+            <span className="block text-[11px] text-[#6A716B]">
               {waiting} {waiting === 1 ? 'person' : 'people'} waiting
             </span>
           )}
         </span>
 
         {isPending ? (
-          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-slate-400" aria-hidden="true" />
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#6A716B]" aria-hidden="true" />
         ) : isRequested ? (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-100 bg-emerald-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#EAF5EA] bg-[#EAF5EA] px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-[#14861F]">
             <Check className="h-3 w-3" aria-hidden="true" />
             On the list
           </span>
         ) : (
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#E6E3DB] bg-[#F7F6F2] px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-[#6A716B]">
             <BellRing className="h-3 w-3" aria-hidden="true" />
             Notify me
           </span>
@@ -343,22 +343,22 @@ export function CountrySelect({
         aria-expanded={open}
         className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all ${
           open
-            ? 'border-emerald-500 ring-2 ring-emerald-200'
-            : 'border-slate-200 hover:border-slate-300'
+            ? 'border-[#24BA35] ring-2 ring-[#E6E3DB]'
+            : 'border-[#E6E3DB] hover:border-[#E6E3DB]'
         } ${disabled ? 'opacity-60 cursor-not-allowed' : ''} bg-white`}
       >
         {selectedCountry ? (
           <>
             <span className="text-lg">{getFlagEmoji(selectedCountry.code)}</span>
-            <span className="flex-1 min-w-0 truncate text-sm font-medium text-slate-900">
+            <span className="flex-1 min-w-0 truncate text-sm font-medium text-[#0B0F0C]">
               {selectedCountry.name}
             </span>
             {selectedCountry.code && (
               <span
                 className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
                   selectedIsAvailable
-                    ? 'border border-emerald-100 bg-emerald-50 text-emerald-700'
-                    : 'border border-slate-200 bg-slate-100 text-slate-500'
+                    ? 'border border-[#EAF5EA] bg-[#EAF5EA] text-[#14861F]'
+                    : 'border border-[#E6E3DB] bg-[#F7F6F2] text-[#6A716B]'
                 }`}
               >
                 {selectedIsAvailable ? 'Available' : 'Coming soon'}
@@ -367,25 +367,25 @@ export function CountrySelect({
           </>
         ) : (
           <>
-            <MapPin className="w-5 h-5 text-slate-400 shrink-0" />
-            <span className="flex-1 text-sm text-slate-400">
+            <MapPin className="w-5 h-5 text-[#6A716B] shrink-0" />
+            <span className="flex-1 text-sm text-[#6A716B]">
               {loading ? 'Loading countries...' : placeholder}
             </span>
           </>
         )}
         <ChevronDown
-          className={`w-4 h-4 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`w-4 h-4 text-[#6A716B] transition-transform ${open ? 'rotate-180' : ''}`}
           aria-hidden="true"
         />
       </button>
 
       {/* Dropdown */}
       {open && (
-        <div className="menu-surface absolute z-50 top-full mt-1 left-0 right-0 overflow-hidden rounded-xl border border-slate-200 bg-white  animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="menu-surface absolute z-50 top-full mt-1 left-0 right-0 overflow-hidden rounded-xl border border-[#E6E3DB] bg-white  animate-in fade-in slide-in-from-top-2 duration-150">
           {/* Search */}
-          <div className="p-2 border-b border-slate-100">
+          <div className="p-2 border-b border-[#F7F6F2]">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6A716B]" />
               <input
                 ref={inputRef}
                 type="text"
@@ -397,7 +397,7 @@ export function CountrySelect({
                 onKeyDown={handleKeyDown}
                 placeholder="Search 190+ countries..."
                 aria-label="Search countries"
-                className="w-full pl-9 pr-8 py-2.5 text-sm rounded-lg border border-slate-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-200 outline-none transition-all"
+                className="w-full pl-9 pr-8 py-2.5 text-sm rounded-lg border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-1 focus:ring-[#E6E3DB] outline-none transition-all"
               />
               {query && (
                 <button
@@ -408,9 +408,9 @@ export function CountrySelect({
                     inputRef.current?.focus();
                   }}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-slate-100 transition-colors"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-[#F7F6F2] transition-colors"
                 >
-                  <X className="w-4 h-4 text-slate-400" />
+                  <X className="w-4 h-4 text-[#6A716B]" />
                 </button>
               )}
             </div>
@@ -428,15 +428,15 @@ export function CountrySelect({
                   handleClose();
                 }}
                 onMouseEnter={() => setHighlightIdx(0)}
-                className={`${rowBase} ${highlightIdx === 0 ? 'bg-emerald-50' : 'hover:bg-slate-50'}`}
+                className={`${rowBase} ${highlightIdx === 0 ? 'bg-[#EAF5EA]' : 'hover:bg-[#F7F6F2]'}`}
               >
-                <Globe className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
+                <Globe className="w-5 h-5 text-[#6A716B] shrink-0" aria-hidden="true" />
                 <span className="flex-1 min-w-0">
-                  <span className="block text-sm font-medium text-slate-900">Remote / Online</span>
-                  <span className="block text-xs text-slate-400">Work from anywhere</span>
+                  <span className="block text-sm font-medium text-[#0B0F0C]">Remote / Online</span>
+                  <span className="block text-xs text-[#6A716B]">Work from anywhere</span>
                 </span>
                 {value === 'Remote' && (
-                  <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-500" />
+                  <span className="w-2 h-2 shrink-0 rounded-full bg-[#24BA35]" />
                 )}
               </button>
             )}
@@ -444,8 +444,8 @@ export function CountrySelect({
             {/* Available now */}
             {groups.available.length > 0 && (
               <>
-                <div className="border-y border-emerald-100/50 bg-emerald-50/50 px-4 py-1.5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                <div className="border-y border-[#EAF5EA] bg-[#EAF5EA] px-4 py-1.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#14861F]">
                     Live now
                   </span>
                 </div>
@@ -463,18 +463,18 @@ export function CountrySelect({
                       }}
                       onMouseEnter={() => setHighlightIdx(idx)}
                       className={`${rowBase} ${
-                        highlightIdx === idx ? 'bg-emerald-50' : 'hover:bg-slate-50'
+                        highlightIdx === idx ? 'bg-[#EAF5EA]' : 'hover:bg-[#F7F6F2]'
                       }`}
                     >
                       <span className="text-lg">{getFlagEmoji(c.code)}</span>
-                      <span className="flex-1 min-w-0 truncate text-sm font-semibold text-emerald-700">
+                      <span className="flex-1 min-w-0 truncate text-sm font-semibold text-[#14861F]">
                         {c.name}
                       </span>
-                      <span className="shrink-0 rounded-md border border-emerald-100 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                      <span className="shrink-0 rounded-md border border-[#EAF5EA] bg-[#EAF5EA] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#14861F]">
                         Select
                       </span>
                       {value === c.name && (
-                        <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-500" />
+                        <span className="w-2 h-2 shrink-0 rounded-full bg-[#24BA35]" />
                       )}
                     </button>
                   );
@@ -485,8 +485,8 @@ export function CountrySelect({
             {/* Coming soon — tap to join the waitlist */}
             {groups.comingSoon.length > 0 && (
               <>
-                <div className="border-y border-slate-100 bg-slate-50 px-4 py-1.5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <div className="border-y border-[#F7F6F2] bg-[#F7F6F2] px-4 py-1.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#6A716B]">
                     Coming soon
                   </span>
                 </div>
@@ -496,8 +496,8 @@ export function CountrySelect({
 
             {totalCount === 1 && query && (
               <div className="px-4 py-8 text-center">
-                <p className="text-sm text-slate-500">No countries match "{query}"</p>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="text-sm text-[#6A716B]">No countries match "{query}"</p>
+                <p className="mt-1 text-xs text-[#6A716B]">
                   Tell us where you are and we'll add it to the roadmap.
                 </p>
               </div>
@@ -505,8 +505,8 @@ export function CountrySelect({
           </div>
 
           {/* Footer */}
-          <div className="border-t border-slate-100 bg-slate-50 px-4 py-2">
-            <p className="text-center text-xs text-slate-400">
+          <div className="border-t border-[#F7F6F2] bg-[#F7F6F2] px-4 py-2">
+            <p className="text-center text-xs text-[#6A716B]">
               ↑↓ Navigate · Enter Select / Join · Esc Close
             </p>
           </div>

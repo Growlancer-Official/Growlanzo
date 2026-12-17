@@ -102,25 +102,25 @@ export function ReferralsPage() {
 
   let levelRangeLeft = 'PRO (10-24)';
   let levelRangeRight = 'ELITE (25+)';
-  let levelLeftColor = 'text-slate-500';
-  let levelRightColor = 'text-slate-500';
+  let levelLeftColor = 'text-[#6A716B]';
+  let levelRightColor = 'text-[#6A716B]';
 
   if (validRefs < 3) {
     levelRangeLeft = 'STARTER (0-2)';
     levelRangeRight = 'GROWTH (3-9)';
-    levelLeftColor = 'text-emerald-400';
+    levelLeftColor = 'text-[#24BA35]';
   } else if (validRefs < 10) {
     levelRangeLeft = 'GROWTH (3-9)';
     levelRangeRight = 'PRO (10-24)';
-    levelLeftColor = 'text-emerald-400';
+    levelLeftColor = 'text-[#24BA35]';
   } else if (validRefs < 25) {
     levelRangeLeft = 'PRO (10-24)';
     levelRangeRight = 'ELITE (25+)';
-    levelLeftColor = 'text-emerald-400';
+    levelLeftColor = 'text-[#24BA35]';
   } else {
     levelRangeLeft = 'PRO (10-24)';
     levelRangeRight = 'ELITE (25+)';
-    levelRightColor = 'text-emerald-400';
+    levelRightColor = 'text-[#24BA35]';
   }
 
   const getTierStyle = (tier: 'Starter' | 'Growth' | 'Pro' | 'Elite') => {
@@ -133,20 +133,20 @@ export function ReferralsPage() {
     if (isActive) {
       return {
         container: 'text-center',
-        iconContainer: 'h-8 w-8 mx-auto rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-1 ring-1 ring-emerald-500/50',
-        text: 'text-[10px] font-bold text-emerald-400',
+        iconContainer: 'h-8 w-8 mx-auto rounded-lg bg-[#24BA35] text-[#24BA35] flex items-center justify-center mb-1 ring-1 ring-[#24BA35]',
+        text: 'text-[10px] font-bold text-[#24BA35]',
       };
     } else if (isCompleted) {
       return {
         container: 'text-center opacity-80',
-        iconContainer: 'h-8 w-8 mx-auto rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center mb-1',
-        text: 'text-[10px] font-bold text-slate-300',
+        iconContainer: 'h-8 w-8 mx-auto rounded-lg bg-[#0B0F0C] text-[#E6E3DB] flex items-center justify-center mb-1',
+        text: 'text-[10px] font-bold text-[#E6E3DB]',
       };
     } else {
       return {
         container: `text-center ${tier === 'Elite' ? 'opacity-20' : 'opacity-40'}`,
-        iconContainer: 'h-8 w-8 mx-auto rounded-lg bg-slate-800 text-slate-500 flex items-center justify-center mb-1',
-        text: 'text-[10px] font-bold text-slate-500',
+        iconContainer: 'h-8 w-8 mx-auto rounded-lg bg-[#0B0F0C] text-[#6A716B] flex items-center justify-center mb-1',
+        text: 'text-[10px] font-bold text-[#6A716B]',
       };
     }
   };
@@ -174,7 +174,7 @@ export function ReferralsPage() {
 
       {/* Hero: Referral Stats & Code */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <div className="lg:col-span-2 bg-white p-4 rounded-[2.5rem] border border-slate-100 shadow-[0_10px_40px_-10px_rgba(36,186,53,0.15)] relative overflow-hidden">
+        <div className="lg:col-span-2 bg-white p-4 rounded-[2.5rem] border border-[#F7F6F2]  relative overflow-hidden">
           <div className="relative z-10">
             <ReferralInviteCard
               code={referralCode}
@@ -187,31 +187,31 @@ export function ReferralsPage() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <div>
-                <p className="text-slate-400 text-xs font-bold uppercase">Total Referrals</p>
+                <p className="text-[#6A716B] text-xs font-bold uppercase">Total Referrals</p>
                 <p className="text-3xl font-bold mt-1">{referralStats?.total_referrals || 0}</p>
               </div>
               <div>
-                <p className="text-slate-400 text-xs font-bold uppercase">Valid Referrals</p>
-                <p className="text-3xl font-bold mt-1 text-emerald-600">{referralStats?.valid_referrals || 0}</p>
+                <p className="text-[#6A716B] text-xs font-bold uppercase">Valid Referrals</p>
+                <p className="text-3xl font-bold mt-1 text-[#14861F]">{referralStats?.valid_referrals || 0}</p>
               </div>
               <div>
-                <p className="text-slate-400 text-xs font-bold uppercase">Points</p>
+                <p className="text-[#6A716B] text-xs font-bold uppercase">Points</p>
                 <p className="text-3xl font-bold mt-1">{referralStats?.points || 0}</p>
               </div>
               <div>
-                <p className="text-slate-400 text-xs font-bold uppercase">Level</p>
+                <p className="text-[#6A716B] text-xs font-bold uppercase">Level</p>
                 <p className="text-3xl font-bold mt-1 text-orange-500">{referralStats?.level || 1}</p>
               </div>
             </div>
           </div>
-          <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-emerald-500/5 rounded-full"></div>
+          <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-[#24BA35] rounded-full"></div>
         </div>
 
         {/* Level System */}
-        <div className="bg-slate-900 rounded-[2.5rem] p-4 text-white flex flex-col justify-between">
+        <div className="bg-[#0B0F0C] rounded-[2.5rem] p-4 text-white flex flex-col justify-between">
           <div>
             <h3 className="font-display text-xl font-bold mb-1">Level Up</h3>
-            <p className="text-xs text-slate-400">Reach 25 referrals to become an Elite Referrer.</p>
+            <p className="text-xs text-[#6A716B]">Reach 25 referrals to become an Elite Referrer.</p>
           </div>
 
           <div className="space-y-3 my-8">
@@ -220,11 +220,11 @@ export function ReferralsPage() {
               <span className={levelRightColor}>{levelRangeRight}</span>
             </div>
             <div className="relative">
-              <div className="h-2 bg-slate-800 rounded-full w-full overflow-hidden">
-                <div className="h-full bg-emerald-500 transition-all duration-500" style={{ width: `${progressPercent}%` }}></div>
+              <div className="h-2 bg-[#0B0F0C] rounded-full w-full overflow-hidden">
+                <div className="h-full bg-[#24BA35] transition-all duration-500" style={{ width: `${progressPercent}%` }}></div>
               </div>
               <div 
-                className="absolute -top-1 h-4 w-4 bg-emerald-500 rounded-full ring-4 ring-slate-900 transition-all duration-500" 
+                className="absolute -top-1 h-4 w-4 bg-[#24BA35] rounded-full ring-4 ring-[#0B0F0C] transition-all duration-500" 
                 style={{ left: `${progressPercent}%`, transform: 'translateX(-50%)' }}
               />
             </div>
@@ -288,7 +288,7 @@ export function ReferralsPage() {
 
       {/* Grow Coins — the actual reward currency. Golden surface, deliberately
           different from the emerald referral chrome so it reads as "money". */}
-      <section className="relative overflow-hidden rounded-[2.5rem] border border-amber-200/70 bg-gradient-to-br bg-[#F7F6F2] p-5 sm:p-7 shadow-[0_18px_50px_-24px_rgba(180,130,20,0.45)]">
+      <section className="relative overflow-hidden rounded-[2.5rem] border border-amber-200/70  bg-[#F7F6F2] p-5 sm:p-7 ">
         <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber-300/20" aria-hidden="true" />
         <div className="relative grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
           <div className="flex items-start gap-4 sm:gap-5">
@@ -321,7 +321,7 @@ export function ReferralsPage() {
                     <span>{Math.min(coins.available, GROW_COIN.premiumCost)}/{GROW_COIN.premiumCost}</span>
                   </div>
                   <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-amber-900/10">
-                    <div className="h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F4E285] transition-all duration-500" style={{ width: `${progressToPremium}%` }} />
+                    <div className="h-full rounded-full  from-[#D4AF37] to-[#F4E285] transition-all duration-500" style={{ width: `${progressToPremium}%` }} />
                   </div>
                 </div>
               )}
@@ -365,68 +365,68 @@ export function ReferralsPage() {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-3">
         <div className="xl:col-span-2 space-y-4">
           {/* Rewards Grid */}
-          <section className="bg-white rounded-[2.5rem] p-4 border border-slate-100">
+          <section className="bg-white rounded-[2.5rem] p-4 border border-[#F7F6F2]">
             <div className="flex items-center justify-between mb-2">
               <h3 className="font-display text-xl font-bold">Opportunity Rewards</h3>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Coin Rewards</span>
+              <span className="text-xs font-bold text-[#6A716B] uppercase tracking-widest">Coin Rewards</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="p-3 bg-emerald-50/50 rounded-xl border border-emerald-100">
-                <div className="h-10 w-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-2">
+              <div className="p-3 bg-[#EAF5EA] rounded-xl border border-[#EAF5EA]">
+                <div className="h-10 w-10 rounded-xl bg-[#14861F] text-white flex items-center justify-center mb-2">
                   <Award className="w-5 h-5" />
                 </div>
                 <h4 className="font-bold mb-2">Points &amp; Levels</h4>
-                <p className="text-xs text-slate-500 leading-relaxed">Every confirmed referral counts once toward the Starter → Growth → Pro → Elite tiers (3, 10 and 25 referrals).</p>
+                <p className="text-xs text-[#6A716B] leading-relaxed">Every confirmed referral counts once toward the Starter → Growth → Pro → Elite tiers (3, 10 and 25 referrals).</p>
               </div>
               <div className="p-3 bg-amber-50/60 rounded-xl border border-amber-100">
                 <div className="h-10 w-10 rounded-xl bg-amber-600 text-white flex items-center justify-center mb-2">
                   <GrowCoinIcon size={22} />
                 </div>
                 <h4 className="font-bold mb-2">Grow Coins (₹ value)</h4>
-                <p className="text-xs text-slate-500 leading-relaxed">Every approved referral pays 5 Grow Coins to you and 5 Grow Coins to your referral at the same instant, and every project that referral completes pays 5 + 5 again. Referral earnings are capped at 199 coins per month for freelancers and 100 per month for clients; the cap resets on the 1st. Premium is live today; cash withdrawal is coming soon for both roles.</p>
+                <p className="text-xs text-[#6A716B] leading-relaxed">Every approved referral pays 5 Grow Coins to you and 5 Grow Coins to your referral at the same instant, and every project that referral completes pays 5 + 5 again. Referral earnings are capped at 199 coins per month for freelancers and 100 per month for clients; the cap resets on the 1st. Premium is live today; cash withdrawal is coming soon for both roles.</p>
               </div>
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                <div className="h-10 w-10 rounded-xl bg-slate-900 text-white flex items-center justify-center mb-2">
+              <div className="p-3 bg-[#F7F6F2] rounded-xl border border-[#E6E3DB]">
+                <div className="h-10 w-10 rounded-xl bg-[#0B0F0C] text-white flex items-center justify-center mb-2">
                   <Trophy className="w-5 h-5" />
                 </div>
                 <h4 className="font-bold mb-2">Leaderboard (no ranking boost)</h4>
-                <p className="text-xs text-slate-500 leading-relaxed">Top referrers appear on this page's leaderboard. Coins never influence search, matching or visibility — those stay 100% merit-based.</p>
+                <p className="text-xs text-[#6A716B] leading-relaxed">Top referrers appear on this page's leaderboard. Coins never influence search, matching or visibility — those stay 100% merit-based.</p>
               </div>
             </div>
           </section>
 
           {/* Validation & Anti-Spam */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="bg-white p-4 rounded-[2.5rem] border border-slate-100">
+            <div className="bg-white p-4 rounded-[2.5rem] border border-[#F7F6F2]">
               <h3 className="font-display text-lg font-bold mb-3">Validation Rules</h3>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3 text-sm">
-                  <CheckCircle className="text-emerald-500 mt-0.5 w-5 h-5" />
+                  <CheckCircle className="text-[#24BA35] mt-0.5 w-5 h-5" />
                   <div>
                     <p className="font-bold">Same Side Only</p>
-                    <p className="text-xs text-slate-400">Your code is for other freelancers — a client account using it won't count.</p>
+                    <p className="text-xs text-[#6A716B]">Your code is for other freelancers — a client account using it won't count.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3 text-sm">
-                  <CheckCircle className="text-emerald-500 mt-0.5 w-5 h-5" />
+                  <CheckCircle className="text-[#24BA35] mt-0.5 w-5 h-5" />
                   <div>
                     <p className="font-bold">Email Verified</p>
-                    <p className="text-xs text-slate-400">The referred user must confirm their email and finish onboarding.</p>
+                    <p className="text-xs text-[#6A716B]">The referred user must confirm their email and finish onboarding.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3 text-sm">
-                  <CheckCircle className="text-emerald-500 mt-0.5 w-5 h-5" />
+                  <CheckCircle className="text-[#24BA35] mt-0.5 w-5 h-5" />
                   <div>
                     <p className="font-bold">A Real Milestone — Not a Signup</p>
-                    <p className="text-xs text-slate-400">5 coins land for both of you when a project they complete is settled — a signup alone pays nothing.</p>
+                    <p className="text-xs text-[#6A716B]">5 coins land for both of you when a project they complete is settled — a signup alone pays nothing.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3 text-sm">
-                  <CheckCircle className="text-emerald-500 mt-0.5 w-5 h-5" />
+                  <CheckCircle className="text-[#24BA35] mt-0.5 w-5 h-5" />
                   <div>
                     <p className="font-bold">Monthly earning cap</p>
-                    <p className="text-xs text-slate-400">{monthlyReferralCapFor(user?.role)} coins per calendar month, resetting on the 1st. Rewards already earned are never removed.</p>
+                    <p className="text-xs text-[#6A716B]">{monthlyReferralCapFor(user?.role)} coins per calendar month, resetting on the 1st. Rewards already earned are never removed.</p>
                   </div>
                 </li>
               </ul>
@@ -452,7 +452,7 @@ export function ReferralsPage() {
         </div>
 
         {/* Leaderboard */}
-        <aside className="bg-white rounded-[2.5rem] p-4 border border-slate-100 h-fit">
+        <aside className="bg-white rounded-[2.5rem] p-4 border border-[#F7F6F2] h-fit">
           <div className="flex items-center justify-between mb-2">
             <h3 className="font-display text-xl font-bold">Top Referrers</h3>
             <div className="h-8 w-8 rounded-lg bg-[#F7F6F2] text-[#0B0F0C] flex items-center justify-center">
@@ -466,9 +466,9 @@ export function ReferralsPage() {
                 key={leader.rank}
                 className={`flex items-center justify-between p-3 rounded-xl ${
                   leader.rank === 1
-                    ? 'bg-emerald-50 ring-1 ring-emerald-100'
+                    ? 'bg-[#EAF5EA] ring-1 ring-[#EAF5EA]'
                     : leader.rank % 2 === 0
-                      ? 'bg-slate-50/50'
+                      ? 'bg-[#F7F6F2]'
                       : ''
                 }`}
               >
@@ -476,16 +476,16 @@ export function ReferralsPage() {
                   <span
                     className={`h-6 w-6 rounded-full text-xs font-bold flex items-center justify-center ${
                       leader.rank === 1
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bg-[#14861F] text-white'
                         : leader.rank <= 3
-                          ? 'bg-slate-200 text-slate-500'
-                          : 'bg-slate-100 text-slate-400'
+                          ? 'bg-[#E6E3DB] text-[#6A716B]'
+                          : 'bg-[#F7F6F2] text-[#6A716B]'
                     }`}
                   >
                     {leader.rank}
                   </span>
                   {leader.avatar ? (
-                    <div className="h-8 w-8 rounded-lg overflow-hidden bg-slate-100">
+                    <div className="h-8 w-8 rounded-lg overflow-hidden bg-[#F7F6F2]">
                       <img
                         src={/^https?:\/\//.test(leader.avatar) ? leader.avatar : `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(leader.avatar)}`}
                         alt=""
@@ -494,13 +494,13 @@ export function ReferralsPage() {
                       />
                     </div>
                   ) : null}
-                  <span className={`text-sm ${leader.rank <= 3 ? 'font-bold' : 'font-medium text-slate-600'}`}>
+                  <span className={`text-sm ${leader.rank <= 3 ? 'font-bold' : 'font-medium text-[#6A716B]'}`}>
                     {leader.name}
                   </span>
                 </div>
                 <span
                   className={`text-xs font-bold ${
-                    leader.rank === 1 ? 'text-emerald-600' : leader.rank <= 3 ? 'text-slate-500' : 'text-slate-400'
+                    leader.rank === 1 ? 'text-[#14861F]' : leader.rank <= 3 ? 'text-[#6A716B]' : 'text-[#6A716B]'
                   }`}
                 >
                   {leader.refs} {leader.refs === 1 ? 'referral' : 'referrals'}
@@ -512,17 +512,17 @@ export function ReferralsPage() {
                 real name + isYou highlight) — no duplicate "You" card. */}
           </div>
 
-          <button className="w-full mt-8 py-3 bg-slate-50 rounded-xl text-xs font-bold uppercase tracking-widest text-slate-500 hover:bg-slate-100 transition-all">
+          <button className="w-full mt-8 py-3 bg-[#F7F6F2] rounded-xl text-xs font-bold uppercase tracking-widest text-[#6A716B] hover:bg-[#F7F6F2] transition-all">
             Full Leaderboard
           </button>
         </aside>
       </div>
 
       {/* Your Referrals — always visible */}
-      <section className="bg-white rounded-[2.5rem] p-4 border border-slate-100">
+      <section className="bg-white rounded-[2.5rem] p-4 border border-[#F7F6F2]">
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-display text-xl font-bold">Your Referrals</h3>
-          <span className="text-sm text-slate-500">{referrals.length} total</span>
+          <span className="text-sm text-[#6A716B]">{referrals.length} total</span>
         </div>
 
         {referrals.length > 0 ? (
@@ -533,15 +533,15 @@ export function ReferralsPage() {
                 .map((referral) => (
                 <div
                   key={referral.id}
-                  className="flex items-center justify-between p-4 bg-slate-50 rounded-xl"
+                  className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl"
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-3.5 h-3.5 rounded-full ${
-                      referral.status === 'completed' ? 'bg-emerald-500' : referral.status === 'expired' ? 'bg-slate-300' : 'bg-orange-400'
+                      referral.status === 'completed' ? 'bg-[#24BA35]' : referral.status === 'expired' ? 'bg-[#E6E3DB]' : 'bg-orange-400'
                     }`} />
                     <div>
-                      <p className="font-medium text-slate-900">{referral.referred_email}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="font-medium text-[#0B0F0C]">{referral.referred_email}</p>
+                      <p className="text-xs text-[#6A716B]">
                         {new Date(referral.created_at).toLocaleDateString()}
                       </p>
                     </div>
@@ -549,15 +549,15 @@ export function ReferralsPage() {
                   <div className="flex items-center gap-3">
                     <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${
                       referral.status === 'completed'
-                        ? 'bg-emerald-100 text-emerald-700'
+                        ? 'bg-[#EAF5EA] text-[#14861F]'
                         : referral.status === 'expired'
-                          ? 'bg-slate-100 text-slate-500'
+                          ? 'bg-[#F7F6F2] text-[#6A716B]'
                           : 'bg-orange-100 text-orange-700'
                     }`}>
                       {referral.status}
                     </span>
                     {referral.bonus_claimed && (
-                      <CheckCircle className="w-5 h-5 text-emerald-500" />
+                      <CheckCircle className="w-5 h-5 text-[#24BA35]" />
                     )}
                   </div>
                 </div>
@@ -572,11 +572,11 @@ export function ReferralsPage() {
           </>
         ) : (
           <div className="text-center py-6">
-            <div className="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center mx-auto mb-2">
-              <Copy className="w-8 h-8 text-slate-300" />
+            <div className="w-16 h-16 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2">
+              <Copy className="w-8 h-8 text-[#E6E3DB]" />
             </div>
-            <h4 className="text-lg font-semibold text-slate-900 mb-2">No referrals yet</h4>
-            <p className="text-slate-500 max-w-md mx-auto text-sm">
+            <h4 className="text-lg font-semibold text-[#0B0F0C] mb-2">No referrals yet</h4>
+            <p className="text-[#6A716B] max-w-md mx-auto text-sm">
               Share your unique referral link with other freelancers. Once their identity is approved they appear here — and every project they complete keeps paying you both.
             </p>
           </div>

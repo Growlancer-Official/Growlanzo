@@ -713,16 +713,16 @@ export function AIChatSupport({
     .join('');
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
       {/* Header — quiet, product-style, same bar on client and freelancer */}
-      <div className="flex-none border-b border-slate-100 px-4 py-3 sm:px-5">
+      <div className="flex-none border-b border-[#F7F6F2] px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-emerald-600 text-[13px] font-extrabold text-white">
+            <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg  from-[#24BA35] to-[#14861F] text-[13px] font-extrabold text-white">
               G
             </span>
-            <h3 className="truncate text-[13px] font-bold text-slate-900">{heading}</h3>
-            <span className="hidden flex-none rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 sm:inline">
+            <h3 className="truncate text-[13px] font-bold text-[#0B0F0C]">{heading}</h3>
+            <span className="hidden flex-none rounded-full border border-[#E6E3DB] bg-[#EAF5EA] px-2 py-0.5 text-[10px] font-bold text-[#14861F] sm:inline">
               {modelName}
             </span>
           </div>
@@ -730,13 +730,13 @@ export function AIChatSupport({
           <div className="flex items-center gap-2">
             <ChatInfoButton mode={chatMode} role={context} />
             {onModeSwitch && (
-              <div className="flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-semibold text-slate-600" role="tablist" aria-label="Chat mode">
+              <div className="flex rounded-lg bg-[#F7F6F2] p-0.5 text-[11px] font-semibold text-[#6A716B]" role="tablist" aria-label="Chat mode">
                 <button
                   type="button"
                   role="tab"
                   aria-selected={chatMode === 'assistant'}
                   onClick={() => onModeSwitch('assistant')}
-                  className={`rounded-md px-2.5 py-1 transition-all ${chatMode === 'assistant' ? 'bg-white text-slate-900 ' : 'hover:text-slate-900'}`}
+                  className={`rounded-md px-2.5 py-1 transition-all ${chatMode === 'assistant' ? 'bg-white text-[#0B0F0C] ' : 'hover:text-[#0B0F0C]'}`}
                 >
                   Assistant
                 </button>
@@ -745,7 +745,7 @@ export function AIChatSupport({
                   role="tab"
                   aria-selected={chatMode === 'support'}
                   onClick={() => onModeSwitch('support')}
-                  className={`rounded-md px-2.5 py-1 transition-all ${chatMode === 'support' ? 'bg-white text-slate-900 ' : 'hover:text-slate-900'}`}
+                  className={`rounded-md px-2.5 py-1 transition-all ${chatMode === 'support' ? 'bg-white text-[#0B0F0C] ' : 'hover:text-[#0B0F0C]'}`}
                 >
                   Support
                 </button>
@@ -758,8 +758,8 @@ export function AIChatSupport({
                 aria-label={selectionMode ? 'Cancel selection' : 'Manage or clear chat'}
                 className={`rounded-lg p-1.5 transition-colors ${
                   selectionMode
-                    ? 'bg-emerald-100 text-emerald-700'
-                    : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+                    ? 'bg-[#EAF5EA] text-[#14861F]'
+                    : 'text-[#6A716B] hover:bg-[#F7F6F2] hover:text-[#6A716B]'
                 } min-h-11 min-w-11`}
               >
                 <Trash2 className="h-4 w-4" />
@@ -769,33 +769,33 @@ export function AIChatSupport({
         </div>
 
         {/* Live state under the title: what the chat can see, and the quota */}
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 pl-9 text-[10.5px] text-slate-500">
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 pl-9 text-[10.5px] text-[#6A716B]">
           <span className="inline-flex items-center gap-1">
             <Globe className="h-3 w-3" />
             Any language
           </span>
           <span className="inline-flex items-center gap-1">
-            <Sparkles className="h-3 w-3 text-emerald-500" />
+            <Sparkles className="h-3 w-3 text-[#24BA35]" />
             {contextChip}
           </span>
           {aiUsage && !userIsPro && (
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-1 w-16 overflow-hidden rounded-full bg-slate-100">
+              <span className="h-1 w-16 overflow-hidden rounded-full bg-[#F7F6F2]">
                 <span
-                  className={`block h-1 rounded-full transition-all ${aiUsage.used >= aiUsage.limit ? 'bg-red-500' : 'bg-emerald-500'}`}
+                  className={`block h-1 rounded-full transition-all ${aiUsage.used >= aiUsage.limit ? 'bg-red-500' : 'bg-[#24BA35]'}`}
                   style={{ width: `${Math.min(100, (aiUsage.used / aiUsage.limit) * 100)}%` }}
                 />
               </span>
               {aiUsage.used}/{aiUsage.limit} messages this month
               {aiUsage.used >= aiUsage.limit && (
-                <Link to="/dashboard/pro" className="font-bold text-emerald-600 hover:underline">
+                <Link to="/dashboard/pro" className="font-bold text-[#14861F] hover:underline">
                   Upgrade
                 </Link>
               )}
             </span>
           )}
           {userIsPro && (
-            <span className="inline-flex items-center gap-1 font-bold text-emerald-600">
+            <span className="inline-flex items-center gap-1 font-bold text-[#14861F]">
               <Sparkles className="h-3 w-3" />
               Priority support active
             </span>
@@ -807,17 +807,17 @@ export function AIChatSupport({
       <div ref={messagesContainerRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-5">
         {messages.length === 0 && (
           <div className="flex min-h-full flex-col items-center justify-center py-10 text-center">
-            <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100">
+            <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF5EA]">
               {chatMode === 'support' ? (
-                <Headphones className="h-5 w-5 text-emerald-600" />
+                <Headphones className="h-5 w-5 text-[#14861F]" />
               ) : (
-                <Sparkles className="h-5 w-5 text-emerald-600" />
+                <Sparkles className="h-5 w-5 text-[#14861F]" />
               )}
             </div>
-            <h4 className="text-sm font-semibold text-slate-900">
+            <h4 className="text-sm font-semibold text-[#0B0F0C]">
               {chatMode === 'support' ? 'Tell me what is wrong' : 'Ask me anything'}
             </h4>
-            <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-slate-500">
+            <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-[#6A716B]">
               {chatMode === 'support'
                 ? 'Write the problem in your own words, in any language. I read your real account and the page you are on, and I keep going until it is fixed. You can attach a screenshot too.'
                 : `I answer in your language — English, Hindi, Hinglish, Tamil, and more. Ask me about ${context === 'freelancer' ? 'freelancing, projects, or pricing' : 'hiring, contracts, or finding talent'}.`}
@@ -839,8 +839,8 @@ export function AIChatSupport({
                     onClick={() => handleToggleMessageSelection(message.id)}
                     className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded border-2 transition-colors ${
                       selectedIds.has(message.id)
-                        ? 'border-emerald-600 bg-emerald-600 text-white'
-                        : 'border-slate-300 hover:border-emerald-400'
+                        ? 'border-[#14861F] bg-[#14861F] text-white'
+                        : 'border-[#E6E3DB] hover:border-[#24BA35]'
                     }`}
                     title={selectedIds.has(message.id) ? 'Remove from selection' : 'Select message'}
                     aria-label={selectedIds.has(message.id) ? 'Remove from selection' : 'Select message'}
@@ -851,8 +851,8 @@ export function AIChatSupport({
                 <span
                   className={`mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md text-[10px] font-bold ${
                     isAssistant
-                      ? 'bg-gradient-to-br from-emerald-400 to-emerald-600 text-white'
-                      : 'bg-slate-200 text-slate-600'
+                      ? ' from-[#24BA35] to-[#14861F] text-white'
+                      : 'bg-[#E6E3DB] text-[#6A716B]'
                   }`}
                   aria-hidden
                 >
@@ -861,9 +861,9 @@ export function AIChatSupport({
 
                 <div className={`min-w-0 flex-1 ${isAssistant ? '' : 'flex flex-col items-end'}`}>
                   <div
-                    className={`mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] text-slate-400 ${isAssistant ? '' : 'justify-end'}`}
+                    className={`mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] text-[#6A716B] ${isAssistant ? '' : 'justify-end'}`}
                   >
-                    <span className="text-[11.5px] font-bold text-slate-900">
+                    <span className="text-[11.5px] font-bold text-[#0B0F0C]">
                       {isAssistant ? 'Growlanzo AI' : 'You'}
                     </span>
                     <span>{message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
@@ -873,16 +873,16 @@ export function AIChatSupport({
                       </span>
                     )}
                     {message.isStreaming && (
-                      <span className="inline-flex items-center gap-1 text-emerald-600">
+                      <span className="inline-flex items-center gap-1 text-[#14861F]">
                         · <TypingDots />
                       </span>
                     )}
                   </div>
 
                   {isAssistant ? (
-                    <div className="text-[13px] leading-relaxed text-slate-700">
+                    <div className="text-[13px] leading-relaxed text-[#0B0F0C]">
                       {message.isStreaming && !message.content ? (
-                        <p className="inline-flex items-center gap-1.5 py-0.5 text-slate-500">
+                        <p className="inline-flex items-center gap-1.5 py-0.5 text-[#6A716B]">
                           <TypingDots />
                           <span className="text-[11px]">Growlanzo AI is typing</span>
                         </p>
@@ -896,10 +896,10 @@ export function AIChatSupport({
                         <img
                           src={message.image}
                           alt="Screenshot attached to this message"
-                          className="mb-1.5 max-h-48 w-auto max-w-[240px] rounded-lg border border-slate-200 object-contain"
+                          className="mb-1.5 max-h-48 w-auto max-w-[240px] rounded-lg border border-[#E6E3DB] object-contain"
                         />
                       )}
-                      <p className="max-w-[85%] whitespace-pre-wrap break-words text-right text-[13px] leading-relaxed text-slate-800">
+                      <p className="max-w-[85%] whitespace-pre-wrap break-words text-right text-[13px] leading-relaxed text-[#0B0F0C]">
                         {message.content}
                       </p>
                     </>
@@ -911,7 +911,7 @@ export function AIChatSupport({
                         onClick={() => handleCopy(message.content, message.id)}
                         aria-label={copiedId === message.id ? 'Copied' : 'Copy reply'}
                         title={copiedId === message.id ? 'Copied' : 'Copy'}
-                        className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 min-h-11 min-w-11"
+                        className="rounded-md p-1.5 text-[#6A716B] transition-colors hover:bg-[#F7F6F2] hover:text-[#6A716B] min-h-11 min-w-11"
                       >
                         {copiedId === message.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                       </button>
@@ -921,7 +921,7 @@ export function AIChatSupport({
                           disabled={loading}
                           aria-label="Regenerate reply"
                           title="Regenerate reply"
-                          className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 disabled:opacity-40 min-h-11 min-w-11"
+                          className="rounded-md p-1.5 text-[#6A716B] transition-colors hover:bg-[#F7F6F2] hover:text-[#6A716B] disabled:opacity-40 min-h-11 min-w-11"
                         >
                           <RefreshCw className="h-3.5 w-3.5" />
                         </button>
@@ -939,8 +939,8 @@ export function AIChatSupport({
 
       {/* Selection action bar */}
       {selectionMode && (
-        <div className="flex flex-none flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50 px-4 py-2.5">
-          <span className="text-[11px] font-medium text-slate-500">
+        <div className="flex flex-none flex-wrap items-center justify-between gap-2 border-t border-[#F7F6F2] bg-[#F7F6F2] px-4 py-2.5">
+          <span className="text-[11px] font-medium text-[#6A716B]">
             {selectedIds.size > 0
               ? `${selectedIds.size} message${selectedIds.size > 1 ? 's' : ''} selected`
               : 'Select messages to delete'}
@@ -948,7 +948,7 @@ export function AIChatSupport({
           <div className="flex items-center gap-2">
             <button
               onClick={handleToggleSelectionMode}
-              className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-slate-600 transition-colors hover:bg-slate-200"
+              className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-[#6A716B] transition-colors hover:bg-[#E6E3DB]"
             >
               Cancel
             </button>
@@ -988,14 +988,14 @@ export function AIChatSupport({
           <div className="mb-2 grid grid-cols-2 gap-2">
             <Link
               to="/signup"
-              className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-[11px] font-bold text-white transition-colors hover:bg-emerald-700"
+              className="flex items-center justify-center gap-1.5 rounded-xl bg-[#14861F] px-3 py-2 text-[11px] font-bold text-white transition-colors hover:bg-[#14861F]"
             >
               <User className="h-3.5 w-3.5" />
               Create free account
             </Link>
             <Link
               to="/?modal=login"
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E6E3DB] bg-white px-3 py-2 text-[11px] font-bold text-[#14861F] transition-colors hover:bg-[#EAF5EA]"
             >
               Log in
             </Link>
@@ -1012,15 +1012,15 @@ export function AIChatSupport({
           aria-label="Attach a screenshot"
         />
 
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_6px_20px_-14px_rgba(15,23,42,0.5)] transition-shadow focus-within:border-emerald-300 focus-within:ring-2 focus-within:ring-emerald-500/15">
+        <div className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white  transition-shadow focus-within:border-[#E6E3DB] focus-within:ring-2 focus-within:ring-[#24BA35]">
           {attachment && (
-            <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50/70 px-2.5 py-1.5">
+            <div className="flex items-center gap-2 border-b border-[#F7F6F2] bg-[#F7F6F2] px-2.5 py-1.5">
               <img
                 src={attachment.dataUrl}
                 alt="Attached screenshot preview"
-                className="h-9 w-9 flex-none rounded border border-slate-200 object-cover"
+                className="h-9 w-9 flex-none rounded border border-[#E6E3DB] object-cover"
               />
-              <span className="min-w-0 flex-1 truncate text-[10.5px] text-slate-500">
+              <span className="min-w-0 flex-1 truncate text-[10.5px] text-[#6A716B]">
                 {attachment.name} — Growlanzo AI will read this screenshot
               </span>
               <button
@@ -1028,17 +1028,17 @@ export function AIChatSupport({
                 onClick={() => setAttachment(null)}
                 aria-label="Remove screenshot"
                 title="Remove screenshot"
-                className="flex-none rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-600 min-h-11 min-w-11"
+                className="flex-none rounded-md p-1 text-[#6A716B] transition-colors hover:bg-[#E6E3DB] hover:text-[#6A716B] min-h-11 min-w-11"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
           )}
           <div className="flex flex-wrap gap-1.5 px-2.5 pt-2">
-            <span className="rounded-md border border-slate-100 px-1.5 py-0.5 text-[10px] text-slate-400">
+            <span className="rounded-md border border-[#F7F6F2] px-1.5 py-0.5 text-[10px] text-[#6A716B]">
               {chatMode === 'support' ? 'Context: your account + this screen' : `Context: ${contextChip.toLowerCase()}`}
             </span>
-            <span className="rounded-md border border-slate-100 px-1.5 py-0.5 text-[10px] text-slate-400">
+            <span className="rounded-md border border-[#F7F6F2] px-1.5 py-0.5 text-[10px] text-[#6A716B]">
               Language: auto
             </span>
           </div>
@@ -1057,11 +1057,11 @@ export function AIChatSupport({
                   ? 'Tell AI Support what is still wrong'
                   : 'Ask anything in any language'
             }
-            className="block w-full resize-none bg-transparent px-3 py-2.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60"
+            className="block w-full resize-none bg-transparent px-3 py-2.5 text-[13px] text-[#0B0F0C] placeholder:text-[#6A716B] focus:outline-none disabled:opacity-60"
             disabled={loading}
           />
           <div className="flex items-center justify-between px-2.5 pb-2">
-            <div className="flex items-center gap-2 text-[10px] text-slate-400">
+            <div className="flex items-center gap-2 text-[10px] text-[#6A716B]">
               {chatMode === 'support' && (
                 <button
                   type="button"
@@ -1069,7 +1069,7 @@ export function AIChatSupport({
                   disabled={loading || readingImage}
                   aria-label="Attach a screenshot"
                   title="Attach a screenshot"
-                  className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[10px] font-semibold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[10px] font-semibold text-[#6A716B] transition-colors hover:bg-[#F7F6F2] hover:text-[#0B0F0C] disabled:opacity-40"
                 >
                   {readingImage ? <Loader2 className="h-3 w-3 animate-spin" /> : <ImagePlus className="h-3 w-3" />}
                   Screenshot
@@ -1085,7 +1085,7 @@ export function AIChatSupport({
               onClick={handleSend}
               disabled={loading || (!input.trim() && !attachment)}
               aria-label="Send message"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-[11.5px] font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#14861F] px-3 py-1.5 text-[11.5px] font-bold text-white transition-colors hover:bg-[#14861F] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {loading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1108,7 +1108,7 @@ function TypingDots() {
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400"
+          className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#6A716B]"
           style={{ animationDelay: `${i * 0.15}s`, animationDuration: '1.2s' }}
         />
       ))}
@@ -1155,7 +1155,7 @@ function ReplyText({ text, streaming }: { text: string; streaming?: boolean }) {
           <p key={i} className="mb-1 break-words last:mb-0">
             {value}
             {streaming && i === lines.length - 1 && (
-              <span className="ml-0.5 inline-block h-3 w-0.5 translate-y-0.5 animate-pulse rounded-full bg-emerald-500" aria-hidden />
+              <span className="ml-0.5 inline-block h-3 w-0.5 translate-y-0.5 animate-pulse rounded-full bg-[#24BA35]" aria-hidden />
             )}
           </p>
         );

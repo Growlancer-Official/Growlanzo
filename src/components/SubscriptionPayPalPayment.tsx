@@ -134,16 +134,16 @@ export function SubscriptionPayPalPayment({
   if (step === 'success') {
     return (
       <div className="bg-white rounded-xl p-3 sm:p-3  text-center max-h-[calc(100vh-2rem)] overflow-y-auto">
-        <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-2">
-          <CheckCircle className="w-8 h-8 text-emerald-600" />
+        <div className="w-16 h-16 bg-[#EAF5EA] rounded-full flex items-center justify-center mx-auto mb-2">
+          <CheckCircle className="w-8 h-8 text-[#14861F]" />
         </div>
-        <h2 className="text-lg font-bold text-slate-900 mb-2">Subscription Activated!</h2>
-        <p className="text-slate-600 mb-3">
+        <h2 className="text-lg font-bold text-[#0B0F0C] mb-2">Subscription Activated!</h2>
+        <p className="text-[#6A716B] mb-3">
           Your {planName} subscription is now active. You have full access to all Pro features.
         </p>
-        <div className="bg-emerald-50 rounded-lg p-4 text-left">
-          <h3 className="font-semibold text-emerald-900 mb-2">What's Next?</h3>
-          <ul className="text-sm text-emerald-700 space-y-1">
+        <div className="bg-[#EAF5EA] rounded-lg p-4 text-left">
+          <h3 className="font-semibold text-[#14861F] mb-2">What's Next?</h3>
+          <ul className="text-sm text-[#14861F] space-y-1">
             <li>• Enjoy {trialDays}-day free trial (ends {formattedTrialEnd})</li>
             <li>• Cancel anytime before trial ends</li>
             <li>• No charges until trial period ends</li>
@@ -160,10 +160,10 @@ export function SubscriptionPayPalPayment({
           <AlertCircle className="w-6 h-6" />
           <h2 className="text-xl font-bold">Payment Failed</h2>
         </div>
-        <p className="text-slate-600 mb-3">{error || 'Something went wrong with the payment.'}</p>
+        <p className="text-[#6A716B] mb-3">{error || 'Something went wrong with the payment.'}</p>
         <button
           onClick={() => setStep('review')}
-          className="w-full py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors"
+          className="w-full py-3 px-4 bg-[#F7F6F2] hover:bg-[#E6E3DB] text-[#0B0F0C] font-medium rounded-lg transition-colors"
         >
           Try Again
         </button>
@@ -176,7 +176,7 @@ export function SubscriptionPayPalPayment({
       <div className="bg-white rounded-xl p-3 sm:p-3  max-h-[calc(100vh-2rem)] overflow-y-auto">
         <div className="flex items-center gap-3 mb-3">
           <Crown className="w-6 h-6 text-amber-600" />
-          <h2 className="text-xl font-bold text-slate-900">Upgrade to Pro</h2>
+          <h2 className="text-xl font-bold text-[#0B0F0C]">Upgrade to Pro</h2>
         </div>
 
         {/* Primary: Razorpay — amount is recomputed from the plan on the server */}
@@ -208,9 +208,9 @@ export function SubscriptionPayPalPayment({
         {PAYMENTS_CONFIG.paypalEnabled ? (
           <>
             <div className="flex items-center gap-3">
-              <div className="flex-1 h-px bg-slate-200" />
-              <span className="text-xs text-slate-400 uppercase tracking-wider">or pay with</span>
-              <div className="flex-1 h-px bg-slate-200" />
+              <div className="flex-1 h-px bg-[#E6E3DB]" />
+              <span className="text-xs text-[#6A716B] uppercase tracking-wider">or pay with</span>
+              <div className="flex-1 h-px bg-[#E6E3DB]" />
             </div>
             <PayPalCheckout
               orderData={{
@@ -233,17 +233,17 @@ export function SubscriptionPayPalPayment({
             />
           </>
         ) : (
-          <div className="flex items-center justify-between gap-3 p-4 bg-slate-50 border border-dashed border-slate-300 rounded-lg">
+          <div className="flex items-center justify-between gap-3 p-4 bg-[#F7F6F2] border border-dashed border-[#E6E3DB] rounded-lg">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-slate-200 rounded-lg flex items-center justify-center">
-                <IndianRupee className="w-5 h-5 text-slate-500" />
+              <div className="w-9 h-9 bg-[#E6E3DB] rounded-lg flex items-center justify-center">
+                <IndianRupee className="w-5 h-5 text-[#6A716B]" />
               </div>
               <div>
-                <p className="text-sm font-medium text-slate-600">PayPal</p>
-                <p className="text-xs text-slate-400">Available soon — Razorpay is the current payment method</p>
+                <p className="text-sm font-medium text-[#6A716B]">PayPal</p>
+                <p className="text-xs text-[#6A716B]">Available soon — Razorpay is the current payment method</p>
               </div>
             </div>
-            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 bg-slate-200 px-2.5 py-1 rounded-full">
+            <span className="text-xs font-semibold uppercase tracking-wide text-[#6A716B] bg-[#E6E3DB] px-2.5 py-1 rounded-full">
               Coming Soon
             </span>
           </div>
@@ -266,11 +266,11 @@ export function SubscriptionPayPalPayment({
     <div className="bg-white rounded-xl p-3 sm:p-3  max-h-[calc(100vh-2rem)] overflow-y-auto">
       <div className="flex items-center gap-3 mb-3">
         <Crown className="w-6 h-6 text-amber-600" />
-        <h2 className="text-xl font-bold text-slate-900">Upgrade to Pro</h2>
+        <h2 className="text-xl font-bold text-[#0B0F0C]">Upgrade to Pro</h2>
       </div>
 
       <div className="space-y-4 mb-3">
-        <div className="p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg border border-amber-100">
+        <div className="p-4    rounded-lg border border-amber-100">
           <h3 className="font-semibold text-amber-900 mb-1">{planName} Plan</h3>
           <div className="flex items-baseline gap-1">
             <span className="text-xl font-bold text-amber-600">{formatCurrency(planPrice)}</span>
@@ -278,35 +278,35 @@ export function SubscriptionPayPalPayment({
           </div>
         </div>
 
-        <div className="p-4 bg-emerald-50 rounded-lg border border-emerald-100">
-          <div className="flex items-center gap-3 text-emerald-700 mb-2">
+        <div className="p-4 bg-[#EAF5EA] rounded-lg border border-[#EAF5EA]">
+          <div className="flex items-center gap-3 text-[#14861F] mb-2">
             <Calendar className="w-4 h-4" />
             <span className="font-semibold">{trialDays}-Day Free Trial</span>
           </div>
-          <p className="text-sm text-emerald-600">
+          <p className="text-sm text-[#14861F]">
             Try Pro features risk-free. Cancel anytime before {formattedTrialEnd} - no charges!
           </p>
         </div>
 
         <div className="space-y-4">
-          <h3 className="font-semibold text-slate-900">Pro Features:</h3>
+          <h3 className="font-semibold text-[#0B0F0C]">Pro Features:</h3>
           {/* One truthful list only. There is no client AI upsell: client AI is free
               for life by policy, so a "client Pro" benefit list must never be shown. */}
-          <ul className="space-y-4 text-sm text-slate-600">
+          <ul className="space-y-4 text-sm text-[#6A716B]">
             <li className="flex items-center gap-3">
-              <CheckCircle className="w-4 h-4 text-emerald-600" />
+              <CheckCircle className="w-4 h-4 text-[#14861F]" />
               <span>1,000 AI assistant messages per month</span>
             </li>
             <li className="flex items-center gap-3">
-              <CheckCircle className="w-4 h-4 text-emerald-600" />
+              <CheckCircle className="w-4 h-4 text-[#14861F]" />
               <span>AI writing — 1,000 generations per month (Basic: 10 a month)</span>
             </li>
             <li className="flex items-center gap-3">
-              <CheckCircle className="w-4 h-4 text-emerald-600" />
+              <CheckCircle className="w-4 h-4 text-[#14861F]" />
               <span>Premium badge on your public profile</span>
             </li>
             <li className="flex items-center gap-3">
-              <CheckCircle className="w-4 h-4 text-emerald-600" />
+              <CheckCircle className="w-4 h-4 text-[#14861F]" />
               <span>Cancel anytime — no lock-in</span>
             </li>
           </ul>
@@ -351,7 +351,7 @@ export function SubscriptionPayPalPayment({
       <div className="flex gap-3">
         <button
           onClick={onCancel}
-          className="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors"
+          className="flex-1 py-3 px-4 bg-[#F7F6F2] hover:bg-[#E6E3DB] text-[#0B0F0C] font-medium rounded-lg transition-colors"
         >
           Cancel
         </button>

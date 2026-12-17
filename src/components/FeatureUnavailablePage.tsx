@@ -23,10 +23,10 @@ export function FeatureUnavailablePage() {
         <p className="text-xs font-bold uppercase tracking-widest text-amber-900">
           Not available during early access
         </p>
-        <h1 className="font-display mt-3 text-3xl font-bold text-slate-900">
+        <h1 className="font-display mt-3 text-3xl font-bold text-[#0B0F0C]">
           This feature is not part of the early-access release
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-slate-600">
+        <p className="mt-4 text-base leading-relaxed text-[#6A716B]">
           Growlanzo is launching with the core marketplace only — hiring, contracts,
           workspaces, payments and support. This area has been deferred so it can be
           finished properly instead of shipped half-tested. Nothing was read from or
@@ -35,13 +35,13 @@ export function FeatureUnavailablePage() {
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
+            className="inline-flex items-center justify-center rounded-xl bg-[#14861F] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#14861F]"
           >
             Back to the marketplace
           </Link>
           <Link
             to="/help-center"
-            className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold text-slate-900 transition hover:bg-slate-50"
+            className="inline-flex items-center justify-center rounded-xl border border-[#E6E3DB] px-5 py-3 text-sm font-bold text-[#0B0F0C] transition hover:bg-[#F7F6F2]"
           >
             Contact support
           </Link>

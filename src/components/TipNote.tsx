@@ -15,17 +15,17 @@ interface TipNoteProps {
 const TONE_MAP: Record<Tone, { icon: LucideIcon; wrap: string; iconWrap: string; titleClass: string; textClass: string }> = {
   info: {
     icon: Info,
-    wrap: 'bg-emerald-50 border-emerald-200',
-    iconWrap: 'bg-emerald-100 text-emerald-600',
-    titleClass: 'text-emerald-900',
-    textClass: 'text-emerald-700',
+    wrap: 'bg-[#EAF5EA] border-[#E6E3DB]',
+    iconWrap: 'bg-[#EAF5EA] text-[#14861F]',
+    titleClass: 'text-[#14861F]',
+    textClass: 'text-[#14861F]',
   },
   success: {
     icon: CheckCircle2,
-    wrap: 'bg-emerald-50 border-emerald-200',
-    iconWrap: 'bg-emerald-100 text-emerald-600',
-    titleClass: 'text-emerald-900',
-    textClass: 'text-emerald-700',
+    wrap: 'bg-[#EAF5EA] border-[#E6E3DB]',
+    iconWrap: 'bg-[#EAF5EA] text-[#14861F]',
+    titleClass: 'text-[#14861F]',
+    textClass: 'text-[#14861F]',
   },
   tip: {
     icon: Lightbulb,
@@ -36,10 +36,10 @@ const TONE_MAP: Record<Tone, { icon: LucideIcon; wrap: string; iconWrap: string;
   },
   protection: {
     icon: ShieldCheck,
-    wrap: 'bg-emerald-50 border-emerald-200',
-    iconWrap: 'bg-emerald-100 text-emerald-600',
-    titleClass: 'text-emerald-900',
-    textClass: 'text-emerald-700',
+    wrap: 'bg-[#EAF5EA] border-[#E6E3DB]',
+    iconWrap: 'bg-[#EAF5EA] text-[#14861F]',
+    titleClass: 'text-[#14861F]',
+    textClass: 'text-[#14861F]',
   },
   warning: {
     icon: AlertTriangle,

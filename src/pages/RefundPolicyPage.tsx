@@ -55,7 +55,7 @@ export function RefundPolicyPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
+    <div className="min-h-screen bg-cream font-sans pb-24 text-[#0B0F0C]">
       {/* Symmetrical Header */}
       <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
@@ -64,7 +64,7 @@ export function RefundPolicyPage() {
           </Link>
           <Link
             to="/"
-            className="flex items-center gap-1.5 py-1 text-sm font-bold text-slate-600 hover:text-emerald-600 transition-colors"
+            className="flex items-center gap-1.5 py-1 text-sm font-bold text-[#6A716B] hover:text-[#14861F] transition-colors"
           >
             Back to Home
           </Link>
@@ -73,18 +73,18 @@ export function RefundPolicyPage() {
 
       {/* Hero section */}
       <section className="gz-hero relative py-20 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full -mr-40 -mt-40"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full -ml-40 -mb-20"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#24BA35] rounded-full -mr-40 -mt-40"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#24BA35] rounded-full -ml-40 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
-          <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
+          <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-[#24BA35] text-[#E6E3DB] font-bold rounded-full border border-[#24BA35] text-xs uppercase tracking-wider">
             <RefreshCcw className="w-4 h-4" />
             Growlanzo Refund Policy
           </span>
           <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight leading-none">
-            Fair, transparent <span className="text-emerald-300">refunds</span>
+            Fair, transparent <span className="text-[#E6E3DB]">refunds</span>
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto font-medium">
+          <p className="text-[#E6E3DB] text-sm sm:text-base max-w-xl mx-auto font-medium">
             Every payment on Growlanzo is protected by escrow. This policy explains when funds are returned, how long it
             takes, and the steps you can take if you believe a refund is due.
           </p>
@@ -93,9 +93,9 @@ export function RefundPolicyPage() {
 
       {/* General Principles */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
-        <div className="bg-white rounded-xl p-4 border border-slate-200/50  space-y-4">
-          <h2 className="font-display text-2xl font-black text-slate-900">General Principles</h2>
-          <p className="text-sm text-slate-600 leading-relaxed font-medium">
+        <div className="bg-white rounded-xl p-4 border border-[#E6E3DB]  space-y-4">
+          <h2 className="font-display text-2xl font-black text-[#0B0F0C]">General Principles</h2>
+          <p className="text-sm text-[#6A716B] leading-relaxed font-medium">
             Because Growlanzo uses an escrow system, client funds never go directly to a freelancer. Money is held
             securely and only released when work is approved or a dispute is resolved. This structure means most refund
             questions are answered by the escrow status of the project:
@@ -106,8 +106,8 @@ export function RefundPolicyPage() {
               'Funds released after approval are considered payment for completed work and are generally non-refundable.',
               'Refunds are processed to the original payment method or to the Growlanzo wallet, depending on how the funds were paid and whether the escrow pool is still open.',
             ].map((point, i) => (
-              <li key={i} className="flex items-start gap-3 text-sm text-slate-600 font-medium">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+              <li key={i} className="flex items-start gap-3 text-sm text-[#6A716B] font-medium">
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#24BA35] shrink-0" />
                 <span>{point}</span>
               </li>
             ))}
@@ -117,16 +117,16 @@ export function RefundPolicyPage() {
 
       {/* Refund Scenarios */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-12 space-y-8">
-        <h2 className="font-display text-2xl font-black text-slate-900 mb-8 text-center">When Refunds Apply</h2>
+        <h2 className="font-display text-2xl font-black text-[#0B0F0C] mb-8 text-center">When Refunds Apply</h2>
         <div className="space-y-4">
           {scenarios.map((s, i) => (
-            <div key={i} className="bg-white rounded-xl p-3 border border-slate-200/50  flex flex-col sm:flex-row items-start gap-3 hover:border-emerald-500/20 transition-colors group">
-              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center shrink-0  group-hover:scale-105 transition-transform`}>
+            <div key={i} className="bg-white rounded-xl p-3 border border-[#E6E3DB]  flex flex-col sm:flex-row items-start gap-3 hover:border-[#24BA35] transition-colors group">
+              <div className={`w-14 h-14 rounded-xl  from-[#24BA35] to-[#14861F] text-white flex items-center justify-center shrink-0  group-hover:scale-105 transition-transform`}>
                 <s.icon className="w-7 h-7" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-display text-lg font-bold text-slate-900">{s.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed font-medium">{s.description}</p>
+                <h3 className="font-display text-lg font-bold text-[#0B0F0C]">{s.title}</h3>
+                <p className="text-xs text-[#6A716B] leading-relaxed font-medium">{s.description}</p>
               </div>
             </div>
           ))}
@@ -135,18 +135,18 @@ export function RefundPolicyPage() {
 
       {/* How We Prevent Refunds — mature platform promise */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
-        <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden ">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
+        <div className="  via-[#0B0F0C] to-[#14861F] rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#24BA35] rounded-full -mr-20 -mt-20"></div>
 
           <div className="relative space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center border border-emerald-500/30">
+              <div className="w-10 h-10 rounded-xl bg-[#24BA35] text-[#E6E3DB] flex items-center justify-center border border-[#24BA35]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="font-display text-2xl font-bold tracking-tight">How Growlanzo prevents refunds before they happen</h3>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed font-medium">
+            <p className="text-xs text-[#E6E3DB] leading-relaxed font-medium">
               Our goal is simple: <strong className="text-white">fair work, verified skills, and payments that land first time</strong>.
               Refunds are a safety net — not a feature. We keep them rare by building trust into every step:
             </p>
@@ -175,14 +175,14 @@ export function RefundPolicyPage() {
                 },
               ].map((item, i) => (
                 <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-3 space-y-4">
-                  <item.icon className="w-5 h-5 text-emerald-400" />
+                  <item.icon className="w-5 h-5 text-[#24BA35]" />
                   <p className="font-bold text-sm text-white">{item.title}</p>
-                  <p className="text-xs text-slate-300 leading-relaxed font-medium">{item.text}</p>
+                  <p className="text-xs text-[#E6E3DB] leading-relaxed font-medium">{item.text}</p>
                 </div>
               ))}
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed font-medium">
+            <p className="text-xs text-[#E6E3DB] leading-relaxed font-medium">
               And when a refund <strong className="text-white">is</strong> genuinely due — before work, after mutual agreement, or
               after a fair admin decision — it is processed promptly to your wallet or original payment method. Genuine clients
               are always protected; only fraud and abuse are not.
@@ -193,25 +193,25 @@ export function RefundPolicyPage() {
 
       {/* Timing & Process */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
-        <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden ">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
+        <div className="  via-[#0B0F0C] to-[#14861F] rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#24BA35] rounded-full -mr-20 -mt-20"></div>
 
           <div className="relative space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center border border-emerald-500/30">
+              <div className="w-10 h-10 rounded-xl bg-[#24BA35] text-[#E6E3DB] flex items-center justify-center border border-[#24BA35]">
                 <Clock className="w-5 h-5" />
               </div>
               <h3 className="font-display text-2xl font-bold tracking-tight">Processing Timeline & How to Request</h3>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed font-medium">
+            <p className="text-xs text-[#E6E3DB] leading-relaxed font-medium">
               Approved escrow refunds are typically processed within <strong className="text-white">3–5 business days</strong>.
               Refunds to a card or bank via Razorpay may take <strong className="text-white">5–7 business days</strong> depending on
               your bank. Wallet refunds are instant. During dispute review, funds remain frozen until a decision is made — no
               refund or release happens without a resolution.
             </p>
 
-            <p className="text-xs text-slate-300 leading-relaxed font-medium">
+            <p className="text-xs text-[#E6E3DB] leading-relaxed font-medium">
               To request a refund: open the project workspace, raise a <strong className="text-white">refund request</strong> on the
               escrow, or contact our resolution desk with the project details. We review every request with the available evidence —
               workspace logs, chat archives, milestone history and payment records — before any funds move.
@@ -220,13 +220,13 @@ export function RefundPolicyPage() {
             <div className="pt-4 flex flex-wrap gap-3">
               <Link
                 to="/escrow-policy"
-                className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-emerald-950 rounded-xl hover:bg-slate-50 transition-colors text-xs "
+                className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-emerald-950 rounded-xl hover:bg-[#F7F6F2] transition-colors text-xs "
               >
                 Read Escrow Policy
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex h-11 px-5 items-center justify-center font-bold bg-emerald-800 text-white border border-emerald-500/30 rounded-xl hover:bg-emerald-900 transition-colors text-xs"
+                className="inline-flex h-11 px-5 items-center justify-center font-bold bg-[#14861F] text-white border border-[#24BA35] rounded-xl hover:bg-[#14861F] transition-colors text-xs"
               >
                 Contact Resolution Desk
                 <ArrowRight className="w-4 h-4 ml-1.5" />

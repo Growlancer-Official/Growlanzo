@@ -30,17 +30,17 @@ export function Pagination({ currentPage, totalItems, pageSize, onPageChange }: 
   };
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-slate-100 mt-6">
-      <p className="text-sm text-slate-500">
-        Showing <span className="font-medium text-slate-700">{startItem}–{endItem}</span> of{' '}
-        <span className="font-medium text-slate-700">{totalItems}</span> results
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-[#F7F6F2] mt-6">
+      <p className="text-sm text-[#6A716B]">
+        Showing <span className="font-medium text-[#0B0F0C]">{startItem}–{endItem}</span> of{' '}
+        <span className="font-medium text-[#0B0F0C]">{totalItems}</span> results
       </p>
 
       <div className="flex items-center gap-1.5">
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-[#6A716B] bg-white border border-[#E6E3DB] rounded-xl hover:bg-[#F7F6F2] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <ChevronLeft className="w-4 h-4" />
           Previous
@@ -48,15 +48,15 @@ export function Pagination({ currentPage, totalItems, pageSize, onPageChange }: 
 
         {getPageNumbers().map((page, idx) =>
           page === 'ellipsis' ? (
-            <span key={`ellipsis-${idx}`} className="px-2 py-2 text-sm text-slate-400">...</span>
+            <span key={`ellipsis-${idx}`} className="px-2 py-2 text-sm text-[#6A716B]">...</span>
           ) : (
             <button
               key={page}
               onClick={() => onPageChange(page)}
               className={`min-w-[2.25rem] h-10 rounded-xl text-sm font-medium transition-colors ${
                 page === currentPage
-                  ? 'bg-emerald-600 text-white  '
-                  : 'text-slate-600 bg-white border border-slate-200 hover:bg-slate-50'
+                  ? 'bg-[#14861F] text-white  '
+                  : 'text-[#6A716B] bg-white border border-[#E6E3DB] hover:bg-[#F7F6F2]'
               }`}
             >
               {page}
@@ -67,7 +67,7 @@ export function Pagination({ currentPage, totalItems, pageSize, onPageChange }: 
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-[#6A716B] bg-white border border-[#E6E3DB] rounded-xl hover:bg-[#F7F6F2] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           Next
           <ChevronRight className="w-4 h-4" />

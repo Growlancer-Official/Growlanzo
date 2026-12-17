@@ -63,7 +63,7 @@ export function HowItWorksPage() {
   const steps = activeTab === 'client' ? clientSteps : freelancerSteps;
 
   return (
-    <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
+    <div className="min-h-screen bg-cream font-sans pb-24 text-[#0B0F0C]">
       {/* Premium Header */}
       <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
@@ -72,7 +72,7 @@ export function HowItWorksPage() {
           </Link>
           <Link
             to="/"
-            className="flex items-center gap-1.5 py-1 text-sm font-bold text-slate-600 hover:text-emerald-600 transition-colors"
+            className="flex items-center gap-1.5 py-1 text-sm font-bold text-[#6A716B] hover:text-[#14861F] transition-colors"
           >
             Back to Home
           </Link>
@@ -81,18 +81,18 @@ export function HowItWorksPage() {
 
       {/* Hero section */}
       <section className="gz-hero relative py-10 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#24BA35] rounded-full -mr-20 -mt-20"></div>
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full -ml-20 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
-          <span className="inline-flex items-center gap-3 px-3 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
+          <span className="inline-flex items-center gap-3 px-3 py-1 bg-[#24BA35] text-[#E6E3DB] font-bold rounded-full border border-[#24BA35] text-xs uppercase tracking-wider">
             <TrendingUp className="w-4 h-4" />
             How it works
           </span>
           <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight leading-none">
-            A secure pathway to <span className="text-emerald-300">getting work done</span>
+            A secure pathway to <span className="text-[#E6E3DB]">getting work done</span>
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto font-medium">
+          <p className="text-[#E6E3DB] text-sm sm:text-base max-w-xl mx-auto font-medium">
             From AI matchmaking to escrow-funded milestones, Growlanzo keeps the flow clear and transparent for both parties.
           </p>
 
@@ -102,8 +102,8 @@ export function HowItWorksPage() {
               onClick={() => setActiveTab('client')}
               className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${
                 activeTab === 'client'
-                  ? 'bg-emerald-600 text-white '
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#14861F] text-white '
+                  : 'text-[#6A716B] hover:text-[#0B0F0C]'
               }`}
             >
               For Clients
@@ -112,8 +112,8 @@ export function HowItWorksPage() {
               onClick={() => setActiveTab('freelancer')}
               className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${
                 activeTab === 'freelancer'
-                  ? 'bg-emerald-600 text-white '
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#14861F] text-white '
+                  : 'text-[#6A716B] hover:text-[#0B0F0C]'
               }`}
             >
               For Freelancers
@@ -128,13 +128,13 @@ export function HowItWorksPage() {
           {steps.map((step, idx) => (
             <div 
               key={idx} 
-              className="bg-white rounded-xl p-3 border border-slate-200/50  hover: transition-shadow relative overflow-hidden group hover:border-emerald-500/20"
+              className="bg-white rounded-xl p-3 border border-[#E6E3DB]  hover: transition-shadow relative overflow-hidden group hover:border-[#24BA35]"
             >
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${step.color} text-white flex items-center justify-center  mb-3 group-hover:scale-105 transition-transform`}>
+              <div className={`w-12 h-12 rounded-xl  ${step.color} text-white flex items-center justify-center  mb-3 group-hover:scale-105 transition-transform`}>
                 <step.icon className="w-6 h-6" />
               </div>
-              <h2 className="font-display text-base font-extrabold text-slate-900 mb-2 leading-snug">{step.title}</h2>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">{step.description}</p>
+              <h2 className="font-display text-base font-extrabold text-[#0B0F0C] mb-2 leading-snug">{step.title}</h2>
+              <p className="text-xs text-[#6A716B] leading-relaxed font-medium">{step.description}</p>
             </div>
           ))}
         </div>
@@ -142,24 +142,24 @@ export function HowItWorksPage() {
 
       {/* Symmetrical Feature comparison */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20">
-        <div className="bg-white rounded-[2.5rem] border border-slate-200/50 p-4 sm:p-12  space-y-4">
+        <div className="bg-white rounded-[2.5rem] border border-[#E6E3DB] p-4 sm:p-12  space-y-4">
           <div className="text-center space-y-4">
-            <h3 className="font-display text-2xl font-extrabold text-slate-900">Why Growlanzo is superior</h3>
-            <p className="text-xs text-slate-500">We replace outdated transaction mechanisms with live synchronization.</p>
+            <h3 className="font-display text-2xl font-extrabold text-[#0B0F0C]">Why Growlanzo is superior</h3>
+            <p className="text-xs text-[#6A716B]">We replace outdated transaction mechanisms with live synchronization.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div className="p-3 border border-slate-100 rounded-xl bg-slate-50/50 space-y-4">
-              <h4 className="font-bold text-slate-900 text-sm">Escrow Milestones</h4>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">Payment is held in the Growlanzo escrow ledger. A dispute freezes escrow and locks workspace evidence until a human reviewer decides the outcome.</p>
+            <div className="p-3 border border-[#F7F6F2] rounded-xl bg-[#F7F6F2] space-y-4">
+              <h4 className="font-bold text-[#0B0F0C] text-sm">Escrow Milestones</h4>
+              <p className="text-xs text-[#6A716B] leading-relaxed font-medium">Payment is held in the Growlanzo escrow ledger. A dispute freezes escrow and locks workspace evidence until a human reviewer decides the outcome.</p>
             </div>
-            <div className="p-3 border border-slate-100 rounded-xl bg-slate-50/50 space-y-4">
-              <h4 className="font-bold text-slate-900 text-sm">Real-Time Sync Canvas</h4>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">Shared boards and scratchpads stay live-synced in milliseconds. Skip email status threads entirely.</p>
+            <div className="p-3 border border-[#F7F6F2] rounded-xl bg-[#F7F6F2] space-y-4">
+              <h4 className="font-bold text-[#0B0F0C] text-sm">Real-Time Sync Canvas</h4>
+              <p className="text-xs text-[#6A716B] leading-relaxed font-medium">Shared boards and scratchpads stay live-synced in milliseconds. Skip email status threads entirely.</p>
             </div>
-            <div className="p-3 border border-slate-100 rounded-xl bg-slate-50/50 space-y-4">
-              <h4 className="font-bold text-slate-900 text-sm">AI Matchmaking</h4>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">Bids spam is reduced. Smart profiles link project requirements directly to skilled freelancers on merit.</p>
+            <div className="p-3 border border-[#F7F6F2] rounded-xl bg-[#F7F6F2] space-y-4">
+              <h4 className="font-bold text-[#0B0F0C] text-sm">AI Matchmaking</h4>
+              <p className="text-xs text-[#6A716B] leading-relaxed font-medium">Bids spam is reduced. Smart profiles link project requirements directly to skilled freelancers on merit.</p>
             </div>
           </div>
         </div>
@@ -167,26 +167,26 @@ export function HowItWorksPage() {
 
       {/* CTA */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20">
-        <div className="bg-emerald-600 rounded-[2.5rem] p-4 sm:p-12 text-center text-white relative overflow-hidden ">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full -mr-20 -mt-20"></div>
+        <div className="bg-[#14861F] rounded-[2.5rem] p-4 sm:p-12 text-center text-white relative overflow-hidden ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#24BA35] rounded-full -mr-20 -mt-20"></div>
           
           <div className="relative space-y-3">
             <h2 className="font-display text-3xl font-black tracking-tight leading-tight">Ready to get started?</h2>
-            <p className="text-emerald-100 text-xs max-w-md mx-auto leading-relaxed">
+            <p className="text-[#EAF5EA] text-xs max-w-md mx-auto leading-relaxed">
               Create a free account to join the state-of-the-art real-time collaboration canvas.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
               <Link
                 to="/signup"
                 state={{ role: 'client' }}
-                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors  text-sm shrink-0"
+                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-white text-[#14861F] rounded-xl hover:bg-[#EAF5EA] transition-colors  text-sm shrink-0"
               >
                 Hire Freelancers
               </Link>
               <Link
                 to="/signup"
                 state={{ role: 'freelancer' }}
-                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl transition-colors border border-emerald-500/20 text-sm shrink-0"
+                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-[#14861F] hover:bg-[#14861F] text-white rounded-xl transition-colors border border-[#24BA35] text-sm shrink-0"
               >
                 Apply as Freelancer
                 <ArrowRight className="w-4 h-4 ml-1" />

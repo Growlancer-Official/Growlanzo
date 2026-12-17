@@ -125,7 +125,7 @@ export function ServicesCatalogPage() {
   }, [fetchServices]);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F7F6F2]">
       {/* Hero */}
       <section className="relative pt-10 pb-4">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
@@ -134,10 +134,10 @@ export function ServicesCatalogPage() {
               <Package className="w-3.5 h-3.5" />
               Services
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B0F0C] mb-3">
               Browse <span className="gz-grad-text">Services</span>
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg mb-4">Discover pre-packaged services from top freelancers — order instantly.</p>
+            <p className="text-[#6A716B] text-base sm:text-lg mb-4">Discover pre-packaged services from top freelancers — order instantly.</p>
             <div className="text-left mb-4">
               <TipNote tone="protection" title="Every order is protected" compact>
                 Pay through <strong>Growlanzo Escrow</strong> — your money is held safely and released to the freelancer only after you approve the completed work. Every card shows the starting price, delivery time and rating — open a service to compare all three Basic, Standard and Premium packages.
@@ -145,7 +145,7 @@ export function ServicesCatalogPage() {
             </div>
             <div className="flex gap-3 max-w-3xl mx-auto">
               <div className="flex-1 relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
                 <input
                   type="text"
                   id="service-search"
@@ -155,7 +155,7 @@ export function ServicesCatalogPage() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search services..."
                   autoComplete="off"
-                  className="gz-glass w-full pl-12 pr-4 py-3.5 rounded-2xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                  className="gz-glass w-full pl-12 pr-4 py-3.5 rounded-2xl text-[#0B0F0C] font-medium focus:outline-none focus:ring-2 focus:ring-[#24BA35]"
                 />
               </div>
               <button onClick={() => setShowFilters(!showFilters)} className="gz-btn-ghost px-5 py-3.5 flex items-center gap-2 font-semibold transition-colors">
@@ -167,7 +167,7 @@ export function ServicesCatalogPage() {
       </section>
 
       {/* Category Tabs */}
-      <div className="bg-white border-b border-slate-200">
+      <div className="bg-white border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
           <div className="flex gap-1 overflow-x-auto py-3 scrollbar-hide">
             {['All', ...categories].map((cat) => (
@@ -176,8 +176,8 @@ export function ServicesCatalogPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                   selectedCategory === cat
-                    ? 'bg-emerald-100 text-emerald-700'
-                    : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700'
+                    ? 'bg-[#EAF5EA] text-[#14861F]'
+                    : 'text-[#6A716B] hover:bg-[#F7F6F2] hover:text-[#0B0F0C]'
                 }`}
               >
                 {cat}
@@ -189,10 +189,10 @@ export function ServicesCatalogPage() {
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="bg-white border-b border-slate-200 py-4">
+        <div className="bg-white border-b border-[#E6E3DB] py-4">
           <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 flex flex-wrap items-end gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Max Price</label>
+              <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1">Max Price</label>
               <input
                 type="number"
                 id="max-price"
@@ -201,13 +201,13 @@ export function ServicesCatalogPage() {
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
                 placeholder="No limit"
-                className="w-32 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="No limit" />
+                className="w-32 px-3 py-2 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35]" aria-label="No limit" />
             </div>
             <div className="flex items-center gap-3 ml-auto">
-              <button onClick={() => setViewMode('grid')} className={`p-2 rounded-lg ${viewMode === 'grid' ? 'bg-emerald-100 text-emerald-700' : 'text-slate-400 hover:text-slate-600'} min-h-11 min-w-11`}>
+              <button onClick={() => setViewMode('grid')} className={`p-2 rounded-lg ${viewMode === 'grid' ? 'bg-[#EAF5EA] text-[#14861F]' : 'text-[#6A716B] hover:text-[#6A716B]'} min-h-11 min-w-11`}>
                 <Grid3X3 className="w-5 h-5" />
               </button>
-              <button onClick={() => setViewMode('list')} className={`p-2 rounded-lg ${viewMode === 'list' ? 'bg-emerald-100 text-emerald-700' : 'text-slate-400 hover:text-slate-600'} min-h-11 min-w-11`}>
+              <button onClick={() => setViewMode('list')} className={`p-2 rounded-lg ${viewMode === 'list' ? 'bg-[#EAF5EA] text-[#14861F]' : 'text-[#6A716B] hover:text-[#6A716B]'} min-h-11 min-w-11`}>
                 <List className="w-5 h-5" />
               </button>
             </div>
@@ -219,10 +219,10 @@ export function ServicesCatalogPage() {
       <section className="py-4 pb-16 sm:pb-20">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-[#6A716B]">
               {loading ? 'Searching...' : `${services.length} service${services.length !== 1 ? 's' : ''} found`}
             </p>
-            <select aria-label="Sort services" value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select aria-label="Sort services" value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="px-4 py-2 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35]">
               <option value="popular">Most Popular</option>
               <option value="newest">Newest</option>
               <option value="price_low">Price: Low to High</option>
@@ -233,14 +233,14 @@ export function ServicesCatalogPage() {
 
           {loading ? (
             <div className="flex items-center justify-center py-10">
-              <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+              <Loader2 className="w-8 h-8 animate-spin text-[#14861F]" />
             </div>
           ) : services.length === 0 ? (
-            <div className="text-center py-10 bg-white rounded-xl border border-slate-100">
-              <Package className="w-12 h-12 text-slate-300 mx-auto mb-2" />
-              <h2 className="text-lg font-bold text-slate-900 mb-2">No services found</h2>
-              <p className="text-slate-500 mb-3">Try adjusting your search or filters.</p>
-              <button onClick={() => { setSearchQuery(''); setSelectedCategory('All'); setMaxPrice(''); }} className="px-6 py-2.5 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors">Clear Filters</button>
+            <div className="text-center py-10 bg-white rounded-xl border border-[#F7F6F2]">
+              <Package className="w-12 h-12 text-[#E6E3DB] mx-auto mb-2" />
+              <h2 className="text-lg font-bold text-[#0B0F0C] mb-2">No services found</h2>
+              <p className="text-[#6A716B] mb-3">Try adjusting your search or filters.</p>
+              <button onClick={() => { setSearchQuery(''); setSelectedCategory('All'); setMaxPrice(''); }} className="px-6 py-2.5 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors">Clear Filters</button>
             </div>
           ) : viewMode === 'grid' ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -248,18 +248,18 @@ export function ServicesCatalogPage() {
                 <Link
                   key={service.id}
                   to={`/services/${service.id}`}
-                  className="bg-white rounded-xl border border-slate-100 overflow-hidden  hover: hover:-translate-y-1 transition-all duration-300 group"
+                  className="bg-white rounded-xl border border-[#F7F6F2] overflow-hidden  hover: hover:-translate-y-1 transition-all duration-300 group"
                 >
                   {/* Thumbnail */}
-                  <div className="aspect-video bg-gradient-to-br from-slate-100 to-slate-50 relative overflow-hidden">
+                  <div className="aspect-video  from-[#F7F6F2] to-[#F7F6F2] relative overflow-hidden">
                     {service.image_url ? (
                       <img src={service.image_url} alt={service.title} className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300" loading="lazy" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
-                        <Package className="w-10 h-10 text-slate-300" />
+                        <Package className="w-10 h-10 text-[#E6E3DB]" />
                       </div>
                     )}
-                    <div className="absolute top-3 right-3 px-2 py-1 bg-white/90  rounded-lg text-xs font-bold text-slate-700 ">
+                    <div className="absolute top-3 right-3 px-2 py-1 bg-white/90  rounded-lg text-xs font-bold text-[#0B0F0C] ">
                       {service.delivery_days}d delivery
                     </div>
                   </div>
@@ -267,23 +267,23 @@ export function ServicesCatalogPage() {
                   <div className="p-4">
                     {/* Freelancer Info */}
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-6 h-6 rounded-full bg-slate-100 overflow-hidden">
+                      <div className="w-6 h-6 rounded-full bg-[#F7F6F2] overflow-hidden">
                         {service.freelancer?.avatar ? (
                           <img src={service.freelancer.avatar} alt="" className="w-full h-full object-cover" />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[10px] font-bold text-slate-400">
+                          <div className="w-full h-full flex items-center justify-center text-[10px] font-bold text-[#6A716B]">
                             {(service.freelancer?.name || 'U')[0]}
                           </div>
                         )}
                       </div>
-                      <span className="text-xs text-slate-500 truncate">{service.freelancer?.name || 'Freelancer'}</span>
+                      <span className="text-xs text-[#6A716B] truncate">{service.freelancer?.name || 'Freelancer'}</span>
                       {service.freelancer?.is_pro && <ProBadge size="xs" />}
                       {service.freelancer?.seller_level && service.freelancer.seller_level.includes('top_rated') && (
                         <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400 flex-shrink-0" />
                       )}
                     </div>
 
-                    <h2 className="font-semibold text-slate-900 text-sm mb-2 line-clamp-2 group-hover:text-emerald-600 transition-colors">
+                    <h2 className="font-semibold text-[#0B0F0C] text-sm mb-2 line-clamp-2 group-hover:text-[#14861F] transition-colors">
                       {service.title}
                     </h2>
 
@@ -291,7 +291,7 @@ export function ServicesCatalogPage() {
                     {service.tags && service.tags.length > 0 && (
                       <div className="flex flex-wrap gap-1 mb-3">
                         {service.tags.slice(0, 2).map((tag) => (
-                          <span key={tag} className="px-1.5 py-0.5 bg-slate-50 text-slate-500 text-xs rounded border border-slate-100">
+                          <span key={tag} className="px-1.5 py-0.5 bg-[#F7F6F2] text-[#6A716B] text-xs rounded border border-[#F7F6F2]">
                             {tag}
                           </span>
                         ))}
@@ -299,8 +299,8 @@ export function ServicesCatalogPage() {
                     )}
 
                     {/* Footer */}
-                    <div className="flex items-end justify-between pt-3 border-t border-slate-100">
-                      <div className="flex items-center gap-3 text-xs text-slate-400 pb-0.5">
+                    <div className="flex items-end justify-between pt-3 border-t border-[#F7F6F2]">
+                      <div className="flex items-center gap-3 text-xs text-[#6A716B] pb-0.5">
                         <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" />{service.views || 0}</span>
                         <span className="flex items-center gap-1"><ShoppingCart className="w-3.5 h-3.5" />{service.orders || 0}</span>
                         {service.rating && service.rating > 0 && (
@@ -308,8 +308,8 @@ export function ServicesCatalogPage() {
                         )}
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="block text-[10px] uppercase tracking-wide text-slate-400 font-semibold leading-none mb-0.5">From</span>
-                        <span className="text-lg font-bold text-emerald-600 leading-tight">
+                        <span className="block text-[10px] uppercase tracking-wide text-[#6A716B] font-semibold leading-none mb-0.5">From</span>
+                        <span className="text-lg font-bold text-[#14861F] leading-tight">
                           {formatCurrency(serviceFromPrice(service))}
                         </span>
                       </div>
@@ -325,21 +325,21 @@ export function ServicesCatalogPage() {
                 <Link
                   key={service.id}
                   to={`/services/${service.id}`}
-                  className="flex bg-white rounded-xl border border-slate-100 overflow-hidden  hover: transition-all group"
+                  className="flex bg-white rounded-xl border border-[#F7F6F2] overflow-hidden  hover: transition-all group"
                 >
-                  <div className="w-48 h-36 bg-slate-100 flex-shrink-0 relative overflow-hidden">
+                  <div className="w-48 h-36 bg-[#F7F6F2] flex-shrink-0 relative overflow-hidden">
                     {service.image_url ? (
                       <img src={service.image_url} alt="" className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform" loading="lazy" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center"><Package className="w-8 h-8 text-slate-300" /></div>
+                      <div className="w-full h-full flex items-center justify-center"><Package className="w-8 h-8 text-[#E6E3DB]" /></div>
                     )}
                   </div>
                   <div className="flex-1 p-3">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <h2 className="font-semibold text-slate-900 mb-1 group-hover:text-emerald-600 transition-colors">{service.title}</h2>
-                        <p className="text-sm text-slate-500 line-clamp-2 mb-3">{service.description}</p>
-                        <div className="flex items-center gap-3 text-xs text-slate-400">
+                        <h2 className="font-semibold text-[#0B0F0C] mb-1 group-hover:text-[#14861F] transition-colors">{service.title}</h2>
+                        <p className="text-sm text-[#6A716B] line-clamp-2 mb-3">{service.description}</p>
+                        <div className="flex items-center gap-3 text-xs text-[#6A716B]">
                           <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{service.delivery_days} days</span>
                           <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" />{service.views || 0} views</span>
                           <span className="flex items-center gap-1"><ShoppingCart className="w-3.5 h-3.5" />{service.orders || 0} orders</span>
@@ -347,9 +347,9 @@ export function ServicesCatalogPage() {
                         </div>
                       </div>
                       <div className="text-right ml-4 shrink-0">
-                        <span className="block text-[10px] uppercase tracking-wide text-slate-400 font-semibold leading-none mb-1">From</span>
-                        <span className="text-xl font-bold text-emerald-600 leading-tight">{formatCurrency(serviceFromPrice(service))}</span>
-                        <span className="text-xs text-slate-400 block mt-1">{packageCount(service) >= 3 ? `${packageCount(service)} packages` : 'Packaged service'}</span>
+                        <span className="block text-[10px] uppercase tracking-wide text-[#6A716B] font-semibold leading-none mb-1">From</span>
+                        <span className="text-xl font-bold text-[#14861F] leading-tight">{formatCurrency(serviceFromPrice(service))}</span>
+                        <span className="text-xs text-[#6A716B] block mt-1">{packageCount(service) >= 3 ? `${packageCount(service)} packages` : 'Packaged service'}</span>
                       </div>
                     </div>
                   </div>

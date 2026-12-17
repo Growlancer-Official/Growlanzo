@@ -84,8 +84,8 @@ export function DebugPage() {
         </div>
 
         {envVars.url === '✅ Set' && envVars.key === '✅ Set' && (
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-            <p className="text-sm text-slate-600">
+          <div className="bg-[#F7F6F2] border border-[#E6E3DB] rounded-2xl p-6">
+            <p className="text-sm text-[#6A716B]">
               All environment variables are configured. Sign in through the normal login flow to test authentication.
             </p>
           </div>

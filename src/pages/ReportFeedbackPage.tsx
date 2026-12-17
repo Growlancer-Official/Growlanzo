@@ -35,7 +35,7 @@ const REPORT_TYPES: { id: ReportType; label: string; icon: typeof Bug; desc: str
 ];
 
 const PRIORITIES: { id: Priority; label: string; color: string }[] = [
-  { id: 'low', label: 'Low', color: 'bg-slate-100 text-slate-600 border-slate-200' },
+  { id: 'low', label: 'Low', color: 'bg-[#F7F6F2] text-[#6A716B] border-[#E6E3DB]' },
   { id: 'medium', label: 'Medium', color: 'bg-amber-50 text-amber-700 border-amber-200' },
   { id: 'high', label: 'High', color: 'bg-orange-50 text-orange-700 border-orange-200' },
   { id: 'critical', label: 'Critical', color: 'bg-red-50 text-red-700 border-red-200' },
@@ -118,13 +118,13 @@ export function ReportFeedbackPage() {
   // ── Success state ──
   if (successId) {
     return (
-      <div className="min-h-screen bg-slate-50 font-sans pb-24">
+      <div className="min-h-screen bg-[#F7F6F2] font-sans pb-24">
         <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
           <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
             <Link to="/" className="flex items-center gap-3 group">
               <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
             </Link>
-            <Link to="/" className="flex items-center gap-1.5 py-1 text-sm font-bold text-slate-600 hover:text-emerald-600 transition-colors">
+            <Link to="/" className="flex items-center gap-1.5 py-1 text-sm font-bold text-[#6A716B] hover:text-[#14861F] transition-colors">
               <ArrowLeft className="w-4 h-4" />
               Back to Home
             </Link>
@@ -132,28 +132,28 @@ export function ReportFeedbackPage() {
         </header>
 
         <main className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
-          <div className="bg-white rounded-xl border border-slate-100  p-4 sm:p-12 text-center">
-            <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3 animate-workflow-glow">
-              <CheckCircle2 className="w-10 h-10 text-emerald-600" />
+          <div className="bg-white rounded-xl border border-[#F7F6F2]  p-4 sm:p-12 text-center">
+            <div className="w-20 h-20 bg-[#EAF5EA] rounded-full flex items-center justify-center mx-auto mb-3 animate-workflow-glow">
+              <CheckCircle2 className="w-10 h-10 text-[#14861F]" />
             </div>
-            <h1 className="font-display text-3xl font-black text-slate-900 mb-3">Report submitted!</h1>
-            <p className="text-slate-500 max-w-md mx-auto mb-3">
+            <h1 className="font-display text-3xl font-black text-[#0B0F0C] mb-3">Report submitted!</h1>
+            <p className="text-[#6A716B] max-w-md mx-auto mb-3">
               Thank you for helping us improve Growlanzo. Our team will review your report and reply if a response is needed.
             </p>
-            <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl mb-3">
-              <span className="text-sm text-slate-500">Reference ID:</span>
-              <span className="font-mono font-bold text-emerald-700 text-sm">{successId.slice(0, 8)}</span>
+            <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl mb-3">
+              <span className="text-sm text-[#6A716B]">Reference ID:</span>
+              <span className="font-mono font-bold text-[#14861F] text-sm">{successId.slice(0, 8)}</span>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 to="/"
-                className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all  "
+                className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-bold rounded-xl hover:bg-[#14861F] transition-all  "
               >
                 Back to Home
               </Link>
               <button
                 onClick={() => window.location.reload()}
-                className="inline-flex items-center justify-center gap-3 px-6 py-3 border border-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-50 transition-colors"
+                className="inline-flex items-center justify-center gap-3 px-6 py-3 border border-[#E6E3DB] text-[#0B0F0C] font-bold rounded-xl hover:bg-[#F7F6F2] transition-colors"
               >
                 Submit Another
               </button>
@@ -165,14 +165,14 @@ export function ReportFeedbackPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans pb-24">
+    <div className="min-h-screen bg-[#F7F6F2] font-sans pb-24">
       {/* Header */}
       <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
           </Link>
-          <Link to="/" className="flex items-center gap-1.5 py-1 text-sm font-bold text-slate-600 hover:text-emerald-600 transition-colors">
+          <Link to="/" className="flex items-center gap-1.5 py-1 text-sm font-bold text-[#6A716B] hover:text-[#14861F] transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to Home
           </Link>
@@ -180,19 +180,19 @@ export function ReportFeedbackPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="gz-hero relative py-16 sm:py-20 overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full -ml-20 -mb-20"></div>
+      <section className="gz-hero relative py-16 sm:py-20 overflow-hidden  from-[#0B0F0C]  to-[#0B0F0C] text-white border-b border-white/10">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#24BA35] rounded-full -mr-20 -mt-20"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#24BA35] rounded-full -ml-20 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
-          <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
+          <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-[#24BA35] text-[#E6E3DB] font-bold rounded-full border border-[#24BA35] text-xs uppercase tracking-wider">
             <Star className="w-4 h-4 animate-pulse" />
             Report & Feedback
           </span>
           <h1 className="font-display text-4xl sm:text-5xl font-black tracking-tight leading-none">
-            Help us make Growlanzo <span className="text-emerald-300">better</span>
+            Help us make Growlanzo <span className="text-[#E6E3DB]">better</span>
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-medium leading-relaxed">
+          <p className="text-[#E6E3DB] text-sm sm:text-base max-w-2xl mx-auto font-medium leading-relaxed">
             Found a bug? Have an idea? Share it with our team — every report helps us build the #1 freelancing platform.
             Reports go straight to our team inbox and are reviewed in real time.
           </p>
@@ -204,48 +204,48 @@ export function ReportFeedbackPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 items-start">
           {/* Left: Info cards */}
           <div className="lg:col-span-1 space-y-4">
-            <div className="bg-white rounded-xl border border-slate-200 p-3  hover:border-emerald-200 transition-colors">
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-3  hover:border-[#E6E3DB] transition-colors">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
-                  <Clock className="w-5 h-5 text-emerald-600" />
+                <div className="w-10 h-10 rounded-xl bg-[#EAF5EA] flex items-center justify-center">
+                  <Clock className="w-5 h-5 text-[#14861F]" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-slate-900 text-sm">Reviewed Quickly</h2>
-                  <p className="text-xs text-slate-500">Our team triages reports daily</p>
+                  <h2 className="font-bold text-[#0B0F0C] text-sm">Reviewed Quickly</h2>
+                  <p className="text-xs text-[#6A716B]">Our team triages reports daily</p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl border border-slate-200 p-3  hover:border-emerald-200 transition-colors">
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-3  hover:border-[#E6E3DB] transition-colors">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] flex items-center justify-center">
                   <Zap className="w-5 h-5 text-blue-600" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-slate-900 text-sm">Direct to Team</h2>
-                  <p className="text-xs text-slate-500">Delivered straight to our team</p>
+                  <h2 className="font-bold text-[#0B0F0C] text-sm">Direct to Team</h2>
+                  <p className="text-xs text-[#6A716B]">Delivered straight to our team</p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl border border-slate-200 p-3  hover:border-emerald-200 transition-colors">
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-3  hover:border-[#E6E3DB] transition-colors">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] flex items-center justify-center">
                   <Lock className="w-5 h-5 text-purple-600" />
                 </div>
                 <div>
-                  <h2 className="font-bold text-slate-900 text-sm">Private & Secure</h2>
-                  <p className="text-xs text-slate-500">Your details stay confidential</p>
+                  <h2 className="font-bold text-[#0B0F0C] text-sm">Private & Secure</h2>
+                  <p className="text-xs text-[#6A716B]">Your details stay confidential</p>
                 </div>
               </div>
             </div>
 
             {/* Support stays in the product: a report becomes a saved ticket. */}
-            <div className="bg-gradient-to-br bg-[#F7F6F2] rounded-xl p-3 border border-emerald-100 ">
-              <h2 className="font-bold text-slate-900 text-sm mb-2 flex items-center gap-3">
-                <Headphones className="w-4 h-4 text-emerald-600" /> Need a reply?
+            <div className=" bg-[#F7F6F2] rounded-xl p-3 border border-[#EAF5EA] ">
+              <h2 className="font-bold text-[#0B0F0C] text-sm mb-2 flex items-center gap-3">
+                <Headphones className="w-4 h-4 text-[#14861F]" /> Need a reply?
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#6A716B]">
                 Open a support ticket from your dashboard. The conversation is saved and the team
                 follows up in the same thread, so you never wait on an external channel.
               </p>
@@ -254,10 +254,10 @@ export function ReportFeedbackPage() {
 
           {/* Right: Form */}
           <div className="lg:col-span-2">
-            <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-slate-100  p-3 sm:p-4 space-y-3">
+            <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-[#F7F6F2]  p-3 sm:p-4 space-y-3">
               {/* Report Type */}
               <div>
-                <label className="block text-sm font-bold text-slate-900 mb-3">What would you like to share?</label>
+                <label className="block text-sm font-bold text-[#0B0F0C] mb-3">What would you like to share?</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {REPORT_TYPES.map((t) => (
                     <button
@@ -266,18 +266,18 @@ export function ReportFeedbackPage() {
                       onClick={() => setReportType(t.id)}
                       className={`flex items-start gap-3 p-4 rounded-xl border-2 text-left transition-all ${
                         reportType === t.id
-                          ? 'border-emerald-500 bg-emerald-50/60 '
-                          : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                          ? 'border-[#24BA35] bg-[#EAF5EA] '
+                          : 'border-[#E6E3DB] hover:border-[#E6E3DB] hover:bg-[#F7F6F2]'
                       }`}
                     >
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                        reportType === t.id ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'
+                        reportType === t.id ? 'bg-[#14861F] text-white' : 'bg-[#F7F6F2] text-[#6A716B]'
                       }`}>
                         <t.icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <p className="font-bold text-slate-900 text-sm">{t.label}</p>
-                        <p className="text-xs text-slate-500 leading-snug mt-0.5">{t.desc}</p>
+                        <p className="font-bold text-[#0B0F0C] text-sm">{t.label}</p>
+                        <p className="text-xs text-[#6A716B] leading-snug mt-0.5">{t.desc}</p>
                       </div>
                     </button>
                   ))}
@@ -287,7 +287,7 @@ export function ReportFeedbackPage() {
               {/* Priority (only for bugs/security) */}
               {(reportType === 'bug' || reportType === 'security') && (
                 <div>
-                  <label className="block text-sm font-bold text-slate-900 mb-3">How urgent is it?</label>
+                  <label className="block text-sm font-bold text-[#0B0F0C] mb-3">How urgent is it?</label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {PRIORITIES.map((p) => (
                       <button
@@ -297,7 +297,7 @@ export function ReportFeedbackPage() {
                         className={`px-4 py-2.5 rounded-xl border-2 text-sm font-semibold transition-all ${
                           priority === p.id
                             ? `${p.color} border-current `
-                            : 'border-slate-200 text-slate-500 hover:border-slate-300'
+                            : 'border-[#E6E3DB] text-[#6A716B] hover:border-[#E6E3DB]'
                         }`}
                       >
                         {p.label}
@@ -309,12 +309,12 @@ export function ReportFeedbackPage() {
 
               {/* Category */}
               <div>
-                <label htmlFor="report-category" className="block text-sm font-bold text-slate-900 mb-2">Category <span className="text-slate-400 font-normal">(optional)</span></label>
+                <label htmlFor="report-category" className="block text-sm font-bold text-[#0B0F0C] mb-2">Category <span className="text-[#6A716B] font-normal">(optional)</span></label>
                 <select
                   id="report-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all bg-white"
                 >
                   <option value="">Select an area of the platform…</option>
                   {CATEGORIES.map((c) => (
@@ -325,7 +325,7 @@ export function ReportFeedbackPage() {
 
               {/* Title */}
               <div>
-                <label htmlFor="report-title" className="block text-sm font-bold text-slate-900 mb-2">Short title <span className="text-red-500">*</span></label>
+                <label htmlFor="report-title" className="block text-sm font-bold text-[#0B0F0C] mb-2">Short title <span className="text-red-500">*</span></label>
                 <input
                   type="text"
                   id="report-title"
@@ -333,12 +333,12 @@ export function ReportFeedbackPage() {
                   onChange={(e) => setTitle(e.target.value)}
                   maxLength={120}
                   placeholder={reportType === 'bug' ? 'e.g. Chat messages fail to send on the workspace' : reportType === 'feature' ? 'e.g. Dark mode for the dashboard' : 'Summarize in a few words'}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Text input" />
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="Text input" />
               </div>
 
               {/* Description */}
               <div>
-                <label htmlFor="report-details" className="block text-sm font-bold text-slate-900 mb-2">Details <span className="text-red-500">*</span></label>
+                <label htmlFor="report-details" className="block text-sm font-bold text-[#0B0F0C] mb-2">Details <span className="text-red-500">*</span></label>
                 <textarea
                   id="report-details"
                   value={description}
@@ -348,37 +348,37 @@ export function ReportFeedbackPage() {
                   placeholder={reportType === 'bug'
                     ? 'What did you expect? What happened instead? Any steps to reproduce, screenshots or error messages you can share?'
                     : 'Tell us everything — the more detail, the better we can act on it.'}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none" aria-label="Text area" />
-                <p className="text-xs text-slate-400 mt-1 text-right">{description.length}/5000</p>
+                  className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all resize-none" aria-label="Text area" />
+                <p className="text-xs text-[#6A716B] mt-1 text-right">{description.length}/5000</p>
               </div>
 
               {/* Contact email */}
               <div>
-                <label htmlFor="report-email" className="block text-sm font-bold text-slate-900 mb-2">
-                  Contact email <span className="text-slate-400 font-normal">(optional — for follow-ups)</span>
+                <label htmlFor="report-email" className="block text-sm font-bold text-[#0B0F0C] mb-2">
+                  Contact email <span className="text-[#6A716B] font-normal">(optional — for follow-ups)</span>
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
                   <input
                     type="email"
                     id="report-email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="you@example.com" />
+                    className="w-full pl-12 pr-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="you@example.com" />
                 </div>
               </div>
 
               {/* Context toggle */}
-              <label className="flex items-start gap-3 p-4 bg-slate-50 rounded-xl cursor-pointer">
+              <label className="flex items-start gap-3 p-4 bg-[#F7F6F2] rounded-xl cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeContext}
                   onChange={(e) => setIncludeContext(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 text-emerald-600 rounded border-slate-300" aria-label="Checkbox" />
+                  className="w-4 h-4 mt-0.5 text-[#14861F] rounded border-[#E6E3DB]" aria-label="Checkbox" />
                 <div>
-                  <p className="font-medium text-slate-900 text-sm">Include technical context</p>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="font-medium text-[#0B0F0C] text-sm">Include technical context</p>
+                  <p className="text-xs text-[#6A716B] mt-0.5">
                     Attach the page you were on and your browser details — this helps us reproduce issues faster.
                   </p>
                 </div>
@@ -394,14 +394,14 @@ export function ReportFeedbackPage() {
 
               {/* Submit */}
               <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between pt-2">
-                <p className="text-xs text-slate-400 flex items-center gap-1.5">
+                <p className="text-xs text-[#6A716B] flex items-center gap-1.5">
                   <ThumbsUp className="w-4 h-4" />
                   Every report is read by the Growlanzo team
                 </p>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all   disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-[#14861F] text-white font-bold rounded-xl hover:bg-[#14861F] transition-all   disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {submitting ? (
                     <>

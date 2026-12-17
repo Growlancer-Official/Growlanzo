@@ -21,14 +21,14 @@ function RoleIcon({ icon, className }: { icon: string; className?: string }) {
 function roleColorClasses(color: string) {
   const palette: Record<string, { bg: string; text: string; light: string; border: string; ring: string; gradient: string; badgeBg: string; badgeText: string }> = {
     emerald: {
-      bg: 'bg-emerald-600',
-      text: 'text-emerald-600',
-      light: 'bg-emerald-50',
-      border: 'border-emerald-200',
-      ring: 'ring-emerald-500/20',
+      bg: 'bg-[#14861F]',
+      text: 'text-[#14861F]',
+      light: 'bg-[#EAF5EA]',
+      border: 'border-[#E6E3DB]',
+      ring: 'ring-[#24BA35]',
       gradient: 'bg-[#14861F]',
-      badgeBg: 'bg-emerald-100',
-      badgeText: 'text-emerald-700',
+      badgeBg: 'bg-[#EAF5EA]',
+      badgeText: 'text-[#14861F]',
     },
     blue: {
       bg: 'bg-blue-600',
@@ -81,7 +81,7 @@ function RoleCard({
   return (
     <div
       className={`bg-white rounded-xl border-2 transition-all duration-300 ${
-        isExpanded ? 'border-emerald-300 ' : 'border-slate-200 hover:border-slate-300 '
+        isExpanded ? 'border-[#E6E3DB] ' : 'border-[#E6E3DB] hover:border-[#E6E3DB] '
       }`}
     >
       {/* Card Header */}
@@ -93,23 +93,23 @@ function RoleCard({
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                <h3 className="font-display text-xl font-bold text-slate-900">{role.name}</h3>
+                <h3 className="font-display text-xl font-bold text-[#0B0F0C]">{role.name}</h3>
                 <span className={`text-xs px-2.5 py-0.5 ${c.badgeBg} ${c.badgeText} font-bold rounded-full`}>
                   {role.department}
                 </span>
               </div>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-2xl">{role.summary}</p>
-              <div className="mt-3 flex flex-wrap gap-3 text-xs text-slate-500 font-medium">
+              <p className="mt-2 text-sm text-[#6A716B] leading-relaxed max-w-2xl">{role.summary}</p>
+              <div className="mt-3 flex flex-wrap gap-3 text-xs text-[#6A716B] font-medium">
                 <span className="flex items-center gap-1">
-                  <Clock className="w-4 h-4 text-slate-400" />
+                  <Clock className="w-4 h-4 text-[#6A716B]" />
                   {role.commitment}
                 </span>
                 <span className="flex items-center gap-1">
-                  <Calendar className="w-4 h-4 text-slate-400" />
+                  <Calendar className="w-4 h-4 text-[#6A716B]" />
                   {role.duration}
                 </span>
                 <span className="flex items-center gap-1">
-                  <Globe className="w-4 h-4 text-slate-400" />
+                  <Globe className="w-4 h-4 text-[#6A716B]" />
                   Remote (India)
                 </span>
               </div>
@@ -128,14 +128,14 @@ function RoleCard({
               <Send className="ml-2 w-4 h-4" />
             </button>
           ) : (
-            <div className="inline-flex items-center gap-3 h-11 px-6 rounded-xl bg-slate-200 text-slate-500 font-bold text-sm cursor-not-allowed">
+            <div className="inline-flex items-center gap-3 h-11 px-6 rounded-xl bg-[#E6E3DB] text-[#6A716B] font-bold text-sm cursor-not-allowed">
               <Lock className="w-4 h-4" />
               Applications Closed
             </div>
           )}
           <button
             onClick={onToggle}
-            className="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-white text-slate-700 font-bold border border-slate-200 hover:bg-slate-50 transition-all text-sm"
+            className="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-white text-[#0B0F0C] font-bold border border-[#E6E3DB] hover:bg-[#F7F6F2] transition-all text-sm"
           >
             {isExpanded ? (
               <>View Less <ChevronUp className="ml-1.5 w-4 h-4" /></>
@@ -148,17 +148,17 @@ function RoleCard({
 
       {/* Expanded Details */}
       {isExpanded && (
-        <div className="border-t border-slate-100 px-6 sm:px-8 py-6 space-y-8 animate-fade-in">
+        <div className="border-t border-[#F7F6F2] px-6 sm:px-8 py-6 space-y-8 animate-fade-in">
           {/* Responsibilities */}
           <div>
-            <h4 className="font-bold text-slate-900 text-sm mb-3 flex items-center gap-3">
-              <Briefcase className="w-4 h-4 text-emerald-600" />
+            <h4 className="font-bold text-[#0B0F0C] text-sm mb-3 flex items-center gap-3">
+              <Briefcase className="w-4 h-4 text-[#14861F]" />
               Responsibilities
             </h4>
             <ul className="space-y-4">
               {role.responsibilities.map((r, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+                <li key={i} className="flex items-start gap-3 text-sm text-[#6A716B]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#24BA35] mt-2 shrink-0" />
                   {r}
                 </li>
               ))}
@@ -168,27 +168,27 @@ function RoleCard({
           {/* Skills Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <h4 className="font-bold text-slate-900 text-sm mb-3 flex items-center gap-3">
-                <Target className="w-4 h-4 text-emerald-600" />
+              <h4 className="font-bold text-[#0B0F0C] text-sm mb-3 flex items-center gap-3">
+                <Target className="w-4 h-4 text-[#14861F]" />
                 Required Skills
               </h4>
               <ul className="space-y-4">
                 {role.requiredSkills.map((s, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                  <li key={i} className="flex items-start gap-3 text-sm text-[#6A716B]">
+                    <CheckCircle2 className="w-4 h-4 text-[#24BA35] shrink-0 mt-0.5" />
                     {s}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-slate-900 text-sm mb-3 flex items-center gap-3">
+              <h4 className="font-bold text-[#0B0F0C] text-sm mb-3 flex items-center gap-3">
                 <Lightbulb className="w-4 h-4 text-amber-500" />
                 Preferred Skills
               </h4>
               <ul className="space-y-4">
                 {role.preferredSkills.map((s, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
+                  <li key={i} className="flex items-start gap-3 text-sm text-[#6A716B]">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-400 mt-2 shrink-0" />
                     {s}
                   </li>
@@ -199,13 +199,13 @@ function RoleCard({
 
           {/* Tools */}
           <div>
-            <h4 className="font-bold text-slate-900 text-sm mb-3 flex items-center gap-3">
-              <Code className="w-4 h-4 text-slate-600" />
+            <h4 className="font-bold text-[#0B0F0C] text-sm mb-3 flex items-center gap-3">
+              <Code className="w-4 h-4 text-[#6A716B]" />
               Tools &amp; Technologies
             </h4>
             <div className="flex flex-wrap gap-3">
               {role.tools.map((t, i) => (
-                <span key={i} className="text-xs px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium">
+                <span key={i} className="text-xs px-3 py-1.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-lg text-[#0B0F0C] font-medium">
                   {t}
                 </span>
               ))}
@@ -214,14 +214,14 @@ function RoleCard({
 
           {/* Expected Outcomes */}
           <div>
-            <h4 className="font-bold text-slate-900 text-sm mb-3 flex items-center gap-3">
-              <Award className="w-4 h-4 text-emerald-600" />
+            <h4 className="font-bold text-[#0B0F0C] text-sm mb-3 flex items-center gap-3">
+              <Award className="w-4 h-4 text-[#14861F]" />
               Expected Outcomes (8 weeks)
             </h4>
             <ul className="space-y-4">
               {role.outcomes.map((o, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                <li key={i} className="flex items-start gap-3 text-sm text-[#6A716B]">
+                  <CheckCircle2 className="w-4 h-4 text-[#24BA35] shrink-0 mt-0.5" />
                   {o}
                 </li>
               ))}
@@ -230,14 +230,14 @@ function RoleCard({
 
           {/* Learning */}
           <div>
-            <h4 className="font-bold text-slate-900 text-sm mb-3 flex items-center gap-3">
-              <BookOpen className="w-4 h-4 text-emerald-600" />
+            <h4 className="font-bold text-[#0B0F0C] text-sm mb-3 flex items-center gap-3">
+              <BookOpen className="w-4 h-4 text-[#14861F]" />
               Learning Opportunities
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {role.learningOpportunities.map((l, i) => (
-                <div key={i} className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 rounded-xl px-4 py-3 border border-slate-100">
-                  <Sparkles className="w-4 h-4 text-emerald-500 shrink-0" />
+                <div key={i} className="flex items-center gap-3 text-sm text-[#6A716B] bg-[#F7F6F2] rounded-xl px-4 py-3 border border-[#F7F6F2]">
+                  <Sparkles className="w-4 h-4 text-[#24BA35] shrink-0" />
                   {l}
                 </div>
               ))}
@@ -343,24 +343,24 @@ function ApplicationForm({
 
   return (
     <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 ">
-      <div className="bg-white rounded-[2.5rem] w-full max-w-2xl max-h-[90vh] overflow-y-auto  border border-slate-100">
+      <div className="bg-white rounded-[2.5rem] w-full max-w-2xl max-h-[90vh] overflow-y-auto  border border-[#F7F6F2]">
         {/* Header */}
-        <div className="flex items-center justify-between p-3 border-b border-slate-100 sticky top-0 bg-white z-10 rounded-t-[2.5rem]">
+        <div className="flex items-center justify-between p-3 border-b border-[#F7F6F2] sticky top-0 bg-white z-10 rounded-t-[2.5rem]">
           <div className="flex items-center gap-3">
             <div className={`h-10 w-10 rounded-xl ${c.bg} flex items-center justify-center`}>
               <RoleIcon icon={role.icon} className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-lg text-slate-900">Apply for {role.shortTitle}</h3>
-              <p className="text-xs text-slate-500">{role.department} • {role.duration}</p>
+              <h3 className="font-display font-bold text-lg text-[#0B0F0C]">Apply for {role.shortTitle}</h3>
+              <p className="text-xs text-[#6A716B]">{role.department} • {role.duration}</p>
             </div>
           </div>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="w-11 h-11 rounded-full border border-slate-200 hover:bg-slate-50 flex items-center justify-center transition-colors"
+            className="w-11 h-11 rounded-full border border-[#E6E3DB] hover:bg-[#F7F6F2] flex items-center justify-center transition-colors"
           >
-            <X className="w-4 h-4 text-slate-400" />
+            <X className="w-4 h-4 text-[#6A716B]" />
           </button>
         </div>
 
@@ -368,28 +368,28 @@ function ApplicationForm({
         <div className="p-3">
           {step === 'success' ? (
             <div className="text-center py-4 space-y-3">
-              <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mx-auto ">
-                <CheckCircle className="w-10 h-10 text-emerald-600" />
+              <div className="w-20 h-20 rounded-full bg-[#EAF5EA] flex items-center justify-center mx-auto ">
+                <CheckCircle className="w-10 h-10 text-[#14861F]" />
               </div>
               <div>
-                <h4 className="font-display font-bold text-2xl text-slate-900">Application Submitted!</h4>
-                <p className="text-slate-500 text-sm max-w-md mx-auto mt-3 leading-relaxed">
-                  Thank you for applying to the <span className="font-bold text-slate-700">{role.name}</span> position.
+                <h4 className="font-display font-bold text-2xl text-[#0B0F0C]">Application Submitted!</h4>
+                <p className="text-[#6A716B] text-sm max-w-md mx-auto mt-3 leading-relaxed">
+                  Thank you for applying to the <span className="font-bold text-[#0B0F0C]">{role.name}</span> position.
                   Our team will review your application and reach out to you at{' '}
-                  <span className="font-bold text-slate-700">{email}</span> within 5–7 business days.
+                  <span className="font-bold text-[#0B0F0C]">{email}</span> within 5–7 business days.
                 </p>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 max-w-sm mx-auto text-left">
-                <h5 className="font-bold text-xs text-slate-500 uppercase tracking-wider mb-2">What happens next?</h5>
-                <ol className="space-y-4 text-sm text-slate-600">
-                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span>Application review (3–5 days)</li>
-                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span>Interview invitation (single round)</li>
-                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span>Onboarding &amp; start</li>
+              <div className="bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl p-4 max-w-sm mx-auto text-left">
+                <h5 className="font-bold text-xs text-[#6A716B] uppercase tracking-wider mb-2">What happens next?</h5>
+                <ol className="space-y-4 text-sm text-[#6A716B]">
+                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-[#24BA35] shrink-0"></span>Application review (3–5 days)</li>
+                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-[#24BA35] shrink-0"></span>Interview invitation (single round)</li>
+                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-[#24BA35] shrink-0"></span>Onboarding &amp; start</li>
                 </ol>
               </div>
               <button
                 onClick={onClose}
-                className="h-11 px-8 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 transition-all text-sm"
+                className="h-11 px-8 rounded-xl bg-[#F7F6F2] text-[#0B0F0C] font-bold hover:bg-[#E6E3DB] transition-all text-sm"
               >
                 Close
               </button>
@@ -404,13 +404,13 @@ function ApplicationForm({
 
               {/* Section: Personal Info */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#6A716B] mb-3 flex items-center gap-3">
                   <User className="w-4 h-4" />
                   Personal Information
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">
                       Full Name <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -419,10 +419,10 @@ function ApplicationForm({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. Your full name"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. Your full name" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="e.g. Your full name" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">
                       Email <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -431,60 +431,60 @@ function ApplicationForm({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="e.g. you@example.com"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. you@example.com" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="e.g. you@example.com" />
                   </div>                  <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">
                       Phone (optional)</label>
                     <input
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="e.g. +1 555 123 4567"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. +1 555 123 4567" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="e.g. +1 555 123 4567" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Country (optional)</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">Country (optional)</label>
                     <input
                       type="text"
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
                       placeholder="e.g. India, USA, UK"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. India, USA, UK" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="e.g. India, USA, UK" />
                   </div>
                 </div>
               </div>
 
               {/* Section: Education */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#6A716B] mb-3 flex items-center gap-3">
                   <GraduationCap className="w-4 h-4" />
                   Education &amp; Background
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">College / University (optional)</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">College / University (optional)</label>
                     <input
                       type="text"
                       value={university}
                       onChange={(e) => setUniversity(e.target.value)}
                       placeholder="e.g. MIT, Stanford, Delhi University"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. MIT, Stanford, Delhi University" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="e.g. MIT, Stanford, Delhi University" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Degree (optional)</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">Degree (optional)</label>
                     <input
                       type="text"
                       value={degree}
                       onChange={(e) => setDegree(e.target.value)}
                       placeholder="e.g. B.Tech, B.Sc, MCA"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="e.g. B.Tech, B.Sc, MCA" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="e.g. B.Tech, B.Sc, MCA" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Graduation Year (optional)</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">Graduation Year (optional)</label>
                     <select
                       value={graduationYear}
                       onChange={(e) => setGraduationYear(e.target.value)}
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all"
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all"
                     >
                       <option value="">Select Year</option>
                       {Array.from({ length: 10 }, (_, i) => (new Date().getFullYear() + i - 2).toString()).map(y => (
@@ -494,26 +494,26 @@ function ApplicationForm({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Google Meet Email (optional)</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">Google Meet Email (optional)</label>
                     <input
                       type="email"
                       value={googleMeetLink}
                       onChange={(e) => setGoogleMeetLink(e.target.value)}
                       placeholder="your.email@gmail.com (for interview scheduling)"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="your.email@gmail.com (for interview scheduling)" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="your.email@gmail.com (for interview scheduling)" />
                   </div>
                 </div>
               </div>
 
               {/* Section: Links */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#6A716B] mb-3 flex items-center gap-3">
                   <Link2 className="w-4 h-4" />
                   Portfolio &amp; Links
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">
                       LinkedIn Profile <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -522,19 +522,19 @@ function ApplicationForm({
                       value={linkedinUrl}
                       onChange={(e) => setLinkedinUrl(e.target.value)}
                       placeholder="https://linkedin.com/in/username"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="https://linkedin.com/in/username" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="https://linkedin.com/in/username" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">GitHub Profile (optional)</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">GitHub Profile (optional)</label>
                     <input
                       type="url"
                       value={githubUrl}
                       onChange={(e) => setGithubUrl(e.target.value)}
                       placeholder="https://github.com/username"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="https://github.com/username" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="https://github.com/username" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">
                       Portfolio / GitHub Link <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -543,29 +543,29 @@ function ApplicationForm({
                       value={portfolioUrl}
                       onChange={(e) => setPortfolioUrl(e.target.value)}
                       placeholder="https://github.com/username or https://myportfolio.com"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="https://github.com/username or https://myportfolio.com" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="https://github.com/username or https://myportfolio.com" />
                   </div>
                 </div>
               </div>
 
               {/* Section: Resume */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#6A716B] mb-3 flex items-center gap-3">
                   <FileText className="w-4 h-4" />
                   Resume
                 </h4>
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Upload Resume (PDF only, max 10MB)</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">Upload Resume (PDF only, max 10MB)</label>
                     <div className="flex items-center gap-3">
-                      <label className="flex-1 flex items-center gap-3 px-4 py-3 bg-slate-50 border-2 border-dashed border-slate-200 rounded-xl cursor-pointer hover:border-emerald-400 hover:bg-emerald-50/30 transition-all">
-                        <Upload className="w-5 h-5 text-slate-400" />
+                      <label className="flex-1 flex items-center gap-3 px-4 py-3 bg-[#F7F6F2] border-2 border-dashed border-[#E6E3DB] rounded-xl cursor-pointer hover:border-[#24BA35] hover:bg-[#EAF5EA] transition-all">
+                        <Upload className="w-5 h-5 text-[#6A716B]" />
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm text-slate-600 font-medium">
+                          <p className="text-sm text-[#6A716B] font-medium">
                             {resumeFile ? resumeFile.name : 'Click to upload PDF'}
                           </p>
                           {resumeFile && (
-                            <p className="text-xs text-slate-400">
+                            <p className="text-xs text-[#6A716B]">
                               {(resumeFile.size / 1024 / 1024).toFixed(1)} MB
                             </p>
                           )}
@@ -574,9 +574,9 @@ function ApplicationForm({
                           <button
                             type="button"
                             onClick={(e) => { e.preventDefault(); setResumeFile(null); }}
-                            className="p-1 hover:bg-slate-200 rounded-full transition-colors min-h-11 min-w-11"
+                            className="p-1 hover:bg-[#E6E3DB] rounded-full transition-colors min-h-11 min-w-11"
                           >
-                            <X className="w-4 h-4 text-slate-400" />
+                            <X className="w-4 h-4 text-[#6A716B]" />
                           </button>
                         )}
                         <input
@@ -598,27 +598,27 @@ function ApplicationForm({
                   </div>
                   <div className="relative">
                     <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-slate-200" />
+                      <div className="w-full border-t border-[#E6E3DB]" />
                     </div>
                     <div className="relative flex justify-center text-xs">
-                      <span className="bg-white px-2 text-slate-400">OR</span>
+                      <span className="bg-white px-2 text-[#6A716B]">OR</span>
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Resume Link (Google Drive, Dropbox) — optional</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">Resume Link (Google Drive, Dropbox) — optional</label>
                     <input
                       type="url"
                       value={resumeUrl}
                       onChange={(e) => setResumeUrl(e.target.value)}
                       placeholder="https://drive.google.com/your-resume"
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="https://drive.google.com/your-resume" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="https://drive.google.com/your-resume" />
                   </div>
                 </div>
               </div>
 
               {/* Section: Cover Letter */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#6A716B] mb-3 flex items-center gap-3">
                   <FileText className="w-4 h-4" />
                   Cover Letter <span className="text-red-400">*</span>
                 </h4>
@@ -628,35 +628,35 @@ function ApplicationForm({
                   value={coverLetter}
                   onChange={(e) => setCoverLetter(e.target.value)}
                   placeholder="Tell us about your background, relevant experience, and why you're interested in this internship..."
-                  className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all resize-none" aria-label="Tell us about your background, relevant experience, and why you're interested in this internship..." />
+                  className="w-full p-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all resize-none" aria-label="Tell us about your background, relevant experience, and why you're interested in this internship..." />
               </div>
 
               {/* Section: Motivation */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#6A716B] mb-3 flex items-center gap-3">
                   <Sparkles className="w-4 h-4" />
                   Motivation
                 </h4>
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Why Growlanzo? (optional)</label>
+                  <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">Why Growlanzo? (optional)</label>
                   <textarea
                     rows={3}
                     value={whyGrowlanzo}
                     onChange={(e) => setWhyGrowlanzo(e.target.value)}
                     placeholder="What excites you about working at an early-stage startup? What do you hope to learn?"
-                    className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all resize-none" aria-label="What excites you about working at an early-stage startup? What do you hope to learn?" />
+                    className="w-full p-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all resize-none" aria-label="What excites you about working at an early-stage startup? What do you hope to learn?" />
                 </div>
               </div>
 
               {/* Section: Availability */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#6A716B] mb-3 flex items-center gap-3">
                   <Calendar className="w-4 h-4" />
                   Availability
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Weekly Hours</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">Weekly Hours</label>
                     <div className="flex items-center gap-3">
                       <input
                         type="range"
@@ -666,24 +666,24 @@ function ApplicationForm({
                         value={weeklyAvailability}
                         onChange={(e) => setWeeklyAvailability(Number(e.target.value))}
                         className="flex-1 accent-emerald-600" aria-label="Text input" />
-                      <span className="text-sm font-bold text-slate-700 w-8 text-right">{weeklyAvailability}h</span>
+                      <span className="text-sm font-bold text-[#0B0F0C] w-8 text-right">{weeklyAvailability}h</span>
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Available From (optional)</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">Available From (optional)</label>
                     <input
                       type="date"
                       value={availableFrom}
                       onChange={(e) => setAvailableFrom(e.target.value)}
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="Date" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="Date" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Available To (optional)</label>
+                    <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-1.5">Available To (optional)</label>
                     <input
                       type="date"
                       value={availableTo}
                       onChange={(e) => setAvailableTo(e.target.value)}
-                      className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all" aria-label="Date" />
+                      className="w-full h-11 px-4 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] text-sm transition-all" aria-label="Date" />
                   </div>
                 </div>
               </div>
@@ -707,7 +707,7 @@ function ApplicationForm({
                 )}
               </button>
 
-              <p className="text-xs text-slate-400 text-center">
+              <p className="text-xs text-[#6A716B] text-center">
                 By submitting, you agree that Growlanzo may store and process your application data.
               </p>
             </form>
@@ -757,20 +757,20 @@ const FAQS = [
 function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-slate-200 last:border-b-0">
+    <div className="border-b border-[#E6E3DB] last:border-b-0">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-4 text-left gap-3"
       >
-        <span className="font-semibold text-sm text-slate-900">{question}</span>
+        <span className="font-semibold text-sm text-[#0B0F0C]">{question}</span>
         {open ? (
-          <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
+          <ChevronUp className="w-4 h-4 text-[#6A716B] shrink-0" />
         ) : (
-          <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+          <ChevronDown className="w-4 h-4 text-[#6A716B] shrink-0" />
         )}
       </button>
       {open && (
-        <p className="pb-4 text-sm text-slate-600 leading-relaxed animate-fade-in">{answer}</p>
+        <p className="pb-4 text-sm text-[#6A716B] leading-relaxed animate-fade-in">{answer}</p>
       )}
     </div>
   );
@@ -806,7 +806,7 @@ export function InternshipsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F7F6F2]">
       {/* Header */}
       <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
@@ -815,7 +815,7 @@ export function InternshipsPage() {
           </Link>
           <Link
             to="/"
-            className="flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-emerald-600 transition-colors"
+            className="flex items-center gap-1.5 text-sm font-semibold text-[#6A716B] hover:text-[#14861F] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Home
@@ -824,61 +824,61 @@ export function InternshipsPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="gz-hero relative py-20 sm:py-28 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 text-white">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full -ml-20 -mb-20" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/10 via-transparent to-transparent" />
+      <section className="gz-hero relative py-20 sm:py-28 overflow-hidden  from-[#0B0F0C] via-[#0B0F0C] to-[#14861F] text-white">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#24BA35] rounded-full -mr-20 -mt-20" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#24BA35] rounded-full -ml-20 -mb-20" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#24BA35]/10 via-transparent to-transparent" />
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
-          <span className="inline-flex items-center gap-3 px-3.5 py-1.5 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
+          <span className="inline-flex items-center gap-3 px-3.5 py-1.5 bg-[#24BA35] text-[#E6E3DB] font-bold rounded-full border border-[#24BA35] text-xs uppercase tracking-wider">
             <Sparkles className="w-4 h-4" />
             Growlanzo Internship Program
           </span>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none">
             Build the Future of{' '}
-            <span className="text-emerald-300">AI-Powered Freelancing</span>
+            <span className="text-[#E6E3DB]">AI-Powered Freelancing</span>
           </h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto font-medium leading-relaxed">
+          <p className="text-[#E6E3DB] text-base sm:text-lg max-w-2xl mx-auto font-medium leading-relaxed">
             Join a pre-launch startup's core development team. Ship real features, learn from a founder,
             and build a portfolio that stands out. No fluff, no coffee fetching — just meaningful engineering work.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-slate-400">
-            <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-emerald-400" /> 8–12 weeks</span>
-            <span className="flex items-center gap-1.5"><Globe className="w-4 h-4 text-emerald-400" /> Remote (India)</span>
-            <span className="flex items-center gap-1.5"><Users className="w-4 h-4 text-emerald-400" /> 3–4 interns per cohort</span>
-            <span className="flex items-center gap-1.5"><Award className="w-4 h-4 text-emerald-400" /> Certificate + LOR</span>
+          <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-[#6A716B]">
+            <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#24BA35]" /> 8–12 weeks</span>
+            <span className="flex items-center gap-1.5"><Globe className="w-4 h-4 text-[#24BA35]" /> Remote (India)</span>
+            <span className="flex items-center gap-1.5"><Users className="w-4 h-4 text-[#24BA35]" /> 3–4 interns per cohort</span>
+            <span className="flex items-center gap-1.5"><Award className="w-4 h-4 text-[#24BA35]" /> Certificate + LOR</span>
           </div>
         </div>
       </section>
 
       {/* Program Overview */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 -mt-8 relative z-10">
-        <div className="bg-white rounded-xl border border-slate-200  p-3 sm:p-4">
-          <h2 className="font-display text-2xl font-bold text-slate-900 mb-3">About the Program</h2>
+        <div className="bg-white rounded-xl border border-[#E6E3DB]  p-3 sm:p-4">
+          <h2 className="font-display text-2xl font-bold text-[#0B0F0C] mb-3">About the Program</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="space-y-4">
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-[#6A716B] leading-relaxed">
                 Growlanzo is an AI-powered freelancing marketplace currently in pre-launch. We're building a platform
                 that uses intelligent matching, escrow payments, and collaborative workspaces to make freelancing
                 faster and less noisy.
               </p>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-[#6A716B] leading-relaxed">
                 As an intern, you won't be sidelined with busywork. You'll be assigned real features, work directly
                 with the founder, and see your contributions ship to production. Our stack is modern
                 (React 18 + TypeScript + Vite + Supabase) and our codebase spans 50+ pages, 13+ edge functions,
                 and realtime infrastructure.
               </p>
             </div>
-            <div className="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-3">
-              <h3 className="font-bold text-sm text-slate-900">Tech Stack You'll Work With</h3>
+            <div className="bg-[#F7F6F2] rounded-xl border border-[#E6E3DB] p-3 space-y-3">
+              <h3 className="font-bold text-sm text-[#0B0F0C]">Tech Stack You'll Work With</h3>
               <div className="flex flex-wrap gap-3">
                 {['React 18', 'TypeScript', 'TailwindCSS', 'Vite', 'Supabase', 'PostgreSQL', 'Deno', 'GitHub Actions', 'PenTool'].map((t) => (
-                  <span key={t} className="text-xs px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-slate-700 font-medium ">
+                  <span key={t} className="text-xs px-3 py-1.5 bg-white border border-[#E6E3DB] rounded-lg text-[#0B0F0C] font-medium ">
                     {t}
                   </span>
                 ))}
               </div>
-              <p className="text-xs text-slate-500 mt-2">
+              <p className="text-xs text-[#6A716B] mt-2">
                 We use modern, industry-standard tools. You'll gain experience that transfers directly to any tech role.
               </p>
             </div>
@@ -889,9 +889,9 @@ export function InternshipsPage() {
       {/* Open Internships */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
         <div className="flex items-center gap-3 mb-8">
-          <Briefcase className="w-6 h-6 text-emerald-600" />
-          <h2 className="font-display text-2xl font-bold text-slate-900">Open Internship Positions</h2>
-          <span className="text-xs px-2.5 py-0.5 bg-emerald-100 text-emerald-700 font-bold rounded-full">
+          <Briefcase className="w-6 h-6 text-[#14861F]" />
+          <h2 className="font-display text-2xl font-bold text-[#0B0F0C]">Open Internship Positions</h2>
+          <span className="text-xs px-2.5 py-0.5 bg-[#EAF5EA] text-[#14861F] font-bold rounded-full">
             {INTERNSHIP_ROLES.length} roles
           </span>
         </div>
@@ -912,17 +912,17 @@ export function InternshipsPage() {
       {/* Program Benefits */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20">
         <div className="text-center mb-10">
-          <h2 className="font-display text-2xl font-bold text-slate-900">Why Join Growlanzo's Internship?</h2>
-          <p className="text-slate-500 text-sm mt-2">More than just an internship — it's a launchpad for your career.</p>
+          <h2 className="font-display text-2xl font-bold text-[#0B0F0C]">Why Join Growlanzo's Internship?</h2>
+          <p className="text-[#6A716B] text-sm mt-2">More than just an internship — it's a launchpad for your career.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {programBenefits.map((benefit, i) => (
-            <div key={i} className="bg-white rounded-xl border border-slate-200 p-3 hover: transition-shadow">
-              <div className="h-10 w-10 rounded-xl bg-emerald-100 flex items-center justify-center mb-2">
-                <benefit.icon className="w-5 h-5 text-emerald-600" />
+            <div key={i} className="bg-white rounded-xl border border-[#E6E3DB] p-3 hover: transition-shadow">
+              <div className="h-10 w-10 rounded-xl bg-[#EAF5EA] flex items-center justify-center mb-2">
+                <benefit.icon className="w-5 h-5 text-[#14861F]" />
               </div>
-              <h3 className="font-bold text-sm text-slate-900 mb-1">{benefit.title}</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">{benefit.desc}</p>
+              <h3 className="font-bold text-sm text-[#0B0F0C] mb-1">{benefit.title}</h3>
+              <p className="text-xs text-[#6A716B] leading-relaxed">{benefit.desc}</p>
             </div>
           ))}
         </div>
@@ -930,7 +930,7 @@ export function InternshipsPage() {
 
       {/* How It Works */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20">
-        <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl p-4 sm:p-10 text-white">
+        <div className=" from-[#0B0F0C] to-[#0B0F0C] rounded-xl p-4 sm:p-10 text-white">
           <h2 className="font-display text-2xl font-bold mb-8 text-center">Application Process</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {[
@@ -939,11 +939,11 @@ export function InternshipsPage() {
               { step: '3', title: 'Onboarding & Start', desc: 'Get set up, pick your first task, and start contributing.' },
             ].map((item) => (
               <div key={item.step} className="text-center">
-                <div className="h-12 w-12 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center mx-auto mb-3 text-emerald-400 font-bold text-lg">
+                <div className="h-12 w-12 rounded-full bg-[#24BA35] border border-[#24BA35] flex items-center justify-center mx-auto mb-3 text-[#24BA35] font-bold text-lg">
                   {item.step}
                 </div>
                 <h3 className="font-bold text-sm mb-1">{item.title}</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+                <p className="text-xs text-[#6A716B] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -953,11 +953,11 @@ export function InternshipsPage() {
       {/* FAQ */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20 mb-20">
         <div className="text-center mb-10">
-          <HelpCircle className="w-8 h-8 text-emerald-600 mx-auto mb-3" />
-          <h2 className="font-display text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
-          <p className="text-slate-500 text-sm mt-2">Everything you need to know about the internship program.</p>
+          <HelpCircle className="w-8 h-8 text-[#14861F] mx-auto mb-3" />
+          <h2 className="font-display text-2xl font-bold text-[#0B0F0C]">Frequently Asked Questions</h2>
+          <p className="text-[#6A716B] text-sm mt-2">Everything you need to know about the internship program.</p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 divide-y divide-slate-200 px-6">
+        <div className="bg-white rounded-xl border border-[#E6E3DB] divide-y divide-[#E6E3DB] px-6">
           {FAQS.map((faq, i) => (
             <FAQItem key={i} question={faq.q} answer={faq.a} />
           ))}

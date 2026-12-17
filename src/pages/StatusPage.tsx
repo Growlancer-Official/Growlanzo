@@ -42,7 +42,7 @@ export function StatusPage() {
             status: ms < 2000 ? 'Operational' : 'Slow',
             detail: `API responded in ${ms}ms`,
             icon: ms < 2000 ? CheckCircle : Clock,
-            color: ms < 2000 ? 'text-emerald-500' : 'text-amber-500',
+            color: ms < 2000 ? 'text-[#24BA35]' : 'text-amber-500',
           });
           if (ms >= 2000) degraded = true;
         }
@@ -62,14 +62,14 @@ export function StatusPage() {
         status: 'Pre-launch monitoring',
         detail: 'Live updates enabled for projects, contracts, messages, payments',
         icon: CheckCircle,
-        color: 'text-emerald-500',
+        color: 'text-[#24BA35]',
       });
       rows.push({
         name: 'AI matching',
         status: 'Operational',
         detail: 'Server-side scoring via generate_project_matches',
         icon: CheckCircle,
-        color: 'text-emerald-500',
+        color: 'text-[#24BA35]',
       });
       rows.push({
         name: 'PayPal (International payments)',
@@ -106,28 +106,28 @@ export function StatusPage() {
 
   const overallColor =
     overall === 'operational'
-      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+      ? 'bg-[#EAF5EA] text-[#14861F] border-[#E6E3DB]'
       : overall === 'degraded'
         ? 'bg-amber-50 text-amber-800 border-amber-200'
-        : 'bg-slate-50 text-slate-600 border-slate-200';
+        : 'bg-[#F7F6F2] text-[#6A716B] border-[#E6E3DB]';
 
   return (
-    <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
+    <div className="min-h-screen bg-cream font-sans pb-24 text-[#0B0F0C]">
       {/* Premium Header */}
       <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
           </Link>
-          <Link to="/" className="inline-block py-1 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
+          <Link to="/" className="inline-block py-1 text-sm font-medium text-[#6A716B] hover:text-[#0B0F0C] transition-colors">
             Back to Home
           </Link>
         </div>
       </header>
 
       <main className="mx-auto max-w-4xl px-4 sm:px-6 py-6">
-        <h1 className="font-display text-3xl font-bold text-slate-900 mb-2">System status</h1>
-        <p className="text-slate-600 mb-8">
+        <h1 className="font-display text-3xl font-bold text-[#0B0F0C] mb-2">System status</h1>
+        <p className="text-[#6A716B] mb-8">
           Honest pre-launch checks — no fabricated uptime percentages. Last checked:{' '}
           {lastUpdated || '…'}
         </p>
@@ -139,19 +139,19 @@ export function StatusPage() {
         <section className="space-y-4 mb-12">
           {systems.length === 0 && overall === 'checking' ? (
             <div className="flex justify-center py-6">
-              <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-emerald-600" />
+              <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#14861F]" />
             </div>
           ) : (
             systems.map((sys) => {
               const Icon = sys.icon;
               return (
-                <div key={sys.name} className="bg-white rounded-xl border border-slate-100 p-3 flex items-start gap-3">
+                <div key={sys.name} className="bg-white rounded-xl border border-[#F7F6F2] p-3 flex items-start gap-3">
                   <Icon className={`w-6 h-6 shrink-0 mt-0.5 ${sys.color}`} />
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-slate-900">{sys.name}</p>
-                    <p className="text-sm text-slate-600 mt-0.5">{sys.detail}</p>
+                    <p className="font-semibold text-[#0B0F0C]">{sys.name}</p>
+                    <p className="text-sm text-[#6A716B] mt-0.5">{sys.detail}</p>
                   </div>
-                  <span className="text-sm font-medium text-slate-700 shrink-0">{sys.status}</span>
+                  <span className="text-sm font-medium text-[#0B0F0C] shrink-0">{sys.status}</span>
                 </div>
               );
             })
@@ -159,18 +159,18 @@ export function StatusPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2">Recent incidents</h2>
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Recent incidents</h2>
           <div className="space-y-3">
             {incidents.map((inc) => (
-              <div key={inc.title} className="bg-white rounded-xl border border-slate-100 p-4">
-                <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 mb-1">
+              <div key={inc.title} className="bg-white rounded-xl border border-[#F7F6F2] p-4">
+                <div className="flex flex-wrap items-center gap-3 text-sm text-[#6A716B] mb-1">
                   <span>{inc.date}</span>
                   <span>·</span>
-                  <span className="font-medium text-slate-700">{inc.status}</span>
+                  <span className="font-medium text-[#0B0F0C]">{inc.status}</span>
                   <span>·</span>
                   <span>{inc.duration}</span>
                 </div>
-                <p className="font-medium text-slate-900">{inc.title}</p>
+                <p className="font-medium text-[#0B0F0C]">{inc.title}</p>
               </div>
             ))}
           </div>

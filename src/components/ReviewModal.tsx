@@ -32,12 +32,12 @@ function StarRow({ value, onChange }: { value: number; onChange: (v: number) => 
         >
           <Star
             className={`w-6 h-6 transition-colors ${
-              (hover || value) >= n ? 'fill-amber-400 text-amber-400' : 'text-slate-300'
+              (hover || value) >= n ? 'fill-amber-400 text-amber-400' : 'text-[#E6E3DB]'
             }`}
           />
         </button>
       ))}
-      {value > 0 && <span className="ml-2 text-xs font-medium text-slate-500">{STAR_LABELS[value]}</span>}
+      {value > 0 && <span className="ml-2 text-xs font-medium text-[#6A716B]">{STAR_LABELS[value]}</span>}
     </div>
   );
 }
@@ -90,7 +90,7 @@ export function ReviewModal({ contractId, contestId, revieweeId, revieweeName, p
 
   return (
     <ModalShell isOpen={true} onClose={onClose} title="Leave a Review" maxWidth="max-w-lg">
-        <p className="text-xs text-slate-500 -mt-2 mb-4">{projectTitle || 'Contract'}</p>
+        <p className="text-xs text-[#6A716B] -mt-2 mb-4">{projectTitle || 'Contract'}</p>
 
         <div className="p-3 space-y-4.5">
           {error && (
@@ -98,7 +98,7 @@ export function ReviewModal({ contractId, contestId, revieweeId, revieweeName, p
           )}
 
           <div>
-            <p className="text-sm font-semibold text-slate-800 mb-2">Overall rating for {revieweeName} <span className="text-red-500">*</span></p>
+            <p className="text-sm font-semibold text-[#0B0F0C] mb-2">Overall rating for {revieweeName} <span className="text-red-500">*</span></p>
             <StarRow value={rating} onChange={setRating} />
           </div>
 
@@ -110,14 +110,14 @@ export function ReviewModal({ contractId, contestId, revieweeId, revieweeName, p
               { label: 'Professionalism', v: professionalism, set: setProfessionalism },
             ].map((row) => (
               <div key={row.label}>
-                <p className="text-xs font-medium text-slate-600 mb-1.5">{row.label}</p>
+                <p className="text-xs font-medium text-[#6A716B] mb-1.5">{row.label}</p>
                 <StarRow value={row.v} onChange={row.set} />
               </div>
             ))}
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-slate-800 mb-2">Would you work with them again?</p>
+            <p className="text-sm font-semibold text-[#0B0F0C] mb-2">Would you work with them again?</p>
             <div className="flex gap-3">
               {[true, false].map((yes) => (
                 <button
@@ -127,9 +127,9 @@ export function ReviewModal({ contractId, contestId, revieweeId, revieweeName, p
                   className={`px-4 py-2 rounded-xl text-sm font-medium border transition-colors ${
                     wouldHireAgain === yes
                       ? yes
-                        ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                        ? 'border-[#24BA35] bg-[#EAF5EA] text-[#14861F]'
                         : 'border-red-500 bg-red-50 text-red-700'
-                      : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                      : 'border-[#E6E3DB] text-[#6A716B] hover:border-[#E6E3DB]'
                   }`}
                 >
                   {yes ? 'Yes, definitely' : 'No'}
@@ -139,28 +139,28 @@ export function ReviewModal({ contractId, contestId, revieweeId, revieweeName, p
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-slate-800 mb-2">Written review</label>
+            <label className="block text-sm font-semibold text-[#0B0F0C] mb-2">Written review</label>
             <textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               rows={4}
               maxLength={1000}
               placeholder={`Share your experience working with ${revieweeName}...`}
-              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-none" aria-label="Text area" />
-            <p className="text-xs text-slate-400 mt-1 text-right">{comment.length}/1000</p>
+              className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] resize-none" aria-label="Text area" />
+            <p className="text-xs text-[#6A716B] mt-1 text-right">{comment.length}/1000</p>
           </div>
 
           <div className="flex gap-3 pt-2">
             <button
               onClick={onClose}
-              className="flex-1 px-4 py-3 border border-slate-200 text-slate-700 rounded-xl text-sm font-medium hover:bg-slate-50 transition-colors"
+              className="flex-1 px-4 py-3 border border-[#E6E3DB] text-[#0B0F0C] rounded-xl text-sm font-medium hover:bg-[#F7F6F2] transition-colors"
             >
               Cancel
             </button>
             <button
               onClick={handleSubmit}
               disabled={submitting}
-              className="flex-1 px-4 py-3 bg-emerald-600 text-white rounded-xl text-sm font-medium hover:bg-emerald-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-3"
+              className="flex-1 px-4 py-3 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] transition-colors disabled:opacity-50 flex items-center justify-center gap-3"
             >
               {submitting ? (
                 <>

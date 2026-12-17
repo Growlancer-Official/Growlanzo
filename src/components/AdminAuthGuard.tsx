@@ -221,8 +221,8 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
     return (
       <div className="min-h-screen bg-[#0F172A] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-500" />
-          <p className="text-slate-400 text-sm">Authenticating...</p>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#24BA35]" />
+          <p className="text-[#6A716B] text-sm">Authenticating...</p>
         </div>
       </div>
     );

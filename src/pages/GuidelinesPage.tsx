@@ -25,7 +25,7 @@ export function GuidelinesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
+    <div className="min-h-screen bg-cream font-sans pb-24 text-[#0B0F0C]">
       {/* Symmetrical Header */}
       <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
@@ -34,7 +34,7 @@ export function GuidelinesPage() {
           </Link>
           <Link
             to="/"
-            className="flex items-center gap-1.5 py-1 text-sm font-bold text-slate-600 hover:text-emerald-600 transition-colors"
+            className="flex items-center gap-1.5 py-1 text-sm font-bold text-[#6A716B] hover:text-[#14861F] transition-colors"
           >
             Back to Home
           </Link>
@@ -43,18 +43,18 @@ export function GuidelinesPage() {
 
       {/* Hero section */}
       <section className="gz-hero relative py-10 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full -mr-40 -mt-40"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#24BA35] rounded-full -mr-40 -mt-40"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500/5 rounded-full -ml-40 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
-          <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
+          <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-[#24BA35] text-[#E6E3DB] font-bold rounded-full border border-[#24BA35] text-xs uppercase tracking-wider">
             <Compass className="w-4 h-4" />
             Community Guidelines
           </span>
           <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight leading-none">
-            Maintaining our high <span className="text-emerald-300">standard of work</span>
+            Maintaining our high <span className="text-[#E6E3DB]">standard of work</span>
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto font-medium">
+          <p className="text-[#E6E3DB] text-sm sm:text-base max-w-xl mx-auto font-medium">
             To preserve a clean, spam-free, and high-trust ecosystem, all registered members must adhere to our behavioral code.
           </p>
         </div>
@@ -64,36 +64,36 @@ export function GuidelinesPage() {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {/* Dos */}
-          <div className="bg-white rounded-xl p-3 sm:p-4 border border-slate-200/50  space-y-3">
+          <div className="bg-white rounded-xl p-3 sm:p-4 border border-[#E6E3DB]  space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center border border-emerald-100 flex-shrink-0">
-                <CheckCircle className="w-6 h-6 text-emerald-600" />
+              <div className="w-12 h-12 bg-[#EAF5EA] rounded-xl flex items-center justify-center border border-[#EAF5EA] flex-shrink-0">
+                <CheckCircle className="w-6 h-6 text-[#14861F]" />
               </div>
               <div>
-                <h2 className="font-display font-extrabold text-slate-900 text-base">Client & Creator Do's</h2>
-                <p className="text-xs text-slate-400 uppercase tracking-wider font-bold">Best Practices</p>
+                <h2 className="font-display font-extrabold text-[#0B0F0C] text-base">Client & Creator Do's</h2>
+                <p className="text-xs text-[#6A716B] uppercase tracking-wider font-bold">Best Practices</p>
               </div>
             </div>
 
             <ul className="space-y-4">
               {dos.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3">
-                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <p className="text-xs text-slate-600 leading-relaxed font-semibold">{item}</p>
+                  <CheckCircle className="w-4 h-4 text-[#14861F] shrink-0 mt-0.5" />
+                  <p className="text-xs text-[#6A716B] leading-relaxed font-semibold">{item}</p>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Donts */}
-          <div className="bg-white rounded-xl p-3 sm:p-4 border border-slate-200/50  space-y-3">
+          <div className="bg-white rounded-xl p-3 sm:p-4 border border-[#E6E3DB]  space-y-3">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center border border-red-100 flex-shrink-0">
                 <XCircle className="w-6 h-6 text-red-600" />
               </div>
               <div>
-                <h2 className="font-display font-extrabold text-slate-900 text-base">Client & Creator Don'ts</h2>
-                <p className="text-xs text-slate-400 uppercase tracking-wider font-bold">Banned Operations</p>
+                <h2 className="font-display font-extrabold text-[#0B0F0C] text-base">Client & Creator Don'ts</h2>
+                <p className="text-xs text-[#6A716B] uppercase tracking-wider font-bold">Banned Operations</p>
               </div>
             </div>
 
@@ -101,7 +101,7 @@ export function GuidelinesPage() {
               {donts.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3">
                   <XCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                  <p className="text-xs text-slate-600 leading-relaxed font-semibold">{item}</p>
+                  <p className="text-xs text-[#6A716B] leading-relaxed font-semibold">{item}</p>
                 </li>
               ))}
             </ul>
@@ -147,24 +147,24 @@ export function GuidelinesPage() {
 
       {/* Support link */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20 text-center">
-        <div className="bg-emerald-600 rounded-[2.5rem] p-4 sm:p-12 text-white relative overflow-hidden ">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full -mr-20 -mt-20"></div>
+        <div className="bg-[#14861F] rounded-[2.5rem] p-4 sm:p-12 text-white relative overflow-hidden ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#24BA35] rounded-full -mr-20 -mt-20"></div>
           
           <div className="relative space-y-3">
             <h2 className="font-display text-3xl font-black tracking-tight leading-tight">Spotted a violation?</h2>
-            <p className="text-emerald-100 text-xs max-w-md mx-auto leading-relaxed">
+            <p className="text-[#EAF5EA] text-xs max-w-md mx-auto leading-relaxed">
               If you see something that violates our guidelines, please create a support ticket and we'll review it promptly.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
               <Link
                 to="/contact"
-                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors  text-sm shrink-0"
+                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-white text-[#14861F] rounded-xl hover:bg-[#EAF5EA] transition-colors  text-sm shrink-0"
               >
                 Get AI Support
               </Link>
               <Link
                 to="/help-center"
-                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl transition-colors border border-emerald-500/20 text-sm shrink-0"
+                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-[#14861F] hover:bg-[#14861F] text-white rounded-xl transition-colors border border-[#24BA35] text-sm shrink-0"
               >
                 Browse Guidelines FAQs
                 <ArrowRight className="w-4 h-4 ml-1" />

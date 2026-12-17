@@ -207,9 +207,9 @@ export function ProjectDetailsPage() {
 
   const getStatusBadge = (status: string) => {
     const styles: Record<string, string> = {
-      open: 'bg-emerald-100 text-emerald-700',
+      open: 'bg-[#EAF5EA] text-[#14861F]',
       in_progress: 'bg-blue-100 text-blue-700',
-      completed: 'bg-slate-100 text-slate-700',
+      completed: 'bg-[#F7F6F2] text-[#0B0F0C]',
       cancelled: 'bg-red-100 text-red-700',
     };
     const labels: Record<string, string> = {
@@ -219,7 +219,7 @@ export function ProjectDetailsPage() {
       cancelled: 'Cancelled',
     };
     return {
-      className: styles[status] || 'bg-slate-100 text-slate-700',
+      className: styles[status] || 'bg-[#F7F6F2] text-[#0B0F0C]',
       label: labels[status] || status,
     };
   };
@@ -227,7 +227,7 @@ export function ProjectDetailsPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-cream px-4">
-        <div className="animate-spin h-12 w-12 rounded-full border-b-2 border-emerald-600" />
+        <div className="animate-spin h-12 w-12 rounded-full border-b-2 border-[#14861F]" />
       </div>
     );
   }
@@ -235,24 +235,24 @@ export function ProjectDetailsPage() {
   if (error || !project) {
     return (
       <main className="min-h-screen bg-cream flex items-center justify-center px-4 py-6">
-        <div className="max-w-xl w-full bg-white rounded-xl border border-slate-200 p-4 ">
+        <div className="max-w-xl w-full bg-white rounded-xl border border-[#E6E3DB] p-4 ">
           <div className="text-center">
-            <Briefcase className="mx-auto h-14 w-14 text-emerald-500 mb-2" />
-            <h1 className="text-4xl font-display font-black text-slate-900 mb-2">Project not found</h1>
-            <p className="text-sm text-slate-500 mb-3">
+            <Briefcase className="mx-auto h-14 w-14 text-[#24BA35] mb-2" />
+            <h1 className="text-4xl font-display font-black text-[#0B0F0C] mb-2">Project not found</h1>
+            <p className="text-sm text-[#6A716B] mb-3">
               {error ?? 'We could not find the project you were looking for.'}
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 to={ROUTES.HOME}
-                className="inline-flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+                className="inline-flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back to Home
               </Link>
               <Link
                 to="/client/post"
-                className="inline-flex items-center justify-center gap-3 px-5 py-3 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors"
+                className="inline-flex items-center justify-center gap-3 px-5 py-3 rounded-xl border border-[#E6E3DB] text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors"
               >
                 Post a Project
               </Link>
@@ -273,27 +273,27 @@ export function ProjectDetailsPage() {
           <div>
             <Link
               to={ROUTES.HOME}
-              className="inline-flex items-center gap-3 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+              className="inline-flex items-center gap-3 text-sm font-medium text-[#6A716B] hover:text-[#0B0F0C] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to home
             </Link>
             <div className="flex items-center gap-3 mt-3">
-              <h1 className="text-4xl font-display font-black tracking-tight text-slate-900">
+              <h1 className="text-4xl font-display font-black tracking-tight text-[#0B0F0C]">
                 {project.title}
               </h1>
               <span className={`px-3 py-1 text-xs font-bold uppercase rounded-full ${badge.className}`}>
                 {badge.label}
               </span>
             </div>
-            <p className="mt-2 text-slate-600 max-w-3xl">{project.description}</p>
+            <p className="mt-2 text-[#6A716B] max-w-3xl">{project.description}</p>
           </div>
 
           {/* Owner Actions */}
           {isOwner && (
             <div className="flex items-center gap-3">
               {/* Progress step indicator */}
-              <div className="flex items-center gap-1.5 mr-4 px-3 py-1.5 bg-slate-100 rounded-xl">
+              <div className="flex items-center gap-1.5 mr-4 px-3 py-1.5 bg-[#F7F6F2] rounded-xl">
                 {['open', 'in_progress', 'completed'].map((step, idx) => {
                   const statusOrder = ['open', 'in_progress', 'completed'];
                   const currentIdx = statusOrder.indexOf(project.status);
@@ -302,17 +302,17 @@ export function ProjectDetailsPage() {
                   return (
                     <div key={step} className="flex items-center gap-1.5">
                       {idx > 0 && (
-                        <div className={`w-4 h-0.5 ${isReached ? 'bg-emerald-400' : 'bg-slate-300'}`} />
+                        <div className={`w-4 h-0.5 ${isReached ? 'bg-[#24BA35]' : 'bg-[#E6E3DB]'}`} />
                       )}
                       <div className={`w-2 h-2 rounded-full ${
-                        isReached ? 'bg-emerald-500' : 'bg-slate-300'
-                      } ${project.status === step ? 'ring-2 ring-emerald-200' : ''}`} />
+                        isReached ? 'bg-[#24BA35]' : 'bg-[#E6E3DB]'
+                      } ${project.status === step ? 'ring-2 ring-[#E6E3DB]' : ''}`} />
                     </div>
                   );
                 })}
                 {project.status === 'cancelled' && (
                   <div className="flex items-center gap-1.5">
-                    <div className="w-4 h-0.5 bg-slate-300" />
+                    <div className="w-4 h-0.5 bg-[#E6E3DB]" />
                     <div className="w-2 h-2 rounded-full bg-red-400" />
                   </div>
                 )}
@@ -322,7 +322,7 @@ export function ProjectDetailsPage() {
                 <>
                   <Link
                     to={`/client/post?edit=${project.id}`}
-                    className="inline-flex items-center gap-3 px-5 py-2.5 bg-white border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-all"
+                    className="inline-flex items-center gap-3 px-5 py-2.5 bg-white border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all"
                   >
                     <Edit3 className="w-4 h-4" />
                     Edit
@@ -330,7 +330,7 @@ export function ProjectDetailsPage() {
                   {project.status === 'in_progress' && (
                     <button
                       onClick={() => setShowCompleteModal(true)}
-                      className="inline-flex items-center gap-3 px-5 py-2.5 bg-emerald-50 text-emerald-700 font-medium rounded-xl hover:bg-emerald-100 transition-all border border-emerald-200"
+                      className="inline-flex items-center gap-3 px-5 py-2.5 bg-[#EAF5EA] text-[#14861F] font-medium rounded-xl hover:bg-[#EAF5EA] transition-all border border-[#E6E3DB]"
                     >
                       <CheckCircle className="w-4 h-4" />
                       Complete
@@ -362,7 +362,7 @@ export function ProjectDetailsPage() {
                 </button>
               )}
               {project.status === 'completed' && (
-                <span className="inline-flex items-center gap-3 px-5 py-2.5 bg-slate-100 text-slate-500 font-medium rounded-xl">
+                <span className="inline-flex items-center gap-3 px-5 py-2.5 bg-[#F7F6F2] text-[#6A716B] font-medium rounded-xl">
                   <CheckCircle2 className="w-4 h-4" />
                   Project Complete
                 </span>
@@ -373,20 +373,20 @@ export function ProjectDetailsPage() {
 
         <div className="grid gap-3 lg:grid-cols-[1.4fr_0.6fr]">
           <section className="space-y-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 ">
-              <h2 className="text-xl font-semibold text-slate-900 mb-2">Project details</h2>
-              <div className="space-y-4 text-slate-600">
+            <div className="rounded-xl border border-[#E6E3DB] bg-white p-4 ">
+              <h2 className="text-xl font-semibold text-[#0B0F0C] mb-2">Project details</h2>
+              <div className="space-y-4 text-[#6A716B]">
                 <div>
-                  <div className="text-sm uppercase tracking-[0.2em] text-slate-500 font-semibold mb-2">Description</div>
+                  <div className="text-sm uppercase tracking-[0.2em] text-[#6A716B] font-semibold mb-2">Description</div>
                   <p className="leading-relaxed">{project.description}</p>
                 </div>
                 <div>
-                  <div className="text-sm uppercase tracking-[0.2em] text-slate-500 font-semibold mb-2">Skills required</div>
+                  <div className="text-sm uppercase tracking-[0.2em] text-[#6A716B] font-semibold mb-2">Skills required</div>
                   <div className="flex flex-wrap gap-3">
                     {project.skills_required.map((skill) => (
                       <span
                         key={skill}
-                        className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700"
+                        className="inline-flex items-center rounded-full border border-[#E6E3DB] bg-[#F7F6F2] px-3 py-1 text-sm text-[#0B0F0C]"
                       >
                         {skill}
                       </span>
@@ -396,45 +396,45 @@ export function ProjectDetailsPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-4 ">
-              <h2 className="text-xl font-semibold text-slate-900 mb-2">Proposals</h2>
-              <p className="text-slate-600">
-                This project has <span className="font-semibold text-slate-900">{project.proposals_count ?? 0}</span> proposals so far.
+            <div className="rounded-xl border border-[#E6E3DB] bg-white p-4 ">
+              <h2 className="text-xl font-semibold text-[#0B0F0C] mb-2">Proposals</h2>
+              <p className="text-[#6A716B]">
+                This project has <span className="font-semibold text-[#0B0F0C]">{project.proposals_count ?? 0}</span> proposals so far.
               </p>
             </div>
           </section>
 
           <aside className="space-y-3">
             {/* Project Meta Card */}
-            <div className="rounded-xl border border-slate-200 bg-white p-3 ">
-              <div className="flex items-center gap-3 text-sm text-slate-500 mb-2">
+            <div className="rounded-xl border border-[#E6E3DB] bg-white p-3 ">
+              <div className="flex items-center gap-3 text-sm text-[#6A716B] mb-2">
                 <User className="w-4 h-4" />
                 <span>{project.client?.name ?? 'Client'}</span>
               </div>
-              <div className="space-y-3 text-sm text-slate-700">
+              <div className="space-y-3 text-sm text-[#0B0F0C]">
                 <div className="flex items-center gap-3">
-                  <IndianRupee className="w-4 h-4 text-emerald-500" />
+                  <IndianRupee className="w-4 h-4 text-[#24BA35]" />
                   <span>Budget: {formatBudgetRange(project.budget_min, project.budget_max)}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Clock className="w-4 h-4 text-slate-500" />
+                  <Clock className="w-4 h-4 text-[#6A716B]" />
                   <span>{project.deadline ? new Date(project.deadline).toLocaleDateString() : 'No deadline'}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Tag className="w-4 h-4 text-slate-500" />
+                  <Tag className="w-4 h-4 text-[#6A716B]" />
                   <span>{project.category}</span>
                 </div>
                 {project.industry && (
                   <div className="flex items-center gap-3">
-                    <Building2 className="w-4 h-4 text-slate-500" />
+                    <Building2 className="w-4 h-4 text-[#6A716B]" />
                     <span>{project.industry}</span>
                   </div>
                 )}
                 <div className="flex items-center gap-3">
-                  <Briefcase className="w-4 h-4 text-slate-500" />
+                  <Briefcase className="w-4 h-4 text-[#6A716B]" />
                   <span className="capitalize">{project.experience_level}</span>
                 </div>
-                <div className="text-xs uppercase tracking-[0.2em] text-slate-500 font-semibold">
+                <div className="text-xs uppercase tracking-[0.2em] text-[#6A716B] font-semibold">
                   {project.visibility || 'public'} project
                 </div>
               </div>
@@ -447,15 +447,15 @@ export function ProjectDetailsPage() {
             </TipNote>
 
             {/* Actions Card */}
-            <div className="rounded-xl border border-slate-200 bg-white p-3 ">
+            <div className="rounded-xl border border-[#E6E3DB] bg-white p-3 ">
               {!user && (
                 <>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-3">Next steps</h3>
-                  <div className="space-y-3 text-slate-600 text-sm">
+                  <h3 className="text-lg font-semibold text-[#0B0F0C] mb-3">Next steps</h3>
+                  <div className="space-y-3 text-[#6A716B] text-sm">
                     <p>Log in to respond, review proposals, or invite freelancers.</p>
                     <Link
                       to="/?modal=login"
-                      className="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
+                      className="inline-flex w-full items-center justify-center rounded-xl bg-[#14861F] px-4 py-3 text-sm font-semibold text-white hover:bg-[#14861F] transition-colors"
                     >
                       Login to continue
                     </Link>
@@ -464,10 +464,10 @@ export function ProjectDetailsPage() {
               )}
               {isFreelancer && project.status === 'open' && (
                 <>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-3">Interested in this project?</h3>
+                  <h3 className="text-lg font-semibold text-[#0B0F0C] mb-3">Interested in this project?</h3>
                   <Link
                     to={`/dashboard/feed?apply=${project.id}`}
-                    className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
+                    className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#14861F] px-4 py-3 text-sm font-semibold text-white hover:bg-[#14861F] transition-colors"
                   >
                     <Send className="w-4 h-4" />
                     Apply Now
@@ -476,18 +476,18 @@ export function ProjectDetailsPage() {
               )}
               {isOwner && (
                 <>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-3">Manage Project</h3>
+                  <h3 className="text-lg font-semibold text-[#0B0F0C] mb-3">Manage Project</h3>
                   <div className="space-y-4">
                     <Link
                       to={`/client/proposals`}
-                      className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
+                      className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#14861F] px-4 py-3 text-sm font-semibold text-white hover:bg-[#14861F] transition-colors"
                     >
                       <ExternalLink className="w-4 h-4" />
                       View Proposals
                     </Link>
                     <Link
                       to={`/client/matches?project_id=${project.id}`}
-                      className="inline-flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100 transition-colors"
+                      className="inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3 text-sm font-semibold text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors"
                     >
                       AI Matches
                     </Link>
@@ -506,15 +506,15 @@ export function ProjectDetailsPage() {
             <div className="flex items-center justify-center w-16 h-16 bg-[#F7F6F2] rounded-xl mb-5 mx-auto">
               <AlertTriangle className="w-8 h-8 text-orange-600" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 text-center mb-2">Close Project</h3>
-            <p className="text-sm text-slate-500 text-center mb-3">
+            <h3 className="text-xl font-bold text-[#0B0F0C] text-center mb-2">Close Project</h3>
+            <p className="text-sm text-[#6A716B] text-center mb-3">
               This will mark the project as cancelled. Freelancers will no longer be able to apply.
               Active contracts will continue to be managed from your workspace.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setShowCloseModal(false)}
-                className="flex-1 px-4 py-3 border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-colors"
+                className="flex-1 px-4 py-3 border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors"
               >
                 Keep Open
               </button>
@@ -534,11 +534,11 @@ export function ProjectDetailsPage() {
       {showCompleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  p-4">
           <div className="bg-white rounded-xl  max-w-md w-full p-3">
-            <div className="flex items-center justify-center w-16 h-16 bg-emerald-100 rounded-xl mb-5 mx-auto">
-              <CheckCircle className="w-8 h-8 text-emerald-600" />
+            <div className="flex items-center justify-center w-16 h-16 bg-[#EAF5EA] rounded-xl mb-5 mx-auto">
+              <CheckCircle className="w-8 h-8 text-[#14861F]" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 text-center mb-2">Complete Project</h3>
-            <p className="text-sm text-slate-500 text-center mb-3">
+            <h3 className="text-xl font-bold text-[#0B0F0C] text-center mb-2">Complete Project</h3>
+            <p className="text-sm text-[#6A716B] text-center mb-3">
               This will mark the project as completed. Escrow funds will be released to the freelancer.
               This action cannot be undone.
             </p>
@@ -546,14 +546,14 @@ export function ProjectDetailsPage() {
               <button
                 onClick={() => setShowCompleteModal(false)}
                 disabled={completing}
-                className="flex-1 px-4 py-3 border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 onClick={handleCompleteProject}
                 disabled={completing}
-                className="flex-1 px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50"
               >
                 {completing ? 'Completing...' : 'Complete Project'}
               </button>
@@ -569,8 +569,8 @@ export function ProjectDetailsPage() {
             <div className="flex items-center justify-center w-16 h-16 bg-[#F7F6F2] rounded-xl mb-5 mx-auto">
               <RefreshCw className="w-8 h-8 text-blue-600" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 text-center mb-2">Reopen Project</h3>
-            <p className="text-sm text-slate-500 text-center mb-3">
+            <h3 className="text-xl font-bold text-[#0B0F0C] text-center mb-2">Reopen Project</h3>
+            <p className="text-sm text-[#6A716B] text-center mb-3">
               This will reopen the project as "Open". Freelancers will be able to apply again.
               AI matches will be regenerated.
             </p>
@@ -578,14 +578,14 @@ export function ProjectDetailsPage() {
               <button
                 onClick={() => setShowReopenModal(false)}
                 disabled={reopening}
-                className="flex-1 px-4 py-3 border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 onClick={handleReopenProject}
                 disabled={reopening}
-                className="flex-1 px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50"
               >
                 {reopening ? 'Reopening...' : 'Reopen Project'}
               </button>
@@ -601,8 +601,8 @@ export function ProjectDetailsPage() {
             <div className="flex items-center justify-center w-16 h-16 bg-red-100 rounded-xl mb-5 mx-auto">
               <Trash2 className="w-8 h-8 text-red-600" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 text-center mb-2">Delete Project</h3>
-            <p className="text-sm text-slate-500 text-center mb-3">
+            <h3 className="text-xl font-bold text-[#0B0F0C] text-center mb-2">Delete Project</h3>
+            <p className="text-sm text-[#6A716B] text-center mb-3">
               This action cannot be undone. All project data, proposals, and associated records will be permanently removed.
               Projects with active contracts cannot be deleted.
             </p>
@@ -612,7 +612,7 @@ export function ProjectDetailsPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowDeleteModal(false)}
-                className="flex-1 px-4 py-3 border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-colors"
+                className="flex-1 px-4 py-3 border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors"
               >
                 Cancel
               </button>

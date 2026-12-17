@@ -203,18 +203,18 @@ export function CookieConsent() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="cookie-prefs-title"
-            className="relative w-full sm:max-w-lg overflow-hidden rounded-t-2xl sm:rounded-2xl border border-emerald-500/25 bg-[#08110D]  "
+            className="relative w-full sm:max-w-lg overflow-hidden rounded-t-2xl sm:rounded-2xl border border-[#24BA35] bg-[#08110D]  "
           >
             <div className="flex items-start justify-between gap-4 p-5 pb-4 border-b border-white/10">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="h-10 w-10 shrink-0 rounded-xl bg-emerald-500/10 ring-1 ring-emerald-500/25 flex items-center justify-center">
-                  <Cookie className="w-5 h-5 text-emerald-400" aria-hidden="true" />
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-[#24BA35] ring-1 ring-[#24BA35] flex items-center justify-center">
+                  <Cookie className="w-5 h-5 text-[#24BA35]" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <h2 id="cookie-prefs-title" className="text-base font-bold text-white">
                     Cookie preferences
                   </h2>
-                  <p className="text-xs text-emerald-100/60 mt-0.5">
+                  <p className="text-xs text-[#EAF5EA] mt-0.5">
                     Choose what Growlanzo may store on this device.
                   </p>
                 </div>
@@ -222,7 +222,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={closePanel}
-                className="shrink-0 p-2 -m-1 rounded-lg text-emerald-100/60 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 min-h-11 min-w-11"
+                className="shrink-0 p-2 -m-1 rounded-lg text-[#EAF5EA] hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#24BA35] min-h-11 min-w-11"
                 aria-label="Close cookie preferences"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -233,17 +233,17 @@ export function CookieConsent() {
               {/* Necessary — stated, not offered */}
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="flex items-start gap-3">
-                  <div className="h-9 w-9 shrink-0 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                    <Lock className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                  <div className="h-9 w-9 shrink-0 rounded-lg bg-[#24BA35] flex items-center justify-center">
+                    <Lock className="w-4 h-4 text-[#24BA35]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-sm font-semibold text-white">Strictly necessary</h3>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/25">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#24BA35] text-[#E6E3DB] ring-1 ring-[#24BA35]">
                         Always on
                       </span>
                     </div>
-                    <p className="text-xs text-emerald-100/60 mt-1 leading-relaxed">
+                    <p className="text-xs text-[#EAF5EA] mt-1 leading-relaxed">
                       Keeps you signed in, protects your session, and remembers this choice.
                       Without it GitHub/LinkedIn sign-in cannot work, so it cannot be turned off.
                     </p>
@@ -255,7 +255,7 @@ export function CookieConsent() {
               <div
                 className={`rounded-xl border p-4 transition-colors ${
                   draftAnalytics
-                    ? 'border-emerald-500/30 bg-emerald-500/[0.07]'
+                    ? 'border-[#24BA35] bg-[#24BA35]/[0.07]'
                     : 'border-white/10 bg-white/[0.03]'
                 }`}
               >
@@ -263,13 +263,13 @@ export function CookieConsent() {
                   <div className="flex items-start gap-3 min-w-0">
                     <div className="h-9 w-9 shrink-0 rounded-lg bg-white/5 flex items-center justify-center">
                       <BarChart3
-                        className={`w-4 h-4 ${draftAnalytics ? 'text-emerald-400' : 'text-emerald-100/40'}`}
+                        className={`w-4 h-4 ${draftAnalytics ? 'text-[#24BA35]' : 'text-[#EAF5EA]'}`}
                         aria-hidden="true"
                       />
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-sm font-semibold text-white">Analytics</h3>
-                      <p className="text-xs text-emerald-100/60 mt-1 leading-relaxed">
+                      <p className="text-xs text-[#EAF5EA] mt-1 leading-relaxed">
                         Aggregate page views and real-user performance. Cookieless — it cannot
                         identify you, follow you to other sites, or build a profile. Off unless
                         you allow it.
@@ -282,8 +282,8 @@ export function CookieConsent() {
                     aria-checked={draftAnalytics}
                     aria-label="Analytics"
                     onClick={() => setDraftAnalytics((value) => !value)}
-                    className={`relative shrink-0 mt-1 w-11 h-6 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#08110D] ${
-                      draftAnalytics ? 'bg-emerald-500' : 'bg-white/20'
+                    className={`relative shrink-0 mt-1 w-11 h-6 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#24BA35] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08110D] ${
+                      draftAnalytics ? 'bg-[#24BA35]' : 'bg-white/20'
                     }`}
                   >
                     <span
@@ -295,13 +295,13 @@ export function CookieConsent() {
                 </div>
               </div>
 
-              <p className="text-[11px] leading-relaxed text-emerald-100/40">
+              <p className="text-[11px] leading-relaxed text-[#EAF5EA]">
                 No advertising, retargeting or cross-site tracking is used anywhere in Growlanzo.
                 Full detail in the{' '}
                 <Link
                   to="/cookies"
                   onClick={closePanel}
-                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2"
+                  className="text-[#24BA35] hover:text-[#E6E3DB] underline underline-offset-2"
                 >
                   Cookie Policy
                 </Link>
@@ -319,14 +319,14 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={handleRejectOptional}
-                className="sm:flex-1 inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-sm font-semibold text-emerald-50 bg-white/5 ring-1 ring-white/15 hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                className="sm:flex-1 inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-sm font-semibold text-[#EAF5EA] bg-white/5 ring-1 ring-white/15 hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#24BA35]"
               >
                 Reject optional
               </button>
               <button
                 type="button"
                 onClick={() => commit(draftAnalytics)}
-                className="sm:flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors   focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                className="sm:flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-bold text-white bg-[#14861F] hover:bg-[#24BA35] transition-colors   focus:outline-none focus-visible:ring-2 focus-visible:ring-[#24BA35]"
               >
                 <Check className="w-4 h-4" aria-hidden="true" />
                 Save preferences
@@ -352,12 +352,12 @@ export function CookieConsent() {
             animateIn ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
           }`}
         >
-          <div className="relative overflow-hidden rounded-2xl bg-[#08110D] ring-1 ring-emerald-500/25  ">
-            <div className="pointer-events-none absolute -top-16 -right-10 h-32 w-32 rounded-full bg-emerald-500/10" />
+          <div className="relative overflow-hidden rounded-2xl bg-[#08110D] ring-1 ring-[#24BA35]  ">
+            <div className="pointer-events-none absolute -top-16 -right-10 h-32 w-32 rounded-full bg-[#24BA35]" />
 
             <div className="relative flex items-start gap-3 p-4 pr-12">
-              <div className="h-9 w-9 shrink-0 rounded-xl bg-emerald-500/10 ring-1 ring-emerald-500/25 flex items-center justify-center">
-                <Cookie className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+              <div className="h-9 w-9 shrink-0 rounded-xl bg-[#24BA35] ring-1 ring-[#24BA35] flex items-center justify-center">
+                <Cookie className="w-4 h-4 text-[#24BA35]" aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <h2
@@ -368,14 +368,14 @@ export function CookieConsent() {
                 </h2>
                 <p
                   id="cookie-notice-body"
-                  className="mt-1 text-xs text-emerald-100/70 leading-relaxed"
+                  className="mt-1 text-xs text-[#EAF5EA] leading-relaxed"
                 >
                   We use essential storage to keep you signed in and your session
                   secure. No advertising or cross-site tracking.
                 </p>
                 <Link
                   to="/cookies"
-                  className="mt-1.5 inline-block text-[11px] font-medium text-emerald-400 hover:text-emerald-300 underline underline-offset-2"
+                  className="mt-1.5 inline-block text-[11px] font-medium text-[#24BA35] hover:text-[#E6E3DB] underline underline-offset-2"
                 >
                   Cookie Policy
                 </Link>
@@ -387,7 +387,7 @@ export function CookieConsent() {
               onClick={handleRejectOptional}
               aria-label="Close cookie notice"
               title="Close"
-              className="absolute right-2 top-2 inline-flex h-9 w-9 items-center justify-center rounded-xl text-emerald-100/60 hover:text-white hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="absolute right-2 top-2 inline-flex h-9 w-9 items-center justify-center rounded-xl text-[#EAF5EA] hover:text-white hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#24BA35]"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>

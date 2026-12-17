@@ -72,9 +72,9 @@ export function SupportReviewPanel({
 
   if (!userId) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
-        <h2 className="font-display text-sm font-bold text-slate-900">Rate this support</h2>
-        <p className="mt-1 text-xs text-slate-500">
+      <div className="rounded-xl border border-[#E6E3DB] bg-white p-4">
+        <h2 className="font-display text-sm font-bold text-[#0B0F0C]">Rate this support</h2>
+        <p className="mt-1 text-xs text-[#6A716B]">
           Sign in to rate the support you received. Ratings appear on the homepage, live.
         </p>
       </div>
@@ -82,11 +82,11 @@ export function SupportReviewPanel({
   }
 
   return (
-    <section aria-labelledby="rate-support" className="rounded-xl border border-slate-200 bg-white p-4 ">
-      <h2 id="rate-support" className="font-display text-sm font-bold text-slate-900">
+    <section aria-labelledby="rate-support" className="rounded-xl border border-[#E6E3DB] bg-white p-4 ">
+      <h2 id="rate-support" className="font-display text-sm font-bold text-[#0B0F0C]">
         {existing ? 'Update your rating' : 'Was your issue solved?'}
       </h2>
-      <p className="mt-1 text-xs text-slate-500">
+      <p className="mt-1 text-xs text-[#6A716B]">
         Your rating is published on the homepage in real time. One review per member. We never edit it.
       </p>
 
@@ -98,29 +98,29 @@ export function SupportReviewPanel({
             onMouseEnter={() => setHover(n)}
             onMouseLeave={() => setHover(0)}
             onClick={() => { setStars(n); setSaved(false); }}
-            className="p-0.5 transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 rounded"
+            className="p-0.5 transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#24BA35] rounded"
             aria-label={`${n} star${n > 1 ? 's' : ''}`}
             aria-pressed={stars === n}
           >
             <Star
               className={`h-6 w-6 ${
-                (hover || stars) >= n ? 'fill-amber-400 text-amber-400' : 'text-slate-300'
+                (hover || stars) >= n ? 'fill-amber-400 text-amber-400' : 'text-[#E6E3DB]'
               }`}
             />
           </button>
         ))}
       </div>
 
-      <label className="mt-3 flex items-start gap-2 text-xs text-slate-600">
+      <label className="mt-3 flex items-start gap-2 text-xs text-[#6A716B]">
         <input
           type="checkbox"
           checked={resolved}
           onChange={(event) => { setResolved(event.target.checked); setSaved(false); }}
-          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" aria-label="Checkbox" />
+          className="mt-0.5 h-4 w-4 rounded border-[#E6E3DB] text-[#14861F] focus:ring-[#24BA35]" aria-label="Checkbox" />
         The AI solved my issue in the app
       </label>
 
-      <label htmlFor="support-review-comment" className="mt-3 block text-xs font-semibold text-slate-700">
+      <label htmlFor="support-review-comment" className="mt-3 block text-xs font-semibold text-[#0B0F0C]">
         What worked or what should improve? (optional)
       </label>
       <textarea
@@ -130,8 +130,8 @@ export function SupportReviewPanel({
         rows={3}
         maxLength={600}
         placeholder="Be specific and honest — 10 characters minimum if you write a note."
-        className="mt-1 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="Be specific and honest — 10 characters minimum if you write a note." />
-      <p className={`mt-1 text-right text-[11px] ${commentValid ? 'text-slate-400' : 'text-red-600'}`}>
+        className="mt-1 w-full resize-none rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] px-3 py-2 text-sm focus:border-[#24BA35] focus:outline-none focus:ring-2 focus:ring-[#24BA35]" aria-label="Be specific and honest — 10 characters minimum if you write a note." />
+      <p className={`mt-1 text-right text-[11px] ${commentValid ? 'text-[#6A716B]' : 'text-red-600'}`}>
         {comment.length}/600
       </p>
 
@@ -142,7 +142,7 @@ export function SupportReviewPanel({
       )}
 
       {saved ? (
-        <p className="mt-2 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+        <p className="mt-2 flex items-center gap-2 text-xs font-semibold text-[#14861F]">
           <CheckCircle2 className="h-4 w-4" /> Thank you. Your rating is live on the homepage.
         </p>
       ) : (

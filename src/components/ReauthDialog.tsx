@@ -160,26 +160,26 @@ export function ReauthDialog({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-slate-900/60 " onClick={onClose} />
+      <div className="absolute inset-0 bg-[#0B0F0C] " onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-white rounded-xl  border border-slate-200 p-4 animate-fade-in">
+      <div className="relative w-full max-w-md bg-white rounded-xl  border border-[#E6E3DB] p-4 animate-fade-in">
         {/* Close */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:bg-slate-50 hover:text-slate-600 transition-colors min-h-11 min-w-11"
+          className="absolute top-4 right-4 p-2 rounded-lg text-[#6A716B] hover:bg-[#F7F6F2] hover:text-[#6A716B] transition-colors min-h-11 min-w-11"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
         </button>
 
         <div className="flex justify-center mb-2.5">
-          <div className="h-14 w-14 rounded-xl bg-emerald-100 flex items-center justify-center">
-            <ShieldCheck className="w-7 h-7 text-emerald-600" />
+          <div className="h-14 w-14 rounded-xl bg-[#EAF5EA] flex items-center justify-center">
+            <ShieldCheck className="w-7 h-7 text-[#14861F]" />
           </div>
         </div>
 
-        <h2 className="text-center font-display text-xl font-bold text-slate-900 mb-1.5">{title}</h2>
-        <p className="text-center text-sm text-slate-500 mb-3">{description}</p>
+        <h2 className="text-center font-display text-xl font-bold text-[#0B0F0C] mb-1.5">{title}</h2>
+        <p className="text-center text-sm text-[#6A716B] mb-3">{description}</p>
 
         {error && (
           <div className="mb-2 p-3 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3">
@@ -190,7 +190,7 @@ export function ReauthDialog({
 
         {/* OAuth users: email-code confirmation only (no password exists) */}
         {isOAuthUser && (
-          <p className="text-xs text-slate-500 mb-2.5 text-center leading-relaxed">
+          <p className="text-xs text-[#6A716B] mb-2.5 text-center leading-relaxed">
             You signed in with {authProvider === 'github' ? 'GitHub' : 'LinkedIn'}. We'll email a
             one-time code to {user?.email} to confirm it's you.
           </p>
@@ -204,8 +204,8 @@ export function ReauthDialog({
             onClick={() => { setMode('password'); setError(null); }}
             className={`flex items-center justify-center gap-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
               mode === 'password'
-                ? 'bg-emerald-600 text-white '
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                ? 'bg-[#14861F] text-white '
+                : 'bg-[#F7F6F2] text-[#6A716B] hover:bg-[#E6E3DB]'
             }`}
           >
             <Lock className="w-4 h-4" /> Password
@@ -215,8 +215,8 @@ export function ReauthDialog({
             onClick={() => { setMode('otp'); setError(null); }}
             className={`flex items-center justify-center gap-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
               mode === 'otp'
-                ? 'bg-emerald-600 text-white '
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                ? 'bg-[#14861F] text-white '
+                : 'bg-[#F7F6F2] text-[#6A716B] hover:bg-[#E6E3DB]'
             }`}
           >
             <KeyRound className="w-4 h-4" /> OTP
@@ -227,11 +227,11 @@ export function ReauthDialog({
         {phase === 'success' ? (
           <div className="text-center py-6">
             <div className="flex justify-center mb-3">
-              <div className="h-14 w-14 rounded-xl bg-emerald-100 flex items-center justify-center">
-                <ShieldCheck className="w-7 h-7 text-emerald-600" />
+              <div className="h-14 w-14 rounded-xl bg-[#EAF5EA] flex items-center justify-center">
+                <ShieldCheck className="w-7 h-7 text-[#14861F]" />
               </div>
             </div>
-            <p className="text-sm text-slate-600">Identity verified. Continuing securely...</p>
+            <p className="text-sm text-[#6A716B]">Identity verified. Continuing securely...</p>
           </div>
         ) : (
           <form
@@ -247,12 +247,12 @@ export function ReauthDialog({
           >
             {mode === 'password' ? (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider ml-1">
+                <label className="text-xs font-semibold text-[#6A716B] uppercase tracking-wider ml-1">
                   Current Password
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                    <Lock className="w-4 h-4 text-slate-400" />
+                    <Lock className="w-4 h-4 text-[#6A716B]" />
                   </div>
                   <input
                     type={showPassword ? 'text' : 'password'}
@@ -260,11 +260,11 @@ export function ReauthDialog({
                     onChange={e => setPassword(e.target.value)}
                     autoComplete="current-password"
                     placeholder="••••••••"
-                    className="w-full h-11 pl-10 pr-10 bg-white border border-slate-200 rounded-xl outline-none transition-all text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10" aria-label="••••••••" />
+                    className="w-full h-11 pl-10 pr-10 bg-white border border-[#E6E3DB] rounded-xl outline-none transition-all text-sm focus:border-[#24BA35] focus:ring-2 focus:ring-[#24BA35]" aria-label="••••••••" />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600"
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#6A716B] hover:text-[#6A716B]"
                   >
                     {showPassword ? 'Hide' : 'Show'}
                   </button>
@@ -278,7 +278,7 @@ export function ReauthDialog({
                       type="button"
                       onClick={sendOtp}
                       disabled={sendingOtp}
-                      className="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-600 text-sm font-semibold hover:bg-emerald-50 transition-all disabled:opacity-50"
+                      className="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-white border border-[#E6E3DB] text-[#14861F] text-sm font-semibold hover:bg-[#EAF5EA] transition-all disabled:opacity-50"
                     >
                       {sendingOtp ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
                       {sendingOtp ? 'Sending...' : `Send code to ${user?.email}`}
@@ -287,7 +287,7 @@ export function ReauthDialog({
                 ) : (
                   <>
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider ml-1">
+                      <label className="text-xs font-semibold text-[#6A716B] uppercase tracking-wider ml-1">
                         6-Digit Code
                       </label>
                       <input
@@ -297,15 +297,15 @@ export function ReauthDialog({
                         inputMode="numeric"
                         autoComplete="one-time-code"
                         placeholder="000000"
-                        className="w-full h-12 px-4 text-center text-lg font-mono tracking-[0.4em] bg-white border border-slate-200 rounded-xl outline-none transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10" aria-label="000000" />
+                        className="w-full h-12 px-4 text-center text-lg font-mono tracking-[0.4em] bg-white border border-[#E6E3DB] rounded-xl outline-none transition-all focus:border-[#24BA35] focus:ring-2 focus:ring-[#24BA35]" aria-label="000000" />
                     </div>
-                    <div className="flex items-center justify-between text-xs text-slate-500">
+                    <div className="flex items-center justify-between text-xs text-[#6A716B]">
                       <span>Code sent to {user?.email}</span>
                       <button
                         type="button"
                         onClick={sendOtp}
                         disabled={sendingOtp || cooldown > 0}
-                        className="font-semibold text-emerald-600 hover:text-emerald-700 disabled:text-slate-400"
+                        className="font-semibold text-[#14861F] hover:text-[#14861F] disabled:text-[#6A716B]"
                       >
                         {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
                       </button>
@@ -318,7 +318,7 @@ export function ReauthDialog({
             <button
               type="submit"
               disabled={phase === 'verifying' || (mode === 'otp' && !otpSent)}
-              className="w-full h-12 bg-emerald-600 text-white font-semibold rounded-xl   hover:bg-emerald-700 hover: transition-all flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full h-12 bg-[#14861F] text-white font-semibold rounded-xl   hover:bg-[#14861F] hover: transition-all flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {phase === 'verifying' ? (
                 <>

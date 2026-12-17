@@ -153,7 +153,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
                   ? 'border-[#14861F] bg-[#EAF5EA]/50  '
                   : role === null
                   ? 'border-[#E6E3DB] hover:border-[#E6E3DB] bg-[#F7F6F2]/50 hover:bg-[#EAF5EA]/30'
-                  : 'border-[#E6E3DB] hover:border-slate-300 bg-[#F7F6F2]/50 hover:bg-[#F7F6F2]/50'
+                  : 'border-[#E6E3DB] hover:border-[#E6E3DB] bg-[#F7F6F2]/50 hover:bg-[#F7F6F2]/50'
               }`}
             >
               <input
@@ -183,7 +183,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
                   ? 'border-[#14861F] bg-[#EAF5EA]/50  '
                   : role === null
                   ? 'border-[#E6E3DB] hover:border-[#E6E3DB] bg-[#F7F6F2]/50 hover:bg-[#EAF5EA]/30'
-                  : 'border-[#E6E3DB] hover:border-slate-300 bg-[#F7F6F2]/50 hover:bg-[#F7F6F2]/50'
+                  : 'border-[#E6E3DB] hover:border-[#E6E3DB] bg-[#F7F6F2]/50 hover:bg-[#F7F6F2]/50'
               }`}
             >
               <input

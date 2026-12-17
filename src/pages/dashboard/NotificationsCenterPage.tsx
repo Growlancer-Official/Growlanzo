@@ -458,7 +458,7 @@ export function NotificationsCenterPage() {
         </div>
 
         {/* List */}
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-[#F7F6F2]">
           {loading ? (
             <div className="flex items-center justify-center py-20">
               <Loader2 className="w-7 h-7 text-[#6A716B] animate-spin" />

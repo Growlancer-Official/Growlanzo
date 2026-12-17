@@ -442,7 +442,7 @@ export function PublicFreelancerProfilePage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-cream">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#14861F]" />
       </div>
     );
   }
@@ -451,9 +451,9 @@ export function PublicFreelancerProfilePage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-cream">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-slate-900 mb-2">Profile Not Found</h2>
-          <p className="text-slate-500 mb-3">This freelancer profile doesn't exist or has been removed.</p>
-          <Link to="/" className="inline-flex items-center min-h-[44px] px-2 text-emerald-600 hover:underline font-medium">Go Home</Link>
+          <h2 className="text-2xl font-bold text-[#0B0F0C] mb-2">Profile Not Found</h2>
+          <p className="text-[#6A716B] mb-3">This freelancer profile doesn't exist or has been removed.</p>
+          <Link to="/" className="inline-flex items-center min-h-[44px] px-2 text-[#14861F] hover:underline font-medium">Go Home</Link>
         </div>
       </div>
     );
@@ -479,7 +479,7 @@ export function PublicFreelancerProfilePage() {
           <Star
             key={star}
             className={`${
-              star <= Math.round(safeRating) ? 'text-amber-400 fill-amber-400' : 'text-slate-300'
+              star <= Math.round(safeRating) ? 'text-amber-400 fill-amber-400' : 'text-[#E6E3DB]'
             } ${size === 'md' ? 'w-5 h-5' : 'w-4 h-4'}`}
           />
         ))}
@@ -498,7 +498,7 @@ export function PublicFreelancerProfilePage() {
   return (
     <div className="min-h-screen bg-cream">
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-600 text-white overflow-hidden">
+      <div className="relative  from-[#14861F] via-[#14861F]  text-white overflow-hidden">
         {/* Decorative glow */}
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full pointer-events-none" />
         <div className="absolute -bottom-32 -left-16 w-80 h-80 bg-teal-300/10 rounded-full pointer-events-none" />
@@ -582,7 +582,7 @@ export function PublicFreelancerProfilePage() {
             <div className="flex gap-3.5">
               <button
                 onClick={openContact}
-                className="flex items-center gap-3 px-5 py-2.5 bg-white text-emerald-700 rounded-xl hover:bg-emerald-50 transition-colors font-semibold "
+                className="flex items-center gap-3 px-5 py-2.5 bg-white text-[#14861F] rounded-xl hover:bg-[#EAF5EA] transition-colors font-semibold "
               >
                 <MessageSquare className="w-4 h-4" />
                 Contact
@@ -614,7 +614,7 @@ export function PublicFreelancerProfilePage() {
       {/* Main Content */}
       <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-4">
         {/* Tabs */}
-        <div className="flex gap-0 border-b border-slate-200 mb-2 overflow-x-auto">
+        <div className="flex gap-0 border-b border-[#E6E3DB] mb-2 overflow-x-auto">
           {[
             { id: 'services' as const, label: 'Services', count: services.length },
             { id: 'portfolio' as const, label: 'Portfolio', count: portfolio.length },
@@ -626,14 +626,14 @@ export function PublicFreelancerProfilePage() {
               onClick={() => setActiveTab(tab.id)}
               className={`px-5 py-3 text-sm font-semibold border-b-2 whitespace-nowrap transition-colors ${
                 activeTab === tab.id
-                  ? 'border-emerald-600 text-emerald-600'
-                  : 'border-transparent text-slate-500 hover:text-slate-700'
+                  ? 'border-[#14861F] text-[#14861F]'
+                  : 'border-transparent text-[#6A716B] hover:text-[#0B0F0C]'
               }`}
             >
               {tab.label}
               {tab.count !== undefined && (
                 <span className={`ml-2 text-xs px-2 py-0.5 rounded-full ${
-                  activeTab === tab.id ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-500'
+                  activeTab === tab.id ? 'bg-[#EAF5EA] text-[#14861F]' : 'bg-[#F7F6F2] text-[#6A716B]'
                 }`}>
                   {tab.count}
                 </span>
@@ -647,9 +647,9 @@ export function PublicFreelancerProfilePage() {
           <div>
             {services.length === 0 ? (
               <div className="text-center py-8">
-                <Package className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <p className="text-slate-500">No services offered yet</p>
-                <p className="text-xs text-slate-400 mt-1">This freelancer hasn't published any services</p>
+                <Package className="w-12 h-12 text-[#E6E3DB] mx-auto mb-3" />
+                <p className="text-[#6A716B]">No services offered yet</p>
+                <p className="text-xs text-[#6A716B] mt-1">This freelancer hasn't published any services</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -657,10 +657,10 @@ export function PublicFreelancerProfilePage() {
                   <Link
                     key={service.id}
                     to={`/services/${service.id}`}
-                    className="group bg-white rounded-xl border border-slate-100 overflow-hidden  hover: hover:-translate-y-0.5 transition-all duration-200"
+                    className="group bg-white rounded-xl border border-[#F7F6F2] overflow-hidden  hover: hover:-translate-y-0.5 transition-all duration-200"
                   >
                     {service.image_url && (
-                      <div className="aspect-video bg-slate-50 overflow-hidden">
+                      <div className="aspect-video bg-[#F7F6F2] overflow-hidden">
                         <img
                           src={service.image_url}
                           alt={service.title}
@@ -672,29 +672,29 @@ export function PublicFreelancerProfilePage() {
                     )}
                     <div className="p-3">
                       <div className="flex items-start justify-between gap-3">
-                        <div className="p-2.5 rounded-xl bg-emerald-50 group-hover:bg-emerald-100 transition-colors">
-                          <Package className="w-5 h-5 text-emerald-600" />
+                        <div className="p-2.5 rounded-xl bg-[#EAF5EA] group-hover:bg-[#EAF5EA] transition-colors">
+                          <Package className="w-5 h-5 text-[#14861F]" />
                         </div>
                         {service.category && (
-                          <span className="px-2.5 py-1 bg-slate-100 text-slate-500 text-xs font-bold uppercase tracking-wider rounded-full">
+                          <span className="px-2.5 py-1 bg-[#F7F6F2] text-[#6A716B] text-xs font-bold uppercase tracking-wider rounded-full">
                             {service.category}
                           </span>
                         )}
                       </div>
-                      <h3 className="font-bold text-slate-900 mt-3 group-hover:text-emerald-700 transition-colors line-clamp-2">
+                      <h3 className="font-bold text-[#0B0F0C] mt-3 group-hover:text-[#14861F] transition-colors line-clamp-2">
                         {service.title}
                       </h3>
                       {service.description && (
-                        <p className="text-sm text-slate-500 mt-1.5 line-clamp-2">{service.description}</p>
+                        <p className="text-sm text-[#6A716B] mt-1.5 line-clamp-2">{service.description}</p>
                       )}
-                      <div className="flex items-center justify-between mt-4 pt-4 border-t border-slate-50">
+                      <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#F7F6F2]">
                         <div>
-                          <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">From</p>
-                          <p className="font-bold text-emerald-700 text-lg">
+                          <p className="text-xs text-[#6A716B] uppercase tracking-wider font-semibold">From</p>
+                          <p className="font-bold text-[#14861F] text-lg">
                             {formatCurrency(serviceFromPrice(service))}
                           </p>
                         </div>
-                        <div className="flex items-center gap-3 text-xs text-slate-500">
+                        <div className="flex items-center gap-3 text-xs text-[#6A716B]">
                           {service.delivery_days ? (
                             <span className="flex items-center gap-1">
                               <Clock className="w-4 h-4" />
@@ -728,34 +728,34 @@ export function PublicFreelancerProfilePage() {
           <div>
             {portfolio.length === 0 ? (
               <div className="text-center py-8">
-                <ImageIcon className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <p className="text-slate-500">No portfolio items yet</p>
+                <ImageIcon className="w-12 h-12 text-[#E6E3DB] mx-auto mb-3" />
+                <p className="text-[#6A716B]">No portfolio items yet</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {portfolio.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white rounded-xl border border-slate-100 overflow-hidden  hover: transition-all"
+                    className="bg-white rounded-xl border border-[#F7F6F2] overflow-hidden  hover: transition-all"
                   >
-                    <div className="aspect-video bg-slate-50">
+                    <div className="aspect-video bg-[#F7F6F2]">
                       {item.image_url ? (
                         <img src={item.image_url} alt={item.title} className="w-full h-full object-contain p-2" loading="lazy" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <ImageIcon className="w-10 h-10 text-slate-300" />
+                          <ImageIcon className="w-10 h-10 text-[#E6E3DB]" />
                         </div>
                       )}
                     </div>
                     <div className="p-4">
-                      <h3 className="font-semibold text-slate-900">{item.title}</h3>
+                      <h3 className="font-semibold text-[#0B0F0C]">{item.title}</h3>
                       {item.description && (
-                        <p className="text-sm text-slate-500 mt-1 line-clamp-2">{item.description}</p>
+                        <p className="text-sm text-[#6A716B] mt-1 line-clamp-2">{item.description}</p>
                       )}
                       {item.tags && item.tags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mt-2">
                           {item.tags.slice(0, 3).map((tag) => (
-                            <span key={tag} className="px-2 py-0.5 bg-slate-50 text-slate-600 text-xs rounded-md">
+                            <span key={tag} className="px-2 py-0.5 bg-[#F7F6F2] text-[#6A716B] text-xs rounded-md">
                               {tag}
                             </span>
                           ))}
@@ -773,15 +773,15 @@ export function PublicFreelancerProfilePage() {
           <div>
             {reviews.length === 0 ? (
               <div className="text-center py-8">
-                <Star className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <p className="text-slate-500">No reviews yet</p>
+                <Star className="w-12 h-12 text-[#E6E3DB] mx-auto mb-3" />
+                <p className="text-[#6A716B]">No reviews yet</p>
               </div>
             ) : (
               <div className="space-y-4">
                 {reviews.map((review) => (
-                  <div key={review.id} className="bg-white rounded-xl border border-slate-100 p-3 ">
+                  <div key={review.id} className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
                     <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-sm font-medium text-slate-600 flex-shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-[#F7F6F2] flex items-center justify-center text-sm font-medium text-[#6A716B] flex-shrink-0">
                         {review.reviewer?.avatar ? (
                           <img src={review.reviewer.avatar} alt="" className="w-full h-full rounded-full object-cover" />
                         ) : (
@@ -790,16 +790,16 @@ export function PublicFreelancerProfilePage() {
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center justify-between">
-                          <p className="font-medium text-slate-900">{review.reviewer?.name || 'Client'}</p>
-                          <span className="text-xs text-slate-400">
+                          <p className="font-medium text-[#0B0F0C]">{review.reviewer?.name || 'Client'}</p>
+                          <span className="text-xs text-[#6A716B]">
                             {new Date(review.created_at).toLocaleDateString()}
                           </span>
                         </div>
                         <RatingStars rating={review.rating ?? review.overall_rating ?? 0} size="sm" />
                         {(review.comment || review.review_text) && (
-                          <p className="text-sm text-slate-600 mt-2">{review.comment || review.review_text}</p>
+                          <p className="text-sm text-[#6A716B] mt-2">{review.comment || review.review_text}</p>
                         )}
-                        <div className="flex flex-wrap gap-3 mt-2 text-xs text-slate-400">
+                        <div className="flex flex-wrap gap-3 mt-2 text-xs text-[#6A716B]">
                           {[
                             { label: 'Quality', value: review.quality_rating },
                             { label: 'Communication', value: review.communication_rating },
@@ -822,21 +822,21 @@ export function PublicFreelancerProfilePage() {
           <div className="max-w-3xl space-y-3">
             {/* Bio */}
             {profile.bio && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-                <h2 className="text-lg font-semibold text-slate-900 mb-3">About</h2>
-                <p className="text-slate-600 whitespace-pre-wrap">{profile.bio}</p>
+              <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+                <h2 className="text-lg font-semibold text-[#0B0F0C] mb-3">About</h2>
+                <p className="text-[#6A716B] whitespace-pre-wrap">{profile.bio}</p>
               </div>
             )}
 
             {/* Skills */}
             {profile.skills && profile.skills.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-                <h2 className="text-lg font-semibold text-slate-900 mb-3">Skills</h2>
+              <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+                <h2 className="text-lg font-semibold text-[#0B0F0C] mb-3">Skills</h2>
                 <div className="flex flex-wrap gap-3">
                   {profile.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-3 py-1.5 bg-emerald-50 text-emerald-700 text-sm rounded-lg font-medium"
+                      className="px-3 py-1.5 bg-[#EAF5EA] text-[#14861F] text-sm rounded-lg font-medium"
                     >
                       {skill}
                     </span>
@@ -847,20 +847,20 @@ export function PublicFreelancerProfilePage() {
 
             {/* Completed courses — the public proof of a finished learning track. */}
             {courseCompletions.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-                <h2 className="text-lg font-semibold text-slate-900 mb-1 flex items-center gap-2">
-                  <GraduationCap className="w-5 h-5 text-emerald-600" /> Completed courses
+              <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+                <h2 className="text-lg font-semibold text-[#0B0F0C] mb-1 flex items-center gap-2">
+                  <GraduationCap className="w-5 h-5 text-[#14861F]" /> Completed courses
                 </h2>
-                <p className="text-xs text-slate-500 mb-3">
+                <p className="text-xs text-[#6A716B] mb-3">
                   Structured, module-wise tracks completed on Growlanzo.
                 </p>
                 <ul className="space-y-2">
                   {courseCompletions.map((completion) => (
-                    <li key={completion.id} className="flex items-start gap-2 rounded-lg bg-emerald-50/60 px-3 py-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                    <li key={completion.id} className="flex items-start gap-2 rounded-lg bg-[#EAF5EA] px-3 py-2">
+                      <CheckCircle className="w-4 h-4 text-[#14861F] mt-0.5 shrink-0" />
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-slate-900">{completion.course?.title || 'Course completed'}</p>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-sm font-semibold text-[#0B0F0C]">{completion.course?.title || 'Course completed'}</p>
+                        <p className="text-[11px] text-[#6A716B]">
                           {completion.course?.category || 'Course'} · {completion.lessons_completed} lessons
                           {typeof completion.quiz_score === 'number' ? ` · ${completion.quiz_score}% test` : ''}
                           {(completion.study_seconds ?? 0) >= 3600
@@ -879,11 +879,11 @@ export function PublicFreelancerProfilePage() {
 
             {/* Languages */}
             {profile.languages && profile.languages.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-                <h2 className="text-lg font-semibold text-slate-900 mb-3">Languages</h2>
+              <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+                <h2 className="text-lg font-semibold text-[#0B0F0C] mb-3">Languages</h2>
                 <div className="flex flex-wrap gap-3">
                   {profile.languages.map((lang) => (
-                    <span key={lang} className="px-3 py-1.5 bg-slate-50 text-slate-700 text-sm rounded-lg">
+                    <span key={lang} className="px-3 py-1.5 bg-[#F7F6F2] text-[#0B0F0C] text-sm rounded-lg">
                       {lang}
                     </span>
                   ))}
@@ -893,27 +893,27 @@ export function PublicFreelancerProfilePage() {
 
             {/* Education — can be an array or a single text string in the DB */}
             {profile.education && (Array.isArray(profile.education) ? profile.education.length > 0 : profile.education.trim()) && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-                <h2 className="text-lg font-semibold text-slate-900 mb-3">Education</h2>
+              <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+                <h2 className="text-lg font-semibold text-[#0B0F0C] mb-3">Education</h2>
                 {Array.isArray(profile.education) ? (
                   <ul className="space-y-4">
                     {profile.education.map((edu, idx) => (
-                      <li key={idx} className="flex items-start gap-3 text-slate-600">
-                        <ChevronRight className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+                      <li key={idx} className="flex items-start gap-3 text-[#6A716B]">
+                        <ChevronRight className="w-4 h-4 text-[#24BA35] mt-0.5 flex-shrink-0" />
                         {edu}
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-slate-600 whitespace-pre-wrap">{profile.education}</p>
+                  <p className="text-[#6A716B] whitespace-pre-wrap">{profile.education}</p>
                 )}
               </div>
             )}
 
             {/* Certifications */}
             {profile.certifications && profile.certifications.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
-                <h2 className="text-lg font-semibold text-slate-900 mb-3">Certifications</h2>
+              <div className="bg-white rounded-xl border border-[#F7F6F2] p-3 ">
+                <h2 className="text-lg font-semibold text-[#0B0F0C] mb-3">Certifications</h2>
                 <div className="flex flex-wrap gap-3">
                   {profile.certifications.map((cert) => (
                     <span
@@ -934,28 +934,28 @@ export function PublicFreelancerProfilePage() {
       {/* Contact Modal (client invite flow) */}
       {contactOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/50 " onClick={() => setContactOpen(false)} />
+          <div className="absolute inset-0 bg-[#0B0F0C] " onClick={() => setContactOpen(false)} />
           <div className="relative bg-white rounded-xl  w-full max-w-md p-3 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between mb-2">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
+                <div className="w-12 h-12 rounded-full bg-[#F7F6F2] flex items-center justify-center overflow-hidden">
                   {avatarUrl ? (
                     <img src={avatarUrl} alt={displayName} className="w-full h-full object-cover" />
                   ) : (
-                    <span className="text-lg font-bold text-slate-400">{initial}</span>
+                    <span className="text-lg font-bold text-[#6A716B]">{initial}</span>
                   )}
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 flex items-center gap-1.5">
+                  <h3 className="font-bold text-[#0B0F0C] flex items-center gap-1.5">
                     Contact {displayName}
                     {isProFreelancer && <ProBadge size="xs" />}
                   </h3>
-                  <p className="text-xs text-slate-500">Send a project invitation</p>
+                  <p className="text-xs text-[#6A716B]">Send a project invitation</p>
                 </div>
               </div>
               <button
                 onClick={() => setContactOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors min-h-11 min-w-11"
+                className="p-1.5 text-[#6A716B] hover:text-[#6A716B] rounded-lg hover:bg-[#F7F6F2] transition-colors min-h-11 min-w-11"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
@@ -964,14 +964,14 @@ export function PublicFreelancerProfilePage() {
 
             {clientProjects.length === 0 ? (
               <div className="text-center py-6">
-                <Briefcase className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                <p className="text-sm text-slate-600 mb-2">
+                <Briefcase className="w-10 h-10 text-[#E6E3DB] mx-auto mb-3" />
+                <p className="text-sm text-[#6A716B] mb-2">
                   You need an active project to invite {displayName}. Post a project first.
                 </p>
                 <Link
                   to="/client/post"
                   onClick={() => setContactOpen(false)}
-                  className="inline-flex items-center gap-3 px-4 py-2 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
+                  className="inline-flex items-center gap-3 px-4 py-2 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
                 >
                   Post a Project
                 </Link>
@@ -979,11 +979,11 @@ export function PublicFreelancerProfilePage() {
             ) : (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">Select project</label>
+                  <label className="block text-xs font-semibold text-[#6A716B] mb-1.5">Select project</label>
                   <select
                     value={selectedProject}
                     onChange={(e) => setSelectedProject(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500/30 outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-[#F7F6F2] border-0 rounded-xl text-sm focus:ring-2 focus:ring-[#24BA35] outline-none transition-all"
                   >
                     {clientProjects.map((p) => (
                       <option key={p.id} value={p.id}>{p.title}</option>
@@ -991,20 +991,20 @@ export function PublicFreelancerProfilePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Message <span className="text-slate-400 font-normal">(optional)</span>
+                  <label className="block text-xs font-semibold text-[#6A716B] mb-1.5">
+                    Message <span className="text-[#6A716B] font-normal">(optional)</span>
                   </label>
                   <textarea
                     value={inviteMessage}
                     onChange={(e) => setInviteMessage(e.target.value)}
                     rows={3}
                     placeholder={`Tell ${displayName} about your project...`}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border-0 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500/30 outline-none transition-all resize-none" aria-label="Text area" />
+                    className="w-full px-3.5 py-2.5 bg-[#F7F6F2] border-0 rounded-xl text-sm focus:ring-2 focus:ring-[#24BA35] outline-none transition-all resize-none" aria-label="Text area" />
                 </div>
                 <button
                   onClick={handleSendInvite}
                   disabled={sendingInvite || !selectedProject}
-                  className="w-full inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   {sendingInvite ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

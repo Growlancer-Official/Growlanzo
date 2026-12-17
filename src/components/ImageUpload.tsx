@@ -198,13 +198,13 @@ export function ImageUpload({
 
   return (
     <div className="space-y-4">
-      <label className="block text-sm font-medium text-slate-700">{label}</label>
+      <label className="block text-sm font-medium text-[#0B0F0C]">{label}</label>
 
       {/* File size info badge */}
-      <div className="flex items-center gap-3 mb-2 text-xs text-slate-500">
-        <span className="px-2 py-0.5 bg-slate-100 rounded-md font-medium">Max {MAX_FILE_SIZE_MB}MB</span>
-        <span className="px-2 py-0.5 bg-slate-100 rounded-md font-medium">{ALLOWED_FORMATS}</span>
-        <span className="px-2 py-0.5 bg-slate-100 rounded-md font-medium">Any size</span>
+      <div className="flex items-center gap-3 mb-2 text-xs text-[#6A716B]">
+        <span className="px-2 py-0.5 bg-[#F7F6F2] rounded-md font-medium">Max {MAX_FILE_SIZE_MB}MB</span>
+        <span className="px-2 py-0.5 bg-[#F7F6F2] rounded-md font-medium">{ALLOWED_FORMATS}</span>
+        <span className="px-2 py-0.5 bg-[#F7F6F2] rounded-md font-medium">Any size</span>
       </div>
 
       {/* Validation Error */}
@@ -238,7 +238,7 @@ export function ImageUpload({
               stays small) — this gives the img a definite box to fit inside,
               otherwise a tall image would overflow and get cropped. */}
           <div
-            className={`relative rounded-xl overflow-hidden border-2 border-slate-200 group bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200 ${compact ? 'max-h-44' : ''}`}
+            className={`relative rounded-xl overflow-hidden border-2 border-[#E6E3DB] group  from-[#F7F6F2] via-[#F7F6F2] to-[#E6E3DB] ${compact ? 'max-h-44' : ''}`}
             style={{ aspectRatio, minHeight: compact ? undefined : '140px' }}
           >
             <img
@@ -258,10 +258,10 @@ export function ImageUpload({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="p-2 bg-white rounded-lg hover:bg-slate-100 transition-colors  min-h-11 min-w-11"
+                  className="p-2 bg-white rounded-lg hover:bg-[#F7F6F2] transition-colors  min-h-11 min-w-11"
                   title="Replace image"
                 >
-                  <Upload className="w-4 h-4 text-slate-700" />
+                  <Upload className="w-4 h-4 text-[#0B0F0C]" />
                 </button>
                 <button
                   type="button"
@@ -282,7 +282,7 @@ export function ImageUpload({
               <button
                 type="button"
                 onClick={handleUpload}
-                className="inline-flex items-center gap-3 px-5 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-all "
+                className="inline-flex items-center gap-3 px-5 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-all "
               >
                 <Upload className="w-4 h-4" />
                 Upload Image
@@ -290,12 +290,12 @@ export function ImageUpload({
               <button
                 type="button"
                 onClick={handleRemove}
-                className="px-4 py-2.5 text-sm text-slate-600 font-medium rounded-xl hover:bg-slate-100 transition-colors"
+                className="px-4 py-2.5 text-sm text-[#6A716B] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors"
               >
                 Cancel
               </button>
               {imageDimensions && (
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-[#6A716B]">
                   {imageDimensions.width} × {imageDimensions.height}px · {(selectedFile.size / (1024 * 1024)).toFixed(1)}MB
                 </span>
               )}
@@ -304,7 +304,7 @@ export function ImageUpload({
 
           {/* Uploaded state badge */}
           {uploaded && !selectedFile && (
-            <p className="text-xs text-emerald-600 flex items-center gap-1">
+            <p className="text-xs text-[#14861F] flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Image uploaded
             </p>
@@ -312,13 +312,13 @@ export function ImageUpload({
         </div>
       ) : uploading ? (
         <div
-          className={`flex items-center justify-center rounded-xl border-2 border-emerald-200 bg-emerald-50 ${compact ? 'h-32' : ''}`}
+          className={`flex items-center justify-center rounded-xl border-2 border-[#E6E3DB] bg-[#EAF5EA] ${compact ? 'h-32' : ''}`}
           style={{ aspectRatio: compact ? undefined : aspectRatio, minHeight: compact ? undefined : '120px' }}
         >
           <div className="text-center">
-            <Loader2 className="w-6 h-6 animate-spin text-emerald-600 mx-auto mb-1" />
-            <p className="text-xs text-emerald-600 font-medium">Uploading...</p>
-            <p className="text-xs text-emerald-500 mt-1">Compressing & optimizing</p>
+            <Loader2 className="w-6 h-6 animate-spin text-[#14861F] mx-auto mb-1" />
+            <p className="text-xs text-[#14861F] font-medium">Uploading...</p>
+            <p className="text-xs text-[#24BA35] mt-1">Compressing & optimizing</p>
           </div>
         </div>
       ) : (
@@ -329,8 +329,8 @@ export function ImageUpload({
           onClick={() => fileInputRef.current?.click()}
           className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed transition-all cursor-pointer ${
             dragOver
-              ? 'border-emerald-500 bg-emerald-50'
-              : 'border-slate-300 bg-slate-50 hover:border-emerald-400 hover:bg-emerald-50/50'
+              ? 'border-[#24BA35] bg-[#EAF5EA]'
+              : 'border-[#E6E3DB] bg-[#F7F6F2] hover:border-[#24BA35] hover:bg-[#EAF5EA]'
           } ${compact ? 'h-32 py-2' : ''}`}
           style={{ aspectRatio: compact ? undefined : aspectRatio, minHeight: compact ? undefined : '120px' }}
         >
@@ -341,11 +341,11 @@ export function ImageUpload({
             onChange={handleFileSelect}
             className="hidden"
           />
-          <Upload className={`w-6 h-6 mb-1 ${dragOver ? 'text-emerald-500' : 'text-slate-400'}`} />
-          <p className={`text-xs font-medium ${dragOver ? 'text-emerald-600' : 'text-slate-500'}`}>
+          <Upload className={`w-6 h-6 mb-1 ${dragOver ? 'text-[#24BA35]' : 'text-[#6A716B]'}`} />
+          <p className={`text-xs font-medium ${dragOver ? 'text-[#14861F]' : 'text-[#6A716B]'}`}>
             {dragOver ? 'Drop here' : 'Click or drag to upload'}
           </p>
-          <p className="text-xs text-slate-400 mt-0.5">{ALLOWED_FORMATS} · Max {MAX_FILE_SIZE_MB}MB · Any size</p>
+          <p className="text-xs text-[#6A716B] mt-0.5">{ALLOWED_FORMATS} · Max {MAX_FILE_SIZE_MB}MB · Any size</p>
         </div>
       )}
 
@@ -361,20 +361,20 @@ export function ImageUpload({
                   onChange={(e) => { setUrlValue(e.target.value); setUrlError(''); }}
                   onKeyDown={(e) => e.key === 'Enter' && handleUrlSubmit()}
                   placeholder="https://example.com/image.jpg"
-                  className={`w-full px-3 py-2 text-sm rounded-lg border ${urlError ? 'border-red-300' : 'border-slate-200'} focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all`} aria-label="https://example.com/image.jpg" />
+                  className={`w-full px-3 py-2 text-sm rounded-lg border ${urlError ? 'border-red-300' : 'border-[#E6E3DB]'} focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all`} aria-label="https://example.com/image.jpg" />
                 {urlError && <p className="text-xs text-red-500 mt-1">{urlError}</p>}
               </div>
               <button
                 type="button"
                 onClick={handleUrlSubmit}
-                className="px-3 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition-colors"
+                className="px-3 py-2 bg-[#14861F] text-white text-sm font-medium rounded-lg hover:bg-[#14861F] transition-colors"
               >
                 Add
               </button>
               <button
                 type="button"
                 onClick={() => { setShowUrlInput(false); setUrlValue(''); setUrlError(''); }}
-                className="px-3 py-2 text-slate-500 text-sm rounded-lg hover:bg-slate-100 transition-colors"
+                className="px-3 py-2 text-[#6A716B] text-sm rounded-lg hover:bg-[#F7F6F2] transition-colors"
               >
                 Cancel
               </button>
@@ -383,7 +383,7 @@ export function ImageUpload({
             <button
               type="button"
               onClick={() => setShowUrlInput(true)}
-              className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-emerald-600 transition-colors"
+              className="flex items-center gap-1.5 text-xs text-[#6A716B] hover:text-[#14861F] transition-colors"
             >
               <Link className="w-4 h-4" />
               Or enter image URL

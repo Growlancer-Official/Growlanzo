@@ -74,7 +74,7 @@ export function AutoReleaseCountdown({
   if (compact) {
     return (
       <span
-        className={`inline-flex items-center gap-1 font-medium ${released ? 'text-emerald-700' : 'text-violet-700'} ${className}`}
+        className={`inline-flex items-center gap-1 font-medium ${released ? 'text-[#14861F]' : 'text-violet-700'} ${className}`}
       >
         <Clock className="w-3.5 h-3.5" />
         {released ? 'Auto-releasing now' : `Auto-releases in ${formatRemaining(msLeft)}`}
@@ -84,25 +84,25 @@ export function AutoReleaseCountdown({
 
   return (
     <div
-      className={`rounded-xl border p-3.5 text-left ${released ? 'bg-emerald-50 border-emerald-200' : 'bg-violet-50 border-violet-200'} ${className}`}
+      className={`rounded-xl border p-3.5 text-left ${released ? 'bg-[#EAF5EA] border-[#E6E3DB]' : 'bg-violet-50 border-violet-200'} ${className}`}
       role="timer"
       aria-live="polite"
     >
       <div className="flex items-center justify-between gap-2">
-        <p className={`text-xs font-bold flex items-center gap-1.5 ${released ? 'text-emerald-800' : 'text-violet-800'}`}>
+        <p className={`text-xs font-bold flex items-center gap-1.5 ${released ? 'text-[#14861F]' : 'text-violet-800'}`}>
           {released ? <ShieldCheck className="w-4 h-4" /> : <Clock className="w-4 h-4" />}
           {released ? 'Auto-release in progress' : 'Escrow auto-release timer'}
         </p>
-        <span className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${released ? 'bg-emerald-100 text-emerald-700' : 'bg-violet-100 text-violet-700'}`}>
+        <span className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${released ? 'bg-[#EAF5EA] text-[#14861F]' : 'bg-violet-100 text-violet-700'}`}>
           24 hours
         </span>
       </div>
 
-      <p className={`mt-2 text-2xl font-bold tabular-nums ${released ? 'text-emerald-800' : 'text-violet-900'}`}>
+      <p className={`mt-2 text-2xl font-bold tabular-nums ${released ? 'text-[#14861F]' : 'text-violet-900'}`}>
         {released ? '00h 00m 00s' : formatRemaining(msLeft)}
       </p>
 
-      <p className={`text-xs mt-1 leading-relaxed ${released ? 'text-emerald-700' : 'text-violet-700'}`}>
+      <p className={`text-xs mt-1 leading-relaxed ${released ? 'text-[#14861F]' : 'text-violet-700'}`}>
         {itemLabel ? <><strong>{itemLabel}</strong> — </> : null}
         Delivered {formatDeadline(new Date(deliveredMs))}. On {formatDeadline(deadline)}, {who}.
         {released ? ' The release is being processed now.' : ' The timer is the same on both sides and cannot be extended.'}

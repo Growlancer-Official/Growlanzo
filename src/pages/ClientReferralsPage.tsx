@@ -64,7 +64,7 @@ export function ClientReferralsPage() {
     <div className="space-y-4 pb-20 lg:pb-0">
       {/* Grow Coins for clients: earned the same way as freelancers, spent as a
           discount at checkout. Golden surface so it is instantly recognisable. */}
-      <section className="relative overflow-hidden rounded-[2rem] border border-amber-200/70 bg-[#F7F6F2] p-5 shadow-[0_18px_50px_-24px_rgba(180,130,20,0.4)]">
+      <section className="relative overflow-hidden rounded-[2rem] border border-amber-200/70 bg-[#F7F6F2] p-5 ">
         <div className="absolute -right-14 -top-14 h-44 w-44 rounded-full bg-amber-300/20" aria-hidden="true" />
         <div className="relative flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -109,7 +109,7 @@ export function ClientReferralsPage() {
 
       {/* Hero: Referral Link & Tier */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-1.5">
-        <div className="lg:col-span-2 bg-white p-8 rounded-[2rem] border border-[#E6E3DB] shadow-[0_10px_40px_-10px_rgba(36,186,53,0.12)] relative overflow-hidden">
+        <div className="lg:col-span-2 bg-white p-8 rounded-[2rem] border border-[#E6E3DB]  relative overflow-hidden">
           <div className="relative z-10">
             <ReferralInviteCard
               code={referralCode}

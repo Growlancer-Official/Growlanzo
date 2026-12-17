@@ -34,22 +34,22 @@ export function UnsubscribePage() {
       className="min-h-screen bg-cream flex items-center justify-center p-4"
       style={{ paddingBottom: 'calc(var(--consent-banner-h, 0px) + 1rem)' }}
     >
-      <div className="max-w-lg w-full bg-white rounded-2xl border border-slate-200  p-6 sm:p-10 text-center">
+      <div className="max-w-lg w-full bg-white rounded-2xl border border-[#E6E3DB]  p-6 sm:p-10 text-center">
         <div className="flex justify-center mb-5">
           <BrandLogo variant="full" className="h-12 w-auto" />
         </div>
 
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-100">
-          <Mail className="h-6 w-6 text-emerald-600" />
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF5EA] border border-[#EAF5EA]">
+          <Mail className="h-6 w-6 text-[#14861F]" />
         </div>
 
-        <h1 className="font-display text-2xl font-bold text-slate-900 mb-2">
+        <h1 className="font-display text-2xl font-bold text-[#0B0F0C] mb-2">
           Unsubscribe from updates
         </h1>
-        <p className="text-sm text-slate-600 leading-relaxed mb-5">
+        <p className="text-sm text-[#6A716B] leading-relaxed mb-5">
           {email ? (
             <>
-              We&apos;ll remove <strong className="text-slate-900">{email}</strong> from Growlanzo
+              We&apos;ll remove <strong className="text-[#0B0F0C]">{email}</strong> from Growlanzo
               product updates and launch emails.
             </>
           ) : (
@@ -61,22 +61,22 @@ export function UnsubscribePage() {
 
         <a
           href={mailto}
-          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#14861F] px-5 py-3 text-sm font-semibold text-white hover:bg-[#14861F] transition-colors"
         >
           <Mail className="h-4 w-4" />
           Email {SUPPORT_EMAIL}
         </a>
 
-        <p className="mt-4 text-xs text-slate-500">
+        <p className="mt-4 text-xs text-[#6A716B]">
           Requests are actioned within 48 hours. You can also reply to any Growlanzo email with
           &ldquo;unsubscribe&rdquo;.
         </p>
 
         <div className="mt-6 flex items-center justify-center gap-4 text-xs">
-          <Link to="/" className="inline-flex items-center gap-1 text-slate-500 hover:text-emerald-700">
+          <Link to="/" className="inline-flex items-center gap-1 text-[#6A716B] hover:text-[#14861F]">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Growlanzo
           </Link>
-          <Link to="/cookies" className="inline-flex items-center gap-1 text-slate-500 hover:text-emerald-700">
+          <Link to="/cookies" className="inline-flex items-center gap-1 text-[#6A716B] hover:text-[#14861F]">
             <CheckCircle2 className="h-3.5 w-3.5" /> Cookie policy
           </Link>
         </div>

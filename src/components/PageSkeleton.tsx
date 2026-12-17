@@ -28,10 +28,10 @@ export function PageSkeleton({
     <div className="space-y-4 animate-in fade-in duration-200">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-slate-100 animate-pulse" />
+        <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] animate-pulse" />
         <div className="space-y-1.5">
-          <div className={`h-5 ${titleWidth} bg-slate-200 rounded-lg animate-pulse`} />
-          <div className="h-3 w-64 bg-slate-100 rounded animate-pulse" />
+          <div className={`h-5 ${titleWidth} bg-[#E6E3DB] rounded-lg animate-pulse`} />
+          <div className="h-3 w-64 bg-[#F7F6F2] rounded animate-pulse" />
         </div>
       </div>
 
@@ -39,13 +39,13 @@ export function PageSkeleton({
       {showStats && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {Array.from({ length: stats }).map((_, i) => (
-            <div key={i} className="bg-white rounded-xl border border-slate-100 p-3">
+            <div key={i} className="bg-white rounded-xl border border-[#F7F6F2] p-3">
               <div className="flex items-center justify-between mb-2">
-                <div className="w-8 h-8 bg-slate-100 rounded-lg animate-pulse" />
-                <div className="w-3.5 h-3.5 bg-slate-100 rounded animate-pulse" />
+                <div className="w-8 h-8 bg-[#F7F6F2] rounded-lg animate-pulse" />
+                <div className="w-3.5 h-3.5 bg-[#F7F6F2] rounded animate-pulse" />
               </div>
-              <div className="h-6 w-16 bg-slate-200 rounded animate-pulse mb-1" />
-              <div className="h-2.5 w-20 bg-slate-100 rounded animate-pulse" />
+              <div className="h-6 w-16 bg-[#E6E3DB] rounded animate-pulse mb-1" />
+              <div className="h-2.5 w-20 bg-[#F7F6F2] rounded animate-pulse" />
             </div>
           ))}
         </div>
@@ -55,22 +55,22 @@ export function PageSkeleton({
       {cards ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           {[1, 2].map((col) => (
-            <div key={col} className="bg-white rounded-xl border border-slate-100 p-4">
+            <div key={col} className="bg-white rounded-xl border border-[#F7F6F2] p-4">
               <div className="flex items-center justify-between mb-3">
-                <div className="h-3.5 w-28 bg-slate-200 rounded animate-pulse" />
-                <div className="h-2.5 w-16 bg-slate-100 rounded animate-pulse" />
+                <div className="h-3.5 w-28 bg-[#E6E3DB] rounded animate-pulse" />
+                <div className="h-2.5 w-16 bg-[#F7F6F2] rounded animate-pulse" />
               </div>
               <div className="space-y-2">
                 {Array.from({ length: items }).map((_, i) => (
-                  <div key={i} className="p-3 rounded-xl border border-slate-100">
+                  <div key={i} className="p-3 rounded-xl border border-[#F7F6F2]">
                     <div className="flex justify-between items-start mb-1.5">
-                      <div className="h-3.5 w-3/4 bg-slate-100 rounded animate-pulse" />
-                      <div className="h-5 w-14 bg-slate-100 rounded-full animate-pulse" />
+                      <div className="h-3.5 w-3/4 bg-[#F7F6F2] rounded animate-pulse" />
+                      <div className="h-5 w-14 bg-[#F7F6F2] rounded-full animate-pulse" />
                     </div>
-                    <div className="h-2.5 w-1/2 bg-slate-50 rounded animate-pulse mb-1.5" />
+                    <div className="h-2.5 w-1/2 bg-[#F7F6F2] rounded animate-pulse mb-1.5" />
                     <div className="flex justify-between">
-                      <div className="h-2.5 w-20 bg-slate-50 rounded animate-pulse" />
-                      <div className="h-2.5 w-12 bg-slate-50 rounded animate-pulse" />
+                      <div className="h-2.5 w-20 bg-[#F7F6F2] rounded animate-pulse" />
+                      <div className="h-2.5 w-12 bg-[#F7F6F2] rounded animate-pulse" />
                     </div>
                   </div>
                 ))}
@@ -79,15 +79,15 @@ export function PageSkeleton({
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-slate-100 p-4">
+        <div className="bg-white rounded-xl border border-[#F7F6F2] p-4">
           <div className="space-y-2">
             {Array.from({ length: items }).map((_, i) => (
-              <div key={i} className="p-3 rounded-xl border border-slate-100">
+              <div key={i} className="p-3 rounded-xl border border-[#F7F6F2]">
                 <div className="flex justify-between items-start mb-1.5">
-                  <div className="h-3.5 w-3/4 bg-slate-100 rounded animate-pulse" />
-                  <div className="h-5 w-14 bg-slate-100 rounded-full animate-pulse" />
+                  <div className="h-3.5 w-3/4 bg-[#F7F6F2] rounded animate-pulse" />
+                  <div className="h-5 w-14 bg-[#F7F6F2] rounded-full animate-pulse" />
                 </div>
-                <div className="h-2.5 w-1/2 bg-slate-50 rounded animate-pulse" />
+                <div className="h-2.5 w-1/2 bg-[#F7F6F2] rounded animate-pulse" />
               </div>
             ))}
           </div>
@@ -105,25 +105,25 @@ export function FormSkeleton() {
     <div className="max-w-4xl mx-auto space-y-4 animate-in fade-in duration-200">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-slate-100 animate-pulse" />
+        <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] animate-pulse" />
         <div className="space-y-1.5">
-          <div className="h-5 w-40 bg-slate-200 rounded-lg animate-pulse" />
-          <div className="h-3 w-56 bg-slate-100 rounded animate-pulse" />
+          <div className="h-5 w-40 bg-[#E6E3DB] rounded-lg animate-pulse" />
+          <div className="h-3 w-56 bg-[#F7F6F2] rounded animate-pulse" />
         </div>
       </div>
 
       {/* Form sections */}
       {[1, 2, 3].map((s) => (
-        <div key={s} className="bg-white rounded-xl border border-slate-100 p-4">
-          <div className="h-4 w-32 bg-slate-200 rounded animate-pulse mb-4" />
+        <div key={s} className="bg-white rounded-xl border border-[#F7F6F2] p-4">
+          <div className="h-4 w-32 bg-[#E6E3DB] rounded animate-pulse mb-4" />
           <div className="space-y-3">
             <div className="space-y-1.5">
-              <div className="h-2.5 w-20 bg-slate-100 rounded animate-pulse" />
-              <div className="h-10 w-full bg-slate-50 rounded-xl animate-pulse" />
+              <div className="h-2.5 w-20 bg-[#F7F6F2] rounded animate-pulse" />
+              <div className="h-10 w-full bg-[#F7F6F2] rounded-xl animate-pulse" />
             </div>
             <div className="space-y-1.5">
-              <div className="h-2.5 w-24 bg-slate-100 rounded animate-pulse" />
-              <div className="h-20 w-full bg-slate-50 rounded-xl animate-pulse" />
+              <div className="h-2.5 w-24 bg-[#F7F6F2] rounded animate-pulse" />
+              <div className="h-20 w-full bg-[#F7F6F2] rounded-xl animate-pulse" />
             </div>
           </div>
         </div>

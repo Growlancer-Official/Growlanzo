@@ -310,9 +310,9 @@ export function VerifyEmailPage() {
   //    green banner appears in real time, then "I've verified, continue"
   //    takes them to the next steps) ──
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 py-12 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#F7F6F2] py-12 px-4">
       <div className="max-w-md w-full mx-4">
-        <div className="bg-white rounded-[2rem]  border border-slate-200 p-8 md:p-10">
+        <div className="bg-white rounded-[2rem]  border border-[#E6E3DB] p-8 md:p-10">
           {/* Logo */}
           <div className="flex justify-center mb-8">
             <BrandLogo variant="full" className="h-14 w-auto" />
@@ -320,13 +320,13 @@ export function VerifyEmailPage() {
 
           <div className="text-center mb-8">
             <div className="flex justify-center mb-4">
-              <div className="h-16 w-16 rounded-2xl bg-emerald-100 flex items-center justify-center">
-                <Mail className="w-8 h-8 text-emerald-600" />
+              <div className="h-16 w-16 rounded-2xl bg-[#EAF5EA] flex items-center justify-center">
+                <Mail className="w-8 h-8 text-[#14861F]" />
               </div>
             </div>
-            <h1 className="font-display text-xl font-bold text-slate-900 mb-2">Check your inbox</h1>
-            <p className="text-sm text-slate-500">We sent a verification email to</p>
-            <p className="text-sm font-semibold text-slate-900 mt-1 break-all">{email || 'your email'}</p>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Check your inbox</h1>
+            <p className="text-sm text-[#6A716B]">We sent a verification email to</p>
+            <p className="text-sm font-semibold text-[#0B0F0C] mt-1 break-all">{email || 'your email'}</p>
             <ol className="mt-6 space-y-2.5 text-left max-w-sm mx-auto">
               {[
                 'Open your inbox and find the verification email from Growlanzo',
@@ -334,10 +334,10 @@ export function VerifyEmailPage() {
                 'Come back here and tap “I\'ve verified, continue” to finish',
               ].map((step, idx) => (
                 <li key={step} className="flex items-start gap-3">
-                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold shrink-0 mt-0.5">
+                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#EAF5EA] text-[#14861F] text-xs font-bold shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
-                  <span className="text-sm text-slate-600 leading-relaxed">{step}</span>
+                  <span className="text-sm text-[#6A716B] leading-relaxed">{step}</span>
                 </li>
               ))}
             </ol>
@@ -348,7 +348,7 @@ export function VerifyEmailPage() {
             href={providerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 w-full h-12 bg-emerald-600 text-white font-semibold rounded-xl   hover:bg-emerald-700 hover: hover: hover:-translate-y-0.5 active:translate-y-0 transition-all mb-4"
+            className="flex items-center justify-center gap-3 w-full h-12 bg-[#14861F] text-white font-semibold rounded-xl   hover:bg-[#14861F] hover: hover: hover:-translate-y-0.5 active:translate-y-0 transition-all mb-4"
           >
             <ExternalLink className="w-5 h-5" />
             Open {providerName}
@@ -357,9 +357,9 @@ export function VerifyEmailPage() {
           {/* 🎯 Real-time verified banner — user stays on this page and clicks
               "I've verified, continue" to proceed (no auto-redirect, no login modal) */}
           {confirmed && (
-            <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-start gap-2 animate-fade-in">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-              <p className="text-xs font-medium text-emerald-700">
+            <div className="mb-4 p-3 bg-[#EAF5EA] border border-[#E6E3DB] rounded-xl flex items-start gap-2 animate-fade-in">
+              <CheckCircle2 className="w-4 h-4 text-[#14861F] mt-0.5 shrink-0" />
+              <p className="text-xs font-medium text-[#14861F]">
                 Your email is verified! Click "I've verified, continue" below to proceed to the next steps.
               </p>
             </div>
@@ -369,7 +369,7 @@ export function VerifyEmailPage() {
           <button
             onClick={handleManualCheck}
             disabled={verifying}
-            className="flex items-center justify-center gap-2 w-full h-11 bg-white border-2 border-emerald-600 text-emerald-700 font-semibold rounded-xl hover:bg-emerald-50 transition-all disabled:opacity-50 mb-6"
+            className="flex items-center justify-center gap-2 w-full h-11 bg-white border-2 border-[#14861F] text-[#14861F] font-semibold rounded-xl hover:bg-[#EAF5EA] transition-all disabled:opacity-50 mb-6"
           >
             {verifying ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -381,11 +381,11 @@ export function VerifyEmailPage() {
 
           {/* Resend Section */}
           <div className="text-center mb-6">
-            <p className="text-xs text-slate-400 mb-2">Didn't receive the email?</p>
+            <p className="text-xs text-[#6A716B] mb-2">Didn't receive the email?</p>
             <button
               onClick={handleResendEmail}
               disabled={resending}
-              className="inline-flex items-center gap-2 py-1 text-sm font-medium text-emerald-600 hover:text-emerald-700 transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-2 py-1 text-sm font-medium text-[#14861F] hover:text-[#14861F] transition-colors disabled:opacity-50"
             >
               {resending ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -395,7 +395,7 @@ export function VerifyEmailPage() {
               {resending ? 'Sending...' : 'Resend verification email'}
             </button>
             {resendMessage && (
-              <p className={`text-xs mt-2 ${resendMessage.includes('Failed') || resendMessage.includes('error') || resendMessage.includes('not yet') ? 'text-red-500' : 'text-emerald-600'}`}>
+              <p className={`text-xs mt-2 ${resendMessage.includes('Failed') || resendMessage.includes('error') || resendMessage.includes('not yet') ? 'text-red-500' : 'text-[#14861F]'}`}>
                 {resendMessage}
               </p>
             )}
@@ -410,12 +410,12 @@ export function VerifyEmailPage() {
           </div>
 
           {/* Back to Login */}
-          <div className="text-center border-t border-slate-100 pt-6">
-            <p className="text-slate-600 text-sm">
+          <div className="text-center border-t border-[#F7F6F2] pt-6">
+            <p className="text-[#6A716B] text-sm">
               Already have an account?{' '}
               <button
                 onClick={() => navigate('/?modal=login')}
-                className="inline-flex items-center gap-1 py-1 text-emerald-600 font-semibold hover:text-emerald-700 transition-all"
+                className="inline-flex items-center gap-1 py-1 text-[#14861F] font-semibold hover:text-[#14861F] transition-all"
               >
                 Log in here
                 <ArrowRight className="w-3.5 h-3.5" />

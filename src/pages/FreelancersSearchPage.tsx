@@ -201,7 +201,7 @@ export function FreelancersSearchPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F7F6F2]">
       {/* Hero */}
       <section className="relative pt-10 pb-4">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
@@ -210,10 +210,10 @@ export function FreelancersSearchPage() {
               <Star className="w-3.5 h-3.5" />
               Find talent
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B0F0C] mb-3">
               Find Top <span className="gz-grad-text">Freelancers</span>
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg mb-4">Browse talented professionals ready to bring your vision to life.</p>
+            <p className="text-[#6A716B] text-base sm:text-lg mb-4">Browse talented professionals ready to bring your vision to life.</p>
             <div className="text-left mb-4">
               <TipNote tone="info" compact className="max-w-3xl mx-auto">
                 <strong>Verified</strong> (green/blue badge) and <strong>Pro</strong> badges are shown next to a freelancer's
@@ -225,14 +225,14 @@ export function FreelancersSearchPage() {
             {/* Search Bar */}
             <div className="flex gap-3 max-w-3xl mx-auto">
               <div className="flex-1 relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   aria-label="Search freelancers by name, skill, or title"
                   placeholder="Search by name, skill, or title..."
-                  className="gz-glass w-full pl-12 pr-4 py-3.5 rounded-2xl text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                  className="gz-glass w-full pl-12 pr-4 py-3.5 rounded-2xl text-[#0B0F0C] font-medium focus:outline-none focus:ring-2 focus:ring-[#24BA35]"
                 />
               </div>
               <button
@@ -248,29 +248,29 @@ export function FreelancersSearchPage() {
       </section>
 
       {/* Browse Categories - A-Z Accordion */}
-      <section className="py-6 bg-white border-b border-slate-200">
+      <section className="py-6 bg-white border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
-          <div className="bg-white rounded-xl border border-slate-100 overflow-hidden">
+          <div className="bg-white rounded-xl border border-[#F7F6F2] overflow-hidden">
             <button
               onClick={() => setShowCategories(!showCategories)}
-              className="w-full flex items-center justify-between p-4 hover:bg-slate-50 transition-colors"
+              className="w-full flex items-center justify-between p-4 hover:bg-[#F7F6F2] transition-colors"
             >
               <div className="flex items-center gap-3">
-                <Layers className="w-5 h-5 text-emerald-600" />
-                <span className="font-bold text-slate-900">Browse Categories</span>
-                <span className="text-xs text-slate-400 font-medium">A-Z</span>
+                <Layers className="w-5 h-5 text-[#14861F]" />
+                <span className="font-bold text-[#0B0F0C]">Browse Categories</span>
+                <span className="text-xs text-[#6A716B] font-medium">A-Z</span>
               </div>
               {showCategories ? (
-                <ChevronUp className="w-5 h-5 text-slate-400" />
+                <ChevronUp className="w-5 h-5 text-[#6A716B]" />
               ) : (
-                <ChevronDown className="w-5 h-5 text-slate-400" />
+                <ChevronDown className="w-5 h-5 text-[#6A716B]" />
               )}
             </button>
 
             <div className={`transition-all duration-300 ease-in-out overflow-hidden ${
               showCategories ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
             }`}>
-              <div className="px-4 pb-4 border-t border-slate-50">
+              <div className="px-4 pb-4 border-t border-[#F7F6F2]">
                 <CategoriesSection mode="browse" maxInitial={0} />
               </div>
             </div>
@@ -280,17 +280,17 @@ export function FreelancersSearchPage() {
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="bg-white border-b border-slate-200 py-6">
+        <div className="bg-white border-b border-[#E6E3DB] py-6">
           <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {/* Category */}
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Category</label>
+                <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-2">Category</label>
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
                   aria-label="Filter by category"
-                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35]"
                 >
                   <option value="All">All Categories</option>
                   {categories.map((cat) => (
@@ -301,34 +301,34 @@ export function FreelancersSearchPage() {
 
               {/* Min Rate */}
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Min Starting Budget ({currencySymbol()})</label>
+                <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-2">Min Starting Budget ({currencySymbol()})</label>
                 <input
                   type="number"
                   value={minRate}
                   onChange={(e) => setMinRate(e.target.value)}
                   placeholder="0"
-                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="0" />
+                  className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35]" aria-label="0" />
               </div>
 
               {/* Max Rate */}
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Max Starting Budget ({currencySymbol()})</label>
+                <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-2">Max Starting Budget ({currencySymbol()})</label>
                 <input
                   type="number"
                   value={maxRate}
                   onChange={(e) => setMaxRate(e.target.value)}
                   placeholder="500"
-                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="500" />
+                  className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35]" aria-label="500" />
               </div>
 
               {/* Min Rating */}
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Min Rating</label>
+                <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-2">Min Rating</label>
                 <select
                   value={minRating}
                   onChange={(e) => setMinRating(e.target.value)}
                   aria-label="Filter by minimum rating"
-                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35]"
                 >
                   <option value="0">Any Rating</option>
                   <option value="4.5">4.5+ Stars</option>
@@ -339,25 +339,25 @@ export function FreelancersSearchPage() {
 
               {/* Availability */}
               <div className="flex items-end">
-                <label className="flex items-center gap-3 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100 transition-colors w-full">
+                <label className="flex items-center gap-3 px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl cursor-pointer hover:bg-[#F7F6F2] transition-colors w-full">
                   <input
                     type="checkbox"
                     checked={availabilityOnly}
                     onChange={(e) => setAvailabilityOnly(e.target.checked)}
-                    className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" aria-label="Checkbox" />
-                  <span className="text-sm font-medium text-slate-700">Available Now</span>
+                    className="w-4 h-4 rounded border-[#E6E3DB] text-[#14861F] focus:ring-[#24BA35]" aria-label="Checkbox" />
+                  <span className="text-sm font-medium text-[#0B0F0C]">Available Now</span>
                 </label>
               </div>
             </div>
 
             {/* Skill Filters */}
             <div className="mt-4">
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Skills</label>
+              <label className="block text-xs font-bold text-[#6A716B] uppercase tracking-wider mb-2">Skills</label>
               <div className="flex flex-wrap gap-3 mb-2">
                 {selectedSkills.map((skill) => (
-                  <span key={skill} className="inline-flex items-center gap-1 px-3 py-1 bg-emerald-100 text-emerald-700 text-sm rounded-full font-medium">
+                  <span key={skill} className="inline-flex items-center gap-1 px-3 py-1 bg-[#EAF5EA] text-[#14861F] text-sm rounded-full font-medium">
                     {skill}
-                    <button onClick={() => removeSkillFilter(skill)} className="hover:text-emerald-900">
+                    <button onClick={() => removeSkillFilter(skill)} className="hover:text-[#14861F]">
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </span>
@@ -371,9 +371,9 @@ export function FreelancersSearchPage() {
                   onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addSkillFilter())}
                   aria-label="Filter by skill"
                   placeholder="Type a skill and press Enter"
-                  className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="flex-1 px-3 py-2 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35]"
                 />
-                <button onClick={addSkillFilter} className="px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition-colors">Add</button>
+                <button onClick={addSkillFilter} className="px-4 py-2 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors">Add</button>
               </div>
             </div>
           </div>
@@ -385,14 +385,14 @@ export function FreelancersSearchPage() {
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12">
           {/* Sort & Count */}
           <div className="flex items-center justify-between mb-3">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-[#6A716B]">
               {loading ? 'Searching...' : `${freelancers.length} freelancer${freelancers.length !== 1 ? 's' : ''} found`}
             </p>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
               aria-label="Sort freelancers"
-              className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="px-4 py-2 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35]"
             >
               <option value="rating">Sort by Rating</option>
               <option value="rate_low">Starting Budget: Low to High</option>
@@ -403,14 +403,14 @@ export function FreelancersSearchPage() {
 
           {loading ? (
             <div className="flex items-center justify-center py-10">
-              <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+              <Loader2 className="w-8 h-8 animate-spin text-[#14861F]" />
             </div>
           ) : freelancers.length === 0 ? (
-            <div className="text-center py-10 bg-white rounded-xl border border-slate-100">
-              <Search className="w-12 h-12 text-slate-300 mx-auto mb-2" />
-              <h2 className="text-lg font-bold text-slate-900 mb-2">No freelancers found</h2>
-              <p className="text-slate-500 mb-3">Try adjusting your filters or search terms.</p>
-              <button onClick={() => { setSearchQuery(''); setSelectedCategory('All'); setMinRate(''); setMaxRate(''); setMinRating('0'); setAvailabilityOnly(false); setSelectedSkills([]); }} className="px-6 py-2.5 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors">Clear All Filters</button>
+            <div className="text-center py-10 bg-white rounded-xl border border-[#F7F6F2]">
+              <Search className="w-12 h-12 text-[#E6E3DB] mx-auto mb-2" />
+              <h2 className="text-lg font-bold text-[#0B0F0C] mb-2">No freelancers found</h2>
+              <p className="text-[#6A716B] mb-3">Try adjusting your filters or search terms.</p>
+              <button onClick={() => { setSearchQuery(''); setSelectedCategory('All'); setMinRate(''); setMaxRate(''); setMinRating('0'); setAvailabilityOnly(false); setSelectedSkills([]); }} className="px-6 py-2.5 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors">Clear All Filters</button>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -418,34 +418,34 @@ export function FreelancersSearchPage() {
                 <Link
                   key={freelancer.id}
                   to={`/freelancer/${freelancer.user_id}`}
-                  className="bg-white rounded-xl p-3 border border-slate-100  hover: hover:-translate-y-1 transition-all duration-300 group"
+                  className="bg-white rounded-xl p-3 border border-[#F7F6F2]  hover: hover:-translate-y-1 transition-all duration-300 group"
                 >
                   {/* Header */}
                   <div className="flex items-start gap-3 mb-2">
-                    <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 flex-shrink-0">
+                    <div className="w-14 h-14 rounded-xl overflow-hidden bg-[#F7F6F2] flex-shrink-0">
                       {freelancer.profile?.avatar ? (
                         <img src={freelancer.profile.avatar} alt="" className="w-full h-full object-cover" />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-xl font-bold text-slate-400">
+                        <div className="w-full h-full flex items-center justify-center text-xl font-bold text-[#6A716B]">
                           {(freelancer.profile?.name || 'U')[0]}
                         </div>
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-1">
-                        <h2 className="font-bold text-slate-900 truncate group-hover:text-emerald-600 transition-colors">
+                        <h2 className="font-bold text-[#0B0F0C] truncate group-hover:text-[#14861F] transition-colors">
                           {freelancer.profile?.name || 'Freelancer'}
                         </h2>
                                                 {freelancer.profile?.is_pro && <ProBadge size="xs" />}
                         {freelancer.availability && (
-                          <span className="flex items-center gap-1 px-2 py-0.5 bg-emerald-50 text-emerald-600 text-xs font-bold rounded-full flex-shrink-0">
-                            <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
+                          <span className="flex items-center gap-1 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs font-bold rounded-full flex-shrink-0">
+                            <span className="w-1.5 h-1.5 bg-[#24BA35] rounded-full animate-pulse" />
                             Available
                           </span>
                         )}
                       </div>
                       {freelancer.bio && (
-                        <p className="text-sm text-slate-500 truncate">{freelancer.bio}</p>
+                        <p className="text-sm text-[#6A716B] truncate">{freelancer.bio}</p>
                       )}
                     </div>
                   </div>
@@ -453,16 +453,16 @@ export function FreelancersSearchPage() {
                   {/* Rating & Stats */}
                   <div className="flex items-center gap-3 mb-2 text-sm">
                     {freelancer.rating && freelancer.rating > 0 ? (
-                      <span className="flex items-center gap-1 font-semibold text-slate-900">
+                      <span className="flex items-center gap-1 font-semibold text-[#0B0F0C]">
                         <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
                         {freelancer.rating.toFixed(1)}
-                        <span className="text-slate-400 font-normal">({freelancer.total_reviews || 0})</span>
+                        <span className="text-[#6A716B] font-normal">({freelancer.total_reviews || 0})</span>
                       </span>
                     ) : (
-                      <span className="text-slate-400 text-xs">New freelancer</span>
+                      <span className="text-[#6A716B] text-xs">New freelancer</span>
                     )}
                     {freelancer.completion_rate && freelancer.completion_rate > 0 && (
-                      <span className="flex items-center gap-1 text-slate-500">
+                      <span className="flex items-center gap-1 text-[#6A716B]">
                         <Clock className="w-4 h-4" />
                         {Math.round(freelancer.completion_rate)}% completion
                       </span>
@@ -473,19 +473,19 @@ export function FreelancersSearchPage() {
                   {freelancer.skills && freelancer.skills.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-2">
                       {freelancer.skills.slice(0, 4).map((skill) => (
-                        <span key={skill} className="px-2 py-1 bg-slate-50 text-slate-600 text-xs rounded-lg border border-slate-100">
+                        <span key={skill} className="px-2 py-1 bg-[#F7F6F2] text-[#6A716B] text-xs rounded-lg border border-[#F7F6F2]">
                           {skill}
                         </span>
                       ))}
                       {freelancer.skills.length > 4 && (
-                        <span className="px-2 py-1 text-slate-400 text-xs">+{freelancer.skills.length - 4}</span>
+                        <span className="px-2 py-1 text-[#6A716B] text-xs">+{freelancer.skills.length - 4}</span>
                       )}
                     </div>
                   )}
 
                   {/* Location & Rate */}
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                    <div className="flex items-center gap-3 text-xs text-slate-500">
+                  <div className="flex items-center justify-between pt-4 border-t border-[#F7F6F2]">
+                    <div className="flex items-center gap-3 text-xs text-[#6A716B]">
                       {freelancer.location && (
                         <span className="flex items-center gap-1">
                           <MapPin className="w-3.5 h-3.5" />
@@ -500,8 +500,8 @@ export function FreelancersSearchPage() {
                       )}
                     </div>
                     {freelancer.hourly_rate && (
-                      <span className="text-sm text-slate-500">
-                        From <span className="text-lg font-bold text-emerald-600">{formatCurrency(Number(freelancer.hourly_rate))}</span> / project
+                      <span className="text-sm text-[#6A716B]">
+                        From <span className="text-lg font-bold text-[#14861F]">{formatCurrency(Number(freelancer.hourly_rate))}</span> / project
                       </span>
                     )}
                   </div>
@@ -515,10 +515,10 @@ export function FreelancersSearchPage() {
       {/* CTA */}
       <section className="pb-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 2xl:px-12">
-          <div className="bg-white rounded-[2.5rem] p-4 sm:p-12 text-center border border-slate-200 ">
-            <h2 className="font-display text-3xl font-bold text-slate-900 mb-2">Can't find the right freelancer?</h2>
-            <p className="text-slate-600 mb-2 max-w-lg mx-auto">Post a project and let our AI match you with the perfect freelancer based on skills, experience, and budget.</p>
-            <Link to="/signup" className="inline-flex items-center justify-center gap-3 h-12 px-8 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-colors">
+          <div className="bg-white rounded-[2.5rem] p-4 sm:p-12 text-center border border-[#E6E3DB] ">
+            <h2 className="font-display text-3xl font-bold text-[#0B0F0C] mb-2">Can't find the right freelancer?</h2>
+            <p className="text-[#6A716B] mb-2 max-w-lg mx-auto">Post a project and let our AI match you with the perfect freelancer based on skills, experience, and budget.</p>
+            <Link to="/signup" className="inline-flex items-center justify-center gap-3 h-12 px-8 rounded-xl bg-[#14861F] text-white font-bold hover:bg-[#14861F] transition-colors">
               Post a Project <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

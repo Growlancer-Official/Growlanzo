@@ -76,13 +76,13 @@ export function IndustrySelect({
             setOpen((o) => !o);
           }
         }}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-white text-left cursor-pointer focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all hover:border-slate-300"
+        className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[#E6E3DB] bg-white text-left cursor-pointer focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all hover:border-[#E6E3DB]"
         aria-haspopup="listbox"
         aria-expanded={open}
       >
         <span className="flex items-center gap-3.5 min-w-0">
-          <Building2 className="w-4 h-4 text-slate-400 shrink-0" />
-          <span className={`truncate text-sm ${value ? 'text-slate-900 font-medium' : 'text-slate-400'}`}>
+          <Building2 className="w-4 h-4 text-[#6A716B] shrink-0" />
+          <span className={`truncate text-sm ${value ? 'text-[#0B0F0C] font-medium' : 'text-[#6A716B]'}`}>
             {value || (loading ? 'Loading industries...' : placeholder)}
           </span>
         </span>
@@ -94,39 +94,39 @@ export function IndustrySelect({
               onChange('');
               setOpen(false);
             }}
-            className="-my-2 -mr-1.5 shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+            className="-my-2 -mr-1.5 shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F7F6F2] text-[#6A716B] hover:text-[#6A716B] transition-colors"
             aria-label="Clear industry"
           >
             <X className="w-4 h-4" />
           </button>
         ) : (
           <ChevronDown
-            className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
+            className={`w-4 h-4 text-[#6A716B] shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
           />
         )}
       </div>
 
       {/* Panel */}
       {open && (
-        <div className="menu-surface absolute z-50 mt-2 w-full bg-white rounded-xl border border-slate-200   overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="menu-surface absolute z-50 mt-2 w-full bg-white rounded-xl border border-[#E6E3DB]   overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           {/* Search */}
-          <div className="p-3 border-b border-slate-100">
+          <div className="p-3 border-b border-[#F7F6F2]">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6A716B]" />
               <input
                 ref={searchRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search industries..."
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Search industries..." />
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#F7F6F2] border border-[#E6E3DB] text-sm focus:border-[#24BA35] focus:ring-2 focus:ring-[#E6E3DB] outline-none transition-all" aria-label="Search industries..." />
             </div>
           </div>
 
           {/* List */}
           <div role="listbox" className="max-h-60 overflow-y-auto py-1.5">
             {filtered.length === 0 ? (
-              <p className="px-4 py-6 text-center text-sm text-slate-400">No industries found</p>
+              <p className="px-4 py-6 text-center text-sm text-[#6A716B]">No industries found</p>
             ) : (
               filtered.map((industry) => {
                 const isSelected = industry.name === value;
@@ -139,15 +139,15 @@ export function IndustrySelect({
                     onClick={() => handleSelect(industry.name)}
                     className={`w-full flex items-center justify-between gap-3 px-4 py-2.5 text-sm transition-colors ${
                       isSelected
-                        ? 'bg-emerald-50 text-emerald-700 font-medium'
-                        : 'text-slate-700 hover:bg-slate-50'
+                        ? 'bg-[#EAF5EA] text-[#14861F] font-medium'
+                        : 'text-[#0B0F0C] hover:bg-[#F7F6F2]'
                     }`}
                   >
                     <span className="flex items-center gap-3.5 min-w-0">
-                      <Building2 className={`w-4 h-4 shrink-0 ${isSelected ? 'text-emerald-500' : 'text-slate-300'}`} />
+                      <Building2 className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#24BA35]' : 'text-[#E6E3DB]'}`} />
                       <span className="truncate">{industry.name}</span>
                     </span>
-                    {isSelected && <Check className="w-4 h-4 text-emerald-600 shrink-0" />}
+                    {isSelected && <Check className="w-4 h-4 text-[#14861F] shrink-0" />}
                   </button>
                 );
               })
@@ -155,11 +155,11 @@ export function IndustrySelect({
           </div>
 
           {/* Footer count */}
-          <div className="px-4 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+          <div className="px-4 py-2 bg-[#F7F6F2] border-t border-[#F7F6F2] flex items-center justify-between">
+            <span className="text-xs font-bold text-[#6A716B] uppercase tracking-wider">
               {industries.length} industries
             </span>
-            <span className="text-xs text-slate-400">Real-time · All sectors</span>
+            <span className="text-xs text-[#6A716B]">Real-time · All sectors</span>
           </div>
         </div>
       )}

@@ -427,7 +427,7 @@ export function AnalyticsPage() {
                   contracts complete.
                 </p>
               ) : (
-                <ul className="divide-y divide-slate-100 rounded-xl border border-[#E6E3DB]">
+                <ul className="divide-y divide-[#F7F6F2] rounded-xl border border-[#E6E3DB]">
                   {advanced.topCategories.map((cat) => (
                     <li key={cat.category} className="flex items-center justify-between gap-3 px-4 py-3">
                       <span className="text-sm font-medium text-[#0B0F0C] truncate">{cat.category}</span>

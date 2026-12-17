@@ -76,12 +76,12 @@ function getUserInitials(name: string): string {
 }
 
 const statusColors: Record<string, string> = {
-  active: 'bg-emerald-500/10 text-emerald-400', open: 'bg-emerald-500/10 text-emerald-400',
-  completed: 'bg-emerald-500/10 text-emerald-400', resolved: 'bg-emerald-500/10 text-emerald-400',
+  active: 'bg-[#24BA35] text-[#24BA35]', open: 'bg-[#24BA35] text-[#24BA35]',
+  completed: 'bg-[#24BA35] text-[#24BA35]', resolved: 'bg-[#24BA35] text-[#24BA35]',
   in_progress: 'bg-blue-500/10 text-blue-400', pending: 'bg-amber-500/10 text-amber-400',
   under_review: 'bg-amber-500/10 text-amber-400', flagged: 'bg-red-500/10 text-red-400',
-  disputed: 'bg-red-500/10 text-red-400', cancelled: 'bg-slate-500/10 text-slate-400',
-  dismissed: 'bg-slate-500/10 text-slate-400',
+  disputed: 'bg-red-500/10 text-red-400', cancelled: 'bg-[#6A716B] text-[#6A716B]',
+  dismissed: 'bg-[#6A716B] text-[#6A716B]',
 };
 
 function getSeverityBorder(s: string): string {
@@ -106,16 +106,16 @@ function getSeverityBg(s: string): string {
 // ─── Loading Skeletons ───────────────────────────────────────────────────────
 function StatSkeleton() {
   return <div className="p-5 rounded-2xl animate-pulse" style={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.05)' }}>
-    <div className="h-3 w-20 bg-slate-700 rounded mb-3" />
-    <div className="h-7 w-16 bg-slate-700 rounded" />
+    <div className="h-3 w-20 bg-[#0B0F0C] rounded mb-3" />
+    <div className="h-7 w-16 bg-[#0B0F0C] rounded" />
   </div>;
 }
 
 function TableRowSkeleton() {
   return <div className="flex items-center gap-3 p-4 border-b border-white/5 animate-pulse">
-    <div className="h-8 w-8 rounded-lg bg-slate-700" />
-    <div className="flex-1"><div className="h-3 w-28 bg-slate-700 rounded mb-1" /><div className="h-2 w-16 bg-slate-700 rounded" /></div>
-    <div className="h-4 w-14 bg-slate-700 rounded" />
+    <div className="h-8 w-8 rounded-lg bg-[#0B0F0C]" />
+    <div className="flex-1"><div className="h-3 w-28 bg-[#0B0F0C] rounded mb-1" /><div className="h-2 w-16 bg-[#0B0F0C] rounded" /></div>
+    <div className="h-4 w-14 bg-[#0B0F0C] rounded" />
   </div>;
 }
 
@@ -199,14 +199,14 @@ function PlatformStats() {
       change: `+${metrics?.userGrowth || 0}%`, up: true, icon: Users, color: 'text-blue-400' },
     { title: 'Active Projects', value: formatCompactNumber(metrics?.activeProjects || 0),
       change: `${metrics?.flaggedProjects || 0} flagged`,
-      icon: Briefcase, color: metrics?.flaggedProjects ? 'text-red-400' : 'text-emerald-400' },
+      icon: Briefcase, color: metrics?.flaggedProjects ? 'text-red-400' : 'text-[#24BA35]' },
     { title: 'Live Contracts', value: formatCompactNumber(metrics?.liveContracts || 0),
       change: `${metrics?.totalContractsComplete || 0} completed`,
       icon: Handshake, color: 'text-orange-400' },
     { title: 'Platform Commission', value: formatCurrency(metrics?.platformFees || 0),
       change: `${metrics?.feeGrowth && metrics.feeGrowth >= 0 ? '+' : ''}${metrics?.feeGrowth || 0}%`,
       up: (metrics?.feeGrowth || 0) >= 0,
-      icon: IndianRupee, color: 'text-emerald-400', sub: '5% escrow fee — never refunded' },
+      icon: IndianRupee, color: 'text-[#24BA35]', sub: '5% escrow fee — never refunded' },
   ];
 
   return (
@@ -214,19 +214,19 @@ function PlatformStats() {
       {stats.map((s, i) => (
         <div key={i} className="p-5 rounded-2xl" style={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.05)' }}>
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-slate-500 text-[10px] font-bold uppercase tracking-widest">{s.title}</h3>
+            <h3 className="text-[#6A716B] text-[10px] font-bold uppercase tracking-widest">{s.title}</h3>
             <s.icon className={`w-4 h-4 ${s.color}`} />
           </div>
           <div className="flex items-end justify-between">
             <span className="text-2xl font-bold text-white">{s.value}</span>
             {s.change && (
-              <div className={`flex items-center gap-0.5 text-xs font-bold ${s.up ? 'text-emerald-400' : 'text-red-400'}`}>
+              <div className={`flex items-center gap-0.5 text-xs font-bold ${s.up ? 'text-[#24BA35]' : 'text-red-400'}`}>
                 {s.up ? <ArrowUpRight className="w-3.5 h-3.5" /> : <ArrowDownRight className="w-3.5 h-3.5" />}
                 <span>{s.change}</span>
               </div>
             )}
           </div>
-          {s.sub && <p className="text-[10px] text-slate-500 mt-1">{s.sub}</p>}
+          {s.sub && <p className="text-[10px] text-[#6A716B] mt-1">{s.sub}</p>}
         </div>
       ))}
     </section>
@@ -330,7 +330,7 @@ function UserManagementTable() {
       <div className="p-4 border-b border-white/5 flex items-center justify-between">
         <h2 className="font-bold text-sm">Recent Users</h2>
         <select value={roleFilter} onChange={e => setRoleFilter(e.target.value as any)}
-          className="bg-slate-800 border-none text-[10px] font-bold uppercase rounded-lg px-2 py-1 text-slate-300 cursor-pointer">
+          className="bg-[#0B0F0C] border-none text-[10px] font-bold uppercase rounded-lg px-2 py-1 text-[#E6E3DB] cursor-pointer">
           <option value="all">All</option>
           <option value="client">Clients</option>
           <option value="freelancer">Freelancers</option>
@@ -338,50 +338,50 @@ function UserManagementTable() {
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead><tr className="text-slate-500 uppercase text-[10px] font-bold tracking-widest border-b border-white/5">
+          <thead><tr className="text-[#6A716B] uppercase text-[10px] font-bold tracking-widest border-b border-white/5">
             <th className="px-4 py-3">User</th><th className="px-4 py-3">Role</th>
             <th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Actions</th>
           </tr></thead>
           <tbody className="divide-y divide-white/5">
             {loading ? new Array(3).fill(0).map((_, i) => <TableRowSkeleton key={i} />) :
             users.length === 0 ? (
-              <tr><td colSpan={4} className="px-4 py-10 text-center text-slate-500">No users found</td></tr>
+              <tr><td colSpan={4} className="px-4 py-10 text-center text-[#6A716B]">No users found</td></tr>
             ) : users.map(u => (
               <tr key={u.id} className="hover:bg-white/[0.02] transition-colors">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-7 w-7 rounded-lg bg-slate-700 flex items-center justify-center text-[10px] font-bold text-white shrink-0 overflow-hidden cursor-pointer"
+                    <div className="h-7 w-7 rounded-lg bg-[#0B0F0C] flex items-center justify-center text-[10px] font-bold text-white shrink-0 overflow-hidden cursor-pointer"
                       onClick={() => handleViewProfile(u.id)} title="View profile">
                       {u.avatar ? <img src={u.avatar} className="h-full w-full object-cover" alt={u.name} /> : getUserInitials(u.name)}
                     </div>
                     <div className="min-w-0">
                       <p className="font-bold text-white text-xs truncate max-w-[140px]">{u.name}</p>
-                      <p className="text-[10px] text-slate-500 truncate max-w-[140px]">{u.email}</p>
+                      <p className="text-[10px] text-[#6A716B] truncate max-w-[140px]">{u.email}</p>
                     </div>
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <span className={`text-[10px] font-bold uppercase ${u.role === 'freelancer' ? 'text-emerald-400' : 'text-blue-400'}`}>{u.role}</span>
+                  <span className={`text-[10px] font-bold uppercase ${u.role === 'freelancer' ? 'text-[#24BA35]' : 'text-blue-400'}`}>{u.role}</span>
                   {u.is_pro && <span className="ml-1 text-[7px] bg-amber-500/20 text-amber-500 px-1 py-0.5 rounded-full uppercase font-bold">PRO</span>}
                 </td>
                 <td className="px-4 py-3">
-                  <span className={`px-1.5 py-0.5 text-[10px] font-bold rounded-full uppercase ${u.onboarding_completed ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'}`}>
+                  <span className={`px-1.5 py-0.5 text-[10px] font-bold rounded-full uppercase ${u.onboarding_completed ? 'bg-[#24BA35] text-[#24BA35]' : 'bg-amber-500/10 text-amber-400'}`}>
                     {u.onboarding_completed ? 'Active' : 'Pending'}
                   </span>
                 </td>
                 <td className="px-4 py-3 text-right">
                   <div className="flex items-center justify-end gap-0.5">
                     <button onClick={() => handleViewProfile(u.id)}
-                      className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-white transition-colors min-h-11 min-w-11" title="View Profile">
+                      className="p-1.5 hover:bg-white/5 rounded-lg text-[#6A716B] hover:text-white transition-colors min-h-11 min-w-11" title="View Profile">
                       <Eye className="w-3.5 h-3.5" />
                     </button>
                     <button onClick={() => handleSendEmail(u.email)}
-                      className="p-1.5 hover:bg-white/5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors min-h-11 min-w-11" title="Send Email">
+                      className="p-1.5 hover:bg-white/5 rounded-lg text-[#6A716B] hover:text-[#24BA35] transition-colors min-h-11 min-w-11" title="Send Email">
                       <Mail className="w-3.5 h-3.5" />
                     </button>
                     <button onClick={() => handleTogglePro(u.id, u.is_pro, u.name)}
                       disabled={actionLoading === `pro-${u.id}`}
-                      className={`p-1.5 rounded-lg transition-colors ${u.is_pro ? 'text-amber-400 hover:bg-amber-500/10' : 'text-slate-400 hover:text-amber-400 hover:bg-amber-500/10'} min-h-11 min-w-11`}
+                      className={`p-1.5 rounded-lg transition-colors ${u.is_pro ? 'text-amber-400 hover:bg-amber-500/10' : 'text-[#6A716B] hover:text-amber-400 hover:bg-amber-500/10'} min-h-11 min-w-11`}
                       title={u.is_pro ? 'Remove Pro' : 'Grant Pro'}>
                       {actionLoading === `pro-${u.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Star className="w-3.5 h-3.5" />}
                     </button>
@@ -398,7 +398,7 @@ function UserManagementTable() {
         </table>
       </div>
       <div className="p-3 border-t border-white/5 text-center">
-        <Link to="/admin/users" className="text-[10px] font-bold text-emerald-400 hover:underline uppercase">View All Users →</Link>
+        <Link to="/admin/users" className="text-[10px] font-bold text-[#24BA35] hover:underline uppercase">View All Users →</Link>
       </div>
 
       {confirmDialog && (
@@ -487,7 +487,7 @@ function DisputeResolution() {
             </span>
           )}
         </div>
-        <button onClick={fetchDisputes} aria-label="Refresh disputes" className="p-1 hover:bg-white/5 rounded-lg text-slate-400 transition-colors min-h-11 min-w-11">
+        <button onClick={fetchDisputes} aria-label="Refresh disputes" className="p-1 hover:bg-white/5 rounded-lg text-[#6A716B] transition-colors min-h-11 min-w-11">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
@@ -495,34 +495,34 @@ function DisputeResolution() {
         {['all', 'pending', 'under_review', 'resolved'].map(s => (
           <button key={s} onClick={() => setFilter(s as any)}
             className={`px-2 py-1 text-[10px] font-bold uppercase rounded-lg transition-all ${
-              filter === s ? 'bg-emerald-500/10 text-emerald-400' : 'text-slate-500 hover:text-slate-300'
+              filter === s ? 'bg-[#24BA35] text-[#24BA35]' : 'text-[#6A716B] hover:text-[#E6E3DB]'
             }`}>{s.replace('_', ' ')}</button>
         ))}
       </div>
       <div className="divide-y divide-white/5 max-h-[300px] overflow-y-auto">
         {loading ? new Array(2).fill(0).map((_, i) => (
-          <div key={i} className="p-4 animate-pulse"><div className="h-3 w-32 bg-slate-700 rounded mb-2" /><div className="h-2 w-full bg-slate-700 rounded" /></div>
+          <div key={i} className="p-4 animate-pulse"><div className="h-3 w-32 bg-[#0B0F0C] rounded mb-2" /><div className="h-2 w-full bg-[#0B0F0C] rounded" /></div>
         )) : disputes.length === 0 ? (
-          <div className="p-8 text-center"><Scale className="w-8 h-8 text-slate-600 mx-auto mb-2" /><p className="text-slate-500 text-xs">No disputes</p></div>
+          <div className="p-8 text-center"><Scale className="w-8 h-8 text-[#6A716B] mx-auto mb-2" /><p className="text-[#6A716B] text-xs">No disputes</p></div>
         ) : disputes.slice(0, 6).map(d => (
           <div key={d.id} className="p-4 hover:bg-white/[0.02] transition-colors">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-3 mb-1">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase">#{d.id.slice(0, 6)}</span>
+                  <span className="text-[10px] font-bold text-[#6A716B] uppercase">#{d.id.slice(0, 6)}</span>
                   <span className={`px-1.5 py-0.5 text-[10px] font-bold rounded-full uppercase ${statusColors[d.status] || ''}`}>
                     {d.status.replace('_', ' ')}
                   </span>
                   {d.contract?.amount && <span className="text-[10px] text-orange-400 font-bold">{formatCurrency(d.contract.amount)}</span>}
                 </div>
                 <p className="text-xs text-white font-medium truncate">{d.reason}</p>
-                <p className="text-[10px] text-slate-500 mt-0.5">{formatRelativeTime(d.created_at)}</p>
+                <p className="text-[10px] text-[#6A716B] mt-0.5">{formatRelativeTime(d.created_at)}</p>
               </div>
               {d.status !== 'resolved' && d.status !== 'dismissed' && (
                 <div className="flex gap-1 shrink-0">
                   <button onClick={() => handleAction(d.id, 'resolved', 'Released to freelancer per admin')}
                     disabled={actionLoading === d.id}
-                    className="p-1.5 hover:bg-emerald-500/10 rounded-lg text-emerald-400 transition-colors min-h-11 min-w-11" title="Release Funds">
+                    className="p-1.5 hover:bg-[#24BA35] rounded-lg text-[#24BA35] transition-colors min-h-11 min-w-11" title="Release Funds">
                     {actionLoading === d.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                   </button>
                   <button onClick={() => handleAction(d.id, 'dismissed', 'Refunded to client per admin')}
@@ -679,7 +679,7 @@ function AIRiskAnalysis() {
 
       // All clear if nothing detected
       if (detected.length === 0) {
-        detected.push({ id: 'all-clear', icon: Shield, iconBg: 'bg-emerald-500/20', iconColor: 'text-emerald-500',
+        detected.push({ id: 'all-clear', icon: Shield, iconBg: 'bg-[#24BA35]', iconColor: 'text-[#24BA35]',
           title: '✅ Platform All Clear', description: 'No suspicious activity. All metrics within normal range.',
           severity: 'low', actions: [] });
       }
@@ -709,14 +709,14 @@ function AIRiskAnalysis() {
   const accentColor = worst.severity === 'critical' ? 'red' : worst.severity === 'high' ? 'red' : worst.severity === 'medium' ? 'amber' : 'emerald';
   const severityColors: Record<string, string> = {
     critical: 'bg-red-500/20 text-red-500', high: 'bg-orange-500/20 text-orange-500',
-    medium: 'bg-amber-500/20 text-amber-500', low: 'bg-emerald-500/20 text-emerald-500'
+    medium: 'bg-amber-500/20 text-amber-500', low: 'bg-[#24BA35] text-[#24BA35]'
   };
 
   return (
     <section className="rounded-[2rem] overflow-hidden" style={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.05)' }}>
       <div className="p-4 border-b border-white/5 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Zap className={`w-4 h-4 ${accentColor === 'red' ? 'text-red-400' : accentColor === 'amber' ? 'text-amber-400' : 'text-emerald-400'}`} />
+          <Zap className={`w-4 h-4 ${accentColor === 'red' ? 'text-red-400' : accentColor === 'amber' ? 'text-amber-400' : 'text-[#24BA35]'}`} />
           <h2 className="font-bold text-sm">AI Risk Analysis</h2>
         </div>
         {!loading && risks.length > 0 && (
@@ -726,8 +726,8 @@ function AIRiskAnalysis() {
       <div className="p-3 space-y-4 max-h-[280px] overflow-y-auto">
         {loading ? new Array(3).fill(0).map((_, i) => (
           <div key={i} className="flex items-start gap-3 p-3 bg-white/5 rounded-xl animate-pulse">
-            <div className="h-6 w-6 rounded-lg bg-slate-700" />
-            <div className="flex-1"><div className="h-2.5 w-28 bg-slate-700 rounded mb-1.5" /><div className="h-2 w-full bg-slate-700 rounded" /></div>
+            <div className="h-6 w-6 rounded-lg bg-[#0B0F0C]" />
+            <div className="flex-1"><div className="h-2.5 w-28 bg-[#0B0F0C] rounded mb-1.5" /><div className="h-2 w-full bg-[#0B0F0C] rounded" /></div>
           </div>
         )) : risks.map(r => (
           <div key={r.id} className={`flex items-start gap-3 p-3 rounded-xl border ${getSeverityBorder(r.severity)} ${getSeverityBg(r.severity)}`}>
@@ -739,12 +739,12 @@ function AIRiskAnalysis() {
                 <p className="text-xs font-bold text-white">{r.title}</p>
                 {r.severity === 'critical' && <span className="text-[7px] bg-red-500/20 text-red-500 px-1 py-0.5 rounded-full uppercase font-bold">URGENT</span>}
               </div>
-              <p className="text-[10px] text-slate-500 mt-0.5">{r.description}</p>
+              <p className="text-[10px] text-[#6A716B] mt-0.5">{r.description}</p>
             </div>
           </div>
         ))}
       </div>
-      <button onClick={fetchRisks} className="w-full py-2 border-t border-white/5 text-[10px] font-bold uppercase tracking-wider text-slate-500 hover:bg-white/5 transition-colors flex items-center justify-center gap-1">
+      <button onClick={fetchRisks} className="w-full py-2 border-t border-white/5 text-[10px] font-bold uppercase tracking-wider text-[#6A716B] hover:bg-white/5 transition-colors flex items-center justify-center gap-1">
         <RefreshCw className={`w-2.5 h-2.5 ${loading ? 'animate-spin' : ''}`} /> Re-analyze
       </button>
     </section>
@@ -858,9 +858,9 @@ function LiveActivityFeed() {
   }, []);
 
   const dotColors: Record<string, string> = {
-    user_joined: 'bg-emerald-400', contract_created: 'bg-blue-400', dispute_filed: 'bg-red-400',
-    payment_received: 'bg-green-400', project_created: 'bg-purple-400', escrow_funded: 'bg-amber-400',
-    contract_completed: 'bg-emerald-400', proposal_sent: 'bg-sky-400',
+    user_joined: 'bg-[#24BA35]', contract_created: 'bg-blue-400', dispute_filed: 'bg-red-400',
+    payment_received: 'bg-[#24BA35]', project_created: 'bg-purple-400', escrow_funded: 'bg-amber-400',
+    contract_completed: 'bg-[#24BA35]', proposal_sent: 'bg-sky-400',
   };
   const activityLabels: Record<string, string> = {
     user_joined: 'New User', contract_created: 'Contract', dispute_filed: 'Dispute',
@@ -873,8 +873,8 @@ function LiveActivityFeed() {
       <div className="p-4 border-b border-white/5 flex items-center justify-between">
         <h2 className="font-bold text-sm">Live Feed</h2>
         <div className="flex items-center gap-1.5">
-          <span className={`h-1.5 w-1.5 rounded-full animate-pulse ${connectionStatus === 'connected' ? 'bg-emerald-400' : connectionStatus === 'connecting' ? 'bg-amber-400' : 'bg-red-400'}`} />
-          <span className="text-[10px] text-slate-500 font-bold uppercase">
+          <span className={`h-1.5 w-1.5 rounded-full animate-pulse ${connectionStatus === 'connected' ? 'bg-[#24BA35]' : connectionStatus === 'connecting' ? 'bg-amber-400' : 'bg-red-400'}`} />
+          <span className="text-[10px] text-[#6A716B] font-bold uppercase">
             {connectionStatus === 'connected' ? 'LIVE' : connectionStatus === 'connecting' ? 'CONNECTING' : 'DISCONNECTED'}
           </span>
         </div>
@@ -882,31 +882,31 @@ function LiveActivityFeed() {
       <div className="divide-y divide-white/5 max-h-[320px] overflow-y-auto">
         {loading ? new Array(5).fill(0).map((_, i) => (
           <div key={i} className="flex items-center gap-3 p-3 animate-pulse">
-            <div className="h-1.5 w-1.5 rounded-full bg-slate-700" />
-            <div className="flex-1"><div className="h-2.5 w-36 bg-slate-700 rounded mb-1" /><div className="h-2 w-12 bg-slate-700 rounded" /></div>
+            <div className="h-1.5 w-1.5 rounded-full bg-[#0B0F0C]" />
+            <div className="flex-1"><div className="h-2.5 w-36 bg-[#0B0F0C] rounded mb-1" /><div className="h-2 w-12 bg-[#0B0F0C] rounded" /></div>
           </div>
         )) : activities.length === 0 ? (
-          <div className="p-6 text-center"><Activity className="w-8 h-8 text-slate-600 mx-auto mb-1" /><p className="text-slate-500 text-xs">No activity yet</p></div>
+          <div className="p-6 text-center"><Activity className="w-8 h-8 text-[#6A716B] mx-auto mb-1" /><p className="text-[#6A716B] text-xs">No activity yet</p></div>
         ) : activities.slice(0, 12).map(a => (
-          <div key={a.id} className={`flex items-start gap-3 p-3 hover:bg-white/[0.02] transition-colors ${newActivityIds.has(a.id) ? 'bg-emerald-500/5 animate-pulse' : ''}`}>
-            <div className={`h-1.5 w-1.5 rounded-full mt-1.5 shrink-0 ${dotColors[a.type] || 'bg-slate-500'}`} />
+          <div key={a.id} className={`flex items-start gap-3 p-3 hover:bg-white/[0.02] transition-colors ${newActivityIds.has(a.id) ? 'bg-[#24BA35] animate-pulse' : ''}`}>
+            <div className={`h-1.5 w-1.5 rounded-full mt-1.5 shrink-0 ${dotColors[a.type] || 'bg-[#6A716B]'}`} />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className={`text-[10px] font-bold uppercase ${dotColors[a.type]?.replace('bg-', 'text-') || 'text-slate-400'}`}>
+                <span className={`text-[10px] font-bold uppercase ${dotColors[a.type]?.replace('bg-', 'text-') || 'text-[#6A716B]'}`}>
                   {activityLabels[a.type] || a.type.replace(/_/g, ' ')}
                 </span>
-                <span className="text-[10px] text-slate-500">· {formatRelativeTime(a.created_at)}</span>
+                <span className="text-[10px] text-[#6A716B]">· {formatRelativeTime(a.created_at)}</span>
               </div>
-              <p className="text-xs text-slate-300 truncate">{a.description}</p>
+              <p className="text-xs text-[#E6E3DB] truncate">{a.description}</p>
             </div>
           </div>
         ))}
       </div>
       <div className="p-3 border-t border-white/5 flex items-center justify-between">
-        <span className="text-[7px] text-slate-600 font-bold uppercase">Auto-refreshes every 10s</span>
+        <span className="text-[7px] text-[#6A716B] font-bold uppercase">Auto-refreshes every 10s</span>
         <button
           onClick={() => { setLoading(true); fetchActivities().then(() => setLoading(false)); }}
-          className="text-[7px] text-emerald-500 hover:text-emerald-400 font-bold uppercase transition-colors"
+          className="text-[7px] text-[#24BA35] hover:text-[#24BA35] font-bold uppercase transition-colors"
         >
           <RefreshCw className={`w-2.5 h-2.5 inline-block mr-1 ${loading ? 'animate-spin' : ''}`} />
           Refresh

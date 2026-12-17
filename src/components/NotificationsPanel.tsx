@@ -253,8 +253,8 @@ export function NotificationsPanel() {
 
     return sections.map(section => (
       <div key={section.label}>
-        <div className="px-4 py-2 bg-slate-50/80 border-b border-slate-100">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+        <div className="px-4 py-2 bg-[#F7F6F2] border-b border-[#F7F6F2]">
+          <span className="text-xs font-semibold text-[#6A716B] uppercase tracking-wider">
             {section.label}
           </span>
         </div>
@@ -269,8 +269,8 @@ export function NotificationsPanel() {
     return (
       <div
         key={notification.id}
-        className={`p-4 hover:bg-slate-50 transition-all duration-200 ${
-          !notification.read ? 'bg-emerald-50/50' : ''
+        className={`p-4 hover:bg-[#F7F6F2] transition-all duration-200 ${
+          !notification.read ? 'bg-[#EAF5EA]' : ''
         } ${isAnimatingOut ? 'opacity-0 -translate-y-2 scale-95' : 'opacity-100 translate-y-0 scale-100'}`}
       >
         <div className="flex items-start gap-3">
@@ -279,21 +279,21 @@ export function NotificationsPanel() {
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-3">
-              <p className={`text-sm ${notification.read ? 'text-slate-700' : 'font-semibold text-slate-900'}`}>
+              <p className={`text-sm ${notification.read ? 'text-[#0B0F0C]' : 'font-semibold text-[#0B0F0C]'}`}>
                 {notification.title}
               </p>
               {!notification.read && (
-                <span className="w-2 h-2 bg-emerald-500 rounded-full flex-shrink-0 mt-1.5" />
+                <span className="w-2 h-2 bg-[#24BA35] rounded-full flex-shrink-0 mt-1.5" />
               )}
             </div>
-            <p className="text-sm text-slate-600 mt-1 line-clamp-2">{notification.message}</p>
+            <p className="text-sm text-[#6A716B] mt-1 line-clamp-2">{notification.message}</p>
             <div className="flex items-center gap-3 mt-2">
-              <span className="text-xs text-slate-400 flex items-center gap-1">
+              <span className="text-xs text-[#6A716B] flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
                 {formatTime(notification.created_at)}
               </span>
               {notification.type && (
-                <span className="text-xs text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">
+                <span className="text-xs text-[#6A716B] bg-[#F7F6F2] px-2 py-0.5 rounded-full">
                   {notificationService.getNotificationTypeLabel(notification.type)}
                 </span>
               )}
@@ -305,7 +305,7 @@ export function NotificationsPanel() {
           {!notification.read && (
             <button
               onClick={() => handleMarkAsRead(notification.id)}
-              className="text-xs text-slate-500 hover:text-emerald-600 flex items-center gap-1 transition-colors"
+              className="text-xs text-[#6A716B] hover:text-[#14861F] flex items-center gap-1 transition-colors"
               title="Mark as read"
             >
               <Check className="w-3.5 h-3.5" />
@@ -316,7 +316,7 @@ export function NotificationsPanel() {
           {notification.archived ? (
             <button
               onClick={() => handleRestore(notification.id)}
-              className="text-xs text-slate-500 hover:text-amber-600 flex items-center gap-1 transition-colors"
+              className="text-xs text-[#6A716B] hover:text-amber-600 flex items-center gap-1 transition-colors"
               title="Restore from archive"
             >
               <ArchiveRestore className="w-3.5 h-3.5" />
@@ -325,7 +325,7 @@ export function NotificationsPanel() {
           ) : (
             <button
               onClick={() => handleArchive(notification.id)}
-              className="text-xs text-slate-500 hover:text-emerald-600 flex items-center gap-1 transition-colors"
+              className="text-xs text-[#6A716B] hover:text-[#14861F] flex items-center gap-1 transition-colors"
               title="Archive"
             >
               <Archive className="w-3.5 h-3.5" />
@@ -335,7 +335,7 @@ export function NotificationsPanel() {
           {/* Delete */}
           <button
             onClick={() => handleDelete(notification.id)}
-            className="text-xs text-slate-500 hover:text-red-600 flex items-center gap-1 transition-colors"
+            className="text-xs text-[#6A716B] hover:text-red-600 flex items-center gap-1 transition-colors"
             title="Delete"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -356,7 +356,7 @@ export function NotificationsPanel() {
       {/* Bell Button */}
       <button
         onClick={() => user && setIsOpen(!isOpen)}
-        className="relative p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors min-h-11 min-w-11"
+        className="relative p-2 text-[#6A716B] hover:text-[#6A716B] hover:bg-[#F7F6F2] rounded-lg transition-colors min-h-11 min-w-11"
         disabled={!user}
         aria-label="Notifications"
       >
@@ -378,35 +378,35 @@ export function NotificationsPanel() {
           />
 
           {/* Panel */}
-          <div className="menu-surface fixed md:absolute top-16 md:top-12 left-1/2 md:left-auto -translate-x-1/2 md:-translate-x-0 md:right-0 w-[calc(100vw-2rem)] sm:w-[90vw] md:w-96 bg-white rounded-xl  border border-slate-100 z-50 max-h-[85vh] flex flex-col animate-in slide-in-from-top-2 fade-in duration-200">
+          <div className="menu-surface fixed md:absolute top-16 md:top-12 left-1/2 md:left-auto -translate-x-1/2 md:-translate-x-0 md:right-0 w-[calc(100vw-2rem)] sm:w-[90vw] md:w-96 bg-white rounded-xl  border border-[#F7F6F2] z-50 max-h-[85vh] flex flex-col animate-in slide-in-from-top-2 fade-in duration-200">
             {/* Header */}
-            <div className="p-4 border-b border-slate-100">
+            <div className="p-4 border-b border-[#F7F6F2]">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-display font-bold text-slate-900">Notifications</h3>
+                <h3 className="font-display font-bold text-[#0B0F0C]">Notifications</h3>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors min-h-11 min-w-11"
+                  className="p-1 text-[#6A716B] hover:text-[#6A716B] rounded-lg hover:bg-[#F7F6F2] transition-colors min-h-11 min-w-11"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               {/* Tabs */}
-              <div className="flex gap-1 bg-slate-100 rounded-lg p-1">
+              <div className="flex gap-1 bg-[#F7F6F2] rounded-lg p-1">
                 {TABS.map(tab => (
                   <button
                     key={tab.id}
                     onClick={() => { setActiveTab(tab.id); setFilterType(null); }}
                     className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
                       activeTab === tab.id
-                        ? 'bg-white text-slate-900 '
-                        : 'text-slate-500 hover:text-slate-700'
+                        ? 'bg-white text-[#0B0F0C] '
+                        : 'text-[#6A716B] hover:text-[#0B0F0C]'
                     }`}
                   >
                     <tab.icon className="w-4 h-4" />
                     {tab.label}
                     {tab.id === 'unread' && unreadCount > 0 && (
-                      <span className="w-4 h-4 bg-emerald-500 text-white text-xs rounded-full flex items-center justify-center ml-0.5">
+                      <span className="w-4 h-4 bg-[#24BA35] text-white text-xs rounded-full flex items-center justify-center ml-0.5">
                         {unreadCount > 9 ? '9+' : unreadCount}
                       </span>
                     )}
@@ -421,14 +421,14 @@ export function NotificationsPanel() {
                   <div className="relative" ref={filterRef}>
                     <button
                       onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-                      className="flex items-center gap-1 text-xs text-slate-500 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg transition-colors"
+                      className="flex items-center gap-1 text-xs text-[#6A716B] hover:text-[#0B0F0C] bg-[#F7F6F2] hover:bg-[#E6E3DB] px-2 py-1 rounded-lg transition-colors"
                     >
                       <Filter className="w-3.5 h-3.5" />
                       {filterType ? notificationService.getNotificationTypeLabel(filterType) : 'All Types'}
                       <ChevronDown className="w-3.5 h-3.5" />
                     </button>
                     {showFilterDropdown && (
-                      <div className="menu-surface absolute left-0 top-full mt-1 bg-white rounded-lg  border border-slate-100 z-10 min-w-[160px] py-1 animate-in fade-in slide-in-from-top-1 duration-150">
+                      <div className="menu-surface absolute left-0 top-full mt-1 bg-white rounded-lg  border border-[#F7F6F2] z-10 min-w-[160px] py-1 animate-in fade-in slide-in-from-top-1 duration-150">
                         {filterOptions.map(opt => (
                           <button
                             key={opt.label}
@@ -436,8 +436,8 @@ export function NotificationsPanel() {
                               setFilterType(opt.value);
                               setShowFilterDropdown(false);
                             }}
-                            className={`w-full text-left px-3 py-1.5 text-xs hover:bg-slate-50 transition-colors ${
-                              filterType === opt.value ? 'text-emerald-600 font-medium' : 'text-slate-600'
+                            className={`w-full text-left px-3 py-1.5 text-xs hover:bg-[#F7F6F2] transition-colors ${
+                              filterType === opt.value ? 'text-[#14861F] font-medium' : 'text-[#6A716B]'
                             }`}
                           >
                             {opt.label}
@@ -454,7 +454,7 @@ export function NotificationsPanel() {
                     <>
                       <button
                         onClick={handleArchiveAllRead}
-                        className="text-xs text-emerald-600 hover:text-emerald-700 font-medium flex items-center gap-1"
+                        className="text-xs text-[#14861F] hover:text-[#14861F] font-medium flex items-center gap-1"
                         title="Archive all read notifications"
                       >
                         <ArchiveX className="w-3.5 h-3.5" />
@@ -462,7 +462,7 @@ export function NotificationsPanel() {
                       </button>
                       <button
                         onClick={handleMarkAllAsRead}
-                        className="text-xs text-emerald-600 hover:text-emerald-700 font-medium"
+                        className="text-xs text-[#14861F] hover:text-[#14861F] font-medium"
                       >
                         Mark all read
                       </button>
@@ -476,36 +476,36 @@ export function NotificationsPanel() {
             <div className="flex-1 overflow-y-auto">
               {loading ? (
                 <div className="flex items-center justify-center py-12">
-                  <Loader2 className="w-6 h-6 text-slate-400 animate-spin" />
+                  <Loader2 className="w-6 h-6 text-[#6A716B] animate-spin" />
                 </div>
               ) : notifications.length === 0 ? (
                 <div className="p-12 text-center">
                   {activeTab === 'archived' ? (
                     <>
-                      <Archive className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                      <p className="text-slate-500 font-medium">No archived notifications</p>
-                      <p className="text-xs text-slate-400 mt-1">Archived notifications will appear here</p>
+                      <Archive className="w-12 h-12 text-[#E6E3DB] mx-auto mb-3" />
+                      <p className="text-[#6A716B] font-medium">No archived notifications</p>
+                      <p className="text-xs text-[#6A716B] mt-1">Archived notifications will appear here</p>
                     </>
                   ) : activeTab === 'unread' ? (
                     <>
-                      <BellOff className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                      <p className="text-slate-500 font-medium">All caught up!</p>
-                      <p className="text-xs text-slate-400 mt-1">No unread notifications</p>
+                      <BellOff className="w-12 h-12 text-[#E6E3DB] mx-auto mb-3" />
+                      <p className="text-[#6A716B] font-medium">All caught up!</p>
+                      <p className="text-xs text-[#6A716B] mt-1">No unread notifications</p>
                     </>
                   ) : (
                     <>
-                      <Bell className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                      <p className="text-slate-500 font-medium">No notifications yet</p>
-                      <p className="text-xs text-slate-400 mt-1">When you get notifications, they'll appear here</p>
+                      <Bell className="w-12 h-12 text-[#E6E3DB] mx-auto mb-3" />
+                      <p className="text-[#6A716B] font-medium">No notifications yet</p>
+                      <p className="text-xs text-[#6A716B] mt-1">When you get notifications, they'll appear here</p>
                     </>
                   )}
                 </div>
               ) : activeTab === 'archived' ? (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-[#F7F6F2]">
                   {notifications.map(notification => renderNotificationItem(notification))}
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-[#F7F6F2]">
                   {renderGrouped() || notifications.map(notification => renderNotificationItem(notification))}
                 </div>
               )}
@@ -513,10 +513,10 @@ export function NotificationsPanel() {
 
             {/* Footer - Push notification permission */}
             {'Notification' in window && Notification.permission === 'default' && (
-              <div className="p-3 border-t border-slate-100 bg-gradient-to-r from-slate-50 to-emerald-50/50">
+              <div className="p-3 border-t border-[#F7F6F2]  from-[#F7F6F2] to-[#EAF5EA]/50">
                 <button
                   onClick={handleRequestPushPermission}
-                  className="w-full flex items-center justify-center gap-3 text-xs text-slate-600 hover:text-emerald-600 py-1.5 rounded-lg hover:bg-emerald-50 transition-colors"
+                  className="w-full flex items-center justify-center gap-3 text-xs text-[#6A716B] hover:text-[#14861F] py-1.5 rounded-lg hover:bg-[#EAF5EA] transition-colors"
                 >
                   <Smartphone className="w-4 h-4" />
                   Enable push notifications for real-time alerts

@@ -59,7 +59,7 @@ const SHARE_TARGETS: {
   {
     platform: 'twitter',
     label: 'X',
-    className: 'bg-slate-900/5 text-slate-800 hover:bg-slate-900 hover:text-white',
+    className: 'bg-[#0B0F0C] text-[#0B0F0C] hover:bg-[#0B0F0C] hover:text-white',
     icon: (
       <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -69,7 +69,7 @@ const SHARE_TARGETS: {
   {
     platform: 'email',
     label: 'Email',
-    className: 'bg-emerald-600/10 text-emerald-700 hover:bg-emerald-600 hover:text-white',
+    className: 'bg-[#14861F] text-[#14861F] hover:bg-[#14861F] hover:text-white',
     // UI icon, so it comes from the icon pack — only brand marks below are drawn.
     icon: <Mail className="h-4 w-4" />,
   },
@@ -204,20 +204,20 @@ export function ReferralInviteCard({ code, link, name, role, live = false, class
   );
 
   return (
-    <div className={`rounded-2xl border border-slate-200/80 bg-white/70 p-4 ${className}`}>
+    <div className={`rounded-2xl border border-[#E6E3DB] bg-white/70 p-4 ${className}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#6A716B]">
             Your referral code
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#6A716B]">
             Share this code or the link below. Both credit you the same way.
           </p>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-700">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF5EA] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#14861F]">
           <span
-            className={`h-1.5 w-1.5 rounded-full ${live ? 'animate-pulse bg-emerald-500' : 'bg-slate-300'}`}
+            className={`h-1.5 w-1.5 rounded-full ${live ? 'animate-pulse bg-[#24BA35]' : 'bg-[#E6E3DB]'}`}
             aria-hidden="true"
           />
           {live ? 'Live' : 'Syncing'}
@@ -227,11 +227,11 @@ export function ReferralInviteCard({ code, link, name, role, live = false, class
       {/* The code itself. aria-live so a realtime code change is announced. */}
       <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
         <div
-          className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
+          className="flex-1 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3"
           aria-live="polite"
           aria-atomic="true"
         >
-          <span className="font-mono text-xl font-bold tracking-[0.18em] text-slate-900">
+          <span className="font-mono text-xl font-bold tracking-[0.18em] text-[#0B0F0C]">
             {ready ? displayCode : '···'}
           </span>
         </div>
@@ -240,7 +240,7 @@ export function ReferralInviteCard({ code, link, name, role, live = false, class
           type="button"
           onClick={handleCopyCode}
           disabled={!ready}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white  transition-all hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#14861F] px-4 py-3 text-sm font-bold text-white  transition-all hover:bg-[#14861F] disabled:cursor-not-allowed disabled:opacity-40"
         >
           {copied === 'code' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {copied === 'code' ? 'Code copied' : 'Copy code'}
@@ -252,7 +252,7 @@ export function ReferralInviteCard({ code, link, name, role, live = false, class
           type="button"
           onClick={handleCopyLink}
           disabled={!ready || !link}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-200 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#E6E3DB] bg-white px-4 py-2.5 text-sm font-semibold text-[#0B0F0C] transition-colors hover:border-[#E6E3DB] hover:text-[#14861F] disabled:cursor-not-allowed disabled:opacity-40"
         >
           {copied === 'link' ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
           {copied === 'link' ? 'Link copied' : 'Copy invite link'}
@@ -262,7 +262,7 @@ export function ReferralInviteCard({ code, link, name, role, live = false, class
           type="button"
           onClick={handleShare}
           disabled={!ready || sharing}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B0F0C] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B0F0C] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Share2 className="h-4 w-4" />
           {sharing ? 'Preparing card…' : 'Share with invite card'}
@@ -273,7 +273,7 @@ export function ReferralInviteCard({ code, link, name, role, live = false, class
           onClick={handleDownload}
           disabled={!ready || downloading}
           aria-label="Download the Growlanzo invite card as a PNG"
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:border-emerald-200 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E6E3DB] bg-white px-3 py-2.5 text-sm font-semibold text-[#6A716B] transition-colors hover:border-[#E6E3DB] hover:text-[#14861F] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
         >
           <Download className="h-4 w-4" />
           <span className="sm:hidden">Card</span>
@@ -281,7 +281,7 @@ export function ReferralInviteCard({ code, link, name, role, live = false, class
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Share to</span>
+        <span className="text-[11px] font-bold uppercase tracking-widest text-[#6A716B]">Share to</span>
         {SHARE_TARGETS.map((target) => (
           <button
             key={target.platform}
@@ -297,11 +297,11 @@ export function ReferralInviteCard({ code, link, name, role, live = false, class
         ))}
       </div>
 
-      <details className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-500">
-        <summary className="cursor-pointer font-semibold text-slate-600">
+      <details className="mt-3 rounded-xl bg-[#F7F6F2] px-3 py-2 text-xs text-[#6A716B]">
+        <summary className="cursor-pointer font-semibold text-[#6A716B]">
           Preview the message people receive
         </summary>
-        <pre className="mt-2 whitespace-pre-wrap break-words font-sans leading-relaxed text-slate-600">
+        <pre className="mt-2 whitespace-pre-wrap break-words font-sans leading-relaxed text-[#6A716B]">
           {message}
         </pre>
       </details>

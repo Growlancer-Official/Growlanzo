@@ -78,14 +78,14 @@ export function WaitlistPage() {
   // without dismissing the banner first.
   return (
     <div
-      className="min-h-screen bg-slate-50 flex items-start sm:items-center justify-center p-4"
+      className="min-h-screen bg-[#F7F6F2] flex items-start sm:items-center justify-center p-4"
       style={{ paddingBottom: 'calc(var(--consent-banner-h, 0px) + 1rem)' }}
     >
       <div className="max-w-lg w-full">
-        <div className="bg-white rounded-xl  border border-slate-200 p-4 md:p-12 text-center">
+        <div className="bg-white rounded-xl  border border-[#E6E3DB] p-4 md:p-12 text-center">
           {/* Icon */}
           <div className="flex justify-center mb-3">
-            <div className="h-20 w-20 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center  ">
+            <div className="h-20 w-20 rounded-xl  from-[#24BA35] to-[#14861F] flex items-center justify-center  ">
               <Globe className="w-10 h-10 text-white" />
             </div>
           </div>
@@ -95,7 +95,7 @@ export function WaitlistPage() {
             <BrandLogo variant="full" className="h-14 w-auto" />
           </div>
 
-          <h1 className="font-display text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+          <h1 className="font-display text-2xl md:text-3xl font-bold text-[#0B0F0C] mb-3">
             Coming Soon in Your Country 🚀
           </h1>
 
@@ -113,7 +113,7 @@ export function WaitlistPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mb-8" noValidate>
-              <label htmlFor="waitlist-email" className="block text-sm font-semibold text-slate-700 mb-1.5 text-left">
+              <label htmlFor="waitlist-email" className="block text-sm font-semibold text-[#0B0F0C] mb-1.5 text-left">
                 Email address <span className="text-red-500" aria-hidden="true">*</span>
               </label>
               <input
@@ -126,7 +126,7 @@ export function WaitlistPage() {
                 required
                 autoComplete="email"
                 aria-describedby={error ? 'waitlist-email-error' : undefined}
-                className="w-full h-12 px-4 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all" aria-label="you@company.com" />
+                className="w-full h-12 px-4 rounded-xl bg-white border border-[#E6E3DB] text-[#0B0F0C] placeholder-[#6A716B] text-sm focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] transition-all" aria-label="you@company.com" />
               {error && (
                 <p id="waitlist-email-error" role="alert" className="mt-2 text-xs text-red-600 text-left">
                   {error}
@@ -135,7 +135,7 @@ export function WaitlistPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="mt-3 w-full inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                className="mt-3 w-full inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   <>
@@ -149,11 +149,11 @@ export function WaitlistPage() {
                   </>
                 )}
               </button>
-              <p className="mt-2 text-xs text-slate-400 text-left">No spam. Unsubscribe anytime.</p>
+              <p className="mt-2 text-xs text-[#6A716B] text-left">No spam. Unsubscribe anytime.</p>
             </form>
           )}
 
-          <p className="text-slate-500 mb-8 leading-relaxed">
+          <p className="text-[#6A716B] mb-8 leading-relaxed">
             Growlanzo is currently available in <strong>India</strong> only.
             We are working hard to expand to other countries and would love
             to keep you updated on our launch progress.
@@ -161,17 +161,17 @@ export function WaitlistPage() {
 
           {/* Feature Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
-            <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
-              <Clock className="w-6 h-6 text-emerald-600 mb-2 mx-auto" />
-              <h2 className="text-sm font-bold text-slate-900 mb-1">Early Access</h2>
-              <p className="text-xs text-slate-500">
+            <div className="p-4 bg-[#EAF5EA] rounded-xl border border-[#EAF5EA]">
+              <Clock className="w-6 h-6 text-[#14861F] mb-2 mx-auto" />
+              <h2 className="text-sm font-bold text-[#0B0F0C] mb-1">Early Access</h2>
+              <p className="text-xs text-[#6A716B]">
                 Be among the first to know when we launch in your country
               </p>
             </div>
-            <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
-              <Mail className="w-6 h-6 text-emerald-600 mb-2 mx-auto" />
-              <h2 className="text-sm font-bold text-slate-900 mb-1">Launch Updates</h2>
-              <p className="text-xs text-slate-500">
+            <div className="p-4 bg-[#EAF5EA] rounded-xl border border-[#EAF5EA]">
+              <Mail className="w-6 h-6 text-[#14861F] mb-2 mx-auto" />
+              <h2 className="text-sm font-bold text-[#0B0F0C] mb-1">Launch Updates</h2>
+              <p className="text-xs text-[#6A716B]">
                 Get notified via email when your country is supported
               </p>
             </div>
@@ -180,7 +180,7 @@ export function WaitlistPage() {
           {/* Navigation */}
           <button
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-3 px-6 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors font-semibold"
+            className="inline-flex items-center gap-3 px-6 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] transition-colors font-semibold"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Home
@@ -188,7 +188,7 @@ export function WaitlistPage() {
         </div>
 
         {/* Footer */}
-        <p className="text-center text-xs text-slate-400 mt-6">
+        <p className="text-center text-xs text-[#6A716B] mt-6">
           &copy; {new Date().getFullYear()} Growlanzo. All rights reserved.
         </p>
       </div>

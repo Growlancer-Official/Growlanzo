@@ -134,16 +134,16 @@ export function ModalShell({
         aria-modal="true"
         aria-labelledby={title ? 'modal-title' : undefined}
         tabIndex={-1}
-        className={`relative w-full ${maxWidth} max-h-[90vh] flex flex-col bg-white rounded-2xl   border border-slate-200/60 animate-scale-in overflow-hidden ${className}`}
+        className={`relative w-full ${maxWidth} max-h-[90vh] flex flex-col bg-white rounded-2xl   border border-[#E6E3DB] animate-scale-in overflow-hidden ${className}`}
       >
         {/* Close button */}
         {showClose && (
           <button
             onClick={onCloseRef.current}
-            className="absolute top-3 right-3 z-20 p-2 rounded-full bg-white/90 hover:bg-white  hover: border border-slate-200/50 transition-all duration-200 hover:scale-105 min-h-11 min-w-11"
+            className="absolute top-3 right-3 z-20 p-2 rounded-full bg-white/90 hover:bg-white  hover: border border-[#E6E3DB] transition-all duration-200 hover:scale-105 min-h-11 min-w-11"
             aria-label="Close modal"
           >
-            <X className="w-4 h-4 text-slate-600 hover:text-slate-900 transition-colors" />
+            <X className="w-4 h-4 text-[#6A716B] hover:text-[#0B0F0C] transition-colors" />
           </button>
         )}
 
@@ -157,7 +157,7 @@ export function ModalShell({
             )}
             {title && (
               <div className="mb-4">
-                <h2 id="modal-title" className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+                <h2 id="modal-title" className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#0B0F0C]">
                   {title}
                 </h2>
               </div>

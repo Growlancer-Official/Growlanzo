@@ -136,15 +136,15 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
       {/* Dashboard header — shown when inside dashboard layout */}
       {dashboard && (
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10  from-[#24BA35] to-[#14861F] rounded-xl flex items-center justify-center ">
             <HelpCircle className="w-4 h-4 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">
               Help Center
               <InfoTip title="Help Center" text="Search our knowledge base for answers about canvases, escrow protection, AI matching, payouts, and more. For instant help, use the AI Support chat." />
             </h1>
-            <p className="text-slate-500 mt-1">Find answers to common questions</p>
+            <p className="text-[#6A716B] mt-1">Find answers to common questions</p>
           </div>
         </div>
       )}
@@ -159,7 +159,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
               </Link>
               <Link
                 to="/"
-                className="flex items-center gap-1.5 py-1 text-sm font-bold text-slate-600 hover:text-emerald-600 transition-colors"
+                className="flex items-center gap-1.5 py-1 text-sm font-bold text-[#6A716B] hover:text-[#14861F] transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back to Home
@@ -168,18 +168,18 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
           </header>
 
           <section className="gz-hero relative py-8 sm:py-24 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#24BA35] rounded-full -mr-20 -mt-20"></div>
             <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full -ml-20 -mb-20"></div>
 
             <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
-              <span className="inline-flex items-center gap-3 px-3 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
+              <span className="inline-flex items-center gap-3 px-3 py-1 bg-[#24BA35] text-[#E6E3DB] font-bold rounded-full border border-[#24BA35] text-xs uppercase tracking-wider">
                 <LifeBuoy className="w-4 h-4" />
                 Knowledge Base
               </span>
               <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight leading-none">
-                How can we <span className="text-emerald-300">help you succeed?</span>
+                How can we <span className="text-[#E6E3DB]">help you succeed?</span>
               </h1>
-              <p className="text-slate-300 text-base sm:text-lg max-w-xl mx-auto font-medium">
+              <p className="text-[#E6E3DB] text-base sm:text-lg max-w-xl mx-auto font-medium">
                 Search our comprehensive, real-time guide system for questions about canvases, escrow protection, AI matching, and payouts.
               </p>
             </div>
@@ -190,13 +190,13 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
       <SupportSlaCommitment />
 
       {/* Support channels — every visitor can reach the desk, signed in or not */}
-      <section aria-labelledby="support-channels" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 ">
+      <section aria-labelledby="support-channels" className="rounded-2xl border border-[#E6E3DB] bg-white p-4 sm:p-5 ">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
-            <h2 id="support-channels" className="font-display text-base font-bold text-slate-900">Get help right now</h2>
-            <p className="text-xs text-slate-500 mt-0.5">AI support reads your problem and solves it in the app. No ticket is needed.</p>
+            <h2 id="support-channels" className="font-display text-base font-bold text-[#0B0F0C]">Get help right now</h2>
+            <p className="text-xs text-[#6A716B] mt-0.5">AI support reads your problem and solves it in the app. No ticket is needed.</p>
           </div>
-          <Link to={supportPath} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700">
+          <Link to={supportPath} className="inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#14861F]">
             <LifeBuoy className="w-4 h-4" /> Open in-app support
           </Link>
         </div>
@@ -205,34 +205,34 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
             <Link
               key={category.value}
               to={supportPath}
-              className="group rounded-xl border border-slate-200 bg-slate-50/60 p-3 hover:border-emerald-200 hover:bg-emerald-50/50 transition-colors"
+              className="group rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] p-3 hover:border-[#E6E3DB] hover:bg-[#EAF5EA] transition-colors"
             >
-              <p className="text-sm font-semibold text-slate-800 group-hover:text-emerald-700">{category.label}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{category.desc}</p>
+              <p className="text-sm font-semibold text-[#0B0F0C] group-hover:text-[#14861F]">{category.label}</p>
+              <p className="text-xs text-[#6A716B] mt-0.5">{category.desc}</p>
             </Link>
           ))}
         </div>
         <div className={`mt-4 grid grid-cols-1 sm:grid-cols-2 ${whatsappNumber ? 'lg:grid-cols-3' : ''} gap-2.5`}>
-          <a href="mailto:support@growlanzo.com" className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3 hover:border-emerald-200">
-            <Mail className="w-4 h-4 text-emerald-600 mt-0.5" />
+          <a href="mailto:support@growlanzo.com" className="flex items-start gap-2.5 rounded-xl border border-[#E6E3DB] p-3 hover:border-[#E6E3DB]">
+            <Mail className="w-4 h-4 text-[#14861F] mt-0.5" />
             <span>
-              <span className="block text-sm font-semibold text-slate-800">Email support</span>
-              <span className="block text-xs text-slate-500">support@growlanzo.com — works even if you cannot log in.</span>
+              <span className="block text-sm font-semibold text-[#0B0F0C]">Email support</span>
+              <span className="block text-xs text-[#6A716B]">support@growlanzo.com — works even if you cannot log in.</span>
             </span>
           </a>
-          <a href="mailto:security@growlanzo.com" className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3 hover:border-emerald-200">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 mt-0.5" />
+          <a href="mailto:security@growlanzo.com" className="flex items-start gap-2.5 rounded-xl border border-[#E6E3DB] p-3 hover:border-[#E6E3DB]">
+            <ShieldCheck className="w-4 h-4 text-[#14861F] mt-0.5" />
             <span>
-              <span className="block text-sm font-semibold text-slate-800">Report a security concern</span>
-              <span className="block text-xs text-slate-500">security@growlanzo.com — never send passwords or OTPs.</span>
+              <span className="block text-sm font-semibold text-[#0B0F0C]">Report a security concern</span>
+              <span className="block text-xs text-[#6A716B]">security@growlanzo.com — never send passwords or OTPs.</span>
             </span>
           </a>
           {whatsappNumber && (
-            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3 hover:border-emerald-200">
-              <MessageCircle className="w-4 h-4 text-emerald-600 mt-0.5" />
+            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2.5 rounded-xl border border-[#E6E3DB] p-3 hover:border-[#E6E3DB]">
+              <MessageCircle className="w-4 h-4 text-[#14861F] mt-0.5" />
               <span>
-                <span className="block text-sm font-semibold text-slate-800">WhatsApp support</span>
-                <span className="block text-xs text-slate-500">Official number — same 1-hour acknowledgement commitment.</span>
+                <span className="block text-sm font-semibold text-[#0B0F0C]">WhatsApp support</span>
+                <span className="block text-xs text-[#6A716B]">Official number — same 1-hour acknowledgement commitment.</span>
               </span>
             </a>
           )}
@@ -241,7 +241,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
 
       {/* Search bar — always visible */}
       <div className="relative max-w-xl">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6A716B]" />
         <input
           type="text"
           aria-label="Search help questions"
@@ -251,7 +251,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
             setSearchTerm(e.target.value);
             setExpandedFAQIndex(null);
           }}
-          className="w-full h-11 pl-12 pr-4 bg-white border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+          className="w-full h-11 pl-12 pr-4 bg-white border border-[#E6E3DB] rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#24BA35] focus:border-[#24BA35] transition-all"
         />
       </div>
 
@@ -259,7 +259,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-3">
         {/* Sidebar Filters */}
         <div className="lg:col-span-1 space-y-4">
-          <h2 className="text-xs font-black uppercase text-slate-400 tracking-wider px-3 mb-3">Topic Categories</h2>
+          <h2 className="text-xs font-black uppercase text-[#6A716B] tracking-wider px-3 mb-3">Topic Categories</h2>
           <div className="space-y-1">
             {categories.map((cat) => (
               <button
@@ -270,8 +270,8 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
                 }}
                 className={`w-full flex items-center gap-3 p-3 rounded-xl text-left font-bold text-sm transition-all ${
                   activeCategory === cat.name
-                    ? 'bg-emerald-600 text-white  '
-                    : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200/40'
+                    ? 'bg-[#14861F] text-white  '
+                    : 'bg-white hover:bg-[#F7F6F2] text-[#6A716B] border border-[#E6E3DB]'
                 }`}
               >
                 <cat.icon className="w-4 h-4 shrink-0" />
@@ -284,21 +284,21 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
         {/* FAQs Accordion Panel */}
         <div className="lg:col-span-3 space-y-4">
           <div className="flex justify-between items-center mb-2">
-            <h2 className="font-display text-xl font-extrabold text-slate-900">
+            <h2 className="font-display text-xl font-extrabold text-[#0B0F0C]">
               {activeCategory} FAQs ({filteredFAQs.length})
             </h2>
             {searchTerm && (
-              <button onClick={() => setSearchTerm('')} className="text-xs font-bold text-emerald-600 hover:text-emerald-700">
+              <button onClick={() => setSearchTerm('')} className="text-xs font-bold text-[#14861F] hover:text-[#14861F]">
                 Clear Search
               </button>
             )}
           </div>
 
           {filteredFAQs.length === 0 ? (
-            <div className="bg-white rounded-xl border border-slate-200/50 p-12 text-center  space-y-4">
-              <MessageSquare className="w-12 h-12 text-slate-300 mx-auto" />
-              <h4 className="font-bold text-slate-800">No matching questions found</h4>
-              <p className="text-slate-500 text-sm max-w-sm mx-auto">
+            <div className="bg-white rounded-xl border border-[#E6E3DB] p-12 text-center  space-y-4">
+              <MessageSquare className="w-12 h-12 text-[#E6E3DB] mx-auto" />
+              <h4 className="font-bold text-[#0B0F0C]">No matching questions found</h4>
+              <p className="text-[#6A716B] text-sm max-w-sm mx-auto">
                 We couldn't find anything matching your search term. Try browsing the categories or ask our AI assistant below.
               </p>
             </div>
@@ -309,21 +309,21 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
                 return (
                   <div
                     key={index}
-                    className="bg-white rounded-xl border border-slate-200/60 overflow-hidden  transition-all hover:border-emerald-500/20"
+                    className="bg-white rounded-xl border border-[#E6E3DB] overflow-hidden  transition-all hover:border-[#24BA35]"
                   >
                     <button
                       onClick={() => handleToggleFAQ(index)}
-                      className="w-full p-3 text-left font-bold text-slate-900 flex justify-between items-center gap-3 hover:bg-slate-50/50 transition-colors"
+                      className="w-full p-3 text-left font-bold text-[#0B0F0C] flex justify-between items-center gap-3 hover:bg-[#F7F6F2] transition-colors"
                     >
                       <span className="leading-snug">{faq.question}</span>
                       <ChevronDown
-                        className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 ${
-                          isExpanded ? 'rotate-180 text-emerald-600' : ''
+                        className={`w-5 h-5 text-[#6A716B] shrink-0 transition-transform duration-300 ${
+                          isExpanded ? 'rotate-180 text-[#14861F]' : ''
                         }`}
                       />
                     </button>
                     {isExpanded && (
-                      <div className="px-5 pb-5 pt-1 text-slate-600 text-sm border-t border-slate-100/50 leading-relaxed bg-slate-50/40">
+                      <div className="px-5 pb-5 pt-1 text-[#6A716B] text-sm border-t border-[#F7F6F2] leading-relaxed bg-[#F7F6F2]">
                         {faq.answer}
                       </div>
                     )}
@@ -334,14 +334,14 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
           )}
 
           {/* AI Support Banner */}
-          <div className="mt-8 bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-[2rem] p-3 text-white flex flex-col sm:flex-row items-center justify-between gap-3  ">
+          <div className="mt-8  from-[#14861F] to-[#14861F] rounded-[2rem] p-3 text-white flex flex-col sm:flex-row items-center justify-between gap-3  ">
             <div>
               <h3 className="font-bold text-lg leading-tight">Still not solved?</h3>
-              <p className="text-emerald-100 text-xs mt-1">Ask the AI support chat for a step-by-step fix. If it cannot solve the issue, the human team takes over in the same app.</p>
+              <p className="text-[#EAF5EA] text-xs mt-1">Ask the AI support chat for a step-by-step fix. If it cannot solve the issue, the human team takes over in the same app.</p>
             </div>
             <Link
               to={supportPath}
-              className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors shrink-0 text-sm"
+              className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-[#14861F] rounded-xl hover:bg-[#EAF5EA] transition-colors shrink-0 text-sm"
             >
               Open AI support
             </Link>

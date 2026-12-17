@@ -91,7 +91,7 @@ export function PayPalCheckout({
   // Render different states
   if (status === 'success') {
     return (
-      <div className="flex items-center gap-3 text-emerald-600 bg-emerald-50 px-4 py-3 rounded-lg">
+      <div className="flex items-center gap-3 text-[#14861F] bg-[#EAF5EA] px-4 py-3 rounded-lg">
         <CheckCircle className="w-5 h-5" />
         <span className="font-medium">Payment successful!</span>
       </div>
@@ -107,7 +107,7 @@ export function PayPalCheckout({
         </div>
         <button
           onClick={handleCancel}
-          className="w-full py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors"
+          className="w-full py-3 px-4 bg-[#F7F6F2] hover:bg-[#E6E3DB] text-[#0B0F0C] font-medium rounded-lg transition-colors"
         >
           Try Again
         </button>
@@ -118,8 +118,8 @@ export function PayPalCheckout({
   if (status === 'capturing') {
     return (
       <div className="flex items-center justify-center gap-3 py-4">
-        <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
-        <span className="text-slate-600 font-medium">Completing your payment...</span>
+        <Loader2 className="w-6 h-6 animate-spin text-[#14861F]" />
+        <span className="text-[#6A716B] font-medium">Completing your payment...</span>
       </div>
     );
   }
@@ -127,8 +127,8 @@ export function PayPalCheckout({
   if (status === 'redirecting') {
     return (
       <div className="flex items-center justify-center gap-3 py-4">
-        <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
-        <span className="text-slate-600 font-medium">Redirecting to PayPal...</span>
+        <Loader2 className="w-6 h-6 animate-spin text-[#14861F]" />
+        <span className="text-[#6A716B] font-medium">Redirecting to PayPal...</span>
       </div>
     );
   }
@@ -138,8 +138,8 @@ export function PayPalCheckout({
       <div className="bg-blue-50 border border-blue-100 rounded-lg p-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-slate-600">Total Amount</p>
-            <p className="text-lg font-bold text-slate-900">
+            <p className="text-sm text-[#6A716B]">Total Amount</p>
+            <p className="text-lg font-bold text-[#0B0F0C]">
               {formatCurrency(Number.isFinite(orderData.amount) ? orderData.amount : 0, orderData.currency || 'INR')}
             </p>
           </div>
@@ -168,7 +168,7 @@ export function PayPalCheckout({
         )}
       </button>
 
-      <p className="text-xs text-slate-500 text-center">
+      <p className="text-xs text-[#6A716B] text-center">
         You will be redirected to PayPal to complete your payment securely.
       </p>
     </div>

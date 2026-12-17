@@ -140,9 +140,9 @@ export function EmailConfirmPage() {
   }, [navigate, searchParams]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50">
+    <div className="min-h-screen flex items-center justify-center bg-[#F7F6F2]">
       <div className="max-w-md w-full mx-4">
-        <div className="bg-white rounded-3xl  border border-slate-200 p-6 sm:p-8 text-center">
+        <div className="bg-white rounded-3xl  border border-[#E6E3DB] p-6 sm:p-8 text-center">
           <div className="flex justify-center mb-6">
             <BrandLogo variant="full" className="h-14 w-auto" />
           </div>
@@ -150,28 +150,28 @@ export function EmailConfirmPage() {
           {status === 'processing' && (
             <div className="animate-fade-in">
               <div className="flex justify-center mb-4">
-                <div className="h-16 w-16 rounded-2xl bg-emerald-100 flex items-center justify-center">
-                  <Loader2 className="w-8 h-8 text-emerald-600 animate-spin" />
+                <div className="h-16 w-16 rounded-2xl bg-[#EAF5EA] flex items-center justify-center">
+                  <Loader2 className="w-8 h-8 text-[#14861F] animate-spin" />
                 </div>
               </div>
-              <h1 className="font-display text-xl font-bold text-slate-900 mb-2">
+              <h1 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
                 Verifying your email
               </h1>
-              <p className="text-sm text-slate-500">{message}</p>
+              <p className="text-sm text-[#6A716B]">{message}</p>
             </div>
           )}
 
           {status === 'success' && (
             <div className="animate-fade-in">
               <div className="flex justify-center mb-4">
-                <div className="h-16 w-16 rounded-2xl bg-emerald-100 flex items-center justify-center">
-                  <CheckCircle2 className="w-8 h-8 text-emerald-600" />
+                <div className="h-16 w-16 rounded-2xl bg-[#EAF5EA] flex items-center justify-center">
+                  <CheckCircle2 className="w-8 h-8 text-[#14861F]" />
                 </div>
               </div>
-              <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-2">
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-[#0B0F0C] mb-2">
                 Email verified ✓
               </h1>
-              <p className="text-sm text-slate-500 mb-6">{message}</p>
+              <p className="text-sm text-[#6A716B] mb-6">{message}</p>
               <ol className="text-left space-y-3 mb-6">
                 {[
                   'Close this window',
@@ -179,10 +179,10 @@ export function EmailConfirmPage() {
                   'Click "I\'ve verified, continue" to set up your profile',
                 ].map((step, idx) => (
                   <li key={step} className="flex items-start gap-3">
-                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold shrink-0 mt-0.5">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#EAF5EA] text-[#14861F] text-xs font-bold shrink-0 mt-0.5">
                       {idx + 1}
                     </span>
-                    <span className="text-sm text-slate-600 leading-relaxed">{step}</span>
+                    <span className="text-sm text-[#6A716B] leading-relaxed">{step}</span>
                   </li>
                 ))}
               </ol>
@@ -193,7 +193,7 @@ export function EmailConfirmPage() {
                 onClick={() => {
                   try { window.close(); } catch { /* ignore */ }
                 }}
-                className="w-full inline-flex items-center justify-center h-11 px-6 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+                className="w-full inline-flex items-center justify-center h-11 px-6 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-colors"
               >
                 Close this window
               </button>
@@ -207,13 +207,13 @@ export function EmailConfirmPage() {
                   <XCircle className="w-8 h-8 text-red-500" />
                 </div>
               </div>
-              <h1 className="font-display text-xl font-bold text-slate-900 mb-2">
+              <h1 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
                 Verification failed
               </h1>
-              <p className="text-sm text-slate-500 mb-6">{message}</p>
+              <p className="text-sm text-[#6A716B] mb-6">{message}</p>
               <button
                 onClick={() => navigate('/?modal=signup')}
-                className="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+                className="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-colors"
               >
                 Try signing up again
               </button>
