@@ -762,7 +762,7 @@ export function ClientWorkspacePage() {
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Workspace <InfoTip title="Workspace overview" text="Your active contracts live here — milestones, deliverables, messaging, escrow payments and file sharing. Each contract is independent; work with multiple freelancers simultaneously without any overlap." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Workspace <InfoTip title="Workspace overview" text="Your active contracts live here — milestones, deliverables, messaging, escrow payments and file sharing. Each contract is independent; work with multiple freelancers simultaneously without any overlap." /></h1>
             <p className="text-[#6A716B]">Manage your active projects</p>
           </div>
         </div>
@@ -770,7 +770,7 @@ export function ClientWorkspacePage() {
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
             <Briefcase className="w-7 h-7 text-[#6A716B]" />
           </div>
-          <h3 className="font-display text-xl font-bold text-slate-900 mb-2">No Active Contracts</h3>
+          <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">No Active Contracts</h3>
           <p className="text-[#6A716B] max-w-md mx-auto mb-3">
             You don't have any active contracts yet. Post a project and hire a freelancer to get started!
           </p>
@@ -796,7 +796,7 @@ export function ClientWorkspacePage() {
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900">Collaboration Workspace</h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C]">Collaboration Workspace</h1>
             <p className="text-sm text-[#6A716B]">
               Working with <span className="font-semibold text-[#0B0F0C]">{selectedContract?.freelancer?.name || 'Freelancer'}</span>
               {(selectedContract?.freelancer as any)?.is_pro && (
@@ -843,7 +843,7 @@ export function ClientWorkspacePage() {
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
               activeTab === 'chat'
                 ? 'bg-white text-[#14861F] shadow-sm'
-                : 'text-[#0B0F0C] hover:text-slate-900'
+                : 'text-[#0B0F0C] hover:text-[#0B0F0C]'
             }`}
           >
             <MessageSquare className="w-4 h-4" />
@@ -855,7 +855,7 @@ export function ClientWorkspacePage() {
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
               activeTab === 'canvas'
                 ? 'bg-white text-[#14861F] shadow-sm'
-                : 'text-[#0B0F0C] hover:text-slate-900'
+                : 'text-[#0B0F0C] hover:text-[#0B0F0C]'
             }`}
           >
             <Laptop className="w-4 h-4" />
@@ -867,7 +867,7 @@ export function ClientWorkspacePage() {
             className={`flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
               activeTab === 'milestones'
                 ? 'bg-white text-[#14861F] shadow-sm'
-                : 'text-[#0B0F0C] hover:text-slate-900'
+                : 'text-[#0B0F0C] hover:text-[#0B0F0C]'
             }`}
           >
             <ClipboardList className="w-4 h-4" />
@@ -960,7 +960,7 @@ export function ClientWorkspacePage() {
               <ShieldCheck className="w-4 h-4 text-[#14861F]" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
-              <span className="font-bold text-slate-900">Escrow Protection.</span> All payments are held in
+              <span className="font-bold text-[#0B0F0C]">Escrow Protection.</span> All payments are held in
               Growlanzo’s escrow ledger — release funds to the freelancer only after you approve the complete work.
             </p>
           </div>
@@ -969,7 +969,7 @@ export function ClientWorkspacePage() {
               <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
-              <span className="font-bold text-slate-900">Release escrow only after approving work.</span> Review every
+              <span className="font-bold text-[#0B0F0C]">Release escrow only after approving work.</span> Review every
               deliverable before releasing — once released, funds go to the freelancer. Approve only when you are fully
               satisfied with the delivered work.
             </p>
@@ -979,7 +979,7 @@ export function ClientWorkspacePage() {
               <Clock className="w-4 h-4 text-violet-600" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
-              <span className="font-bold text-slate-900">Review window & auto-release.</span> Once a freelancer delivers,
+              <span className="font-bold text-[#0B0F0C]">Review window & auto-release.</span> Once a freelancer delivers,
               a fixed <strong>24-hour</strong> review window starts and a live timer shows on both sides. If you don't
               respond in time, the escrow{' '}
               <span className="font-bold text-violet-700">auto-releases to the freelancer automatically</span> — the
@@ -991,7 +991,7 @@ export function ClientWorkspacePage() {
               <AlertTriangle className="w-4 h-4 text-red-600" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
-              <span className="font-bold text-slate-900">You cannot pay freelancers outside Growlanzo.</span> All payments
+              <span className="font-bold text-[#0B0F0C]">You cannot pay freelancers outside Growlanzo.</span> All payments
               must happen through Growlanzo Escrow. Paying outside the platform is a violation of our policy — the
               freelancer can report it, and repeat violations lead to <span className="font-bold text-red-600">suspension
               or permanent ban</span>.
@@ -1002,7 +1002,7 @@ export function ClientWorkspacePage() {
               <AlertTriangle className="w-4 h-4 text-red-600" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
-              <span className="font-bold text-slate-900">Freelancer asks for outside payment? Report them.</span>
+              <span className="font-bold text-[#0B0F0C]">Freelancer asks for outside payment? Report them.</span>
               Freelancers requesting off-platform payments can be{' '}
               <span className="font-bold text-red-600">suspended or permanently banned</span>. Your money stays protected.
             </p>
@@ -1012,7 +1012,7 @@ export function ClientWorkspacePage() {
               <RotateCcw className="w-4 h-4 text-blue-600" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
-              <span className="font-bold text-slate-900">Refunds.</span> If work is not delivered or you are not satisfied,
+              <span className="font-bold text-[#0B0F0C]">Refunds.</span> If work is not delivered or you are not satisfied,
               raise a <span className="font-medium">refund request / dispute</span> from this workspace. The escrowed amount
               is refunded to you when the freelancer accepts or when our team rules in your favour.
             </p>
@@ -1022,7 +1022,7 @@ export function ClientWorkspacePage() {
               <CheckCircle2 className="w-4 h-4 text-indigo-600" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
-              <span className="font-bold text-slate-900">Revisions.</span> Your service includes free revisions
+              <span className="font-bold text-[#0B0F0C]">Revisions.</span> Your service includes free revisions
               (shown before you order). If you request more, the freelancer may charge their published extra-revision
               rate or a mutually agreed price. Agree on the price before extra work begins — never ask freelancers
               to work outside the agreed scope for free.
@@ -1033,7 +1033,7 @@ export function ClientWorkspacePage() {
               <Shield className="w-4 h-4 text-[#0B0F0C]" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
-              <span className="font-bold text-slate-900">Legal.</span> All payments, refunds and disputes are governed by
+              <span className="font-bold text-[#0B0F0C]">Legal.</span> All payments, refunds and disputes are governed by
               Growlanzo's Terms of Service, Escrow Policy and Refund Policy. These rules apply to every project on the platform.
             </p>
           </div>
@@ -1055,7 +1055,7 @@ export function ClientWorkspacePage() {
                         <MessageSquare className="w-4 h-4" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-slate-900">Project Chat Room</h3>
+                        <h3 className="font-semibold text-[#0B0F0C]">Project Chat Room</h3>
                         <p className="text-xs text-[#6A716B]">Secure real-time correspondence with {selectedContract.freelancer?.name}</p>
                       </div>
                     </div>
@@ -1075,7 +1075,7 @@ export function ClientWorkspacePage() {
                               className={`max-w-[80%] rounded-xl px-4 py-2.5 ${
                                 msg.sender_id === user?.id
                                   ? 'bg-emerald-600 text-white rounded-br-md'
-                                  : 'bg-[#F7F6F2] text-slate-900 rounded-bl-md'
+                                  : 'bg-[#F7F6F2] text-[#0B0F0C] rounded-bl-md'
                               }`}
                             >
                               {msg.sender_id !== user?.id && (
@@ -1120,7 +1120,7 @@ export function ClientWorkspacePage() {
                               }
                             }}
                             placeholder="Type your message..."
-                            className="flex-1 px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Type your message..." />
+                            className="flex-1 px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-[#0B0F0C]" aria-label="Type your message..." />
                           <button
                             onClick={() => void handleSendMessage()}
                             disabled={!newMessage.trim() || sendingMessage}
@@ -1141,7 +1141,7 @@ export function ClientWorkspacePage() {
                   <div className="bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col h-[400px] sm:h-[500px] lg:h-[600px]">
                     <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl">
                       <div className="flex items-center justify-between">
-                        <h3 className="font-semibold text-slate-900 flex items-center gap-3">
+                        <h3 className="font-semibold text-[#0B0F0C] flex items-center gap-3">
                           <FileText className="h-4 w-4" />
                           Shared Assets
                         </h3>
@@ -1171,7 +1171,7 @@ export function ClientWorkspacePage() {
                           >
                             <div className="flex items-start justify-between">
                               <div className="flex-1 min-w-0 break-words">
-                                <p className="text-sm font-medium text-slate-900">
+                                <p className="text-sm font-medium text-[#0B0F0C]">
                                   {file.file_name || file.name}
                                 </p>
                                 {file.description && (
@@ -1220,7 +1220,7 @@ export function ClientWorkspacePage() {
                   {/* Live Task Board */}
                   <div className="lg:col-span-3 bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col">
                     <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl">
-                      <h3 className="font-semibold text-slate-900 flex items-center gap-3">
+                      <h3 className="font-semibold text-[#0B0F0C] flex items-center gap-3">
                         <ClipboardList className="h-4 w-4" />
                         Live Task Board
                       </h3>
@@ -1242,7 +1242,7 @@ export function ClientWorkspacePage() {
                   <div className="lg:col-span-2 bg-white rounded-xl border border-[#E6E3DB]/80 shadow-sm flex flex-col">
                     <div className="p-4 border-b border-[#E6E3DB] bg-[#F7F6F2]/50 rounded-t-2xl">
                       <div className="flex items-center justify-between">
-                        <h3 className="font-semibold text-slate-900 flex items-center gap-3">
+                        <h3 className="font-semibold text-[#0B0F0C] flex items-center gap-3">
                           <FileText className="h-4 w-4" />
                           Collaborative Scratchpad
                         </h3>
@@ -1264,7 +1264,7 @@ export function ClientWorkspacePage() {
                         value={notesText}
                         onChange={handleNoteChange}
                         placeholder="Share notes, ideas, or requirements with your freelancer..."
-                        className="w-full h-[calc(100vh-24rem)] p-4 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Share notes, ideas, or requirements with your freelancer..." />
+                        className="w-full h-[calc(100vh-24rem)] p-4 bg-white border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-[#0B0F0C]" aria-label="Share notes, ideas, or requirements with your freelancer..." />
                     </div>
                   </div>
                 </div>
@@ -1275,11 +1275,11 @@ export function ClientWorkspacePage() {
                 <div className="space-y-1.5">
                   {/* Timeline */}
                   <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-6">
-                    <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                    <h3 className="text-lg font-semibold text-[#0B0F0C] mb-2">
                       Contract Timeline
                     </h3>
                     <div className="relative">
-                      <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-slate-200" />
+                      <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-[#F7F6F2]" />
                       {getTimelineEvents().map((event, idx) => (
                         <div key={idx} className="relative flex items-start gap-3 pb-6 last:pb-0">
                           <div className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center ${
@@ -1314,14 +1314,14 @@ export function ClientWorkspacePage() {
                   {/* Milestones */}
                   <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-6">
                     <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-lg font-semibold text-slate-900">
+                      <h3 className="text-lg font-semibold text-[#0B0F0C]">
                         Milestones
                       </h3>
                       <span className="text-sm text-[#6A716B]">
                         {milestoneProgress.completed} of {milestoneProgress.total} completed
                       </span>
                     </div>
-                    <div className="w-full bg-slate-200 rounded-full h-2.5 mb-2">
+                    <div className="w-full bg-[#F7F6F2] rounded-full h-2.5 mb-2">
                       <div
                         className="bg-emerald-600 h-2.5 rounded-full transition-all duration-500"
                         style={{ width: `${milestoneProgress.percent}%` }}
@@ -1330,7 +1330,7 @@ export function ClientWorkspacePage() {
 
                     {/* Fixed 24-hour window — no adjustment surface (money policy). */}
                     <div className="mb-2.5 p-3.5 rounded-xl bg-violet-50/60 border border-violet-200">
-                      <p className="text-sm font-medium text-slate-900 flex items-center gap-2">
+                      <p className="text-sm font-medium text-[#0B0F0C] flex items-center gap-2">
                         <Clock className="h-4 w-4 text-violet-600" />
                         Review window: 24 hours (fixed)
                       </p>
@@ -1362,7 +1362,7 @@ export function ClientWorkspacePage() {
                               {milestone.status === 'in_progress' && <Play className="h-3 w-3 text-amber-600" />}
                             </div>
                             <div>
-                              <p className="text-sm font-medium text-slate-900">
+                              <p className="text-sm font-medium text-[#0B0F0C]">
                                 {milestone.title}
                               </p>
                               {milestone.description && (
@@ -1383,7 +1383,7 @@ export function ClientWorkspacePage() {
                             </div>
                           </div>
                           <div className="text-right">
-                            <p className="text-sm font-medium text-slate-900">
+                            <p className="text-sm font-medium text-[#0B0F0C]">
                               {formatCurrency(milestone.amount)}
                             </p>
                             <p className="text-xs text-[#6A716B] capitalize">
@@ -1416,13 +1416,13 @@ export function ClientWorkspacePage() {
 
                   {/* Escrow Actions */}
                   <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-6">
-                    <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                    <h3 className="text-lg font-semibold text-[#0B0F0C] mb-2">
                       Escrow & Payment
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div className="p-4 bg-[#F7F6F2] rounded-lg">
                         <p className="text-sm text-[#6A716B] mb-1">Total Amount</p>
-                        <p className="text-xl font-bold text-slate-900">
+                        <p className="text-xl font-bold text-[#0B0F0C]">
                           {formatCurrency(selectedContract.amount)}
                         </p>
                       </div>
@@ -1434,7 +1434,7 @@ export function ClientWorkspacePage() {
                           ) : (
                             <Lock className="h-5 w-5 text-[#6A716B]" />
                           )}
-                          <p className="text-lg font-semibold text-slate-900">
+                          <p className="text-lg font-semibold text-[#0B0F0C]">
                             {/* After a full release the escrow row flips to
                                 released/refunded and escrow_funded resets — a
                                 completed contract must read "Released", not
@@ -1449,7 +1449,7 @@ export function ClientWorkspacePage() {
                       </div>
                       <div className="p-4 bg-[#F7F6F2] rounded-lg">
                         <p className="text-sm text-[#6A716B] mb-1">Contract Status</p>
-                        <p className="text-lg font-semibold text-slate-900 capitalize">
+                        <p className="text-lg font-semibold text-[#0B0F0C] capitalize">
                           {selectedContract.status.replace('_', ' ')}
                         </p>
                       </div>
@@ -1492,7 +1492,7 @@ export function ClientWorkspacePage() {
                         <button
                           onClick={() => setShowRefundModal(true)}
                           disabled={!!activeRefund}
-                          className="inline-flex items-center px-3 py-3 bg-[#F7F6F2] text-[#0B0F0C] rounded-xl hover:bg-slate-200 disabled:opacity-50 transition-colors font-medium"
+                          className="inline-flex items-center px-3 py-3 bg-[#F7F6F2] text-[#0B0F0C] rounded-xl hover:bg-[#F7F6F2] disabled:opacity-50 transition-colors font-medium"
                         >
                           <RotateCcw className="h-5 w-5 mr-2" />
                           {activeRefund ? 'Refund In Progress' : 'Cancel Project / Request Refund'}
@@ -1516,7 +1516,7 @@ export function ClientWorkspacePage() {
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-3">
                           <RefreshCw className="h-5 w-5 text-[#14861F]" />
-                          <h3 className="text-lg font-semibold text-slate-900">Extra Revisions</h3>
+                          <h3 className="text-lg font-semibold text-[#0B0F0C]">Extra Revisions</h3>
                         </div>
                       </div>
                       <div className="space-y-1.5">
@@ -1524,7 +1524,7 @@ export function ClientWorkspacePage() {
                           <div key={req.id} className="rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/60 p-4">
                             <div className="flex items-start justify-between gap-1.5">
                               <div className="min-w-0">
-                                <p className="text-sm font-medium text-slate-900">
+                                <p className="text-sm font-medium text-[#0B0F0C]">
                                   {req.revision_count} revision{req.revision_count > 1 ? 's' : ''} ·{' '}
                                   <span className="text-[#14861F] font-semibold">{formatCurrency(Number(req.total_amount))}</span>
                                 </p>
@@ -1560,7 +1560,7 @@ export function ClientWorkspacePage() {
                   {(refundRequests.length > 0 || selectedContract.cancellation_status === 'pending_freelancer') && (
                     <div className="bg-white rounded-xl border border-[#E6E3DB]/80 p-6">
                       <div className="flex items-center justify-between mb-2">
-                        <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-3">
+                        <h3 className="text-lg font-semibold text-[#0B0F0C] flex items-center gap-3">
                           <RotateCcw className="h-5 w-5 text-amber-500" />
                           Refund & Cancellation
                         </h3>
@@ -1575,13 +1575,13 @@ export function ClientWorkspacePage() {
                         <div key={req.id} className="p-4 bg-[#F7F6F2] rounded-xl mb-2">
                           <div className="flex items-center justify-between flex-wrap gap-3">
                             <div>
-                              <p className="text-sm font-semibold text-slate-900">{req.reason}</p>
+                              <p className="text-sm font-semibold text-[#0B0F0C]">{req.reason}</p>
                               <p className="text-xs text-[#6A716B] mt-0.5 capitalize">
                                 {req.request_type.replace(/_/g, ' ')}
                               </p>
                             </div>
                             <div className="text-right">
-                              <p className="text-sm font-bold text-slate-900">
+                              <p className="text-sm font-bold text-[#0B0F0C]">
                                 {formatCurrency(Number(req.refund_amount))}
                               </p>
                               <p className="text-xs text-[#6A716B] capitalize">{req.status.replace(/_/g, ' ')}</p>
@@ -1592,12 +1592,12 @@ export function ClientWorkspacePage() {
 
                       {refundHistory.length > 0 && (
                         <div>
-                          <p className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-3">
+                          <p className="text-sm font-semibold text-[#0B0F0C] mb-3 flex items-center gap-3">
                             <History className="h-4 w-4 text-[#6A716B]" />
                             Timeline
                           </p>
                           <div className="relative">
-                            <div className="absolute left-3 top-0 bottom-0 w-0.5 bg-slate-200" />
+                            <div className="absolute left-3 top-0 bottom-0 w-0.5 bg-[#F7F6F2]" />
                             {refundHistory.map((ev, idx) => (
                               <div key={idx} className="relative flex items-start gap-1.5 pb-4 last:pb-0">
                                 <div className="relative z-10 w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center">
@@ -1627,7 +1627,7 @@ export function ClientWorkspacePage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-md my-auto max-h-[calc(100vh-2rem)] overflow-y-auto">
             <div className="flex items-center justify-between p-3 border-b border-[#E6E3DB]">
-              <h3 className="text-lg font-semibold text-slate-900">Upload File</h3>
+              <h3 className="text-lg font-semibold text-[#0B0F0C]">Upload File</h3>
               <button
                 onClick={() => {
                   setShowUploadModal(false)
@@ -1691,7 +1691,7 @@ export function ClientWorkspacePage() {
                   value={fileDescription}
                   onChange={e => setFileDescription(e.target.value)}
                   placeholder="Brief description of the file..."
-                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Brief description of the file..." />
+                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-[#0B0F0C]" aria-label="Brief description of the file..." />
               </div>
             </div>
             <div className="flex items-center justify-end gap-1.5 p-3 border-t border-[#E6E3DB]">
@@ -1729,7 +1729,7 @@ export function ClientWorkspacePage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg my-auto max-h-[calc(100vh-2rem)] overflow-y-auto">
             <div className="flex items-center justify-between p-3 border-b border-[#E6E3DB]">
-              <h3 className="text-lg font-semibold text-slate-900">Raise a Dispute</h3>
+              <h3 className="text-lg font-semibold text-[#0B0F0C]">Raise a Dispute</h3>
               <button
                 onClick={() => {
                   setShowDisputeModal(false)
@@ -1749,7 +1749,7 @@ export function ClientWorkspacePage() {
                 <select
                   value={disputeReason}
                   onChange={e => setDisputeReason(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
+                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-[#0B0F0C]"
                 >
                   <option value="">Select a reason...</option>
                   <option value="incomplete_work">Incomplete Work</option>
@@ -1769,7 +1769,7 @@ export function ClientWorkspacePage() {
                   onChange={e => setDisputeDescription(e.target.value)}
                   placeholder="Provide details about the issue..."
                   rows={4}
-                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Provide details about the issue..." />
+                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-[#0B0F0C]" aria-label="Provide details about the issue..." />
               </div>
             </div>
             <div className="flex items-center justify-end gap-1.5 p-3 border-t border-[#E6E3DB]">
@@ -1805,7 +1805,7 @@ export function ClientWorkspacePage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg my-auto max-h-[calc(100vh-2rem)] overflow-y-auto">
             <div className="flex items-center justify-between p-3 border-b border-[#E6E3DB]">
-              <h3 className="text-lg font-semibold text-slate-900">Cancel Project / Request Refund</h3>
+              <h3 className="text-lg font-semibold text-[#0B0F0C]">Cancel Project / Request Refund</h3>
               <button
                 onClick={() => {
                   setShowRefundModal(false)
@@ -1856,7 +1856,7 @@ export function ClientWorkspacePage() {
                 <select
                   value={refundReason}
                   onChange={e => setRefundReason(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
+                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-[#0B0F0C]"
                 >
                   <option value="">Select a reason...</option>
                   <option value="changed_mind">Changed my mind before work started</option>
@@ -1877,7 +1877,7 @@ export function ClientWorkspacePage() {
                   onChange={e => setRefundDescription(e.target.value)}
                   placeholder="Provide details..."
                   rows={4}
-                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-slate-900" aria-label="Provide details..." />
+                  className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none text-[#0B0F0C]" aria-label="Provide details..." />
               </div>
             </div>
             <div className="flex items-center justify-end gap-1.5 p-3 border-t border-[#E6E3DB]">
@@ -1913,7 +1913,7 @@ export function ClientWorkspacePage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-md my-auto max-h-[calc(100vh-2rem)] overflow-y-auto">
             <div className="flex items-center justify-between p-4 sm:p-3 border-b border-[#E6E3DB] sticky top-0 bg-white z-10">
-              <h3 className="text-base sm:text-lg font-semibold text-slate-900">Request Extra Revision</h3>
+              <h3 className="text-base sm:text-lg font-semibold text-[#0B0F0C]">Request Extra Revision</h3>
               <button
                 onClick={() => setShowRevisionModal(false)}
                 className="p-1.5 hover:bg-[#F7F6F2] rounded-lg transition-colors min-h-11 min-w-11"
@@ -1987,7 +1987,7 @@ export function ClientWorkspacePage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-2xl w-full max-w-md my-auto max-h-[calc(100vh-2rem)] overflow-y-auto">
             <div className="flex items-center justify-between p-4 sm:p-3 border-b border-[#E6E3DB] sticky top-0 bg-white z-10">
-              <h3 className="text-base sm:text-lg font-semibold text-slate-900">Fund Escrow</h3>
+              <h3 className="text-base sm:text-lg font-semibold text-[#0B0F0C]">Fund Escrow</h3>
               <button
                 onClick={() => setShowFundEscrow(false)}
                 className="p-1.5 hover:bg-[#F7F6F2] rounded-lg transition-colors min-h-11 min-w-11"
@@ -1999,11 +1999,11 @@ export function ClientWorkspacePage() {
             <div className="px-4 sm:px-2.5 pt-4">
               <p className="text-sm text-[#6A716B] mb-3">
                 Fund the escrow account for{' '}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-[#0B0F0C]">
                   {formatCurrency(selectedContract.amount)}
                 </span>{' '}
                 to begin working with{' '}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-[#0B0F0C]">
                   {selectedContract.freelancer?.name || 'the freelancer'}
                 </span>
                 . Funds are securely held and only released upon your approval.
@@ -2152,7 +2152,7 @@ function TasksSection({
             }
           }}
           placeholder="Add a new task..."
-          className="flex-1 px-4 py-2 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900" aria-label="Add a new task..." />
+          className="flex-1 px-4 py-2 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-[#0B0F0C]" aria-label="Add a new task..." />
         <button
           onClick={() => void handleLocalAdd()}
           disabled={!taskInput.trim()}
@@ -2197,7 +2197,7 @@ function TasksSection({
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <p className="text-sm text-slate-900 flex-1">{task.title}</p>
+                      <p className="text-sm text-[#0B0F0C] flex-1">{task.title}</p>
                       <button
                         onClick={() => void handleLocalDelete(task.id)}
                         className="p-0.5 text-slate-300 hover:text-red-500 transition-colors flex-shrink-0"
@@ -2209,7 +2209,7 @@ function TasksSection({
                       {status !== 'todo' && (
                         <button
                           onClick={() => void handleLocalStatusChange(task.id, 'todo')}
-                          className="text-xs px-2 py-0.5 rounded-full bg-[#F7F6F2] text-[#0B0F0C] hover:bg-slate-200 transition-colors"
+                          className="text-xs px-2 py-0.5 rounded-full bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors"
                         >
                           ← To Do
                         </button>

@@ -206,7 +206,7 @@ export function ClientTeamProjectDetailPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
         <AlertCircle className="w-8 h-8 text-red-400 mx-auto mb-2" />
-        <h1 className="font-display text-xl font-bold text-slate-900 mb-2">Could not load this team project</h1>
+        <h1 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Could not load this team project</h1>
         <p className="text-[#6A716B] mb-3">{error || 'Not found'}</p>
         <Link to="/client/team-projects" className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-emerald-600 text-white font-semibold transition-all hover:bg-emerald-700">
           <ArrowLeft className="w-4 h-4" /> Back to Team Projects
@@ -227,7 +227,7 @@ export function ClientTeamProjectDetailPage() {
             <div className="w-8 h-8 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
-            <h1 className="font-display text-xl font-bold text-slate-900">{project.title}</h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C]">{project.title}</h1>
           </div>
           <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${project.status === 'open' ? 'bg-[#EAF5EA] text-[#14861F]' : project.status === 'in_progress' ? 'bg-violet-100 text-violet-700' : project.status === 'completed' ? 'bg-sky-100 text-sky-700' : 'bg-[#F7F6F2] text-[#6A716B]'}`}>
             {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
@@ -259,7 +259,7 @@ export function ClientTeamProjectDetailPage() {
           return (
             <div key={role.id} className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-5 space-y-1.5">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-slate-900">{role.role_title}</h3>
+                <h3 className="font-semibold text-[#0B0F0C]">{role.role_title}</h3>
                 <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${meta.cls}`}>{meta.label}</span>
               </div>
               <p className="text-xs text-[#6A716B]">
@@ -332,7 +332,7 @@ export function ClientTeamProjectDetailPage() {
 
       {/* Transparency breakdown */}
       <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-6">
-        <h2 className="font-semibold text-slate-900 mb-1">Spend Breakdown</h2>
+        <h2 className="font-semibold text-[#0B0F0C] mb-1">Spend Breakdown</h2>
         <p className="text-xs text-[#6A716B] mb-2">
           Har contract independent hai. Growlanzo ka flat 5% commission freelancer ke payout se katta hai —
           aapke total mein kuch add nahi hota, aur koi alag team fee nahi hai.
@@ -374,7 +374,7 @@ export function ClientTeamProjectDetailPage() {
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-[#E6E3DB] font-bold text-slate-900">
+              <tr className="border-t-2 border-[#E6E3DB] font-bold text-[#0B0F0C]">
                 <td className="py-3 pr-4" colSpan={2}>Project Total</td>
                 <td className="py-3 pr-4 text-right">{formatCurrency(totals.amount)}</td>
                 <td className="py-3 pr-4 text-right text-[#0B0F0C]">{formatCurrency(totals.commission)}</td>

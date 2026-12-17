@@ -396,11 +396,11 @@ export function ClientPaymentsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#14861F] flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
             <Wallet className="w-5 h-5 text-white" />
           </div>
           <div className="min-w-0">
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2 flex-wrap">Payments <InfoTip title="How your money moves on Growlanzo" text="Fund escrow from your wallet or card before work starts — money is held safely and only released to the freelancer after you approve the completed work. Every transaction is recorded here in real time, and invoices are generated automatically when escrow is released." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2 flex-wrap">Payments <InfoTip title="How your money moves on Growlanzo" text="Fund escrow from your wallet or card before work starts — money is held safely and only released to the freelancer after you approve the completed work. Every transaction is recorded here in real time, and invoices are generated automatically when escrow is released." /></h1>
           <p className="text-[#6A716B] mt-1">Manage your transactions, wallet, and payment methods</p>
           </div>
         </div>
@@ -480,7 +480,7 @@ export function ClientPaymentsPage() {
           />
           <div className="relative w-full max-w-md bg-white rounded-xl shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 pb-0">
-              <h2 className="font-display text-xl font-bold text-slate-900">Add Funds to Wallet</h2>
+              <h2 className="font-display text-xl font-bold text-[#0B0F0C]">Add Funds to Wallet</h2>
               <button
                 onClick={() => setShowAddFunds(false)}
                 className="p-2 text-[#6A716B] hover:text-[#0B0F0C] hover:bg-[#F7F6F2] rounded-lg transition-colors min-h-11 min-w-11"
@@ -515,7 +515,7 @@ export function ClientPaymentsPage() {
                   max={100000}
                   value={addFundsAmount}
                   onChange={(e) => setAddFundsAmount(e.target.value)}
-                  className="w-full pl-8 pr-4 py-3.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                  className="w-full pl-8 pr-4 py-3.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-xl font-bold text-[#0B0F0C] focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
                   placeholder="1000" aria-label="1000" />
               </div>
               <div className="flex items-center gap-3 mb-2.5">
@@ -648,7 +648,7 @@ export function ClientPaymentsPage() {
       {/* ===== Razorpay Saved Cards Section ===== */}
       <div className="bg-white p-6 rounded-xl border border-[#E6E3DB] shadow-sm">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="font-display text-xl font-bold text-slate-900 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-3">
             <Shield className="w-4 h-4 text-[#14861F]" />
             Saved Payment Cards
           </h2>
@@ -674,7 +674,7 @@ export function ClientPaymentsPage() {
                   <div className="flex items-center gap-3">
                     <CreditCard className="w-4 h-4 text-[#14861F]" />
                     <div>
-                      <span className="font-medium text-slate-900 text-sm">
+                      <span className="font-medium text-[#0B0F0C] text-sm">
                         {card.card_network || 'Card'} •••• {card.card_last_four}
                       </span>
                       <span className="ml-2 text-xs bg-[#EAF5EA] text-[#14861F] px-1.5 py-0.5 rounded font-medium uppercase">
@@ -733,11 +733,11 @@ export function ClientPaymentsPage() {
           </div>
         )}
 
-        <div className="h-px bg-slate-200 my-4" />
+        <div className="h-px bg-[#F7F6F2] my-4" />
 
         {/* ===== Manual Payment Method References ===== */}
         <div className="flex items-center justify-between mb-2">
-          <h3 className="font-display text-base font-bold text-slate-900 flex items-center gap-3">
+          <h3 className="font-display text-base font-bold text-[#0B0F0C] flex items-center gap-3">
             <CreditCard className="w-4 h-4 text-[#6A716B]" />
             Payment Method References
           </h3>
@@ -795,7 +795,7 @@ export function ClientPaymentsPage() {
                     ) : (
                       <Building2 className="w-4 h-4 text-green-600" />
                     )}
-                    <span className="font-medium text-slate-900 text-sm capitalize">{method.type.replace('_', ' ')}</span>
+                    <span className="font-medium text-[#0B0F0C] text-sm capitalize">{method.type.replace('_', ' ')}</span>
                     {method.is_default && (
                       <span className="text-xs bg-[#EAF5EA] text-[#14861F] px-1.5 py-0.5 rounded font-medium">
                         Default
@@ -818,7 +818,7 @@ export function ClientPaymentsPage() {
                       </button>
                       <button
                         onClick={() => setConfirmDeletePaymentMethod(null)}
-                        className="text-xs px-2 py-1 bg-slate-200 text-[#0B0F0C] rounded-lg hover:bg-slate-300 font-medium"
+                        className="text-xs px-2 py-1 bg-[#F7F6F2] text-[#0B0F0C] rounded-lg hover:bg-slate-300 font-medium"
                       >
                         Cancel
                       </button>
@@ -881,7 +881,7 @@ export function ClientPaymentsPage() {
         {/* Add Payment Method Form */}
         {showAddPaymentMethod && (
           <div className="p-4 border-2 border-dashed border-[#E6E3DB] rounded-xl">
-            <h3 className="font-medium text-slate-900 mb-2">Add Payment Method</h3>
+            <h3 className="font-medium text-[#0B0F0C] mb-2">Add Payment Method</h3>
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Method Type</label>
@@ -1017,7 +1017,7 @@ export function ClientPaymentsPage() {
                     setShowAddPaymentMethod(false);
                     setPaymentMethodsError(null);
                   }}
-                  className="flex-1 px-4 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-slate-200 transition-colors"
+                  className="flex-1 px-4 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors"
                 >
                   Cancel
                 </button>
@@ -1074,7 +1074,7 @@ export function ClientPaymentsPage() {
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2.5">
             <CreditCard className="w-7 h-7 text-slate-300" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 mb-2">
+          <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">
             {filter === 'all' ? 'No transactions yet' : `No ${filter} transactions`}
           </h3>
           <p className="text-[#6A716B] max-w-sm mx-auto mb-3">
@@ -1121,7 +1121,7 @@ export function ClientPaymentsPage() {
                           {getSourceIcon(transaction.source)}
                         </div>
                         <div>
-                          <p className="font-medium text-slate-900">
+                          <p className="font-medium text-[#0B0F0C]">
                             {transaction.description || transaction.source}
                           </p>
                           {transaction.contract?.project && (
@@ -1150,7 +1150,7 @@ export function ClientPaymentsPage() {
                     <td className="px-3 py-4 text-right">
                       <span
                         className={`font-bold ${
-                          transaction.type === 'credit' ? 'text-[#14861F]' : 'text-slate-900'
+                          transaction.type === 'credit' ? 'text-[#14861F]' : 'text-[#0B0F0C]'
                         }`}
                       >
                         {formatAmount(transaction.amount, transaction.type)}
@@ -1168,7 +1168,7 @@ export function ClientPaymentsPage() {
       <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
         <div className="p-3 border-b border-[#E6E3DB] flex items-center justify-between gap-3">
           <div>
-            <h3 className="font-display text-xl font-bold text-slate-900">Invoices & Receipts</h3>
+            <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Invoices & Receipts</h3>
             <p className="text-sm text-[#6A716B] mt-0.5">Tax-ready invoices generated automatically when escrow is released</p>
           </div>
           {invoicesLoading && <Loader2 className="w-4 h-4 animate-spin text-[#14861F]" />}
@@ -1187,14 +1187,14 @@ export function ClientPaymentsPage() {
                     <FileText className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold text-slate-900 text-sm">{inv.invoice_number}</p>
+                    <p className="font-semibold text-[#0B0F0C] text-sm">{inv.invoice_number}</p>
                     <p className="text-xs text-[#6A716B]">{inv.project_title || 'Contract work'}</p>
                     <p className="text-xs text-[#6A716B] mt-0.5">{safeFormatDate(inv.issued_at)}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 flex-shrink-0">
                   <div className="text-right">
-                    <p className="font-bold text-slate-900">{formatInvoiceAmount(inv.total)}</p>
+                    <p className="font-bold text-[#0B0F0C]">{formatInvoiceAmount(inv.total)}</p>
                     <span className={`text-xs px-2 py-0.5 rounded-full font-bold uppercase ${inv.status === 'paid' ? 'bg-[#EAF5EA] text-[#14861F]' : inv.status === 'refunded' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700'}`}>
                       {inv.status}
                     </span>
@@ -1203,7 +1203,7 @@ export function ClientPaymentsPage() {
                     onClick={() => void downloadInvoice(inv.id, inv.invoice_number)}
                     disabled={downloadingInvoiceId === inv.id}
                     aria-label={`Download invoice ${inv.invoice_number} as PDF`}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#F7F6F2] text-[#0B0F0C] hover:bg-slate-200 disabled:opacity-60 disabled:cursor-wait rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2] disabled:opacity-60 disabled:cursor-wait rounded-lg transition-colors"
                   >
                     {downloadingInvoiceId === inv.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                     {downloadingInvoiceId === inv.id ? 'Preparing…' : 'Download PDF'}

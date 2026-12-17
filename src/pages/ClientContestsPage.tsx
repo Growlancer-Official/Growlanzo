@@ -106,7 +106,7 @@ export function ClientContestsPage() {
             <Trophy className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">My Contests <InfoTip title="How contests work" text="Post a prize and a brief, then fund the prize (escrowed + 5% fee) — freelancers can only submit once the prize is protected. After the deadline the contest moves to Judging, you pick 1st/2nd/3rd, and prizes are released to the winners' wallets in real time. Entries, votes and results are all public for transparency." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">My Contests <InfoTip title="How contests work" text="Post a prize and a brief, then fund the prize (escrowed + 5% fee) — freelancers can only submit once the prize is protected. After the deadline the contest moves to Judging, you pick 1st/2nd/3rd, and prizes are released to the winners' wallets in real time. Entries, votes and results are all public for transparency." /></h1>
             <p className="text-[#6A716B] text-xs">Manage your design and development contests</p>
           </div>
         </div>
@@ -124,28 +124,28 @@ export function ClientContestsPage() {
         <div className="bg-white p-3 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
             <div className="p-2 bg-[#EAF5EA] rounded-lg"><Trophy className="w-3.5 h-3.5 text-[#14861F]" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{stats.total}</p><p className="text-xs text-[#6A716B]">Total</p></div>
+            <div><p className="text-lg font-bold text-[#0B0F0C]">{stats.total}</p><p className="text-xs text-[#6A716B]">Total</p></div>
           </div>
         </div>
 
         <div className="bg-white p-3 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
             <div className="p-2 bg-green-100 rounded-lg"><Clock className="w-3.5 h-3.5 text-green-600" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{stats.active}</p><p className="text-xs text-[#6A716B]">Active</p></div>
+            <div><p className="text-lg font-bold text-[#0B0F0C]">{stats.active}</p><p className="text-xs text-[#6A716B]">Active</p></div>
           </div>
         </div>
 
         <div className="bg-white p-3 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
             <div className="p-2 bg-[#EAF5EA] rounded-lg"><IndianRupee className="w-3.5 h-3.5 text-[#14861F]" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{formatCurrency(stats.totalPrize)}</p><p className="text-xs text-[#6A716B]">Prizes</p></div>
+            <div><p className="text-lg font-bold text-[#0B0F0C]">{formatCurrency(stats.totalPrize)}</p><p className="text-xs text-[#6A716B]">Prizes</p></div>
           </div>
         </div>
 
         <div className="bg-white p-3 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
             <div className="p-2 bg-blue-100 rounded-lg"><Users className="w-3.5 h-3.5 text-blue-600" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{stats.totalSubmissions}</p><p className="text-xs text-[#6A716B]">Submissions</p></div>
+            <div><p className="text-lg font-bold text-[#0B0F0C]">{stats.totalSubmissions}</p><p className="text-xs text-[#6A716B]">Submissions</p></div>
           </div>
         </div>
       </div>
@@ -160,7 +160,7 @@ export function ClientContestsPage() {
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
               statusFilter === status
                 ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-slate-200'
+                : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
             }`}
           >
             {status === 'all' ? 'All' : status.charAt(0).toUpperCase() + status.slice(1)}
@@ -181,7 +181,7 @@ export function ClientContestsPage() {
       ) : filteredContests.length === 0 ? (
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
           <Trophy className="w-12 h-12 text-slate-300 mx-auto mb-2" />
-          <h3 className="text-lg font-bold text-slate-900 mb-1">No contests yet</h3>
+          <h3 className="text-lg font-bold text-[#0B0F0C] mb-1">No contests yet</h3>
           <p className="text-[#6A716B] text-xs mb-3">Create your first contest to start receiving submissions</p>
           <Link
             to="/client/contests/create"
@@ -220,7 +220,7 @@ export function ClientContestsPage() {
                   
                   <Link
                     to={`/contests/${contest.id}`}
-                    className="font-display text-xl font-bold text-slate-900 hover:text-[#14861F] transition-colors"
+                    className="font-display text-xl font-bold text-[#0B0F0C] hover:text-[#14861F] transition-colors"
                   >
                     {contest.title}
                   </Link>

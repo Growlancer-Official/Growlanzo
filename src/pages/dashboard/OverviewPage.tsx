@@ -487,11 +487,11 @@ export function OverviewPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <LayoutDashboard className="w-4 h-4 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#0B0F0C] flex items-center gap-2 flex-wrap">
             Welcome back, {user?.name || (isFreelancer ? 'Freelancer' : 'Client')}!
             {isFreelancer && isPro && <ProBadge size="md" />}
             <InfoTip title="Your dashboard" text="This is your personal command center — contracts, proposals, earnings, AI matches and notifications all in one place. Everything updates in real time as activity happens across the platform." />
@@ -513,7 +513,7 @@ export function OverviewPage() {
               {stat.label}
               {stat.hint && <InfoTip text={stat.hint} />}
             </p>
-            <p className="text-xl font-bold text-slate-900 mt-0.5">{stat.value}</p>
+            <p className="text-xl font-bold text-[#0B0F0C] mt-0.5">{stat.value}</p>
             {stat.change && (
               <p className={`text-[10px] sm:text-xs mt-0.5 ${
                 stat.changeType === 'positive' ? 'text-[#14861F]' :
@@ -532,7 +532,7 @@ export function OverviewPage() {
         <div className="lg:col-span-2 space-y-4">
           {/* AI Recommendations / Projects */}
           {isFreelancer ? (
-            <div className="from-emerald-500 via-teal-600 to-emerald-600 rounded-xl p-3 text-white shadow-md">
+            <div className="bg-[#14861F] rounded-xl p-3 text-white shadow-md">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-7 h-7 bg-white/20 rounded-lg flex items-center justify-center shrink-0">
@@ -584,7 +584,7 @@ export function OverviewPage() {
               )}
             </div>
           ) : (
-            <div className="from-emerald-500 via-teal-600 to-emerald-600 rounded-xl p-3 text-white shadow-md">
+            <div className="bg-[#14861F] rounded-xl p-3 text-white shadow-md">
               <div className="flex items-center gap-3 mb-1.5">
                 <Sparkles className="w-4 h-4 animate-workflow-pulse" />
                 <h3 className="text-xs font-semibold flex items-center gap-1.5">
@@ -606,7 +606,7 @@ export function OverviewPage() {
           {/* Recent Activity */}
           <div className="bg-white rounded-xl p-3 sm:p-4 border border-[#E6E3DB]">
             <div className="flex items-center justify-between mb-2">
-              <h2 className="text-xs sm:text-sm font-semibold text-slate-900">Recent Activity</h2>
+              <h2 className="text-xs sm:text-sm font-semibold text-[#0B0F0C]">Recent Activity</h2>
               <Link
                 to={isFreelancer ? '/dashboard/contracts' : '/client/contracts'}
                 className="text-[#14861F] font-medium text-sm hover:underline"
@@ -628,7 +628,7 @@ export function OverviewPage() {
                       <activity.icon className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0 break-words">
-                      <p className="font-medium text-slate-900 text-xs sm:text-xs">{activity.title}</p>
+                      <p className="font-medium text-[#0B0F0C] text-xs sm:text-xs">{activity.title}</p>
                       <p className="text-xs text-[#6A716B]">{activity.description}</p>
                     </div>
                     <span className="text-xs text-[#6A716B]">
@@ -659,7 +659,7 @@ export function OverviewPage() {
         <div className="space-y-4">
           {/* Quick Actions */}
           <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
-            <h3 className="font-semibold text-slate-900 text-xs mb-2">Quick Actions</h3>
+            <h3 className="font-semibold text-[#0B0F0C] text-xs mb-2">Quick Actions</h3>
             <div className="space-y-2">
               {isFreelancer ? (
                 <>
@@ -765,7 +765,7 @@ export function OverviewPage() {
             return (
               <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="flex items-center gap-1.5 font-semibold text-slate-900">
+                  <h3 className="flex items-center gap-1.5 font-semibold text-[#0B0F0C]">
                     Your Position
                     <InfoTip
                       title="Freelancer levels"
@@ -781,15 +781,15 @@ export function OverviewPage() {
                 {/* Live performance metrics */}
                 <div className="mt-2 grid grid-cols-3 gap-1.5">
                   <div className="rounded-lg bg-[#F7F6F2] border border-[#E6E3DB] p-1.5 text-center">
-                    <p className="text-xs font-bold text-slate-900">{sellerInfo.completedProjects}</p>
+                    <p className="text-xs font-bold text-[#0B0F0C]">{sellerInfo.completedProjects}</p>
                     <p className="text-[10px] text-[#6A716B] font-medium uppercase tracking-wide">Completed</p>
                   </div>
                   <div className="rounded-lg bg-[#F7F6F2] border border-[#E6E3DB] p-1.5 text-center">
-                    <p className="text-xs font-bold text-slate-900">{sellerInfo.rating.toFixed(1)}</p>
+                    <p className="text-xs font-bold text-[#0B0F0C]">{sellerInfo.rating.toFixed(1)}</p>
                     <p className="text-[10px] text-[#6A716B] font-medium uppercase tracking-wide">Rating</p>
                   </div>
                   <div className="rounded-lg bg-[#F7F6F2] border border-[#E6E3DB] p-1.5 text-center">
-                    <p className="text-xs font-bold text-slate-900">{sellerInfo.completionRate}%</p>
+                    <p className="text-xs font-bold text-[#0B0F0C]">{sellerInfo.completionRate}%</p>
                     <p className="text-[10px] text-[#6A716B] font-medium uppercase tracking-wide">Completion</p>
                   </div>
                 </div>
@@ -803,7 +803,7 @@ export function OverviewPage() {
                       </div>
                       <div className="w-full bg-[#F7F6F2] rounded-full h-2 overflow-hidden">
                         <div
-                          className="h-2 rounded-full from-emerald-500 to-teal-500 transition-all duration-700"
+                          className="h-2 rounded-full bg-[#14861F] transition-all duration-700"
                           style={{ width: `${Number.isFinite(progress.percent) ? Math.min(100, progress.percent) : 0}%` }}
                         />
                       </div>
@@ -833,7 +833,7 @@ export function OverviewPage() {
           {/* Notifications */}
           <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
             <div className="flex items-center justify-between mb-1.5">
-              <h3 className="font-semibold text-slate-900 text-xs">Notifications</h3>
+              <h3 className="font-semibold text-[#0B0F0C] text-xs">Notifications</h3>
               {stats.unreadNotifications > 0 && (
                 <span className="bg-red-500 text-white text-xs px-2 py-1 rounded-full">
                   {stats.unreadNotifications}
@@ -859,7 +859,7 @@ export function OverviewPage() {
 
       {/* AI Assistant & Support */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="from-emerald-500 via-teal-600 to-emerald-600 rounded-xl p-3 text-white shadow-md">
+        <div className="bg-[#14861F] rounded-xl p-3 text-white shadow-md">
           <div className="flex items-center gap-3 mb-1.5">
             <div className="h-7 w-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
               <Bot className="w-4 h-4" />
@@ -891,7 +891,7 @@ export function OverviewPage() {
               <Headphones className="w-4 h-4 text-orange-600" />
             </div>
             <div>
-              <h3 className="text-xs font-bold text-slate-900">Support & Help</h3>
+              <h3 className="text-xs font-bold text-[#0B0F0C]">Support & Help</h3>
               <p className="text-[#6A716B] text-[10px]">Payments, verification, disputes, account issues</p>
             </div>
           </div>
@@ -901,7 +901,7 @@ export function OverviewPage() {
           <div className="flex flex-wrap gap-1">
             <Link
               to={isFreelancer ? '/dashboard/ai-assistant' : '/client/ai-assistant'}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F7F6F2] text-[#0B0F0C] font-semibold text-xs hover:bg-slate-200 transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F7F6F2] text-[#0B0F0C] font-semibold text-xs hover:bg-[#F7F6F2] transition-colors"
             >
               <Headphones className="w-3.5 h-3.5" />
               AI Support

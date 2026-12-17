@@ -365,7 +365,7 @@ const handleSubmit = async () => {
     return (
       <div className="max-w-2xl mx-auto mt-8 text-center">
         <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-2" />
-        <h2 className="text-xl font-bold text-slate-900 mb-2">Test Not Found</h2>
+        <h2 className="text-xl font-bold text-[#0B0F0C] mb-2">Test Not Found</h2>
         <p className="text-[#6A716B] mb-3">{error}</p>
         <button onClick={() => navigate('/dashboard/certifications')} className="px-6 py-3 bg-emerald-600 text-white rounded-xl font-medium hover:bg-emerald-700">
           Back to Certifications
@@ -399,7 +399,7 @@ const handleSubmit = async () => {
           <div className="w-16 h-16 rounded-xl bg-red-100 flex items-center justify-center mx-auto mb-3">
             <XCircle className="w-8 h-8 text-red-500" />
           </div>
-          <h1 className="font-display text-xl font-bold text-slate-900 mb-2">Test Blocked</h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Test Blocked</h1>
           <p className="text-[#0B0F0C] mb-3 max-w-md mx-auto">
             {blockedMsg || 'You are not eligible to take this test right now.'}
           </p>
@@ -428,7 +428,7 @@ const handleSubmit = async () => {
           <div className="w-16 h-16 rounded-xl bg-red-100 flex items-center justify-center mx-auto mb-3">
             <XCircle className="w-8 h-8 text-red-500" />
           </div>
-          <h1 className="font-display text-xl font-bold text-slate-900 mb-2">Test Not Available</h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Test Not Available</h1>
           <p className="text-[#0B0F0C] mb-3 max-w-md mx-auto">{blockedMsg}</p>
           <button
             onClick={() => navigate('/dashboard/certifications')}
@@ -445,19 +445,19 @@ const handleSubmit = async () => {
           <div className={`w-16 h-16 rounded-xl ${levelInfo.bgColor} flex items-center justify-center mx-auto mb-3`}>
             <Award className={`w-8 h-8 ${levelInfo.color}`} />
           </div>
-          <h1 className="font-display text-xl font-bold text-slate-900 mb-2">{test.skill}</h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">{test.skill}</h1>
           <p className="text-[#6A716B] mb-3">{test.description}</p>
           <div className="grid grid-cols-3 gap-3 mb-8 max-w-sm mx-auto">
             <div className="p-3 bg-[#F7F6F2] rounded-xl">
-              <p className="text-xl font-bold text-slate-900">{test.question_count}</p>
+              <p className="text-xl font-bold text-[#0B0F0C]">{test.question_count}</p>
               <p className="text-xs text-[#6A716B]">Questions</p>
             </div>
             <div className="p-3 bg-[#F7F6F2] rounded-xl">
-              <p className="text-xl font-bold text-slate-900">{test.time_limit_minutes}</p>
+              <p className="text-xl font-bold text-[#0B0F0C]">{test.time_limit_minutes}</p>
               <p className="text-xs text-[#6A716B]">Minutes</p>
             </div>
             <div className="p-3 bg-[#F7F6F2] rounded-xl">
-              <p className="text-xl font-bold text-slate-900">{test.passing_score}%</p>
+              <p className="text-xl font-bold text-[#0B0F0C]">{test.passing_score}%</p>
               <p className="text-xs text-[#6A716B]">Passing</p>
             </div>
           </div>
@@ -524,7 +524,7 @@ const handleSubmit = async () => {
           </div>
 
           {/* Question */}
-          <h2 className="text-lg font-semibold text-slate-900 mb-3">
+          <h2 className="text-lg font-semibold text-[#0B0F0C] mb-3">
             {questions[currentQuestion]?.text}
           </h2>
 
@@ -596,7 +596,7 @@ const handleSubmit = async () => {
               <XCircle className="w-10 h-10 text-red-500" />
             )}
           </div>
-          <h2 className="text-xl font-bold text-slate-900 mb-2">
+          <h2 className="text-xl font-bold text-[#0B0F0C] mb-2">
             {passed ? 'Congratulations!' : 'Keep Practicing'}
           </h2>
           <p className="text-[#6A716B] mb-3">
@@ -612,7 +612,7 @@ const handleSubmit = async () => {
             </div>
           )}
           <div className="flex items-center justify-center gap-3 mb-8">
-            <span className="text-4xl font-bold text-slate-900">{score}%</span>
+            <span className="text-4xl font-bold text-[#0B0F0C]">{score}%</span>
             <span className="text-[#6A716B]">Score</span>
           </div>
           {passed && (
@@ -637,7 +637,7 @@ const handleSubmit = async () => {
                   setScore(0);
                   setTimeLeft(test.time_limit_minutes * 60);
                 }}
-                className="px-6 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-slate-200 transition-colors"
+                className="px-6 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors"
               >
                 Retry Test
               </button>

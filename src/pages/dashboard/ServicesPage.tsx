@@ -189,7 +189,7 @@ export function ServicesPage() {
             <Package className="w-4 h-4 text-white" />
           </div>
           <div>
-          <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">My Services <InfoTip title="Get more orders from your services" text="Views grow when clients browse, orders count after a service purchase is completed, and your rating updates after each review — all in real time. Edit any service with the pencil icon — changes go live instantly." /></h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">My Services <InfoTip title="Get more orders from your services" text="Views grow when clients browse, orders count after a service purchase is completed, and your rating updates after each review — all in real time. Edit any service with the pencil icon — changes go live instantly." /></h1>
           <p className="text-[#6A716B] mt-1">Manage your service offerings</p>
           </div>
         </div>
@@ -210,7 +210,7 @@ export function ServicesPage() {
               <Package className="w-4 h-4 text-[#14861F]" />
             </div>
             <div className="min-w-0">
-              <p className="text-xl font-bold text-slate-900">{services.length}</p>
+              <p className="text-xl font-bold text-[#0B0F0C]">{services.length}</p>
               <p className="text-xs sm:text-sm text-[#6A716B]">Total Services</p>
             </div>
           </div>
@@ -221,7 +221,7 @@ export function ServicesPage() {
               <Eye className="w-4 h-4 text-blue-600" />
             </div>
             <div className="min-w-0">
-              <p className="text-xl font-bold text-slate-900">
+              <p className="text-xl font-bold text-[#0B0F0C]">
                 {services.reduce((sum, s) => sum + (s.views || 0), 0)}
               </p>
               <p className="text-xs sm:text-sm text-[#6A716B]">Total Views</p>
@@ -234,7 +234,7 @@ export function ServicesPage() {
               <ShoppingBag className="w-4 h-4 text-orange-600" />
             </div>
             <div className="min-w-0">
-              <p className="text-xl font-bold text-slate-900">
+              <p className="text-xl font-bold text-[#0B0F0C]">
                 {services.reduce((sum, s) => sum + (s.orders || 0), 0)}
               </p>
               <p className="text-xs sm:text-sm text-[#6A716B]">Total Orders</p>
@@ -247,7 +247,7 @@ export function ServicesPage() {
               <Star className="w-4 h-4 text-purple-600" />
             </div>
             <div className="min-w-0">
-              <p className="text-xl font-bold text-slate-900">
+              <p className="text-xl font-bold text-[#0B0F0C]">
                 {services.length > 0
                   ? (services.reduce((sum, s) => sum + (s.rating || 0), 0) / services.length).toFixed(1)
                   : '—'}
@@ -329,11 +329,11 @@ export function ServicesPage() {
                     <span className="inline-block px-2 py-1 text-xs font-semibold rounded-lg bg-[#F7F6F2] text-[#0B0F0C] mb-2">
                       {service.category}
                     </span>
-                    <h3 className="font-semibold text-slate-900 line-clamp-4">{service.title}</h3>
+                    <h3 className="font-semibold text-[#0B0F0C] line-clamp-4">{service.title}</h3>
                   </div>
                   <div className="flex items-center gap-1 ml-2">
                     <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    <span className="text-sm font-semibold text-slate-900">{service.rating ? Number(service.rating).toFixed(1) : '—'}</span>
+                    <span className="text-sm font-semibold text-[#0B0F0C]">{service.rating ? Number(service.rating).toFixed(1) : '—'}</span>
                   </div>
                 </div>
 
@@ -342,7 +342,7 @@ export function ServicesPage() {
                 <div className="flex items-center gap-3 mb-3 text-sm text-[#6A716B]">
                   <div className="flex items-center gap-1">
                     <IndianRupee className="w-4 h-4" />
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-semibold text-[#0B0F0C]">
                       From {formatCurrency(serviceFromPrice(service))}
                     </span>
                   </div>
@@ -422,7 +422,7 @@ export function ServicesPage() {
                       className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
                         service.status === 'active'
                           ? 'bg-[#EAF5EA] text-[#14861F] hover:bg-emerald-200'
-                          : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-slate-200'
+                          : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
                       }`}
                     >
                       {service.status === 'active' ? 'Active' : 'Inactive'}

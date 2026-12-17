@@ -161,7 +161,7 @@ export function ClientInvitesPage() {
             <MailCheck className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Invites <InfoTip title="What happens after you invite a freelancer" text="The freelancer sees your invite in real time and can Accept (a contract + workspace is created instantly with escrow protection) or Decline. You can Cancel a pending invite anytime or Resend it to give the freelancer a gentle nudge. Invites auto-expire after the shown deadline." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Invites <InfoTip title="What happens after you invite a freelancer" text="The freelancer sees your invite in real time and can Accept (a contract + workspace is created instantly with escrow protection) or Decline. You can Cancel a pending invite anytime or Resend it to give the freelancer a gentle nudge. Invites auto-expire after the shown deadline." /></h1>
           <p className="text-[#6A716B] mt-1">Manage invitations sent to freelancers</p>
           </div>
         </div>
@@ -197,7 +197,7 @@ export function ClientInvitesPage() {
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2.5">
             <MailCheck className="w-7 h-7 text-slate-300" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 mb-2">
+          <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">
             {filter === 'all' ? 'No invites yet' : `No ${filter} invites`}
           </h3>
           <p className="text-[#6A716B] max-w-sm mx-auto mb-3">
@@ -235,7 +235,7 @@ export function ClientInvitesPage() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#F7F6F2] flex items-center justify-center overflow-hidden flex-shrink-0">
                       {invite.freelancer?.avatar ? (
                         <img 
                           src={invite.freelancer.avatar} 
@@ -251,7 +251,7 @@ export function ClientInvitesPage() {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-display font-bold text-slate-900 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                      <h3 className="font-display font-bold text-[#0B0F0C] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                         {invite.freelancer?.name || 'Unknown Freelancer'}
                                                 {invite.freelancer?.is_pro && <ProBadge size="xs" />}
                       </h3>

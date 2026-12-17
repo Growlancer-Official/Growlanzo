@@ -58,7 +58,7 @@ export function ContestsDashboardPage() {
             <Trophy className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Contests <InfoTip title="How contests work" text="Clients fund prizes in escrow — submit your best work, win prizes, and earn verified badges. No work outside Growlanzo, ever. Browse active contests below and submit before the deadline." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Contests <InfoTip title="How contests work" text="Clients fund prizes in escrow — submit your best work, win prizes, and earn verified badges. No work outside Growlanzo, ever. Browse active contests below and submit before the deadline." /></h1>
             <p className="text-[#6A716B] text-xs">Compete in design and development contests to win prizes</p>
           </div>
         </div>
@@ -73,19 +73,19 @@ export function ContestsDashboardPage() {
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-3">
           <div className="flex items-center gap-1.5">
             <div className="p-2 bg-amber-100 rounded-lg"><Trophy className="w-3.5 h-3.5 text-amber-600" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{contests.length}</p><p className="text-xs text-[#6A716B]">Active Contests</p></div>
+            <div><p className="text-lg font-bold text-[#0B0F0C]">{contests.length}</p><p className="text-xs text-[#6A716B]">Active Contests</p></div>
           </div>
         </div>
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-3">
           <div className="flex items-center gap-1.5">
             <div className="p-2 bg-[#EAF5EA] rounded-lg"><IndianRupee className="w-3.5 h-3.5 text-[#14861F]" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{formatCurrency(contests.reduce((sum, c) => sum + c.prize_amount, 0))}</p><p className="text-xs text-[#6A716B]">Total Prizes</p></div>
+            <div><p className="text-lg font-bold text-[#0B0F0C]">{formatCurrency(contests.reduce((sum, c) => sum + c.prize_amount, 0))}</p><p className="text-xs text-[#6A716B]">Total Prizes</p></div>
           </div>
         </div>
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-3">
           <div className="flex items-center gap-1.5">
             <div className="p-2 bg-blue-100 rounded-lg"><Users className="w-3.5 h-3.5 text-blue-600" /></div>
-            <div><p className="text-lg font-bold text-slate-900">{contests.reduce((sum, c) => sum + c.submission_count, 0)}</p><p className="text-xs text-[#6A716B]">Submissions</p></div>
+            <div><p className="text-lg font-bold text-[#0B0F0C]">{contests.reduce((sum, c) => sum + c.submission_count, 0)}</p><p className="text-xs text-[#6A716B]">Submissions</p></div>
           </div>
         </div>
       </div>
@@ -111,7 +111,7 @@ export function ContestsDashboardPage() {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
               selectedGroup === 'all'
                 ? 'bg-emerald-600 text-white'
-                : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-slate-200'
+                : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
             }`}
           >
             Overall ({contests.length})
@@ -127,7 +127,7 @@ export function ContestsDashboardPage() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                   selectedGroup === group.key
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-slate-200'
+                    : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
                 }`}
               >
                 {group.label} ({count})
@@ -164,7 +164,7 @@ export function ContestsDashboardPage() {
                     {getTimeRemaining(contest.end_date)}
                   </div>
                 </div>
-                <h3 className="font-bold text-slate-900 text-sm mb-1 group-hover:text-[#14861F] transition-colors line-clamp-2">
+                <h3 className="font-bold text-[#0B0F0C] text-sm mb-1 group-hover:text-[#14861F] transition-colors line-clamp-2">
                   {contest.title}
                 </h3>
                 <p className="text-[#6A716B] text-xs line-clamp-2 mb-2">{contest.description}</p>

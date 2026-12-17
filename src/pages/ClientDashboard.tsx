@@ -266,7 +266,7 @@ export default function ClientDashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#0B0F0C] flex items-center gap-2 flex-wrap">
             
             Welcome back, {user?.name || 'Client'}!
             <InfoTip title="Your dashboard" text="This is your client command center — contracts, proposals, AI matches and payments all in one place. Everything updates in real time as freelancers respond to your projects." />
@@ -286,7 +286,7 @@ export default function ClientDashboard() {
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-slate-900 flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-[#0B0F0C] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
                 Profile {profileCompletion.percent}% complete
               </p>
@@ -323,7 +323,7 @@ export default function ClientDashboard() {
               </div>
               <TrendingUp className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-500 transition-colors" />
             </div>
-            <p className="text-xl font-bold text-slate-900">{stat.value}</p>
+            <p className="text-xl font-bold text-[#0B0F0C]">{stat.value}</p>
             <p className="text-xs text-[#6A716B]">{stat.label}</p>
           </Link>
         ))}
@@ -331,7 +331,7 @@ export default function ClientDashboard() {
 
       {/* Quick Actions */}
       <div className="bg-white rounded-xl shadow-sm border border-[#E6E3DB] p-4">
-        <h2 className="text-xs font-semibold text-slate-900 mb-3">Quick Actions</h2>
+        <h2 className="text-xs font-semibold text-[#0B0F0C] mb-3">Quick Actions</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {quickActions.map((action) => (
             <Link
@@ -353,7 +353,7 @@ export default function ClientDashboard() {
         {/* Recent Projects */}
         <div className="bg-white rounded-xl p-4 border border-[#E6E3DB]">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+            <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[#0B0F0C]">
               <Briefcase className="w-3.5 h-3.5 text-blue-500" />
               Your Projects
             </h3>
@@ -371,7 +371,7 @@ export default function ClientDashboard() {
                   className="block p-3 rounded-xl border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-colors"
                 >
                   <div className="flex justify-between items-start mb-1">
-                    <h4 className="font-medium text-slate-900 text-sm line-clamp-2 flex-1">{project.title}</h4>
+                    <h4 className="font-medium text-[#0B0F0C] text-sm line-clamp-2 flex-1">{project.title}</h4>
                     <span className={`ml-2 px-2 py-0.5 text-[10px] font-bold rounded-full whitespace-nowrap ${
                       project.status === 'open' ? 'bg-[#EAF5EA] text-[#14861F]' :
                       (project.status === 'in_progress' || project.status === 'active') ? 'bg-blue-100 text-blue-700' :
@@ -409,7 +409,7 @@ export default function ClientDashboard() {
         {/* Active Contracts */}
         <div className="bg-white rounded-xl p-4 border border-[#E6E3DB]">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+            <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[#0B0F0C]">
               <Handshake className="w-3.5 h-3.5 text-emerald-500" />
               Active Contracts
             </h3>
@@ -427,7 +427,7 @@ export default function ClientDashboard() {
                   className="block p-3 rounded-xl border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-colors"
                 >
                   <div className="flex justify-between items-start mb-1">
-                    <h4 className="font-medium text-slate-900 text-sm line-clamp-2 flex-1">
+                    <h4 className="font-medium text-[#0B0F0C] text-sm line-clamp-2 flex-1">
                       {contract.projects?.title || 'Project'}
                     </h4>
                     <span className={`ml-2 px-2 py-0.5 text-[10px] font-bold rounded-full whitespace-nowrap ${
@@ -443,7 +443,7 @@ export default function ClientDashboard() {
                     Freelancer: {contract.freelancer_profile?.name || 'Unknown'}
                   </p>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-slate-900">
+                    <span className="text-xs font-medium text-[#0B0F0C]">
                       {formatCurrency(safeNumber(contract.amount))}
                     </span>
                     {contract.escrow_funded ? (
@@ -491,7 +491,7 @@ export default function ClientDashboard() {
       {/* AI Matching + Proposals */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {/* Live AI Recommended Freelancers — updates the moment a match is written */}
-        <div className="from-emerald-500 via-teal-600 to-emerald-600 rounded-xl p-4 text-white shadow-md">
+        <div className="bg-[#14861F] rounded-xl p-4 text-white shadow-md">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 animate-pulse" />
@@ -574,7 +574,7 @@ export default function ClientDashboard() {
               <FileText className="w-4 h-4 text-blue-600" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Pending Proposals</h3>
+              <h3 className="text-sm font-bold text-[#0B0F0C]">Pending Proposals</h3>
               <p className="text-xs text-[#6A716B]">{stats.pendingProposals} awaiting review</p>
             </div>
           </div>

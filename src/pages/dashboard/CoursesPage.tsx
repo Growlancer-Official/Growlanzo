@@ -99,7 +99,7 @@ export function CoursesPage() {
             <GraduationCap className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900">Courses</h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C]">Courses</h1>
             <p className="text-[#6A716B] text-xs mt-0.5 max-w-2xl">
               Curated, module-wise tracks matched to the skills on your profile. Finish a course and it
               appears on your public profile for clients to see.
@@ -122,7 +122,7 @@ export function CoursesPage() {
           { label: 'Lessons done', value: lessonsDone },
         ].map((stat) => (
           <div key={stat.label} className="rounded-xl border border-[#E6E3DB] bg-white p-3 shadow-sm">
-            <p className="text-xl font-bold text-slate-900">{stat.value}</p>
+            <p className="text-xl font-bold text-[#0B0F0C]">{stat.value}</p>
             <p className="text-[11px] text-[#6A716B]">{stat.label}</p>
           </div>
         ))}
@@ -145,7 +145,7 @@ export function CoursesPage() {
       ) : ordered.length === 0 ? (
         <div className="rounded-xl border border-[#E6E3DB] bg-white p-10 text-center">
           <BookOpen className="w-8 h-8 text-slate-300 mx-auto" />
-          <h2 className="mt-3 font-display text-lg font-bold text-slate-900">{error ? 'Could not load courses' : 'Courses are being prepared'}</h2>
+          <h2 className="mt-3 font-display text-lg font-bold text-[#0B0F0C]">{error ? 'Could not load courses' : 'Courses are being prepared'}</h2>
           <p className="mt-1 text-sm text-[#6A716B]">{error ? 'The catalog could not be loaded. Please try again.' : 'The catalog could not be loaded right now. Please try again shortly.'}</p>
           {error && (
             <button
@@ -199,7 +199,7 @@ export function CoursesPage() {
                         </span>
                       )}
                     </div>
-                    <h2 className="mt-2 font-display text-base font-bold text-slate-900 leading-snug">{course.title}</h2>
+                    <h2 className="mt-2 font-display text-base font-bold text-[#0B0F0C] leading-snug">{course.title}</h2>
                     <p className="mt-1 text-xs text-[#6A716B] leading-relaxed">{course.summary}</p>
                   </div>
                   {completed && <CheckCircle2 className="w-6 h-6 text-[#14861F] shrink-0" />}

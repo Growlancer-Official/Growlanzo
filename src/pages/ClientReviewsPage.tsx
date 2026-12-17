@@ -109,7 +109,7 @@ export function ClientReviewsPage() {
             <Star className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Reviews <InfoTip title="How ratings work" text="Freelancers rate you after a completed contract — on quality, communication, timeliness and professionalism. Your overall rating shows next to your name everywhere, so reply to reviews with the Reply button to build trust. New reviews appear here in real time." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Reviews <InfoTip title="How ratings work" text="Freelancers rate you after a completed contract — on quality, communication, timeliness and professionalism. Your overall rating shows next to your name everywhere, so reply to reviews with the Reply button to build trust. New reviews appear here in real time." /></h1>
           <p className="text-[#6A716B] mt-1">Reviews from freelancers you've worked with</p>
           </div>
         </div>
@@ -119,7 +119,7 @@ export function ClientReviewsPage() {
       {/* Stats */}
       <div className="bg-white rounded-xl border border-[#E6E3DB] p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-1.5">
         <div className="text-center sm:flex-shrink-0">
-          <p className="text-4xl font-bold text-slate-900">{averageRating > 0 ? averageRating.toFixed(1) : '—'}</p>
+          <p className="text-4xl font-bold text-[#0B0F0C]">{averageRating > 0 ? averageRating.toFixed(1) : '—'}</p>
           <RatingStars rating={averageRating} />
           <p className="text-sm text-[#6A716B] mt-1">{totalReviews} review{totalReviews !== 1 ? 's' : ''}</p>
         </div>
@@ -138,7 +138,7 @@ export function ClientReviewsPage() {
               : 0;
             return (
               <div key={dim.key} className="text-center">
-                <p className="text-xl font-bold text-slate-900">{avg > 0 ? avg.toFixed(1) : '—'}</p>
+                <p className="text-xl font-bold text-[#0B0F0C]">{avg > 0 ? avg.toFixed(1) : '—'}</p>
                 <p className="text-xs text-[#6A716B]">{dim.label}</p>
                 <div className="w-full bg-[#F7F6F2] rounded-full h-1.5 mt-1">
                   <div className="bg-amber-400 h-1.5 rounded-full" style={{ width: `${(avg / 5) * 100}%` }} />
@@ -153,7 +153,7 @@ export function ClientReviewsPage() {
       {reviews.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-xl border border-[#E6E3DB]">
           <Star className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-          <h3 className="text-xl font-bold text-slate-900 mb-2">No reviews yet</h3>
+          <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">No reviews yet</h3>
           <p className="text-[#6A716B]">Reviews from freelancers will appear here after completed projects.</p>
         </div>
       ) : (
@@ -171,7 +171,7 @@ export function ClientReviewsPage() {
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-2">
                     <div>
-                      <p className="font-semibold text-slate-900 flex items-center gap-1.5">
+                      <p className="font-semibold text-[#0B0F0C] flex items-center gap-1.5">
                         {review.reviewer?.name || 'Freelancer'}
                         {review.reviewer?.is_pro && <ProBadge size="xs" />}
                       </p>
@@ -206,7 +206,7 @@ export function ClientReviewsPage() {
       {replyModal && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={() => setReplyModal(null)}>
           <div className="bg-white rounded-xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Reply to Review</h3>
+            <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">Reply to Review</h3>
             <textarea value={replyText} onChange={(e) => setReplyText(e.target.value)} placeholder="Write your reply..." rows={4} className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 resize-none focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Write your reply..." />
             <div className="flex gap-1.5">
               <button onClick={() => setReplyModal(null)} className="flex-1 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] rounded-xl text-sm font-medium hover:bg-[#F7F6F2]">Cancel</button>

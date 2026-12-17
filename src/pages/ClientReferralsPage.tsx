@@ -290,7 +290,7 @@ export function ClientReferralsPage() {
                         ? 'bg-emerald-600 text-white'
                         : leader.isYou
                         ? 'bg-slate-700 text-white'
-                        : 'bg-slate-200 text-[#6A716B]'
+                        : 'bg-[#F7F6F2] text-[#6A716B]'
                     }`}
                   >
                     {leader.rank}
@@ -302,7 +302,7 @@ export function ClientReferralsPage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <span className={`text-sm font-bold ${leader.isYou ? 'text-white' : leader.rank === 1 ? 'text-slate-900' : 'text-[#0B0F0C]'}`}>
+                  <span className={`text-sm font-bold ${leader.isYou ? 'text-white' : leader.rank === 1 ? 'text-[#0B0F0C]' : 'text-[#0B0F0C]'}`}>
                     {leader.name}{leader.isYou ? ' (You)' : ''}
                   </span>
                 </div>

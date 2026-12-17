@@ -282,7 +282,7 @@ export function InvitesPage() {
             <Mail className="w-4 h-4 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Project Invites <InfoTip title="How invites work" text="A client personally invited you to their project. Accept — a contract is created with escrow protection and you can start working. Decline — the invite is closed and the client is notified. Invites expire after the deadline shown on each card." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Project Invites <InfoTip title="How invites work" text="A client personally invited you to their project. Accept — a contract is created with escrow protection and you can start working. Decline — the invite is closed and the client is notified. Invites expire after the deadline shown on each card." /></h1>
             <p className="text-[#6A716B] mt-1">
               Clients have invited you to {pendingCount} project{pendingCount !== 1 ? 's' : ''}
             </p>
@@ -410,7 +410,7 @@ export function InvitesPage() {
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 mb-2">
-                        <h3 className="font-display text-xl font-bold text-slate-900 break-words min-w-0">
+                        <h3 className="font-display text-xl font-bold text-[#0B0F0C] break-words min-w-0">
                           {invite.projects.title}
                         </h3>
                         {getStatusBadge(invite.status)}
@@ -516,7 +516,7 @@ export function InvitesPage() {
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
             <Mail className="w-7 h-7 text-[#6A716B]" />
           </div>
-          <h3 className="font-display text-xl font-bold text-slate-900 mb-2">
+          <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
             {activeTab === 'pending'
               ? 'No pending invites'
               : activeTab === 'accepted'

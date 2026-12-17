@@ -289,7 +289,7 @@ export function ClientProposalsPage() {
             <FileText className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Proposals <InfoTip title="Accepting a proposal" text="When you click Accept & Hire, a contract and workspace are created instantly with escrow protection built in — you only pay when you fund the escrow, and funds are released to the freelancer only after you approve the completed work." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Proposals <InfoTip title="Accepting a proposal" text="When you click Accept & Hire, a contract and workspace are created instantly with escrow protection built in — you only pay when you fund the escrow, and funds are released to the freelancer only after you approve the completed work." /></h1>
           <p className="text-[#6A716B] mt-1">Review and manage proposals from freelancers</p>
           </div>
         </div>
@@ -328,7 +328,7 @@ export function ClientProposalsPage() {
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2.5">
             <FileText className="w-7 h-7 text-slate-300" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 mb-2">
+          <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">
             {filter === 'all' ? 'No proposals yet' : `No ${filter} proposals`}
           </h3>
           <p className="text-[#6A716B] max-w-sm mx-auto mb-3">
@@ -368,7 +368,7 @@ export function ClientProposalsPage() {
                     title="View freelancer profile"
                     className="shrink-0"
                   >
-                    <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden hover:ring-2 hover:ring-emerald-400 transition-all">
+                    <div className="w-10 h-10 rounded-full bg-[#F7F6F2] flex items-center justify-center overflow-hidden hover:ring-2 hover:ring-emerald-400 transition-all">
                       {proposal.freelancer?.avatar ? (
                         <img src={proposal.freelancer.avatar} alt={proposal.freelancer.name} />
                       ) : (
@@ -379,7 +379,7 @@ export function ClientProposalsPage() {
                   <div>
                     <Link
                       to={`/freelancer/${proposal.freelancer_id}`}
-                      className="font-display font-bold text-slate-900 hover:text-[#14861F] transition-colors"
+                      className="font-display font-bold text-[#0B0F0C] hover:text-[#14861F] transition-colors"
                     >
                       <span className="flex items-center gap-1.5">
                         {proposal.freelancer?.name || 'Unknown Freelancer'}
@@ -448,7 +448,7 @@ export function ClientProposalsPage() {
               <div className="flex items-center gap-3 text-sm text-[#6A716B] mb-2">
                 <div className="flex items-center gap-3">
                   <IndianRupee className="w-4 h-4" />
-                  <span className="font-bold text-slate-900">{formatCurrency(proposal.bid_amount ?? proposal.proposed_rate ?? 0)}</span>
+                  <span className="font-bold text-[#0B0F0C]">{formatCurrency(proposal.bid_amount ?? proposal.proposed_rate ?? 0)}</span>
                   {proposal.project && proposal.project.budget_max > 0 && (
                     (proposal.bid_amount ?? proposal.proposed_rate ?? 0) > proposal.project.budget_max ? (
                       <span className="ml-1 px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">Above your budget</span>

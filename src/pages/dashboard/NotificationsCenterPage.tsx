@@ -251,7 +251,7 @@ export function NotificationsCenterPage() {
           </div>
           <div className="flex-1 min-w-0 break-words">
             <div className="flex items-start justify-between gap-1.5">
-              <p className={`text-sm ${notification.read ? 'text-[#0B0F0C]' : 'font-semibold text-slate-900'}`}>
+              <p className={`text-sm ${notification.read ? 'text-[#0B0F0C]' : 'font-semibold text-[#0B0F0C]'}`}>
                 {notification.title}
               </p>
               {!notification.read && (
@@ -366,11 +366,11 @@ export function NotificationsCenterPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 rounded-xl from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 rounded-xl bg-[#14861F] flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <BellRing className="w-4 h-4 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Notifications <InfoTip title="Stay on top of everything" text="Payment, escrow, contract, message and review updates arrive here in real time. Every notification has a reference ID — copy it and quote it when contacting support for faster help. Use Archive to tidy up, and enable push notifications below for instant alerts on this device." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Notifications <InfoTip title="Stay on top of everything" text="Payment, escrow, contract, message and review updates arrive here in real time. Every notification has a reference ID — copy it and quote it when contacting support for faster help. Use Archive to tidy up, and enable push notifications below for instant alerts on this device." /></h1>
             <p className="text-sm text-[#6A716B]">
               {unreadCount > 0
                 ? `You have ${unreadCount} unread notification${unreadCount === 1 ? '' : 's'}`
@@ -410,7 +410,7 @@ export function NotificationsCenterPage() {
                 onClick={() => { setActiveTab(tab.id); setFilterType(null); }}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === tab.id
-                    ? 'bg-white text-slate-900 shadow-sm'
+                    ? 'bg-white text-[#0B0F0C] shadow-sm'
                     : 'text-[#6A716B] hover:text-[#0B0F0C]'
                 }`}
               >
@@ -429,7 +429,7 @@ export function NotificationsCenterPage() {
             <div className="relative sm:ml-auto" ref={filterRef}>
               <button
                 onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-                className="flex items-center gap-1.5 text-xs font-medium text-[#0B0F0C] bg-[#F7F6F2] hover:bg-slate-200 px-3 py-2 rounded-xl transition-colors"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#0B0F0C] bg-[#F7F6F2] hover:bg-[#F7F6F2] px-3 py-2 rounded-xl transition-colors"
               >
                 <Filter className="w-4 h-4" />
                 {filterType ? notificationService.getNotificationTypeLabel(filterType) : 'All Types'}

@@ -870,11 +870,11 @@ export function ProfessionalProfilePage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shrink-0">
+          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center shadow-lg shrink-0">
             <User className="w-4 h-4 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Professional Profile <InfoTip title="A complete profile wins more work" text="Clients see this profile before deciding to hire you. Fill every section — title, bio, skills, rate, portfolio — and the completion bar above turns green. A 100% profile gets higher AI match scores, shows your Verified and Pro badges, and ranks higher in client search. Changes save instantly and sync across all your sessions in real time." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Professional Profile <InfoTip title="A complete profile wins more work" text="Clients see this profile before deciding to hire you. Fill every section — title, bio, skills, rate, portfolio — and the completion bar above turns green. A 100% profile gets higher AI match scores, shows your Verified and Pro badges, and ranks higher in client search. Changes save instantly and sync across all your sessions in real time." /></h1>
             <p className="text-[#6A716B] text-sm">Complete your profile to get better AI matches</p>
           </div>
         </div>
@@ -953,7 +953,7 @@ export function ProfessionalProfilePage() {
                 </button>
               )}
             </div>
-            <h2 className="font-display text-xl font-bold text-slate-900 mb-0.5 flex items-center justify-center gap-3">
+            <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-0.5 flex items-center justify-center gap-3">
               {formData.name || 'Your Name'}
                             {isPro && <ProBadge size="xs" />}
             </h2>
@@ -963,15 +963,15 @@ export function ProfessionalProfilePage() {
             {/* Stats */}
             <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#E6E3DB] mb-2">
               <div>
-                <p className="text-xl font-bold text-slate-900">{freelancerProfile?.rating ? Number(freelancerProfile.rating).toFixed(1) : '—'}</p>
+                <p className="text-xl font-bold text-[#0B0F0C]">{freelancerProfile?.rating ? Number(freelancerProfile.rating).toFixed(1) : '—'}</p>
                 <p className="text-xs text-[#6A716B]">Rating</p>
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900">{freelancerProfile?.experience ? Number(freelancerProfile.experience) : '—'}</p>
+                <p className="text-xl font-bold text-[#0B0F0C]">{freelancerProfile?.experience ? Number(freelancerProfile.experience) : '—'}</p>
                 <p className="text-xs text-[#6A716B]">Years</p>
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900">{formData.skills.length}</p>
+                <p className="text-xl font-bold text-[#0B0F0C]">{formData.skills.length}</p>
                 <p className="text-xs text-[#6A716B]">Skills</p>
               </div>
             </div>
@@ -1023,7 +1023,7 @@ export function ProfessionalProfilePage() {
             <>
               {/* Bio */}
               <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                <h3 className="font-display text-xl font-bold text-slate-900 mb-2">About</h3>
+                <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">About</h3>
                 {isEditing ? (
                   <textarea value={formData.bio} onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                     rows={4} className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F] resize-none"
@@ -1037,7 +1037,7 @@ export function ProfessionalProfilePage() {
                 <>
                   {/* Title */}
                   <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                    <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Professional Title</h3>
+                    <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Professional Title</h3>
                     <input type="text" value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all"
                       placeholder="e.g., Full Stack Developer, UI/UX Designer" aria-label="e.g., Full Stack Developer, UI/UX Designer" />
@@ -1045,7 +1045,7 @@ export function ProfessionalProfilePage() {
 
                   {/* Professional Info */}
                   <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                    <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Professional Info</h3>
+                    <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Professional Info</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Starting Budget per Project ({currencySymbol()})</label>
@@ -1106,7 +1106,7 @@ export function ProfessionalProfilePage() {
 
                   {/* Categories + Free-text Skills */}
                   <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                    <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Categories & Skills</h3>
+                    <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Categories & Skills</h3>
                     <p className="text-xs text-[#6A716B] mb-2">
                       Pick up to 3 categories — Growlanzo matches you to projects by category. Add your own skills freely.
                     </p>
@@ -1141,7 +1141,7 @@ export function ProfessionalProfilePage() {
 
                   {/* Languages */}
                   <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                    <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Languages</h3>
+                    <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Languages</h3>
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={languageInput} onChange={(e) => setLanguageInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addLanguage())}
                         className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., English, Spanish" aria-label="e.g., English, Spanish" />
@@ -1159,7 +1159,7 @@ export function ProfessionalProfilePage() {
 
                   {/* Education */}
                   <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                    <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Education</h3>
+                    <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Education</h3>
                     <textarea rows={2} value={formData.education} onChange={(e) => setFormData({ ...formData, education: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none"
                       placeholder="e.g., B.S. Computer Science, MIT" aria-label="e.g., B.S. Computer Science, MIT" />
@@ -1167,7 +1167,7 @@ export function ProfessionalProfilePage() {
 
                   {/* Certifications */}
                   <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                    <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Certifications</h3>
+                    <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Certifications</h3>
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={certInput} onChange={(e) => setCertInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCert())}
                         className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="e.g., AWS Certified" aria-label="e.g., AWS Certified" />
@@ -1197,7 +1197,7 @@ export function ProfessionalProfilePage() {
                 <>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
                     <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Professional Info</h3>
+                      <h3 className="font-bold text-[#0B0F0C] mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Professional Info</h3>
                       <div className="space-y-1.5">
                         <div><span className="text-xs text-[#6A716B]">Title</span><p className="font-medium">{formData.title || 'Not set'}</p></div>
                         <div><span className="text-xs text-[#6A716B]">Starting Budget</span><p className="font-medium">{formData.hourly_rate ? `${formatCurrency(Number(formData.hourly_rate))} / project` : 'Not set'}</p></div>
@@ -1207,7 +1207,7 @@ export function ProfessionalProfilePage() {
                       </div>
                     </div>
                     <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Education & Certs</h3>
+                      <h3 className="font-bold text-[#0B0F0C] mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Education & Certs</h3>
                       <div className="space-y-4">
                         <div>
                           <span className="text-xs text-[#6A716B]">Education</span>
@@ -1238,7 +1238,7 @@ export function ProfessionalProfilePage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
                     <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Categories</h3>
+                      <h3 className="font-bold text-[#0B0F0C] mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Categories</h3>
                       <div className="flex flex-wrap gap-3">
                         {selectedCategoryNames.length > 0 ? selectedCategoryNames.map(c => <span key={c} className="px-3 py-1 bg-purple-100 text-purple-700 rounded-lg text-sm">{c}</span>) : <p className="text-[#6A716B]">No categories selected</p>}
                       </div>
@@ -1247,7 +1247,7 @@ export function ProfessionalProfilePage() {
                       )}
                     </div>
                     <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Skills</h3>
+                      <h3 className="font-bold text-[#0B0F0C] mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Skills</h3>
                       <div className="flex flex-wrap gap-3">
                         {formData.skills.length > 0 ? [...formData.skills].sort((a, b) => a.localeCompare(b)).map(s => <span key={s} className="px-3 py-1 bg-[#EAF5EA] text-[#14861F] rounded-lg text-sm">{s}</span>) : <p className="text-[#6A716B]">No skills added</p>}
                       </div>
@@ -1257,7 +1257,7 @@ export function ProfessionalProfilePage() {
                     </div>
                     <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm md:col-span-2">
                       <div className="flex items-center justify-between gap-3 mb-3">
-                        <h3 className="font-bold text-slate-900 text-sm uppercase tracking-wider text-[#6A716B] flex items-center gap-2">
+                        <h3 className="font-bold text-[#0B0F0C] text-sm uppercase tracking-wider text-[#6A716B] flex items-center gap-2">
                           <GraduationCap className="w-4 h-4 text-[#14861F]" /> Courses
                         </h3>
                         <Link to="/dashboard/courses" className="text-xs font-semibold text-[#14861F] hover:underline">
@@ -1280,7 +1280,7 @@ export function ProfessionalProfilePage() {
                             <div key={completion.id} className="flex items-start gap-2 rounded-lg bg-[#EAF5EA] px-3 py-2">
                               <CheckCircle2 className="w-4 h-4 text-[#14861F] mt-0.5 shrink-0" />
                               <div className="min-w-0">
-                                <p className="text-sm font-semibold text-slate-900">{completion.course?.title || 'Completed course'}</p>
+                                <p className="text-sm font-semibold text-[#0B0F0C]">{completion.course?.title || 'Completed course'}</p>
                                 <p className="text-[11px] text-[#6A716B]">
                                   {completion.lessons_completed} lessons · visible to clients on your public profile
                                 </p>
@@ -1291,7 +1291,7 @@ export function ProfessionalProfilePage() {
                       )}
                     </div>
                     <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-                      <h3 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Languages</h3>
+                      <h3 className="font-bold text-[#0B0F0C] mb-3 text-sm uppercase tracking-wider text-[#6A716B]">Languages</h3>
                       <div className="flex flex-wrap gap-3">
                         {formData.languages.length > 0 ? formData.languages.map(l => <span key={l} className="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg text-sm">{l}</span>) : <p className="text-[#6A716B]">No languages added</p>}
                       </div>
@@ -1311,7 +1311,7 @@ export function ProfessionalProfilePage() {
                       <Star className="w-4 h-4 text-[#14861F]" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-sm mb-1">Complete Your Profile</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-sm mb-1">Complete Your Profile</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">A complete profile gives clients more reasons to invite you. Add skills, portfolio, and certifications.</p>
                     </div>
                   </div>
@@ -1320,7 +1320,7 @@ export function ProfessionalProfilePage() {
                       <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-sm mb-1">Verify Your Skills</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-sm mb-1">Verify Your Skills</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Take skill tests to earn verified badges. Clients trust verified freelancers 3x more.</p>
                     </div>
                   </div>
@@ -1329,7 +1329,7 @@ export function ProfessionalProfilePage() {
                       <Bell className="w-4 h-4 text-[#14861F]" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-sm mb-1">Stay Active</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-sm mb-1">Stay Active</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Keep your availability updated. Active freelancers appear first in AI matches and client searches.</p>
                     </div>
                   </div>
@@ -1343,7 +1343,7 @@ export function ProfessionalProfilePage() {
             <>
               <SupportHelpCard role="freelancer" />
               <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                   <Settings className="w-4 h-4 text-[#14861F]" /> Account Settings
                 </h2>
                 <form onSubmit={handleAccountSave} className="space-y-1.5">
@@ -1410,7 +1410,7 @@ export function ProfessionalProfilePage() {
                       <Settings className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Profile Completeness</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Profile Completeness</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Adding your timezone helps clients know your availability hours for real-time collaboration.</p>
                     </div>
                   </div>
@@ -1419,7 +1419,7 @@ export function ProfessionalProfilePage() {
                       <Globe className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Language Preference</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Language Preference</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Set your preferred language to receive AI matches and notifications in your language.</p>
                     </div>
                   </div>
@@ -1428,7 +1428,7 @@ export function ProfessionalProfilePage() {
                       <Shield className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Account Security</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Account Security</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Visit the Security tab to enable 2FA and protect your account from unauthorized access.</p>
                     </div>
                   </div>
@@ -1441,7 +1441,7 @@ export function ProfessionalProfilePage() {
           {activeTab === 'security' && (
             <div className="space-y-1.5">
               <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                   <Lock className="w-4 h-4 text-[#14861F]" /> Change Password
                 </h2>
                 <form onSubmit={handlePasswordChange} className="space-y-4">
@@ -1474,7 +1474,7 @@ export function ProfessionalProfilePage() {
                       onChange={(e) => setSignOutOthers(e.target.checked)}
                       className="w-4 h-4 text-[#14861F] rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
                     <div>
-                      <p className="font-medium text-slate-900 text-sm">Sign out all other sessions</p>
+                      <p className="font-medium text-[#0B0F0C] text-sm">Sign out all other sessions</p>
                       <p className="text-xs text-[#6A716B]">Log out every other device after the password change</p>
                     </div>
                   </label>
@@ -1486,7 +1486,7 @@ export function ProfessionalProfilePage() {
 
               {/* 2FA */}
               <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
                   <Shield className="w-4 h-4 text-[#14861F]" /> Two-Factor Authentication
                 </h2>
                 <p className="text-[#0B0F0C] mb-2">{twoFactorEnabled ? '2FA is enabled. Your account is more secure.' : 'Add an extra layer of security with 2FA.'}</p>
@@ -1565,14 +1565,14 @@ export function ProfessionalProfilePage() {
 
               {/* Active Sessions */}
               <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
                   <Monitor className="w-4 h-4 text-[#14861F]" /> Active Sessions
                 </h2>
                 <p className="text-sm text-[#0B0F0C] mb-2">You have {activeSessions} active session{activeSessions !== 1 ? 's' : ''}</p>
                 <div className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
                   <div className="flex items-center gap-1.5">
                     <Monitor className="w-4 h-4 text-[#6A716B]" />
-                    <div><p className="font-medium text-slate-900">Current Session</p><p className="text-sm text-[#6A716B]">{sessionInfo}</p></div>
+                    <div><p className="font-medium text-[#0B0F0C]">Current Session</p><p className="text-sm text-[#6A716B]">{sessionInfo}</p></div>
                   </div>
                   <span className="flex items-center gap-1 text-xs text-[#14861F] font-medium"><span className="w-2 h-2 bg-[#EAF5EA]0 rounded-full animate-pulse" /> Active now</span>
                 </div>
@@ -1586,7 +1586,7 @@ export function ProfessionalProfilePage() {
                       <Lock className="w-4 h-4 text-amber-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Strong Passwords</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Strong Passwords</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Use a mix of letters, numbers, and symbols. Never reuse passwords across different sites.</p>
                     </div>
                   </div>
@@ -1595,7 +1595,7 @@ export function ProfessionalProfilePage() {
                       <Shield className="w-4 h-4 text-amber-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Enable 2FA</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Enable 2FA</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Two-factor authentication adds an extra layer of security. Highly recommended for all accounts.</p>
                     </div>
                   </div>
@@ -1604,7 +1604,7 @@ export function ProfessionalProfilePage() {
                       <Monitor className="w-4 h-4 text-amber-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Monitor Sessions</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Monitor Sessions</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Regularly check your active sessions and sign out from devices you no longer use.</p>
                     </div>
                   </div>
@@ -1617,13 +1617,13 @@ export function ProfessionalProfilePage() {
           {activeTab === 'notifications' && (
             <>
               <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                   <Bell className="w-4 h-4 text-[#14861F]" /> Notification Preferences
                 </h2>
                 <div className="space-y-4 mb-3">
                   {Object.entries(notifications).map(([key, value]) => (
                     <div key={key} className="p-4 border border-[#E6E3DB] rounded-xl">
-                      <p className="font-medium text-slate-900 mb-3 capitalize">{key}</p>
+                      <p className="font-medium text-[#0B0F0C] mb-3 capitalize">{key}</p>
                       <div className="flex flex-wrap gap-3">
                         {Object.entries(value).map(([type, enabled]) => (
                           <label key={type} className="flex items-center gap-3 cursor-pointer">
@@ -1651,7 +1651,7 @@ export function ProfessionalProfilePage() {
                       <Bell className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Stay Updated</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Stay Updated</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Enable push notifications to get instant updates about new proposals, messages, and projects.</p>
                     </div>
                   </div>
@@ -1660,7 +1660,7 @@ export function ProfessionalProfilePage() {
                       <Mail className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Email Digests</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Email Digests</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Email notifications ensure you never miss important updates even when you're away from the platform.</p>
                     </div>
                   </div>
@@ -1669,7 +1669,7 @@ export function ProfessionalProfilePage() {
                       <Settings className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Control Frequency</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Control Frequency</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">You can fine-tune which notifications you receive for each category. Disable what you don't need.</p>
                     </div>
                   </div>
@@ -1682,7 +1682,7 @@ export function ProfessionalProfilePage() {
           {activeTab === 'privacy' && (
             <>
               <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                   <Globe className="w-4 h-4 text-[#14861F]" /> Privacy Settings
                 </h2>
                                   <div className="space-y-1.5">
@@ -1711,7 +1711,7 @@ export function ProfessionalProfilePage() {
                     { key: 'allowDirectMessages', label: 'Allow Direct Messages', desc: 'Let clients message you directly' },
                   ].map(({ key, label, desc }) => (
                     <div key={key} className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
-                      <div><p className="font-medium text-slate-900">{label}</p><p className="text-sm text-[#0B0F0C]">{desc}</p></div>
+                      <div><p className="font-medium text-[#0B0F0C]">{label}</p><p className="text-sm text-[#0B0F0C]">{desc}</p></div>
                       <input type="checkbox" checked={(privacy as any)[key]} disabled aria-disabled="true" readOnly
                         className="w-4 h-4 text-[#14861F] rounded border-slate-300 opacity-60" aria-label="Checkbox" />
                     </div>
@@ -1727,7 +1727,7 @@ export function ProfessionalProfilePage() {
                       <Globe className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Profile Visibility</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Profile Visibility</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Choose who can discover your profile. Public profiles get the most client matches.</p>
                     </div>
                   </div>
@@ -1736,7 +1736,7 @@ export function ProfessionalProfilePage() {
                       <Eye className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Online Status</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Online Status</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Showing your online status helps clients know when you're available for quick responses.</p>
                     </div>
                   </div>
@@ -1745,7 +1745,7 @@ export function ProfessionalProfilePage() {
                       <Mail className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Direct Messages</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Direct Messages</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Keep DMs open to receive project invitations directly from interested clients.</p>
                     </div>
                   </div>
@@ -1758,7 +1758,7 @@ export function ProfessionalProfilePage() {
           {activeTab === 'payout' && (
             <>
               <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                   <IndianRupee className="w-4 h-4 text-[#14861F]" /> Payout Methods
                 </h2>
                 {payoutMethodsLoading && (
@@ -1778,7 +1778,7 @@ export function ProfessionalProfilePage() {
                           <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${method.type === 'paypal' ? 'bg-blue-100' : method.type === 'upi' ? 'bg-violet-100' : 'bg-green-100'}`}>
                             {method.type === 'paypal' ? <span className="text-blue-600 font-bold text-sm">P</span> : method.type === 'upi' ? <span className="text-violet-600 font-bold text-sm">U</span> : <Briefcase className="w-4 h-4 text-green-600" />}
                           </div>
-                          <div><p className="font-medium text-slate-900">{method.type === 'paypal' ? 'PayPal' : method.type === 'upi' ? `UPI — ${method.upi_id || ''}` : `Bank — ${method.bank_name || ''}`}</p>
+                          <div><p className="font-medium text-[#0B0F0C]">{method.type === 'paypal' ? 'PayPal' : method.type === 'upi' ? `UPI — ${method.upi_id || ''}` : `Bank — ${method.bank_name || ''}`}</p>
                           <p className="text-sm text-[#6A716B]">{method.type === 'paypal' ? method.email : method.type === 'upi' ? method.upi_id : `${method.account_holder_name || ''} ••••${method.account_number?.slice(-4) || ''}`}</p></div>
                         </div>
                         <div className="flex items-center gap-3">
@@ -1788,7 +1788,7 @@ export function ProfessionalProfilePage() {
                             <div className="flex items-center gap-1">
                               <button onClick={() => handleRemovePayout(method.id)} disabled={deletingPayoutId === method.id}
                                 className="text-xs px-2 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium disabled:opacity-50">{deletingPayoutId === method.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Confirm'}</button>
-                              <button onClick={() => setConfirmDeletePayout(null)} className="text-xs px-2 py-1 bg-slate-200 text-[#0B0F0C] rounded-lg hover:bg-slate-300 font-medium">Cancel</button>
+                              <button onClick={() => setConfirmDeletePayout(null)} className="text-xs px-2 py-1 bg-[#F7F6F2] text-[#0B0F0C] rounded-lg hover:bg-slate-300 font-medium">Cancel</button>
                             </div>
                           ) : (
                             <button onClick={() => setConfirmDeletePayout(method.id)} className="text-xs text-red-500 hover:text-red-700 font-medium">Remove</button>
@@ -1807,7 +1807,7 @@ export function ProfessionalProfilePage() {
 
                 {showAddPayout ? (
                   <div className="p-4 border-2 border-dashed border-[#E6E3DB] rounded-xl">
-                    <h3 className="font-medium text-slate-900 mb-2">Add Payout Method</h3>
+                    <h3 className="font-medium text-[#0B0F0C] mb-2">Add Payout Method</h3>
                     <div className="space-y-4">
                       <div>
                         <label className="block text-sm font-medium text-[#0B0F0C] mb-2">Method Type</label>
@@ -1857,7 +1857,7 @@ export function ProfessionalProfilePage() {
                         </>
                       )}
                       <div className="flex gap-3">
-                        <button onClick={() => setShowAddPayout(false)} className="flex-1 px-4 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-slate-200 transition-colors">Cancel</button>
+                        <button onClick={() => setShowAddPayout(false)} className="flex-1 px-4 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors">Cancel</button>
                         <button onClick={handleAddPayout} disabled={addingPayout} className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50">
                           {addingPayout ? <Loader2 className="w-4 h-4 animate-spin" /> : <IndianRupee className="w-4 h-4" />}
                           {addingPayout ? 'Adding...' : 'Add Method'}
@@ -1881,7 +1881,7 @@ export function ProfessionalProfilePage() {
                       <IndianRupee className="w-4 h-4 text-green-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Quick Payouts</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Quick Payouts</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Set up your preferred payout method to receive payments quickly once a project milestone is completed.</p>
                     </div>
                   </div>
@@ -1890,7 +1890,7 @@ export function ProfessionalProfilePage() {
                       <CreditCard className="w-4 h-4 text-green-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Multiple Methods</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Multiple Methods</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">You can add multiple payout methods and set one as default for automatic payments.</p>
                     </div>
                   </div>
@@ -1899,7 +1899,7 @@ export function ProfessionalProfilePage() {
                       <Shield className="w-4 h-4 text-green-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-slate-900 text-xs mb-1">Secure Transactions</h4>
+                      <h4 className="font-semibold text-[#0B0F0C] text-xs mb-1">Secure Transactions</h4>
                       <p className="text-xs text-[#6A716B] leading-relaxed">All transactions are processed securely via encrypted channels. Your financial data is protected.</p>
                     </div>
                   </div>
@@ -1911,7 +1911,7 @@ export function ProfessionalProfilePage() {
           {/* ═══ DELETION TAB ═══ */}
           {activeTab === 'deletion' && (
             <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] shadow-sm">
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-3 flex items-center gap-3">
+              <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-3 flex items-center gap-3">
                 <Trash2 className="w-4 h-4 text-red-500" /> Delete Account
               </h2>
               {deletionStep === 'initial' && (
@@ -1927,7 +1927,7 @@ export function ProfessionalProfilePage() {
                   <div className="p-4 bg-[#F7F6F2] rounded-xl">
                     <label className="flex items-start gap-1.5 cursor-pointer">
                       <input type="checkbox" checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-1 w-4 h-4 text-red-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
-                      <div><p className="font-medium text-slate-900">I understand this action is irreversible</p><p className="text-sm text-[#6A716B]">I confirm permanent deletion</p></div>
+                      <div><p className="font-medium text-[#0B0F0C]">I understand this action is irreversible</p><p className="text-sm text-[#6A716B]">I confirm permanent deletion</p></div>
                     </label>
                   </div>
                   <button onClick={() => setDeletionStep('confirm')} disabled={!acceptedTerms} className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-red-600 text-white font-semibold rounded-xl hover:bg-red-700 transition-all disabled:opacity-50">
@@ -1945,7 +1945,7 @@ export function ProfessionalProfilePage() {
                   <input type="text" value={deletionConfirm} onChange={(e) => setDeletionConfirm(e.target.value)} placeholder="Type DELETE to confirm"
                     className="w-full px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-center text-xl font-bold" aria-label="Type DELETE to confirm" />
                   <div className="flex gap-1.5">
-                    <button onClick={() => { setDeletionStep('initial'); setDeletionConfirm(''); }} className="flex-1 px-3 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-slate-200 transition-all">Cancel</button>
+                    <button onClick={() => { setDeletionStep('initial'); setDeletionConfirm(''); }} className="flex-1 px-3 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all">Cancel</button>
                     <button onClick={handleRequestDeletion} disabled={deletionConfirm !== 'DELETE'}
                       className="flex-1 inline-flex items-center justify-center gap-3 px-3 py-3 bg-red-600 text-white font-semibold rounded-xl hover:bg-red-700 transition-all disabled:opacity-50">
                       {(deletionStep as string) === 'processing' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
@@ -1955,7 +1955,7 @@ export function ProfessionalProfilePage() {
                 </div>
               )}
               {deletionStep === 'processing' && (
-                <div className="text-center py-4"><Loader2 className="w-8 h-8 animate-spin text-red-600 mx-auto mb-2" /><p className="font-medium text-slate-900">Processing your deletion request...</p></div>
+                <div className="text-center py-4"><Loader2 className="w-8 h-8 animate-spin text-red-600 mx-auto mb-2" /><p className="font-medium text-[#0B0F0C]">Processing your deletion request...</p></div>
               )}
             </div>
           )}

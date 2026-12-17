@@ -185,7 +185,7 @@ export function ClientMatchesPage() {
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">AI Talent Matches <InfoTip title="How AI matching works" text="Our engine scores freelancers against your project's skills, experience and budget — higher scores mean a stronger fit. Invite the freelancers you like; when they accept, a contract and workspace are created and the milestone escrow protects the payment. Regenerate anytime to refresh the list in real time." /></h1>
+              <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">AI Talent Matches <InfoTip title="How AI matching works" text="Our engine scores freelancers against your project's skills, experience and budget — higher scores mean a stronger fit. Invite the freelancers you like; when they accept, a contract and workspace are created and the milestone escrow protects the payment. Regenerate anytime to refresh the list in real time." /></h1>
               <p className="text-[#6A716B] mt-1">
                 Get AI-powered freelancer recommendations based on your project requirements
               </p>
@@ -197,7 +197,7 @@ export function ClientMatchesPage() {
           <div className="h-20 w-20 rounded-xl bg-[#EAF5EA] flex items-center justify-center mx-auto mb-3">
             <Briefcase className="w-7 h-7 text-[#14861F]" />
           </div>
-          <h3 className="font-display text-xl font-bold text-slate-900 mb-2">No Projects Yet</h3>
+          <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">No Projects Yet</h3>
           <p className="text-[#6A716B] mb-4 max-w-md mx-auto">
             Create your first project with the skills you need, and our AI will find the perfect freelancers for you.
           </p>
@@ -223,7 +223,7 @@ export function ClientMatchesPage() {
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">AI Talent Matches <InfoTip title="How AI matching works" text="Our engine scores freelancers against your project's skills, experience and budget — higher scores mean a stronger fit. Invite the freelancers you like; when they accept, a contract and workspace are created and the milestone escrow protects the payment. Regenerate anytime to refresh the list in real time." /></h1>
+              <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">AI Talent Matches <InfoTip title="How AI matching works" text="Our engine scores freelancers against your project's skills, experience and budget — higher scores mean a stronger fit. Invite the freelancers you like; when they accept, a contract and workspace are created and the milestone escrow protects the payment. Regenerate anytime to refresh the list in real time." /></h1>
               <p className="text-[#6A716B] mt-1">
                 Select a project to view AI-powered freelancer recommendations
               </p>
@@ -231,7 +231,7 @@ export function ClientMatchesPage() {
           </div>
 
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-4">
-          <h3 className="font-display font-bold text-slate-900 mb-2">Your Projects</h3>
+          <h3 className="font-display font-bold text-[#0B0F0C] mb-2">Your Projects</h3>
           {clientProjects.length > 0 ? (
             <div className="grid gap-1.5">
               {clientProjects.map((p) => (
@@ -245,7 +245,7 @@ export function ClientMatchesPage() {
                       <Briefcase className="w-4 h-4 text-[#14861F]" />
                     </div>
                     <div className="text-left">
-                      <p className="font-medium text-slate-900">{p.title}</p>
+                      <p className="font-medium text-[#0B0F0C]">{p.title}</p>
                       <p className="text-xs text-[#6A716B]">
                         {p.skills_required?.length || 0} skills • Click to view matches
                       </p>
@@ -294,7 +294,7 @@ export function ClientMatchesPage() {
               ← All Projects
             </Link>
           </div>
-          <h1 className="font-display text-xl font-bold text-slate-900">
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C]">
             {currentProject?.title || 'AI Talent Matches'}
           </h1>
           <p className="text-[#6A716B] text-sm mt-1">
@@ -341,7 +341,7 @@ export function ClientMatchesPage() {
       {!loading && matches.length === 0 && (
         <div className="text-center py-12 bg-white rounded-xl border border-[#E6E3DB]">
           <Sparkles className="w-16 h-16 text-slate-300 mx-auto mb-2" />
-          <h3 className="font-display text-xl font-bold text-slate-900 mb-2">No Matches Found</h3>
+          <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">No Matches Found</h3>
           <p className="text-[#6A716B] mb-2 max-w-md mx-auto">
             {currentProject?.skills_required?.length 
               ? 'No freelancers match your project skills yet. Try adding more skills or adjusting your requirements.'
@@ -401,7 +401,7 @@ export function ClientMatchesPage() {
 
               {/* Freelancer Info */}
               <div className="flex items-center gap-1.5 mb-2">
-                <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden">
+                <div className="w-8 h-8 rounded-full bg-[#F7F6F2] flex items-center justify-center overflow-hidden">
                   {match.freelancer.avatar ? (
                     <img src={match.freelancer.avatar} alt={match.freelancer.name} className="w-full h-full object-cover" />
                   ) : (
@@ -409,7 +409,7 @@ export function ClientMatchesPage() {
                   )}
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-slate-900 flex items-center gap-1.5">
+                  <h3 className="font-display font-bold text-[#0B0F0C] flex items-center gap-1.5">
                     {match.freelancer.name || 'Unknown'}
                                         {match.freelancer.is_pro && <ProBadge size="xs" />}
                   </h3>
@@ -541,7 +541,7 @@ export function ClientMatchesPage() {
       {!loading && visibleMatches.length === 0 && matches.length > 0 && (
         <div className="text-center py-12 bg-white rounded-xl border border-[#E6E3DB]">
           <XCircle className="w-16 h-16 text-slate-300 mx-auto mb-2" />
-          <h3 className="font-display text-lg font-medium text-slate-900 mb-2">All matches skipped</h3>
+          <h3 className="font-display text-lg font-medium text-[#0B0F0C] mb-2">All matches skipped</h3>
           <p className="text-[#6A716B] mb-2">
             You've skipped all {matches.length} match{matches.length !== 1 ? 'es' : ''}. Regenerate to find new freelancers.
           </p>

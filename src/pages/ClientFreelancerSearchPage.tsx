@@ -282,7 +282,7 @@ export function ClientFreelancerSearchPage() {
             <Search className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Find Talent <InfoTip title="Verified & Pro badges" text="Verified and Pro badges show real, checked freelancers — contact them here and hiring happens only inside Growlanzo, with escrow protection on every payment." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Find Talent <InfoTip title="Verified & Pro badges" text="Verified and Pro badges show real, checked freelancers — contact them here and hiring happens only inside Growlanzo, with escrow protection on every payment." /></h1>
           <p className="text-[#6A716B] mt-1">Search and hire skilled freelancers for your projects</p>
           </div>
         </div>
@@ -321,7 +321,7 @@ export function ClientFreelancerSearchPage() {
         >
           <div className="flex items-center gap-3">
             <Layers className="w-4 h-4 text-[#14861F]" />
-            <span className="font-bold text-slate-900">Browse Categories</span>
+            <span className="font-bold text-[#0B0F0C]">Browse Categories</span>
             <span className="text-xs text-[#6A716B] font-medium">A-Z</span>
           </div>
           {showCategories ? (
@@ -398,7 +398,7 @@ export function ClientFreelancerSearchPage() {
                 </div>
                 <div className="flex-1 min-w-0 break-words">
                   <div className="flex items-center gap-3">
-                    <h3 className="font-bold text-slate-900 flex items-center gap-1.5">
+                    <h3 className="font-bold text-[#0B0F0C] flex items-center gap-1.5">
                       {f.profile?.name || f.title || 'Freelancer'}
                       {f.profile?.is_pro && <ProBadge size="xs" />}
                                           </h3>
@@ -446,7 +446,7 @@ export function ClientFreelancerSearchPage() {
       {contactFreelancer && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={() => setContactFreelancer(null)}>
           <div className="bg-white rounded-xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-xl font-bold text-slate-900 mb-1">Contact {contactFreelancer.profile?.name || 'Freelancer'}</h3>
+            <h3 className="text-xl font-bold text-[#0B0F0C] mb-1">Contact {contactFreelancer.profile?.name || 'Freelancer'}</h3>
             <p className="text-sm text-[#6A716B] mb-2">Send a project invite — they'll respond in real time.</p>
 
             {contactLoadingProjects ? (
@@ -500,7 +500,7 @@ export function ClientFreelancerSearchPage() {
       {showSaveModal && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={() => setShowSaveModal(false)}>
           <div className="bg-white rounded-xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Save This Search</h3>
+            <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">Save This Search</h3>
             <input type="text" value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="e.g. React developers under 500" className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="e.g. React developers under 500" />
             <div className="flex gap-1.5">
               <button onClick={() => setShowSaveModal(false)} className="flex-1 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] rounded-xl text-sm font-medium hover:bg-[#F7F6F2]">Cancel</button>

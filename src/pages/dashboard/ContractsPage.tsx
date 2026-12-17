@@ -517,7 +517,7 @@ export function ContractsPage() {
             <Handshake className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2 flex-wrap">My Contracts <InfoTip title="How contracts & money work" text="1) Client hires you → contract is Pending. 2) Client funds escrow → contract becomes Active. 3) You deliver work in the Workspace → client approves. 4) Funds release to your wallet. If the client doesn't respond after delivery, funds auto-release after the review window. Everything stays protected in escrow — no payment ever happens outside Growlanzo." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2 flex-wrap">My Contracts <InfoTip title="How contracts & money work" text="1) Client hires you → contract is Pending. 2) Client funds escrow → contract becomes Active. 3) You deliver work in the Workspace → client approves. 4) Funds release to your wallet. If the client doesn't respond after delivery, funds auto-release after the review window. Everything stays protected in escrow — no payment ever happens outside Growlanzo." /></h1>
             <p className="text-[#6A716B]">
               {activeCount} active contract{activeCount !== 1 ? 's' : ''}
             </p>
@@ -630,7 +630,7 @@ export function ContractsPage() {
                   <div className="flex-1 min-w-0">
                     {/* Header */}
                     <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 mb-3">
-                      <h3 className="font-display text-xl font-bold text-slate-900 break-words min-w-0">
+                      <h3 className="font-display text-xl font-bold text-[#0B0F0C] break-words min-w-0">
                         {contract.project?.title || 'Project'}
                       </h3>
                       {getStatusBadge(contract.status || 'active')}
@@ -661,7 +661,7 @@ export function ContractsPage() {
                     <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-2">
                       <div className="p-3 bg-[#F7F6F2] rounded-xl">
                         <p className="text-xs text-[#6A716B] mb-1">Contract Value</p>
-                        <p className="text-xl font-bold text-slate-900">{formatCurrency(contract.amount)}</p>
+                        <p className="text-xl font-bold text-[#0B0F0C]">{formatCurrency(contract.amount)}</p>
                       </div>
                       <div className="p-3 bg-[#EAF5EA] rounded-xl">
                         <p className="text-xs text-[#14861F] mb-1">Your Earnings (after 5% fee)</p>
@@ -744,7 +744,7 @@ export function ContractsPage() {
                                       ? 'bg-red-500 text-white'
                                       : isInProgress
                                       ? 'bg-blue-500 text-white'
-                                      : 'bg-slate-200 text-[#0B0F0C]'
+                                      : 'bg-[#F7F6F2] text-[#0B0F0C]'
                                   }`}>
                                     {isCompleted ? (
                                       <CheckCircle2 className="w-4 h-4" />
@@ -768,7 +768,7 @@ export function ContractsPage() {
                                   </div>
                                 </div>
                                 <div className="flex items-center gap-3">
-                                  <span className="text-sm font-medium text-slate-900">
+                                  <span className="text-sm font-medium text-[#0B0F0C]">
                                     {formatCurrency(milestone.amount || 0)}
                                   </span>
 
@@ -827,7 +827,7 @@ export function ContractsPage() {
                         <div className="grid grid-cols-3 gap-1.5 mt-2">
                           <div>
                             <p className="text-xs text-[#6A716B]">Funded</p>
-                            <p className="text-sm font-bold text-slate-900">{formatCurrency(balance.fundedAmount)}</p>
+                            <p className="text-sm font-bold text-[#0B0F0C]">{formatCurrency(balance.fundedAmount)}</p>
                           </div>
                           <div>
                             <p className="text-xs text-[#6A716B]">Held</p>
@@ -903,7 +903,7 @@ export function ContractsPage() {
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
             <Handshake className="w-7 h-7 text-[#6A716B]" />
           </div>
-          <h3 className="font-display text-xl font-bold text-slate-900 mb-2">
+          <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
             {activeTab === 'active'
               ? 'No active contracts'
               : activeTab === 'pending'
@@ -945,7 +945,7 @@ export function ContractsPage() {
               <div className="w-7 h-7 bg-red-100 rounded-full flex items-center justify-center">
                 <AlertTriangle className="w-4 h-4 text-red-600" />
               </div>
-              <h3 className="text-xl font-bold text-slate-900">Dispute Milestone</h3>
+              <h3 className="text-xl font-bold text-[#0B0F0C]">Dispute Milestone</h3>
             </div>
 
             <p className="text-sm text-[#0B0F0C] mb-2">
@@ -970,7 +970,7 @@ export function ContractsPage() {
             <div className="flex gap-1.5">
               <button
                 onClick={() => { setDisputeModal(null); setDisputeReason(''); }}
-                className="flex-1 py-2.5 px-4 bg-[#F7F6F2] hover:bg-slate-200 text-[#0B0F0C] font-medium rounded-lg transition-colors text-sm"
+                className="flex-1 py-2.5 px-4 bg-[#F7F6F2] hover:bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-lg transition-colors text-sm"
               >
                 Cancel
               </button>
@@ -1049,7 +1049,7 @@ export function ContractsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
                   <div className="p-4 bg-[#F7F6F2] rounded-xl">
                     <p className="text-xs text-[#6A716B] mb-1">Contract Value</p>
-                    <p className="text-xl font-bold text-slate-900">{formatCurrency(cc.amount)}</p>
+                    <p className="text-xl font-bold text-[#0B0F0C]">{formatCurrency(cc.amount)}</p>
                   </div>
                   <div className="p-4 bg-[#EAF5EA] rounded-xl">
                     <p className="text-xs text-[#14861F] mb-1">Your Earnings (after 5% fee)</p>
@@ -1089,7 +1089,7 @@ export function ContractsPage() {
                       </div>
                       <div>
                         <p className="text-xs text-[#6A716B]">Held</p>
-                        <p className="text-sm font-bold text-slate-900">{formatCurrency(cBalance.heldAmount)}</p>
+                        <p className="text-sm font-bold text-[#0B0F0C]">{formatCurrency(cBalance.heldAmount)}</p>
                       </div>
                       <div>
                         <p className="text-xs text-[#6A716B]">Released</p>
@@ -1140,7 +1140,7 @@ export function ContractsPage() {
                               </span>
                               <span className="text-sm text-[#0B0F0C]">{m.title || `Milestone ${idx + 1}`}</span>
                             </div>
-                            <span className="text-sm font-bold text-slate-900">{formatCurrency(m.amount || 0)}</span>
+                            <span className="text-sm font-bold text-[#0B0F0C]">{formatCurrency(m.amount || 0)}</span>
                           </div>
                         );
                       })}
@@ -1231,7 +1231,7 @@ export function ContractsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 mb-2.5">
                   <div className="p-4 bg-[#F7F6F2] rounded-xl">
                     <p className="text-xs text-[#6A716B] mb-1">Contract Value</p>
-                    <p className="text-xl font-bold text-slate-900">{formatCurrency(ec.amount)}</p>
+                    <p className="text-xl font-bold text-[#0B0F0C]">{formatCurrency(ec.amount)}</p>
                   </div>
                   <div className="p-4 bg-[#EAF5EA] rounded-xl">
                     <p className="text-xs text-[#14861F] mb-1">Your Earnings (after 5% fee)</p>
@@ -1267,7 +1267,7 @@ export function ContractsPage() {
                     </div>
                     <div className="w-full bg-[#F7F6F2] rounded-full h-2.5">
                       <div
-                        className="h-2.5 rounded-full from-emerald-500 to-teal-500 transition-all duration-500"
+                        className="h-2.5 rounded-full bg-[#14861F] transition-all duration-500"
                         style={{ width: `${fundedPct}%` }}
                       />
                     </div>
@@ -1347,7 +1347,7 @@ export function ContractsPage() {
                               <p className="text-xs text-[#6A716B] capitalize">{mStatus.replace('_', ' ')}</p>
                             </div>
                           </div>
-                          <span className="text-sm font-bold text-slate-900">{formatCurrency(m.amount || 0)}</span>
+                          <span className="text-sm font-bold text-[#0B0F0C]">{formatCurrency(m.amount || 0)}</span>
                         </div>
                       );
                     })}

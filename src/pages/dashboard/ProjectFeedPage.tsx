@@ -91,7 +91,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
               <Send className="w-5 h-5 text-[#14861F]" />
             </div>
             <div>
-              <h3 className="font-display text-xl font-bold text-slate-900">Apply for Project</h3>
+              <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Apply for Project</h3>
               <p className="text-sm text-[#6A716B]">{project.title}</p>
             </div>
           </div>
@@ -825,7 +825,7 @@ export function ProjectFeedPage() {
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">AI Project Feed <InfoTip title="How to win projects here" text="Each card shows how well the project fits your profile (% Match). Tap Apply Now with your rate and a short cover message — the client reviews proposals in real time. Once you're hired, the button becomes Contract Active and work happens in the workspace with escrow protection. Matching improves as you complete your profile." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">AI Project Feed <InfoTip title="How to win projects here" text="Each card shows how well the project fits your profile (% Match). Tap Apply Now with your rate and a short cover message — the client reviews proposals in real time. Once you're hired, the button becomes Contract Active and work happens in the workspace with escrow protection. Matching improves as you complete your profile." /></h1>
             <p className="text-[#6A716B] text-xs sm:text-xs">
               {skills.length > 0
                 ? `${matches.length} open projects — matched to your ${skills.length} skills first`
@@ -924,7 +924,7 @@ export function ProjectFeedPage() {
                 <div className="flex-1">
                   {/* Header */}
                   <div className="flex items-center gap-3 mb-1.5">
-                    <h3 className="font-display text-sm font-bold text-slate-900">
+                    <h3 className="font-display text-sm font-bold text-[#0B0F0C]">
                       {match.project?.title || 'Untitled Project'}
                     </h3>
                     {match.id.startsWith('open-') ? (
@@ -1090,7 +1090,7 @@ export function ProjectFeedPage() {
           <div className="w-20 h-20 bg-violet-50 text-violet-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <Sparkles className="w-10 h-10 animate-pulse" />
           </div>
-          <h3 className="font-display text-2xl font-bold text-slate-900 mb-3">
+          <h3 className="font-display text-2xl font-bold text-[#0B0F0C] mb-3">
             Unlock Your Real-Time Matchmaker Feed!
           </h3>
           <p className="text-[#0B0F0C] max-w-md mx-auto mb-4 text-sm leading-relaxed">
@@ -1109,7 +1109,7 @@ export function ProjectFeedPage() {
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
             <Sparkles className="w-10 h-10 text-[#6A716B]" />
           </div>
-          <h3 className="font-display text-xl font-bold text-slate-900 mb-2">
+          <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
             No matches found
           </h3>
           <p className="text-[#6A716B] max-w-md mx-auto mb-3">

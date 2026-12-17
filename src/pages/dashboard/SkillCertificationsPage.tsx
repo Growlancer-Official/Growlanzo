@@ -78,7 +78,7 @@ export function SkillCertificationsPage() {
             <Award className="w-4 h-4 text-white" />
           </div>
           <div>
-          <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Skill Certifications <InfoTip title="Test rules — read before you start" text="Copy-paste, tab-switching and other cheating are prohibited and monitored. Fail a test and you can retake it after 24 hours; cheat once and you're locked out for 7 days; repeated cheating leads to a permanent ban from that test. Pass honestly — your verified badge shows next to your name to every client, in real time." /></h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Skill Certifications <InfoTip title="Test rules — read before you start" text="Copy-paste, tab-switching and other cheating are prohibited and monitored. Fail a test and you can retake it after 24 hours; cheat once and you're locked out for 7 days; repeated cheating leads to a permanent ban from that test. Pass honestly — your verified badge shows next to your name to every client, in real time." /></h1>
           <p className="text-[#6A716B] mt-1">Earn verified badges to showcase your expertise to clients</p>
           </div>
         </div>
@@ -110,19 +110,19 @@ export function SkillCertificationsPage() {
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-5">
           <div className="flex items-center gap-1.5">
             <div className="p-3 bg-[#EAF5EA] rounded-xl"><Award className="w-4 h-4 text-[#14861F]" /></div>
-            <div><p className="text-xl font-bold text-slate-900">{certifications.length}</p><p className="text-sm text-[#6A716B]">Badges Earned</p></div>
+            <div><p className="text-xl font-bold text-[#0B0F0C]">{certifications.length}</p><p className="text-sm text-[#6A716B]">Badges Earned</p></div>
           </div>
         </div>
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-5">
           <div className="flex items-center gap-1.5">
             <div className="p-3 bg-blue-100 rounded-xl"><BrainCircuit className="w-4 h-4 text-blue-600" /></div>
-            <div><p className="text-xl font-bold text-slate-900">{tests.length}</p><p className="text-sm text-[#6A716B]">Tests Available</p></div>
+            <div><p className="text-xl font-bold text-[#0B0F0C]">{tests.length}</p><p className="text-sm text-[#6A716B]">Tests Available</p></div>
           </div>
         </div>
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-5">
           <div className="flex items-center gap-1.5">
             <div className="p-3 bg-amber-100 rounded-xl"><TrendingUp className="w-4 h-4 text-amber-600" /></div>
-            <div><p className="text-xl font-bold text-slate-900">{certifications.filter((c) => c.level === 'expert' || c.level === 'advanced').length}</p><p className="text-sm text-[#6A716B]">Advanced+ Badges</p></div>
+            <div><p className="text-xl font-bold text-[#0B0F0C]">{certifications.filter((c) => c.level === 'expert' || c.level === 'advanced').length}</p><p className="text-sm text-[#6A716B]">Advanced+ Badges</p></div>
           </div>
         </div>
       </div>
@@ -165,7 +165,7 @@ export function SkillCertificationsPage() {
                   <div className="flex items-center gap-1.5 min-w-0 flex-1">
                     <div className={`p-2.5 rounded-xl flex-shrink-0 ${levelInfo.bgColor}`}><Icon className={`w-5 h-5 ${levelInfo.color}`} /></div>
                     <div className="min-w-0">
-                      <h3 className="font-bold text-slate-900 truncate">{test.skill}</h3>
+                      <h3 className="font-bold text-[#0B0F0C] truncate">{test.skill}</h3>
                       <p className="text-xs text-[#6A716B] truncate">{test.category}</p>
                     </div>
                   </div>
@@ -199,7 +199,7 @@ export function SkillCertificationsPage() {
           {filteredCerts.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-xl border border-[#E6E3DB]">
               <Award className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-              <h3 className="text-xl font-bold text-slate-900 mb-2">No certifications yet</h3>
+              <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">No certifications yet</h3>
               <p className="text-[#6A716B] mb-3">Take skill tests to earn verified badges.</p>
               <button onClick={() => setActiveTab('available')} className="px-3 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors">Browse Tests</button>
             </div>
@@ -212,7 +212,7 @@ export function SkillCertificationsPage() {
                     <div className="flex items-center gap-3 min-w-0">
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0 ${badgeInfo.bgColor}`}>{badgeInfo.icon}</div>
                       <div className="min-w-0">
-                        <h3 className="font-bold text-slate-900 truncate">{cert.skill}</h3>
+                        <h3 className="font-bold text-[#0B0F0C] truncate">{cert.skill}</h3>
                         <p className="text-sm text-[#6A716B]">{badgeInfo.label} • Score: {badgeInfo.scorePercent}%</p>
                       </div>
                     </div>

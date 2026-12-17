@@ -422,7 +422,7 @@ export function CreateServicePage() {
           <div className="w-10 h-10 from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
             <Package className="w-4 h-4 text-white" />
           </div>
-          <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">{isEditMode ? 'Edit Service' : 'Create New Service'} <InfoTip title="Create a service" text="Fill in a clear title, description, category and skills, then price all three packages — Basic, Standard and Premium — so clients can pick the scope that fits. Set realistic delivery times and include revisions. Publish to make it visible to clients instantly." /></h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">{isEditMode ? 'Edit Service' : 'Create New Service'} <InfoTip title="Create a service" text="Fill in a clear title, description, category and skills, then price all three packages — Basic, Standard and Premium — so clients can pick the scope that fits. Set realistic delivery times and include revisions. Publish to make it visible to clients instantly." /></h1>
         </div>
         <p className="text-[#6A716B]">{isEditMode
           ? 'Update your service — changes go live instantly for clients'
@@ -432,7 +432,7 @@ export function CreateServicePage() {
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Service Image */}
         <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
             <Image className="w-4 h-4 text-[#14861F]" />
             Service Image
           </h2>
@@ -454,7 +454,7 @@ export function CreateServicePage() {
 
         {/* Basic Information */}
         <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
             <Briefcase className="w-4 h-4 text-[#14861F]" />
             Basic Information
           </h2>
@@ -565,7 +565,7 @@ export function CreateServicePage() {
 
         {/* Skills for this service */}
         <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
             <Sparkles className="w-4 h-4 text-[#14861F]" />
             Skills for This Service
             <span className="text-xs font-normal text-[#6A716B]">(recommended)</span>
@@ -643,7 +643,7 @@ export function CreateServicePage() {
 
         {/* Pricing & Delivery — FINAL MODEL: 3 package tiers + addons */}
         <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
             <IndianRupee className="w-4 h-4 text-[#14861F]" />
             Packages & Pricing
           </h2>
@@ -651,7 +651,7 @@ export function CreateServicePage() {
           <div className="p-4 rounded-xl border border-[#C9E6CC] bg-[#EAF5EA]/50 flex items-start gap-3.5 mb-4">
             <Shield className="w-4 h-4 text-[#14861F] mt-0.5 flex-shrink-0" />
             <div>
-              <p className="text-sm font-semibold text-slate-900">3 packages — Basic, Standard & Premium (all required)</p>
+              <p className="text-sm font-semibold text-[#0B0F0C]">3 packages — Basic, Standard & Premium (all required)</p>
               <p className="text-xs text-[#0B0F0C] mt-0.5 leading-relaxed">
                 Price every tier so clients can compare and pick the scope that fits — just like the big marketplaces.
                 Packages are completely free and never affect your ranking. The client pays exactly the published
@@ -679,7 +679,7 @@ export function CreateServicePage() {
                   )}
 
                   <div>
-                    <h3 className="font-bold text-slate-900">{meta.label} <span className="text-red-400">*</span></h3>
+                    <h3 className="font-bold text-[#0B0F0C]">{meta.label} <span className="text-red-400">*</span></h3>
                     <p className="text-[11px] text-[#6A716B] mt-0.5">{meta.hint}</p>
                   </div>
 
@@ -693,7 +693,7 @@ export function CreateServicePage() {
                         step="1"
                         value={pkg.price > 0 ? pkg.price : ''}
                         onChange={(e) => updatePackage(pkg.tier, { price: parseFloat(e.target.value) || 0 })}
-                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white font-bold text-slate-900"
+                        className="w-full px-3 py-2 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white font-bold text-[#0B0F0C]"
                         placeholder="e.g. 500"
                         required aria-label="e.g. 500" />
                     </div>
@@ -783,7 +783,7 @@ export function CreateServicePage() {
 
           {/* Milestone mode */}
           <div className="mt-5 p-4 rounded-xl border border-[#E6E3DB] bg-white">
-            <p className="text-sm font-semibold text-slate-900 mb-1.5 flex items-center gap-1.5">
+            <p className="text-sm font-semibold text-[#0B0F0C] mb-1.5 flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-[#14861F]" />
               Milestone structure
             </p>
@@ -819,7 +819,7 @@ export function CreateServicePage() {
 
           {/* Addons */}
           <div className="mt-5 p-4 rounded-xl border border-[#E6E3DB] bg-white">
-            <p className="text-sm font-semibold text-slate-900 mb-1.5 flex items-center gap-1.5">
+            <p className="text-sm font-semibold text-[#0B0F0C] mb-1.5 flex items-center gap-1.5">
               <Zap className="w-4 h-4 text-[#14861F]" />
               Add-ons (optional paid extras)
             </p>
@@ -891,7 +891,7 @@ export function CreateServicePage() {
           <div className="mt-5 p-4 rounded-xl border border-[#E6E3DB] bg-white">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
+                <p className="text-sm font-semibold text-[#0B0F0C] flex items-center gap-1.5">
                   <span aria-hidden>💜</span> Accept Tips
                 </p>
                 <p className="text-xs text-[#6A716B] mt-0.5 leading-relaxed">
@@ -918,7 +918,7 @@ export function CreateServicePage() {
 
         {/* Service Features */}
         <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
             <Sparkles className="w-4 h-4 text-[#14861F]" />
             Service Features
           </h2>
@@ -974,7 +974,7 @@ export function CreateServicePage() {
 
         {/* Tags */}
         <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
             <Tag className="w-4 h-4 text-[#14861F]" />
             Search Tags
           </h2>
@@ -1040,7 +1040,7 @@ export function CreateServicePage() {
 
         {/* Requirements */}
         <div className="bg-white p-4 rounded-xl border border-[#E6E3DB] p-4">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
             <Shield className="w-4 h-4 text-[#14861F]" />
             Client Requirements
           </h2>

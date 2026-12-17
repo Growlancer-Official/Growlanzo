@@ -309,7 +309,7 @@ export function ClientProjectsPage() {
             <FolderKanban className="w-5 h-5 text-white" />
           </div>
           <div className="min-w-0">
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2 flex-wrap">My Projects <InfoTip title="From post to completed — your project journey" text="Open — freelancers can apply and you can invite AI matches. In Progress — a freelancer is hired and working under escrow. Completed — work delivered and approved. Cancelled — you closed it (active contracts continue safely). Use the menu on any project to see proposals, AI matches, edit, or change status — all in real time." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2 flex-wrap">My Projects <InfoTip title="From post to completed — your project journey" text="Open — freelancers can apply and you can invite AI matches. In Progress — a freelancer is hired and working under escrow. Completed — work delivered and approved. Cancelled — you closed it (active contracts continue safely). Use the menu on any project to see proposals, AI matches, edit, or change status — all in real time." /></h1>
           <p className="text-[#6A716B] mt-1">Manage your posted projects and track progress</p>
           </div>
         </div>
@@ -346,7 +346,7 @@ export function ClientProjectsPage() {
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-xl flex items-center justify-center mx-auto mb-2.5">
             <Briefcase className="w-7 h-7 text-slate-300" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 mb-2">
+          <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">
             {filter === 'all' ? 'No projects yet' : `No ${filter} projects`}
           </h3>
           <p className="text-[#6A716B] max-w-sm mx-auto mb-3">
@@ -382,7 +382,7 @@ export function ClientProjectsPage() {
               <div className="flex items-start justify-between mb-2">
                 <div className="flex-1">
                   <div className="flex items-center gap-1.5 mb-2">
-                    <h3 className="font-display text-xl font-bold text-slate-900">{project.title}</h3>
+                    <h3 className="font-display text-xl font-bold text-[#0B0F0C]">{project.title}</h3>
                     <span
                       className={`px-3 py-1 text-xs font-bold uppercase rounded-full ${getStatusColor(
                         project.status
@@ -472,7 +472,7 @@ export function ClientProjectsPage() {
             <div className="flex items-center justify-center w-16 h-16 bg-orange-100 rounded-xl mb-2.5 mx-auto">
               <AlertTriangle className="w-8 h-8 text-orange-600" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 text-center mb-2">Close Project</h3>
+            <h3 className="text-xl font-bold text-[#0B0F0C] text-center mb-2">Close Project</h3>
             <p className="text-sm text-[#6A716B] text-center mb-3">
               This will mark the project as cancelled. Freelancers will no longer be able to apply.
               Active contracts will continue in your workspace.
@@ -504,7 +504,7 @@ export function ClientProjectsPage() {
             <div className="flex items-center justify-center w-16 h-16 bg-[#EAF5EA] rounded-xl mb-2.5 mx-auto">
               <CheckCircle className="w-8 h-8 text-[#14861F]" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 text-center mb-2">Mark Project Complete</h3>
+            <h3 className="text-xl font-bold text-[#0B0F0C] text-center mb-2">Mark Project Complete</h3>
             <p className="text-sm text-[#6A716B] text-center mb-3">
               This will mark the project as completed. Escrow funds will be released to the freelancer.
               This action cannot be undone.
@@ -536,7 +536,7 @@ export function ClientProjectsPage() {
             <div className="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-xl mb-2.5 mx-auto">
               <RefreshCw className="w-8 h-8 text-blue-600" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 text-center mb-2">Reopen Project</h3>
+            <h3 className="text-xl font-bold text-[#0B0F0C] text-center mb-2">Reopen Project</h3>
             <p className="text-sm text-[#6A716B] text-center mb-3">
               This will reopen the project with status "Open". Freelancers will be able to apply again.
               AI matches will be regenerated.

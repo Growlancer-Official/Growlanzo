@@ -24,7 +24,7 @@ export function IdentityVerificationPage() {
       <div className="mb-6 flex items-center gap-2">
         <ShieldCheck className="h-5 w-5 text-[#14861F]" />
         <div>
-          <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">Verification</h1>
+          <h1 className="text-xl font-bold text-[#0B0F0C] sm:text-2xl">Verification</h1>
           <p className="text-sm text-[#0B0F0C]">Identity verification for both freelancers and clients.</p>
         </div>
       </div>
@@ -38,7 +38,7 @@ export function IdentityVerificationPage() {
             Coming Soon
           </span>
 
-          <h2 className="mt-4 font-display text-xl font-bold text-slate-900 sm:text-2xl">
+          <h2 className="mt-4 font-display text-xl font-bold text-[#0B0F0C] sm:text-2xl">
             Verification is coming soon
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#0B0F0C]">
@@ -67,7 +67,7 @@ export function IdentityVerificationPage() {
             ].map(({ icon: Icon, title, text }) => (
               <div key={title} className="rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/70 p-4">
                 <Icon className="h-4 w-4 text-[#14861F]" />
-                <p className="mt-2 text-sm font-semibold text-slate-900">{title}</p>
+                <p className="mt-2 text-sm font-semibold text-[#0B0F0C]">{title}</p>
                 <p className="mt-1 text-xs leading-relaxed text-[#0B0F0C]">{text}</p>
               </div>
             ))}

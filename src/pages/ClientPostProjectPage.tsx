@@ -268,7 +268,7 @@ export function ClientPostProjectPage() {
           <Briefcase className="w-5 h-5 text-white" />
         </div>
         <div>
-          <h1 className="font-display text-xl font-bold text-slate-900 mb-1 flex items-center gap-2">
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] mb-1 flex items-center gap-2">
             {editProjectId ? 'Edit Project' : 'Post New Project'} <InfoTip title="Post a project" text="Set a clear title, budget and description so freelancers know exactly what you need. The category and skills help AI match you with the best freelancers. After posting, proposals arrive in real time — review, shortlist and hire with escrow protection on every payment." /></h1>
         <p className="text-[#6A716B] text-xs sm:text-sm">
           {editProjectId
@@ -281,7 +281,7 @@ export function ClientPostProjectPage() {
       <form onSubmit={handleSubmit} className="space-y-3">
         {/* Basic Information */}
         <div className="bg-white p-3 sm:p-4 rounded-xl border border-[#E6E3DB]">
-          <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <h2 className="font-display text-sm sm:text-base font-bold text-[#0B0F0C] mb-2 flex items-center gap-2">
             <Briefcase className="w-4 h-4 text-[#14861F]" />
             Basic Information
           </h2>
@@ -384,7 +384,7 @@ export function ClientPostProjectPage() {
 
         {/* Budget */}
         <div className="bg-white p-3 sm:p-4 rounded-xl border border-[#E6E3DB]">
-          <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <h2 className="font-display text-sm sm:text-base font-bold text-[#0B0F0C] mb-2 flex items-center gap-2">
             <IndianRupee className="w-4 h-4 text-[#14861F]" />
             Budget
           </h2>
@@ -413,7 +413,7 @@ export function ClientPostProjectPage() {
 
         {/* Category + Skills (145 categories only, free-text skills) */}
         <div className="bg-white p-3 sm:p-4 rounded-xl border border-[#E6E3DB]">
-          <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <h2 className="font-display text-sm sm:text-base font-bold text-[#0B0F0C] mb-2 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#14861F]" />
             Category & Skills
           </h2>
@@ -467,7 +467,7 @@ export function ClientPostProjectPage() {
 
         {/* Visibility */}
         <div className="bg-white p-3 sm:p-4 rounded-xl border border-[#E6E3DB]">
-          <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 mb-2">Project Visibility</h2>
+          <h2 className="font-display text-sm sm:text-base font-bold text-[#0B0F0C] mb-2">Project Visibility</h2>
           <div className="space-y-4">
             {[
               { value: 'public', label: 'Public - Visible to all freelancers', desc: 'Get maximum exposure and proposals' },
@@ -490,7 +490,7 @@ export function ClientPostProjectPage() {
                   onChange={(e) => setFormData({ ...formData, visibility: e.target.value as 'public' | 'private' | 'invite_only' })}
                   className="mt-1" aria-label="Option" />
                 <div>
-                  <p className="font-medium text-slate-900">{option.label}</p>
+                  <p className="font-medium text-[#0B0F0C]">{option.label}</p>
                   <p className="text-sm text-[#6A716B]">{option.desc}</p>
                 </div>
               </label>

@@ -281,7 +281,7 @@ export function ClientPostTeamProjectPage() {
           <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
             <Users className="w-5 h-5 text-white" />
           </div>
-          <h1 className="font-display text-xl font-bold text-slate-900">Loading project…</h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C]">Loading project…</h1>
         </div>
       </div>
     );
@@ -311,7 +311,7 @@ export function ClientPostTeamProjectPage() {
         <div className="w-10 h-10 rounded-xl from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
           <Users className="w-5 h-5 text-white" />
         </div>
-        <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">{editingId ? 'Edit Team Project' : 'Post a Team Project'} <InfoTip title="How team projects work" text="Each role gets an independent contract — its own escrow, milestones and dispute. One member's issue never affects the rest of the team. Commission (5%) is withheld from each freelancer's payout per contract — never added to your total, and there is no separate team fee." />      </h1>
+        <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">{editingId ? 'Edit Team Project' : 'Post a Team Project'} <InfoTip title="How team projects work" text="Each role gets an independent contract — its own escrow, milestones and dispute. One member's issue never affects the rest of the team. Commission (5%) is withheld from each freelancer's payout per contract — never added to your total, and there is no separate team fee." />      </h1>
       </div>
       <p className="text-[#0B0F0C] mb-3">
         Hire a whole team for bigger projects — Designer, Developer, Writer — all in one place. Each freelancer has their <strong>own protected escrow</strong>.
@@ -320,7 +320,7 @@ export function ClientPostTeamProjectPage() {
       <form onSubmit={handleCreateProject} className="space-y-4">
         {/* Project basics */}
         <div className="bg-white rounded-xl p-6 border border-[#E6E3DB] shadow-sm">
-          <h2 className="font-semibold text-slate-900 mb-2">Project Details</h2>
+          <h2 className="font-semibold text-[#0B0F0C] mb-2">Project Details</h2>
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-[#0B0F0C] mb-1.5">Project Title *</label>
@@ -404,7 +404,7 @@ export function ClientPostTeamProjectPage() {
         {/* Roles */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold text-slate-900">Team Roles</h2>
+            <h2 className="font-semibold text-[#0B0F0C]">Team Roles</h2>
             <button
               type="button"
               onClick={addRole}

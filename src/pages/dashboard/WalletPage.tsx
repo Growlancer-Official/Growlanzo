@@ -696,7 +696,7 @@ export function WalletPage() {
             <Wallet className="w-4 h-4 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Wallet <InfoTip title="How your wallet works" text="Your earnings from completed contracts appear here in real time. Withdraw to your saved bank/UPI anytime — a small 2% processor fee applies on withdrawal. Escrow funds move to your wallet only after the client approves your work or the auto-release window passes." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Wallet <InfoTip title="How your wallet works" text="Your earnings from completed contracts appear here in real time. Withdraw to your saved bank/UPI anytime — a small 2% processor fee applies on withdrawal. Escrow funds move to your wallet only after the client approves your work or the auto-release window passes." /></h1>
             <p className="text-[#6A716B] text-sm">Manage your earnings, withdrawals, and payout methods</p>
           </div>
         </div>
@@ -793,7 +793,7 @@ export function WalletPage() {
                   />
                 </span>
               </div>
-              <p className="text-xl font-bold text-slate-900">{formatCurrency(pendingBalance)}</p>
+              <p className="text-xl font-bold text-[#0B0F0C]">{formatCurrency(pendingBalance)}</p>
               <p className="text-[#6A716B] text-sm mt-1">Withdrawals in processing</p>
             </div>
 
@@ -812,7 +812,7 @@ export function WalletPage() {
                   />
                 </span>
               </div>
-              <p className="text-xl font-bold text-slate-900">{formatCurrency(escrowBalance)}</p>
+              <p className="text-xl font-bold text-[#0B0F0C]">{formatCurrency(escrowBalance)}</p>
               <p className="text-[#6A716B] text-sm mt-1">Funds held in escrow</p>
             </div>
 
@@ -831,7 +831,7 @@ export function WalletPage() {
                   />
                 </span>
               </div>
-              <p className="text-xl font-bold text-slate-900">{formatCurrency(totalWithdrawn)}</p>
+              <p className="text-xl font-bold text-[#0B0F0C]">{formatCurrency(totalWithdrawn)}</p>
               <p className="text-[#6A716B] text-sm mt-1">Total withdrawn to date</p>
             </div>
           </div>
@@ -867,7 +867,7 @@ export function WalletPage() {
 
           {/* Quick Actions */}
           <div className="bg-white rounded-xl p-3 border border-[#E6E3DB] shadow-sm">
-            <h3 className="font-display text-xl font-bold text-slate-900 mb-2">Quick Actions</h3>
+            <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Quick Actions</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 onClick={() => setActiveTab('withdraw')}
@@ -878,7 +878,7 @@ export function WalletPage() {
                   <ArrowUpRight className="w-4 h-4 text-[#14861F]" />
                 </div>
                 <div className="flex-1">
-                  <p className="font-semibold text-slate-900">Withdraw Funds</p>
+                  <p className="font-semibold text-[#0B0F0C]">Withdraw Funds</p>
                   <p className="text-sm text-[#6A716B]">
                     {availableBalance > 0
                       ? `${formatCurrency(availableBalance)} available`
@@ -896,7 +896,7 @@ export function WalletPage() {
                   <ArrowDownLeft className="w-4 h-4 text-blue-600" />
                 </div>
                 <div className="flex-1">
-                  <p className="font-semibold text-slate-900">View Transactions</p>
+                  <p className="font-semibold text-[#0B0F0C]">View Transactions</p>
                   <p className="text-sm text-[#6A716B]">See your full withdrawal history</p>
                 </div>
                 <ChevronRight className="w-4 h-4 text-[#6A716B]" />
@@ -907,7 +907,7 @@ export function WalletPage() {
           {/* Recent Transactions */}
           <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
             <div className="p-3 border-b border-[#E6E3DB] flex items-center justify-between">
-              <h3 className="font-display text-xl font-bold text-slate-900">Recent Withdrawals</h3>
+              <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Recent Withdrawals</h3>
               {withdrawals.length > 5 && (
                 <button
                   onClick={() => setActiveTab('transactions')}
@@ -949,7 +949,7 @@ export function WalletPage() {
                       />
                     </div>
                     <div className="flex-1 min-w-0 break-words">
-                      <p className="font-medium text-slate-900">
+                      <p className="font-medium text-[#0B0F0C]">
                         Withdrawal — {w.method === 'paypal' ? 'PayPal' : w.method === 'razorpay_payout' ? 'Bank / UPI' : w.method}
                       </p>
                       <p className="text-xs text-[#6A716B]">
@@ -957,7 +957,7 @@ export function WalletPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="font-bold text-slate-900">
+                      <p className="font-bold text-[#0B0F0C]">
                         -{formatCurrency(Number(w.amount))}
                       </p>
                       <div className="mt-1">{getStatusBadge(w.status)}</div>
@@ -970,7 +970,7 @@ export function WalletPage() {
                 <div className="w-16 h-16 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
                   <Banknote className="w-8 h-8 text-[#6A716B]" />
                 </div>
-                <h4 className="font-semibold text-slate-900 mb-1">No withdrawals yet</h4>
+                <h4 className="font-semibold text-[#0B0F0C] mb-1">No withdrawals yet</h4>
                 <p className="text-sm text-[#6A716B] mb-2">
                   Your completed withdrawals will appear here
                 </p>
@@ -997,7 +997,7 @@ export function WalletPage() {
           {/* Header + Filters */}
           <div className="p-3 border-b border-[#E6E3DB]">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <h3 className="font-display text-xl font-bold text-slate-900">Transaction History</h3>
+              <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Transaction History</h3>
 
               {/* Status filter */}
               <div className="flex items-center gap-3">
@@ -1065,12 +1065,12 @@ export function WalletPage() {
                                 <ArrowUpRight className="w-4 h-4 text-[#0B0F0C]" />
                               )}
                             </div>
-                            <span className="font-medium text-slate-900">
+                            <span className="font-medium text-[#0B0F0C]">
                               {tx.type === 'credit' ? 'Payment Received' : 'Withdrawal'}
                             </span>
                           </div>
                         </td>
-                        <td className="px-3 py-4 font-medium text-slate-900">
+                        <td className="px-3 py-4 font-medium text-[#0B0F0C]">
                           {tx.type === 'credit' ? (
                             <span className="text-[#14861F]">+{formatCurrency(tx.amount)}</span>
                           ) : (
@@ -1122,7 +1122,7 @@ export function WalletPage() {
               <div className="w-16 h-16 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
                 <Search className="w-8 h-8 text-[#6A716B]" />
               </div>
-              <h4 className="font-semibold text-slate-900 mb-1">
+              <h4 className="font-semibold text-[#0B0F0C] mb-1">
                 {txFilterStatus !== 'all'
                   ? `No ${txFilterStatus} transactions`
                   : 'No transactions yet'}
@@ -1148,12 +1148,12 @@ export function WalletPage() {
               <div className="w-16 h-16 bg-[#EAF5EA] rounded-full flex items-center justify-center mx-auto mb-2">
                 <CheckCircle2 className="w-8 h-8 text-[#14861F]" />
               </div>
-              <h3 className="font-display text-xl font-bold text-slate-900 mb-2">
+              <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
                 Withdrawal Submitted!
               </h3>
               <p className="text-[#6A716B] mb-2">
                 Your withdrawal of{' '}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-[#0B0F0C]">
                   {formatCurrency(Number(withdrawSuccess.amount))}
                 </span>{' '}
                 is being processed.
@@ -1182,7 +1182,7 @@ export function WalletPage() {
             </div>
           ) : (
             <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-6">
-              <h3 className="font-display text-xl font-bold text-slate-900 mb-3">
+              <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-3">
                 Withdraw Funds
               </h3>
               <InfoTip title="How withdrawals work" text="Enter the amount you want to move out of Growlanzo and pick your saved payout method (UPI or bank). A small processing fee ({' '}{(WITHDRAWAL_FEE_RATE * 100).toFixed(1)}%{' '}) applies and is shown before you confirm. Your withdrawal appears here in real time with its status." />
@@ -1214,7 +1214,7 @@ export function WalletPage() {
                         min={1}
                         max={availableBalance}
                         step="0.01"
-                        className="w-full pl-8 pr-4 py-3.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
+                        className="w-full pl-8 pr-4 py-3.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-xl font-bold text-[#0B0F0C] focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-[#14861F]"
                         placeholder="0.00" aria-label="0.00" />
                     </div>
                     <div className="flex items-center justify-between mt-1.5">
@@ -1266,7 +1266,7 @@ export function WalletPage() {
                               )}
                             </div>
                             <div className="flex-1 min-w-0 break-words">
-                              <p className="font-medium text-slate-900 text-sm">
+                              <p className="font-medium text-[#0B0F0C] text-sm">
                                 {method.type === 'paypal'
                                   ? 'PayPal'
                                   : method.type === 'upi'
@@ -1310,7 +1310,7 @@ export function WalletPage() {
                     <div className="p-4 bg-[#F7F6F2] rounded-xl">
                       <div className="flex justify-between text-sm mb-2">
                         <span className="text-[#0B0F0C]">Withdrawal Amount</span>
-                        <span className="font-medium text-slate-900">
+                        <span className="font-medium text-[#0B0F0C]">
                           {formatCurrency(parseFloat(withdrawAmount) || 0)}
                         </span>
                       </div>
@@ -1358,11 +1358,11 @@ export function WalletPage() {
                 /* Step 2: Review & Confirm */
                 <div className="space-y-4.5">
                   <div className="p-5 bg-[#EAF5EA] rounded-xl border border-[#C9E6CC]">
-                    <h4 className="font-semibold text-slate-900 mb-3">Review Your Withdrawal</h4>
+                    <h4 className="font-semibold text-[#0B0F0C] mb-3">Review Your Withdrawal</h4>
                     <div className="space-y-1.5">
                       <div className="flex justify-between text-sm">
                         <span className="text-[#0B0F0C]">Amount</span>
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-[#0B0F0C]">
                           {formatCurrency(parseFloat(withdrawAmount) || 0)}
                         </span>
                       </div>
@@ -1378,7 +1378,7 @@ export function WalletPage() {
                       </div>
                       <div className="flex justify-between text-sm">
                         <span className="text-[#0B0F0C]">Payout Method</span>
-                        <span className="font-medium text-slate-900">
+                        <span className="font-medium text-[#0B0F0C]">
                           {selectedMethodLabel || 'Select a method'}
                         </span>
                       </div>
@@ -1424,7 +1424,7 @@ export function WalletPage() {
           {/* Left side — Saved Methods */}
           <div className="lg:col-span-3 bg-white rounded-xl border border-[#E6E3DB] shadow-sm">
             <div className="p-3 border-b border-[#E6E3DB] flex items-center justify-between">
-              <h3 className="font-display text-xl font-bold text-slate-900">Saved Payout Methods</h3>
+              <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Saved Payout Methods</h3>
               <button
                 onClick={() => {
                   setAddingMethod(!addingMethod);
@@ -1476,7 +1476,7 @@ export function WalletPage() {
                     {/* Details */}
                     <div className="flex-1 min-w-0 break-words">
                       <div className="flex items-center gap-3">
-                        <p className="font-semibold text-slate-900">
+                        <p className="font-semibold text-[#0B0F0C]">
                           {method.type === 'paypal'
                             ? 'PayPal'
                             : method.type === 'upi'
@@ -1524,7 +1524,7 @@ export function WalletPage() {
                           </button>
                           <button
                             onClick={() => setDeleteConfirmId(null)}
-                            className="px-3 py-1.5 text-xs font-medium text-[#0B0F0C] bg-[#F7F6F2] rounded-lg hover:bg-slate-200 transition-colors"
+                            className="px-3 py-1.5 text-xs font-medium text-[#0B0F0C] bg-[#F7F6F2] rounded-lg hover:bg-[#F7F6F2] transition-colors"
                           >
                             Cancel
                           </button>
@@ -1548,7 +1548,7 @@ export function WalletPage() {
                 <div className="w-16 h-16 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
                   <CreditCard className="w-8 h-8 text-[#6A716B]" />
                 </div>
-                <h4 className="font-semibold text-slate-900 mb-1">No payout methods</h4>
+                <h4 className="font-semibold text-[#0B0F0C] mb-1">No payout methods</h4>
                 <p className="text-sm text-[#6A716B]">
                   Add a PayPal or bank account to withdraw your earnings
                 </p>
@@ -1561,7 +1561,7 @@ export function WalletPage() {
             {addingMethod && (
               <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-6">
                 <div className="flex items-center justify-between mb-2.5">
-                  <h3 className="font-display text-xl font-bold text-slate-900">Add Method</h3>
+                  <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Add Method</h3>
                   <button
                     onClick={() => {
                       setAddingMethod(false);
@@ -1719,7 +1719,7 @@ export function WalletPage() {
             {/* Tips card */}
             {!addingMethod && (
               <div className="from-slate-50 to-white rounded-xl border border-[#E6E3DB] shadow-sm p-6">
-                <h4 className="font-semibold text-slate-900 mb-3">💡 Payout Tips</h4>
+                <h4 className="font-semibold text-[#0B0F0C] mb-3">💡 Payout Tips</h4>
                 <ul className="space-y-4 text-sm text-[#0B0F0C]">
                   <li className="flex items-start gap-3">
                     <span className="text-emerald-500 mt-0.5">•</span>
@@ -1754,7 +1754,7 @@ export function WalletPage() {
           <div className="p-3 border-b border-[#E6E3DB]">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h3 className="font-display text-xl font-bold text-slate-900">Invoices & Receipts</h3>
+                <h3 className="font-display text-xl font-bold text-[#0B0F0C]">Invoices & Receipts</h3>
                 <p className="text-sm text-[#6A716B] mt-0.5">Automatically generated when escrow is released</p>
               </div>
               {invoicesLoading && <Loader2 className="w-4 h-4 animate-spin text-[#14861F]" />}
@@ -1775,14 +1775,14 @@ export function WalletPage() {
                       <Receipt className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold text-slate-900 text-sm">{inv.invoice_number}</p>
+                      <p className="font-semibold text-[#0B0F0C] text-sm">{inv.invoice_number}</p>
                       <p className="text-xs text-[#6A716B]">{inv.project_title || 'Contract work'}</p>
                       <p className="text-xs text-[#6A716B] mt-0.5">{safeFormatDate(inv.issued_at)}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 flex-shrink-0">
                     <div className="text-right">
-                      <p className="font-bold text-slate-900">{formatCurrency(inv.total)}</p>
+                      <p className="font-bold text-[#0B0F0C]">{formatCurrency(inv.total)}</p>
                       <span className={`text-xs px-2 py-0.5 rounded-full font-bold uppercase ${inv.status === 'paid' ? 'bg-[#EAF5EA] text-[#14861F]' : inv.status === 'refunded' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700'}`}>
                         {inv.status}
                       </span>
@@ -1791,7 +1791,7 @@ export function WalletPage() {
                       onClick={() => void downloadInvoice(inv.id, inv.invoice_number)}
                       disabled={downloadingInvoiceId === inv.id}
                       aria-label={`Download invoice ${inv.invoice_number} as PDF`}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#F7F6F2] text-[#0B0F0C] hover:bg-slate-200 disabled:opacity-60 disabled:cursor-wait rounded-lg transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2] disabled:opacity-60 disabled:cursor-wait rounded-lg transition-colors"
                     >
                       {downloadingInvoiceId === inv.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                       {downloadingInvoiceId === inv.id ? 'Preparing…' : 'Download PDF'}

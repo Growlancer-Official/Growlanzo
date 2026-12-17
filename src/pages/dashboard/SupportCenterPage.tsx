@@ -48,7 +48,7 @@ export default function SupportCenterPage() {
             <Headphones className="h-5 w-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900">Support</h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C]">Support</h1>
             <p className="text-xs text-[#6A716B]">
               Solved in the app, in real time. No email, no ticket needed.
             </p>
@@ -76,7 +76,7 @@ export default function SupportCenterPage() {
 
           {/* Extra support: only for a member the AI could not fix */}
           <section aria-labelledby="human-support" className="rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] p-4">
-            <h2 id="human-support" className="flex items-center gap-2 font-display text-sm font-bold text-slate-900">
+            <h2 id="human-support" className="flex items-center gap-2 font-display text-sm font-bold text-[#0B0F0C]">
               <LifeBuoy className="h-4 w-4 text-[#14861F]" /> AI could not fix it?
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#0B0F0C]">

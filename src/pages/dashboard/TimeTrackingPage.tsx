@@ -258,7 +258,7 @@ export function TimeTrackingPage() {
             <Timer className="w-4 h-4 text-white" />
           </div>
           <div>
-          <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Time Tracking <InfoTip title="How time tracking works" text="Start the timer while you work (or add a manual entry for past hours) — every session is submitted to the client for approval in real time. Approved hours count toward your payout; Pending hours are waiting on the client's review. Only log real, honest work hours — entries above 16 hours/day are flagged." /></h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Time Tracking <InfoTip title="How time tracking works" text="Start the timer while you work (or add a manual entry for past hours) — every session is submitted to the client for approval in real time. Approved hours count toward your payout; Pending hours are waiting on the client's review. Only log real, honest work hours — entries above 16 hours/day are flagged." /></h1>
           <p className="text-[#6A716B] mt-1">Log hours on hourly contracts</p>
           </div>
         </div>
@@ -278,7 +278,7 @@ export function TimeTrackingPage() {
       {contracts.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-xl border border-[#E6E3DB]">
           <Timer className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-          <h3 className="text-xl font-bold text-slate-900 mb-2">No hourly contracts</h3>
+          <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">No hourly contracts</h3>
           <p className="text-[#6A716B]">Time tracking is available for hourly contracts.</p>
         </div>
       ) : (
@@ -286,7 +286,7 @@ export function TimeTrackingPage() {
           {/* Stats */}
           <div className="grid grid-cols-3 gap-4">
             <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
-              <p className="text-2xl font-bold text-slate-900">{totalHours.toFixed(1)}h</p>
+              <p className="text-2xl font-bold text-[#0B0F0C]">{totalHours.toFixed(1)}h</p>
               <p className="text-xs text-[#6A716B]">Total Hours</p>
             </div>
             <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
@@ -312,7 +312,7 @@ export function TimeTrackingPage() {
           {/* Timer Tab */}
           {activeTab === 'timer' && (
             <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 text-center">
-              <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-bold text-slate-900 mb-6 tracking-wider">{formatElapsed(elapsed)}</div>
+              <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-bold text-[#0B0F0C] mb-6 tracking-wider">{formatElapsed(elapsed)}</div>
               {isTracking && (
                 <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What are you working on?" className="w-full max-w-md px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-4 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="What are you working on?" />
               )}
@@ -368,10 +368,10 @@ export function TimeTrackingPage() {
                   <div key={entry.id} className="bg-white rounded-xl border border-[#E6E3DB] p-4 flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <div className="text-center min-w-[50px]">
-                        <p className="text-xl font-bold text-slate-900">{entry.hours}h</p>
+                        <p className="text-xl font-bold text-[#0B0F0C]">{entry.hours}h</p>
                       </div>
                       <div>
-                        <p className="font-medium text-slate-900 text-sm">{entry.description}</p>
+                        <p className="font-medium text-[#0B0F0C] text-sm">{entry.description}</p>
                         <p className="text-xs text-[#6A716B]">{new Date(entry.created_at).toLocaleDateString()}</p>
                       </div>
                     </div>

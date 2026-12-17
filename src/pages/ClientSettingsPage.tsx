@@ -1059,7 +1059,7 @@ export function ClientSettingsPage() {
             <Settings className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Settings <InfoTip title="Account settings" text="Manage your email, password, payment methods, notification preferences and privacy settings. Changes save in real time and sync across all your sessions." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Settings <InfoTip title="Account settings" text="Manage your email, password, payment methods, notification preferences and privacy settings. Changes save in real time and sync across all your sessions." /></h1>
           <p className="text-[#6A716B] mt-1">Manage your account settings and preferences</p>
           </div>
         </div>
@@ -1122,7 +1122,7 @@ export function ClientSettingsPage() {
           {activeTab === 'company' && (
             <>
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-6 flex items-center gap-3">
                   <Building2 className="w-5 h-5 text-[#14861F]" />
                   Company Profile
                 </h2>
@@ -1299,7 +1299,7 @@ export function ClientSettingsPage() {
                       <Building2 className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Complete Profile</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Complete Profile</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">A complete company profile attracts more qualified freelancers. Add your logo and description to stand out.</p>
                     </div>
                   </div>
@@ -1308,7 +1308,7 @@ export function ClientSettingsPage() {
                       <Globe className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Website Link</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Website Link</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Add your company website to build credibility. Freelancers often research companies before applying.</p>
                     </div>
                   </div>
@@ -1317,7 +1317,7 @@ export function ClientSettingsPage() {
                       <MapPin className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Location Matters</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Location Matters</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Listing your location helps match with local freelancers and sets clear timezone expectations.</p>
                     </div>
                   </div>
@@ -1330,7 +1330,7 @@ export function ClientSettingsPage() {
           {activeTab === 'account' && (
             <>
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-6 flex items-center gap-3">
                   <User className="w-5 h-5 text-[#14861F]" />
                   Account Information
                 </h2>
@@ -1340,7 +1340,7 @@ export function ClientSettingsPage() {
                       <Mail className="w-5 h-5 text-[#6A716B]" />
                       <div>
                         <p className="text-sm text-[#6A716B]">Email</p>
-                        <p className="font-medium text-slate-900">{accountData.email}</p>
+                        <p className="font-medium text-[#0B0F0C]">{accountData.email}</p>
                       </div>
                     </div>
                   </div>
@@ -1357,7 +1357,7 @@ export function ClientSettingsPage() {
                               onChange={(e) => setNameDraft(e.target.value)}
                               autoFocus
                               maxLength={60}
-                              className="w-full sm:w-64 min-w-0 px-3 py-2 rounded-lg border border-emerald-300 focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium text-slate-900" aria-label="Text input" />
+                              className="w-full sm:w-64 min-w-0 px-3 py-2 rounded-lg border border-emerald-300 focus:border-[#14861F] focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium text-[#0B0F0C]" aria-label="Text input" />
                             <button
                               type="submit"
                               disabled={savingName}
@@ -1369,14 +1369,14 @@ export function ClientSettingsPage() {
                             <button
                               type="button"
                               onClick={cancelEditName}
-                              className="inline-flex items-center gap-1 px-3 py-2 bg-slate-200 text-[#0B0F0C] rounded-lg text-xs font-semibold hover:bg-slate-300 transition-colors"
+                              className="inline-flex items-center gap-1 px-3 py-2 bg-[#F7F6F2] text-[#0B0F0C] rounded-lg text-xs font-semibold hover:bg-slate-300 transition-colors"
                             >
                               <X className="w-4 h-4" />
                               Cancel
                             </button>
                           </form>
                         ) : (
-                          <p className="font-medium text-slate-900 flex flex-wrap items-center gap-3">
+                          <p className="font-medium text-[#0B0F0C] flex flex-wrap items-center gap-3">
                             {accountData.name || '—'}
                             {nameLock.locked ? (
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-amber-600 bg-amber-50 border border-amber-200 rounded-lg">
@@ -1401,7 +1401,7 @@ export function ClientSettingsPage() {
 
               {/* ── Change Email Address ── */}
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
                   <Mail className="w-5 h-5 text-[#14861F]" /> Change Email Address
                 </h2>
                 <p className="text-sm text-[#6A716B] mb-5">
@@ -1449,7 +1449,7 @@ export function ClientSettingsPage() {
 
               {/* ── Invite User ── */}
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
                   <UserPlus className="w-5 h-5 text-[#14861F]" /> Invite User
                 </h2>
                 <p className="text-sm text-[#6A716B] mb-5">
@@ -1509,7 +1509,7 @@ export function ClientSettingsPage() {
                               {inviteStatusIcon(inv.status)}
                             </div>
                             <div className="min-w-0">
-                              <p className="font-medium text-slate-900 text-sm truncate">{inv.email}</p>
+                              <p className="font-medium text-[#0B0F0C] text-sm truncate">{inv.email}</p>
                               <p className="text-xs text-[#6A716B] capitalize">
                                 {inv.role} · Invited {new Date(inv.created_at).toLocaleDateString()}
                               </p>
@@ -1557,7 +1557,7 @@ export function ClientSettingsPage() {
                       <User className="w-4 h-4 text-indigo-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Profile Trust</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Profile Trust</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">A complete profile with your name builds trust with freelancers. Make sure your information is up to date.</p>
                     </div>
                   </div>
@@ -1566,7 +1566,7 @@ export function ClientSettingsPage() {
                       <Mail className="w-4 h-4 text-indigo-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Email Notifications</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Email Notifications</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">All project updates and messages are sent to your email. Check the Notifications tab to customize alerts.</p>
                     </div>
                   </div>
@@ -1575,7 +1575,7 @@ export function ClientSettingsPage() {
                       <Shield className="w-4 h-4 text-indigo-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Account Security</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Account Security</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Keep your account secure by using a strong password and enabling two-factor authentication.</p>
                     </div>
                   </div>
@@ -1588,7 +1588,7 @@ export function ClientSettingsPage() {
           {activeTab === 'security' && (
             <div className="space-y-6">
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-6 flex items-center gap-3">
                   <Lock className="w-5 h-5 text-[#14861F]" /> Change Password
                 </h2>
                 <form onSubmit={handlePasswordChange} className="space-y-4">
@@ -1616,7 +1616,7 @@ export function ClientSettingsPage() {
                       onChange={(e) => setSignOutOthers(e.target.checked)}
                       className="w-4 h-4 text-[#14861F] rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
                     <div>
-                      <p className="font-medium text-slate-900 text-sm">Sign out all other sessions</p>
+                      <p className="font-medium text-[#0B0F0C] text-sm">Sign out all other sessions</p>
                       <p className="text-xs text-[#6A716B]">Log out every other device after the password change</p>
                     </div>
                   </label>
@@ -1627,7 +1627,7 @@ export function ClientSettingsPage() {
               </div>
 
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-4 flex items-center gap-3">
                   <Shield className="w-5 h-5 text-[#14861F]" /> Two-Factor Authentication
                 </h2>
                 <p className="text-[#0B0F0C] mb-4">Add an extra layer of security to your account</p>
@@ -1722,7 +1722,7 @@ export function ClientSettingsPage() {
                       <Lock className="w-4 h-4 text-amber-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Strong Passwords</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Strong Passwords</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Use at least 8 characters with a mix of letters, numbers, and special characters for maximum security.</p>
                     </div>
                   </div>
@@ -1731,7 +1731,7 @@ export function ClientSettingsPage() {
                       <Shield className="w-4 h-4 text-amber-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Enable 2FA</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Enable 2FA</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Two-factor authentication adds an extra layer of security to prevent unauthorized access to your account.</p>
                     </div>
                   </div>
@@ -1740,7 +1740,7 @@ export function ClientSettingsPage() {
                       <Eye className="w-4 h-4 text-amber-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Regular Updates</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Regular Updates</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Change your password regularly and never reuse passwords from other websites or services.</p>
                     </div>
                   </div>
@@ -1753,13 +1753,13 @@ export function ClientSettingsPage() {
           {activeTab === 'notifications' && (
             <>
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-6 flex items-center gap-3">
                   <Bell className="w-5 h-5 text-[#14861F]" /> Notification Preferences
                 </h2>
                 <div className="space-y-4">
                   {Object.entries(notifications).map(([key, value]) => (
                     <div key={key} className="p-4 border border-[#E6E3DB] rounded-xl">
-                      <p className="font-medium text-slate-900 mb-3 capitalize">{key}</p>
+                      <p className="font-medium text-[#0B0F0C] mb-3 capitalize">{key}</p>
                       <div className="flex gap-6">
                         {Object.entries(value).map(([type, enabled]) => (
                           <label key={type} className="flex items-center gap-3 cursor-pointer">
@@ -1789,7 +1789,7 @@ export function ClientSettingsPage() {
                       <Bell className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Stay Informed</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Stay Informed</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Enable notifications to stay updated on proposals, messages, and project milestones in real time.</p>
                     </div>
                   </div>
@@ -1798,7 +1798,7 @@ export function ClientSettingsPage() {
                       <Mail className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Email Alerts</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Email Alerts</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Never miss important updates. Email notifications ensure you're always in the loop even when offline.</p>
                     </div>
                   </div>
@@ -1807,7 +1807,7 @@ export function ClientSettingsPage() {
                       <Star className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Customize Alerts</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Customize Alerts</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">You have full control over which notifications you receive. Disable what's not relevant to your workflow.</p>
                     </div>
                   </div>
@@ -1820,7 +1820,7 @@ export function ClientSettingsPage() {
           {activeTab === 'privacy' && (
             <>
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-                <h2 className="font-display text-xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-6 flex items-center gap-3">
                   <Globe className="w-5 h-5 text-[#14861F]" /> Privacy Settings
                 </h2>
                 <div className="space-y-6">
@@ -1833,19 +1833,19 @@ export function ClientSettingsPage() {
                     </select>
                   </div>
                   <div className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
-                    <div><p className="font-medium text-slate-900">Allow Direct Messages</p><p className="text-sm text-[#0B0F0C]">Allow freelancers to contact you directly</p></div>
+                    <div><p className="font-medium text-[#0B0F0C]">Allow Direct Messages</p><p className="text-sm text-[#0B0F0C]">Allow freelancers to contact you directly</p></div>
                     <input type="checkbox" checked={privacy.allowDirectMessages} onChange={(e) => setPrivacy({ ...privacy, allowDirectMessages: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
                   </div>
                   <div className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
-                    <div><p className="font-medium text-slate-900">Show Online Status</p><p className="text-sm text-[#0B0F0C]">Let freelancers see when you're online</p></div>
+                    <div><p className="font-medium text-[#0B0F0C]">Show Online Status</p><p className="text-sm text-[#0B0F0C]">Let freelancers see when you're online</p></div>
                     <input type="checkbox" checked={privacy.showOnlineStatus} onChange={(e) => setPrivacy({ ...privacy, showOnlineStatus: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
                   </div>
                   <div className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
-                    <div><p className="font-medium text-slate-900">Show Total Spend</p><p className="text-sm text-[#0B0F0C]">Display your total platform spending on your profile</p></div>
+                    <div><p className="font-medium text-[#0B0F0C]">Show Total Spend</p><p className="text-sm text-[#0B0F0C]">Display your total platform spending on your profile</p></div>
                     <input type="checkbox" checked={privacy.showTotalSpend} onChange={(e) => setPrivacy({ ...privacy, showTotalSpend: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
                   </div>
                   <div className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
-                    <div><p className="font-medium text-slate-900">Show Active Projects</p><p className="text-sm text-[#0B0F0C]">Display your active projects on your profile</p></div>
+                    <div><p className="font-medium text-[#0B0F0C]">Show Active Projects</p><p className="text-sm text-[#0B0F0C]">Display your active projects on your profile</p></div>
                     <input type="checkbox" checked={privacy.showActiveProjects} onChange={(e) => setPrivacy({ ...privacy, showActiveProjects: e.target.checked })} className="w-5 h-5 text-[#14861F] rounded border-slate-300" aria-label="Checkbox" />
                   </div>
                   <div className="flex justify-end pt-4 border-t border-[#E6E3DB]">
@@ -1865,7 +1865,7 @@ export function ClientSettingsPage() {
                       <Globe className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Public vs Private</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Public vs Private</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Public profiles attract more freelancer applications. Switch to private if you prefer limited visibility.</p>
                     </div>
                   </div>
@@ -1874,7 +1874,7 @@ export function ClientSettingsPage() {
                       <Eye className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Online Status</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Online Status</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Showing your online status helps freelancers know when you're available for quick responses and interviews.</p>
                     </div>
                   </div>
@@ -1883,7 +1883,7 @@ export function ClientSettingsPage() {
                       <Shield className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Data Privacy</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Data Privacy</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Your data is encrypted and secure. We never share your personal information without your explicit consent.</p>
                     </div>
                   </div>
@@ -1897,7 +1897,7 @@ export function ClientSettingsPage() {
             <div className="space-y-6">
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="font-display text-xl font-bold text-slate-900 flex items-center gap-3">
+                  <h2 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-3">
                     <CreditCard className="w-5 h-5 text-[#14861F]" /> Payment Methods
                   </h2>
                   <button
@@ -1919,7 +1919,7 @@ export function ClientSettingsPage() {
                           <div className="flex items-center gap-3">
                             <CreditCard className="w-5 h-5 text-[#14861F]" />
                             <div>
-                              <span className="font-medium text-slate-900 text-sm">
+                              <span className="font-medium text-[#0B0F0C] text-sm">
                                 {card.card_network || 'Card'} •••• {card.card_last_four}
                               </span>
                               <span className="ml-2 text-xs bg-[#EAF5EA] text-[#14861F] px-1.5 py-0.5 rounded font-medium uppercase">
@@ -1966,7 +1966,7 @@ export function ClientSettingsPage() {
 
               {/* Other payment methods — UPI / Net Banking / Wallets at Razorpay checkout */}
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-                <h3 className="font-display text-base font-bold text-slate-900 mb-1 flex items-center gap-3">
+                <h3 className="font-display text-base font-bold text-[#0B0F0C] mb-1 flex items-center gap-3">
                   <Wallet className="w-5 h-5 text-[#14861F]" /> Other Payment Methods
                 </h3>
                 <p className="text-xs text-[#6A716B] mb-4">
@@ -1976,7 +1976,7 @@ export function ClientSettingsPage() {
                   <div className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-emerald-300 transition-all">
                     <div className="flex items-center gap-3 mb-1.5">
                       <Smartphone className="w-4 h-4 text-[#14861F]" />
-                      <span className="font-medium text-slate-900 text-sm">UPI</span>
+                      <span className="font-medium text-[#0B0F0C] text-sm">UPI</span>
                     </div>
                     <p className="text-xs text-[#6A716B] leading-relaxed">GPay, PhonePe, Paytm & all UPI apps. Instant, zero-fee for you.</p>
                     <span className="inline-flex mt-2 items-center gap-1 text-xs font-semibold text-[#14861F] bg-[#EAF5EA] px-2 py-0.5 rounded-full"><CheckCircle className="w-4 h-4" /> Available at checkout</span>
@@ -1984,7 +1984,7 @@ export function ClientSettingsPage() {
                   <div className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-emerald-300 transition-all">
                     <div className="flex items-center gap-3 mb-1.5">
                       <Landmark className="w-4 h-4 text-[#14861F]" />
-                      <span className="font-medium text-slate-900 text-sm">Net Banking</span>
+                      <span className="font-medium text-[#0B0F0C] text-sm">Net Banking</span>
                     </div>
                     <p className="text-xs text-[#6A716B] leading-relaxed">All major Indian banks — HDFC, SBI, ICICI, Axis & more.</p>
                     <span className="inline-flex mt-2 items-center gap-1 text-xs font-semibold text-[#14861F] bg-[#EAF5EA] px-2 py-0.5 rounded-full"><CheckCircle className="w-4 h-4" /> Available at checkout</span>
@@ -1992,7 +1992,7 @@ export function ClientSettingsPage() {
                   <div className="p-4 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50 hover:border-emerald-300 transition-all">
                     <div className="flex items-center gap-3 mb-1.5">
                       <Wallet className="w-4 h-4 text-[#14861F]" />
-                      <span className="font-medium text-slate-900 text-sm">Wallets</span>
+                      <span className="font-medium text-[#0B0F0C] text-sm">Wallets</span>
                     </div>
                     <p className="text-xs text-[#6A716B] leading-relaxed">Paytm Wallet, Amazon Pay, Mobikwik & other prepaid wallets.</p>
                     <span className="inline-flex mt-2 items-center gap-1 text-xs font-semibold text-[#14861F] bg-[#EAF5EA] px-2 py-0.5 rounded-full"><CheckCircle className="w-4 h-4" /> Available at checkout</span>
@@ -2014,7 +2014,7 @@ export function ClientSettingsPage() {
               </div>
 
               <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-                <h3 className="font-display text-base font-bold text-slate-900 mb-4 flex items-center gap-3">
+                <h3 className="font-display text-base font-bold text-[#0B0F0C] mb-4 flex items-center gap-3">
                   <Receipt className="w-5 h-5 text-[#14861F]" /> Billing History
                 </h3>
                 {billingLoading ? (
@@ -2029,14 +2029,14 @@ export function ClientSettingsPage() {
                             : <CreditCard className="w-4 h-4 text-[#14861F]" />}
                         </div>
                         <div className="flex-1 min-w-0 break-words">
-                          <p className="font-medium text-slate-900 text-sm truncate">{orderTypeLabel(order.order_type)}</p>
+                          <p className="font-medium text-[#0B0F0C] text-sm truncate">{orderTypeLabel(order.order_type)}</p>
                           <p className="text-xs text-[#6A716B]">
                             {order.description || 'Razorpay payment'} ·{' '}
                             {new Date(order.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                           </p>
                         </div>
                         <div className="text-right flex-shrink-0">
-                          <p className="font-semibold text-slate-900 text-sm">{formatCurrency(order.amount)}</p>
+                          <p className="font-semibold text-[#0B0F0C] text-sm">{formatCurrency(order.amount)}</p>
                           <span className={`inline-block mt-0.5 px-2 py-0.5 rounded-full text-xs font-medium uppercase ${orderStatusStyles[order.status] || orderStatusStyles.created}`}>
                             {order.status}
                           </span>
@@ -2061,7 +2061,7 @@ export function ClientSettingsPage() {
                       <CreditCard className="w-4 h-4 text-green-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Payment Methods</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Payment Methods</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Add multiple payment methods for flexibility. Set a default for automatic payments and transactions.</p>
                     </div>
                   </div>
@@ -2070,7 +2070,7 @@ export function ClientSettingsPage() {
                       <Star className="w-4 h-4 text-green-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Default Method</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Default Method</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">Your default payment method will be used for all automatic payments and subscription renewals.</p>
                     </div>
                   </div>
@@ -2079,7 +2079,7 @@ export function ClientSettingsPage() {
                       <Lock className="w-4 h-4 text-green-600" />
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-xs mb-1">Secure Billing</p>
+                      <p className="font-semibold text-[#0B0F0C] text-xs mb-1">Secure Billing</p>
                       <p className="text-xs text-[#6A716B] leading-relaxed">All payment information is encrypted and securely stored. We never share your financial details with third parties.</p>
                     </div>
                   </div>
@@ -2090,7 +2090,7 @@ export function ClientSettingsPage() {
           {/* Deletion Tab */}
           {activeTab === 'deletion' && (
             <div className="bg-white p-6 rounded-xl border border-[#E6E3DB]">
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+              <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-6 flex items-center gap-3">
                 <Trash2 className="w-5 h-5 text-red-500" />
                 Delete Account
               </h2>
@@ -2128,7 +2128,7 @@ export function ClientSettingsPage() {
                         onChange={(e) => setDeletionConfirm(e.target.checked ? 'DELETE' : '')}
                         className="mt-1 w-4 h-4 text-red-600 rounded border-slate-300 cursor-pointer" aria-label="Checkbox" />
                       <div>
-                        <p className="font-medium text-slate-900">I understand this action is irreversible</p>
+                        <p className="font-medium text-[#0B0F0C]">I understand this action is irreversible</p>
                         <p className="text-sm text-[#6A716B]">
                           I confirm that I want to permanently delete my account and all associated data
                         </p>
@@ -2167,7 +2167,7 @@ export function ClientSettingsPage() {
                   <div className="flex gap-3">
                     <button
                       onClick={() => { setDeletionStep('initial'); setDeletionConfirm(''); }}
-                      className="flex-1 px-6 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-slate-200 transition-all"
+                      className="flex-1 px-6 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-all"
                     >
                       Cancel
                     </button>
@@ -2186,7 +2186,7 @@ export function ClientSettingsPage() {
               {deletionStep === 'processing' && (
                 <div className="text-center py-8">
                   <Loader2 className="w-8 h-8 animate-spin text-red-600 mx-auto mb-4" />
-                  <p className="font-medium text-slate-900">Processing your deletion request...</p>
+                  <p className="font-medium text-[#0B0F0C]">Processing your deletion request...</p>
                 </div>
               )}
             </div>

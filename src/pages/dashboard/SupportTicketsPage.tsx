@@ -305,7 +305,7 @@ export default function SupportTicketsPage() {
             <Headphones className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">
               Support Tickets
               <InfoTip title="How support works" text="Open a ticket and keep one saved conversation with AI help and the human support team. Acknowledgement target: 1 hour. Target resolution: 24 hours. If more time is needed, we explain why and give a revised time. A ticket is resolved only when you confirm the fix or support records a verified resolution." />
             </h1>
@@ -332,7 +332,7 @@ export default function SupportTicketsPage() {
             <Headphones className="w-5 h-5" />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="font-display font-bold text-slate-900 flex flex-wrap items-center gap-2">
+            <h2 className="font-display font-bold text-[#0B0F0C] flex flex-wrap items-center gap-2">
               {isPro ? 'Priority support' : 'Basic support'}
               <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${isPro ? 'bg-amber-200 text-amber-900' : 'bg-[#F7F6F2] text-[#0B0F0C]'}`}>
                 {isPro ? 'Premium included' : 'Free plan'}
@@ -361,7 +361,7 @@ export default function SupportTicketsPage() {
       {showForm && (
         <div className="bg-white rounded-xl border border-[#E6E3DB] shadow-sm p-4">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-display text-lg font-bold text-slate-900">Submit a support request</h2>
+            <h2 className="font-display text-lg font-bold text-[#0B0F0C]">Submit a support request</h2>
             <button onClick={() => setShowForm(false)} className="text-[#6A716B] hover:text-[#0B0F0C]" aria-label="Close form">
               <ChevronUp className="w-5 h-5" />
             </button>
@@ -497,7 +497,7 @@ export default function SupportTicketsPage() {
           <div className="w-12 h-12 rounded-xl bg-[#EAF5EA] flex items-center justify-center mx-auto mb-3">
             <LifeBuoy className="w-6 h-6 text-[#14861F]" />
           </div>
-          <h3 className="font-display text-lg font-bold text-slate-900 mb-1">No tickets yet</h3>
+          <h3 className="font-display text-lg font-bold text-[#0B0F0C] mb-1">No tickets yet</h3>
           <p className="text-[#6A716B] text-xs mb-4 max-w-sm mx-auto">
             {isFreelancer
               ? "You have not submitted any support tickets. Basic support is included on the free plan."
@@ -530,7 +530,7 @@ export default function SupportTicketsPage() {
                       <MessageSquare className="w-5 h-5 text-[#6A716B]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-semibold text-slate-900 truncate">{ticket.subject}</h3>
+                      <h3 className="font-semibold text-[#0B0F0C] truncate">{ticket.subject}</h3>
                       <div className="flex items-center gap-x-3 gap-y-1 mt-1 text-xs text-[#6A716B] flex-wrap">
                         <span className="font-mono font-semibold text-[#0B0F0C]">{ticket.ticket_ref || ticket.id.slice(0, 8).toUpperCase()}</span>
                         <span className={`px-2 py-0.5 rounded-full font-medium ${status.color}`}>{status.label}</span>

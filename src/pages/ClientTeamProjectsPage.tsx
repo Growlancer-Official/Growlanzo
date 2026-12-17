@@ -46,7 +46,7 @@ export function ClientTeamProjectsPage() {
             <Users className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Team Projects <InfoTip title="How team projects work" text="Each role gets its own independent contract (own escrow / milestones / dispute). One member's issue never affects the rest of the team. Commission (5%) is withheld from each freelancer's payout per contract — never added to your total, and there is no separate team fee." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Team Projects <InfoTip title="How team projects work" text="Each role gets its own independent contract (own escrow / milestones / dispute). One member's issue never affects the rest of the team. Commission (5%) is withheld from each freelancer's payout per contract — never added to your total, and there is no separate team fee." /></h1>
           <p className="text-[#0B0F0C] mt-1">
             Hire a whole team for bigger projects — each freelancer has their own separately funded escrow.
           </p>
@@ -89,7 +89,7 @@ export function ClientTeamProjectsPage() {
               >
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="min-w-0">
-                    <h3 className="font-semibold text-slate-900 group-hover:text-violet-700">{p.title}</h3>
+                    <h3 className="font-semibold text-[#0B0F0C] group-hover:text-violet-700">{p.title}</h3>
                     <p className="text-sm text-[#6A716B] mt-0.5 truncate">{p.description || 'No description'}</p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">

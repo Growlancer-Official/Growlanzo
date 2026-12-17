@@ -104,7 +104,7 @@ export function ClientContestCreatePage() {
           <Trophy className="w-5 h-5 text-white" />
         </div>
         <div>
-          <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Create Contest <InfoTip title="Tips for a successful contest" text="Set a clear brief with specific deliverables so freelancers know exactly what to submit. A fair prize attracts quality entries — 2nd/3rd prizes are optional but encourage more submissions. The deadline controls how long entries are accepted, then you review and award the winner. Skills shown help freelancers decide if they're a fit." /></h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Create Contest <InfoTip title="Tips for a successful contest" text="Set a clear brief with specific deliverables so freelancers know exactly what to submit. A fair prize attracts quality entries — 2nd/3rd prizes are optional but encourage more submissions. The deadline controls how long entries are accepted, then you review and award the winner. Skills shown help freelancers decide if they're a fit." /></h1>
           <p className="text-[#6A716B] text-xs">Post a design or development contest and receive competing submissions</p>
         </div>
       </div>
@@ -114,7 +114,7 @@ export function ClientContestCreatePage() {
       <form onSubmit={handleSubmit} className="space-y-3">
         {/* Basic Information */}
         <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
             <FileText className="w-4 h-4 text-[#14861F]" />
             Contest Details
           </h2>
@@ -179,7 +179,7 @@ export function ClientContestCreatePage() {
 
         {/* Prize & Timeline */}
         <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
             <IndianRupee className="w-4 h-4 text-[#14861F]" />
             Prizes & Timeline
           </h2>
@@ -245,11 +245,11 @@ export function ClientContestCreatePage() {
                     </div>
                     <div>
                       <dt className="text-[#0B0F0C]">Winners receive (95%)</dt>
-                      <dd className="font-bold text-slate-900">{currencySymbol()}{(contestPrizePool(preview) - contestPlatformFee(preview)).toLocaleString()}</dd>
+                      <dd className="font-bold text-[#0B0F0C]">{currencySymbol()}{(contestPrizePool(preview) - contestPlatformFee(preview)).toLocaleString()}</dd>
                     </div>
                     <div>
                       <dt className="text-[#0B0F0C]">Platform fee (5%)</dt>
-                      <dd className="font-bold text-slate-900">{currencySymbol()}{contestPlatformFee(preview).toLocaleString()}</dd>
+                      <dd className="font-bold text-[#0B0F0C]">{currencySymbol()}{contestPlatformFee(preview).toLocaleString()}</dd>
                     </div>
                   </dl>
                   <p className="mt-2 text-xs text-[#0B0F0C]">
@@ -292,7 +292,7 @@ export function ClientContestCreatePage() {
 
         {/* Skills */}
         <div className="bg-white p-4 rounded-xl border border-[#E6E3DB]">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+          <h2 className="font-display text-xl font-bold text-[#0B0F0C] mb-2 flex items-center gap-3">
             <Tag className="w-4 h-4 text-[#14861F]" />
             Required Skills
           </h2>

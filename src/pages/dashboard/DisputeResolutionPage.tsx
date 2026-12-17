@@ -284,7 +284,7 @@ export function DisputeResolutionPage() {
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-2">
             <div>
               <div className="flex items-center gap-1.5 mb-2">
-                <h2 className="text-xl font-bold text-slate-900">Dispute #{selectedDispute.id.slice(0, 8)}</h2>
+                <h2 className="text-xl font-bold text-[#0B0F0C]">Dispute #{selectedDispute.id.slice(0, 8)}</h2>
                 {getStatusBadge(selectedDispute.status, (selectedDispute as any).decision)}
               </div>
               <p className="text-[#6A716B] text-sm">
@@ -326,13 +326,13 @@ export function DisputeResolutionPage() {
 
         {/* Description */}
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-6 shadow-sm">
-          <h3 className="font-semibold text-slate-900 mb-2">Description</h3>
+          <h3 className="font-semibold text-[#0B0F0C] mb-2">Description</h3>
           <p className="text-[#0B0F0C] text-sm leading-relaxed">
             {selectedDispute.description || 'No description provided.'}
           </p>
           {(selectedDispute as any).desired_outcome && (
             <>
-              <h4 className="font-semibold text-slate-900 mt-4 mb-1">Desired Outcome</h4>
+              <h4 className="font-semibold text-[#0B0F0C] mt-4 mb-1">Desired Outcome</h4>
               <p className="text-[#0B0F0C] text-sm leading-relaxed">
                 {(selectedDispute as any).desired_outcome as string}
               </p>
@@ -353,7 +353,7 @@ export function DisputeResolutionPage() {
               ) : (
                 <XCircle className="w-4 h-4 text-rose-500" />
               )}
-              <h3 className="font-semibold text-slate-900">
+              <h3 className="font-semibold text-[#0B0F0C]">
                 {selectedDispute.status === 'cancelled' ? 'Dispute Dismissed' : 'Resolution Outcome'}
               </h3>
               {getStatusBadge(selectedDispute.status, (selectedDispute as any).decision)}
@@ -378,7 +378,7 @@ export function DisputeResolutionPage() {
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-6 shadow-sm">
           <div className="flex items-center gap-3 mb-2">
             <MessageCircle className="w-4 h-4 text-[#6A716B]" />
-            <h3 className="font-semibold text-slate-900">Discussion Thread</h3>
+            <h3 className="font-semibold text-[#0B0F0C]">Discussion Thread</h3>
           </div>
 
           {messages.length === 0 ? (
@@ -455,7 +455,7 @@ export function DisputeResolutionPage() {
             <Scale className="w-4 h-4 text-white" />
           </div>
           <div>
-          <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Dispute Resolution <InfoTip title="How dispute resolution works" text="A dispute freezes the escrow money until our review team decides the case — funds are never moved without a decision. You can message and upload evidence in the meantime. Once decided, one of these outcomes happens automatically: full release to freelancer, full refund to client, or a fair split." /></h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Dispute Resolution <InfoTip title="How dispute resolution works" text="A dispute freezes the escrow money until our review team decides the case — funds are never moved without a decision. You can message and upload evidence in the meantime. Once decided, one of these outcomes happens automatically: full release to freelancer, full refund to client, or a fair split." /></h1>
           <p className="text-[#6A716B] mt-1">
             Track and manage your contract disputes
           </p>
@@ -492,7 +492,7 @@ export function DisputeResolutionPage() {
         </div>
         <div className="bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl p-4">
           <Ban className="w-4 h-4 text-[#0B0F0C] mb-2" />
-          <p className="text-xs font-bold text-slate-900 mb-1">Dismissed — No Wrongdoing</p>
+          <p className="text-xs font-bold text-[#0B0F0C] mb-1">Dismissed — No Wrongdoing</p>
           <p className="text-xs text-[#0B0F0C] leading-relaxed">Work resumes normally — escrow stays locked to the contract for the agreed payment.</p>
         </div>
       </div>
@@ -503,7 +503,7 @@ export function DisputeResolutionPage() {
           <div className="w-16 h-16 bg-[#EAF5EA] rounded-full flex items-center justify-center mx-auto mb-2">
             <Shield className="w-8 h-8 text-emerald-500" />
           </div>
-          <h3 className="text-lg font-semibold text-slate-900 mb-2">No Disputes</h3>
+          <h3 className="text-lg font-semibold text-[#0B0F0C] mb-2">No Disputes</h3>
           <p className="text-[#6A716B] text-sm max-w-sm mx-auto mb-3">
             You have no disputes on your contracts. If an issue arises, you can raise a
             dispute directly from the contract workspace.
@@ -563,7 +563,7 @@ export function DisputeResolutionPage() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5 mb-1.5">
-                          <h3 className="font-semibold text-slate-900">
+                          <h3 className="font-semibold text-[#0B0F0C]">
                             Dispute #{dispute.id.slice(0, 8)}
                           </h3>
                           {getStatusBadge(dispute.status, (dispute as any).decision)}

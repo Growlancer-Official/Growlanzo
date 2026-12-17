@@ -44,7 +44,7 @@ function LessonBody({ text }: { text: string }) {
     const parts = value.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean);
     return parts.map((part, index) => {
       if (part.startsWith('**') && part.endsWith('**')) {
-        return <strong key={index} className="font-semibold text-slate-900">{part.slice(2, -2)}</strong>;
+        return <strong key={index} className="font-semibold text-[#0B0F0C]">{part.slice(2, -2)}</strong>;
       }
       if (part.startsWith('`') && part.endsWith('`')) {
         return <code key={index} className="rounded bg-[#F7F6F2] px-1 py-0.5 text-[0.85em] text-[#0B0F0C]">{part.slice(1, -1)}</code>;
@@ -206,7 +206,7 @@ export function CourseDetailPage() {
     return (
       <div className="rounded-xl border border-[#E6E3DB] bg-white p-10 text-center">
         <BookOpen className="w-8 h-8 text-slate-300 mx-auto" />
-        <h1 className="mt-3 font-display text-lg font-bold text-slate-900">Course not found</h1>
+        <h1 className="mt-3 font-display text-lg font-bold text-[#0B0F0C]">Course not found</h1>
         <p className="mt-1 text-sm text-[#6A716B]">This course may have been unpublished or the link is wrong.</p>
         <Link to="/dashboard/courses" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
           <ArrowLeft className="w-4 h-4" /> Back to courses
@@ -243,7 +243,7 @@ export function CourseDetailPage() {
           <span className="inline-flex items-center gap-1 text-[11px] text-[#6A716B]"><BookOpen className="w-3.5 h-3.5" /> {lessons} lessons</span>
           <span className="inline-flex items-center gap-1 text-[11px] text-[#6A716B]"><Clock className="w-3.5 h-3.5" /> {totalMinutes(course)} min</span>
         </div>
-        <h1 className="mt-2 font-display text-xl font-bold text-slate-900">{course.title}</h1>
+        <h1 className="mt-2 font-display text-xl font-bold text-[#0B0F0C]">{course.title}</h1>
         <p className="mt-1 text-sm text-[#0B0F0C] leading-relaxed">{course.description}</p>
 
         <div className="mt-4 rounded-xl bg-[#F7F6F2] p-3">
@@ -303,7 +303,7 @@ export function CourseDetailPage() {
                     {moduleIndex + 1}
                   </span>
                   <div className="min-w-0">
-                    <h2 className="font-display text-sm font-bold text-slate-900">{module.title}</h2>
+                    <h2 className="font-display text-sm font-bold text-[#0B0F0C]">{module.title}</h2>
                     <p className="text-[11px] text-[#6A716B]">{module.summary}</p>
                   </div>
                 </div>
@@ -378,7 +378,7 @@ export function CourseDetailPage() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#14861F]" />
             <div>
-              <h2 className="font-display text-sm font-bold text-slate-900">Final test</h2>
+              <h2 className="font-display text-sm font-bold text-[#0B0F0C]">Final test</h2>
               <p className="text-[11px] text-[#6A716B]">
                 80% to pass. Graded on the server, 3 attempts per day, 10 minutes between attempts.
               </p>
@@ -436,7 +436,7 @@ export function CourseDetailPage() {
               return (
                 <fieldset key={question.id} className="rounded-lg border border-[#E6E3DB] p-3">
                   <legend className="px-1 text-xs font-semibold text-[#6A716B]">Question {index + 1}</legend>
-                  <p className="text-sm font-medium text-slate-900">{question.prompt}</p>
+                  <p className="text-sm font-medium text-[#0B0F0C]">{question.prompt}</p>
                   <div className="mt-2 space-y-1.5">
                     {question.options.map((option, optionIndex) => (
                       <label
@@ -502,7 +502,7 @@ export function CourseDetailPage() {
 
       {completed && (
         <div className="rounded-xl border border-[#C9E6CC] bg-white p-4 text-sm text-[#0B0F0C]">
-          <span className="font-semibold text-slate-900">Verified.</span> This course is on your public profile
+          <span className="font-semibold text-[#0B0F0C]">Verified.</span> This course is on your public profile
           with your test score and study time. Keep your skills current from{' '}
           <Link to="/dashboard/profile" className="font-semibold text-[#14861F] underline">your profile</Link>.
         </div>

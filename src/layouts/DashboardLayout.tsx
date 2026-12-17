@@ -735,7 +735,7 @@ export function DashboardLayout() {
             {/* Notifications */}
             <NotificationsPanel />
 
-            <div className="hidden sm:block h-8 w-px bg-slate-200"></div>
+            <div className="hidden sm:block h-8 w-px bg-[#F7F6F2]"></div>
 
             {/* User Menu */}
             <button aria-label="Open account menu" className="flex items-center justify-center gap-1 sm:gap-3 min-h-11 min-w-11 pl-1 pr-1 sm:pr-3 py-1 hover:bg-[#F7F6F2] rounded-full transition-all group">

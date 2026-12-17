@@ -165,7 +165,7 @@ export function PortfolioPage() {
             <Image className="w-4 h-4 text-white" />
           </div>
           <div>
-          <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">Portfolio <InfoTip title="Showcase work that wins clients" text="Add 3-5 of your best completed projects with clear titles and descriptions — clients view this on your public profile before contacting you. Feature your standout work with the star button. Updates appear on your public profile in real time." /></h1>
+          <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Portfolio <InfoTip title="Showcase work that wins clients" text="Add 3-5 of your best completed projects with clear titles and descriptions — clients view this on your public profile before contacting you. Feature your standout work with the star button. Updates appear on your public profile in real time." /></h1>
           <p className="text-[#6A716B] mt-1">Showcase your best work to potential clients</p>
           </div>
         </div>
@@ -185,7 +185,7 @@ export function PortfolioPage() {
       {showForm && (
         <div className="bg-white rounded-xl border border-[#E6E3DB] p-6 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-xl font-semibold text-slate-900">
+            <h2 className="text-xl font-semibold text-[#0B0F0C]">
               {editingId ? 'Edit Project' : 'New Project'}
             </h2>
             <button onClick={resetForm} aria-label="Reset form" className="text-[#6A716B] hover:text-[#0B0F0C] transition-colors">
@@ -389,7 +389,7 @@ export function PortfolioPage() {
 
               {/* Info */}
               <div className="p-5">
-                <h3 className="font-semibold text-slate-900 mb-1 line-clamp-3">{item.title}</h3>
+                <h3 className="font-semibold text-[#0B0F0C] mb-1 line-clamp-3">{item.title}</h3>
                 {item.description && (
                   <p className="text-sm text-[#6A716B] mb-3 line-clamp-4">{item.description}</p>
                 )}
@@ -465,7 +465,7 @@ export function PortfolioPage() {
               />
             )}
             <div className="p-3">
-              <h3 className="text-xl font-semibold text-slate-900">{items[previewIndex].title}</h3>
+              <h3 className="text-xl font-semibold text-[#0B0F0C]">{items[previewIndex].title}</h3>
               {items[previewIndex].description && (
                 <p className="text-[#6A716B] mt-2">{items[previewIndex].description}</p>
               )}

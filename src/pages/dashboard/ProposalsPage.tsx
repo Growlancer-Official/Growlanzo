@@ -212,7 +212,7 @@ export function ProposalsPage() {
             <FileText className="w-4 h-4 text-white" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">My Proposals <InfoTip title="What each status means" text="Pending Review — the client hasn't responded yet. Accepted — the client selected your proposal; a contract is created from this workspace. Hired — escrow is ready to be funded and work has started. You can withdraw a pending proposal anytime, but once accepted it's locked in." /></h1>
+            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">My Proposals <InfoTip title="What each status means" text="Pending Review — the client hasn't responded yet. Accepted — the client selected your proposal; a contract is created from this workspace. Hired — escrow is ready to be funded and work has started. You can withdraw a pending proposal anytime, but once accepted it's locked in." /></h1>
             <p className="text-[#6A716B]">
               {proposals.length} proposal{proposals.length !== 1 ? 's' : ''} submitted
             </p>
@@ -357,7 +357,7 @@ export function ProposalsPage() {
                   {/* Project Info */}
                   <div className="flex-1">
                     <div className="flex items-center gap-1.5 mb-3">
-                      <h3 className="font-display text-xl font-bold text-slate-900">
+                      <h3 className="font-display text-xl font-bold text-[#0B0F0C]">
                         {proposal.project?.title || 'Project'}
                       </h3>
                       {getStatusBadge(proposal.status)}
@@ -402,19 +402,19 @@ export function ProposalsPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-2">
                       <div className="p-3 bg-[#EAF5EA] rounded-xl border border-[#C9E6CC]">
                         <p className="text-xs text-[#14861F] mb-1 font-medium">Your Rate</p>
-                        <p className="text-xl font-bold text-slate-900">
+                        <p className="text-xl font-bold text-[#0B0F0C]">
                           {proposal.proposed_rate ? formatCurrency(proposal.proposed_rate) : 'N/A'}
                         </p>
                       </div>
                       <div className="p-3 bg-[#F7F6F2] rounded-xl">
                         <p className="text-xs text-[#6A716B] mb-1">Duration</p>
-                        <p className="text-xl font-bold text-slate-900">
+                        <p className="text-xl font-bold text-[#0B0F0C]">
                           {proposal.estimated_duration} days
                         </p>
                       </div>
                       <div className="p-3 bg-[#F7F6F2] rounded-xl">
                         <p className="text-xs text-[#6A716B] mb-1">Client Budget</p>
-                        <p className="text-xl font-bold text-slate-900">
+                        <p className="text-xl font-bold text-[#0B0F0C]">
                           {formatBudgetRange(proposal.project?.budget_min, proposal.project?.budget_max)}
                         </p>
                       </div>
@@ -498,7 +498,7 @@ export function ProposalsPage() {
           <div className="w-20 h-20 bg-[#F7F6F2] rounded-full flex items-center justify-center mx-auto mb-2">
             <FileText className="w-7 h-7 text-[#6A716B]" />
           </div>
-          <h3 className="font-display text-xl font-bold text-slate-900 mb-2">
+          <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
             {activeTab === 'pending'
               ? 'No pending proposals'
               : activeTab === 'accepted'
