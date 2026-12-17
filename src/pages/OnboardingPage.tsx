@@ -736,8 +736,8 @@ export function OnboardingPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-2">
                   {[
-                    { icon: User, label: isFreelancer ? 'Your Profile' : 'Company Info', color: 'bg-blue-100 text-blue-600' },
-                    { icon: Briefcase, label: isFreelancer ? 'Your Skills' : 'Your Industry', color: 'bg-purple-100 text-purple-600' },
+                    { icon: User, label: isFreelancer ? 'Your Profile' : 'Company Info', color: 'bg-[#F7F6F2] text-[#0B0F0C]' },
+                    { icon: Briefcase, label: isFreelancer ? 'Your Skills' : 'Your Industry', color: 'bg-[#F7F6F2] text-[#0B0F0C]' },
                     { icon: CheckCircle, label: 'Ready to Start', color: 'bg-emerald-100 text-emerald-600' },
                   ].map((item, i) => (
                     <div key={i} className={`flex items-center gap-3 p-3 rounded-xl ${item.color} text-sm font-medium`}>
@@ -762,7 +762,7 @@ export function OnboardingPage() {
             {step === 'profile' && (
               <div>
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-[#F7F6F2] text-[#0B0F0C] flex items-center justify-center">
                     <User className="w-6 h-6" />
                   </div>
                   <div>
@@ -1293,7 +1293,7 @@ export function OnboardingPage() {
             {step === 'skills' && (
               <div>
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-[#F7F6F2] text-[#0B0F0C] flex items-center justify-center">
                     <Briefcase className="w-6 h-6" />
                   </div>
                   <div>
@@ -1586,7 +1586,7 @@ export function OnboardingPage() {
               <X className="w-5 h-5 text-slate-400" />
             </button>
 
-            <div className="flex items-center justify-center w-16 h-16 bg-orange-100 rounded-xl mb-3 mx-auto">
+            <div className="flex items-center justify-center w-16 h-16 bg-[#F7F6F2] rounded-xl mb-3 mx-auto">
               <AlertTriangle className="w-8 h-8 text-orange-600" />
             </div>
 

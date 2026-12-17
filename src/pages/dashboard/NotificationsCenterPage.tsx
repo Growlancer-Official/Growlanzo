@@ -417,7 +417,7 @@ export function NotificationsCenterPage() {
                 <tab.icon className="w-4 h-4" />
                 {tab.label}
                 {tab.id === 'unread' && unreadCount > 0 && (
-                  <span className="w-4 h-4 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center">
+                  <span className="w-4 h-4 bg-[#0B0F0C] text-white text-xs rounded-full flex items-center justify-center">
                     {unreadCount > 99 ? '99+' : unreadCount}
                   </span>
                 )}
@@ -499,7 +499,7 @@ export function NotificationsCenterPage() {
           <div className="p-4 border-t border-[#E6E3DB] from-slate-50 to-emerald-50/60">
             <button
               onClick={handleRequestPushPermission}
-              className="w-full flex items-center justify-center gap-3 text-xs font-medium text-[#0B0F0C] hover:text-blue-600 py-2 rounded-xl hover:bg-blue-50 transition-colors"
+              className="w-full flex items-center justify-center gap-3 text-xs font-medium text-[#0B0F0C] hover:text-[#0B0F0C] py-2 rounded-xl hover:bg-blue-50 transition-colors"
             >
               <Smartphone className="w-4 h-4" />
               Enable push notifications for real-time alerts

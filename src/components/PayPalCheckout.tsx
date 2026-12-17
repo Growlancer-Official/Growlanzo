@@ -150,7 +150,7 @@ export function PayPalCheckout({
       <button
         onClick={handlePayPalClick}
         disabled={isLoading}
-        className="w-full py-4 px-6 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-3"
+        className="w-full py-4 px-6 bg-[#0B0F0C] hover:bg-blue-700 disabled:bg-blue-300 text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-3"
       >
         {isLoading ? (
           <>

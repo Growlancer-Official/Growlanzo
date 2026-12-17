@@ -621,9 +621,9 @@ export function OverviewPage() {
                   <div key={activity.id} className="flex items-start gap-3.5 p-1.5 hover:bg-[#F7F6F2] rounded-lg transition-colors">
                     <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
                       activity.type === 'contract' ? 'bg-[#EAF5EA] text-[#14861F]' :
-                      activity.type === 'proposal' ? 'bg-blue-100 text-blue-600' :
-                      activity.type === 'project' ? 'bg-orange-100 text-orange-600' :
-                      'bg-purple-100 text-purple-600'
+                      activity.type === 'proposal' ? 'bg-[#F7F6F2] text-[#0B0F0C]' :
+                      activity.type === 'project' ? 'bg-[#F7F6F2] text-[#0B0F0C]' :
+                      'bg-[#F7F6F2] text-[#0B0F0C]'
                     }`}>
                       <activity.icon className="w-4 h-4" />
                     </div>
@@ -887,7 +887,7 @@ export function OverviewPage() {
 
         <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
           <div className="flex items-center gap-3 mb-1.5">
-            <div className="h-7 w-7 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
+            <div className="h-7 w-7 rounded-lg bg-[#F7F6F2] flex items-center justify-center shrink-0">
               <Headphones className="w-4 h-4 text-orange-600" />
             </div>
             <div>

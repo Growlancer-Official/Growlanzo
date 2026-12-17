@@ -360,7 +360,7 @@ export function ClientDashboardLayout() {
                       <span className="font-medium text-sm">{link.label}</span>
                       {badgeCount && (
                         <span className={`ml-auto text-white text-[10px] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center font-bold ${
-                          link.id === 'notifications' ? 'bg-[#14861F]' : 'bg-orange-500'
+                          link.id === 'notifications' ? 'bg-[#14861F]' : 'bg-[#0B0F0C]'
                         }`}>
                           {badgeCount}
                         </span>
@@ -501,7 +501,7 @@ export function ClientDashboardLayout() {
                     <span className="font-medium text-sm">{link.label}</span>
                     {badgeCount && (
                       <span className={`ml-auto text-white text-[10px] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center font-bold ${
-                        link.id === 'notifications' ? 'bg-[#14861F]' : 'bg-orange-500'
+                        link.id === 'notifications' ? 'bg-[#14861F]' : 'bg-[#0B0F0C]'
                       }`}>
                         {badgeCount}
                       </span>

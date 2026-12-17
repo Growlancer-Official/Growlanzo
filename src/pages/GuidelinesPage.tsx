@@ -113,7 +113,7 @@ export function GuidelinesPage() {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-12">
         <div className="bg-violet-50 border border-violet-200 rounded-[2rem] p-3 ">
           <div className="flex items-center gap-3 mb-3">
-            <div className="h-10 w-10 rounded-xl bg-violet-100 flex items-center justify-center flex-shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#F7F6F2] flex items-center justify-center flex-shrink-0">
               <Compass className="w-5 h-5 text-violet-700" />
             </div>
             <h2 className="font-bold text-violet-950 text-sm">Team Projects — Independent Engagements</h2>

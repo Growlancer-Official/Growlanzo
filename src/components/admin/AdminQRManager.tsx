@@ -440,7 +440,7 @@ This will remove the QR code permanently with NO WAY TO RECOVER! The credential 
                   Regenerate QR
                 </button>
                 <button onClick={handleReplace} disabled={!!actionLoading}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-violet-600 text-white text-sm font-bold hover:bg-violet-700 disabled:opacity-50 transition-all">
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0B0F0C] text-white text-sm font-bold hover:bg-violet-700 disabled:opacity-50 transition-all">
                   {actionLoading === 'replace' ? <Loader2 className="w-5 h-5 animate-spin" /> : <RefreshCw className="w-5 h-5" />}
                   Replace QR (with new)
                 </button>

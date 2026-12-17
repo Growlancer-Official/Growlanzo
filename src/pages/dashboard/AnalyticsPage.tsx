@@ -299,7 +299,7 @@ export function AnalyticsPage() {
                 <p className="text-xl font-bold text-violet-600">{data.newMatches}</p>
                 <p className="text-sm text-violet-600/70">New Matches</p>
               </div>
-              <div className="bg-orange-500 rounded-xl p-4">
+              <div className="bg-[#0B0F0C] rounded-xl p-4">
                 <p className="text-xl font-bold text-blue-600">{data.totalMatches}</p>
                 <p className="text-sm text-blue-600/70">Total Matches</p>
               </div>

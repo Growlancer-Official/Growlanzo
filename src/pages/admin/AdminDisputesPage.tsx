@@ -455,7 +455,7 @@ export function AdminDisputesPage() {
                   </div>
                 ) : (
                   <button onClick={() => detailDispute.contract?.frozen_at ? void handleFreeze() : setShowFreezeInput(true)}
-                    className={'w-full py-2.5 rounded-xl text-[10px] font-bold uppercase flex items-center justify-center gap-1 transition-all ' + (detailDispute.contract?.frozen_at ? 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20' : 'bg-blue-500/10 text-blue-400 hover:bg-blue-500/20')}>
+                    className={'w-full py-2.5 rounded-xl text-[10px] font-bold uppercase flex items-center justify-center gap-1 transition-all ' + (detailDispute.contract?.frozen_at ? 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20' : 'bg-[#0B0F0C]/10 text-blue-400 hover:bg-[#0B0F0C]/20')}>
                     {detailDispute.contract?.frozen_at ? <><Unlock className="w-3 h-3" /> Unfreeze Contract</> : <><Snowflake className="w-3 h-3" /> Freeze Contract + Wallets</>}
                   </button>
                 )}

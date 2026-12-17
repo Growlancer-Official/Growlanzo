@@ -30,7 +30,7 @@ const TONE_MAP: Record<Tone, { icon: LucideIcon; wrap: string; iconWrap: string;
   tip: {
     icon: Lightbulb,
     wrap: 'bg-amber-50 border-amber-200',
-    iconWrap: 'bg-amber-100 text-amber-600',
+    iconWrap: 'bg-[#F7F6F2] text-[#0B0F0C]',
     titleClass: 'text-amber-900',
     textClass: 'text-amber-800',
   },

@@ -327,7 +327,7 @@ export function SubscriptionPayPalPayment({
         <button
           onClick={handleWalletPay}
           disabled={walletPaying || (walletBalance !== null && walletBalance < planPrice)}
-          className="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-3"
+          className="w-full py-3 px-4 bg-[#0B0F0C] hover:bg-blue-700 disabled:bg-blue-300 text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-3"
         >
           {walletPaying ? (
             <>

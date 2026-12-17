@@ -469,7 +469,7 @@ export function ClientProjectsPage() {
       {showCloseModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="bg-white rounded-xl  max-w-md w-full p-6">
-            <div className="flex items-center justify-center w-16 h-16 bg-orange-100 rounded-xl mb-2.5 mx-auto">
+            <div className="flex items-center justify-center w-16 h-16 bg-[#F7F6F2] rounded-xl mb-2.5 mx-auto">
               <AlertTriangle className="w-8 h-8 text-orange-600" />
             </div>
             <h3 className="text-xl font-bold text-[#0B0F0C] text-center mb-2">Close Project</h3>
@@ -533,7 +533,7 @@ export function ClientProjectsPage() {
       {showReopenModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="bg-white rounded-xl  max-w-md w-full p-6">
-            <div className="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-xl mb-2.5 mx-auto">
+            <div className="flex items-center justify-center w-16 h-16 bg-[#F7F6F2] rounded-xl mb-2.5 mx-auto">
               <RefreshCw className="w-8 h-8 text-blue-600" />
             </div>
             <h3 className="text-xl font-bold text-[#0B0F0C] text-center mb-2">Reopen Project</h3>

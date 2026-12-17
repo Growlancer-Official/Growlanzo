@@ -136,14 +136,14 @@ export function AdminWaitlistPage() {
           <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">Total Signups</p>
         </div>
         <div className="bg-slate-800/60 rounded-2xl p-5 border border-white/10 ">
-          <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-3">
+          <div className="w-10 h-10 rounded-xl bg-[#0B0F0C]/10 text-blue-400 flex items-center justify-center mb-3">
             <Globe className="w-5 h-5" />
           </div>
           <p className="text-2xl font-bold text-white">{totalCountries}</p>
           <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">Countries Reached</p>
         </div>
         <div className="bg-slate-800/60 rounded-2xl p-5 border border-white/10 ">
-          <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3">
+          <div className="w-10 h-10 rounded-xl bg-[#0B0F0C]/10 text-purple-400 flex items-center justify-center mb-3">
             <MapPin className="w-5 h-5" />
           </div>
           <p className="text-2xl font-bold text-white truncate">{topCountry}</p>

@@ -613,7 +613,7 @@ export function ClientPaymentsPage() {
             <h3 className="text-[#6A716B] text-xs font-bold uppercase tracking-widest">
               In Escrow
             </h3>
-            <div className="h-10 w-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
+            <div className="h-10 w-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0B0F0C]">
               <CreditCard className="w-4 h-4" />
             </div>
           </div>
@@ -631,7 +631,7 @@ export function ClientPaymentsPage() {
             <h3 className="text-[#6A716B] text-xs font-bold uppercase tracking-widest">
               Refunds
             </h3>
-            <div className="h-10 w-10 rounded-xl bg-[#F7F6F2] flex items-center justify-center text-orange-600">
+            <div className="h-10 w-10 rounded-xl bg-[#F7F6F2] flex items-center justify-center text-[#0B0F0C]">
               <ArrowDownLeft className="w-4 h-4" />
             </div>
           </div>

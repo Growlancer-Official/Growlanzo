@@ -49,7 +49,7 @@ export function ConfirmModal({
       button: 'bg-red-600 hover:bg-red-700 focus:ring-red-500',
     },
     warning: {
-      iconBg: 'bg-amber-100 text-amber-600',
+      iconBg: 'bg-[#F7F6F2] text-[#0B0F0C]',
       Icon: AlertTriangle,
       button: 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500',
     },

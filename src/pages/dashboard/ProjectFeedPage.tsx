@@ -1087,7 +1087,7 @@ export function ProjectFeedPage() {
         </>
       ) : !hasProfile ? (
         <div className="bg-white rounded-xl p-12 border border-[#E6E3DB] text-center max-w-2xl mx-auto">
-          <div className="w-20 h-20 bg-violet-50 text-violet-600 rounded-full flex items-center justify-center mx-auto mb-3">
+          <div className="w-20 h-20 bg-violet-50 text-[#0B0F0C] rounded-full flex items-center justify-center mx-auto mb-3">
             <Sparkles className="w-10 h-10 animate-pulse" />
           </div>
           <h3 className="font-display text-2xl font-bold text-[#0B0F0C] mb-3">

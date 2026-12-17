@@ -915,7 +915,7 @@ export function AdminInternshipsPage() {
                   {app.status === 'interview_scheduled' && (
                     <div className="p-4 rounded-xl flex items-center justify-between" style={{ background: 'rgba(124, 58, 237, 0.05)', border: '1px solid rgba(124, 58, 237, 0.2)' }}>
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-lg bg-purple-500/10 flex items-center justify-center">
+                        <div className="h-10 w-10 rounded-lg bg-[#0B0F0C]/10 flex items-center justify-center">
                           <Send className="w-4 h-4 text-purple-400" />
                         </div>
                         <div>

@@ -1036,7 +1036,7 @@ export function WorkspacePage() {
             </p>
           </div>
           <div className="flex items-start gap-3.5">
-            <div className="w-4 h-4 rounded-full bg-blue-100 flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-4 h-4 rounded-full bg-[#F7F6F2] flex items-center justify-center shrink-0 mt-0.5">
               <CheckCircle2 className="w-4 h-4 text-blue-600" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
@@ -1045,7 +1045,7 @@ export function WorkspacePage() {
             </p>
           </div>
           <div className="flex items-start gap-3.5">
-            <div className="w-4 h-4 rounded-full bg-indigo-100 flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-4 h-4 rounded-full bg-[#F7F6F2] flex items-center justify-center shrink-0 mt-0.5">
               <RotateCcw className="w-4 h-4 text-indigo-600" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">

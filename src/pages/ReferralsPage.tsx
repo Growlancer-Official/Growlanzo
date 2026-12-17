@@ -455,7 +455,7 @@ export function ReferralsPage() {
         <aside className="bg-white rounded-[2.5rem] p-4 border border-slate-100 h-fit">
           <div className="flex items-center justify-between mb-2">
             <h3 className="font-display text-xl font-bold">Top Referrers</h3>
-            <div className="h-8 w-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center">
+            <div className="h-8 w-8 rounded-lg bg-[#F7F6F2] text-[#0B0F0C] flex items-center justify-center">
               <Trophy className="w-5 h-5" />
             </div>
           </div>

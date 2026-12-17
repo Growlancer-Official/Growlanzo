@@ -258,7 +258,7 @@ export default function ClientDashboard() {
     { label: 'Post a Project', path: '/client/post', icon: Plus, color: 'bg-[#14861F]' },
     { label: 'Find Talent', path: '/client/matches', icon: Sparkles, color: 'bg-blue-500' },
     { label: 'View Contracts', path: '/client/contracts', icon: FileText, color: 'bg-purple-500' },
-    { label: 'Payments', path: '/client/payments', icon: CreditCard, color: 'bg-orange-500' },
+    { label: 'Payments', path: '/client/payments', icon: CreditCard, color: 'bg-[#0B0F0C]' },
   ];
 
   return (

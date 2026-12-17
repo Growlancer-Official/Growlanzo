@@ -1295,7 +1295,7 @@ export function ClientSettingsPage() {
               <div className="from-emerald-50 to-white rounded-xl p-6 border border-[#C9E6CC]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Building2 className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
@@ -1304,7 +1304,7 @@ export function ClientSettingsPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Globe className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
@@ -1313,7 +1313,7 @@ export function ClientSettingsPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <MapPin className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
@@ -1553,7 +1553,7 @@ export function ClientSettingsPage() {
               <div className="from-orange-50 to-white rounded-xl p-6 border border-orange-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <User className="w-4 h-4 text-indigo-600" />
                     </div>
                     <div>
@@ -1562,7 +1562,7 @@ export function ClientSettingsPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Mail className="w-4 h-4 text-indigo-600" />
                     </div>
                     <div>
@@ -1571,7 +1571,7 @@ export function ClientSettingsPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Shield className="w-4 h-4 text-indigo-600" />
                     </div>
                     <div>
@@ -1785,7 +1785,7 @@ export function ClientSettingsPage() {
               <div className="from-emerald-50 to-white rounded-xl p-6 border border-[#C9E6CC]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-purple-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Bell className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
@@ -1794,7 +1794,7 @@ export function ClientSettingsPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-purple-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Mail className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
@@ -1803,7 +1803,7 @@ export function ClientSettingsPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-purple-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Star className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
@@ -1861,7 +1861,7 @@ export function ClientSettingsPage() {
               <div className="from-sky-50 to-white rounded-xl p-6 border border-sky-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-sky-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Globe className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
@@ -1870,7 +1870,7 @@ export function ClientSettingsPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-sky-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Eye className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
@@ -1879,7 +1879,7 @@ export function ClientSettingsPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-sky-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Shield className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>

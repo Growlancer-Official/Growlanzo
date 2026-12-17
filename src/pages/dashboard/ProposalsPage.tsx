@@ -208,7 +208,7 @@ export function ProposalsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-xl flex items-center justify-center ">
             <FileText className="w-4 h-4 text-white" />
           </div>
           <div>

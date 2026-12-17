@@ -389,21 +389,21 @@ export const notificationService = {
    */
   getNotificationColor(type: string): string {
     const colors: Record<string, string> = {
-      proposal: 'bg-blue-100 text-blue-600',
-      invite: 'bg-purple-100 text-purple-600',
+      proposal: 'bg-[#F7F6F2] text-[#0B0F0C]',
+      invite: 'bg-[#F7F6F2] text-[#0B0F0C]',
       contract: 'bg-emerald-100 text-emerald-600',
-      message: 'bg-cyan-100 text-cyan-600',
+      message: 'bg-[#F7F6F2] text-[#0B0F0C]',
       payment: 'bg-green-100 text-green-600',
-      escrow: 'bg-orange-100 text-orange-600',
-      review: 'bg-yellow-100 text-yellow-600',
+      escrow: 'bg-[#F7F6F2] text-[#0B0F0C]',
+      review: 'bg-[#F7F6F2] text-[#0B0F0C]',
       system: 'bg-slate-100 text-slate-600',
-      milestone: 'bg-indigo-100 text-indigo-600',
+      milestone: 'bg-[#F7F6F2] text-[#0B0F0C]',
       dispute: 'bg-red-100 text-red-600',
-      verification: 'bg-teal-100 text-teal-600',
-      subscription: 'bg-violet-100 text-violet-600',
-      withdrawal: 'bg-rose-100 text-rose-600',
-      referral: 'bg-pink-100 text-pink-600',
-      security: 'bg-amber-100 text-amber-600',
+      verification: 'bg-[#F7F6F2] text-[#0B0F0C]',
+      subscription: 'bg-[#F7F6F2] text-[#0B0F0C]',
+      withdrawal: 'bg-[#F7F6F2] text-[#0B0F0C]',
+      referral: 'bg-[#F7F6F2] text-[#0B0F0C]',
+      security: 'bg-[#F7F6F2] text-[#0B0F0C]',
     };
     return colors[type] || 'bg-slate-100 text-slate-600';
   },

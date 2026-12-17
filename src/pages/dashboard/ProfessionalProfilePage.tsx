@@ -1406,7 +1406,7 @@ export function ProfessionalProfilePage() {
               <div className="from-emerald-50 to-white rounded-xl p-3 border border-[#C9E6CC]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
-                    <div className="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Settings className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
@@ -1415,7 +1415,7 @@ export function ProfessionalProfilePage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
-                    <div className="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Globe className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
@@ -1424,7 +1424,7 @@ export function ProfessionalProfilePage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
-                    <div className="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Shield className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
@@ -1647,7 +1647,7 @@ export function ProfessionalProfilePage() {
               <div className="from-orange-50 to-white rounded-xl p-3 border border-orange-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
-                    <div className="w-9 h-9 bg-purple-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Bell className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
@@ -1656,7 +1656,7 @@ export function ProfessionalProfilePage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
-                    <div className="w-9 h-9 bg-purple-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Mail className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
@@ -1665,7 +1665,7 @@ export function ProfessionalProfilePage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
-                    <div className="w-9 h-9 bg-purple-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Settings className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
@@ -1723,7 +1723,7 @@ export function ProfessionalProfilePage() {
               <div className="from-sky-50 to-white rounded-xl p-3 border border-sky-100">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex items-start gap-1.5">
-                    <div className="w-9 h-9 bg-sky-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Globe className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
@@ -1732,7 +1732,7 @@ export function ProfessionalProfilePage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
-                    <div className="w-9 h-9 bg-sky-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Eye className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
@@ -1741,7 +1741,7 @@ export function ProfessionalProfilePage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-1.5">
-                    <div className="w-9 h-9 bg-sky-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 bg-[#F7F6F2] rounded-xl flex items-center justify-center shrink-0 mt-0.5">
                       <Mail className="w-4 h-4 text-sky-600" />
                     </div>
                     <div>
@@ -1775,7 +1775,7 @@ export function ProfessionalProfilePage() {
                     {payoutMethods.map(method => (
                       <div key={method.id} className="flex items-center justify-between p-4 bg-[#F7F6F2] rounded-xl">
                         <div className="flex items-center gap-1.5">
-                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${method.type === 'paypal' ? 'bg-blue-100' : method.type === 'upi' ? 'bg-violet-100' : 'bg-[#EAF5EA]'}`}>
+                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${method.type === 'paypal' ? 'bg-[#F7F6F2]' : method.type === 'upi' ? 'bg-[#F7F6F2]' : 'bg-[#EAF5EA]'}`}>
                             {method.type === 'paypal' ? <span className="text-blue-600 font-bold text-sm">P</span> : method.type === 'upi' ? <span className="text-violet-600 font-bold text-sm">U</span> : <Briefcase className="w-4 h-4 text-[#14861F]" />}
                           </div>
                           <div><p className="font-medium text-[#0B0F0C]">{method.type === 'paypal' ? 'PayPal' : method.type === 'upi' ? `UPI — ${method.upi_id || ''}` : `Bank — ${method.bank_name || ''}`}</p>

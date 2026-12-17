@@ -278,7 +278,7 @@ export function ClientPostTeamProjectPage() {
           ← Back to Team Projects
         </button>
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center ">
+          <div className="w-10 h-10 rounded-xl bg-[#0B0F0C] flex items-center justify-center ">
             <Users className="w-5 h-5 text-white" />
           </div>
           <h1 className="font-display text-xl font-bold text-[#0B0F0C]">Loading project…</h1>
@@ -308,7 +308,7 @@ export function ClientPostTeamProjectPage() {
       </button>
 
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center ">
+        <div className="w-10 h-10 rounded-xl bg-[#0B0F0C] flex items-center justify-center ">
           <Users className="w-5 h-5 text-white" />
         </div>
         <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">{editingId ? 'Edit Team Project' : 'Post a Team Project'} <InfoTip title="How team projects work" text="Each role gets an independent contract — its own escrow, milestones and dispute. One member's issue never affects the rest of the team. Commission (5%) is withheld from each freelancer's payout per contract — never added to your total, and there is no separate team fee." />      </h1>
@@ -493,7 +493,7 @@ export function ClientPostTeamProjectPage() {
                     {role.suggestions.slice(0, 6).map((s) => (
                       <div key={s.freelancer_id} className="flex items-center justify-between gap-3 p-3 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2]/50">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center font-bold text-sm shrink-0">
+                          <div className="w-9 h-9 rounded-full bg-[#F7F6F2] text-[#0B0F0C] flex items-center justify-center font-bold text-sm shrink-0">
                             {(s.name || '?').charAt(0).toUpperCase()}
                           </div>
                           <div className="min-w-0">

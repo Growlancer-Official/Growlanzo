@@ -598,7 +598,7 @@ export function ContestDetailPage() {
                 <button
                   onClick={() => setShowCancelConfirm(true)}
                   disabled={awarding}
-                  className="w-full py-2.5 text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full py-2.5 text-xs font-bold text-[#0B0F0C] bg-rose-50 border border-rose-200 rounded-xl hover:bg-[#F7F6F2] transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <RotateCcw className="w-4 h-4" /> Cancel contest &amp; refund {formatCurrency(Number(contest.escrow_amount || 0))}
                 </button>
@@ -1078,7 +1078,7 @@ export function ContestDetailPage() {
               <button
                 onClick={() => void handleCancelContest()}
                 disabled={awarding}
-                className="flex-1 py-3 bg-rose-600 text-white font-semibold rounded-xl hover:bg-rose-700 transition-all disabled:opacity-50 inline-flex items-center justify-center gap-3"
+                className="flex-1 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-rose-700 transition-all disabled:opacity-50 inline-flex items-center justify-center gap-3"
               >
                 {awarding ? <Loader2 className="animate-spin w-5 h-5" /> : <><RotateCcw className="w-5 h-5" /> Cancel &amp; refund</>}
               </button>

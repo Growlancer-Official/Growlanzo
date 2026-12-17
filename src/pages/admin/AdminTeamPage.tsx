@@ -294,7 +294,7 @@ export function AdminTeamPage() {
       <div className="bg-slate-900/60 border border-white/5 rounded-2xl overflow-hidden">
         <div className="px-6 py-4 border-b border-white/5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-500/10 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[#0B0F0C]/10 flex items-center justify-center">
               <ShieldCheck className="w-4 h-4 text-blue-400" />
             </div>
             <div>

@@ -224,7 +224,7 @@ export function ClientTeamProjectDetailPage() {
       <div className="flex items-start justify-between gap-3 mb-2 flex-wrap">
         <div>
           <div className="flex items-center gap-1.5 mb-1">
-            <div className="w-8 h-8 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#F7F6F2] text-[#0B0F0C] flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
             <h1 className="font-display text-xl font-bold text-[#0B0F0C]">{project.title}</h1>
