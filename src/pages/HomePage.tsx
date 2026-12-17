@@ -508,7 +508,7 @@ function ProductBentoSection() {
 // ═══════════════════════════════════════════════════════════════
 function UniqueFeaturesSection() {
   const aiMatches = [
-    { name: 'Meera K.', role: 'UI/UX Designer', score: '94', why: 'Past work in SaaS landing pages; available this week', pro: true },
+    { name: 'Meera K.', role: 'UI/UX Designer', score: '94', why: 'Past work in SaaS landing pages; available this week', pro: false },
     { name: 'Aarav S.', role: 'Full-stack Developer', score: '88', why: 'React + Node shipping history; 4 similar projects', pro: false },
     { name: 'Priya R.', role: 'Copywriter', score: '82', why: 'B2B SaaS tone; 12 case studies on file', pro: false },
   ];
