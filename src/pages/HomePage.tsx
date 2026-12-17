@@ -10,9 +10,7 @@ import { useCategories } from '../hooks/useCategories';
 import { useCountries } from '../hooks/useCountries';
 import { useAboutPageMetrics } from '../hooks/useAboutPageMetrics';
 import { CategoriesSection as CategoriesSectionComponent } from '../components/CategoriesSection';
-import { PlatformReviewsSection } from '../components/PlatformReviewsSection';
-import { SupportTrustSection } from '../components/SupportTrustSection';
-import { IndiaValueSection } from '../components/IndiaValueSection';
+
 import { HomeContestsSection } from '../components/HomeContestsSection';
 import { ProBadge } from '../components/ProBadge';
 import { supabase } from '../lib/supabase';
@@ -669,7 +667,7 @@ function UniqueFeaturesSection() {
 // ═══════════════════════════════════════════════════════════════
 // How it works — crystal-clear looping video walkthrough
 // ═══════════════════════════════════════════════════════════════
-function HowItWorksVideoSection() {
+function _HowItWorksVideoSection() {
   return (
     <section className={SECTION_PADDING}>
       <div className={CONTAINER}>
@@ -934,7 +932,7 @@ function HowItWorksSection() {
 // ═══════════════════════════════════════════════════════════════
 // Both sides — one contract that protects clients and freelancers
 // ═══════════════════════════════════════════════════════════════
-function BothSidesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
+function _BothSidesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
   const clientPoints = [
     { title: 'Shortlist in minutes', desc: 'Ranked on fit, with the reasons shown — not a wall of proposals.' },
     { title: 'Escrow before work', desc: 'You fund the agreed amount once. It releases only when you approve.' },
@@ -1081,7 +1079,7 @@ function CategoriesSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
 // ═══════════════════════════════════════════════════════════════
 // Team projects — the one differentiator that needs explaining
 // ═══════════════════════════════════════════════════════════════
-function TeamProjectsSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
+function _TeamProjectsSection({ onOpenSignup }: { onOpenSignup: SignupHandler }) {
   const perks = [
     ['Independent contracts', 'One per role, never a mega-contract.'],
     ['Per-role escrow', 'Each role is funded and released on its own.'],

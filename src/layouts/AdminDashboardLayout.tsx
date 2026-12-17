@@ -29,7 +29,7 @@ import {
 import { AdminDashboardFallback } from '../components/LoadingSkeleton';
 import { NotificationsPanel } from '../components/NotificationsPanel';
 import { adminLogout, getAdminSession } from '../components/AdminAuthGuard';
-import { isDeferredRoute, isFeatureEnabled } from '../lib/featureFlags';
+import { isDeferredRoute } from '../lib/featureFlags';
 import { BrandLogo } from '../components/BrandLogo';
 import { supabase } from '../lib/supabase';
 

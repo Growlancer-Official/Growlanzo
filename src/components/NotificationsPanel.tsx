@@ -213,8 +213,16 @@ export function NotificationsPanel() {
 
     const permission = await Notification.requestPermission();
     if (permission === 'granted') {
-      // Register push token via service worker (future enhancement)
-      // For now, just acknowledge permission granted
+      // Confirm with a branded OS notification so the user sees it works.
+      try {
+        new Notification('Growlanzo notifications enabled', {
+          body: 'You will now get real-time alerts for proposals, contracts, payments and more.',
+          icon: '/growlanzo-icon-192.png',
+          badge: '/favicon-growlanzo.png',
+        });
+      } catch {
+        // Non-critical.
+      }
     }
   };
 

@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, Award, Ban, Briefcase,
   CheckCircle2, IndianRupee, Eye, Handshake, Loader2,
-  RefreshCw, Scale, Shield, ShieldAlert, ShieldCheck, Star, Users, XCircle, Zap, Mail,
-  TrendingUp
+  RefreshCw, Scale, Shield, ShieldAlert, Star, Users, XCircle, Zap, Mail,
 } from 'lucide-react';
 import { adminQuery, adminUpdate } from '../lib/adminDataProxy';
 import { supabase, realtimeChannels } from '../lib/supabase';

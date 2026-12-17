@@ -4441,24 +4441,24 @@ drift reconciliation of **2026-08-03**. Do NOT move them back without understand
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **848 files** across 12 groups.
+Total tracked structure: **850 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
-| Pages | 102 |
+| Pages | 103 |
 | Layouts | 4 |
 | Components | 61 |
 | Context & hooks | 11 |
 | Client libraries & services | 77 |
 | Edge functions | 39 |
 | Edge shared modules | 13 |
-| Database migrations | 379 |
+| Database migrations | 381 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 101 |
+| Test suite | 100 |
 | Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
-## Pages (102)
+## Pages (103)
 
 Every route renders one of these. Page files are lazy-loaded from `src/app/App.tsx` unless noted there.
 
@@ -4528,6 +4528,7 @@ Every route renders one of these. Page files are lazy-loaded from `src/app/App.t
 - `src/pages/dashboard/ProfessionalProfilePage.tsx`
 - `src/pages/dashboard/ProjectFeedPage.tsx`
 - `src/pages/dashboard/ProposalsPage.tsx`
+- `src/pages/dashboard/ReviewsPage.tsx`
 - `src/pages/dashboard/ServicesPage.tsx`
 - `src/pages/dashboard/SkillCertificationsPage.tsx`
 - `src/pages/dashboard/SkillTestPage.tsx`
@@ -4800,7 +4801,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/paypalGate.ts`
 - `supabase/functions/_shared/site.ts`
 
-## Database migrations (379)
+## Database migrations (381)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -5183,6 +5184,8 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271229000000_add_categories_to_147.sql`
 - `supabase/migrations/20271230000000_public_live_metrics_realtime.sql`
 - `supabase/migrations/20271231000000_lockdown_public_execute_grants.sql`
+- `supabase/migrations/20271232000000_expand_email_automation.sql`
+- `supabase/migrations/20271233000000_revoke_public_execute_on_trigger_functions.sql`
 
 ## Archived migrations (not applied) (6)
 
@@ -5195,7 +5198,7 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (101)
+## Test suite (100)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
@@ -5233,7 +5236,6 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/currencyCopyGuard.test.ts`
 - `src/test/currencyCountry.test.ts`
 - `src/test/darkFormControls.test.ts`
-- `src/test/darkThemeCoverage.test.ts`
 - `src/test/dashboardSection.test.ts`
 - `src/test/domainSwitchGuard.test.ts`
 - `src/test/earningsChart.test.tsx`

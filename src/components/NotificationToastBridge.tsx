@@ -41,6 +41,25 @@ export function NotificationToastBridge() {
       const title = notification.title || 'New Notification';
       const message = notification.message || '';
 
+      // Show a branded Chrome (OS-level) notification when permission is granted,
+      // so users get real-time engagement alerts even while the tab is backgrounded.
+      try {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          const browserNotification = new Notification(title, {
+            body: message,
+            icon: '/growlanzo-icon-192.png',
+            badge: '/favicon-growlanzo.png',
+            tag: notification.id,
+          });
+          browserNotification.onclick = () => {
+            window.focus();
+            browserNotification.close();
+          };
+        }
+      } catch {
+        // Non-critical: browser may block notifications in some contexts.
+      }
+
       // Pick toast variant based on notification type
       if (type === 'payment' || type === 'escrow' || type === 'withdrawal') {
         toast.info(title, message, 5000);

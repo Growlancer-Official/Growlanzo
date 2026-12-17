@@ -76,7 +76,6 @@ export function AnalyticsPage() {
     sublabel,
     trend,
     trendLabel,
-    color,
   }: {
     icon: React.ElementType;
     label: string;
@@ -84,7 +83,6 @@ export function AnalyticsPage() {
     sublabel?: string;
     trend?: 'up' | 'down' | 'neutral';
     trendLabel?: string;
-    color: string;
   }) => (
     <div className="bg-white rounded-xl border border-[#E6E3DB] p-4 transition-all">
       <Icon className="w-4 h-4 text-[#14861F] mb-2" />
@@ -157,27 +155,23 @@ export function AnalyticsPage() {
               label="Wallet balance"
               value={format(data.totalEarnings)}
               sublabel={`${format(data.monthlyEarnings)} credited this period`}
-              color="text-[#14861F]"
             />
             <MetricCard
               icon={TrendingUp}
               label="Pending Payouts"
               value={format(data.pendingPayouts)}
-              color="text-amber-600"
             />
             <MetricCard
               icon={Briefcase}
               label="Active Contracts"
               value={String(data.activeContracts)}
               sublabel={`${data.completedContracts} completed`}
-              color="text-blue-600"
             />
             <MetricCard
               icon={CheckCircle}
               label="Success Rate"
               value={formatPercent(data.contractSuccessRate)}
               sublabel={`${data.totalContracts} total contracts`}
-              color="text-violet-600"
             />
           </div>
 
@@ -219,14 +213,12 @@ export function AnalyticsPage() {
               sublabel={`${formatPercent(data.proposalConversionRate)} conversion rate`}
               trend={data.proposalConversionRate >= 30 ? 'up' : data.proposalConversionRate > 0 ? 'down' : undefined}
               trendLabel={data.proposalConversionRate >= 30 ? 'Above average' : data.proposalConversionRate > 0 ? 'Needs improvement' : undefined}
-              color="text-indigo-600"
             />
             <MetricCard
               icon={Star}
               label="Average Rating"
               value={data.averageRating > 0 ? data.averageRating.toFixed(1) : '—'}
               sublabel={`${data.totalReviews} reviews`}
-              color="text-amber-500"
             />
             <MetricCard
               icon={Eye}
@@ -240,7 +232,6 @@ export function AnalyticsPage() {
                     ? `${data.profileViewsChange}% vs last month`
                     : undefined
               }
-              color="text-cyan-600"
             />
           </div>
 
@@ -250,26 +241,22 @@ export function AnalyticsPage() {
               icon={Clock}
               label="On-Time Delivery"
               value={formatPercent(data.onTimeDelivery)}
-              color="text-[#14861F]"
             />
             <MetricCard
               icon={Users}
               label="Repeat Hire Rate"
               value={formatPercent(data.repeatHireRate)}
-              color="text-pink-600"
             />
             <MetricCard
               icon={Activity}
               label="Response Rate"
               value={formatPercent(data.responseRate)}
-              color="text-teal-600"
             />
             <MetricCard
               icon={ShoppingBag}
               label="Services"
               value={`${data.activeServices} active`}
               sublabel={`${data.totalServiceOrders} orders, ${data.totalServiceViews} views`}
-              color="text-orange-600"
             />
           </div>
 
@@ -363,7 +350,6 @@ export function AnalyticsPage() {
                         ? 'Slower than last period'
                         : 'Flat'
                 }
-                color="text-[#14861F]"
               />
               <MetricCard
                 icon={Eye}
@@ -371,21 +357,18 @@ export function AnalyticsPage() {
                 value={advanced.viewsDeltaPct === null ? 'No baseline' : `${advanced.viewsDeltaPct > 0 ? '+' : ''}${advanced.viewsDeltaPct}%`}
                 sublabel={`${advanced.views} this period · ${advanced.viewsPreviousPeriod} before`}
                 trend={advanced.viewsDeltaPct === null ? undefined : advanced.viewsDeltaPct > 0 ? 'up' : advanced.viewsDeltaPct < 0 ? 'down' : 'neutral'}
-                color="text-cyan-600"
               />
               <MetricCard
                 icon={Briefcase}
                 label="Average contract value"
                 value={format(advanced.avgContractValue)}
                 sublabel={`${format(advanced.completedEarnings)} from completed work`}
-                color="text-violet-600"
               />
               <MetricCard
                 icon={Star}
                 label="Rating split"
                 value={`${advanced.ratingBreakdown.five}★ ${advanced.ratingBreakdown.four}★ ${advanced.ratingBreakdown.three}★`}
                 sublabel={`${advanced.ratingBreakdown.low} low ratings in period`}
-                color="text-amber-500"
               />
             </div>
 
