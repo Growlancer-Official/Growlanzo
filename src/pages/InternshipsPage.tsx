@@ -930,7 +930,7 @@ export function InternshipsPage() {
 
       {/* How It Works */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20">
-        <div className=" from-[#0B0F0C] to-[#0B0F0C] rounded-xl p-4 sm:p-10 text-white">
+        <div className="bg-[#0B0F0C] rounded-xl p-4 sm:p-10 text-white">
           <h2 className="font-display text-2xl font-bold mb-8 text-center">Application Process</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {[

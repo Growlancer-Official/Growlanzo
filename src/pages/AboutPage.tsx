@@ -215,7 +215,7 @@ export function AboutPage() {
           </p>
         </div>
 
-        <div className=" from-[#0B0F0C] via-[#0B0F0C] to-[#0B0F0C] rounded-[1.25rem] sm:rounded-[2rem] p-[1.5px]  ">
+        <div className="bg-[#0B0F0C] rounded-[1.25rem] sm:rounded-[2rem] p-[1.5px]">
           <div className="bg-[#0B1120] rounded-[calc(1.25rem-1.5px)] sm:rounded-[calc(2rem-1.5px)] p-3 sm:p-4 md:p-10 relative overflow-hidden">
             {/* Decorative background */}
             <div className="absolute top-0 right-0 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px]  from-[#24BA35]/5 /5 rounded-full -mr-40 -mt-40"></div>

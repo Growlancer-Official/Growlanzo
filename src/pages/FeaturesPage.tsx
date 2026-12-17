@@ -123,7 +123,7 @@ export function FeaturesPage() {
 
       {/* Feature breakdown list */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20">
-        <div className="  to-[#0B0F0C] rounded-[2.5rem] p-4 sm:p-12 text-white relative overflow-hidden  ">
+        <div className="  bg-[#0B0F0C] rounded-[2.5rem] p-4 sm:p-12 text-white relative overflow-hidden  ">
           <div className="absolute bottom-0 left-0 w-84 h-84 bg-indigo-500/10 rounded-full -ml-20 -mb-20"></div>
 
           <div className="relative space-y-3 text-center">
