@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { ChevronDown, ChevronUp, Loader2, Layers, Search, X } from 'lucide-react';
 import { useCategories } from '../hooks/useCategories';
 import { resolveCategoryMeta } from '../lib/categories';
@@ -24,6 +24,8 @@ export function CategoriesSection({
   const { categories, counts, loading, error, refresh } = useCategories();
   const [showAll, setShowAll] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
 
   // Sort categories A-Z alphabetically
   const sortedCategories = useMemo(() => {
@@ -42,6 +44,23 @@ export function CategoriesSection({
     : searchedCategories.slice(0, maxInitial);
 
   const showToggleButton = maxInitial > 0 && sortedCategories.length > maxInitial;
+
+  useEffect(() => {
+    if (mode !== 'browse') return;
+    const el = scrollRef.current;
+    if (!el || loading || displayCategories.length === 0) return;
+    if (paused) return;
+    const t = setInterval(() => {
+      if (!el) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (el.scrollLeft >= max - 4) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: el.clientWidth * 0.8, behavior: 'smooth' });
+      }
+    }, 3500);
+    return () => clearInterval(t);
+  }, [mode, paused, loading, displayCategories.length]);
 
   const handleCategoryClick = (name: string) => {
     if (mode === 'select' && onSelectCategory) {
@@ -176,9 +195,13 @@ export function CategoriesSection({
     );
   }
 
-  // ─── BROWSE MODE: Clean category cards grid (no subcategories) ───
-  // Column counts 2 / 3 / 4 / 6 all divide the homepage's 12-card preview
-  // evenly, so the grid never leaves empty cells on any screen size.
+  // ─── BROWSE MODE: sliding carousel of category cards ───
+  const scrollBy = (dir: -1 | 1) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' });
+  };
+
   return (
     <div>
       {loading ? (
@@ -191,34 +214,57 @@ export function CategoriesSection({
           <p className="text-slate-500">No categories found</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2 content-start">
-          {displayCategories.map((cat) => {
-            const meta = resolveCategoryMeta(cat.name);
-            const Icon = meta.icon;
-            const catCount = counts[cat.name] ?? 0;
+        <div className="relative">
+          <div
+            ref={scrollRef}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            className="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {displayCategories.map((cat) => {
+              const meta = resolveCategoryMeta(cat.name);
+              const Icon = meta.icon;
+              const catCount = counts[cat.name] ?? 0;
 
-            return (
-              <div
-                key={cat.id}
-                className="group cursor-default rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_4px_12px_-4px_rgba(20,134,31,0.12)] sm:p-5"
-              >
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-slate-50 text-slate-700 mb-3 ring-1 ring-slate-200 transition-colors duration-200 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:ring-emerald-200">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <div className="flex items-center gap-3 mb-1">
-                  <h2 className="font-semibold text-slate-900 text-sm leading-tight">{cat.name}</h2>
-                  {catCount > 0 && (
-                    <span className="px-1.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 rounded-md flex-shrink-0">
-                      {catCount}
-                    </span>
+              return (
+                <div
+                  key={cat.id}
+                  className="group snap-start shrink-0 w-44 sm:w-52 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_4px_12px_-4px_rgba(20,134,31,0.12)]"
+                >
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-slate-50 text-slate-700 mb-3 ring-1 ring-slate-200 transition-colors duration-200 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:ring-emerald-200">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <h2 className="font-semibold text-slate-900 text-sm leading-tight truncate">{cat.name}</h2>
+                    {catCount > 0 && (
+                      <span className="px-1.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 rounded-md flex-shrink-0">
+                        {catCount}
+                      </span>
+                    )}
+                  </div>
+                  {cat.description && (
+                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">{cat.description}</p>
                   )}
                 </div>
-                {cat.description && (
-                  <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">{cat.description}</p>
-                )}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          {/* Arrows */}
+          <button
+            onClick={() => scrollBy(-1)}
+            aria-label="Previous categories"
+            className="absolute left-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm transition hover:bg-white"
+          >
+            ‹
+          </button>
+          <button
+            onClick={() => scrollBy(1)}
+            aria-label="Next categories"
+            className="absolute right-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm transition hover:bg-white"
+          >
+            ›
+          </button>
         </div>
       )}
 

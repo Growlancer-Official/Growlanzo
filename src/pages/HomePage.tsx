@@ -1398,7 +1398,22 @@ function PreviewCarousel() {
   const slides = [ProductWindowSection, ProductBentoSection, UniqueFeaturesSection];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [height, setHeight] = useState<number | undefined>(undefined);
+  const trackRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<number | null>(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const measure = () => {
+      const slide = track.children[idx] as HTMLElement | undefined;
+      if (slide) setHeight(slide.offsetHeight);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
+    return () => ro.disconnect();
+  }, [idx]);
 
   useEffect(() => {
     if (paused) return;
@@ -1412,7 +1427,8 @@ function PreviewCarousel() {
     <section className="relative py-4 sm:py-6">
       <div className={CONTAINER}>
         <div
-          className="relative overflow-hidden rounded-2xl"
+          className="relative overflow-hidden rounded-2xl transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{ height: height ? `${height}px` : undefined }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onTouchStart={(e) => { touchStart.current = e.touches[0].clientX; }}
@@ -1427,6 +1443,7 @@ function PreviewCarousel() {
           }}
         >
           <div
+            ref={trackRef}
             className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ transform: `translateX(-${idx * 100}%)` }}
           >
