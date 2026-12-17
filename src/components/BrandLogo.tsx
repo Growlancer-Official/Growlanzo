@@ -46,7 +46,7 @@ export function BrandLogo({
   // `?v=` busts any cached copy of a previous artwork revision: the file name
   // is stable across rebrands, so without it a returning visitor keeps the old
   // logo until their cache expires.
-  const suffix = theme === 'inverse' ? '-inverse' : '';
+  const suffix = theme === 'inverse' ? '-inverse2' : '';
   const src = `/growlanzo-${variant}${suffix}.png?v=11`;
 
   return <img src={src} alt={alt} className={className} width={width} height={height} {...rest} />;
