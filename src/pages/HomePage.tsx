@@ -1394,6 +1394,71 @@ function TrustAndActionSection({ onOpenSignup }: { onOpenSignup: SignupHandler }
 // ═══════════════════════════════════════════════════════════════
 // Main HomePage
 // ═══════════════════════════════════════════════════════════════
+function PreviewCarousel() {
+  const slides = [ProductWindowSection, ProductBentoSection, UniqueFeaturesSection];
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => setIdx((i) => (i + 1) % slides.length), 7000);
+    return () => clearInterval(t);
+  }, [paused, slides.length]);
+
+  const go = (n: number) => setIdx(((n % slides.length) + slides.length) % slides.length);
+
+  return (
+    <section className="relative py-4 sm:py-6">
+      <div className={CONTAINER}>
+        <div
+          className="relative overflow-hidden rounded-2xl"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <div
+            className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ transform: `translateX(-${idx * 100}%)` }}
+          >
+            {slides.map((Slide, i) => (
+              <div key={i} className="w-full shrink-0">
+                <Slide />
+              </div>
+            ))}
+          </div>
+
+          {/* Controls */}
+          <button
+            onClick={() => go(idx - 1)}
+            aria-label="Previous preview"
+            className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm transition hover:bg-white"
+          >
+            ‹
+          </button>
+          <button
+            onClick={() => go(idx + 1)}
+            aria-label="Next preview"
+            className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-sm transition hover:bg-white"
+          >
+            ›
+          </button>
+        </div>
+
+        {/* Dots */}
+        <div className="mt-4 flex items-center justify-center gap-2">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setIdx(i)}
+              aria-label={`Go to preview ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all ${i === idx ? 'w-6 bg-slate-900' : 'w-1.5 bg-slate-300 hover:bg-slate-400'}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function HomePage() {
   const navigate = useNavigate();
   // ONE live-metrics instance for the whole homepage: the hero trust line reads
@@ -1407,19 +1472,10 @@ export function HomePage() {
   return (
     <div id="top">
       <HeroSection onOpenSignup={handleOpenSignup} members={raw.members} countries={raw.countries} />
-      <ProductWindowSection />
-      <ProductBentoSection />
-      <UniqueFeaturesSection />
-      <CategoriesSection onOpenSignup={handleOpenSignup} />
+      <PreviewCarousel />
       <LiveServicesSection />
-      <HomeContestsSection />
+      <CategoriesSection onOpenSignup={handleOpenSignup} />
       <HowItWorksSection />
-      <IndiaValueSection />
-      <BothSidesSection onOpenSignup={handleOpenSignup} />
-      <PlatformReviewsSection />
-      <SupportTrustSection />
-      <HowItWorksVideoSection />
-      <TeamProjectsSection onOpenSignup={handleOpenSignup} />
       <PricingSection />
       <TrustAndActionSection onOpenSignup={handleOpenSignup} />
     </div>

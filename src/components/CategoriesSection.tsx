@@ -200,9 +200,9 @@ export function CategoriesSection({
             return (
               <div
                 key={cat.id}
-                className="group cursor-default rounded-xl border border-slate-200 bg-white p-4 transition-colors duration-200 hover:border-slate-300 sm:p-5"
+                className="group cursor-default rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_4px_12px_-4px_rgba(20,134,31,0.12)] sm:p-5"
               >
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-slate-50 text-slate-700 mb-3 ring-1 ring-slate-200">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-slate-50 text-slate-700 mb-3 ring-1 ring-slate-200 transition-colors duration-200 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:ring-emerald-200">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="flex items-center gap-3 mb-1">
