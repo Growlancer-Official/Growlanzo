@@ -389,7 +389,7 @@ export function EarningsChart({ data }: EarningsChartProps) {
         {/* Tooltip */}
         {active && (
           <div
-            className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-lg px-3 py-2 text-xs shadow-lg"
+            className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-lg px-3 py-2 text-xs "
             style={{
               left: Math.min(Math.max(active.x, 78), Math.max(78, width - 78)),
               top: Math.max(0, active.y - 64),

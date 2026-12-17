@@ -487,7 +487,7 @@ export function OverviewPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-xl flex items-center justify-center ">
             <LayoutDashboard className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -532,7 +532,7 @@ export function OverviewPage() {
         <div className="lg:col-span-2 space-y-4">
           {/* AI Recommendations / Projects */}
           {isFreelancer ? (
-            <div className="bg-[#14861F] rounded-xl p-3 text-white">
+            <div className="bg-[#0B0F0C] rounded-xl p-3 text-white">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-7 h-7 bg-white/20 rounded-lg flex items-center justify-center shrink-0">
@@ -542,7 +542,7 @@ export function OverviewPage() {
                     <h3 className="text-xs font-semibold flex items-center gap-1.5 flex-wrap">
                       AI Recommendations <span className="flex h-1.5 w-1.5 rounded-full bg-[#EAF5EA] animate-ping shrink-0"></span>
                     </h3>
-                    <p className="text-[#EAF5EA] text-[10px]">Projects matched to your skills</p>
+                    <p className="text-white/70 text-[10px]">Projects matched to your skills</p>
                   </div>
                 </div>
                 <Link
@@ -564,11 +564,11 @@ export function OverviewPage() {
                       <div className="flex justify-between items-start gap-3">
                         <div className="min-w-0 flex-1">
                           <h4 className="font-medium text-xs sm:text-xs">{project.title}</h4>
-                          <p className="text-[#EAF5EA] text-xs mt-0.5 line-clamp-3">{project.description}</p>
+                          <p className="text-white/70 text-xs mt-0.5 line-clamp-3">{project.description}</p>
                         </div>
                         <div className="text-right">
                           <p className="font-semibold">{formatBudgetRange(project.budget_min, project.budget_max)}</p>
-                          <p className="text-[#EAF5EA] text-xs">{project.experience_level}</p>
+                          <p className="text-white/70 text-xs">{project.experience_level}</p>
                         </div>
                       </div>
                     </Link>
@@ -576,7 +576,7 @@ export function OverviewPage() {
                 </div>
               ) : (
                 <div className="mt-2 text-center py-2">
-                  <p className="text-[#EAF5EA] text-xs">No matching projects. Update your skills.</p>
+                  <p className="text-white/70 text-xs">No matching projects. Update your skills.</p>
                   <Link to="/dashboard/profile" className="inline-block mt-1 text-[10px] font-medium underline">
                     Update Profile
                   </Link>
@@ -584,14 +584,14 @@ export function OverviewPage() {
               )}
             </div>
           ) : (
-            <div className="bg-[#14861F] rounded-xl p-3 text-white">
+            <div className="bg-[#0B0F0C] rounded-xl p-3 text-white">
               <div className="flex items-center gap-3 mb-1.5">
                 <Sparkles className="w-4 h-4 animate-workflow-pulse" />
                 <h3 className="text-xs font-semibold flex items-center gap-1.5">
                   AI-Powered Talent Matching <span className="flex h-1.5 w-1.5 rounded-full bg-[#EAF5EA] animate-ping"></span>
                 </h3>
               </div>
-              <p className="text-[#EAF5EA] text-xs mb-2">
+              <p className="text-white/70 text-xs mb-2">
                 Let our AI find the best freelancers for your projects.
               </p>
               <Link
@@ -859,19 +859,19 @@ export function OverviewPage() {
 
       {/* AI Assistant & Support */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="bg-[#14861F] rounded-xl p-3 text-white">
+        <div className="bg-[#0B0F0C] rounded-xl p-3 text-white">
           <div className="flex items-center gap-3 mb-1.5">
             <div className="h-7 w-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
               <Bot className="w-4 h-4" />
             </div>
             <div>
               <h3 className="text-xs font-bold">AI Assistant</h3>
-              <p className="text-[#EAF5EA] text-[10px]">
+              <p className="text-white/70 text-[10px]">
                 {isFreelancer ? 'Proposals, contracts, escrow, career help' : 'Hiring, contracts, escrow, project help'}
               </p>
             </div>
           </div>
-          <p className="text-[#EAF5EA] text-xs leading-relaxed mb-2">
+          <p className="text-white/70 text-xs leading-relaxed mb-2">
             Ask anything in any language — get instant answers about how your{' '}
             {isFreelancer ? 'freelancing business' : 'projects'} work on Growlanzo.
           </p>

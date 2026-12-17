@@ -361,8 +361,8 @@ export function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-[#0F172A] relative overflow-hidden flex items-center justify-center p-4 py-10">
-      <div className="pointer-events-none absolute -top-32 -left-24 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-sky-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -top-32 -left-24 h-80 w-80 rounded-full bg-emerald-500/10" />
+      <div className="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-sky-500/10" />
 
       <div className="relative w-full max-w-lg">
         {/* Brand */}
@@ -377,7 +377,7 @@ export function AdminLoginPage() {
         </div>
 
         <div
-          className="p-7 rounded-[2rem] shadow-2xl shadow-black/40"
+          className="p-7 rounded-[2rem]  "
           style={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.06)' }}
         >
           {ownerSignedIn ? (

@@ -248,7 +248,7 @@ export function ServicesCatalogPage() {
                 <Link
                   key={service.id}
                   to={`/services/${service.id}`}
-                  className="bg-white rounded-xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
+                  className="bg-white rounded-xl border border-slate-100 overflow-hidden  hover: hover:-translate-y-1 transition-all duration-300 group"
                 >
                   {/* Thumbnail */}
                   <div className="aspect-video bg-gradient-to-br from-slate-100 to-slate-50 relative overflow-hidden">
@@ -259,7 +259,7 @@ export function ServicesCatalogPage() {
                         <Package className="w-10 h-10 text-slate-300" />
                       </div>
                     )}
-                    <div className="absolute top-3 right-3 px-2 py-1 bg-white/90 backdrop-blur-sm rounded-lg text-xs font-bold text-slate-700 shadow-sm">
+                    <div className="absolute top-3 right-3 px-2 py-1 bg-white/90  rounded-lg text-xs font-bold text-slate-700 ">
                       {service.delivery_days}d delivery
                     </div>
                   </div>
@@ -325,7 +325,7 @@ export function ServicesCatalogPage() {
                 <Link
                   key={service.id}
                   to={`/services/${service.id}`}
-                  className="flex bg-white rounded-xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                  className="flex bg-white rounded-xl border border-slate-100 overflow-hidden  hover: transition-all group"
                 >
                   <div className="w-48 h-36 bg-slate-100 flex-shrink-0 relative overflow-hidden">
                     {service.image_url ? (

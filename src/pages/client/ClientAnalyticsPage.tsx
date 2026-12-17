@@ -342,7 +342,7 @@ export function ClientAnalyticsPage() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {basicCards.slice(0, 4).map(({ label, value, icon: Icon }) => (
-          <div key={label} className="bg-white rounded-xl border border-slate-100 p-4 shadow-sm">
+          <div key={label} className="bg-white rounded-xl border border-slate-100 p-4 ">
             <Icon className="w-4 h-4 text-emerald-600 mb-2" />
             <p className="text-xl font-bold text-slate-900">{value}</p>
             <p className="text-xs text-slate-500">{label}</p>
@@ -352,7 +352,7 @@ export function ClientAnalyticsPage() {
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         {basicCards.slice(4).map(({ label, value, icon: Icon, hint }) => (
-          <div key={label} className="bg-white rounded-xl border border-slate-100 p-4 shadow-sm">
+          <div key={label} className="bg-white rounded-xl border border-slate-100 p-4 ">
             <Icon className="w-4 h-4 text-emerald-600 mb-2" />
             <p className="text-xl font-bold text-slate-900">{value}</p>
             <p className="text-xs text-slate-500">{label}</p>
@@ -363,7 +363,7 @@ export function ClientAnalyticsPage() {
 
       {isPro ? (
         <div className="space-y-4">
-          <section className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
+          <section className="bg-white rounded-xl border border-slate-100 p-5 ">
             <h2 className="font-display font-bold text-slate-900 mb-3">Spend trend</h2>
             <div className="flex flex-wrap items-end gap-6">
               <div>
@@ -390,7 +390,7 @@ export function ClientAnalyticsPage() {
             </p>
           </section>
 
-          <section className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
+          <section className="bg-white rounded-xl border border-slate-100 p-5 ">
             <h2 className="font-display font-bold text-slate-900 mb-3">Proposal funnel</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
@@ -407,7 +407,7 @@ export function ClientAnalyticsPage() {
             </div>
           </section>
 
-          <section className="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
+          <section className="bg-white rounded-xl border border-slate-100 p-5 ">
             <h2 className="font-display font-bold text-slate-900 mb-3">Top categories by spend</h2>
             {advanced.topCategories.length === 0 ? (
               <p className="text-sm text-slate-500">No released payments in this period yet.</p>

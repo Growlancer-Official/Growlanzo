@@ -305,7 +305,7 @@ export function ClientProjectsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center shadow-amber-500/20 flex-shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center  flex-shrink-0">
             <FolderKanban className="w-5 h-5 text-white" />
           </div>
           <div className="min-w-0">
@@ -315,7 +315,7 @@ export function ClientProjectsPage() {
         </div>
         <Link
           to="/client/post"
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all flex-shrink-0"
+          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all flex-shrink-0"
         >
           <Plus className="w-4 h-4" />
           Post New Project
@@ -357,7 +357,7 @@ export function ClientProjectsPage() {
           {filter === 'all' ? (
             <Link
               to="/client/post"
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all"
             >
               <Plus className="w-4 h-4" />
               Post Your First Project
@@ -434,7 +434,7 @@ export function ClientProjectsPage() {
               <div className="flex gap-3 flex-wrap">
                 <Link
                   to={`/client/matches?project_id=${project.id}`}
-                  className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors"
+                  className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors"
                 >
                   <Eye className="w-4 h-4" />
                   AI Matches
@@ -520,7 +520,7 @@ export function ClientProjectsPage() {
               <button
                 onClick={() => showCompleteModal && handleCompleteProject(showCompleteModal)}
                 disabled={completingId !== null}
-                className="flex-1 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50"
               >
                 {completingId === showCompleteModal ? 'Completing...' : 'Complete Project'}
               </button>
@@ -552,7 +552,7 @@ export function ClientProjectsPage() {
               <button
                 onClick={() => showReopenModal && handleReopenProject(showReopenModal)}
                 disabled={reopeningId !== null}
-                className="flex-1 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50"
               >
                 {reopeningId === showReopenModal ? 'Reopening...' : 'Reopen Project'}
               </button>

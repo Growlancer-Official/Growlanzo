@@ -125,7 +125,7 @@ export function ContestsPage() {
               onClick={() => setSelectedGroup('all')}
               className={`px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
                 selectedGroup === 'all'
-                  ? 'bg-emerald-600 text-white shadow-md'
+                  ? 'bg-emerald-600 text-white '
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -141,7 +141,7 @@ export function ContestsPage() {
                   onClick={() => setSelectedGroup(group.key)}
                   className={`px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
                     selectedGroup === group.key
-                      ? 'bg-emerald-600 text-white shadow-md'
+                      ? 'bg-emerald-600 text-white '
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -183,7 +183,7 @@ export function ContestsPage() {
               <Link
                 key={contest.id}
                 to={`/contests/${contest.id}`}
-                className="group bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300"
+                className="group bg-white rounded-xl border border-slate-200 overflow-hidden hover: hover:border-emerald-200 transition-all duration-300"
               >
                 {/* Header */}
                 <div className="p-3 pb-4">
@@ -260,8 +260,8 @@ export function ContestsPage() {
       <section className="py-8 pb-12">
         <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
           <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 px-4 py-10 sm:py-12 text-center shadow-[0_28px_70px_rgba(15,23,42,0.25)] ring-1 ring-white/10">
-            <div className="absolute -top-20 -right-24 h-64 w-64 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none" aria-hidden="true" />
-            <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-orange-400/10 blur-3xl pointer-events-none" aria-hidden="true" />
+            <div className="absolute -top-20 -right-24 h-64 w-64 rounded-full bg-emerald-400/20 pointer-events-none" aria-hidden="true" />
+            <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-orange-400/10 pointer-events-none" aria-hidden="true" />
             <div className="relative">
               <h2 className="font-display text-3xl font-extrabold text-white mb-2">
                 Ready to Compete?
@@ -271,7 +271,7 @@ export function ContestsPage() {
               </p>
               <Link
                 to="/signup"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-white text-emerald-900 font-bold rounded-full hover:bg-emerald-50 transition-all shadow-xl"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-white text-emerald-900 font-bold rounded-full hover:bg-emerald-50 transition-all "
               >
                 <Sparkles className="w-5 h-5" />
                 Get Started Free

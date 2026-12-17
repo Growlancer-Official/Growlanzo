@@ -57,7 +57,7 @@ export function RefundPolicyPage() {
   return (
     <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
       {/* Symmetrical Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -73,8 +73,8 @@ export function RefundPolicyPage() {
 
       {/* Hero section */}
       <section className="gz-hero relative py-20 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl -ml-40 -mb-20"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full -mr-40 -mt-40"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full -ml-40 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
           <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
@@ -93,7 +93,7 @@ export function RefundPolicyPage() {
 
       {/* General Principles */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
-        <div className="bg-white rounded-xl p-4 border border-slate-200/50 shadow-sm space-y-4">
+        <div className="bg-white rounded-xl p-4 border border-slate-200/50  space-y-4">
           <h2 className="font-display text-2xl font-black text-slate-900">General Principles</h2>
           <p className="text-sm text-slate-600 leading-relaxed font-medium">
             Because Growlanzo uses an escrow system, client funds never go directly to a freelancer. Money is held
@@ -120,8 +120,8 @@ export function RefundPolicyPage() {
         <h2 className="font-display text-2xl font-black text-slate-900 mb-8 text-center">When Refunds Apply</h2>
         <div className="space-y-4">
           {scenarios.map((s, i) => (
-            <div key={i} className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm flex flex-col sm:flex-row items-start gap-3 hover:border-emerald-500/20 transition-colors group">
-              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform`}>
+            <div key={i} className="bg-white rounded-xl p-3 border border-slate-200/50  flex flex-col sm:flex-row items-start gap-3 hover:border-emerald-500/20 transition-colors group">
+              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center shrink-0  group-hover:scale-105 transition-transform`}>
                 <s.icon className="w-7 h-7" />
               </div>
               <div className="space-y-1">
@@ -135,8 +135,8 @@ export function RefundPolicyPage() {
 
       {/* How We Prevent Refunds — mature platform promise */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
-        <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden shadow-xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-2xl -mr-20 -mt-20"></div>
+        <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
 
           <div className="relative space-y-3">
             <div className="flex items-center gap-3">
@@ -193,8 +193,8 @@ export function RefundPolicyPage() {
 
       {/* Timing & Process */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
-        <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden shadow-xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-2xl -mr-20 -mt-20"></div>
+        <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
 
           <div className="relative space-y-3">
             <div className="flex items-center gap-3">
@@ -220,7 +220,7 @@ export function RefundPolicyPage() {
             <div className="pt-4 flex flex-wrap gap-3">
               <Link
                 to="/escrow-policy"
-                className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-emerald-950 rounded-xl hover:bg-slate-50 transition-colors text-xs shadow-md"
+                className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-emerald-950 rounded-xl hover:bg-slate-50 transition-colors text-xs "
               >
                 Read Escrow Policy
               </Link>

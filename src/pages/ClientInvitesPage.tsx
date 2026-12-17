@@ -157,7 +157,7 @@ export function ClientInvitesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center shadow-orange-500/20 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center  shrink-0">
             <MailCheck className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -167,7 +167,7 @@ export function ClientInvitesPage() {
         </div>
         <Link
           to="/client/matches"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all shrink-0 whitespace-nowrap self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all shrink-0 whitespace-nowrap self-start sm:self-auto"
         >
           <Send className="w-4 h-4 shrink-0" />
           Send New Invite
@@ -208,7 +208,7 @@ export function ClientInvitesPage() {
           {filter === 'all' ? (
             <Link
               to="/client/matches"
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all"
             >
               <Plus className="w-4 h-4" />
               Send an Invite

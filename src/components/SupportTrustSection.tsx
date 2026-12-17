@@ -122,7 +122,7 @@ export function SupportTrustSection() {
         ) : (
           <>
             <div className="mb-4 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 ">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
                   <Star className="h-4 w-4 text-amber-400" /> Average rating
                 </div>
@@ -133,7 +133,7 @@ export function SupportTrustSection() {
                   {stats?.review_count || 0} published review{(stats?.review_count || 0) === 1 ? '' : 's'}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 ">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
                   <ShieldCheck className="h-4 w-4 text-emerald-600" /> Solved in the app
                 </div>
@@ -142,7 +142,7 @@ export function SupportTrustSection() {
                 </p>
                 <p className="text-xs text-slate-500">of published ratings</p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 ">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
                   <Users className="h-4 w-4 text-emerald-600" /> Who can rate
                 </div>

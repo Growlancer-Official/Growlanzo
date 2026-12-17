@@ -203,7 +203,7 @@ export function ClientMatchesPage() {
           </p>
           <Link
             to="/client/post"
-            className="inline-flex items-center justify-center gap-3 px-8 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
+            className="inline-flex items-center justify-center gap-3 px-8 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all"
           >
             <Plus className="w-4 h-4" />
             Create Your First Project
@@ -260,7 +260,7 @@ export function ClientMatchesPage() {
               <p className="text-[#6A716B] mb-2">No projects found</p>
               <Link
                 to="/client/post"
-                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
+                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all"
               >
                 <Plus className="w-4 h-4" />
                 Post a New Project
@@ -313,7 +313,7 @@ export function ClientMatchesPage() {
           <button
             onClick={handleGenerateMatches}
             disabled={generating}
-            className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${generating ? 'animate-spin' : ''}`} />
             {generating ? 'Matching...' : 'Generate Matches'}
@@ -356,7 +356,7 @@ export function ClientMatchesPage() {
             <button
               onClick={handleGenerateMatches}
               disabled={generating}
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-colors"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] disabled:opacity-50 transition-colors"
             >
               {generating ? 'Generating...' : 'Generate Matches'}
             </button>
@@ -517,7 +517,7 @@ export function ClientMatchesPage() {
                     type="button"
                     disabled={inviteBusy === match.freelancer_id}
                     onClick={() => handleInvite(match.freelancer_id)}
-                    className="flex-1 inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50"
+                    className="flex-1 inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50"
                   >
                     <Send className="w-4 h-4" />
                     {inviteBusy === match.freelancer_id ? 'Sending…' : 'Invite'}
@@ -555,7 +555,7 @@ export function ClientMatchesPage() {
             <button
               onClick={handleGenerateMatches}
               disabled={generating}
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-colors"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] disabled:opacity-50 transition-colors"
             >
               {generating ? 'Generating...' : 'Regenerate Matches'}
             </button>

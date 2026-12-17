@@ -649,7 +649,7 @@ export function DashboardLayout() {
             </p>
             <Link
               to="/dashboard/feed"
-              className="block w-full py-2 bg-[#14861F] text-white text-xs font-bold rounded-lg hover:bg-[#14861F] transition-colors text-center"
+              className="block w-full py-2 bg-[#0B0F0C] text-white text-xs font-bold rounded-lg hover:bg-[#202722] transition-colors text-center"
             >
               View Matches
             </Link>

@@ -38,7 +38,7 @@ export function PricingPage() {
   return (
     <div className="min-h-screen bg-cream">
       {/* Premium Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -133,7 +133,7 @@ export function PricingPage() {
           </div>
 
           <div className="max-w-md mx-auto">
-            <div className="rounded-xl p-4 bg-slate-900 text-white shadow-xl">
+            <div className="rounded-xl p-4 bg-slate-900 text-white ">
               <div className="inline-flex items-center gap-1 text-xs font-bold bg-emerald-500 text-slate-900 px-3 py-1 rounded-full mb-2">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 NO CLIENT FEE
@@ -166,7 +166,7 @@ export function PricingPage() {
             </div>
 
             {/* Optional Client Premium — the same ₹199 price, worded for hiring. */}
-            <div className="mt-4 rounded-xl p-4 bg-white border border-slate-200 shadow-sm">
+            <div className="mt-4 rounded-xl p-4 bg-white border border-slate-200 ">
               <div className="flex items-center gap-2 mb-1">
                 <Crown className="w-4 h-4 text-emerald-600" />
                 <h3 className="font-display text-lg font-bold text-slate-900">Client Premium — optional</h3>
@@ -239,7 +239,7 @@ export function PricingPage() {
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-w-3xl mx-auto">
               {/* Free Plan */}
-              <div className="flex flex-col rounded-xl p-4 bg-white border border-slate-200 shadow-sm">
+              <div className="flex flex-col rounded-xl p-4 bg-white border border-slate-200 ">
                 <div className="inline-flex items-center gap-1 text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full mb-2 w-fit">
                   <Zap className="w-3.5 h-3.5" />
                   START FREE
@@ -263,7 +263,7 @@ export function PricingPage() {
                 <Link to="/dashboard" className="block w-full py-3 rounded-xl font-bold text-center bg-slate-900 text-white hover:bg-slate-800 transition-colors">Get Started Free</Link>
               </div>
               {/* Premium Plan */}
-              <div className="flex flex-col rounded-xl p-4 bg-slate-900 text-white shadow-xl md:scale-105">
+              <div className="flex flex-col rounded-xl p-4 bg-slate-900 text-white  md:scale-105">
                 <div className="inline-flex items-center gap-1 text-xs font-bold bg-emerald-500 text-slate-900 px-3 py-1 rounded-full mb-2 w-fit">
                   <Crown className="w-3.5 h-3.5" />
                   MOST POPULAR
@@ -302,8 +302,8 @@ export function PricingPage() {
                     key={plan.id}
                     className={`relative flex flex-col rounded-xl p-4 ${
                       isPopular
-                        ? 'bg-slate-900 text-white shadow-xl md:scale-105'
-                        : 'bg-white border border-slate-200 shadow-sm'
+                        ? 'bg-slate-900 text-white  md:scale-105'
+                        : 'bg-white border border-slate-200 '
                     }`}
                   >
                     {isPopular && (
@@ -552,7 +552,7 @@ export function PricingPage() {
               Short and honest: we earn only when work is paid or a contest prize is awarded.
             </p>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div className="bg-white rounded-xl border border-slate-200 p-4 ">
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Check className="w-5 h-5 flex-shrink-0 text-emerald-500" />

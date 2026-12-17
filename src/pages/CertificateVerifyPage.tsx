@@ -154,7 +154,7 @@ function VerifiedCard({
         <div className={`
           shrink-0 p-4 rounded-xl border flex flex-col items-center
           ${dark ? 'bg-slate-900 border-slate-700/50' : 'bg-white border-slate-200'}
-          shadow-lg
+          
         `}>
           <img src={qrCodeUrl} alt="QR" className="w-28 h-28 rounded-xl bg-white" />
           <p className="text-[10px] text-slate-400 mt-2 font-mono">#{cert.verification_code?.slice(-6)}</p>
@@ -163,10 +163,10 @@ function VerifiedCard({
         <div className={`
           flex-1 p-3 rounded-xl border
           ${dark ? 'bg-slate-900 border-slate-700/50' : 'bg-white border-slate-200'}
-          shadow-lg
+          
         `}>
           <div className="flex items-center gap-3 mb-3">
-            <div className={`p-2.5 rounded-xl ${isLOR ? 'bg-violet-500' : 'bg-emerald-600'} text-white shadow-lg`}>
+            <div className={`p-2.5 rounded-xl ${isLOR ? 'bg-violet-500' : 'bg-emerald-600'} text-white `}>
               {isLOR ? <Star className="w-5 h-5" /> : <Award className="w-5 h-5" />}
             </div>
             <div>
@@ -271,7 +271,7 @@ function VerifiedCard({
       {/* Performance Summary (if LOR) */}
       {isLOR && meta.performance_summary && (
         <div className={`
-          rounded-xl p-3 border shadow-lg
+          rounded-xl p-3 border 
           ${dark ? 'bg-slate-900 border-violet-800/30' : 'bg-white border-violet-200'}
           animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300
         `}>
@@ -287,10 +287,10 @@ function VerifiedCard({
       {/* Founder Signature */}
       <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
         <div className={`
-          inline-block px-10 py-6 rounded-xl border shadow-lg
+          inline-block px-10 py-6 rounded-xl border 
           ${dark ? 'bg-slate-900 border-slate-700/50' : 'bg-white border-slate-200'}
         `}>
-          <div className="w-20 h-20 mx-auto mb-3 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-xl shadow-emerald-500/20">
+          <div className="w-20 h-20 mx-auto mb-3 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center  ">
             <User className="w-9 h-9 text-white" />
           </div>
           <p className="text-base font-bold text-slate-900 dark:text-white">Mohammed Miran Khan</p>
@@ -311,7 +311,7 @@ function VerifiedCard({
             border-slate-300 dark:border-slate-600
             text-slate-700 dark:text-slate-300
             hover:bg-slate-100 dark:hover:bg-slate-800
-            shadow-sm">
+            ">
           <Printer className="w-4 h-4" /> Print Certificate
         </button>
         <button onClick={handleCopyLink}
@@ -319,7 +319,7 @@ function VerifiedCard({
             border-slate-300 dark:border-slate-600
             text-slate-700 dark:text-slate-300
             hover:bg-slate-100 dark:hover:bg-slate-800
-            shadow-sm">
+            ">
           {copied ? <CheckCheck className="w-4 h-4 text-emerald-500" /> : <Share2 className="w-4 h-4" />}
           {copied ? 'Link Copied!' : 'Share Link'}
         </button>
@@ -366,7 +366,7 @@ function RevokedCard({ cert, dark }: { cert: Certificate; dark: boolean }) {
         </p>
       </div>
       <div className={`
-        rounded-xl p-3 border text-left shadow-lg
+        rounded-xl p-3 border text-left 
         ${dark ? 'bg-slate-900 border-red-800/30' : 'bg-white border-red-200'}
       `}>
         <div className="space-y-4">
@@ -410,7 +410,7 @@ function ReplacedCard({ onViewLatest, dark }: { onViewLatest: () => void; dark: 
         </p>
       </div>
       <div className={`
-        rounded-xl p-3 border shadow-lg
+        rounded-xl p-3 border 
         ${dark ? 'bg-slate-900 border-amber-800/30' : 'bg-white border-amber-200'}
       `}>
         <div className="space-y-4">
@@ -418,7 +418,7 @@ function ReplacedCard({ onViewLatest, dark }: { onViewLatest: () => void; dark: 
             This credential has been replaced by a newer version. Please use the new credential for verification.
           </p>
           <button onClick={onViewLatest}
-            className="w-full flex items-center justify-center gap-3 px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition-all active:scale-[0.97] shadow-lg shadow-emerald-500/20">
+            className="w-full flex items-center justify-center gap-3 px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition-all active:scale-[0.97]  ">
             Verify Again <ChevronRight className="w-4 h-4" />
           </button>
         </div>
@@ -441,7 +441,7 @@ function InvalidCard({ error, onRetry }: { error: string; onRetry: () => void })
         </p>
       </div>
       <button onClick={onRetry}
-        className="inline-flex items-center gap-3 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition-all active:scale-[0.97] shadow-lg shadow-emerald-500/20">
+        className="inline-flex items-center gap-3 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition-all active:scale-[0.97]  ">
         <Search className="w-4 h-4" /> Try Another Code
       </button>
     </div>
@@ -613,7 +613,7 @@ export function CertificateVerifyPage() {
         {/* Hero Section */}
         <div className="text-center mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="flex items-center justify-center mb-5">
-            <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-xl shadow-emerald-500/25 ring-4 ring-emerald-500/10">
+            <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center   ring-4 ring-emerald-500/10">
               <Shield className="w-8 h-8 text-white" />
             </div>
           </div>
@@ -629,8 +629,8 @@ export function CertificateVerifyPage() {
         <div className={`
           max-w-2xl mx-auto mb-12 rounded-xl border p-3 md:p-4
           ${dark
-            ? 'bg-slate-900/80 border-slate-700/50 backdrop-blur-xl'
-            : 'bg-white/80 border-slate-200 backdrop-blur-xl'
+            ? 'bg-slate-900/80 border-slate-700/50 '
+            : 'bg-white/80 border-slate-200 '
           }
           shadow-[0_8px_32px_-8px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.3)]
           animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100
@@ -640,7 +640,7 @@ export function CertificateVerifyPage() {
             <button onClick={() => setActiveTab('code')}
               className={`flex-1 flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all ${
                 activeTab === 'code'
-                  ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-400 shadow-sm'
+                  ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-400 '
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
               }`}>
               <Hash className="w-4 h-4" /> Verification ID
@@ -648,7 +648,7 @@ export function CertificateVerifyPage() {
             <button onClick={() => setActiveTab('qr')}
               className={`flex-1 flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all ${
                 activeTab === 'qr'
-                  ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-400 shadow-sm'
+                  ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-400 '
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
               }`}>
               <QrCode className="w-4 h-4" /> QR Code
@@ -670,7 +670,7 @@ export function CertificateVerifyPage() {
                   }`} />
               </div>
               <button onClick={() => handleVerifyByCode()} disabled={verifying || !searchInput.trim()}
-                className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all active:scale-[0.97] shadow-lg shadow-emerald-500/20 whitespace-nowrap">
+                className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all active:scale-[0.97]   whitespace-nowrap">
                 {verifying ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Verify'}
               </button>
             </div>
@@ -688,7 +688,7 @@ export function CertificateVerifyPage() {
               </div>
               <QRScannerButton onScan={(token) => { setQrInput(token); handleVerifyByQR(token); }} />
               <button onClick={() => handleVerifyByQR()} disabled={verifying || !qrInput.trim()}
-                className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all active:scale-[0.97] shadow-lg shadow-emerald-500/20 whitespace-nowrap">
+                className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all active:scale-[0.97]   whitespace-nowrap">
                 {verifying ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Verify'}
               </button>
             </div>
@@ -702,7 +702,7 @@ export function CertificateVerifyPage() {
             { icon: FileText, color: 'text-violet-600 dark:text-violet-400', bg: 'bg-violet-100 dark:bg-violet-500/10', title: 'Certificates & LOR', desc: 'Verify internship certificates and letters of recommendation issued by Growlanzo.' },
             { icon: Lock, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-100 dark:bg-blue-500/10', title: 'Tamper-Proof', desc: 'Each credential is cryptographically signed and cannot be altered.' },
           ].map((card, i) => (
-            <div key={i} className={`p-3 rounded-xl border text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 bg-white/60 border-slate-200 hover:border-slate-300 dark:bg-slate-900/60 dark:border-slate-700/50 dark:hover:border-slate-600`}>
+            <div key={i} className={`p-3 rounded-xl border text-center transition-all duration-300 hover: hover:-translate-y-0.5 bg-white/60 border-slate-200 hover:border-slate-300 dark:bg-slate-900/60 dark:border-slate-700/50 dark:hover:border-slate-600`}>
               <div className={`mx-auto w-12 h-12 rounded-xl ${card.bg} flex items-center justify-center mb-2`}>
                 <card.icon className={`w-5 h-5 ${card.color}`} />
               </div>
@@ -735,7 +735,7 @@ export function CertificateVerifyPage() {
         {/* Trust Badge — wraps on narrow phones (a nowrap row of 3 labels was
             503px wide and got clipped off-screen at 320–390px viewports). */}
         <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-700 delay-500">
-          <div className={`inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-8 sm:py-4 rounded-xl border shadow-sm bg-white/50 border-slate-200 dark:bg-slate-900/50 dark:border-slate-700/30`}>
+          <div className={`inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-8 sm:py-4 rounded-xl border  bg-white/50 border-slate-200 dark:bg-slate-900/50 dark:border-slate-700/30`}>
             {[
               { icon: Shield, label: 'Digitally Verified' },
               { icon: Clock, label: 'Real-Time' },
@@ -781,7 +781,7 @@ function HeaderBar({ onHome, showNewSearch }: {
 }) {
   const navigate = useNavigate();
   return (
-    <header className="sticky top-0 z-40 border-b backdrop-blur-xl bg-white/80 border-slate-200 dark:bg-slate-950/80 dark:border-slate-800/50">
+    <header className="sticky top-0 z-40 border-b backdrop-bg-white/80 border-slate-200 dark:bg-slate-950/80 dark:border-slate-800/50">
       <div className="max-w-[100rem] mx-auto px-4 py-3 flex items-center justify-between">
         <button onClick={onHome || (() => navigate('/verify-certificate', { replace: true }))}
           className="flex items-center gap-3 py-1 hover:opacity-80 transition-opacity group">

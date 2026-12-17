@@ -82,7 +82,7 @@ export function SupportReviewPanel({
   }
 
   return (
-    <section aria-labelledby="rate-support" className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <section aria-labelledby="rate-support" className="rounded-xl border border-slate-200 bg-white p-4 ">
       <h2 id="rate-support" className="font-display text-sm font-bold text-slate-900">
         {existing ? 'Update your rating' : 'Was your issue solved?'}
       </h2>

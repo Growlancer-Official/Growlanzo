@@ -736,7 +736,7 @@ export function AIChatSupport({
                   role="tab"
                   aria-selected={chatMode === 'assistant'}
                   onClick={() => onModeSwitch('assistant')}
-                  className={`rounded-md px-2.5 py-1 transition-all ${chatMode === 'assistant' ? 'bg-white text-slate-900 shadow-sm' : 'hover:text-slate-900'}`}
+                  className={`rounded-md px-2.5 py-1 transition-all ${chatMode === 'assistant' ? 'bg-white text-slate-900 ' : 'hover:text-slate-900'}`}
                 >
                   Assistant
                 </button>
@@ -745,7 +745,7 @@ export function AIChatSupport({
                   role="tab"
                   aria-selected={chatMode === 'support'}
                   onClick={() => onModeSwitch('support')}
-                  className={`rounded-md px-2.5 py-1 transition-all ${chatMode === 'support' ? 'bg-white text-slate-900 shadow-sm' : 'hover:text-slate-900'}`}
+                  className={`rounded-md px-2.5 py-1 transition-all ${chatMode === 'support' ? 'bg-white text-slate-900 ' : 'hover:text-slate-900'}`}
                 >
                   Support
                 </button>

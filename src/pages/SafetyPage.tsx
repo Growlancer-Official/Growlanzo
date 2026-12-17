@@ -51,7 +51,7 @@ export function SafetyPage() {
   return (
     <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
       {/* Symmetrical Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -67,8 +67,8 @@ export function SafetyPage() {
 
       {/* Hero section */}
       <section className="gz-hero relative py-10 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl -ml-40 -mb-20"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full -mr-40 -mt-40"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500/5 rounded-full -ml-40 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
           <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
@@ -90,10 +90,10 @@ export function SafetyPage() {
           {safetyFeatures.map((feature, index) => (
             <div 
               key={index} 
-              className="bg-white rounded-xl p-4 border border-slate-200/50 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group hover:border-emerald-500/20"
+              className="bg-white rounded-xl p-4 border border-slate-200/50  hover: transition-shadow relative overflow-hidden group hover:border-emerald-500/20"
             >
               <div className="flex justify-between items-start mb-3">
-                <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.color} text-white flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform`}>
+                <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.color} text-white flex items-center justify-center  group-hover:scale-105 transition-transform`}>
                   <feature.icon className="w-7 h-7" />
                 </div>
                 <span className="px-2.5 py-0.5 bg-slate-100 text-slate-500 font-bold rounded-full text-xs uppercase tracking-wider">
@@ -109,8 +109,8 @@ export function SafetyPage() {
 
       {/* Proactive Help Promo */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20">
-        <div className="bg-emerald-600 rounded-[2.5rem] p-4 sm:p-12 text-center text-white relative overflow-hidden shadow-xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full blur-2xl -mr-20 -mt-20"></div>
+        <div className="bg-emerald-600 rounded-[2.5rem] p-4 sm:p-12 text-center text-white relative overflow-hidden ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full -mr-20 -mt-20"></div>
           
           <div className="relative space-y-3">
             <h2 className="font-display text-3xl font-black tracking-tight leading-tight">Collaborate with Complete Assurance</h2>
@@ -120,7 +120,7 @@ export function SafetyPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
               <Link
                 to="/help-center"
-                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors shadow-md text-sm shrink-0"
+                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors  text-sm shrink-0"
               >
                 Browse Help Center
               </Link>

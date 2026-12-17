@@ -112,7 +112,7 @@ export function ClientContestsPage() {
         </div>
         <Link
           to="/client/contests/create"
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
+          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all"
         >
           <Plus className="w-4 h-4" />
           Create Contest
@@ -159,7 +159,7 @@ export function ClientContestsPage() {
             onClick={() => { setStatusFilter(status); setPage(1); }}
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
               statusFilter === status
-                ? 'bg-[#14861F] text-white'
+                ? 'bg-[#0B0F0C] text-white'
                 : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
             }`}
           >
@@ -185,7 +185,7 @@ export function ClientContestsPage() {
           <p className="text-[#6A716B] text-xs mb-3">Create your first contest to start receiving submissions</p>
           <Link
             to="/client/contests/create"
-            className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
+            className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all"
           >
             <Plus className="w-4 h-4" />
             Create Contest
@@ -251,7 +251,7 @@ export function ClientContestsPage() {
                   {contest.status === 'judging' && contest.prize_funded && (
                     <Link
                       to={`/contests/${contest.id}`}
-                      className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-all inline-flex items-center gap-1.5"
+                      className="px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-semibold rounded-xl hover:bg-[#202722] transition-all inline-flex items-center gap-1.5"
                       title="Judge entries and award winners"
                     >
                       <Medal className="w-4 h-4" />
@@ -261,7 +261,7 @@ export function ClientContestsPage() {
                   {!contest.prize_funded && contest.status !== 'completed' && contest.status !== 'cancelled' && (
                     <Link
                       to={`/contests/${contest.id}`}
-                      className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-all inline-flex items-center gap-1.5"
+                      className="px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-semibold rounded-xl hover:bg-[#202722] transition-all inline-flex items-center gap-1.5"
                       title="Fund the prize to go live"
                     >
                       <Lock className="w-4 h-4" />

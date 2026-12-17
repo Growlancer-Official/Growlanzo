@@ -126,12 +126,12 @@ export function MainLayout() {
       {/* Skip to content (WCAG 2.4.1) */}
       <a
         href="#main-content"
-        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-md bg-slate-900 px-4 py-2 text-white shadow-lg focus:translate-y-0"
+        className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-md bg-slate-900 px-4 py-2 text-white  focus:translate-y-0"
       >
         Skip to main content
       </a>
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-[#E6E3DB] bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-[#E6E3DB] bg-white/95 ">
         <div className="gz-nav mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <div className="h-[68px] flex items-center justify-between gap-3">
             {/* Logo — the wordmark is wide (700:123). Below `sm` the badge and

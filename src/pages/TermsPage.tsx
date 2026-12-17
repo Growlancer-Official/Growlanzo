@@ -64,7 +64,7 @@ const termsSections: Section[] = [
             To sustain our real-time synchronization servers, AI semantic matching models, and secure escrow operations, Growlanzo implements a highly competitive and flat fee structure across all transactions.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-            <div className="bg-white rounded-xl p-3 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div className="bg-white rounded-xl p-3 border border-slate-200  flex flex-col justify-between">
               <div>
                 <span className="text-xs font-black uppercase text-emerald-600 tracking-wider">Client Fee</span>
                 <h2 className="text-3xl font-black text-slate-900 mt-1">0%</h2>
@@ -73,7 +73,7 @@ const termsSections: Section[] = [
                 </p>
               </div>
             </div>
-            <div className="bg-white rounded-xl p-3 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div className="bg-white rounded-xl p-3 border border-slate-200  flex flex-col justify-between">
               <div>
                 <span className="text-xs font-black uppercase text-emerald-600 tracking-wider">Freelancer Commission</span>
                 <h2 className="text-3xl font-black text-slate-900 mt-1">5%</h2>
@@ -404,7 +404,7 @@ export function TermsPage() {
   return (
     <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
       {/* Symmetrical Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 w-auto" />
@@ -421,8 +421,8 @@ export function TermsPage() {
 
       {/* Hero section */}
       <section className="gz-hero relative py-16 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full -ml-20 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-4">
           <span className="inline-flex items-center gap-3 px-3 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
@@ -443,7 +443,7 @@ export function TermsPage() {
       <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-12 grid grid-cols-1 lg:grid-cols-4 gap-3">
         {/* Sticky Sidebar Outline */}
         <div className="lg:col-span-1">
-          <div className="sticky top-24 space-y-4 bg-white rounded-xl p-4 border border-slate-200/50 shadow-sm max-h-[calc(100vh-10rem)] overflow-y-auto">
+          <div className="sticky top-24 space-y-4 bg-white rounded-xl p-4 border border-slate-200/50  max-h-[calc(100vh-10rem)] overflow-y-auto">
             <h2 className="text-xs font-black uppercase text-slate-400 tracking-wider px-3 mb-3">Outline Navigation</h2>
             <div className="space-y-1">
               {sections.map((section) => {
@@ -455,7 +455,7 @@ export function TermsPage() {
                     onClick={() => handleScrollToSection(section.id)}
                     className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left font-bold text-xs transition-all ${
                       isActive
-                        ? 'bg-emerald-50 text-emerald-800 border-l-4 border-emerald-600 shadow-sm'
+                        ? 'bg-emerald-50 text-emerald-800 border-l-4 border-emerald-600 '
                         : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
                     } min-h-11 min-w-11`}
                   >
@@ -479,7 +479,7 @@ export function TermsPage() {
               <section
                 key={section.id}
                 id={section.id}
-                className="bg-white rounded-[2rem] border border-slate-200/60 p-3 sm:p-4 shadow-sm scroll-mt-24 hover:shadow-md transition-shadow duration-300"
+                className="bg-white rounded-[2rem] border border-slate-200/60 p-3 sm:p-4  scroll-mt-24 hover: transition-shadow duration-300"
               >
                 <div className="flex items-center gap-3 mb-3 pb-3 border-b border-slate-100">
                   <div className="h-10 w-10 bg-emerald-100/80 rounded-xl flex items-center justify-center text-emerald-700 shrink-0">

@@ -406,7 +406,7 @@ export function ClientPaymentsPage() {
         </div>
         <Link
           to="/client/workspace?fund=1"
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all flex-shrink-0"
+          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all flex-shrink-0"
         >
           <Plus className="w-4 h-4" />
           Fund Escrow
@@ -414,7 +414,7 @@ export function ClientPaymentsPage() {
       </div>
 
       {/* Wallet — add funds to test the escrow workflow */}
-      <div className="from-emerald-600 via-emerald-600 to-teal-600 rounded-xl p-6 text-white shadow-emerald-600/20 relative overflow-hidden">
+      <div className="from-emerald-600 via-emerald-600 to-teal-600 rounded-xl p-6 text-white  relative overflow-hidden">
         <div className="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full" />
         <div className="absolute right-10 bottom-4 w-6 h-6 bg-white/10 rounded-full" />
         <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 relative">
@@ -423,27 +423,27 @@ export function ClientPaymentsPage() {
               <Wallet className="w-7 h-7 text-white" />
             </div>
             <div>
-              <p className="text-[#EAF5EA] text-xs font-medium uppercase tracking-widest flex items-center gap-1.5">
+              <p className="text-white/70 text-xs font-medium uppercase tracking-widest flex items-center gap-1.5">
                 Wallet Balance
                 <InfoTip
                   text="Money you've added to your Growlanzo wallet. Use it to fund escrow instantly — funds never expire and are fully refundable if no work has started."
                   title="Wallet Balance"
                   align="left"
                   tone="emerald"
-                  className="[&_svg]:text-[#EAF5EA] [&_svg]:hover:text-white"
+                  className="[&_svg]:text-white/70 [&_svg]:hover:text-white"
                 />
               </p>
               <div className="flex items-center gap-1.5">
                 <p className="text-xl font-bold mt-1">
                   {walletLoading ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-[#EAF5EA] inline" />
+                    <Loader2 className="w-4 h-4 animate-spin text-white/70 inline" />
                   ) : (
                     formatCurrency(walletBalance)
                   )}
                 </p>
                 <span className="text-xs bg-white/20 px-2 py-0.5 rounded-full font-medium">INR</span>
               </div>
-              <p className="text-[#EAF5EA]/90 text-sm mt-1">
+              <p className="text-white/60 text-sm mt-1">
                 Use your wallet to fund escrow — no card needed each time
               </p>
             </div>
@@ -744,7 +744,7 @@ export function ClientPaymentsPage() {
           {!showAddPaymentMethod && (
             <button
               onClick={() => setShowAddPaymentMethod(true)}
-              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-all"
+              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-all"
             >
               <PlusCircle className="w-4 h-4" />
               Add Reference
@@ -1024,7 +1024,7 @@ export function ClientPaymentsPage() {
                 <button
                   onClick={handleAddPaymentMethod}
                   disabled={addingPaymentMethod}
-                  className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {addingPaymentMethod ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1085,7 +1085,7 @@ export function ClientPaymentsPage() {
           {filter === 'all' && (
             <Link
               to="/client/contracts"
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all"
             >
               <FileText className="w-4 h-4" />
               View Contracts

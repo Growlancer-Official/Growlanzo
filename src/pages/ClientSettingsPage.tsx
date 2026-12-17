@@ -1055,7 +1055,7 @@ export function ClientSettingsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl from-slate-500 to-gray-600 flex items-center justify-center shadow-slate-500/20">
+          <div className="w-10 h-10 rounded-xl from-slate-500 to-gray-600 flex items-center justify-center ">
             <Settings className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -1284,7 +1284,7 @@ export function ClientSettingsPage() {
                   </div>
                   <div className="flex justify-end">
                     <button type="submit" disabled={saving}
-                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                       {saving ? <><Loader2 className="w-5 h-5 animate-spin" /> Saving...</> : <><Save className="w-5 h-5" /> Save Changes</>}
                     </button>
                   </div>
@@ -1361,7 +1361,7 @@ export function ClientSettingsPage() {
                             <button
                               type="submit"
                               disabled={savingName}
-                              className="inline-flex items-center gap-1 px-3 py-2 bg-[#14861F] text-white rounded-lg text-xs font-semibold hover:bg-[#14861F] transition-colors disabled:opacity-50"
+                              className="inline-flex items-center gap-1 px-3 py-2 bg-[#0B0F0C] text-white rounded-lg text-xs font-semibold hover:bg-[#202722] transition-colors disabled:opacity-50"
                             >
                               {savingName ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                               Save
@@ -1431,7 +1431,7 @@ export function ClientSettingsPage() {
                     <button
                       type="submit"
                       disabled={changeEmailLoading}
-                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {changeEmailLoading ? (
                         <>
@@ -1483,7 +1483,7 @@ export function ClientSettingsPage() {
                   <button
                     type="submit"
                     disabled={inviteLoading}
-                    className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {inviteLoading ? (
                       <>
@@ -1620,7 +1620,7 @@ export function ClientSettingsPage() {
                       <p className="text-xs text-[#6A716B]">Log out every other device after the password change</p>
                     </div>
                   </label>
-                  <button type="submit" disabled={saving} className="w-full inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                  <button type="submit" disabled={saving} className="w-full inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                     {saving ? 'Updating...' : 'Update Password'}
                   </button>
                 </form>
@@ -1664,7 +1664,7 @@ export function ClientSettingsPage() {
                       </div>
                     ) : (
                       <button onClick={handleSetup2FA} disabled={twoFactorLoading}
-                        className="flex items-center gap-3 inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50">
+                        className="flex items-center gap-3 inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50">
                         {twoFactorLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <QrCode className="w-5 h-5" />}
                         {twoFactorLoading ? 'Setting up...' : 'Enable Two-Factor Authentication'}
                       </button>
@@ -1691,7 +1691,7 @@ export function ClientSettingsPage() {
                         <input type="text" value={twoFactorCode} onChange={(e) => setTwoFactorCode(e.target.value)} placeholder="000000" maxLength={6}
                           className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all text-center text-lg font-mono tracking-widest" aria-label="000000" />
                         <button onClick={handleVerify2FA} disabled={twoFactorLoading || twoFactorCode.length !== 6}
-                          className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                          className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                           {twoFactorLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Verify'}
                         </button>
                       </div>
@@ -1775,7 +1775,7 @@ export function ClientSettingsPage() {
                 </div>
                 <div className="flex justify-end pt-4 border-t border-[#E6E3DB] mt-6">
                   <button onClick={handleNotificationsSave} disabled={saving}
-                    className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                    className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                     {saving ? <><Loader2 className="w-5 h-5 animate-spin" /> Saving...</> : <><Save className="w-5 h-5" /> Save Preferences</>}
                   </button>
                 </div>
@@ -1850,7 +1850,7 @@ export function ClientSettingsPage() {
                   </div>
                   <div className="flex justify-end pt-4 border-t border-[#E6E3DB]">
                     <button onClick={handlePrivacySave} disabled={saving}
-                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                      className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                       {saving ? <><Loader2 className="w-5 h-5 animate-spin" /> Saving...</> : <><Save className="w-5 h-5" /> Save Privacy Settings</>}
                     </button>
                   </div>
@@ -2139,7 +2139,7 @@ export function ClientSettingsPage() {
                   <button
                     onClick={() => setDeletionStep('confirm')}
                     disabled={deletionConfirm !== 'DELETE'}
-                    className="flex items-center gap-3 px-6 py-3 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition-all shadow-red-600/25 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-3 px-6 py-3 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition-all  disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Trash2 className="w-5 h-5" />
                     Continue with Deletion
@@ -2174,7 +2174,7 @@ export function ClientSettingsPage() {
                     <button
                       onClick={handleRequestDeletion}
                       disabled={deletionConfirm !== 'DELETE'}
-                      className="flex-1 flex items-center justify-center gap-3 px-6 py-3 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition-all shadow-red-600/25 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex-1 flex items-center justify-center gap-3 px-6 py-3 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition-all  disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Trash2 className="w-5 h-5" />
                       Permanently Delete Account

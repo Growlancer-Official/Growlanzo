@@ -513,7 +513,7 @@ export function ContractsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center  flex-shrink-0">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-xl flex items-center justify-center  flex-shrink-0">
             <Handshake className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
@@ -739,7 +739,7 @@ export function ContractsPage() {
                                 <div className="flex items-center gap-1.5">
                                   <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
                                     isCompleted
-                                      ? 'bg-[#14861F] text-white'
+                                      ? 'bg-[#0B0F0C] text-white'
                                       : isDisputed
                                       ? 'bg-red-500 text-white'
                                       : isInProgress
@@ -780,7 +780,7 @@ export function ContractsPage() {
                                         handleReleaseMilestone(contract.id, idx);
                                       }}
                                       disabled={releasingMilestone?.contractId === contract.id && releasingMilestone?.idx === idx}
-                                      className="px-3 py-1.5 bg-[#14861F] hover:bg-[#14861F] disabled:bg-[#EAF5EA] text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1"
+                                      className="px-3 py-1.5 bg-[#14861F] hover:bg-[#202722] disabled:bg-[#EAF5EA] text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1"
                                     >
                                       {releasingMilestone?.contractId === contract.id && releasingMilestone?.idx === idx ? (
                                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -845,7 +845,7 @@ export function ContractsPage() {
                     <div className="flex items-center gap-1.5">
                       <Link
                         to={`/dashboard/workspace?contract=${contract.id}`}
-                        className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors inline-flex items-center gap-3"
+                        className="px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors inline-flex items-center gap-3"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <Briefcase className="w-4 h-4" />
@@ -923,7 +923,7 @@ export function ContractsPage() {
           </p>
           <Link
             to="/dashboard/feed"
-            className="inline-flex items-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
+            className="inline-flex items-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors"
           >
             Browse Projects
             <ArrowRight className="w-4 h-4" />
@@ -1133,7 +1133,7 @@ export function ContractsPage() {
                             <div className="flex items-center gap-1.5">
                               <span
                                 className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                                  isDone ? 'bg-[#14861F] text-white' : 'bg-[#F7F6F2] text-white'
+                                  isDone ? 'bg-[#0B0F0C] text-white' : 'bg-[#F7F6F2] text-white'
                                 }`}
                               >
                                 {isDone ? <CheckCircle2 className="w-4 h-4" /> : idx + 1}
@@ -1152,7 +1152,7 @@ export function ContractsPage() {
                 <div className="flex flex-col sm:flex-row gap-1.5 pt-2">
                   <Link
                     to={`/dashboard/workspace?contract=${cc.id}`}
-                    className="flex-1 py-3 bg-[#14861F] hover:bg-[#14861F] text-white text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-3"
+                    className="flex-1 py-3 bg-[#14861F] hover:bg-[#0B0F0C] text-white text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-3"
                   >
                     <Briefcase className="w-4 h-4" />
                     Open Workspace
@@ -1214,7 +1214,7 @@ export function ContractsPage() {
                     </div>
                     <div>
                       <h3 className="font-display text-xl font-bold text-white">Escrow Details</h3>
-                      <p className="text-sm text-[#EAF5EA]">{ec.project?.title || 'Contract'}</p>
+                      <p className="text-sm text-white/70">{ec.project?.title || 'Contract'}</p>
                     </div>
                   </div>
                   <button
@@ -1328,7 +1328,7 @@ export function ContractsPage() {
                             <span
                               className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
                                 isReleased
-                                  ? 'bg-[#14861F] text-white'
+                                  ? 'bg-[#0B0F0C] text-white'
                                   : isDisputed
                                   ? 'bg-red-500 text-white'
                                   : 'bg-[#F7F6F2] text-white'

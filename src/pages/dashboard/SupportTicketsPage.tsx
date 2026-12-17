@@ -317,7 +317,7 @@ export default function SupportTicketsPage() {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#14861F] text-white font-semibold text-sm rounded-xl hover:bg-[#14861F] transition-all"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-[#0B0F0C] text-white font-semibold text-sm rounded-xl hover:bg-[#202722] transition-all"
         >
           <Plus className="w-4 h-4" />
           New Ticket
@@ -347,7 +347,7 @@ export default function SupportTicketsPage() {
               <Link to={isFreelancer ? '/dashboard/help-center' : '/client/help-center'} className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E6E3DB] text-[#0B0F0C] font-medium text-xs rounded-lg hover:bg-[#F7F6F2] transition-colors">
                 <HelpCircle className="w-3.5 h-3.5" /> Help Centre
               </Link>
-              <Link to={isFreelancer ? '/dashboard/ai-assistant' : '/client/ai-assistant'} className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#14861F] text-white font-semibold text-xs rounded-lg hover:bg-[#14861F] transition-all">
+              <Link to={isFreelancer ? '/dashboard/ai-assistant' : '/client/ai-assistant'} className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#0B0F0C] text-white font-semibold text-xs rounded-lg hover:bg-[#202722] transition-all">
                 <Bot className="w-3.5 h-3.5" /> Ask the AI assistant
               </Link>
               <a href="mailto:support@growlanzo.com" className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E6E3DB] text-[#0B0F0C] font-medium text-xs rounded-lg hover:bg-[#F7F6F2] transition-colors">
@@ -377,7 +377,7 @@ export default function SupportTicketsPage() {
                 We will acknowledge within 1 hour and aim to resolve within 24 hours. A copy with the ticket ID is on its way to your email.
               </p>
               <div className="flex gap-2">
-                <button type="button" onClick={() => { setCreatedRef(''); setShowForm(false); }} className="px-4 py-2 bg-[#14861F] text-white font-semibold text-sm rounded-xl hover:bg-[#14861F]">View my tickets</button>
+                <button type="button" onClick={() => { setCreatedRef(''); setShowForm(false); }} className="px-4 py-2 bg-[#0B0F0C] text-white font-semibold text-sm rounded-xl hover:bg-[#202722]">View my tickets</button>
                 <button type="button" onClick={() => setCreatedRef('')} className="px-4 py-2 border border-[#C9E6CC] text-[#0B0F0C] font-medium text-sm rounded-xl hover:bg-[#EAF5EA]">New request</button>
               </div>
             </div>
@@ -474,7 +474,7 @@ export default function SupportTicketsPage() {
                 <button
                   type="submit"
                   disabled={submitting || !subject.trim() || !description.trim()}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#14861F] text-white font-semibold text-sm rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#0B0F0C] text-white font-semibold text-sm rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   {submitting ? 'Submitting…' : 'Submit request'}
@@ -503,7 +503,7 @@ export default function SupportTicketsPage() {
               ? "You have not submitted any support tickets. Basic support is included on the free plan."
               : "You have not submitted any support tickets. We are here to help."}
           </p>
-          <button onClick={() => setShowForm(true)} className="inline-flex items-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all">
+          <button onClick={() => setShowForm(true)} className="inline-flex items-center gap-3 px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all">
             <Plus className="w-4 h-4" /> Create your first ticket
           </button>
         </div>
@@ -611,7 +611,7 @@ export default function SupportTicketsPage() {
                             <input type="file" aria-label="Upload file" multiple className="sr-only" onChange={(e) => pickFiles(e.target.files, setReplyFiles)} />
                           </label>
                           {replyFiles.length > 0 && <span className="text-xs text-[#6A716B]">{replyFiles.length} file(s) ready</span>}
-                          <button type="submit" disabled={threadSending || !replyText.trim()} className="inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#14861F] disabled:opacity-50">
+                          <button type="submit" disabled={threadSending || !replyText.trim()} className="inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#202722] disabled:opacity-50">
                             {threadSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                             {threadSending ? 'Sending…' : 'Send to support'}
                           </button>

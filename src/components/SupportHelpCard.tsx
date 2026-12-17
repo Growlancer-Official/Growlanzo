@@ -6,7 +6,7 @@ import { ACK_TARGET_HOURS, RESOLUTION_TARGET_HOURS } from '../lib/supportSla';
 export function SupportHelpCard({ role }: { role: 'freelancer' | 'client' }) {
   const base = role === 'client' ? '/client' : '/dashboard';
   return (
-    <section aria-labelledby="settings-support" className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <section aria-labelledby="settings-support" className="rounded-xl border border-slate-200 bg-white p-4 ">
       <div className="flex items-start gap-3">
         <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
           <Headphones className="w-5 h-5" />

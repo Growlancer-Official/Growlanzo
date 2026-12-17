@@ -500,14 +500,14 @@ export function PublicFreelancerProfilePage() {
       {/* Hero Section */}
       <div className="relative bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-600 text-white overflow-hidden">
         {/* Decorative glow */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-16 w-80 h-80 bg-teal-300/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full pointer-events-none" />
+        <div className="absolute -bottom-32 -left-16 w-80 h-80 bg-teal-300/10 rounded-full pointer-events-none" />
 
         <div className="relative max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-6 sm:py-8">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3">
             {/* Avatar */}
             <div className="relative flex-shrink-0">
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-white/20 ring-4 ring-white/30 shadow-xl">
+              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-white/20 ring-4 ring-white/30 ">
                 {/* Letter fallback always behind the image */}
                 <div className="absolute inset-0 flex items-center justify-center text-4xl font-bold text-white/60">
                   {initial}
@@ -582,7 +582,7 @@ export function PublicFreelancerProfilePage() {
             <div className="flex gap-3.5">
               <button
                 onClick={openContact}
-                className="flex items-center gap-3 px-5 py-2.5 bg-white text-emerald-700 rounded-xl hover:bg-emerald-50 transition-colors font-semibold shadow-sm"
+                className="flex items-center gap-3 px-5 py-2.5 bg-white text-emerald-700 rounded-xl hover:bg-emerald-50 transition-colors font-semibold "
               >
                 <MessageSquare className="w-4 h-4" />
                 Contact
@@ -601,7 +601,7 @@ export function PublicFreelancerProfilePage() {
           {/* Quick Stats */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3 mt-8">
             {heroStats.map((stat, idx) => (
-              <div key={idx} className="bg-white/10 rounded-xl p-4 text-center backdrop-blur-sm border border-white/10 hover:bg-white/15 transition-colors">
+              <div key={idx} className="bg-white/10 rounded-xl p-4 text-center  border border-white/10 hover:bg-white/15 transition-colors">
                 <stat.icon className="w-5 h-5 mx-auto mb-1.5 opacity-80" />
                 <p className="text-lg font-bold">{stat.value}</p>
                 <p className="text-xs text-white/60">{stat.label}</p>
@@ -657,7 +657,7 @@ export function PublicFreelancerProfilePage() {
                   <Link
                     key={service.id}
                     to={`/services/${service.id}`}
-                    className="group bg-white rounded-xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+                    className="group bg-white rounded-xl border border-slate-100 overflow-hidden  hover: hover:-translate-y-0.5 transition-all duration-200"
                   >
                     {service.image_url && (
                       <div className="aspect-video bg-slate-50 overflow-hidden">
@@ -736,7 +736,7 @@ export function PublicFreelancerProfilePage() {
                 {portfolio.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white rounded-xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-all"
+                    className="bg-white rounded-xl border border-slate-100 overflow-hidden  hover: transition-all"
                   >
                     <div className="aspect-video bg-slate-50">
                       {item.image_url ? (
@@ -779,7 +779,7 @@ export function PublicFreelancerProfilePage() {
             ) : (
               <div className="space-y-4">
                 {reviews.map((review) => (
-                  <div key={review.id} className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+                  <div key={review.id} className="bg-white rounded-xl border border-slate-100 p-3 ">
                     <div className="flex items-start gap-3">
                       <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-sm font-medium text-slate-600 flex-shrink-0">
                         {review.reviewer?.avatar ? (
@@ -822,7 +822,7 @@ export function PublicFreelancerProfilePage() {
           <div className="max-w-3xl space-y-3">
             {/* Bio */}
             {profile.bio && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
                 <h2 className="text-lg font-semibold text-slate-900 mb-3">About</h2>
                 <p className="text-slate-600 whitespace-pre-wrap">{profile.bio}</p>
               </div>
@@ -830,7 +830,7 @@ export function PublicFreelancerProfilePage() {
 
             {/* Skills */}
             {profile.skills && profile.skills.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
                 <h2 className="text-lg font-semibold text-slate-900 mb-3">Skills</h2>
                 <div className="flex flex-wrap gap-3">
                   {profile.skills.map((skill) => (
@@ -847,7 +847,7 @@ export function PublicFreelancerProfilePage() {
 
             {/* Completed courses — the public proof of a finished learning track. */}
             {courseCompletions.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
                 <h2 className="text-lg font-semibold text-slate-900 mb-1 flex items-center gap-2">
                   <GraduationCap className="w-5 h-5 text-emerald-600" /> Completed courses
                 </h2>
@@ -879,7 +879,7 @@ export function PublicFreelancerProfilePage() {
 
             {/* Languages */}
             {profile.languages && profile.languages.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
                 <h2 className="text-lg font-semibold text-slate-900 mb-3">Languages</h2>
                 <div className="flex flex-wrap gap-3">
                   {profile.languages.map((lang) => (
@@ -893,7 +893,7 @@ export function PublicFreelancerProfilePage() {
 
             {/* Education — can be an array or a single text string in the DB */}
             {profile.education && (Array.isArray(profile.education) ? profile.education.length > 0 : profile.education.trim()) && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
                 <h2 className="text-lg font-semibold text-slate-900 mb-3">Education</h2>
                 {Array.isArray(profile.education) ? (
                   <ul className="space-y-4">
@@ -912,7 +912,7 @@ export function PublicFreelancerProfilePage() {
 
             {/* Certifications */}
             {profile.certifications && profile.certifications.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
                 <h2 className="text-lg font-semibold text-slate-900 mb-3">Certifications</h2>
                 <div className="flex flex-wrap gap-3">
                   {profile.certifications.map((cert) => (
@@ -934,8 +934,8 @@ export function PublicFreelancerProfilePage() {
       {/* Contact Modal (client invite flow) */}
       {contactOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onClick={() => setContactOpen(false)} />
-          <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-md p-3 animate-in fade-in zoom-in-95 duration-200">
+          <div className="absolute inset-0 bg-slate-900/50 " onClick={() => setContactOpen(false)} />
+          <div className="relative bg-white rounded-xl  w-full max-w-md p-3 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between mb-2">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">

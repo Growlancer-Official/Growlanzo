@@ -692,7 +692,7 @@ export function WalletPage() {
       {/* ── Header ── */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-xl flex items-center justify-center ">
             <Wallet className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -760,7 +760,7 @@ export function WalletPage() {
           {/* Balance Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             {/* Available Balance */}
-            <div className="bg-[#14861F] rounded-xl p-6 text-white shadow-emerald-500/10">
+            <div className="bg-[#0B0F0C] rounded-xl p-6 text-white ">
               <div className="flex items-center justify-between mb-2">
                 <div className="w-8 h-8 bg-white/20 rounded-xl flex items-center justify-center">
                   <Wallet className="w-4 h-4 text-white" />
@@ -775,7 +775,7 @@ export function WalletPage() {
                 </span>
               </div>
               <p className="text-xl font-bold">{formatCurrency(availableBalance)}</p>
-              <p className="text-[#EAF5EA] text-sm mt-1">Ready for withdrawal</p>
+              <p className="text-white/70 text-sm mt-1">Ready for withdrawal</p>
             </div>
 
             {/* Pending Balance */}
@@ -977,7 +977,7 @@ export function WalletPage() {
                 {availableBalance > 0 && (
                   <button
                     onClick={() => setActiveTab('withdraw')}
-                    className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors"
+                    className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     Withdraw Funds
@@ -1168,7 +1168,7 @@ export function WalletPage() {
                     fetchOverview();
                     fetchTransactions(0, true);
                   }}
-                  className="px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
+                  className="px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors"
                 >
                   Done
                 </button>
@@ -1349,7 +1349,7 @@ export function WalletPage() {
                       setShowReview(true);
                     }}
                     disabled={!withdrawAmount || parseFloat(withdrawAmount) <= 0 || !selectedMethodId}
-                    className="w-full py-3.5 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full py-3.5 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Review Withdrawal
                   </button>
@@ -1397,7 +1397,7 @@ export function WalletPage() {
                       type="button"
                       onClick={handleWithdrawSubmit}
                       disabled={withdrawProcessing}
-                      className="flex-1 py-3.5 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                      className="flex-1 py-3.5 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                     >
                       {withdrawProcessing ? (
                         <>
@@ -1430,7 +1430,7 @@ export function WalletPage() {
                   setAddingMethod(!addingMethod);
                   setMethodError(null);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Add Method
@@ -1701,7 +1701,7 @@ export function WalletPage() {
                     type="button"
                     onClick={handleAddPayoutMethod}
                     disabled={newMethodSaving}
-                    className="w-full py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                    className="w-full py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                   >
                     {newMethodSaving ? (
                       <>

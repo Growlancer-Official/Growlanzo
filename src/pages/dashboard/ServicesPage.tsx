@@ -185,7 +185,7 @@ export function ServicesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center ">
             <Package className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -195,7 +195,7 @@ export function ServicesPage() {
         </div>
         <button
           onClick={() => navigate('/dashboard/services/create')}
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] transition-colors font-semibold"
+          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] transition-colors font-semibold"
         >
           <Plus className="w-4 h-4" />
           Create Service

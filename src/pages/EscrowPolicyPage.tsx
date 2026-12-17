@@ -40,7 +40,7 @@ export function EscrowPolicyPage() {
   return (
     <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
       {/* Symmetrical Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -56,8 +56,8 @@ export function EscrowPolicyPage() {
 
       {/* Hero section */}
       <section className="gz-hero relative py-20 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl -ml-40 -mb-20"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full -mr-40 -mt-40"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full -ml-40 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
           <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
@@ -78,8 +78,8 @@ export function EscrowPolicyPage() {
         <h2 className="font-display text-2xl font-black text-slate-900 mb-8 text-center">The Escrow Lifecycle</h2>
         <div className="space-y-4">
           {steps.map((step, i) => (
-            <div key={i} className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm flex flex-col sm:flex-row items-start gap-3 hover:border-emerald-500/20 transition-colors group">
-              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${step.color} text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform`}>
+            <div key={i} className="bg-white rounded-xl p-3 border border-slate-200/50  flex flex-col sm:flex-row items-start gap-3 hover:border-emerald-500/20 transition-colors group">
+              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${step.color} text-white flex items-center justify-center shrink-0  group-hover:scale-105 transition-transform`}>
                 <step.icon className="w-7 h-7" />
               </div>
               <div className="space-y-1">
@@ -95,7 +95,7 @@ export function EscrowPolicyPage() {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
         <h2 className="font-display text-2xl font-black text-slate-900 mb-3 text-center">Fees & Transparency</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
+          <div className="bg-white rounded-xl p-3 border border-slate-200/50 ">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Growlanzo commission: 5%</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Deducted from the freelancer’s payout, never added to the client’s price. The client pays
@@ -103,7 +103,7 @@ export function EscrowPolicyPage() {
               freelancer’s wallet. There is no listing fee and no other compulsory platform fee. Premium is optional.
             </p>
           </div>
-          <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
+          <div className="bg-white rounded-xl p-3 border border-slate-200/50 ">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Payout processing: 2%</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               When a freelancer withdraws wallet funds in INR, the payment processor (RazorpayX)
@@ -112,7 +112,7 @@ export function EscrowPolicyPage() {
               before you confirm any withdrawal. PayPal payouts are not yet active and are planned as a future option (Coming Soon).
             </p>
           </div>
-          <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
+          <div className="bg-white rounded-xl p-3 border border-slate-200/50 ">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Premium (freelancer or client): {formatCurrency(199)}/month</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Optional, no lock-in, cancel anytime, with a <strong>14-day free trial that needs no card</strong>.
@@ -122,7 +122,7 @@ export function EscrowPolicyPage() {
               Everyone competes on merit; nobody pays for visibility.
             </p>
           </div>
-          <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
+          <div className="bg-white rounded-xl p-3 border border-slate-200/50 ">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Client plan: {formatCurrency(199)}/month</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Client AI is <strong>not free for life</strong>. Basic is the same for both roles: 10 AI
@@ -131,7 +131,7 @@ export function EscrowPolicyPage() {
               1,000 AI assistant messages a month, 1,000 AI writings a month and priority support. Cancel anytime.
             </p>
           </div>
-          <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
+          <div className="bg-white rounded-xl p-3 border border-slate-200/50 ">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Contests: 5% from the prize</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               The client funds the full prize pool only — no fee is added on top. When a contest is awarded,
@@ -139,7 +139,7 @@ export function EscrowPolicyPage() {
               <strong> 95%</strong> of their prize. The client pays nothing beyond the prize pool.
             </p>
           </div>
-          <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
+          <div className="bg-white rounded-xl p-3 border border-slate-200/50 ">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">Team Projects: independent contracts</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               In a Team Project, every freelancer's contract is <strong>independent</strong> — its own
@@ -148,7 +148,7 @@ export function EscrowPolicyPage() {
               separate "team fee".
             </p>
           </div>
-          <div className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm">
+          <div className="bg-white rounded-xl p-3 border border-slate-200/50 ">
             <h3 className="font-display text-lg font-bold text-slate-900 mb-2">How we make money</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               The <strong>5% commission when work is successfully released</strong>, and the same 5% fee
@@ -162,8 +162,8 @@ export function EscrowPolicyPage() {
 
       {/* Mediation Details */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
-        <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden shadow-xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-2xl -mr-20 -mt-20"></div>
+        <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 rounded-[2.5rem] p-4 sm:p-10 text-white relative overflow-hidden ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
           
           <div className="relative space-y-3">
             <div className="flex items-center gap-3">
@@ -184,7 +184,7 @@ export function EscrowPolicyPage() {
             <div className="pt-4 flex flex-wrap gap-3">
               <Link
                 to="/help-center"
-                className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-emerald-950 rounded-xl hover:bg-slate-50 transition-colors text-xs shadow-md"
+                className="inline-flex h-11 px-5 items-center justify-center font-bold bg-white text-emerald-950 rounded-xl hover:bg-slate-50 transition-colors text-xs "
               >
                 Read Mediation FAQs
               </Link>

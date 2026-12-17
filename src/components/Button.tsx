@@ -36,11 +36,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm hover:shadow-md focus:ring-emerald-500/30',
+    'bg-emerald-600 hover:bg-emerald-700 text-white  hover: focus:ring-emerald-500/30',
   secondary:
     'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 focus:ring-slate-500/20',
   danger:
-    'bg-red-600 hover:bg-red-700 text-white shadow-sm hover:shadow-md focus:ring-red-500/30',
+    'bg-red-600 hover:bg-red-700 text-white  hover: focus:ring-red-500/30',
   ghost:
     'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:ring-slate-500/20',
 };

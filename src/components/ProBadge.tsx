@@ -55,7 +55,7 @@ export function ProBadge({ size = 'sm', className = '', placement = 'top' }: Pro
 
   const below = placement === 'bottom';
 
-  const base = `relative group inline-flex items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-green-600 text-white font-extrabold uppercase tracking-wider shadow-sm ${sizes.pill} ${className}`;
+  const base = `relative group inline-flex items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-green-600 text-white font-extrabold uppercase tracking-wider  ${sizes.pill} ${className}`;
 
   return (
     <span className={base} role="img" aria-label="Growlanzo Premium member">
@@ -66,7 +66,7 @@ export function ProBadge({ size = 'sm', className = '', placement = 'top' }: Pro
           the viewport's right edge; centered in content. */}
       <span
         role="tooltip"
-        className={`pointer-events-none absolute z-50 whitespace-nowrap rounded-lg bg-slate-900 text-white font-semibold normal-case tracking-normal shadow-xl opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${below ? 'right-0 top-full mt-1.5 text-right' : 'left-1/2 -translate-x-1/2 -top-1 -translate-y-full text-center'} ${sizes.tooltip}`}
+        className={`pointer-events-none absolute z-50 whitespace-nowrap rounded-lg bg-slate-900 text-white font-semibold normal-case tracking-normal  opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${below ? 'right-0 top-full mt-1.5 text-right' : 'left-1/2 -translate-x-1/2 -top-1 -translate-y-full text-center'} ${sizes.tooltip}`}
       >
         Premium member
         <span className="block text-[10px] font-medium opacity-80 normal-case tracking-normal">

@@ -278,7 +278,7 @@ export function InvitesPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center ">
             <Mail className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -478,7 +478,7 @@ export function InvitesPage() {
                           <button
                             onClick={() => handleAcceptInvite(invite.id)}
                             disabled={processingInvite === invite.id}
-                            className="px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                            className="px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                           >
                             {processingInvite === invite.id ? (
                               <Loader2 className="w-4 h-4 animate-spin" />
@@ -533,7 +533,7 @@ export function InvitesPage() {
           {activeTab === 'pending' && (
             <Link
               to="/dashboard/feed"
-              className="mt-6 inline-flex items-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
+              className="mt-6 inline-flex items-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors"
             >
               Browse Projects
               <ArrowRight className="w-4 h-4" />

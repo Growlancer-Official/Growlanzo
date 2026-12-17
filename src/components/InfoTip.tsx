@@ -126,7 +126,7 @@ export function InfoTip({ text, title, align = 'right', className = '', tone = '
       {open && createPortal(
         <div
           role="tooltip"
-          className="fixed z-[9999] w-60 rounded-xl bg-slate-900 text-white shadow-2xl border border-slate-700/50 transition-opacity duration-100"
+          className="fixed z-[9999] w-60 rounded-xl bg-slate-900 text-white  border border-slate-700/50 transition-opacity duration-100"
           style={{ top: pos.top, left: pos.left }}
           onMouseEnter={handleTooltipEnter}
           onMouseLeave={handleTooltipLeave}

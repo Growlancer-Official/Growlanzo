@@ -396,12 +396,12 @@ export function DisputeResolutionPage() {
                   <div
                     className={`max-w-[75%] rounded-xl px-4 py-2.5 text-sm ${
                       msg.user_id === user?.id
-                        ? 'bg-[#14861F] text-white rounded-br-md'
+                        ? 'bg-[#0B0F0C] text-white rounded-br-md'
                         : 'bg-[#F7F6F2] text-[#0B0F0C] rounded-bl-md'
                     }`}
                   >
                     <p className="leading-relaxed whitespace-pre-wrap">{msg.message}</p>
-                    <p className={`text-xs mt-1 ${msg.user_id === user?.id ? 'text-[#EAF5EA]' : 'text-[#6A716B]'}`}>
+                    <p className={`text-xs mt-1 ${msg.user_id === user?.id ? 'text-white/70' : 'text-[#6A716B]'}`}>
                       {formatDate(msg.created_at)}
                     </p>
                   </div>
@@ -428,7 +428,7 @@ export function DisputeResolutionPage() {
             <button
               onClick={handleSendMessage}
               disabled={!newMessage.trim() || sendingMessage}
-              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {sendingMessage ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -451,7 +451,7 @@ export function DisputeResolutionPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-red-500 rounded-xl flex items-center justify-center shadow-red-500/20">
+          <div className="w-10 h-10 bg-red-500 rounded-xl flex items-center justify-center ">
             <Scale className="w-4 h-4 text-white" />
           </div>
           <div>

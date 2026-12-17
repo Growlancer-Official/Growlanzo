@@ -710,7 +710,7 @@ export function AdminEmailsPage() {
       {/* ── Detail drawer ─────────────────────────────────────────────────── */}
       {detail || detailLoading ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-white/10 bg-[#1E293B] p-5 shadow-xl">
+          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-white/10 bg-[#1E293B] p-5 ">
             <div className="flex items-start justify-between gap-3">
               <h2 className="text-base font-extrabold text-white">Email details</h2>
               <button

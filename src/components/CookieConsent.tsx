@@ -194,7 +194,7 @@ export function CookieConsent() {
       {panelOpen && (
         <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60 "
             onClick={closePanel}
             aria-hidden="true"
           />
@@ -203,7 +203,7 @@ export function CookieConsent() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="cookie-prefs-title"
-            className="relative w-full sm:max-w-lg overflow-hidden rounded-t-2xl sm:rounded-2xl border border-emerald-500/25 bg-[#08110D] shadow-2xl shadow-black/50"
+            className="relative w-full sm:max-w-lg overflow-hidden rounded-t-2xl sm:rounded-2xl border border-emerald-500/25 bg-[#08110D]  "
           >
             <div className="flex items-start justify-between gap-4 p-5 pb-4 border-b border-white/10">
               <div className="flex items-start gap-3 min-w-0">
@@ -287,7 +287,7 @@ export function CookieConsent() {
                     }`}
                   >
                     <span
-                      className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
+                      className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white  transition-transform ${
                         draftAnalytics ? 'translate-x-5' : 'translate-x-0'
                       }`}
                     />
@@ -326,7 +326,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={() => commit(draftAnalytics)}
-                className="sm:flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors shadow-lg shadow-emerald-900/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                className="sm:flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors   focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
                 <Check className="w-4 h-4" aria-hidden="true" />
                 Save preferences
@@ -352,8 +352,8 @@ export function CookieConsent() {
             animateIn ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
           }`}
         >
-          <div className="relative overflow-hidden rounded-2xl bg-[#08110D] ring-1 ring-emerald-500/25 shadow-2xl shadow-black/40">
-            <div className="pointer-events-none absolute -top-16 -right-10 h-32 w-32 rounded-full bg-emerald-500/10 blur-3xl" />
+          <div className="relative overflow-hidden rounded-2xl bg-[#08110D] ring-1 ring-emerald-500/25  ">
+            <div className="pointer-events-none absolute -top-16 -right-10 h-32 w-32 rounded-full bg-emerald-500/10" />
 
             <div className="relative flex items-start gap-3 p-4 pr-12">
               <div className="h-9 w-9 shrink-0 rounded-xl bg-emerald-500/10 ring-1 ring-emerald-500/25 flex items-center justify-center">

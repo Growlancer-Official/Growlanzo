@@ -287,7 +287,7 @@ export function ClientReferralsPage() {
                   <span
                     className={`h-6 w-6 rounded-full text-xs font-bold flex items-center justify-center ${
                       leader.rank === 1
-                        ? 'bg-[#14861F] text-white'
+                        ? 'bg-[#0B0F0C] text-white'
                         : leader.isYou
                         ? 'bg-[#0B0F0C] text-white'
                         : 'bg-[#F7F6F2] text-[#6A716B]'

@@ -82,10 +82,10 @@ export function WaitlistPage() {
       style={{ paddingBottom: 'calc(var(--consent-banner-h, 0px) + 1rem)' }}
     >
       <div className="max-w-lg w-full">
-        <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-4 md:p-12 text-center">
+        <div className="bg-white rounded-xl  border border-slate-200 p-4 md:p-12 text-center">
           {/* Icon */}
           <div className="flex justify-center mb-3">
-            <div className="h-20 w-20 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-200">
+            <div className="h-20 w-20 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center  ">
               <Globe className="w-10 h-10 text-white" />
             </div>
           </div>

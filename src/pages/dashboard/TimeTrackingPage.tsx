@@ -254,7 +254,7 @@ export function TimeTrackingPage() {
     <div className="max-w-5xl mx-auto space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center ">
             <Timer className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -318,7 +318,7 @@ export function TimeTrackingPage() {
               )}
               <div className="flex justify-center gap-3">
                 {!isTracking ? (
-                  <button onClick={startTracking} className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors inline-flex items-center gap-3">
+                  <button onClick={startTracking} className="px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors inline-flex items-center gap-3">
                     <Play className="w-5 h-5" /> Start Timer
                   </button>
                 ) : (
@@ -346,7 +346,7 @@ export function TimeTrackingPage() {
                   <label className="block text-sm font-medium text-[#0B0F0C] mb-1">Description</label>
                   <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What did you work on?" className="w-full px-4 py-2.5 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="What did you work on?" />
                 </div>
-                <button onClick={submitManualEntry} disabled={!manualHours} className="w-full py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50">
+                <button onClick={submitManualEntry} disabled={!manualHours} className="w-full py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50">
                   Submit Time Entry
                 </button>
               </div>

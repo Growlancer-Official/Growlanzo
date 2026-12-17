@@ -43,7 +43,7 @@ export function CookiesPage() {
   return (
     <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
       {/* Premium Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -75,7 +75,7 @@ export function CookiesPage() {
             <h2 className="text-2xl font-bold text-slate-900 mb-3">Types of Cookies We Use</h2>
             <div className="space-y-3 mb-8">
               {cookieTypes.map((type, i) => (
-                <div key={i} className="bg-white rounded-xl p-3 shadow-sm border border-slate-200/60">
+                <div key={i} className="bg-white rounded-xl p-3  border border-slate-200/60">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="h-10 w-10 bg-emerald-100 rounded-xl flex items-center justify-center">
                       <type.icon className="w-5 h-5 text-emerald-600" />

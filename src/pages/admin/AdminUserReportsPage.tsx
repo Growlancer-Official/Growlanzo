@@ -156,7 +156,7 @@ export function AdminUserReportsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center  ">
             <Inbox className="w-6 h-6 text-white" />
           </div>
           <div>
@@ -175,19 +175,19 @@ export function AdminUserReportsPage() {
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-slate-800/60 rounded-2xl p-4 border border-white/10 shadow-sm">
+        <div className="bg-slate-800/60 rounded-2xl p-4 border border-white/10 ">
           <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">New</p>
           <p className="text-2xl font-bold text-blue-400">{counts.new}</p>
         </div>
-        <div className="bg-slate-800/60 rounded-2xl p-4 border border-white/10 shadow-sm">
+        <div className="bg-slate-800/60 rounded-2xl p-4 border border-white/10 ">
           <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Reviewing</p>
           <p className="text-2xl font-bold text-amber-400">{counts.reviewing}</p>
         </div>
-        <div className="bg-slate-800/60 rounded-2xl p-4 border border-white/10 shadow-sm">
+        <div className="bg-slate-800/60 rounded-2xl p-4 border border-white/10 ">
           <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Resolved</p>
           <p className="text-2xl font-bold text-emerald-400">{counts.resolved}</p>
         </div>
-        <div className="bg-slate-800/60 rounded-2xl p-4 border border-white/10 shadow-sm">
+        <div className="bg-slate-800/60 rounded-2xl p-4 border border-white/10 ">
           <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Open Critical</p>
           <p className="text-2xl font-bold text-red-400">{counts.critical}</p>
         </div>
@@ -202,7 +202,7 @@ export function AdminUserReportsPage() {
       )}
 
       {/* Filters */}
-      <div className="bg-slate-800/60 rounded-2xl border border-white/10 shadow-sm p-4 flex flex-col md:flex-row gap-3">
+      <div className="bg-slate-800/60 rounded-2xl border border-white/10  p-4 flex flex-col md:flex-row gap-3">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
@@ -254,7 +254,7 @@ export function AdminUserReportsPage() {
           <Loader2 className="w-8 h-8 animate-spin text-slate-400" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-slate-800/60 rounded-2xl border border-white/10 shadow-sm p-16 text-center">
+        <div className="bg-slate-800/60 rounded-2xl border border-white/10  p-16 text-center">
           <Inbox className="w-12 h-12 mx-auto mb-3 text-slate-300" />
           <h3 className="font-semibold text-white mb-1">No reports found</h3>
           <p className="text-sm text-slate-400">Reports submitted by users will appear here in real time.</p>
@@ -269,7 +269,7 @@ export function AdminUserReportsPage() {
             const nextStatus = STATUS_FLOW[STATUS_FLOW.indexOf(report.status) + 1];
 
             return (
-              <div key={report.id} className="bg-slate-800/60 rounded-2xl border border-white/10 shadow-sm overflow-hidden">
+              <div key={report.id} className="bg-slate-800/60 rounded-2xl border border-white/10  overflow-hidden">
                 <button
                   onClick={() => setExpandedId(expanded ? null : report.id)}
                   className="w-full flex flex-col sm:flex-row sm:items-center gap-3 p-5 text-left hover:bg-white/5 transition-colors"

@@ -240,7 +240,7 @@ export function ReferralInviteCard({ code, link, name, role, live = false, class
           type="button"
           onClick={handleCopyCode}
           disabled={!ready}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white  transition-all hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {copied === 'code' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {copied === 'code' ? 'Code copied' : 'Copy code'}

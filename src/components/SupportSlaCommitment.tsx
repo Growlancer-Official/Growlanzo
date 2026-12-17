@@ -40,7 +40,7 @@ export function SupportSlaCommitment({ compact = false }: { compact?: boolean })
   }
 
   return (
-    <section aria-labelledby="sla-heading" className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-sm">
+    <section aria-labelledby="sla-heading" className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5 ">
       <div className="flex items-start gap-3">
         <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
           <ShieldCheck className="w-5 h-5" />

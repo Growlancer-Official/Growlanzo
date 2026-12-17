@@ -98,7 +98,7 @@ export function OAuthButtons({ onSelect, onError, disabled = false }: OAuthButto
             disabled={pending !== null || disabled}
             onClick={() => handleClick(id)}
             aria-busy={isPending}
-            className={`w-full h-12 flex items-center justify-center gap-3 rounded-xl text-sm font-semibold shadow-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 disabled:opacity-60 disabled:cursor-not-allowed ${className}`}
+            className={`w-full h-12 flex items-center justify-center gap-3 rounded-xl text-sm font-semibold  transition-all duration-200 focus:outline-none focus-visible:ring-2 disabled:opacity-60 disabled:cursor-not-allowed ${className}`}
           >
             {isPending ? <Loader2 className="w-5 h-5 animate-spin" /> : icon}
             {isPending ? pendingLabel : label}

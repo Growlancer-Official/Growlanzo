@@ -312,7 +312,7 @@ export function VerifyEmailPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 py-12 px-4">
       <div className="max-w-md w-full mx-4">
-        <div className="bg-white rounded-[2rem] shadow-xl border border-slate-200 p-8 md:p-10">
+        <div className="bg-white rounded-[2rem]  border border-slate-200 p-8 md:p-10">
           {/* Logo */}
           <div className="flex justify-center mb-8">
             <BrandLogo variant="full" className="h-14 w-auto" />
@@ -348,7 +348,7 @@ export function VerifyEmailPage() {
             href={providerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 w-full h-12 bg-emerald-600 text-white font-semibold rounded-xl shadow-lg shadow-emerald-600/25 hover:bg-emerald-700 hover:shadow-xl hover:shadow-emerald-600/30 hover:-translate-y-0.5 active:translate-y-0 transition-all mb-4"
+            className="flex items-center justify-center gap-3 w-full h-12 bg-emerald-600 text-white font-semibold rounded-xl   hover:bg-emerald-700 hover: hover: hover:-translate-y-0.5 active:translate-y-0 transition-all mb-4"
           >
             <ExternalLink className="w-5 h-5" />
             Open {providerName}

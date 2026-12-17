@@ -208,7 +208,7 @@ export function CourseDetailPage() {
         <BookOpen className="w-8 h-8 text-[#6A716B] mx-auto" />
         <h1 className="mt-3 font-display text-lg font-bold text-[#0B0F0C]">Course not found</h1>
         <p className="mt-1 text-sm text-[#6A716B]">This course may have been unpublished or the link is wrong.</p>
-        <Link to="/dashboard/courses" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#14861F]">
+        <Link to="/dashboard/courses" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#202722]">
           <ArrowLeft className="w-4 h-4" /> Back to courses
         </Link>
       </div>
@@ -353,7 +353,7 @@ export function CourseDetailPage() {
                                   type="button"
                                   onClick={() => void completeLesson(lesson.id)}
                                   disabled={savingLesson === lesson.id}
-                                  className="inline-flex items-center gap-2 rounded-lg bg-[#14861F] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#14861F] disabled:opacity-60"
+                                  className="inline-flex items-center gap-2 rounded-lg bg-[#14861F] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#202722] disabled:opacity-60"
                                 >
                                   {savingLesson === lesson.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                                   {savingLesson === lesson.id ? 'Saving…' : 'Mark lesson complete'}
@@ -465,7 +465,7 @@ export function CourseDetailPage() {
               type="button"
               onClick={() => void submitQuiz()}
               disabled={submittingQuiz}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#14861F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#14861F] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#14861F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#202722] disabled:opacity-60"
             >
               {submittingQuiz ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
               {submittingQuiz ? 'Checking…' : `Submit ${quiz.questions.length} answers`}

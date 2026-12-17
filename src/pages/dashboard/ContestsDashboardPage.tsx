@@ -110,7 +110,7 @@ export function ContestsDashboardPage() {
             onClick={() => setSelectedGroup('all')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
               selectedGroup === 'all'
-                ? 'bg-[#14861F] text-white'
+                ? 'bg-[#0B0F0C] text-white'
                 : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
             }`}
           >
@@ -126,7 +126,7 @@ export function ContestsDashboardPage() {
                 onClick={() => setSelectedGroup(group.key)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                   selectedGroup === group.key
-                    ? 'bg-[#14861F] text-white'
+                    ? 'bg-[#0B0F0C] text-white'
                     : 'bg-[#F7F6F2] text-[#0B0F0C] hover:bg-[#F7F6F2]'
                 }`}
               >

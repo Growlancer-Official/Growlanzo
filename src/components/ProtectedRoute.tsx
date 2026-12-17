@@ -40,7 +40,7 @@ function EmailNotVerifiedPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50">
       <div className="max-w-md w-full mx-4">
-        <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-4 text-center">
+        <div className="bg-white rounded-xl  border border-slate-200 p-4 text-center">
           <div className="flex justify-center mb-3">
             <BrandLogo variant="full" className="h-14 w-auto" />
           </div>
@@ -65,7 +65,7 @@ function EmailNotVerifiedPage() {
             href={providerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 w-full h-12 bg-emerald-600 text-white font-semibold rounded-xl shadow-lg shadow-emerald-600/25 hover:bg-emerald-700 hover:shadow-xl transition-all mb-2"
+            className="flex items-center justify-center gap-3 w-full h-12 bg-emerald-600 text-white font-semibold rounded-xl   hover:bg-emerald-700 hover: transition-all mb-2"
           >
             <ExternalLink className="w-4 h-4" />
             Open {providerName}

@@ -136,7 +136,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
       {/* Dashboard header — shown when inside dashboard layout */}
       {dashboard && (
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center shadow-sm">
+          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center ">
             <HelpCircle className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -152,7 +152,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
       {/* Public header + hero — shown on standalone /help-center page */}
       {!dashboard && (
         <>
-          <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+          <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
             <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
               <Link to="/" className="flex items-center gap-3">
                 <BrandLogo variant="wordmark" className="h-8 sm:h-9 w-auto" />
@@ -168,8 +168,8 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
           </header>
 
           <section className="gz-hero relative py-8 sm:py-24 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full -ml-20 -mb-20"></div>
 
             <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
               <span className="inline-flex items-center gap-3 px-3 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
@@ -190,7 +190,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
       <SupportSlaCommitment />
 
       {/* Support channels — every visitor can reach the desk, signed in or not */}
-      <section aria-labelledby="support-channels" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
+      <section aria-labelledby="support-channels" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 ">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
             <h2 id="support-channels" className="font-display text-base font-bold text-slate-900">Get help right now</h2>
@@ -270,7 +270,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
                 }}
                 className={`w-full flex items-center gap-3 p-3 rounded-xl text-left font-bold text-sm transition-all ${
                   activeCategory === cat.name
-                    ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/20'
+                    ? 'bg-emerald-600 text-white  '
                     : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200/40'
                 }`}
               >
@@ -295,7 +295,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
           </div>
 
           {filteredFAQs.length === 0 ? (
-            <div className="bg-white rounded-xl border border-slate-200/50 p-12 text-center shadow-sm space-y-4">
+            <div className="bg-white rounded-xl border border-slate-200/50 p-12 text-center  space-y-4">
               <MessageSquare className="w-12 h-12 text-slate-300 mx-auto" />
               <h4 className="font-bold text-slate-800">No matching questions found</h4>
               <p className="text-slate-500 text-sm max-w-sm mx-auto">
@@ -309,7 +309,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
                 return (
                   <div
                     key={index}
-                    className="bg-white rounded-xl border border-slate-200/60 overflow-hidden shadow-sm transition-all hover:border-emerald-500/20"
+                    className="bg-white rounded-xl border border-slate-200/60 overflow-hidden  transition-all hover:border-emerald-500/20"
                   >
                     <button
                       onClick={() => handleToggleFAQ(index)}
@@ -334,7 +334,7 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
           )}
 
           {/* AI Support Banner */}
-          <div className="mt-8 bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-[2rem] p-3 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xl shadow-emerald-600/10">
+          <div className="mt-8 bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-[2rem] p-3 text-white flex flex-col sm:flex-row items-center justify-between gap-3  ">
             <div>
               <h3 className="font-bold text-lg leading-tight">Still not solved?</h3>
               <p className="text-emerald-100 text-xs mt-1">Ask the AI support chat for a step-by-step fix. If it cannot solve the issue, the human team takes over in the same app.</p>

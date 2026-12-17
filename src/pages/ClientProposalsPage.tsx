@@ -285,7 +285,7 @@ export function ClientProposalsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center shadow-orange-500/20 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center  shrink-0">
             <FileText className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -339,7 +339,7 @@ export function ClientProposalsPage() {
           {filter === 'all' ? (
             <Link
               to="/client/post"
-              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
+              className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all"
             >
               <Plus className="w-4 h-4" />
               Post a Project
@@ -473,7 +473,7 @@ export function ClientProposalsPage() {
                     type="button"
                     disabled={actionId === proposal.id}
                     onClick={() => handleAccept(proposal)}
-                    className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50"
                   >
                     <CheckCircle className="w-4 h-4" />
                     {actionId === proposal.id ? 'Hiring…' : 'Accept & Hire'}

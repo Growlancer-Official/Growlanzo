@@ -419,7 +419,7 @@ export function CreateServicePage() {
     <div className="max-w-5xl mx-auto">
       <div className="mb-4">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center ">
             <Package className="w-4 h-4 text-white" />
           </div>
           <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">{isEditMode ? 'Edit Service' : 'Create New Service'} <InfoTip title="Create a service" text="Fill in a clear title, description, category and skills, then price all three packages — Basic, Standard and Premium — so clients can pick the scope that fits. Set realistic delivery times and include revisions. Publish to make it visible to clients instantly." /></h1>
@@ -610,7 +610,7 @@ export function CreateServicePage() {
               type="button"
               onClick={() => handleAddSkill(skillInput)}
               aria-label="Add skill"
-              className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
+              className="px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-semibold rounded-xl hover:bg-[#202722] transition-colors"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -673,7 +673,7 @@ export function CreateServicePage() {
                   }`}
                 >
                   {isPopular && (
-                    <span className="absolute -top-2.5 right-3 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#14861F] text-white">
+                    <span className="absolute -top-2.5 right-3 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#0B0F0C] text-white">
                       Most Popular
                     </span>
                   )}
@@ -869,7 +869,7 @@ export function CreateServicePage() {
                 type="button"
                 onClick={handleAddAddon}
                 aria-label="Add add-on"
-                className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors inline-flex items-center justify-center gap-3"
+                className="px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors inline-flex items-center justify-center gap-3"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -936,7 +936,7 @@ export function CreateServicePage() {
                 type="button"
                 onClick={handleAddFeature}
                 aria-label="Add feature"
-                className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
+                className="px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-semibold rounded-xl hover:bg-[#202722] transition-colors"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -992,7 +992,7 @@ export function CreateServicePage() {
                 type="button"
                 onClick={handleCustomTag}
                 aria-label="Add tag"
-                className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
+                className="px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-semibold rounded-xl hover:bg-[#202722] transition-colors"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -1069,7 +1069,7 @@ export function CreateServicePage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>

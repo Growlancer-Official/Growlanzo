@@ -12,7 +12,7 @@ export function ContactPage() {
   return (
     <div className="min-h-screen bg-slate-50 font-sans pb-24">
       {/* Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -29,8 +29,8 @@ export function ContactPage() {
 
       {/* Hero Section */}
       <section className="gz-hero relative py-10 overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full -ml-20 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
           <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
@@ -53,14 +53,14 @@ export function ContactPage() {
           <div className="lg:col-span-1 space-y-4">
             {/* Role Context Selector */}
             {!user && (
-              <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-200 p-3 ">
                 <h2 className="text-sm font-bold text-slate-900 mb-3">I need help as a...</h2>
                 <div className="flex gap-3">
                   <button
                     onClick={() => setChatContext('freelancer')}
                     className={`flex-1 px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${
                       chatContext === 'freelancer'
-                        ? 'bg-emerald-600 text-white shadow-md'
+                        ? 'bg-emerald-600 text-white '
                         : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
@@ -70,7 +70,7 @@ export function ContactPage() {
                     onClick={() => setChatContext('client')}
                     className={`flex-1 px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${
                       chatContext === 'client'
-                        ? 'bg-emerald-600 text-white shadow-md'
+                        ? 'bg-emerald-600 text-white '
                         : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
@@ -82,7 +82,7 @@ export function ContactPage() {
 
             {/* Features */}
             <div className="space-y-3">
-              <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-emerald-200 transition-colors">
+              <div className="bg-white rounded-xl border border-slate-200 p-3  hover:border-emerald-200 transition-colors">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
                     <Zap className="w-5 h-5 text-emerald-600" />
@@ -94,7 +94,7 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-emerald-200 transition-colors">
+              <div className="bg-white rounded-xl border border-slate-200 p-3  hover:border-emerald-200 transition-colors">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center">
                     <Clock className="w-5 h-5 text-indigo-600" />
@@ -106,7 +106,7 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-emerald-200 transition-colors">
+              <div className="bg-white rounded-xl border border-slate-200 p-3  hover:border-emerald-200 transition-colors">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
                     <Shield className="w-5 h-5 text-purple-600" />
@@ -120,7 +120,7 @@ export function ContactPage() {
             </div>
 
             {/* Quick Links */}
-            <div className="bg-gradient-to-br from-slate-50 to-emerald-50/50 border border-slate-200 rounded-xl p-3 space-y-3 shadow-sm">
+            <div className="bg-gradient-to-br from-slate-50 to-emerald-50/50 border border-slate-200 rounded-xl p-3 space-y-3 ">
               <div className="flex items-center gap-3">
                 <Headphones className="w-4 h-4 text-emerald-600" />
                 <h2 className="font-bold text-slate-900 text-sm">Quick Resources</h2>
@@ -137,7 +137,7 @@ export function ContactPage() {
             </div>
 
             {/* Support channels — honest availability, no invented channels */}
-            <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div className="bg-white rounded-xl border border-slate-200 p-4  space-y-3">
               <h2 className="font-bold text-slate-900 text-sm">Support channels</h2>
 
               <div className="flex items-start gap-3">

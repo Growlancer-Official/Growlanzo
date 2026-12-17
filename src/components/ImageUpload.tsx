@@ -248,7 +248,7 @@ export function ImageUpload({
             />
             {/* Dimension badge */}
             {imageDimensions && (
-              <div className="absolute bottom-2 left-2 px-2 py-1 bg-black/60 text-white text-xs rounded-md backdrop-blur-sm">
+              <div className="absolute bottom-2 left-2 px-2 py-1 bg-black/60 text-white text-xs rounded-md ">
                 {imageDimensions.width} × {imageDimensions.height}px
               </div>
             )}
@@ -258,7 +258,7 @@ export function ImageUpload({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="p-2 bg-white rounded-lg hover:bg-slate-100 transition-colors shadow-lg min-h-11 min-w-11"
+                  className="p-2 bg-white rounded-lg hover:bg-slate-100 transition-colors  min-h-11 min-w-11"
                   title="Replace image"
                 >
                   <Upload className="w-4 h-4 text-slate-700" />
@@ -267,7 +267,7 @@ export function ImageUpload({
                   type="button"
                   onClick={handleRemove}
                   aria-label="Remove image"
-                  className="p-2 bg-white rounded-lg hover:bg-red-50 transition-colors shadow-lg min-h-11 min-w-11"
+                  className="p-2 bg-white rounded-lg hover:bg-red-50 transition-colors  min-h-11 min-w-11"
                   title="Remove image"
                 >
                   <X className="w-4 h-4 text-red-500" />
@@ -282,7 +282,7 @@ export function ImageUpload({
               <button
                 type="button"
                 onClick={handleUpload}
-                className="inline-flex items-center gap-3 px-5 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-all shadow-sm"
+                className="inline-flex items-center gap-3 px-5 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-all "
               >
                 <Upload className="w-4 h-4" />
                 Upload Image

@@ -356,7 +356,7 @@ export function ServiceDetailPage() {
             <img
               src={service.image_url}
               alt={service.title}
-              className="w-full h-64 sm:h-72 md:h-80 object-contain p-2 bg-slate-50 rounded-b-3xl shadow-md"
+              className="w-full h-64 sm:h-72 md:h-80 object-contain p-2 bg-slate-50 rounded-b-3xl "
             />
           </div>
         </div>
@@ -401,14 +401,14 @@ export function ServiceDetailPage() {
             </div>
 
             {/* Description */}
-            <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+            <div className="bg-white rounded-xl border border-slate-100 p-3 ">
               <h2 className="text-lg font-semibold text-slate-900 mb-3">Description</h2>
               <div className="text-slate-600 whitespace-pre-wrap leading-relaxed">{service.description}</div>
             </div>
 
             {/* Skills */}
             {Array.isArray((service as any).skills) && (service as any).skills.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
                 <h2 className="text-lg font-semibold text-slate-900 mb-3">Skills</h2>
                 <div className="flex flex-wrap gap-3">
                   {(service as any).skills.map((skill: string) => (
@@ -425,7 +425,7 @@ export function ServiceDetailPage() {
 
             {/* Tags */}
             {service.tags && service.tags.length > 0 && (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
                 <h2 className="text-lg font-semibold text-slate-900 mb-3">Tags</h2>
                 <div className="flex flex-wrap gap-3">
                   {service.tags.map((tag) => (
@@ -442,7 +442,7 @@ export function ServiceDetailPage() {
 
             {/* Revision Policy — transparent to the client */}
             {(typeof service.revisions === 'number' && service.revisions > 0) || Number(service.extra_revision_price) > 0 ? (
-              <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-100 p-3 ">
                 <h2 className="text-lg font-semibold text-slate-900 mb-3 flex items-center gap-3">
                   <CheckCircle className="w-5 h-5 text-emerald-600" />
                   Revision Policy
@@ -495,7 +495,7 @@ export function ServiceDetailPage() {
           {/* Sidebar */}
           <div className="space-y-3">
             {/* Package Selector Card — FINAL MODEL: 3 tiers + add-ons */}
-            <div className="bg-white rounded-xl border border-slate-100 p-3 shadow-sm">
+            <div className="bg-white rounded-xl border border-slate-100 p-3 ">
               <p className="text-sm font-bold text-slate-900 mb-3">Choose a package</p>
 
               {/* Tier comparison — Fiverr-style cards */}
@@ -513,7 +513,7 @@ export function ServiceDetailPage() {
                       }}
                       className={`w-full text-left rounded-xl border-2 p-4 transition-all ${
                         selected
-                          ? 'border-emerald-500 bg-emerald-50/50 shadow-sm'
+                          ? 'border-emerald-500 bg-emerald-50/50 '
                           : 'border-slate-200 bg-white hover:border-emerald-300'
                       }`}
                     >
@@ -676,7 +676,7 @@ export function ServiceDetailPage() {
               <button
                 onClick={handleContinueToOrder}
                 disabled={addingToCart}
-                className="w-full mt-5 flex items-center justify-center gap-3 px-5 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all font-semibold shadow-lg shadow-emerald-600/25"
+                className="w-full mt-5 flex items-center justify-center gap-3 px-5 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all font-semibold  "
               >
                 {addingToCart ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -702,7 +702,7 @@ export function ServiceDetailPage() {
             {service.freelancer && (
               <Link
                 to={`/freelancer/${service.freelancer_id}`}
-                className="block bg-white rounded-xl border border-slate-100 p-3 shadow-sm hover:shadow-md transition-all"
+                className="block bg-white rounded-xl border border-slate-100 p-3  hover: transition-all"
               >
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-lg font-medium text-slate-600 flex-shrink-0">
@@ -739,7 +739,7 @@ export function ServiceDetailPage() {
                   ))}
                 </div>
 
-                <div className="mt-4 flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 active:scale-[0.98] transition-all shadow-md shadow-emerald-600/20">
+                <div className="mt-4 flex items-center justify-center gap-3 px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 active:scale-[0.98] transition-all  ">
                   <MessageSquare className="w-4 h-4" />
                   Contact Me
                   <ChevronRight className="w-4 h-4" />

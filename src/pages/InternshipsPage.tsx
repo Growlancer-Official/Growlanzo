@@ -81,14 +81,14 @@ function RoleCard({
   return (
     <div
       className={`bg-white rounded-xl border-2 transition-all duration-300 ${
-        isExpanded ? 'border-emerald-300 shadow-lg' : 'border-slate-200 hover:border-slate-300 shadow-sm'
+        isExpanded ? 'border-emerald-300 ' : 'border-slate-200 hover:border-slate-300 '
       }`}
     >
       {/* Card Header */}
       <div className="p-3 sm:p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className={`h-14 w-14 rounded-xl ${c.bg} flex items-center justify-center shadow-md shrink-0`}>
+            <div className={`h-14 w-14 rounded-xl ${c.bg} flex items-center justify-center  shrink-0`}>
               <RoleIcon icon={role.icon} className="w-7 h-7 text-white" />
             </div>
             <div>
@@ -122,7 +122,7 @@ function RoleCard({
           {role.isOpen ? (
             <button
               onClick={() => onApply(role)}
-              className={`inline-flex items-center justify-center h-11 px-6 rounded-xl text-white font-bold shadow-lg shadow-emerald-600/20 transition-all active:scale-95 text-sm ${c.bg} hover:brightness-110`}
+              className={`inline-flex items-center justify-center h-11 px-6 rounded-xl text-white font-bold   transition-all active:scale-95 text-sm ${c.bg} hover:brightness-110`}
             >
               Apply Now
               <Send className="ml-2 w-4 h-4" />
@@ -342,8 +342,8 @@ function ApplicationForm({
   const c = roleColorClasses(role.color);
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-      <div className="bg-white rounded-[2.5rem] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100">
+    <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 ">
+      <div className="bg-white rounded-[2.5rem] w-full max-w-2xl max-h-[90vh] overflow-y-auto  border border-slate-100">
         {/* Header */}
         <div className="flex items-center justify-between p-3 border-b border-slate-100 sticky top-0 bg-white z-10 rounded-t-[2.5rem]">
           <div className="flex items-center gap-3">
@@ -368,7 +368,7 @@ function ApplicationForm({
         <div className="p-3">
           {step === 'success' ? (
             <div className="text-center py-4 space-y-3">
-              <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mx-auto shadow-inner">
+              <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mx-auto ">
                 <CheckCircle className="w-10 h-10 text-emerald-600" />
               </div>
               <div>
@@ -692,7 +692,7 @@ function ApplicationForm({
               <button
                 type="submit"
                 disabled={step === 'submitting'}
-                className={`w-full h-12 ${c.bg} hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-3 active:scale-[0.99] transition-all text-sm`}
+                className={`w-full h-12 ${c.bg} hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl   flex items-center justify-center gap-3 active:scale-[0.99] transition-all text-sm`}
               >
                 {step === 'submitting' ? (
                   <>
@@ -808,7 +808,7 @@ export function InternshipsPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -825,8 +825,8 @@ export function InternshipsPage() {
 
       {/* Hero Section */}
       <section className="gz-hero relative py-20 sm:py-28 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 text-white">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl -ml-20 -mb-20" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full -ml-20 -mb-20" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/10 via-transparent to-transparent" />
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
@@ -853,7 +853,7 @@ export function InternshipsPage() {
 
       {/* Program Overview */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 -mt-8 relative z-10">
-        <div className="bg-white rounded-xl border border-slate-200 shadow-lg p-3 sm:p-4">
+        <div className="bg-white rounded-xl border border-slate-200  p-3 sm:p-4">
           <h2 className="font-display text-2xl font-bold text-slate-900 mb-3">About the Program</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="space-y-4">
@@ -873,7 +873,7 @@ export function InternshipsPage() {
               <h3 className="font-bold text-sm text-slate-900">Tech Stack You'll Work With</h3>
               <div className="flex flex-wrap gap-3">
                 {['React 18', 'TypeScript', 'TailwindCSS', 'Vite', 'Supabase', 'PostgreSQL', 'Deno', 'GitHub Actions', 'PenTool'].map((t) => (
-                  <span key={t} className="text-xs px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-slate-700 font-medium shadow-sm">
+                  <span key={t} className="text-xs px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-slate-700 font-medium ">
                     {t}
                   </span>
                 ))}
@@ -917,7 +917,7 @@ export function InternshipsPage() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {programBenefits.map((benefit, i) => (
-            <div key={i} className="bg-white rounded-xl border border-slate-200 p-3 hover:shadow-md transition-shadow">
+            <div key={i} className="bg-white rounded-xl border border-slate-200 p-3 hover: transition-shadow">
               <div className="h-10 w-10 rounded-xl bg-emerald-100 flex items-center justify-center mb-2">
                 <benefit.icon className="w-5 h-5 text-emerald-600" />
               </div>

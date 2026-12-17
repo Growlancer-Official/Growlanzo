@@ -5,7 +5,7 @@
  * Every modal in the codebase (Modal, ConfirmModal, ReviewModal, AIGenerateModal,
  * LoginModal, SignupModal) MUST use this shell. It centralises:
  *   • z-index (Z_MODAL = 100 — single constant, no magic numbers)
- *   • backdrop (consistent bg-black/60 + backdrop-blur-md)
+ *   • backdrop (consistent bg-black/60 + )
  *   • close-on-backdrop-click (opt-out via `closeOnBackdrop`)
  *   • close-on-escape (opt-out via `closeOnEscape`)
  *   • scroll lock on body
@@ -122,7 +122,7 @@ export function ModalShell({
     >
       {/* ── Backdrop ── */}
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-md animate-fade-in"
+        className="absolute inset-0 bg-black/60  animate-fade-in"
         onClick={closeOnBackdrop ? onCloseRef.current : undefined}
         aria-hidden="true"
       />
@@ -134,13 +134,13 @@ export function ModalShell({
         aria-modal="true"
         aria-labelledby={title ? 'modal-title' : undefined}
         tabIndex={-1}
-        className={`relative w-full ${maxWidth} max-h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl shadow-black/20 border border-slate-200/60 animate-scale-in overflow-hidden ${className}`}
+        className={`relative w-full ${maxWidth} max-h-[90vh] flex flex-col bg-white rounded-2xl   border border-slate-200/60 animate-scale-in overflow-hidden ${className}`}
       >
         {/* Close button */}
         {showClose && (
           <button
             onClick={onCloseRef.current}
-            className="absolute top-3 right-3 z-20 p-2 rounded-full bg-white/90 hover:bg-white shadow-md hover:shadow-lg border border-slate-200/50 transition-all duration-200 hover:scale-105 min-h-11 min-w-11"
+            className="absolute top-3 right-3 z-20 p-2 rounded-full bg-white/90 hover:bg-white  hover: border border-slate-200/50 transition-all duration-200 hover:scale-105 min-h-11 min-w-11"
             aria-label="Close modal"
           >
             <X className="w-4 h-4 text-slate-600 hover:text-slate-900 transition-colors" />

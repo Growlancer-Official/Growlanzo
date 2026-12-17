@@ -161,7 +161,7 @@ export function PortfolioPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-orange-500/20 shrink-0">
+          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center  shrink-0">
             <Image className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -174,7 +174,7 @@ export function PortfolioPage() {
             resetForm();
             setShowForm(true);
           }}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] transition-colors font-semibold shrink-0 whitespace-nowrap self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] transition-colors font-semibold shrink-0 whitespace-nowrap self-start sm:self-auto"
         >
           <Plus className="w-4 h-4 shrink-0" />
           Add Project
@@ -301,7 +301,7 @@ export function PortfolioPage() {
               <button
                 type="submit"
                 disabled={saving || !formTitle.trim()}
-                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-semibold"
+                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-semibold"
               >
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {editingId ? 'Update' : 'Add to Portfolio'}
@@ -324,7 +324,7 @@ export function PortfolioPage() {
                   resetForm();
                   setShowForm(true);
                 }}
-            className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] transition-colors font-semibold"
+            className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] transition-colors font-semibold"
           >
             <Plus className="w-4 h-4" />
             Add Your First Project

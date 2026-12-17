@@ -418,7 +418,7 @@ export function FreelancersSearchPage() {
                 <Link
                   key={freelancer.id}
                   to={`/freelancer/${freelancer.user_id}`}
-                  className="bg-white rounded-xl p-3 border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
+                  className="bg-white rounded-xl p-3 border border-slate-100  hover: hover:-translate-y-1 transition-all duration-300 group"
                 >
                   {/* Header */}
                   <div className="flex items-start gap-3 mb-2">
@@ -515,7 +515,7 @@ export function FreelancersSearchPage() {
       {/* CTA */}
       <section className="pb-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 2xl:px-12">
-          <div className="bg-white rounded-[2.5rem] p-4 sm:p-12 text-center border border-slate-200 shadow-sm">
+          <div className="bg-white rounded-[2.5rem] p-4 sm:p-12 text-center border border-slate-200 ">
             <h2 className="font-display text-3xl font-bold text-slate-900 mb-2">Can't find the right freelancer?</h2>
             <p className="text-slate-600 mb-2 max-w-lg mx-auto">Post a project and let our AI match you with the perfect freelancer based on skills, experience, and budget.</p>
             <Link to="/signup" className="inline-flex items-center justify-center gap-3 h-12 px-8 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-colors">

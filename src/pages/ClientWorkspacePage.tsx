@@ -758,7 +758,7 @@ export function ClientWorkspacePage() {
     return (
       <div className="space-y-4">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-xl flex items-center justify-center ">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -792,7 +792,7 @@ export function ClientWorkspacePage() {
       {/* Top Banner / Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white/60 border border-[#E6E3DB] p-5 rounded-xl">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center  flex-shrink-0">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-xl flex items-center justify-center  flex-shrink-0">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -886,7 +886,7 @@ export function ClientWorkspacePage() {
             ) : (
               <button
                 onClick={() => setReviewModalOpen(true)}
-                className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] transition-colors"
+                className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl text-sm font-medium hover:bg-[#202722] transition-colors"
               >
                 <Star className="w-4 h-4" />
                 Leave Review
@@ -895,7 +895,7 @@ export function ClientWorkspacePage() {
           {needsFunding && (
             <button
               onClick={() => void openFundEscrow()}
-              className="inline-flex items-center px-4 py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] transition-colors"
+              className="inline-flex items-center px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl text-sm font-medium hover:bg-[#202722] transition-colors"
             >
               <IndianRupee className="h-4 w-4 mr-1.5" />
               Fund Escrow
@@ -951,7 +951,7 @@ export function ClientWorkspacePage() {
           </div>
           <div>
             <p className="font-bold text-white text-sm">Growlanzo Payment, Refund & Safety Policy</p>
-            <p className="text-xs text-[#EAF5EA]">Everything stays on the platform — payments are always protected</p>
+            <p className="text-xs text-white/70">Everything stays on the platform — payments are always protected</p>
           </div>
         </div>
         <div className="bg-blue-50/60 px-2.5 py-4 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -1074,7 +1074,7 @@ export function ClientWorkspacePage() {
                             <div
                               className={`max-w-[80%] rounded-xl px-4 py-2.5 ${
                                 msg.sender_id === user?.id
-                                  ? 'bg-[#14861F] text-white rounded-br-md'
+                                  ? 'bg-[#0B0F0C] text-white rounded-br-md'
                                   : 'bg-[#F7F6F2] text-[#0B0F0C] rounded-bl-md'
                               }`}
                             >
@@ -1085,7 +1085,7 @@ export function ClientWorkspacePage() {
                               )}
                               <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
                               <p className={`text-xs mt-1 ${
-                                msg.sender_id === user?.id ? 'text-[#EAF5EA]' : 'text-[#6A716B]'
+                                msg.sender_id === user?.id ? 'text-white/70' : 'text-[#6A716B]'
                               }`}>
                                 {safeFormatTime(msg.created_at, { hour: '2-digit', minute: '2-digit' })}
                               </p>
@@ -1125,7 +1125,7 @@ export function ClientWorkspacePage() {
                             onClick={() => void handleSendMessage()}
                             disabled={!newMessage.trim() || sendingMessage}
                             aria-label="Send message"
-                            className="p-2.5 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-h-11 min-w-11"
+                            className="p-2.5 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] disabled:opacity-50 disabled:cursor-not-allowed transition-colors min-h-11 min-w-11"
                           >
                             {sendingMessage ? (
                               <Loader2 className="h-5 w-5 animate-spin" />
@@ -1459,7 +1459,7 @@ export function ClientWorkspacePage() {
                       {needsFunding && (
                         <button
                           onClick={() => void openFundEscrow()}
-                          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] transition-colors font-semibold"
+                          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] transition-colors font-semibold"
                         >
                           <IndianRupee className="h-5 w-5 mr-2" />
                           Fund Escrow
@@ -1469,7 +1469,7 @@ export function ClientWorkspacePage() {
                         <button
                           onClick={() => setShowReleaseConfirm(true)}
                           disabled={releasingEscrow}
-                          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-colors font-semibold"
+                          className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] disabled:opacity-50 transition-colors font-semibold"
                         >
                           {releasingEscrow ? (
                             <Loader2 className="h-5 w-5 mr-2 animate-spin" />
@@ -1538,7 +1538,7 @@ export function ClientWorkspacePage() {
                                   <button
                                     onClick={() => void handlePayRevision(req)}
                                     disabled={payingRevision === req.id}
-                                    className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-colors text-sm font-medium"
+                                    className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] disabled:opacity-50 transition-colors text-sm font-medium"
                                   >
                                     {payingRevision === req.id ? (
                                       <Loader2 className="h-4 w-4 mr-1.5 animate-spin" />
@@ -1710,7 +1710,7 @@ export function ClientWorkspacePage() {
               <button
                 onClick={() => void handleFileUpload()}
                 disabled={!selectedFile || uploadingFile || uploadBlocked}
-                className="inline-flex items-center px-4 py-2.5 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-colors text-sm font-medium"
+                className="inline-flex items-center px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] disabled:opacity-50 transition-colors text-sm font-medium"
               >
                 {uploadingFile ? (
                   <Loader2 className="h-4 w-4 mr-1.5 animate-spin" />
@@ -1968,7 +1968,7 @@ export function ClientWorkspacePage() {
               <button
                 onClick={() => void handleRequestExtraRevision()}
                 disabled={!revisionReason.trim() || submittingRevision}
-                className="inline-flex items-center px-4 py-2.5 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-colors text-sm font-medium"
+                className="inline-flex items-center px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] disabled:opacity-50 transition-colors text-sm font-medium"
               >
                 {submittingRevision ? (
                   <Loader2 className="h-4 w-4 mr-1.5 animate-spin" />
@@ -2156,7 +2156,7 @@ function TasksSection({
         <button
           onClick={() => void handleLocalAdd()}
           disabled={!taskInput.trim()}
-          className="p-2 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-colors min-h-11 min-w-11"
+          className="p-2 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] disabled:opacity-50 transition-colors min-h-11 min-w-11"
         >
           <Plus className="h-5 w-5" />
         </button>

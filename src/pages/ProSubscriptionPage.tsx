@@ -504,7 +504,7 @@ export function ProSubscriptionPage() {
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0">
+        <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center   flex-shrink-0">
           <Crown className="w-4 h-4 text-white" />
         </div>
         <div className="min-w-0">
@@ -706,7 +706,7 @@ export function ProSubscriptionPage() {
                     <button
                       onClick={() => handleUpgrade(plan.id, true)}
                       disabled={upgrading === plan.id}
-                      className="w-full py-2.5 rounded-xl font-bold transition-all shadow-lg shadow-emerald-600/20 active:scale-[0.98] flex items-center justify-center gap-2 text-sm bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full py-2.5 rounded-xl font-bold transition-all   active:scale-[0.98] flex items-center justify-center gap-2 text-sm bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {upgrading === plan.id ? (
                         <>
@@ -724,7 +724,7 @@ export function ProSubscriptionPage() {
                     <button
                       onClick={() => handleUpgrade(plan.id)}
                       disabled={upgrading === plan.id}
-                      className="w-full py-2.5 rounded-xl font-bold transition-all shadow-lg shadow-emerald-600/20 active:scale-[0.98] flex items-center justify-center gap-2 text-sm bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full py-2.5 rounded-xl font-bold transition-all   active:scale-[0.98] flex items-center justify-center gap-2 text-sm bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {upgrading === plan.id ? (
                         <>
@@ -820,7 +820,7 @@ export function ProSubscriptionPage() {
             Premium = what Free does not have
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden ">
           <div className="grid grid-cols-[1fr] sm:grid-cols-[1.4fr_1fr_1fr] bg-slate-50 border-b border-slate-200 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
             <span>Feature</span>
             <span className="hidden sm:block">Free</span>

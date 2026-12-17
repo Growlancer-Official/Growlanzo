@@ -34,7 +34,7 @@ export function UnsubscribePage() {
       className="min-h-screen bg-cream flex items-center justify-center p-4"
       style={{ paddingBottom: 'calc(var(--consent-banner-h, 0px) + 1rem)' }}
     >
-      <div className="max-w-lg w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 text-center">
+      <div className="max-w-lg w-full bg-white rounded-2xl border border-slate-200  p-6 sm:p-10 text-center">
         <div className="flex justify-center mb-5">
           <BrandLogo variant="full" className="h-12 w-auto" />
         </div>

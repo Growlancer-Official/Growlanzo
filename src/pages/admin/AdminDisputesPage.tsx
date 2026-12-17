@@ -367,7 +367,7 @@ export function AdminDisputesPage() {
 
       {/* ── Detail Drawer ─────────────────────────────────────── */}
       {detailDispute && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/70  overflow-y-auto">
           <div className="min-h-full flex items-start justify-end">
             <div className="w-full max-w-2xl bg-slate-900 min-h-screen border-l border-white/10 p-6 space-y-6">
               <div className="flex items-center justify-between">

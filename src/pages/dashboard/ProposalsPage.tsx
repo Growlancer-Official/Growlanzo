@@ -160,7 +160,7 @@ export function ProposalsPage() {
         );
       case 'hired':
         return (
-          <span className="flex items-center gap-1 px-3 py-1 bg-[#14861F] text-white text-sm font-medium rounded-full">
+          <span className="flex items-center gap-1 px-3 py-1 bg-[#0B0F0C] text-white text-sm font-medium rounded-full">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Hired
           </span>
@@ -208,7 +208,7 @@ export function ProposalsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center ">
             <FileText className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -221,7 +221,7 @@ export function ProposalsPage() {
 
         <Link
           to="/dashboard/feed"
-          className="px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors flex items-center gap-3"
+          className="px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors flex items-center gap-3"
         >
           <FileText className="w-4 h-4" />
           Submit New Proposal
@@ -454,7 +454,7 @@ export function ProposalsPage() {
                     {proposal.status === 'accepted' && (
                       <Link
                         to="/dashboard/contracts"
-                        className="px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors flex items-center justify-center gap-3"
+                        className="px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors flex items-center justify-center gap-3"
                       >
                         View Contract
                         <ArrowRight className="w-4 h-4" />
@@ -518,7 +518,7 @@ export function ProposalsPage() {
           </p>
           <Link
             to="/dashboard/feed"
-            className="inline-flex items-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
+            className="inline-flex items-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors"
           >
             Browse Projects
             <ArrowRight className="w-4 h-4" />

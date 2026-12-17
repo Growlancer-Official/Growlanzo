@@ -150,7 +150,7 @@ export function CoursesPage() {
           {error && (
             <button
               onClick={() => { setLoading(true); void load(); }}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#14861F]"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#14861F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#202722]"
             >
               Retry
             </button>
@@ -244,7 +244,7 @@ export function CoursesPage() {
                     className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                       completed
                         ? 'border border-[#C9E6CC] bg-[#EAF5EA] text-[#14861F] hover:bg-[#EAF5EA]'
-                        : 'bg-[#14861F] text-white hover:bg-[#14861F]'
+                        : 'bg-[#0B0F0C] text-white hover:bg-[#202722]'
                     }`}
                   >
                     {completed ? 'Review course' : started ? 'Continue course' : 'Start course'}

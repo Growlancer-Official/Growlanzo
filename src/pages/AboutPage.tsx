@@ -86,7 +86,7 @@ export function AboutPage() {
   return (
     <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
       {/* Symmetrical Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 w-auto" />
@@ -103,8 +103,8 @@ export function AboutPage() {
 
       {/* Hero section */}
       <section className="gz-hero relative py-10 sm:py-28 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full -ml-20 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
           <span className="inline-flex items-center gap-3 px-3 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
@@ -175,8 +175,8 @@ export function AboutPage() {
           <div className="relative overflow-hidden">
             {/* decorative glow: clipped so its rotated bounding box can never push
                 past the viewport edge on mobile (element-audit group `public`) */}
-            <div className="pointer-events-none absolute inset-0 bg-emerald-600/10 rounded-[3rem] blur-3xl -rotate-6"></div>
-            <div className="relative bg-white rounded-[3rem] p-4 border border-slate-200/50 shadow-lg space-y-4">
+            <div className="pointer-events-none absolute inset-0 bg-emerald-600/10 rounded-[3rem] -rotate-6"></div>
+            <div className="relative bg-white rounded-[3rem] p-4 border border-slate-200/50  space-y-4">
               <div className="flex gap-1.5">
                 <span className="w-3.5 h-3.5 rounded-full bg-red-400"></span>
                 <span className="w-3.5 h-3.5 rounded-full bg-yellow-400"></span>
@@ -215,11 +215,11 @@ export function AboutPage() {
           </p>
         </div>
 
-        <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-[1.25rem] sm:rounded-[2rem] p-[1.5px] shadow-xl shadow-slate-900/30">
+        <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-[1.25rem] sm:rounded-[2rem] p-[1.5px]  ">
           <div className="bg-[#0B1120] rounded-[calc(1.25rem-1.5px)] sm:rounded-[calc(2rem-1.5px)] p-3 sm:p-4 md:p-10 relative overflow-hidden">
             {/* Decorative background */}
-            <div className="absolute top-0 right-0 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-gradient-to-br from-emerald-500/5 to-teal-500/5 rounded-full blur-3xl -mr-40 -mt-40"></div>
-            <div className="absolute bottom-0 left-0 w-[200px] sm:w-[400px] h-[200px] sm:h-[400px] bg-gradient-to-tr from-emerald-600/5 to-teal-600/5 rounded-full blur-3xl -ml-32 -mb-32"></div>
+            <div className="absolute top-0 right-0 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-gradient-to-br from-emerald-500/5 to-teal-500/5 rounded-full -mr-40 -mt-40"></div>
+            <div className="absolute bottom-0 left-0 w-[200px] sm:w-[400px] h-[200px] sm:h-[400px] bg-gradient-to-tr from-emerald-600/5 to-teal-600/5 rounded-full -ml-32 -mb-32"></div>
             <div className="hidden sm:block absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiMxMEI5ODEiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40"></div>
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-5 gap-3 lg:gap-10 items-center">
@@ -227,7 +227,7 @@ export function AboutPage() {
               <div className="lg:col-span-2 flex justify-center lg:justify-end">
                 <div className="relative">
                   {/* Image Container — Clean & Professional */}
-                  <div className="w-56 h-64 sm:w-60 sm:h-72 md:w-72 md:h-80 rounded-xl overflow-hidden border border-white/10 shadow-2xl shadow-black/40 bg-slate-800/30">
+                  <div className="w-56 h-64 sm:w-60 sm:h-72 md:w-72 md:h-80 rounded-xl overflow-hidden border border-white/10   bg-slate-800/30">
                     <img 
                       src="/Founder.png" 
                       alt="MOHAMMAD MIRAN KHAN — Founder & CEO of Growlanzo"
@@ -285,7 +285,7 @@ export function AboutPage() {
                 {/* Signature Area */}
                 <div className="flex flex-col sm:flex-row items-center gap-3 pt-1">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-emerald-500/20 shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white font-bold text-xs   shrink-0">
                       MM
                     </div>
                     <div className="text-left">
@@ -324,7 +324,7 @@ export function AboutPage() {
             return (
               <div
                 key={index}
-                className="bg-white rounded-[2rem] p-4 border border-slate-200/50 shadow-sm flex flex-col sm:flex-row gap-3 transition-all duration-300 hover:shadow-md hover:border-emerald-500/20 group"
+                className="bg-white rounded-[2rem] p-4 border border-slate-200/50  flex flex-col sm:flex-row gap-3 transition-all duration-300 hover: hover:border-emerald-500/20 group"
               >
                 <div className={`h-14 w-14 rounded-xl flex items-center justify-center shrink-0 ${val.iconColor} group-hover:scale-110 transition-transform`}>
                   <Icon className="w-7 h-7" />
@@ -345,9 +345,9 @@ export function AboutPage() {
 
       {/* CTA Join Mission */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-28">
-        <div className="bg-emerald-600 rounded-[3rem] p-4 sm:p-14 text-center text-white relative overflow-hidden shadow-xl shadow-emerald-950/20">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full blur-2xl -mr-16 -mt-16"></div>
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl -ml-16 -mb-16"></div>
+        <div className="bg-emerald-600 rounded-[3rem] p-4 sm:p-14 text-center text-white relative overflow-hidden  ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full -mr-16 -mt-16"></div>
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-teal-500/10 rounded-full -ml-16 -mb-16"></div>
 
           <div className="relative max-w-xl mx-auto space-y-3">
             <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight leading-none">
@@ -359,7 +359,7 @@ export function AboutPage() {
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 to="/signup"
-                className="w-full sm:w-auto inline-flex h-12 px-8 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-all active:scale-95 shadow-md shadow-emerald-950/20"
+                className="w-full sm:w-auto inline-flex h-12 px-8 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-all active:scale-95  "
               >
                 Sign Up Free
               </Link>

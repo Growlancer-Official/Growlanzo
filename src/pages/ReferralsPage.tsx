@@ -204,7 +204,7 @@ export function ReferralsPage() {
               </div>
             </div>
           </div>
-          <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl"></div>
+          <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-emerald-500/5 rounded-full"></div>
         </div>
 
         {/* Level System */}
@@ -289,10 +289,10 @@ export function ReferralsPage() {
       {/* Grow Coins — the actual reward currency. Golden surface, deliberately
           different from the emerald referral chrome so it reads as "money". */}
       <section className="relative overflow-hidden rounded-[2.5rem] border border-amber-200/70 bg-gradient-to-br from-amber-50 via-[#FFFBF0] to-white p-5 sm:p-7 shadow-[0_18px_50px_-24px_rgba(180,130,20,0.45)]">
-        <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber-300/20 blur-3xl" aria-hidden="true" />
+        <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber-300/20" aria-hidden="true" />
         <div className="relative grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
           <div className="flex items-start gap-4 sm:gap-5">
-            <div className="shrink-0 rounded-2xl bg-white/70 p-2 ring-1 ring-amber-200/80 shadow-inner">
+            <div className="shrink-0 rounded-2xl bg-white/70 p-2 ring-1 ring-amber-200/80 ">
               <GrowCoinIcon size={76} title="Grow Coin" />
             </div>
             <div className="min-w-0">
@@ -336,7 +336,7 @@ export function ReferralsPage() {
               type="button"
               disabled
               title="Coin withdrawals are coming soon — your coins stay safe in your account and can already pay for Premium."
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-900/70 px-5 py-3 text-sm font-bold text-amber-50 shadow-sm disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-900/70 px-5 py-3 text-sm font-bold text-amber-50  disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Wallet className="h-4 w-4" />
               Withdraw to bank

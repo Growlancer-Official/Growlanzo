@@ -85,7 +85,7 @@ export default function SupportCenterPage() {
             </p>
             <Link
               to={isClient ? '/client/support-tickets' : '/dashboard/support-tickets'}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14861F] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14861F]"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14861F] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#202722]"
             >
               <Headphones className="h-4 w-4" /> Open a saved ticket
             </Link>

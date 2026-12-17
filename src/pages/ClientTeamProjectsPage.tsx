@@ -54,7 +54,7 @@ export function ClientTeamProjectsPage() {
         </div>
         <Link
           to="/client/team-projects/create"
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-all"
+          className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-[#0B0F0C] text-white font-semibold hover:bg-[#202722] transition-all"
         >
           <Plus className="w-4 h-4" /> Post a Team Project
         </Link>
@@ -73,7 +73,7 @@ export function ClientTeamProjectsPage() {
           <p className="text-[#6A716B] text-sm mb-2.5">
             Designer + Developer + Writer — sab ek project me hire karo, har ek apne contract ke saath.
           </p>
-          <Link to="/client/team-projects/create" className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-all">
+          <Link to="/client/team-projects/create" className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-[#0B0F0C] text-white font-semibold hover:bg-[#202722] transition-all">
             <Plus className="w-4 h-4" /> Post Your First Team Project
           </Link>
         </div>

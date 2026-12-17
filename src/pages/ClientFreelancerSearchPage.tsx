@@ -278,7 +278,7 @@ export function ClientFreelancerSearchPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center ">
             <Search className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -290,7 +290,7 @@ export function ClientFreelancerSearchPage() {
           <button onClick={() => setShowFilters(!showFilters)} className="inline-flex items-center justify-center gap-3 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] text-sm font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors">
             <Filter className="w-4 h-4" /> Filters
           </button>
-          <button onClick={() => setShowSaveModal(true)} className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors">
+          <button onClick={() => setShowSaveModal(true)} className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors">
             <Plus className="w-4 h-4" /> Save Search
           </button>
         </div>
@@ -431,7 +431,7 @@ export function ClientFreelancerSearchPage() {
                 </button>
                 <button
                   onClick={() => void openContact(f)}
-                  className="flex-1 px-3 py-2 text-xs font-medium bg-[#14861F] text-white rounded-lg hover:bg-[#14861F] transition-colors inline-flex items-center justify-center gap-1.5"
+                  className="flex-1 px-3 py-2 text-xs font-medium bg-[#0B0F0C] text-white rounded-lg hover:bg-[#202722] transition-colors inline-flex items-center justify-center gap-1.5"
                 >
                   <MessageSquare className="w-4 h-4" />
                   Contact
@@ -486,7 +486,7 @@ export function ClientFreelancerSearchPage() {
               <button
                 onClick={handleSendInvite}
                 disabled={!selectedProject || sendingInvite || contactLoadingProjects}
-                className="flex-1 px-4 py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] disabled:opacity-50 flex items-center justify-center gap-3"
+                className="flex-1 px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl text-sm font-medium hover:bg-[#202722] disabled:opacity-50 flex items-center justify-center gap-3"
               >
                 {sendingInvite ? <Loader2 className="w-4 h-4 animate-spin" /> : <MessageSquare className="w-4 h-4" />}
                 Send Invite
@@ -504,7 +504,7 @@ export function ClientFreelancerSearchPage() {
             <input type="text" value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="e.g. React developers under 500" className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="e.g. React developers under 500" />
             <div className="flex gap-1.5">
               <button onClick={() => setShowSaveModal(false)} className="flex-1 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] rounded-xl text-sm font-medium hover:bg-[#F7F6F2]">Cancel</button>
-              <button onClick={handleSaveSearch} disabled={!saveName.trim()} className="flex-1 px-4 py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] disabled:opacity-50">Save Search</button>
+              <button onClick={handleSaveSearch} disabled={!saveName.trim()} className="flex-1 px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl text-sm font-medium hover:bg-[#202722] disabled:opacity-50">Save Search</button>
             </div>
           </div>
         </div>

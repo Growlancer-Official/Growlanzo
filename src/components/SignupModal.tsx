@@ -150,7 +150,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
             <label
               className={`cursor-pointer flex items-center gap-3 sm:gap-3.5 p-2.5 sm:p-3.5 border-2 rounded-xl transition-all min-w-0 ${
                 role === 'freelancer'
-                  ? 'border-[#14861F] bg-[#EAF5EA]/50 shadow-sm shadow-emerald-500/10'
+                  ? 'border-[#14861F] bg-[#EAF5EA]/50  '
                   : role === null
                   ? 'border-[#E6E3DB] hover:border-[#E6E3DB] bg-[#F7F6F2]/50 hover:bg-[#EAF5EA]/30'
                   : 'border-[#E6E3DB] hover:border-slate-300 bg-[#F7F6F2]/50 hover:bg-[#F7F6F2]/50'
@@ -180,7 +180,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
             <label
               className={`cursor-pointer flex items-center gap-3 sm:gap-3.5 p-2.5 sm:p-3.5 border-2 rounded-xl transition-all min-w-0 ${
                 role === 'client'
-                  ? 'border-[#14861F] bg-[#EAF5EA]/50 shadow-sm shadow-emerald-500/10'
+                  ? 'border-[#14861F] bg-[#EAF5EA]/50  '
                   : role === null
                   ? 'border-[#E6E3DB] hover:border-[#E6E3DB] bg-[#F7F6F2]/50 hover:bg-[#EAF5EA]/30'
                   : 'border-[#E6E3DB] hover:border-slate-300 bg-[#F7F6F2]/50 hover:bg-[#F7F6F2]/50'

@@ -247,7 +247,7 @@ function ProposalModal({ project, freelancerRate, isOpen, onClose, onSubmit, isS
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+              className="flex-1 px-4 py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
             >
               {isSubmitting ? (
                 <>
@@ -806,7 +806,7 @@ export function ProjectFeedPage() {
   const categories = ['all', ...catNames];
 
   const getMatchScoreColor = (score: number) => {
-    if (score >= 85) return 'bg-[#14861F] text-white';
+    if (score >= 85) return 'bg-[#0B0F0C] text-white';
     if (score >= 70) return 'bg-blue-500 text-white';
     if (score >= 50) return 'bg-orange-500 text-white';
     return 'bg-[#6A716B] text-white';
@@ -821,7 +821,7 @@ export function ProjectFeedPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#14861F] rounded-lg flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-lg flex items-center justify-center ">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -1037,7 +1037,7 @@ export function ProjectFeedPage() {
                       return (
                         <Link
                           to={`/dashboard/workspace?contract=${ci.contractId}`}
-                          className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors flex items-center justify-center gap-3"
+                          className="px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors flex items-center justify-center gap-3"
                         >
                           <Briefcase className="w-4 h-4" />
                           {ci.status === 'pending' ? 'View Contract' : 'Contract Active'}
@@ -1058,7 +1058,7 @@ export function ProjectFeedPage() {
                     return (
                       <button
                         onClick={() => handleApply(match)}
-                        className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors flex items-center justify-center gap-3"
+                        className="px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors flex items-center justify-center gap-3"
                       >
                         Apply Now
                         <ArrowRight className="w-4 h-4" />
@@ -1098,7 +1098,7 @@ export function ProjectFeedPage() {
           </p>
           <Link
             to="/dashboard/profile"
-            className="inline-flex items-center px-8 py-3.5 from-violet-600 to-fuchsia-600 text-white font-bold rounded-xl hover:scale-105 active:scale-95 transition-transform shadow-violet-500/20"
+            className="inline-flex items-center px-8 py-3.5 from-violet-600 to-fuchsia-600 text-white font-bold rounded-xl hover:scale-105 active:scale-95 transition-transform "
           >
             Create Your Profile Now
             <ArrowRight className="w-4 h-4 ml-2" />
@@ -1123,7 +1123,7 @@ export function ProjectFeedPage() {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="px-6 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors"
+              className="px-6 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors"
             >
               Clear Filters
             </button>

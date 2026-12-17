@@ -1082,7 +1082,7 @@ export function AdminInternshipsPage() {
                         <button
                           onClick={() => handleStatusChange(app.id, app.status === 'interview_scheduled' ? 'interview_scheduled' : 'interview_scheduled')}
                           disabled={actionLoading === `status-${app.id}`}
-                          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-30 text-white text-xs font-bold transition-all shadow-lg shadow-purple-500/20 active:scale-[0.98]"
+                          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-30 text-white text-xs font-bold transition-all   active:scale-[0.98]"
                         >
                           {actionLoading === `status-${app.id}` ? (
                             <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Saving...</>

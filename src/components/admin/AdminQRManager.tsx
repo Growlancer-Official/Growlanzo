@@ -358,7 +358,7 @@ This will remove the QR code permanently with NO WAY TO RECOVER! The credential 
             onClick={() => setActiveSubTab(tab)}
             className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
               activeSubTab === tab
-                ? 'bg-emerald-600 text-white shadow-lg'
+                ? 'bg-emerald-600 text-white '
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -586,9 +586,9 @@ This will remove the QR code permanently with NO WAY TO RECOVER! The credential 
 
       {/* QR Preview Modal */}
       {previewUrl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 "
           onClick={() => setPreviewUrl(null)}>
-          <div className="bg-slate-900 rounded-2xl p-8 border border-white/10 shadow-2xl max-w-sm"
+          <div className="bg-slate-900 rounded-2xl p-8 border border-white/10  max-w-sm"
             onClick={e => e.stopPropagation()}>
             <img src={previewUrl} alt="QR Preview" className="w-full rounded-xl" />
             <p className="text-center text-xs text-slate-400 mt-4">Growlanzo Credential Verification QR</p>

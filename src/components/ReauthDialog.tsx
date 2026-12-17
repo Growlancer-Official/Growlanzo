@@ -160,9 +160,9 @@ export function ReauthDialog({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-slate-900/60 " onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 p-4 animate-fade-in">
+      <div className="relative w-full max-w-md bg-white rounded-xl  border border-slate-200 p-4 animate-fade-in">
         {/* Close */}
         <button
           onClick={onClose}
@@ -204,7 +204,7 @@ export function ReauthDialog({
             onClick={() => { setMode('password'); setError(null); }}
             className={`flex items-center justify-center gap-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
               mode === 'password'
-                ? 'bg-emerald-600 text-white shadow-sm'
+                ? 'bg-emerald-600 text-white '
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -215,7 +215,7 @@ export function ReauthDialog({
             onClick={() => { setMode('otp'); setError(null); }}
             className={`flex items-center justify-center gap-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
               mode === 'otp'
-                ? 'bg-emerald-600 text-white shadow-sm'
+                ? 'bg-emerald-600 text-white '
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -318,7 +318,7 @@ export function ReauthDialog({
             <button
               type="submit"
               disabled={phase === 'verifying' || (mode === 'otp' && !otpSent)}
-              className="w-full h-12 bg-emerald-600 text-white font-semibold rounded-xl shadow-lg shadow-emerald-600/25 hover:bg-emerald-700 hover:shadow-xl transition-all flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full h-12 bg-emerald-600 text-white font-semibold rounded-xl   hover:bg-emerald-700 hover: transition-all flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {phase === 'verifying' ? (
                 <>

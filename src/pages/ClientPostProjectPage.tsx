@@ -510,7 +510,7 @@ export function ClientPostProjectPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm"
           >
             {loading ? (
               <>

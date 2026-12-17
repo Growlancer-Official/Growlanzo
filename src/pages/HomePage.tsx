@@ -126,7 +126,7 @@ function HeroSection({
 
       <div className={`${CONTAINER} relative`}>
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 ">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 ring-[3px] ring-emerald-500/15" />
             Escrow-protected payments on every project
           </div>
@@ -159,7 +159,7 @@ function HeroSection({
           <form
             onSubmit={handleSearch}
             role="search"
-            className="mx-auto mt-8 flex max-w-xl items-center gap-2 rounded-xl border border-slate-200 bg-white p-1.5 pl-4 shadow-sm"
+            className="mx-auto mt-8 flex max-w-xl items-center gap-2 rounded-xl border border-slate-200 bg-white p-1.5 pl-4 "
           >
             <Search className="h-4 w-4 shrink-0 text-slate-400" />
             <input
@@ -675,7 +675,7 @@ function HowItWorksVideoSection() {
           subtitle="A quick walkthrough of how clients and freelancers work together on Growlanzo."
         />
 
-        <div className="mx-auto max-w-5xl rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:p-2.5">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-slate-200 bg-white p-2  sm:p-2.5">
           <div className="overflow-hidden rounded-xl bg-slate-950">
             <video
               autoPlay

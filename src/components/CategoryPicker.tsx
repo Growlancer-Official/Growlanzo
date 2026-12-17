@@ -160,7 +160,7 @@ export function CategoryPicker({
         </p>
 
         {/* A–Z line list */}
-        <div className="border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm">
+        <div className="border border-slate-200 rounded-xl bg-white overflow-hidden ">
           <div className="max-h-80 overflow-y-auto overscroll-contain">
             {groupedCategories.map(([letter, items]) => (
               <div key={letter}>

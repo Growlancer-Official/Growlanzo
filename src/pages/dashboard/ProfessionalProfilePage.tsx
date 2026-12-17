@@ -870,7 +870,7 @@ export function ProfessionalProfilePage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-xl flex items-center justify-center shrink-0">
             <User className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -881,13 +881,13 @@ export function ProfessionalProfilePage() {
         {activeTab === 'profile' && (
           <div className="flex items-center gap-3 shrink-0 self-start sm:self-auto">
             {!isEditing ? (
-              <button onClick={() => setIsEditing(true)} className="px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors inline-flex items-center gap-2 whitespace-nowrap">
+              <button onClick={() => setIsEditing(true)} className="px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors inline-flex items-center gap-2 whitespace-nowrap">
                 <Edit2 className="w-4 h-4" /> Edit Profile
               </button>
             ) : (
               <>
                 <button onClick={() => setIsEditing(false)} className="px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors text-sm">Cancel</button>
-                <button onClick={handleProfileSave} disabled={saving} className="px-2.5 py-2.5 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 flex items-center gap-3 text-sm">
+                <button onClick={handleProfileSave} disabled={saving} className="px-2.5 py-2.5 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50 flex items-center gap-3 text-sm">
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   Save Changes
                 </button>
@@ -943,7 +943,7 @@ export function ProfessionalProfilePage() {
               )}
               <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleAvatarUpload} className="hidden" aria-label="File upload" />
               <button onClick={() => fileInputRef.current?.click()} disabled={uploadingAvatar} aria-label="Upload profile photo"
-                className="absolute bottom-0 right-0 w-10 h-10 bg-[#14861F] text-white rounded-full flex items-center justify-center hover:bg-[#14861F] transition-colors disabled:opacity-50">
+                className="absolute bottom-0 right-0 w-10 h-10 bg-[#0B0F0C] text-white rounded-full flex items-center justify-center hover:bg-[#202722] transition-colors disabled:opacity-50">
                 {uploadingAvatar ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
               </button>
 
@@ -1127,7 +1127,7 @@ export function ProfessionalProfilePage() {
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={skillInput} onChange={(e) => setSkillInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addSkill())}
                         className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" placeholder="e.g., React, Node.js, Python" aria-label="e.g., React, Node.js, Python" />
-                      <button type="button" onClick={addSkill} className="px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors">Add</button>
+                      <button type="button" onClick={addSkill} className="px-4 py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors">Add</button>
                     </div>
                     <div className="flex flex-wrap gap-3">
                       {formData.skills.map(skill => (
@@ -1145,7 +1145,7 @@ export function ProfessionalProfilePage() {
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={languageInput} onChange={(e) => setLanguageInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addLanguage())}
                         className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" placeholder="e.g., English, Spanish" aria-label="e.g., English, Spanish" />
-                      <button type="button" onClick={addLanguage} className="px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors">Add</button>
+                      <button type="button" onClick={addLanguage} className="px-4 py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors">Add</button>
                     </div>
                     <div className="flex flex-wrap gap-3">
                       {formData.languages.map(lang => (
@@ -1171,7 +1171,7 @@ export function ProfessionalProfilePage() {
                     <div className="flex gap-3 mb-3">
                       <input type="text" value={certInput} onChange={(e) => setCertInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCert())}
                         className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all" placeholder="e.g., AWS Certified" aria-label="e.g., AWS Certified" />
-                      <button type="button" onClick={addCert} className="px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors">Add</button>
+                      <button type="button" onClick={addCert} className="px-4 py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors">Add</button>
                     </div>
                     <div className="flex flex-wrap gap-3">
                       {formData.certifications.map(cert => (
@@ -1395,7 +1395,7 @@ export function ProfessionalProfilePage() {
                     </div>
                   </div>
                   <div className="flex justify-end pt-4 border-t border-[#E6E3DB]">
-                    <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50">
+                    <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50">
                       {saving ? <><Loader2 className="w-4 h-4 animate-spin" /> Saving...</> : <><Save className="w-4 h-4" /> Save Changes</>}
                     </button>
                   </div>
@@ -1478,7 +1478,7 @@ export function ProfessionalProfilePage() {
                       <p className="text-xs text-[#6A716B]">Log out every other device after the password change</p>
                     </div>
                   </label>
-                  <button type="submit" disabled={saving} className="w-full inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50">
+                  <button type="submit" disabled={saving} className="w-full inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50">
                     {saving ? 'Updating...' : 'Update Password'}
                   </button>
                 </form>
@@ -1518,7 +1518,7 @@ export function ProfessionalProfilePage() {
                     </div>
                   ) : (
                     <button onClick={handleSetup2FA} disabled={twoFactorLoading}
-                      className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50">
+                      className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50">
                       {twoFactorLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <QrCode className="w-4 h-4" />}
                       {twoFactorLoading ? 'Setting up...' : 'Enable Two-Factor Authentication'}
                     </button>
@@ -1544,7 +1544,7 @@ export function ProfessionalProfilePage() {
                         <input type="text" value={twoFactorCode} onChange={(e) => setTwoFactorCode(e.target.value)} placeholder="000000" maxLength={6}
                           className="flex-1 px-4 py-3 rounded-xl border border-[#E6E3DB] focus:border-[#14861F] focus:ring-2 focus:ring-[#EAF5EA] outline-none transition-all text-center text-lg font-mono tracking-widest" aria-label="000000" />
                         <button onClick={handleVerify2FA} disabled={twoFactorLoading || twoFactorCode.length !== 6}
-                          className="px-3 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50">{twoFactorLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Verify'}</button>
+                          className="px-3 py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50">{twoFactorLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Verify'}</button>
                       </div>
                     </div>
                   </div>
@@ -1637,7 +1637,7 @@ export function ProfessionalProfilePage() {
                   ))}
                 </div>
                 <div className="flex justify-end">
-                  <button onClick={handleNotificationsSave} disabled={saving} className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all disabled:opacity-50">
+                  <button onClick={handleNotificationsSave} disabled={saving} className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all disabled:opacity-50">
                     {saving ? <><Loader2 className="w-4 h-4 animate-spin" /> Saving...</> : <><Save className="w-4 h-4" /> Save Preferences</>}
                   </button>
                 </div>
@@ -1858,7 +1858,7 @@ export function ProfessionalProfilePage() {
                       )}
                       <div className="flex gap-3">
                         <button onClick={() => setShowAddPayout(false)} className="flex-1 px-4 py-3 bg-[#F7F6F2] text-[#0B0F0C] font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors">Cancel</button>
-                        <button onClick={handleAddPayout} disabled={addingPayout} className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50">
+                        <button onClick={handleAddPayout} disabled={addingPayout} className="flex-1 flex items-center justify-center gap-3 px-4 py-3 bg-[#0B0F0C] text-white font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50">
                           {addingPayout ? <Loader2 className="w-4 h-4 animate-spin" /> : <IndianRupee className="w-4 h-4" />}
                           {addingPayout ? 'Adding...' : 'Add Method'}
                         </button>

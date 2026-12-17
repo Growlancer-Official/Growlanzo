@@ -398,7 +398,7 @@ export default function ClientDashboard() {
               <p className="text-[#6A716B] text-xs mb-2">No projects yet</p>
               <Link
                 to="/client/post"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#14861F] text-white font-medium text-xs rounded-lg hover:bg-[#14861F] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0B0F0C] text-white font-medium text-xs rounded-lg hover:bg-[#202722] transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" /> Post Project
               </Link>
@@ -472,7 +472,7 @@ export default function ClientDashboard() {
               <div className="flex gap-2 justify-center">
                 <Link
                   to="/client/proposals"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#14861F] text-white text-xs font-medium rounded-lg hover:bg-[#14861F] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0B0F0C] text-white text-xs font-medium rounded-lg hover:bg-[#202722] transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5" /> Review Proposals
                 </Link>
@@ -491,13 +491,13 @@ export default function ClientDashboard() {
       {/* AI Matching + Proposals */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {/* Live AI Recommended Freelancers — updates the moment a match is written */}
-        <div className="bg-[#14861F] rounded-xl p-4 text-white">
+        <div className="bg-[#0B0F0C] rounded-xl p-4 text-white">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 animate-pulse" />
               <h3 className="text-sm font-bold">AI Recommended Freelancers</h3>
             </div>
-            <span className="flex items-center gap-1 text-[10px] text-[#EAF5EA]">
+            <span className="flex items-center gap-1 text-[10px] text-white/70">
               <span className="w-1.5 h-1.5 rounded-full bg-[#EAF5EA] animate-ping" />
               Live
             </span>
@@ -532,7 +532,7 @@ export default function ClientDashboard() {
                         <p className="text-xs font-semibold leading-tight truncate">
                           {row.freelancer?.name || 'Freelancer'}
                         </p>
-                        <p className="text-[10px] text-[#EAF5EA] truncate">
+                        <p className="text-[10px] text-white/70 truncate">
                           {skills.length > 0 ? skills.slice(0, 2).join(' · ') : 'Generalist'}
                           {' — for '}
                           {row.project?.title ? `“${row.project.title}”` : 'your project'}
@@ -547,14 +547,14 @@ export default function ClientDashboard() {
               </div>
               <Link
                 to="/client/matches"
-                className="inline-block text-[#EAF5EA] text-xs font-medium hover:text-white underline underline-offset-2"
+                className="inline-block text-white/70 text-xs font-medium hover:text-white underline underline-offset-2"
               >
                 View all matches →
               </Link>
             </>
           ) : (
             <>
-              <p className="text-[#EAF5EA] text-xs mb-2">
+              <p className="text-white/70 text-xs mb-2">
                 AI is scoring freelancers for your projects right now. Post a project (or keep its skills
                 updated) and the best-fit freelancers appear here instantly.
               </p>

@@ -278,7 +278,7 @@ export function ClientPostTeamProjectPage() {
           ← Back to Team Projects
         </button>
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center shadow-orange-500/20">
+          <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center ">
             <Users className="w-5 h-5 text-white" />
           </div>
           <h1 className="font-display text-xl font-bold text-[#0B0F0C]">Loading project…</h1>
@@ -308,7 +308,7 @@ export function ClientPostTeamProjectPage() {
       </button>
 
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center shadow-orange-500/20">
+        <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center ">
           <Users className="w-5 h-5 text-white" />
         </div>
         <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">{editingId ? 'Edit Team Project' : 'Post a Team Project'} <InfoTip title="How team projects work" text="Each role gets an independent contract — its own escrow, milestones and dispute. One member's issue never affects the rest of the team. Commission (5%) is withheld from each freelancer's payout per contract — never added to your total, and there is no separate team fee." />      </h1>
@@ -468,7 +468,7 @@ export function ClientPostTeamProjectPage() {
                   type="button"
                   onClick={() => runMatchForRole(role)}
                   disabled={role.matching}
-                  className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl bg-[#14861F] text-white text-sm font-medium hover:bg-[#14861F] disabled:opacity-60 transition-colors"
+                  className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl bg-[#0B0F0C] text-white text-sm font-medium hover:bg-[#202722] disabled:opacity-60 transition-colors"
                 >
                   {role.matching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                   {role.matching ? 'Matching...' : 'Find AI Matches'}
@@ -526,7 +526,7 @@ export function ClientPostTeamProjectPage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-[#14861F] text-white text-sm font-bold hover:bg-[#14861F] disabled:opacity-60"
+            className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-[#0B0F0C] text-white text-sm font-bold hover:bg-[#202722] disabled:opacity-60"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
             {saving ? (editingId ? 'Saving...' : 'Creating...') : (editingId ? 'Save Changes' : 'Create Team Project')}

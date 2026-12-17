@@ -66,13 +66,13 @@ export function DebugPage() {
       <div className="max-w-2xl mx-auto">
         <h1 className="text-3xl font-bold mb-8">Debug Page</h1>
         
-        <div className="bg-white rounded-2xl p-6 shadow-sm mb-6">
+        <div className="bg-white rounded-2xl p-6  mb-6">
           <h2 className="font-bold mb-4">Environment Variables</h2>
           <p>VITE_SUPABASE_URL: {envVars.url}</p>
           <p>VITE_SUPABASE_ANON_KEY: {envVars.key}</p>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 shadow-sm mb-6">
+        <div className="bg-white rounded-2xl p-6  mb-6">
           <h2 className="font-bold mb-4">Connection Status</h2>
           <p className="text-lg">{status}</p>
           {error && (

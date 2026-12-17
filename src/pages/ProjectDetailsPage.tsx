@@ -235,7 +235,7 @@ export function ProjectDetailsPage() {
   if (error || !project) {
     return (
       <main className="min-h-screen bg-cream flex items-center justify-center px-4 py-6">
-        <div className="max-w-xl w-full bg-white rounded-xl border border-slate-200 p-4 shadow-lg">
+        <div className="max-w-xl w-full bg-white rounded-xl border border-slate-200 p-4 ">
           <div className="text-center">
             <Briefcase className="mx-auto h-14 w-14 text-emerald-500 mb-2" />
             <h1 className="text-4xl font-display font-black text-slate-900 mb-2">Project not found</h1>
@@ -373,7 +373,7 @@ export function ProjectDetailsPage() {
 
         <div className="grid gap-3 lg:grid-cols-[1.4fr_0.6fr]">
           <section className="space-y-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 ">
               <h2 className="text-xl font-semibold text-slate-900 mb-2">Project details</h2>
               <div className="space-y-4 text-slate-600">
                 <div>
@@ -396,7 +396,7 @@ export function ProjectDetailsPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 ">
               <h2 className="text-xl font-semibold text-slate-900 mb-2">Proposals</h2>
               <p className="text-slate-600">
                 This project has <span className="font-semibold text-slate-900">{project.proposals_count ?? 0}</span> proposals so far.
@@ -406,7 +406,7 @@ export function ProjectDetailsPage() {
 
           <aside className="space-y-3">
             {/* Project Meta Card */}
-            <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-3 ">
               <div className="flex items-center gap-3 text-sm text-slate-500 mb-2">
                 <User className="w-4 h-4" />
                 <span>{project.client?.name ?? 'Client'}</span>
@@ -447,7 +447,7 @@ export function ProjectDetailsPage() {
             </TipNote>
 
             {/* Actions Card */}
-            <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-3 ">
               {!user && (
                 <>
                   <h3 className="text-lg font-semibold text-slate-900 mb-3">Next steps</h3>
@@ -501,8 +501,8 @@ export function ProjectDetailsPage() {
 
       {/* Close Project Modal */}
       {showCloseModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  p-4">
+          <div className="bg-white rounded-xl  max-w-md w-full p-3">
             <div className="flex items-center justify-center w-16 h-16 bg-orange-100 rounded-xl mb-5 mx-auto">
               <AlertTriangle className="w-8 h-8 text-orange-600" />
             </div>
@@ -532,8 +532,8 @@ export function ProjectDetailsPage() {
 
       {/* Complete Project Modal */}
       {showCompleteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  p-4">
+          <div className="bg-white rounded-xl  max-w-md w-full p-3">
             <div className="flex items-center justify-center w-16 h-16 bg-emerald-100 rounded-xl mb-5 mx-auto">
               <CheckCircle className="w-8 h-8 text-emerald-600" />
             </div>
@@ -564,8 +564,8 @@ export function ProjectDetailsPage() {
 
       {/* Reopen Project Modal */}
       {showReopenModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  p-4">
+          <div className="bg-white rounded-xl  max-w-md w-full p-3">
             <div className="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-xl mb-5 mx-auto">
               <RefreshCw className="w-8 h-8 text-blue-600" />
             </div>
@@ -596,8 +596,8 @@ export function ProjectDetailsPage() {
 
       {/* Delete Project Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  p-4">
+          <div className="bg-white rounded-xl  max-w-md w-full p-3">
             <div className="flex items-center justify-center w-16 h-16 bg-red-100 rounded-xl mb-5 mx-auto">
               <Trash2 className="w-8 h-8 text-red-600" />
             </div>

@@ -58,7 +58,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
       const { error, componentStack, eventId } = this.state;
       return (
         <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4 sm:p-3">
-          <div className="w-full max-w-lg text-center bg-white rounded-xl shadow-lg p-4 sm:p-3 border border-slate-200">
+          <div className="w-full max-w-lg text-center bg-white rounded-xl  p-4 sm:p-3 border border-slate-200">
             {/* Error icon */}
             <div className="mx-auto mb-2.5 w-14 h-14 rounded-xl bg-red-50 flex items-center justify-center">
               <AlertCircle className="w-7 h-7 text-red-500" />
@@ -106,7 +106,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 active:bg-emerald-800 transition-colors shadow-sm"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 active:bg-emerald-800 transition-colors "
               >
                 Try Again
               </button>

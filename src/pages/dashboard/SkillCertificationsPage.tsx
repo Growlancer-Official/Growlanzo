@@ -74,7 +74,7 @@ export function SkillCertificationsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center shadow-amber-500/20">
+          <div className="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center ">
             <Award className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -89,14 +89,14 @@ export function SkillCertificationsPage() {
       </div>
 
       {/* Learn & Earn — mature platform promise */}
-      <div className="bg-[#14861F] rounded-xl p-5 text-white">
+      <div className="bg-[#0B0F0C] rounded-xl p-5 text-white">
         <div className="flex items-start gap-1.5">
           <div className="w-7 h-7 bg-white/15 rounded-xl flex items-center justify-center shrink-0">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div className="space-y-1">
             <p className="font-bold text-sm">Learn. Get Certified. Earn More.</p>
-            <p className="text-xs text-[#EAF5EA] leading-relaxed">
+            <p className="text-xs text-white/70 leading-relaxed">
               Growlanzo is a mature, trusted marketplace. Pass our skill assessments to earn verified badges that
               appear next to your name and in your workspace — clients see your proven expertise, trust grows, and
               quality work means fewer disputes and refunds for everyone. Real skills. Verified badges. Fair work.
@@ -183,7 +183,7 @@ export function SkillCertificationsPage() {
                     <Lock className="w-4 h-4" /> Already Passed
                   </button>
                 ) : (
-                  <Link to={`/dashboard/certifications/${test.id}`} className="block w-full py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium text-center hover:bg-[#14861F] transition-colors">
+                  <Link to={`/dashboard/certifications/${test.id}`} className="block w-full py-2.5 bg-[#0B0F0C] text-white rounded-xl text-sm font-medium text-center hover:bg-[#202722] transition-colors">
                     Take Test
                   </Link>
                 )}
@@ -201,7 +201,7 @@ export function SkillCertificationsPage() {
               <Award className="w-8 h-8 text-[#6A716B] mx-auto mb-2" />
               <h3 className="text-xl font-bold text-[#0B0F0C] mb-2">No certifications yet</h3>
               <p className="text-[#6A716B] mb-3">Take skill tests to earn verified badges.</p>
-              <button onClick={() => setActiveTab('available')} className="px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-colors">Browse Tests</button>
+              <button onClick={() => setActiveTab('available')} className="px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors">Browse Tests</button>
             </div>
           ) : (
             <div className="space-y-1.5">

@@ -229,7 +229,7 @@ export function ClientContractsPage() {
             <div className="flex gap-1.5 justify-center">
               <Link
                 to="/client/proposals"
-                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#14861F] text-white font-semibold rounded-xl hover:bg-[#14861F] transition-all"
+                className="inline-flex items-center justify-center gap-3 px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-all"
               >
                 <FileText className="w-4 h-4" />
                 View Proposals
@@ -322,7 +322,7 @@ export function ClientContractsPage() {
                 <div className="flex gap-3 flex-wrap">
                   <Link
                     to={`/client/workspace?contract=${contract.id}`}
-                    className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#14861F] text-white text-sm font-medium rounded-xl hover:bg-[#14861F] transition-colors"
+                    className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors"
                   >
                     <Laptop className="w-4 h-4" />
                     Open Workspace

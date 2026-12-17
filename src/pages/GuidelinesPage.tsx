@@ -27,7 +27,7 @@ export function GuidelinesPage() {
   return (
     <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
       {/* Symmetrical Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -43,8 +43,8 @@ export function GuidelinesPage() {
 
       {/* Hero section */}
       <section className="gz-hero relative py-10 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl -mr-40 -mt-40"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl -ml-40 -mb-20"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full -mr-40 -mt-40"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500/5 rounded-full -ml-40 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
           <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
@@ -64,7 +64,7 @@ export function GuidelinesPage() {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {/* Dos */}
-          <div className="bg-white rounded-xl p-3 sm:p-4 border border-slate-200/50 shadow-sm space-y-3">
+          <div className="bg-white rounded-xl p-3 sm:p-4 border border-slate-200/50  space-y-3">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center border border-emerald-100 flex-shrink-0">
                 <CheckCircle className="w-6 h-6 text-emerald-600" />
@@ -86,7 +86,7 @@ export function GuidelinesPage() {
           </div>
 
           {/* Donts */}
-          <div className="bg-white rounded-xl p-3 sm:p-4 border border-slate-200/50 shadow-sm space-y-3">
+          <div className="bg-white rounded-xl p-3 sm:p-4 border border-slate-200/50  space-y-3">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center border border-red-100 flex-shrink-0">
                 <XCircle className="w-6 h-6 text-red-600" />
@@ -111,7 +111,7 @@ export function GuidelinesPage() {
 
       {/* Team Projects note */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-12">
-        <div className="bg-violet-50 border border-violet-200 rounded-[2rem] p-3 shadow-sm">
+        <div className="bg-violet-50 border border-violet-200 rounded-[2rem] p-3 ">
           <div className="flex items-center gap-3 mb-3">
             <div className="h-10 w-10 rounded-xl bg-violet-100 flex items-center justify-center flex-shrink-0">
               <Compass className="w-5 h-5 text-violet-700" />
@@ -132,7 +132,7 @@ export function GuidelinesPage() {
 
       {/* Enforcement Alert Box */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-12">
-        <div className="bg-amber-50 border border-amber-200 rounded-[2rem] p-3 flex flex-col sm:flex-row gap-3 items-start shadow-sm">
+        <div className="bg-amber-50 border border-amber-200 rounded-[2rem] p-3 flex flex-col sm:flex-row gap-3 items-start ">
           <div className="h-10 w-10 rounded-xl bg-amber-100 flex items-center justify-center flex-shrink-0">
             <AlertTriangle className="w-5 h-5 text-amber-700 animate-pulse" />
           </div>
@@ -147,8 +147,8 @@ export function GuidelinesPage() {
 
       {/* Support link */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20 text-center">
-        <div className="bg-emerald-600 rounded-[2.5rem] p-4 sm:p-12 text-white relative overflow-hidden shadow-xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full blur-2xl -mr-20 -mt-20"></div>
+        <div className="bg-emerald-600 rounded-[2.5rem] p-4 sm:p-12 text-white relative overflow-hidden ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full -mr-20 -mt-20"></div>
           
           <div className="relative space-y-3">
             <h2 className="font-display text-3xl font-black tracking-tight leading-tight">Spotted a violation?</h2>
@@ -158,7 +158,7 @@ export function GuidelinesPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
               <Link
                 to="/contact"
-                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors shadow-md text-sm shrink-0"
+                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors  text-sm shrink-0"
               >
                 Get AI Support
               </Link>

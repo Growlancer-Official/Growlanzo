@@ -118,7 +118,7 @@ export function AnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-xl flex items-center justify-center ">
             <BarChart3 className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -295,7 +295,7 @@ export function AnalyticsPage() {
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="bg-[#14861F] rounded-xl p-4">
+              <div className="bg-[#0B0F0C] rounded-xl p-4">
                 <p className="text-xl font-bold text-violet-600">{data.newMatches}</p>
                 <p className="text-sm text-violet-600/70">New Matches</p>
               </div>
@@ -303,7 +303,7 @@ export function AnalyticsPage() {
                 <p className="text-xl font-bold text-blue-600">{data.totalMatches}</p>
                 <p className="text-sm text-blue-600/70">Total Matches</p>
               </div>
-              <div className="bg-[#14861F] rounded-xl p-4">
+              <div className="bg-[#0B0F0C] rounded-xl p-4">
                 <p className="text-xl font-bold text-[#14861F]">
                   {data.totalProposals > 0 ? Math.round((data.acceptedProposals / data.totalProposals) * 100) : 0}%
                 </p>
@@ -317,9 +317,9 @@ export function AnalyticsPage() {
       {data && !isPremium && (
         /* Honest upgrade card: Premium really does unlock the section below,
            so this is an offer, not a fake locked panel over data they own. */
-        <div className="rounded-xl border border-[#C9E6CC] bg-[#14861F] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="rounded-xl border border-[#C9E6CC] bg-[#0B0F0C] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-start gap-3 min-w-0">
-            <div className="h-10 w-10 shrink-0 rounded-xl bg-[#14861F] text-white flex items-center justify-center">
+            <div className="h-10 w-10 shrink-0 rounded-xl bg-[#0B0F0C] text-white flex items-center justify-center">
               <Gem className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -336,7 +336,7 @@ export function AnalyticsPage() {
           </div>
           <Link
             to="/dashboard/pro"
-            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#14861F] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#14861F] transition-colors sm:ml-auto"
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#14861F] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#202722] transition-colors sm:ml-auto"
           >
             See Premium plans <ArrowUp className="w-4 h-4" aria-hidden="true" />
           </Link>

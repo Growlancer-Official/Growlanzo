@@ -141,7 +141,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
 
   return (
     <div
-      className={`pointer-events-auto max-w-sm w-full bg-white rounded-xl shadow-2xl border border-slate-200 border-l-4 ${borderMap[toast.type]} overflow-hidden transition-all duration-200 ${
+      className={`pointer-events-auto max-w-sm w-full bg-white rounded-xl  border border-slate-200 border-l-4 ${borderMap[toast.type]} overflow-hidden transition-all duration-200 ${
         isVisible && !isExiting
           ? 'opacity-100 translate-y-0 scale-100'
           : 'opacity-0 translate-y-4 scale-95'

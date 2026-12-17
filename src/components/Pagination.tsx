@@ -55,7 +55,7 @@ export function Pagination({ currentPage, totalItems, pageSize, onPageChange }: 
               onClick={() => onPageChange(page)}
               className={`min-w-[2.25rem] h-10 rounded-xl text-sm font-medium transition-colors ${
                 page === currentPage
-                  ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
+                  ? 'bg-emerald-600 text-white  '
                   : 'text-slate-600 bg-white border border-slate-200 hover:bg-slate-50'
               }`}
             >

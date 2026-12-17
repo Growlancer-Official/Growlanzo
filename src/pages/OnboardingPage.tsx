@@ -607,7 +607,7 @@ export function OnboardingPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-emerald-50/30 flex flex-col">
       {/* Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -662,7 +662,7 @@ export function OnboardingPage() {
       <main className="flex-1 flex items-start justify-center p-4 sm:p-3 pt-8">
         <div className="max-w-2xl w-full">
           <div
-            className={`bg-white rounded-xl p-3 sm:p-10 shadow-sm border border-slate-100 transition-all duration-400 ${
+            className={`bg-white rounded-xl p-3 sm:p-10  border border-slate-100 transition-all duration-400 ${
               animationDir === 'next'
                 ? 'animate-in fade-in slide-in-from-right-4'
                 : 'animate-in fade-in slide-in-from-left-4'
@@ -697,7 +697,7 @@ export function OnboardingPage() {
                       onClick={() => { setChosenRole('freelancer'); updateUser({ role: 'freelancer' }); }}
                       className={`flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all ${
                         chosenRole === 'freelancer'
-                          ? 'border-emerald-500 bg-emerald-50 shadow-md'
+                          ? 'border-emerald-500 bg-emerald-50 '
                           : 'border-slate-200 bg-white hover:border-emerald-300'
                       }`}
                     >
@@ -715,7 +715,7 @@ export function OnboardingPage() {
                       onClick={() => { setChosenRole('client'); updateUser({ role: 'client' }); }}
                       className={`flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all ${
                         chosenRole === 'client'
-                          ? 'border-emerald-500 bg-emerald-50 shadow-md'
+                          ? 'border-emerald-500 bg-emerald-50 '
                           : 'border-slate-200 bg-white hover:border-emerald-300'
                       }`}
                     >
@@ -750,7 +750,7 @@ export function OnboardingPage() {
                 <button
                   onClick={handleNext}
                   disabled={!chosenRole}
-                  className="inline-flex items-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-emerald-600/25 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                  className="inline-flex items-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all hover:scale-105 active:scale-95   disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                   Get Started
                   <ArrowRight className="w-4 h-4" />
@@ -795,7 +795,7 @@ export function OnboardingPage() {
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploadingAvatar}
-                      className="absolute -bottom-1 -right-1 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-50 shadow-lg"
+                      className="absolute -bottom-1 -right-1 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-50 "
                     >
                       {uploadingAvatar ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -958,7 +958,7 @@ export function OnboardingPage() {
                           placeholder="Add languages you speak (e.g., English, Hindi)"
                           className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" aria-label="Add languages you speak (e.g., English, Hindi)" />
                         {languageSuggestions.length > 0 && (
-                          <div className="absolute z-10 top-full mt-1 left-0 right-0 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden">
+                          <div className="absolute z-10 top-full mt-1 left-0 right-0 bg-white border border-slate-200 rounded-xl  overflow-hidden">
                             {languageSuggestions.map(lang => (
                               <button
                                 key={lang}
@@ -1026,7 +1026,7 @@ export function OnboardingPage() {
                           type="button"
                           onClick={() => clientLogoInputRef.current?.click()}
                           disabled={uploadingClientLogo}
-                          className="absolute -bottom-1 -right-1 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-50 shadow-lg"
+                          className="absolute -bottom-1 -right-1 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center hover:bg-emerald-700 transition-colors disabled:opacity-50 "
                         >
                           {uploadingClientLogo ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -1280,7 +1280,7 @@ export function OnboardingPage() {
                   <button
                     onClick={handleNext}
                     disabled={!canProceed}
-                    className="flex items-center gap-3 px-8 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-emerald-600/25"
+                    className="flex items-center gap-3 px-8 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed  "
                   >
                     Next: {isFreelancer ? 'Skills' : 'Review'}
                     <ArrowRight className="w-4 h-4" />
@@ -1351,7 +1351,7 @@ export function OnboardingPage() {
                   </button>
                   <button
                     onClick={handleNext}
-                    className="flex items-center gap-3 px-8 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-600/25"
+                    className="flex items-center gap-3 px-8 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all  "
                   >
                     Next: Review
                     <ArrowRight className="w-4 h-4" />
@@ -1540,7 +1540,7 @@ export function OnboardingPage() {
                   <button
                     onClick={() => void handleSubmit()}
                     disabled={saving || !emailConfirmed}
-                    className="flex items-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-emerald-600/25"
+                    className="flex items-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed  "
                   >
                     {saving ? (
                       <>
@@ -1575,10 +1575,10 @@ export function OnboardingPage() {
       {showSkipModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-in"
+            className="absolute inset-0 bg-black/60  animate-fade-in"
             onClick={() => setShowSkipModal(false)}
           />
-          <div className="relative bg-white rounded-xl p-4 max-w-md w-full shadow-2xl animate-scale-in">
+          <div className="relative bg-white rounded-xl p-4 max-w-md w-full  animate-scale-in">
             <button
               onClick={() => setShowSkipModal(false)}
               className="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 transition-colors min-h-11 min-w-11"

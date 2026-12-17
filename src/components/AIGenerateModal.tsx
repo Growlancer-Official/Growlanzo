@@ -169,7 +169,7 @@ export function AIGenerateModal({
       <button
         type="button"
         onClick={openModal}
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-semibold hover:from-violet-700 hover:to-fuchsia-700 transition-all shadow-sm ${className}`}
+        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-semibold hover:from-violet-700 hover:to-fuchsia-700 transition-all  ${className}`}
       >
         <Sparkles className="w-4 h-4" />
         {triggerLabel}

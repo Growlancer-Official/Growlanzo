@@ -651,7 +651,7 @@ export function ContestDetailPage() {
               {isContestActive && contest.prize_funded && user && user.role === 'freelancer' && !hasSubmitted && !isOwner && (
                 <button
                   onClick={() => setShowSubmitForm(true)}
-                  className="w-full py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all shadow-lg flex items-center justify-center gap-3"
+                  className="w-full py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all  flex items-center justify-center gap-3"
                 >
                   <Upload className="w-5 h-5" />
                   Submit Your Work
@@ -794,7 +794,7 @@ export function ContestDetailPage() {
             ) : (
               <div className="space-y-4">
                 {submissions.map((submission) => (
-                  <div key={submission.id} className="bg-white rounded-xl border border-slate-200 p-3 hover:shadow-lg transition-all">
+                  <div key={submission.id} className="bg-white rounded-xl border border-slate-200 p-3 hover: transition-all">
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-center gap-3">
                         <div className="h-10 w-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">

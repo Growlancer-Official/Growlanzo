@@ -119,7 +119,7 @@ export function ReportFeedbackPage() {
   if (successId) {
     return (
       <div className="min-h-screen bg-slate-50 font-sans pb-24">
-        <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+        <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
           <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
             <Link to="/" className="flex items-center gap-3 group">
               <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -132,7 +132,7 @@ export function ReportFeedbackPage() {
         </header>
 
         <main className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-16">
-          <div className="bg-white rounded-xl border border-slate-100 shadow-xl p-4 sm:p-12 text-center">
+          <div className="bg-white rounded-xl border border-slate-100  p-4 sm:p-12 text-center">
             <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3 animate-workflow-glow">
               <CheckCircle2 className="w-10 h-10 text-emerald-600" />
             </div>
@@ -147,7 +147,7 @@ export function ReportFeedbackPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 to="/"
-                className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-600/25"
+                className="inline-flex items-center justify-center gap-3 px-6 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all  "
               >
                 Back to Home
               </Link>
@@ -167,7 +167,7 @@ export function ReportFeedbackPage() {
   return (
     <div className="min-h-screen bg-slate-50 font-sans pb-24">
       {/* Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -181,8 +181,8 @@ export function ReportFeedbackPage() {
 
       {/* Hero Section */}
       <section className="gz-hero relative py-16 sm:py-20 overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full -ml-20 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
           <span className="inline-flex items-center gap-3 px-3.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
@@ -204,7 +204,7 @@ export function ReportFeedbackPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 items-start">
           {/* Left: Info cards */}
           <div className="lg:col-span-1 space-y-4">
-            <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-emerald-200 transition-colors">
+            <div className="bg-white rounded-xl border border-slate-200 p-3  hover:border-emerald-200 transition-colors">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
                   <Clock className="w-5 h-5 text-emerald-600" />
@@ -216,7 +216,7 @@ export function ReportFeedbackPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-emerald-200 transition-colors">
+            <div className="bg-white rounded-xl border border-slate-200 p-3  hover:border-emerald-200 transition-colors">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
                   <Zap className="w-5 h-5 text-blue-600" />
@@ -228,7 +228,7 @@ export function ReportFeedbackPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-emerald-200 transition-colors">
+            <div className="bg-white rounded-xl border border-slate-200 p-3  hover:border-emerald-200 transition-colors">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
                   <Lock className="w-5 h-5 text-purple-600" />
@@ -241,7 +241,7 @@ export function ReportFeedbackPage() {
             </div>
 
             {/* Support stays in the product: a report becomes a saved ticket. */}
-            <div className="bg-gradient-to-br from-emerald-50 to-white rounded-xl p-3 border border-emerald-100 shadow-sm">
+            <div className="bg-gradient-to-br from-emerald-50 to-white rounded-xl p-3 border border-emerald-100 ">
               <h2 className="font-bold text-slate-900 text-sm mb-2 flex items-center gap-3">
                 <Headphones className="w-4 h-4 text-emerald-600" /> Need a reply?
               </h2>
@@ -254,7 +254,7 @@ export function ReportFeedbackPage() {
 
           {/* Right: Form */}
           <div className="lg:col-span-2">
-            <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-slate-100 shadow-xl p-3 sm:p-4 space-y-3">
+            <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-slate-100  p-3 sm:p-4 space-y-3">
               {/* Report Type */}
               <div>
                 <label className="block text-sm font-bold text-slate-900 mb-3">What would you like to share?</label>
@@ -266,7 +266,7 @@ export function ReportFeedbackPage() {
                       onClick={() => setReportType(t.id)}
                       className={`flex items-start gap-3 p-4 rounded-xl border-2 text-left transition-all ${
                         reportType === t.id
-                          ? 'border-emerald-500 bg-emerald-50/60 shadow-sm'
+                          ? 'border-emerald-500 bg-emerald-50/60 '
                           : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                       }`}
                     >
@@ -296,7 +296,7 @@ export function ReportFeedbackPage() {
                         onClick={() => setPriority(p.id)}
                         className={`px-4 py-2.5 rounded-xl border-2 text-sm font-semibold transition-all ${
                           priority === p.id
-                            ? `${p.color} border-current shadow-sm`
+                            ? `${p.color} border-current `
                             : 'border-slate-200 text-slate-500 hover:border-slate-300'
                         }`}
                       >
@@ -401,7 +401,7 @@ export function ReportFeedbackPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-600/25 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all   disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {submitting ? (
                     <>

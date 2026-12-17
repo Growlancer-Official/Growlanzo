@@ -762,7 +762,7 @@ export function WorkspacePage() {
       timestamp: selectedContract.created_at,
       type: 'system',
       icon: Briefcase,
-      color: 'bg-indigo-500 text-white shadow-indigo-100'
+      color: 'bg-indigo-500 text-white '
     });
 
     // 2. Milestones completed
@@ -775,7 +775,7 @@ export function WorkspacePage() {
           timestamp: selectedContract.updated_at || selectedContract.created_at,
           type: 'milestone',
           icon: CheckCircle2,
-          color: 'bg-[#14861F] text-white shadow-emerald-100'
+          color: 'bg-[#0B0F0C] text-white '
         });
       }
     });
@@ -790,7 +790,7 @@ export function WorkspacePage() {
         timestamp: file.created_at,
         type: 'file',
         icon: FileText,
-        color: 'bg-blue-500 text-white shadow-blue-100'
+        color: 'bg-blue-500 text-white '
       });
     });
 
@@ -808,7 +808,7 @@ export function WorkspacePage() {
             timestamp: selectedContract.updated_at || selectedContract.created_at,
             type: 'escrow',
             icon: ShieldCheck,
-            color: 'bg-[#14861F] text-white shadow-emerald-100'
+            color: 'bg-[#0B0F0C] text-white '
           });
         } else if (escrowRow.status === 'released') {
           events.push({
@@ -818,7 +818,7 @@ export function WorkspacePage() {
             timestamp: selectedContract.updated_at || selectedContract.created_at,
             type: 'escrow',
             icon: FileCheck,
-            color: 'bg-indigo-600 text-white shadow-indigo-200'
+            color: 'bg-indigo-600 text-white '
           });
         }
       }
@@ -833,7 +833,7 @@ export function WorkspacePage() {
         timestamp: selectedContract.updated_at || selectedContract.created_at,
         type: 'dispute',
         icon: AlertCircle,
-        color: 'bg-red-500 text-white animate-pulse shadow-red-100'
+        color: 'bg-red-500 text-white animate-pulse '
       });
     }
 
@@ -854,7 +854,7 @@ export function WorkspacePage() {
     return (
       <div className="space-y-4">
         <div className="flex items-center gap-1.5">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center ">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-xl flex items-center justify-center ">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -889,7 +889,7 @@ export function WorkspacePage() {
       {/* Top Banner / Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white/60 border border-[#E6E3DB] p-5 rounded-xl">
         <div className="flex items-center gap-1.5 min-w-0">
-          <div className="w-10 h-10 bg-[#14861F] rounded-xl flex items-center justify-center  flex-shrink-0">
+          <div className="w-10 h-10 bg-[#0B0F0C] rounded-xl flex items-center justify-center  flex-shrink-0">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
@@ -960,7 +960,7 @@ export function WorkspacePage() {
             ) : (
               <button
                 onClick={() => setReviewModalOpen(true)}
-                className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] transition-colors"
+                className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl text-sm font-medium hover:bg-[#202722] transition-colors"
               >
                 <Star className="w-4 h-4" />
                 Leave Review
@@ -1000,7 +1000,7 @@ export function WorkspacePage() {
           </div>
           <div>
             <p className="font-bold text-white text-sm">Growlanzo Payment, Refund & Safety Policy</p>
-            <p className="text-xs text-[#EAF5EA]">Your earnings and work are always protected — everything stays on the platform</p>
+            <p className="text-xs text-white/70">Your earnings and work are always protected — everything stays on the platform</p>
           </div>
         </div>
         <div className="bg-blue-50/60 px-2.5 py-4 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -1147,7 +1147,7 @@ export function WorkspacePage() {
                 <button
                   onClick={() => void handleRespondRevision(true)}
                   disabled={revisionBusy}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-all text-sm font-medium"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] disabled:opacity-50 transition-all text-sm font-medium"
                 >
                   {revisionBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                   Accept & Quote
@@ -1182,7 +1182,7 @@ export function WorkspacePage() {
                 <button
                   onClick={() => void handleRespondCancellation(true)}
                   disabled={cancellationBusy}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#14861F] text-white rounded-xl hover:bg-[#14861F] disabled:opacity-50 transition-all text-sm font-medium"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl hover:bg-[#202722] disabled:opacity-50 transition-all text-sm font-medium"
                 >
                   {cancellationBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                   Accept & Refund
@@ -1231,12 +1231,12 @@ export function WorkspacePage() {
                         <div
                           className={`p-3 rounded-xl ${
                             message.sender_id === user?.id
-                              ? 'bg-[#14861F] text-white rounded-br-none'
+                              ? 'bg-[#0B0F0C] text-white rounded-br-none'
                               : 'bg-[#F7F6F2] text-[#0B0F0C] rounded-bl-none'
                           }`}
                         >
                           <p className="text-sm">{message.content}</p>
-                          <p className={`text-xs mt-1 text-right ${message.sender_id === user?.id ? 'text-[#EAF5EA]' : 'text-[#6A716B]'}`}>
+                          <p className={`text-xs mt-1 text-right ${message.sender_id === user?.id ? 'text-white/70' : 'text-[#6A716B]'}`}>
                             {safeFormatTime(message.created_at, { hour: '2-digit', minute: '2-digit' })}
                           </p>
                         </div>
@@ -1266,7 +1266,7 @@ export function WorkspacePage() {
                     <button
                       type="submit"
                       disabled={!newMessage.trim() || sendingMessage}
-                      className="w-10 h-10 shrink-0 bg-[#14861F] text-white rounded-full flex items-center justify-center hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-10 h-10 shrink-0 bg-[#0B0F0C] text-white rounded-full flex items-center justify-center hover:bg-[#202722] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                       aria-label="Send message"
                     >
                       {sendingMessage ? (
@@ -1375,7 +1375,7 @@ export function WorkspacePage() {
                     className="flex-1 px-3 py-2 border border-[#E6E3DB] rounded-xl text-xs focus:ring-2 focus:ring-[#14861F]/20 focus:border-[#14861F] outline-none bg-[#F7F6F2]/50" aria-label="Add a co-working task..." />
                   <button
                     type="submit"
-                    className="px-3 py-2 bg-[#14861F] hover:bg-[#14861F] text-white rounded-xl text-xs font-medium flex items-center gap-1 transition-all"
+                    className="px-3 py-2 bg-[#14861F] hover:bg-[#0B0F0C] text-white rounded-xl text-xs font-medium flex items-center gap-1 transition-all"
                   >
                     <Plus className="w-4 h-4" /> Add
                   </button>
@@ -1550,7 +1550,7 @@ export function WorkspacePage() {
                           <button
                             onClick={() => void handleStartWork()}
                             disabled={startBusy}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full bg-[#14861F] text-white hover:bg-[#14861F] disabled:opacity-50 transition-all"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full bg-[#0B0F0C] text-white hover:bg-[#202722] disabled:opacity-50 transition-all"
                           >
                             {startBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
                             Start Work
@@ -1732,7 +1732,7 @@ export function WorkspacePage() {
                             <button
                               onClick={() => void handleContractDeliver()}
                               disabled={deliverBusy}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-[#14861F] text-white hover:bg-[#14861F] disabled:opacity-50 transition-all"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-[#0B0F0C] text-white hover:bg-[#202722] disabled:opacity-50 transition-all"
                             >
                               {deliverBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                               Deliver Work (starts auto-release timer)
@@ -1846,7 +1846,7 @@ export function WorkspacePage() {
                 <button
                   type="submit"
                   disabled={!selectedFile || uploadingFile}
-                  className="flex-1 py-2.5 px-4 bg-[#14861F] text-white text-xs font-medium rounded-xl hover:bg-[#14861F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shadow-emerald-600/10"
+                  className="flex-1 py-2.5 px-4 bg-[#0B0F0C] text-white text-xs font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 "
                 >
                   {uploadingFile ? (
                     <>

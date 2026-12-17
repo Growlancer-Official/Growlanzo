@@ -113,7 +113,7 @@ export function CategoriesSection({
                 </button>
               </div>
             ) : (
-              <div className="border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm">
+              <div className="border border-slate-200 rounded-xl bg-white overflow-hidden ">
                 <div className="max-h-80 overflow-y-auto overscroll-contain divide-y divide-slate-50">
                   {displayCategories.map((cat) => {
                     const meta = resolveCategoryMeta(cat.name);

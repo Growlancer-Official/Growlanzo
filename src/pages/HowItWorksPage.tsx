@@ -65,7 +65,7 @@ export function HowItWorksPage() {
   return (
     <div className="min-h-screen bg-cream font-sans pb-24 text-slate-800">
       {/* Premium Header */}
-      <header className="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#E6E3DB]">
+      <header className="bg-white/95  sticky top-0 z-40 border-b border-[#E6E3DB]">
         <div className="mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8 2xl:px-12 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <BrandLogo variant="wordmark" className="h-8 sm:h-9 transition-transform group-hover:scale-105 w-auto" />
@@ -81,8 +81,8 @@ export function HowItWorksPage() {
 
       {/* Hero section */}
       <section className="gz-hero relative py-10 overflow-hidden bg-[#0B0F0C] text-white border-b border-white/10">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl -ml-20 -mb-20"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full -mr-20 -mt-20"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/5 rounded-full -ml-20 -mb-20"></div>
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
           <span className="inline-flex items-center gap-3 px-3 py-1 bg-emerald-500/20 text-emerald-300 font-bold rounded-full border border-emerald-500/30 text-xs uppercase tracking-wider">
@@ -102,7 +102,7 @@ export function HowItWorksPage() {
               onClick={() => setActiveTab('client')}
               className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${
                 activeTab === 'client'
-                  ? 'bg-emerald-600 text-white shadow-md'
+                  ? 'bg-emerald-600 text-white '
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -112,7 +112,7 @@ export function HowItWorksPage() {
               onClick={() => setActiveTab('freelancer')}
               className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${
                 activeTab === 'freelancer'
-                  ? 'bg-emerald-600 text-white shadow-md'
+                  ? 'bg-emerald-600 text-white '
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -128,9 +128,9 @@ export function HowItWorksPage() {
           {steps.map((step, idx) => (
             <div 
               key={idx} 
-              className="bg-white rounded-xl p-3 border border-slate-200/50 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group hover:border-emerald-500/20"
+              className="bg-white rounded-xl p-3 border border-slate-200/50  hover: transition-shadow relative overflow-hidden group hover:border-emerald-500/20"
             >
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${step.color} text-white flex items-center justify-center shadow-md mb-3 group-hover:scale-105 transition-transform`}>
+              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${step.color} text-white flex items-center justify-center  mb-3 group-hover:scale-105 transition-transform`}>
                 <step.icon className="w-6 h-6" />
               </div>
               <h2 className="font-display text-base font-extrabold text-slate-900 mb-2 leading-snug">{step.title}</h2>
@@ -142,7 +142,7 @@ export function HowItWorksPage() {
 
       {/* Symmetrical Feature comparison */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20">
-        <div className="bg-white rounded-[2.5rem] border border-slate-200/50 p-4 sm:p-12 shadow-sm space-y-4">
+        <div className="bg-white rounded-[2.5rem] border border-slate-200/50 p-4 sm:p-12  space-y-4">
           <div className="text-center space-y-4">
             <h3 className="font-display text-2xl font-extrabold text-slate-900">Why Growlanzo is superior</h3>
             <p className="text-xs text-slate-500">We replace outdated transaction mechanisms with live synchronization.</p>
@@ -167,8 +167,8 @@ export function HowItWorksPage() {
 
       {/* CTA */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 mt-20">
-        <div className="bg-emerald-600 rounded-[2.5rem] p-4 sm:p-12 text-center text-white relative overflow-hidden shadow-xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full blur-2xl -mr-20 -mt-20"></div>
+        <div className="bg-emerald-600 rounded-[2.5rem] p-4 sm:p-12 text-center text-white relative overflow-hidden ">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full -mr-20 -mt-20"></div>
           
           <div className="relative space-y-3">
             <h2 className="font-display text-3xl font-black tracking-tight leading-tight">Ready to get started?</h2>
@@ -179,7 +179,7 @@ export function HowItWorksPage() {
               <Link
                 to="/signup"
                 state={{ role: 'client' }}
-                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors shadow-md text-sm shrink-0"
+                className="inline-flex h-12 px-6 items-center justify-center font-bold bg-white text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors  text-sm shrink-0"
               >
                 Hire Freelancers
               </Link>

@@ -208,7 +208,7 @@ export function ClientTeamProjectDetailPage() {
         <AlertCircle className="w-8 h-8 text-red-400 mx-auto mb-2" />
         <h1 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">Could not load this team project</h1>
         <p className="text-[#6A716B] mb-3">{error || 'Not found'}</p>
-        <Link to="/client/team-projects" className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-[#14861F] text-white font-semibold transition-all hover:bg-[#14861F]">
+        <Link to="/client/team-projects" className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-[#0B0F0C] text-white font-semibold transition-all hover:bg-[#202722]">
           <ArrowLeft className="w-4 h-4" /> Back to Team Projects
         </Link>
       </div>
@@ -248,7 +248,7 @@ export function ClientTeamProjectDetailPage() {
         {roles.length === 0 && (
           <div className="sm:col-span-2 text-center py-10 bg-white rounded-xl border border-dashed border-[#E6E3DB]">
             <p className="text-[#6A716B] mb-3">No roles yet — add the team roles you need.</p>
-            <Link to={`/client/team-projects/create?edit=${project.id}`} className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl bg-[#14861F] text-white text-sm font-medium transition-colors hover:bg-[#14861F]">
+            <Link to={`/client/team-projects/create?edit=${project.id}`} className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl bg-[#0B0F0C] text-white text-sm font-medium transition-colors hover:bg-[#202722]">
               <Plus className="w-4 h-4" /> Add First Role
             </Link>
           </div>
@@ -311,7 +311,7 @@ export function ClientTeamProjectDetailPage() {
                 {contract ? (
                   <Link
                     to={`/client/workspace/${contract.id}`}
-                    className="ml-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#14861F] text-white text-xs font-medium hover:bg-[#14861F]"
+                    className="ml-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0B0F0C] text-white text-xs font-medium hover:bg-[#202722]"
                   >
                     Open Workspace →
                   </Link>

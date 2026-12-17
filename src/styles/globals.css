@@ -118,7 +118,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md focus:ring-emerald-500/30;
+    @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500/30;
   }
 
   .btn-secondary {
@@ -134,7 +134,7 @@
   }
 
   .card {
-    @apply bg-white rounded-2xl shadow-sm border border-slate-100;
+    @apply bg-white rounded-2xl border border-slate-100;
   }
 
   /* For a NATIVE control (date/time picker popup, dropdown) that sits on a

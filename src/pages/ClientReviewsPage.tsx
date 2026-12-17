@@ -105,7 +105,7 @@ export function ClientReviewsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-yellow-500 flex items-center justify-center shadow-yellow-500/20">
+          <div className="w-10 h-10 rounded-xl bg-yellow-500 flex items-center justify-center ">
             <Star className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -210,7 +210,7 @@ export function ClientReviewsPage() {
             <textarea value={replyText} onChange={(e) => setReplyText(e.target.value)} placeholder="Write your reply..." rows={4} className="w-full px-4 py-3 bg-[#F7F6F2] border border-[#E6E3DB] rounded-xl text-sm mb-2 resize-none focus:outline-none focus:ring-2 focus:ring-[#14861F]" aria-label="Write your reply..." />
             <div className="flex gap-1.5">
               <button onClick={() => setReplyModal(null)} className="flex-1 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] rounded-xl text-sm font-medium hover:bg-[#F7F6F2]">Cancel</button>
-              <button onClick={() => handleReply(replyModal)} disabled={!replyText.trim() || submittingReply} className="flex-1 px-4 py-2.5 bg-[#14861F] text-white rounded-xl text-sm font-medium hover:bg-[#14861F] disabled:opacity-50 flex items-center justify-center gap-3">
+              <button onClick={() => handleReply(replyModal)} disabled={!replyText.trim() || submittingReply} className="flex-1 px-4 py-2.5 bg-[#0B0F0C] text-white rounded-xl text-sm font-medium hover:bg-[#202722] disabled:opacity-50 flex items-center justify-center gap-3">
                 {submittingReply ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 Reply
               </button>
