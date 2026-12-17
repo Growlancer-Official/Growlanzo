@@ -111,21 +111,26 @@ function HeroSection({
 
   return (
     <section className="relative overflow-hidden pb-10 pt-14 sm:pb-12 sm:pt-20 lg:pt-24">
-      {/* Subtle engineering grid + one soft green wash behind the headline */}
+      {/* Hero background video — plays muted/looped; light overlay keeps text readable while video stays visible */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        tabIndex={-1}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      >
+        <source src="/videos/hero-bg.mp4" type="video/mp4" />
+      </video>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
-        style={{
-          backgroundImage:
-            'radial-gradient(680px 300px at 50% 0%, rgba(36,186,53,0.07), transparent 70%), linear-gradient(#EFEDE7 1px, transparent 1px), linear-gradient(90deg, #EFEDE7 1px, transparent 1px)',
-          backgroundSize: '100% 100%, 100% 56px, 56px 100%',
-          WebkitMaskImage: 'radial-gradient(600px 360px at 50% 20%, #000 20%, transparent 78%)',
-          maskImage: 'radial-gradient(600px 360px at 50% 20%, #000 20%, transparent 78%)',
-        }}
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/65 via-white/40 to-white/20"
       />
 
       <div className={`${CONTAINER} relative`}>
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-3xl rounded-2xl bg-white/60 p-5 text-center backdrop-blur-sm ring-1 ring-white/60 sm:p-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 ">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 ring-[3px] ring-emerald-500/15" />
             Escrow-protected payments on every project
@@ -229,7 +234,7 @@ function ProductWindowSection() {
               <span className="h-2 w-2 rounded-[2px] border border-slate-400" />
               www.growlanzo.com/dashboard
             </div>
-            <span className="ml-auto rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] text-slate-500">
+            <span className="ml-auto rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] font-bold text-slate-900">
               Sample preview
             </span>
           </div>
@@ -533,7 +538,7 @@ function UniqueFeaturesSection() {
                 </span>
                 <div>
                   <div className="text-sm font-bold text-slate-900">AI matching, both sides</div>
-                  <div className="font-mono text-[9px] uppercase tracking-[0.08em] text-slate-400">Sample preview</div>
+                  <div className="font-mono text-[9px] uppercase tracking-[0.08em] font-bold text-slate-900">Sample preview</div>
                 </div>
               </div>
               <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.06em] text-slate-500">
@@ -594,7 +599,7 @@ function UniqueFeaturesSection() {
                 </span>
                 <div>
                   <div className="text-sm font-bold text-slate-900">Team project, per role</div>
-                  <div className="font-mono text-[9px] uppercase tracking-[0.08em] text-slate-400">Sample preview</div>
+                  <div className="font-mono text-[9px] uppercase tracking-[0.08em] font-bold text-slate-900">Sample preview</div>
                 </div>
               </div>
               <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.06em] text-slate-500">
