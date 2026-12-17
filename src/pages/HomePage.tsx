@@ -1405,7 +1405,6 @@ function PreviewCarousel() {
   const [height, setHeight] = useState<number | undefined>(undefined);
   const [offset, setOffset] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
-  const touchStart = useRef<number | null>(null);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -1432,16 +1431,6 @@ function PreviewCarousel() {
         <div
           className="relative overflow-hidden rounded-xl transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ height: height ? `${height}px` : undefined }}
-          onTouchStart={(e) => { touchStart.current = e.touches[0].clientY; }}
-          onTouchEnd={(e) => {
-            if (touchStart.current === null) return;
-            const dy = e.changedTouches[0].clientY - touchStart.current;
-            touchStart.current = null;
-            if (Math.abs(dy) > 50) {
-              if (dy < 0) setIdx((i) => (i + 1) % slides.length);
-              else setIdx((i) => (i - 1 + slides.length) % slides.length);
-            }
-          }}
         >
           <div
             ref={trackRef}
