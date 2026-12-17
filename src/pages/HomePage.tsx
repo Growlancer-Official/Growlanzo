@@ -130,22 +130,22 @@ function HeroSection({
       />
 
       <div className={`${CONTAINER} relative`}>
-        <div className="mx-auto max-w-3xl rounded-2xl bg-white/60 p-5 text-center backdrop-blur-sm ring-1 ring-white/60 sm:p-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 ">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/60 px-3 py-1.5 text-xs font-medium text-slate-700 backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 ring-[3px] ring-emerald-500/15" />
             Escrow-protected payments on every project
           </div>
 
-          <h1 className="mt-7 font-display text-[36px] leading-[1.02] tracking-[-0.04em] text-slate-900 sm:text-5xl lg:text-[70px] font-bold">
+          <h1 className="mt-7 inline-block rounded-xl bg-white/40 px-3 py-1 font-display text-[36px] leading-[1.02] tracking-[-0.04em] text-slate-900 backdrop-blur-md sm:text-5xl lg:text-[70px] font-bold">
             The workspace where freelance work gets paid.
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl rounded-lg bg-white/35 px-3 py-1.5 text-base leading-relaxed text-slate-700 backdrop-blur-md sm:text-lg">
             Post a project, fund it once, and approve milestones as they land. Growlanzo holds the
             money in between. Clients pay ₹0 in platform fees. Freelancers pay 5% only when they get paid.
           </p>
 
-          <div className="mt-8 flex flex-col justify-center gap-2.5 sm:flex-row">
+          <div className="mt-8 flex flex-col justify-center gap-2.5 rounded-xl bg-white/35 px-3 py-2 backdrop-blur-md sm:flex-row">
             <button onClick={handleStartHiring} className="gz-btn-primary h-12 px-6 text-sm">
               {isAuthenticated ? (role === 'client' ? 'Post a Project' : 'Browse Projects') : 'Start Hiring'}
               <ArrowRight className="ml-1.5 h-4 w-4" />
@@ -156,7 +156,7 @@ function HeroSection({
             </button>
           </div>
 
-          <div className="mt-4 font-mono text-[11px] tracking-[0.02em] text-slate-500">
+          <div className="mt-4 inline-block rounded-lg bg-white/35 px-3 py-1 font-mono text-[11px] tracking-[0.02em] text-slate-600 backdrop-blur-md">
             Free to start · 14-day Pro trial · No card required
           </div>
 
@@ -164,7 +164,7 @@ function HeroSection({
           <form
             onSubmit={handleSearch}
             role="search"
-            className="mx-auto mt-8 flex max-w-xl items-center gap-2 rounded-xl border border-slate-200 bg-white p-1.5 pl-4 "
+            className="mx-auto mt-8 flex max-w-xl items-center gap-2 rounded-xl border border-white/60 bg-white/60 p-1.5 pl-4 backdrop-blur-md"
           >
             <Search className="h-4 w-4 shrink-0 text-slate-400" />
             <input
