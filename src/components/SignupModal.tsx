@@ -70,12 +70,8 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Create your account" brand>
-      {/* Subtle Background Decorations */}
-      <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-100/50 rounded-full blur-2xl -mr-12 -mt-12 opacity-60 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-24 h-24 bg-orange-100/50 rounded-full blur-2xl -ml-12 -mb-12 opacity-60 pointer-events-none"></div>
-
       <div className="relative animate-fade-in-content">
-        <p className="text-slate-500 mb-5 text-sm">
+        <p className="text-[#6A716B] mb-5 text-sm">
           Tell us how you want to use Growlanzo, then continue with GitHub or LinkedIn. Your
           profile is created automatically.
         </p>
@@ -95,7 +91,7 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
                 <button
                   type="button"
                   onClick={() => { onClose(); navigate(role === 'client' ? '/client' : '/dashboard'); }}
-                  className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:underline px-2 py-1"
+                  className="text-xs font-semibold text-[#14861F] hover:text-[#14861F] hover:underline px-2 py-1"
                 >
                   Dashboard
                 </button>
@@ -147,17 +143,17 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
 
         {/* Role Selection */}
         <div className="space-y-1.5 mb-5">
-          <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider ml-1">
+          <label className="text-xs font-semibold text-[#6A716B] uppercase tracking-wider ml-1">
             I want to…
           </label>
           <div className="grid grid-cols-2 gap-3.5 sm:gap-3">
             <label
               className={`cursor-pointer flex items-center gap-3 sm:gap-3.5 p-2.5 sm:p-3.5 border-2 rounded-xl transition-all min-w-0 ${
                 role === 'freelancer'
-                  ? 'border-emerald-500 bg-emerald-50/50 shadow-sm shadow-emerald-500/10'
+                  ? 'border-[#14861F] bg-[#EAF5EA]/50 shadow-sm shadow-emerald-500/10'
                   : role === null
-                  ? 'border-slate-200 hover:border-orange-300 bg-slate-50/50 hover:bg-orange-50/30'
-                  : 'border-slate-200 hover:border-slate-300 bg-slate-50/50 hover:bg-slate-100/50'
+                  ? 'border-[#E6E3DB] hover:border-[#E6E3DB] bg-[#F7F6F2]/50 hover:bg-[#EAF5EA]/30'
+                  : 'border-[#E6E3DB] hover:border-slate-300 bg-[#F7F6F2]/50 hover:bg-[#F7F6F2]/50'
               }`}
             >
               <input
@@ -169,25 +165,25 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
                 className="sr-only" aria-label="Option" />
               <div className={`shrink-0 flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-lg border ${
                 role === 'freelancer'
-                  ? 'bg-emerald-100 border-emerald-200 text-emerald-600'
+                  ? 'bg-[#EAF5EA] border-[#C9E6CC] text-[#14861F]'
                   : role === null
-                  ? 'bg-white border-orange-200 text-slate-400'
-                  : 'bg-white border-slate-200 text-slate-400'
+                  ? 'bg-white border-[#E6E3DB] text-[#6A716B]'
+                  : 'bg-white border-[#E6E3DB] text-[#6A716B]'
               } transition-all`}>
                 <User className="w-4 h-4" />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-xs sm:text-sm font-semibold text-slate-800 truncate">Freelance</span>
-                <span className="text-xs text-slate-400 hidden sm:block truncate">Work &amp; earn</span>
+                <span className="text-xs sm:text-sm font-semibold text-[#0B0F0C] truncate">Freelance</span>
+                <span className="text-xs text-[#6A716B] hidden sm:block truncate">Work &amp; earn</span>
               </div>
             </label>
             <label
               className={`cursor-pointer flex items-center gap-3 sm:gap-3.5 p-2.5 sm:p-3.5 border-2 rounded-xl transition-all min-w-0 ${
                 role === 'client'
-                  ? 'border-emerald-500 bg-emerald-50/50 shadow-sm shadow-emerald-500/10'
+                  ? 'border-[#14861F] bg-[#EAF5EA]/50 shadow-sm shadow-emerald-500/10'
                   : role === null
-                  ? 'border-slate-200 hover:border-orange-300 bg-slate-50/50 hover:bg-orange-50/30'
-                  : 'border-slate-200 hover:border-slate-300 bg-slate-50/50 hover:bg-slate-100/50'
+                  ? 'border-[#E6E3DB] hover:border-[#E6E3DB] bg-[#F7F6F2]/50 hover:bg-[#EAF5EA]/30'
+                  : 'border-[#E6E3DB] hover:border-slate-300 bg-[#F7F6F2]/50 hover:bg-[#F7F6F2]/50'
               }`}
             >
               <input
@@ -199,21 +195,21 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
                 className="sr-only" aria-label="Option" />
               <div className={`shrink-0 flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-lg border ${
                 role === 'client'
-                  ? 'bg-emerald-100 border-emerald-200 text-emerald-600'
+                  ? 'bg-[#EAF5EA] border-[#C9E6CC] text-[#14861F]'
                   : role === null
-                  ? 'bg-white border-orange-200 text-slate-400'
-                  : 'bg-white border-slate-200 text-slate-400'
+                  ? 'bg-white border-[#E6E3DB] text-[#6A716B]'
+                  : 'bg-white border-[#E6E3DB] text-[#6A716B]'
               } transition-all`}>
                 <Briefcase className="w-4 h-4" />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-xs sm:text-sm font-semibold text-slate-800 truncate">Hire Talent</span>
-                <span className="text-xs text-slate-400 hidden sm:block truncate">Find &amp; hire</span>
+                <span className="text-xs sm:text-sm font-semibold text-[#0B0F0C] truncate">Hire Talent</span>
+                <span className="text-xs text-[#6A716B] hidden sm:block truncate">Find &amp; hire</span>
               </div>
             </label>
           </div>
           {role === null && (
-            <p className="text-xs text-slate-400 ml-1">
+            <p className="text-xs text-[#6A716B] ml-1">
               Choose one to continue — the providers stay locked until you do.
             </p>
           )}
@@ -243,22 +239,22 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
 
 
         {/* Trust note — honest, Growlanzo-branded */}
-        <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-100 p-3">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-          <p className="text-xs text-slate-500 leading-relaxed">
+        <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[#F7F6F2] border border-[#E6E3DB] p-3">
+          <ShieldCheck className="w-4 h-4 text-[#14861F] mt-0.5 shrink-0" />
+          <p className="text-xs text-[#6A716B] leading-relaxed">
             We use the name and email from your provider to create your Growlanzo profile. We
             never see your password and never post anything to your accounts.
           </p>
         </div>
 
         {/* Terms */}
-        <p className="mt-4 text-center text-xs text-slate-400 leading-relaxed">
+        <p className="mt-4 text-center text-xs text-[#6A716B] leading-relaxed">
           By creating an account, you agree to our{' '}
-          <Link to="/terms" className="text-emerald-600 font-medium hover:text-emerald-700 transition-colors">
+          <Link to="/terms" className="text-[#14861F] font-medium hover:text-[#14861F] transition-colors">
             Terms of Service
           </Link>{' '}
           and{' '}
-          <Link to="/privacy" className="text-emerald-600 font-medium hover:text-emerald-700 transition-colors">
+          <Link to="/privacy" className="text-[#14861F] font-medium hover:text-[#14861F] transition-colors">
             Privacy Policy
           </Link>
           .
@@ -266,11 +262,11 @@ export function SignupModal({ isOpen, onClose, onSwitchToLogin, initialRole }: S
 
         {/* Login Redirect */}
         <div className="mt-5 text-center">
-          <p className="text-slate-600 text-sm">
+          <p className="text-[#0B0F0C] text-sm">
             Already have an account?{' '}
             <button
               onClick={onSwitchToLogin}
-              className="text-emerald-600 font-semibold hover:text-emerald-700 transition-all duration-200 hover:scale-105"
+              className="text-[#14861F] font-semibold hover:text-[#14861F] transition-all duration-200 hover:scale-105"
             >
               Log in here
             </button>

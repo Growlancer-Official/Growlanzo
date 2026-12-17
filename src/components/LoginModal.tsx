@@ -111,12 +111,8 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Welcome back" brand>
-      {/* Subtle Background Decorations */}
-      <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-100/50 rounded-full blur-2xl -mr-12 -mt-12 opacity-60 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-24 h-24 bg-orange-100/50 rounded-full blur-2xl -ml-12 -mb-12 opacity-60 pointer-events-none"></div>
-
       <div className="relative animate-fade-in-content">
-        <p className="text-slate-500 mb-5 text-sm">
+        <p className="text-[#6A716B] mb-5 text-sm">
           {restoring
             ? 'Checking the session already on this device…'
             : 'Sign in to manage your projects, contracts and payouts.'}
@@ -132,13 +128,13 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
 
         {/* Returning session — skip the provider round trip entirely. */}
         {restoring || resuming ? (
-          <div className="mb-4 flex items-start gap-3 rounded-xl bg-emerald-50 border border-emerald-200 p-4">
-            <Loader2 className="w-5 h-5 text-emerald-600 animate-spin shrink-0 mt-0.5" />
+          <div className="mb-4 flex items-start gap-3 rounded-xl bg-[#EAF5EA] border border-[#C9E6CC] p-4">
+            <Loader2 className="w-5 h-5 text-[#14861F] animate-spin shrink-0 mt-0.5" />
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-emerald-800">
+              <p className="text-sm font-semibold text-[#0B0F0C]">
                 {user ? 'Taking you to your dashboard…' : 'Restoring your session…'}
               </p>
-              <p className="text-xs text-emerald-700/80 leading-relaxed mt-0.5">
+              <p className="text-xs text-[#14861F]/80 leading-relaxed mt-0.5">
                 {user
                   ? `You're already signed in as ${user.email || 'your account'} — no need to sign in again.`
                   : 'You signed in on this device already. One moment while we open your account.'}
@@ -148,7 +144,7 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
                   <button
                     type="button"
                     onClick={() => { onClose(); navigate(getPostAuthPath(user), { replace: true }); }}
-                    className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline"
+                    className="text-xs font-semibold text-[#14861F] hover:text-[#0B0F0C] hover:underline"
                   >
                     Open dashboard
                   </button>
@@ -164,7 +160,7 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
                     clearSupabaseAuthStorage();
                     window.location.replace('/?modal=login');
                   }}
-                  className="text-xs font-semibold text-slate-500 hover:text-slate-700 hover:underline"
+                  className="text-xs font-semibold text-[#6A716B] hover:text-[#0B0F0C] hover:underline"
                 >
                   Use a different account
                 </button>
@@ -200,9 +196,9 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
             />
 
             {/* Trust note — honest, Growlanzo-branded */}
-            <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-100 p-3">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-              <p className="text-xs text-slate-500 leading-relaxed">
+            <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[#F7F6F2] border border-[#E6E3DB] p-3">
+              <ShieldCheck className="w-4 h-4 text-[#14861F] mt-0.5 shrink-0" />
+              <p className="text-xs text-[#6A716B] leading-relaxed">
                 Growlanzo uses GitHub and LinkedIn for secure sign-in — we never see or store
                 your password, and we never post anything to your accounts.
               </p>
@@ -211,11 +207,11 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
 
             {/* Signup Redirect */}
             <div className="mt-5 text-center">
-              <p className="text-slate-600 text-sm">
+              <p className="text-[#0B0F0C] text-sm">
                 New to Growlanzo?{' '}
                 <button
                   onClick={onSwitchToSignup}
-                  className="text-emerald-600 font-semibold hover:text-emerald-700 transition-all duration-200 hover:scale-105"
+                  className="text-[#14861F] font-semibold hover:text-[#14861F] transition-all duration-200 hover:scale-105"
                 >
                   Create an account
                 </button>
