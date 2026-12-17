@@ -39,7 +39,7 @@ export function ContestsPage() {
     switch (type) {
       case 'design': return 'bg-purple-100 text-purple-700';
       case 'development': return 'bg-blue-100 text-blue-700';
-      case 'writing': return 'bg-orange-100 text-orange-700';
+      case 'writing': return 'bg-[#EAF5EA] text-[#14861F]';
       case 'marketing': return 'bg-[#EAF5EA] text-[#14861F]';
       default: return 'bg-[#F7F6F2] text-[#0B0F0C]';
     }
@@ -259,9 +259,9 @@ export function ContestsPage() {
       {/* CTA Section */}
       <section className="py-8 pb-12">
         <div className="max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12">
-          <div className="relative overflow-hidden rounded-[32px]   via-[#14861F]  px-4 py-10 sm:py-12 text-center  ring-1 ring-white/10">
+          <div className="relative overflow-hidden rounded-[32px] bg-[#14861F] px-4 py-10 sm:py-12 text-center ring-1 ring-white/10">
             <div className="absolute -top-20 -right-24 h-64 w-64 rounded-full bg-[#24BA35] pointer-events-none" aria-hidden="true" />
-            <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-orange-400/10 pointer-events-none" aria-hidden="true" />
+            <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#14861F]/10 pointer-events-none" aria-hidden="true" />
             <div className="relative">
               <h2 className="font-display text-3xl font-extrabold text-white mb-2">
                 Ready to Compete?
