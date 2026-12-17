@@ -391,7 +391,7 @@ export function DashboardLayout() {
   }, [user]);
 
   return (
-    <div className="flex min-h-[100dvh] bg-slate-50">
+    <div className="flex min-h-[100dvh] bg-[#F7F6F2]">
       <a
         href="#main-content"
         className="fixed left-2 top-2 z-[200] -translate-y-[200%] rounded-lg bg-emerald-600 px-4 py-2 text-white shadow-lg focus:translate-y-0"
@@ -405,17 +405,17 @@ export function DashboardLayout() {
       />
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] bg-white shadow-2xl border-r border-slate-200 p-5 transform transition-transform duration-300 ease-out lg:hidden ${mobileNavOpen ? 'translate-x-0' : '-translate-x-full'}`}
+        className={`fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] bg-white shadow-2xl border-r border-[#E6E3DB] p-5 transform transition-transform duration-300 ease-out lg:hidden ${mobileNavOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
         <div className="flex h-full flex-col overflow-hidden">
         <div className="flex items-center justify-between mb-5">
           <Link to="/" className="block min-w-0">
             <BrandLogo variant="wordmark" className="h-10 w-auto max-w-full object-contain object-left" />
-            <span className="mt-1 block text-[10px] uppercase tracking-widest text-slate-500 font-bold">Freelancer</span>
+            <span className="mt-1 block text-[10px] uppercase tracking-widest text-[#6A716B] font-bold">Freelancer</span>
           </Link>
           <button
             onClick={() => setMobileNavOpen(false)}
-            className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition-all"
+            className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] text-slate-600 hover:bg-slate-100 transition-all"
             aria-label="Close navigation"
           >
             <X className="w-5 h-5" />
@@ -425,7 +425,7 @@ export function DashboardLayout() {
         <div className="flex-1 min-h-0 overflow-y-auto">
           <nav className="space-y-1">
             {visibleSidebarGroups.map((group) => (              <div key={group.label} className="mb-1">
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6A716B]">
                 {group.label}
               </div>
               {group.links.map((link) => {
@@ -453,8 +453,8 @@ export function DashboardLayout() {
                     onClick={() => setMobileNavOpen(false)}
                     className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                       isActive(link.path)
-                        ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
-                        : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-600'
+                        ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                        : 'text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F]'
                     }`}
                   >
                     <link.icon className="w-5 h-5 shrink-0" />
@@ -472,7 +472,7 @@ export function DashboardLayout() {
               })}
             </div>
           ))}          <div className="mb-1">
-            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6A716B]">
               ACCOUNT
             </div>
             {accountLinks.map((link) => (
@@ -482,8 +482,8 @@ export function DashboardLayout() {
                 onClick={() => setMobileNavOpen(false)}
                 className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
-                    ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-600'
+                    ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                    : 'text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F]'
                 }`}
               >
                 <link.icon className="w-5 h-5 shrink-0" />
@@ -493,7 +493,7 @@ export function DashboardLayout() {
           </div>
 
           <div className="mb-1">
-            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6A716B]">
               SUPPORT
             </div>
             {supportLinks.map((link) => (
@@ -503,8 +503,8 @@ export function DashboardLayout() {
                 onClick={() => setMobileNavOpen(false)}
                 className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
-                    ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-600'
+                    ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                    : 'text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F]'
                 }`}
               >
                 <link.icon className="w-5 h-5 shrink-0" />
@@ -513,10 +513,10 @@ export function DashboardLayout() {
             ))}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-200 space-y-1">              <Link
+          <div className="mt-4 pt-3 border-t border-[#E6E3DB] space-y-1">              <Link
               to="/"
               onClick={() => setMobileNavOpen(false)}
-              className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-emerald-600 transition-all duration-200"
+              className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-slate-700 hover:bg-[#F7F6F2] hover:text-[#14861F] transition-all duration-200"
             >
               <Home className="w-4 h-4" />
               <span className="font-medium text-sm">Homepage</span>
@@ -542,17 +542,17 @@ export function DashboardLayout() {
         /* h-screen minus the cookie banner's published height (0px when it is not
            showing), so a first visit never buries Homepage / Logout under it. */
       }
-      <aside className="w-64 sticky top-0 h-[calc(100vh-var(--consent-banner-h,0px))] hidden lg:flex flex-col p-4 z-50 overflow-y-auto bg-white border-r border-slate-200">
+      <aside className="w-64 sticky top-0 h-[calc(100vh-var(--consent-banner-h,0px))] hidden lg:flex flex-col p-4 z-50 overflow-y-auto bg-white border-r border-[#E6E3DB]">
         {/* Logo */}
         <Link to="/" className="block mb-5 px-2">
           <BrandLogo variant="wordmark" className="h-9 w-auto max-w-full object-contain object-left" />
-          <span className="mt-1 block text-[10px] uppercase tracking-widest text-slate-500 font-bold">Freelancer</span>
+          <span className="mt-1 block text-[10px] uppercase tracking-widest text-[#6A716B] font-bold">Freelancer</span>
         </Link>
 
         {/* Navigation */}
         <nav className="flex-1 space-y-1">
           {visibleSidebarGroups.map((group) => (              <div key={group.label} className="mb-1">
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6A716B]">
                 {group.label}
               </div>
               {group.links.map((link) => {
@@ -579,8 +579,8 @@ export function DashboardLayout() {
                     to={link.path}
                     className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                       isActive(link.path)
-                        ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
-                        : 'text-slate-500 hover:bg-slate-50 hover:text-emerald-600'
+                        ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                        : 'text-[#6A716B] hover:bg-[#F7F6F2] hover:text-[#14861F]'
                     }`}
                   >
                     <link.icon className="w-4 h-4" />
@@ -600,7 +600,7 @@ export function DashboardLayout() {
           ))}
 
           <div className="mb-1">
-            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6A716B]">
               ACCOUNT
             </div>
             {accountLinks.map((link) => (
@@ -609,8 +609,8 @@ export function DashboardLayout() {
                 to={link.path}
                 className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
-                    ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
-                    : 'text-slate-500 hover:bg-slate-50 hover:text-emerald-600'
+                    ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                    : 'text-[#6A716B] hover:bg-[#F7F6F2] hover:text-[#14861F]'
                 }`}
               >
                 <link.icon className="w-4 h-4" />
@@ -618,7 +618,7 @@ export function DashboardLayout() {
               </Link>
             ))}
           </div>          <div className="mb-1">
-            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6A716B]">
               SUPPORT
             </div>
             {supportLinks.map((link) => (
@@ -627,8 +627,8 @@ export function DashboardLayout() {
                 to={link.path}
                 className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 ${
                   isActive(link.path)
-                    ? 'bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100'
-                    : 'text-slate-500 hover:bg-slate-50 hover:text-emerald-600'
+                    ? 'bg-[#EAF5EA] text-[#14861F] shadow-sm border border-[#C9E6CC]'
+                    : 'text-[#6A716B] hover:bg-[#F7F6F2] hover:text-[#14861F]'
                 }`}
               >
                 <link.icon className="w-4 h-4" />
@@ -640,9 +640,9 @@ export function DashboardLayout() {
 
         {/* AI Boost Card */}
         <div className="mt-4">
-          <div className="bg-emerald-50 rounded-xl p-3.5 border border-emerald-100">
+          <div className="bg-[#EAF5EA] rounded-xl p-3.5 border border-[#C9E6CC]">
             <p className="text-xs text-emerald-800 font-semibold mb-1">AI Boost Active</p>
-            <p className="text-[11px] text-emerald-600 leading-relaxed mb-2.5">
+            <p className="text-[11px] text-[#14861F] leading-relaxed mb-2.5">
               {newMatchCount > 0
                 ? `Your profile has ${newMatchCount} strong AI match${newMatchCount === 1 ? '' : 'es'} right now.`
                 : 'Post projects or update skills to get fresh AI matches.'}
@@ -657,10 +657,10 @@ export function DashboardLayout() {
         </div>
 
         {/* Logout & Home */}
-        <div className="mt-4 pt-3 border-t border-slate-200 space-y-1">
+        <div className="mt-4 pt-3 border-t border-[#E6E3DB] space-y-1">
           <Link
             to="/"
-            className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-emerald-600 transition-all duration-200"
+            className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-[#6A716B] hover:bg-[#F7F6F2] hover:text-[#14861F] transition-all duration-200"
           >
             <Home className="w-4 h-4" />
             <span className="font-medium text-sm">Homepage</span>
@@ -681,13 +681,13 @@ export function DashboardLayout() {
           <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
             <button
               onClick={() => setMobileNavOpen(true)}
-              className="lg:hidden inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all shrink-0"
+              className="lg:hidden inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#E6E3DB] bg-white text-slate-600 hover:bg-[#F7F6F2] transition-all shrink-0"
               aria-label="Open navigation"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="lg:hidden min-w-0 flex-1 px-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 leading-none">Freelancer Dashboard</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#6A716B] leading-none">Freelancer Dashboard</p>
               <p className="mt-1 text-sm font-bold text-slate-800 truncate">{sectionLabel}</p>
             </div>
             <div className="hidden sm:flex items-center gap-4 flex-1 min-w-0">
@@ -704,7 +704,7 @@ export function DashboardLayout() {
                   }}
                   placeholder="Search projects, contracts..."
                   aria-label="Search projects"
-                  className="w-full pl-4 pr-10 sm:pr-12 py-2 sm:py-2.5 bg-slate-50 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm"
+                  className="w-full pl-4 pr-10 sm:pr-12 py-2 sm:py-2.5 bg-[#F7F6F2] rounded-xl border border-[#E6E3DB] focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm"
                 />
                 <button
                   onClick={() => {
@@ -712,7 +712,7 @@ export function DashboardLayout() {
                     navigate(q ? `/dashboard/feed?search=${encodeURIComponent(q)}` : '/dashboard/feed');
                   }}
                   aria-label="Search projects"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-11 w-11 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-11 w-11 rounded-lg text-[#6A716B] hover:text-[#14861F] hover:bg-[#EAF5EA] transition-colors"
                 >
                   <Search className="w-4 h-4" />
                 </button>
@@ -723,8 +723,8 @@ export function DashboardLayout() {
           {/* Right Actions */}
           <div className="flex items-center gap-1 sm:gap-2 md:gap-4 shrink-0">
             {/* AI Ready Badge - hidden on mobile, shown on md+ */}
-            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-emerald-50 rounded-full border border-emerald-100">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-[#EAF5EA] rounded-full border border-[#C9E6CC]">
+              <span className="h-2 w-2 rounded-full bg-[#EAF5EA]0 animate-pulse"></span>
               <span className="text-xs font-bold text-emerald-700">AI Ready</span>
             </div>
 
@@ -738,7 +738,7 @@ export function DashboardLayout() {
             <div className="hidden sm:block h-8 w-px bg-slate-200"></div>
 
             {/* User Menu */}
-            <button aria-label="Open account menu" className="flex items-center justify-center gap-1 sm:gap-3 min-h-11 min-w-11 pl-1 pr-1 sm:pr-3 py-1 hover:bg-slate-50 rounded-full transition-all group">
+            <button aria-label="Open account menu" className="flex items-center justify-center gap-1 sm:gap-3 min-h-11 min-w-11 pl-1 pr-1 sm:pr-3 py-1 hover:bg-[#F7F6F2] rounded-full transition-all group">
               {user?.avatar ? (
                 <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full overflow-hidden border-2 border-emerald-500/20 group-hover:border-emerald-500 transition-all">
                   <img
@@ -753,7 +753,7 @@ export function DashboardLayout() {
                 </div>
               ) : (
                 <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-slate-100 flex items-center justify-center border-2 border-emerald-500/20">
-                  <User className="w-4 h-4 sm:w-5 sm:h-5 text-slate-500" />
+                  <User className="w-4 h-4 sm:w-5 sm:h-5 text-[#6A716B]" />
                 </div>
               )}
               <div className="text-left hidden lg:block">
@@ -762,11 +762,11 @@ export function DashboardLayout() {
                                     {isPro && <ProBadge size="xs" />}
                 </p>
                 <div className="flex items-center gap-1">
-                  <p className="text-[10px] text-slate-500 font-medium tracking-wide">{getRatingBadge()}</p>
+                  <p className="text-[10px] text-[#6A716B] font-medium tracking-wide">{getRatingBadge()}</p>
                   {userProfile && userProfile.rating > 0 && (
                     <>
-                      <span className="text-[10px] text-emerald-600">★</span>
-                      <span className="text-[10px] text-slate-500">({userProfile.total_reviews})</span>
+                      <span className="text-[10px] text-[#14861F]">★</span>
+                      <span className="text-[10px] text-[#6A716B]">({userProfile.total_reviews})</span>
                     </>
                   )}
                 </div>
