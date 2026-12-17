@@ -177,16 +177,11 @@ export function MainLayout() {
             <nav className="hidden xl:flex items-center gap-1 text-[13px] text-slate-600 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <Link to={ROUTES.HOW_IT_WORKS} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">How it works</Link>
               <Link to={ROUTES.CATEGORIES} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">Categories</Link>
-              <Link to={ROUTES.FREELANCERS} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">Find Talent</Link>
               <Link to={ROUTES.SERVICES} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">Services</Link>
-              {/* Deferred modules are not advertised — the route still answers
-                  with an honest unavailable page for old links. */}
-              {isFeatureEnabled('contests') && <Link to={ROUTES.CONTESTS} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">Contests</Link>}
-              <Link to={ROUTES.FEATURES} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">Features</Link>
+              <Link to={ROUTES.FREELANCERS} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">Find Talent</Link>
               <Link to={ROUTES.PRICING} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">Pricing</Link>
               <Link to={ROUTES.ABOUT} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">About</Link>
               <Link to={ROUTES.CONTACT} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">Contact</Link>
-              <Link to={ROUTES.HELP_CENTER} className="px-2.5 py-1.5 rounded-md hover:text-slate-900 hover:bg-slate-100 transition-colors font-medium whitespace-nowrap shrink-0">Help</Link>
 
               {/* More — keeps the bar compact while exposing the secondary
                   pages (Philosophy, Safety, Guidelines, Status). */}
@@ -201,6 +196,9 @@ export function MainLayout() {
                 </button>
                 {moreOpen && (
                   <div className="absolute right-0 top-full mt-1.5 w-44 rounded-xl border border-slate-200 bg-white py-1.5 z-50">
+                    <Link to={ROUTES.FEATURES} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50">Features</Link>
+                    {isFeatureEnabled('contests') && <Link to={ROUTES.CONTESTS} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50">Contests</Link>}
+                    <Link to={ROUTES.HELP_CENTER} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50">Help</Link>
                     <Link to={ROUTES.PHILOSOPHY} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50">Philosophy</Link>
                     <Link to={ROUTES.SAFETY} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50">Safety & trust</Link>
                     <Link to={ROUTES.GUIDELINES} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50">Guidelines</Link>
