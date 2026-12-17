@@ -7,101 +7,101 @@ import { InfoTip } from '../components/InfoTip';
 import { PageSkeleton } from '../components/PageSkeleton';
 
 const STATUS_META: Record<string, { label: string; cls: string }> = {
-  open:        { label: 'Open',        cls: 'bg-[#EAF5EA] text-[#14861F]' },
-  in_progress: { label: 'In Progress', cls: 'bg-violet-100 text-violet-700' },
-  completed:   { label: 'Completed',   cls: 'bg-sky-100 text-sky-700' },
-  cancelled:   { label: 'Cancelled',   cls: 'bg-[#F7F6F2] text-[#6A716B]' },
+ open: { label: 'Open', cls: 'bg-[#EAF5EA] text-[#14861F]' },
+ in_progress: { label: 'In Progress', cls: 'bg-violet-100 text-violet-700' },
+ completed: { label: 'Completed', cls: 'bg-sky-100 text-sky-700' },
+ cancelled: { label: 'Cancelled', cls: 'bg-[#F7F6F2] text-[#6A716B]' },
 };
 
 export function ClientTeamProjectsPage() {
-  const { user } = useAuth();
-  const [projects, setProjects] = useState<TeamProject[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+ const { user } = useAuth();
+ const [projects, setProjects] = useState<TeamProject[]>([]);
+ const [loading, setLoading] = useState(true);
+ const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    if (!user) { setLoading(false); return; }
-    setLoading(true);
-    setError(null);
-    const res = await teamProjectsService.listProjects(user.id);
-    if (res.error) {
-      setError(res.error);
-    } else {
-      setProjects(res.data || []);
-    }
-    setLoading(false);
-  }, [user]);
+ const load = useCallback(async () => {
+ if (!user) { setLoading(false); return; }
+ setLoading(true);
+ setError(null);
+ const res = await teamProjectsService.listProjects(user.id);
+ if (res.error) {
+ setError(res.error);
+ } else {
+ setProjects(res.data || []);
+ }
+ setLoading(false);
+ }, [user]);
 
-  useEffect(() => {
-    void load();
-  }, [load]);
+ useEffect(() => {
+ void load();
+ }, [load]);
 
-  if (loading) return <PageSkeleton />;
+ if (loading) return <PageSkeleton />;
 
-  return (
-    <div className="space-y-1.5">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 shrink-0 rounded-xl bg-[#14861F] flex items-center justify-center ">
-            <Users className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Team Projects <InfoTip title="How team projects work" text="Each role gets its own independent contract (own escrow / milestones / dispute). One member's issue never affects the rest of the team. Commission (5%) is withheld from each freelancer's payout per contract — never added to your total, and there is no separate team fee." /></h1>
-          <p className="text-[#0B0F0C] mt-1">
-            Hire a whole team for bigger projects — each freelancer has their own separately funded escrow.
-          </p>
-          </div>
-        </div>
-        <Link
-          to="/client/team-projects/create"
-          className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-all"
-        >
-          <Plus className="w-4 h-4" /> Post a Team Project
-        </Link>
-      </div>
+ return (
+ <div className="space-y-1.5">
+ <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+ <div className="flex items-center gap-3">
+ <div className="w-10 h-10 shrink-0 rounded-xl bg-[#14861F] flex items-center justify-center ">
+ <Users className="w-5 h-5 text-white" />
+ </div>
+ <div>
+ <h1 className="font-display text-xl font-bold text-[#0B0F0C] flex items-center gap-2">Team Projects <InfoTip title="How team projects work" text="Each role gets its own independent contract (own escrow / milestones / dispute). One member's issue never affects the rest of the team. Commission (5%) is withheld from each freelancer's payout per contract — never added to your total, and there is no separate team fee." /></h1>
+ <p className="text-[#0B0F0C] mt-1">
+ Hire a whole team for bigger projects — each freelancer has their own separately funded escrow.
+ </p>
+ </div>
+ </div>
+ <Link
+ to="/client/team-projects/create"
+ className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-all"
+ >
+ <Plus className="w-4 h-4" /> Post a Team Project
+ </Link>
+ </div>
 
-      {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-sm mb-3">
-          {error}
-        </div>
-      )}
+ {error && (
+ <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-sm mb-3">
+ {error}
+ </div>
+ )}
 
-      {projects.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-xl border border-dashed border-slate-300">
-          <Users className="w-8 h-8 text-slate-300 mx-auto mb-3" />
-          <h2 className="text-lg font-semibold text-[#0B0F0C] mb-1">No team projects yet</h2>
-          <p className="text-[#6A716B] text-sm mb-2.5">
-            Designer + Developer + Writer — sab ek project me hire karo, har ek apne contract ke saath.
-          </p>
-          <Link to="/client/team-projects/create" className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-all">
-            <Plus className="w-4 h-4" /> Post Your First Team Project
-          </Link>
-        </div>
-      ) : (
-        <div className="space-y-1.5">
-          {projects.map((p) => {
-            const meta = STATUS_META[p.status] || STATUS_META.open;
-            return (
-              <Link
-                key={p.id}
-                to={`/client/team-projects/${p.id}`}
-                className="block bg-white rounded-xl border border-[#E6E3DB] p-5 hover:border-violet-300 transition-all group"
-              >
-                <div className="flex items-center justify-between gap-1.5">
-                  <div className="min-w-0">
-                    <h3 className="font-semibold text-[#0B0F0C] group-hover:text-violet-700">{p.title}</h3>
-                    <p className="text-sm text-[#6A716B] mt-0.5 truncate">{p.description || 'No description'}</p>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${meta.cls}`}>{meta.label}</span>
-                    <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-violet-500" />
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
+ {projects.length === 0 ? (
+ <div className="text-center py-16 bg-white rounded-xl border border-dashed border-[#E6E3DB]">
+ <Users className="w-8 h-8 text-[#6A716B] mx-auto mb-3" />
+ <h2 className="text-lg font-semibold text-[#0B0F0C] mb-1">No team projects yet</h2>
+ <p className="text-[#6A716B] text-sm mb-2.5">
+ Designer + Developer + Writer — sab ek project me hire karo, har ek apne contract ke saath.
+ </p>
+ <Link to="/client/team-projects/create" className="inline-flex items-center justify-center gap-3 px-3 py-3 rounded-xl bg-[#14861F] text-white font-semibold hover:bg-[#14861F] transition-all">
+ <Plus className="w-4 h-4" /> Post Your First Team Project
+ </Link>
+ </div>
+ ) : (
+ <div className="space-y-1.5">
+ {projects.map((p) => {
+ const meta = STATUS_META[p.status] || STATUS_META.open;
+ return (
+ <Link
+ key={p.id}
+ to={`/client/team-projects/${p.id}`}
+ className="block bg-white rounded-xl border border-[#E6E3DB] p-5 hover:border-violet-300 transition-all group"
+ >
+ <div className="flex items-center justify-between gap-1.5">
+ <div className="min-w-0">
+ <h3 className="font-semibold text-[#0B0F0C] group-hover:text-violet-700">{p.title}</h3>
+ <p className="text-sm text-[#6A716B] mt-0.5 truncate">{p.description || 'No description'}</p>
+ </div>
+ <div className="flex items-center gap-1.5 shrink-0">
+ <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${meta.cls}`}>{meta.label}</span>
+ <ArrowRight className="w-4 h-4 text-[#6A716B] group-hover:text-violet-500" />
+ </div>
+ </div>
+ </Link>
+ );
+ })}
+ </div>
+ )}
+ </div>
+ );
 }
