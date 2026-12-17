@@ -675,7 +675,7 @@ function buildAccountSuspendedHtml(name: string, reason?: string): string {
 /** Skills-based courses recommended after a freelancer adds skills. */
 function buildSkillsCoursesHtml(name: string, skills: string[]): string {
   const safeName = escapeHtml(name || 'there')
-  const skillList = skills.map((s) => escapeHtml(String(s))).trim()).filter(Boolean)
+  const skillList = skills.map((s) => escapeHtml(String(s)).trim()).filter((x: string) => x.length > 0)
   const skillsHtml = skillList.length
     ? skillList.map((s) => `<span style="display:inline-block;background:#eaf5ea;color:#14861f;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin:2px;">${s}</span>`).join(' ')
     : '<span style="color:#64748b;font-size:13px;">your new skills</span>'
