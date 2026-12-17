@@ -570,7 +570,7 @@ export default function ClientDashboard() {
 
         <div className="bg-white rounded-xl p-4 border border-[#E6E3DB]">
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#F7F6F2] flex items-center justify-center">
               <FileText className="w-4 h-4 text-blue-600" />
             </div>
             <div>

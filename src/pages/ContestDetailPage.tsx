@@ -598,7 +598,7 @@ export function ContestDetailPage() {
                 <button
                   onClick={() => setShowCancelConfirm(true)}
                   disabled={awarding}
-                  className="w-full py-2.5 text-xs font-bold text-[#0B0F0C] bg-rose-50 border border-rose-200 rounded-xl hover:bg-[#F7F6F2] transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full py-2.5 text-xs font-bold text-[#0B0F0C] bg-[#F7F6F2] border border-rose-200 rounded-xl hover:bg-[#F7F6F2] transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <RotateCcw className="w-4 h-4" /> Cancel contest &amp; refund {formatCurrency(Number(contest.escrow_amount || 0))}
                 </button>

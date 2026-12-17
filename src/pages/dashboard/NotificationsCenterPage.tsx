@@ -499,7 +499,7 @@ export function NotificationsCenterPage() {
           <div className="p-4 border-t border-[#E6E3DB] bg-[#F7F6F2]">
             <button
               onClick={handleRequestPushPermission}
-              className="w-full flex items-center justify-center gap-3 text-xs font-medium text-[#0B0F0C] hover:text-[#0B0F0C] py-2 rounded-xl hover:bg-blue-50 transition-colors"
+              className="w-full flex items-center justify-center gap-3 text-xs font-medium text-[#0B0F0C] hover:text-[#0B0F0C] py-2 rounded-xl hover:bg-[#F7F6F2] transition-colors"
             >
               <Smartphone className="w-4 h-4" />
               Enable push notifications for real-time alerts

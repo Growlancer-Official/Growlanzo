@@ -800,7 +800,7 @@ export function WalletPage() {
             {/* Escrow Balance */}
             <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
               <div className="flex items-center justify-between mb-2">
-                <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+                <div className="w-10 h-10 bg-[#F7F6F2] rounded-xl flex items-center justify-center">
                   <Shield className="w-4 h-4 text-blue-500" />
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
@@ -819,7 +819,7 @@ export function WalletPage() {
             {/* Total Withdrawn */}
             <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
               <div className="flex items-center justify-between mb-2">
-                <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+                <div className="w-10 h-10 bg-[#F7F6F2] rounded-xl flex items-center justify-center">
                   <ArrowUpRight className="w-4 h-4 text-blue-500" />
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
@@ -892,7 +892,7 @@ export function WalletPage() {
                 onClick={() => setActiveTab('transactions')}
                 className="flex items-center gap-3 p-4 border border-[#E6E3DB] rounded-xl hover:border-[#14861F] hover:bg-[#EAF5EA]/50 transition-colors text-left"
               >
-                <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+                <div className="w-10 h-10 bg-[#F7F6F2] rounded-xl flex items-center justify-center">
                   <ArrowDownLeft className="w-4 h-4 text-blue-600" />
                 </div>
                 <div className="flex-1">

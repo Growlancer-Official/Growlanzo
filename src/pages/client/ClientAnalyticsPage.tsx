@@ -422,7 +422,7 @@ export function ClientAnalyticsPage() {
                         <span className="text-[#6A716B]">{formatCurrency(row.spend)} · {row.contracts} hire{row.contracts === 1 ? '' : 's'}</span>
                       </div>
                       <div className="mt-1 h-2 rounded-full bg-[#F7F6F2] overflow-hidden">
-                        <div className="h-full bg-emerald-500" style={{ width: `${Math.max(4, Math.round((row.spend / max) * 100))}%` }} />
+                        <div className="h-full bg-[#14861F]" style={{ width: `${Math.max(4, Math.round((row.spend / max) * 100))}%` }} />
                       </div>
                     </div>
                   );

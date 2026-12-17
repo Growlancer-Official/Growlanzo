@@ -2002,7 +2002,7 @@ export function ClientSettingsPage() {
 
               {/* PayPal — coming soon (payment methods are Razorpay-tokenized cards above) */}
               <div className="p-4 rounded-xl border border-dashed border-[#E6E3DB] flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[#F7F6F2] flex items-center justify-center flex-shrink-0">
                   <Mail className="w-4 h-4 text-blue-500" />
                 </div>
                 <div className="flex-1">
