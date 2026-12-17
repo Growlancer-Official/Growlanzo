@@ -824,10 +824,10 @@ export function InternshipsPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="gz-hero relative py-20 sm:py-28 overflow-hidden  bg-[#0B0F0C] bg-[#0B0F0C] bg-[#14861F] text-white">
+      <section className="gz-hero relative py-20 sm:py-28 overflow-hidden  bg-[#14861F] text-white">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#24BA35] rounded-full -mr-20 -mt-20" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#24BA35] rounded-full -ml-20 -mb-20" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] bg-[#24BA35]/10 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[#24BA35]/10 via-transparent to-transparent" />
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:px-12 text-center space-y-3">
           <span className="inline-flex items-center gap-3 px-3.5 py-1.5 bg-[#24BA35] text-[#E6E3DB] font-bold rounded-full border border-[#24BA35] text-xs uppercase tracking-wider">

@@ -28,7 +28,7 @@ export function ContactPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="gz-hero relative py-10 overflow-hidden  bg-[#0B0F0C]  bg-[#0B0F0C] text-white border-b border-white/10">
+      <section className="gz-hero relative py-10 overflow-hidden  bg-[#0B0F0C] text-white border-b border-white/10">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#24BA35] rounded-full -mr-20 -mt-20"></div>
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#24BA35] rounded-full -ml-20 -mb-20"></div>
 
@@ -120,7 +120,7 @@ export function ContactPage() {
             </div>
 
             {/* Quick Links */}
-            <div className=" bg-[#F7F6F2] bg-[#EAF5EA]/50 border border-[#E6E3DB] rounded-xl p-3 space-y-3 ">
+            <div className=" bg-[#EAF5EA]/50 border border-[#E6E3DB] rounded-xl p-3 space-y-3 ">
               <div className="flex items-center gap-3">
                 <Headphones className="w-4 h-4 text-[#14861F]" />
                 <h2 className="font-bold text-[#0B0F0C] text-sm">Quick Resources</h2>

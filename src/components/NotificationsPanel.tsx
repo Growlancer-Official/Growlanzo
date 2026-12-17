@@ -521,7 +521,7 @@ export function NotificationsPanel() {
 
             {/* Footer - Push notification permission */}
             {'Notification' in window && Notification.permission === 'default' && (
-              <div className="p-3 border-t border-[#F7F6F2]  bg-[#F7F6F2] bg-[#EAF5EA]/50">
+              <div className="p-3 border-t border-[#F7F6F2]  bg-[#EAF5EA]/50">
                 <button
                   onClick={handleRequestPushPermission}
                   className="w-full flex items-center justify-center gap-3 text-xs text-[#6A716B] hover:text-[#14861F] py-1.5 rounded-lg hover:bg-[#EAF5EA] transition-colors"
