@@ -127,7 +127,7 @@ const ROUTE_GROUPS = {
     '/dashboard/portfolio', '/dashboard/analytics', '/dashboard/notifications',
     '/dashboard/disputes', '/dashboard/identity-verification',
     '/dashboard/certifications', '/dashboard/certifications/e2e-dummy-test',
-    '/dashboard/time-tracking', '/dashboard/contests', '/dashboard/help-center',
+    '/dashboard/time-invested', '/dashboard/contests', '/dashboard/help-center',
     '/dashboard/support-tickets',
   ],
   client: [

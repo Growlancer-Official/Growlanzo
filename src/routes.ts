@@ -60,7 +60,6 @@ export const ROUTES = {
     AI_ASSISTANT: '/dashboard/ai-assistant',
     TICKETS: '/dashboard/tickets',
     CERTIFICATIONS: '/dashboard/certifications',
-    TIME_TRACKING: '/dashboard/time-tracking',
     TIME_INVESTED: '/dashboard/time-invested',
   },
   

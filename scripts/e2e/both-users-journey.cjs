@@ -650,7 +650,7 @@ const FREELANCER_ROUTES = [
   ['/dashboard/support-tickets', /support|ticket/i],
   ['/dashboard/identity-verification', /verif|kyc/i],
   ['/dashboard/certifications', /certif|skill/i],
-  ['/dashboard/time-tracking', /time|hour/i],
+  ['/dashboard/time-invested', /time|invet/i],
   ['/dashboard/invites', /invite/i],
   ['/dashboard/ai-assistant', /ai|assistant/i],
   ['/dashboard/contests', /contest/i],

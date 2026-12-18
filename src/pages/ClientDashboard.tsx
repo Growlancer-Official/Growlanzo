@@ -248,10 +248,10 @@ export default function ClientDashboard() {
   }
 
   const quickStats = [
-    { label: 'Active Projects', value: stats.activeProjects, icon: Briefcase, color: 'bg-blue-50 text-blue-600', link: '/client/projects' },
-    { label: 'Total Hired', value: stats.freelancersHired, icon: Users, color: 'bg-purple-50 text-purple-600', link: '/client/matches' },
+    { label: 'Active Projects', value: stats.activeProjects, icon: Briefcase, color: 'bg-[#EAF5EA] text-[#14861F]', link: '/client/projects' },
+    { label: 'Total Hired', value: stats.freelancersHired, icon: Users, color: 'bg-[#F7F6F2] text-[#0B0F0C]', link: '/client/matches' },
     { label: 'Active Contracts', value: stats.activeContracts, icon: FileText, color: 'bg-[#EAF5EA] text-[#14861F]', link: '/client/contracts' },
-    { label: 'Total Spent', value: formatCurrency(safeNumber(stats.totalSpent)), icon: IndianRupee, color: 'bg-[#F7F6F2] text-orange-600', link: '/client/payments' },
+    { label: 'Total Spent', value: formatCurrency(safeNumber(stats.totalSpent)), icon: IndianRupee, color: 'bg-[#F7F6F2] text-[#0B0F0C]', link: '/client/payments' },
   ];
 
   const quickActions = [
@@ -354,7 +354,7 @@ export default function ClientDashboard() {
         <div className="bg-white rounded-xl p-4 border border-[#E6E3DB]">
           <div className="flex items-center justify-between mb-3">
             <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[#0B0F0C]">
-              <Briefcase className="w-3.5 h-3.5 text-blue-500" />
+              <Briefcase className="w-3.5 h-3.5 text-[#14861F]" />
               Your Projects
             </h3>
             <Link to="/client/projects" className="text-[#14861F] font-medium text-xs hover:underline">
@@ -571,7 +571,7 @@ export default function ClientDashboard() {
         <div className="bg-white rounded-xl p-4 border border-[#E6E3DB]">
           <div className="flex items-center gap-2 mb-2">
             <div className="w-8 h-8 rounded-lg bg-[#F7F6F2] flex items-center justify-center">
-              <FileText className="w-4 h-4 text-blue-600" />
+              <FileText className="w-4 h-4 text-[#14861F]" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-[#0B0F0C]">Pending Proposals</h3>

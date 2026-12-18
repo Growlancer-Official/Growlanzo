@@ -102,7 +102,7 @@ export function ClientContestsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#0B0F0C] flex items-center justify-center">
             <Trophy className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -144,7 +144,7 @@ export function ClientContestsPage() {
 
         <div className="bg-white p-3 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
-            <div className="p-2 bg-blue-100 rounded-lg"><Users className="w-3.5 h-3.5 text-blue-600" /></div>
+            <div className="p-2 bg-[#EAF5EA] rounded-lg"><Users className="w-3.5 h-3.5 text-[#14861F]" /></div>
             <div><p className="text-lg font-bold text-[#0B0F0C]">{stats.totalSubmissions}</p><p className="text-xs text-[#6A716B]">Submissions</p></div>
           </div>
         </div>
@@ -287,7 +287,7 @@ export function ClientContestsPage() {
                   {contest.prize_funded && !contest.prize_released && contest.status !== 'completed' && contest.status !== 'cancelled' && (
                     <button
                       onClick={() => setDeleteConfirm(contest.id)}
-                      className="p-3 bg-[#F7F6F2] hover:bg-amber-100 text-[#0B0F0C] hover:text-amber-600 rounded-xl transition-colors"
+                      className="p-3 bg-[#F7F6F2] hover:bg-red-50 text-[#0B0F0C] hover:text-red-600 rounded-xl transition-colors"
                       title="Cancel and refund the escrowed prize"
                     >
                       <RotateCcw className="w-4 h-4" />

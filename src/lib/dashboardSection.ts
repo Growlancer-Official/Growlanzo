@@ -86,7 +86,6 @@ export const DASHBOARD_SECTION_TITLES: Record<string, string> = {
   '/dashboard/identity-verification': 'Verification',
   '/dashboard/certifications': 'Certifications',
   '/dashboard/certifications/:testId': 'Skill Test',
-  '/dashboard/time-tracking': 'Time Tracking',
   '/dashboard/time-invested': 'Time Invested',
   '/dashboard/contests': 'Contests',
   '/dashboard/help-center': 'Help Center',

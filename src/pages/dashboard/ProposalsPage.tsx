@@ -233,11 +233,11 @@ export function ProposalsPage() {
         <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xl font-bold text-orange-600">{pendingCount}</p>
+              <p className="text-xl font-bold text-[#0B0F0C]">{pendingCount}</p>
               <p className="text-sm text-[#6A716B]">Pending Review</p>
             </div>
             <div className="w-10 h-10 bg-[#F7F6F2] rounded-xl flex items-center justify-center">
-              <Clock className="w-4 h-4 text-orange-500" />
+              <Clock className="w-4 h-4 text-[#14861F]" />
             </div>
           </div>
         </div>

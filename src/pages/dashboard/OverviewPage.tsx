@@ -696,7 +696,7 @@ export function OverviewPage() {
                       to="/contests"
                       className="flex items-center gap-3 p-2 rounded-lg border border-[#E6E3DB] hover:border-[#14861F] hover:bg-[#EAF5EA] transition-all duration-200"
                     >
-                      <Trophy className="w-4 h-4 text-amber-500" />
+                      <Trophy className="w-4 h-4 text-[#0B0F0C]" />
                       <span className="font-medium text-[#0B0F0C] text-xs">Contests</span>
                     </Link>
                   )}
@@ -888,7 +888,7 @@ export function OverviewPage() {
         <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
           <div className="flex items-center gap-3 mb-1.5">
             <div className="h-7 w-7 rounded-lg bg-[#F7F6F2] flex items-center justify-center shrink-0">
-              <Headphones className="w-4 h-4 text-orange-600" />
+              <Headphones className="w-4 h-4 text-[#14861F]" />
             </div>
             <div>
               <h3 className="text-xs font-bold text-[#0B0F0C]">Support & Help</h3>

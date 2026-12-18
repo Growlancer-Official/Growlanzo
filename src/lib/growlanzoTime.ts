@@ -50,7 +50,7 @@ export function activityForPath(pathname: string): TimeActivityKey {
   }
 
   // Contracts, workspace, time tracking
-  if (/^\/(dashboard\/(contracts|workspace|time-tracking)|client\/(contracts|workspace))(\/|$)/.test(path)) {
+  if (/^\/(dashboard\/(contracts|workspace)|client\/(contracts|workspace))(\/|$)/.test(path)) {
     return 'delivery';
   }
 

@@ -32,7 +32,7 @@ const FREELANCER_ROUTES = [
   '/dashboard/portfolio', '/dashboard/analytics', '/dashboard/inbox',
   '/dashboard/disputes', '/dashboard/identity-verification', '/dashboard/services',
   '/dashboard/ai-subscription', '/dashboard/ai-assistant', '/dashboard/tickets',
-  '/dashboard/certifications', '/dashboard/time-tracking',
+  '/dashboard/certifications', '/dashboard/time-invested',
 ];
 const CLIENT_ROUTES = [
   '/client', '/client/projects', '/client/matches', '/client/find-talent',

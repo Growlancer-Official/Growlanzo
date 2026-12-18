@@ -301,19 +301,19 @@ export function InvitesPage() {
 
       {/* New Invite Alert */}
       {newInviteAlert && (
-        <div className="bg-purple-50 border border-purple-200 rounded-xl p-4 flex items-center gap-1.5 animate-in slide-in-from-top">
-          <div className="w-7 h-7 bg-[#F7F6F2] rounded-full flex items-center justify-center">
-            <Mail className="w-4 h-4 text-purple-600" />
+        <div className="bg-[#EAF5EA] border border-[#C9E6CC] rounded-xl p-4 flex items-center gap-1.5 animate-in slide-in-from-top">
+          <div className="w-7 h-7 bg-white rounded-full flex items-center justify-center">
+            <Mail className="w-4 h-4 text-[#14861F]" />
           </div>
           <div className="flex-1">
-            <p className="font-medium text-purple-900">{newInviteAlert}</p>
-            <p className="text-sm text-purple-600">You've received a new project invitation!</p>
+            <p className="font-medium text-[#0B0F0C]">{newInviteAlert}</p>
+            <p className="text-sm text-[#14861F]">You've received a new project invitation!</p>
           </div>
           <button
             onClick={() => setNewInviteAlert(null)}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#F7F6F2] transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white transition-colors"
           >
-            <XCircle className="w-4 h-4 text-purple-600" />
+            <XCircle className="w-4 h-4 text-[#14861F]" />
           </button>
         </div>
       )}

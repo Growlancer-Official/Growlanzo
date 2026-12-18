@@ -279,7 +279,7 @@ export function MainLayout() {
             </Link>
             {isFeatureEnabled('contests') && (
               <Link to={ROUTES.CONTESTS} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[15px] font-medium text-[#0B0F0C] hover:text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors">
-                <Trophy className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                <Trophy className="w-4 h-4 text-[#6A716B] flex-shrink-0" />
                 Contests
               </Link>
             )}

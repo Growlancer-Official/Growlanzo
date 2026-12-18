@@ -30,7 +30,6 @@ import {
   HelpCircle,
   LifeBuoy,
   ShieldCheck,
-  Clock,
   Hourglass,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -71,7 +70,6 @@ const sidebarGroups: SidebarGroup[] = [
       { id: 'proposals', path: '/dashboard/proposals', icon: FileText, label: 'Proposals' },
       { id: 'contracts', path: '/dashboard/contracts', icon: Handshake, label: 'Contracts' },
       { id: 'workspace', path: '/dashboard/workspace', icon: Laptop, label: 'Workspace' },
-      { id: 'time-tracking', path: '/dashboard/time-tracking', icon: Clock, label: 'Time Tracking' },
       { id: 'time-invested', path: '/dashboard/time-invested', icon: Hourglass, label: 'Time Invested' },
     ],
   },
@@ -470,7 +468,7 @@ export function DashboardLayout() {
                       <ProBadge size="xs" className="ml-1" />
                     )}
                     {badgeCount && (
-                      <span className="ml-auto bg-orange-500 text-white text-[10px] px-2 py-0.5 rounded-full">
+                      <span className={`ml-auto text-white text-[10px] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center font-bold ${link.id === 'notifications' ? 'bg-[#14861F]' : 'bg-[#0B0F0C]'}`}>
                         {badgeCount}
                       </span>
                     )}
@@ -596,7 +594,7 @@ export function DashboardLayout() {
                       <ProBadge size="xs" className="ml-1" />
                     )}
                     {badgeCount && (
-                      <span className="ml-auto bg-orange-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">
+                      <span className={`ml-auto text-white text-[10px] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center font-bold ${link.id === 'notifications' ? 'bg-[#14861F]' : 'bg-[#0B0F0C]'}`}>
                         {badgeCount}
                       </span>
                     )}

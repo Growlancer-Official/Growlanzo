@@ -104,7 +104,7 @@ export const FREELANCER_ROUTES = [
   '/dashboard/ai-assistant',
   '/dashboard/tickets',
   '/dashboard/certifications',
-  '/dashboard/time-tracking',
+  '/dashboard/time-invested',
   '/dashboard/contests',
   '/dashboard/help-center',
 ];

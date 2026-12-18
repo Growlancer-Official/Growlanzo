@@ -4441,11 +4441,11 @@ drift reconciliation of **2026-08-03**. Do NOT move them back without understand
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **855 files** across 12 groups.
+Total tracked structure: **854 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
-| Pages | 104 |
+| Pages | 103 |
 | Layouts | 4 |
 | Components | 61 |
 | Context & hooks | 12 |
@@ -4458,7 +4458,7 @@ Total tracked structure: **855 files** across 12 groups.
 | Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
-## Pages (104)
+## Pages (103)
 
 Every route renders one of these. Page files are lazy-loaded from `src/app/App.tsx` unless noted there.
 
@@ -4534,7 +4534,6 @@ Every route renders one of these. Page files are lazy-loaded from `src/app/App.t
 - `src/pages/dashboard/SkillTestPage.tsx`
 - `src/pages/dashboard/SupportCenterPage.tsx`
 - `src/pages/dashboard/SupportTicketsPage.tsx`
-- `src/pages/dashboard/TimeTrackingPage.tsx`
 - `src/pages/dashboard/WalletPage.tsx`
 - `src/pages/dashboard/WorkspacePage.tsx`
 - `src/pages/DebugPage.tsx`

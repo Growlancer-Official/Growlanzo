@@ -217,8 +217,8 @@ export function ServicesPage() {
         </div>
         <div className="bg-white p-4 sm:p-6 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
-            <div className="p-2.5 sm:p-3 bg-blue-100 rounded-xl">
-              <Eye className="w-4 h-4 text-blue-600" />
+            <div className="p-2.5 sm:p-3 bg-[#EAF5EA] rounded-xl">
+              <Eye className="w-4 h-4 text-[#14861F]" />
             </div>
             <div className="min-w-0">
               <p className="text-xl font-bold text-[#0B0F0C]">
@@ -230,8 +230,8 @@ export function ServicesPage() {
         </div>
         <div className="bg-white p-4 sm:p-6 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
-            <div className="p-2.5 sm:p-3 bg-orange-100 rounded-xl">
-              <ShoppingBag className="w-4 h-4 text-orange-600" />
+            <div className="p-2.5 sm:p-3 bg-[#EAF5EA] rounded-xl">
+              <ShoppingBag className="w-4 h-4 text-[#14861F]" />
             </div>
             <div className="min-w-0">
               <p className="text-xl font-bold text-[#0B0F0C]">
@@ -243,8 +243,8 @@ export function ServicesPage() {
         </div>
         <div className="bg-white p-4 sm:p-6 rounded-xl border border-[#E6E3DB]">
           <div className="flex items-center gap-1.5">
-            <div className="p-2.5 sm:p-3 bg-purple-100 rounded-xl">
-              <Star className="w-4 h-4 text-purple-600" />
+            <div className="p-2.5 sm:p-3 bg-[#EAF5EA] rounded-xl">
+              <Star className="w-4 h-4 text-[#14861F]" />
             </div>
             <div className="min-w-0">
               <p className="text-xl font-bold text-[#0B0F0C]">

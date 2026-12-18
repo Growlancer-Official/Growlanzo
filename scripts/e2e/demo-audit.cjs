@@ -114,7 +114,7 @@ const FREELANCER_ROUTES = [
   ['/dashboard/referrals', 'referrals'],
   ['/dashboard/notifications', 'notifications'],
   ['/dashboard/invites', 'invites'],
-  ['/dashboard/time-tracking', 'time-tracking'],
+  ['/dashboard/time-invested', 'time-tracking'],
   ['/dashboard/disputes', 'disputes'],
   ['/dashboard/support-tickets', 'support'],
   ['/dashboard/identity-verification', 'verification'],

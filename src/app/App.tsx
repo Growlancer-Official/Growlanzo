@@ -111,7 +111,6 @@ const SupportCenterPage = lazy(() => import('@pages/dashboard/SupportCenterPage'
 const DisputeResolutionPage = lazy(() => import('@pages/dashboard/DisputeResolutionPage').then(m => ({ default: m.DisputeResolutionPage })));
 const SkillCertificationsPage = lazy(() => import('@pages/dashboard/SkillCertificationsPage').then(m => ({ default: m.SkillCertificationsPage })));
 const SkillTestPage = lazy(() => import('@pages/dashboard/SkillTestPage').then(m => ({ default: m.SkillTestPage })));
-const TimeTrackingPage = lazy(() => import('@pages/dashboard/TimeTrackingPage').then(m => ({ default: m.TimeTrackingPage })));
 const TimeInvestedPage = lazy(() => import('@pages/TimeInvestedPage').then(m => ({ default: m.TimeInvestedPage })));
 const ContestsDashboardPage = lazy(() => import('@pages/dashboard/ContestsDashboardPage').then(m => ({ default: m.ContestsDashboardPage })));
 const CoursesPage = lazy(() => import('@pages/dashboard/CoursesPage').then(m => ({ default: m.CoursesPage })));
@@ -383,7 +382,6 @@ function App() {
                   path="certifications/:testId"
                   element={CERTIFICATES_ENABLED ? <SkillTestPage /> : <FeatureUnavailablePage />}
                 />
-                <Route path="time-tracking" element={<TimeTrackingPage />} />
                 <Route path="time-invested" element={<TimeInvestedPage />} />
                 <Route
                   path="contests"

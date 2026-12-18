@@ -49,7 +49,7 @@ describe('resolveDashboardSection', () => {
     expect(resolveDashboardSection('/dashboard/services/edit/abc123')).toBe('Edit Service');
     expect(resolveDashboardSection('/dashboard/certifications/abc123')).toBe('Skill Test');
     expect(resolveDashboardSection('/dashboard/identity-verification')).toBe('Verification');
-    expect(resolveDashboardSection('/dashboard/time-tracking')).toBe('Time Tracking');
+    expect(resolveDashboardSection('/dashboard/time-invested')).toBe('Time Invested');
     expect(resolveDashboardSection('/dashboard/support-tickets')).toBe('Support Tickets');
   });
 

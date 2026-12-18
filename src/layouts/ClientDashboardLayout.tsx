@@ -381,7 +381,7 @@ export function ClientDashboardLayout() {
               className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 mt-1 ${
                 isActive('/client/post')
                   ? 'bg-[#0B0F0C] text-white'
-                  : 'bg-orange-50 text-orange-600 border border-orange-100 hover:bg-orange-100'
+                  : 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC] hover:bg-[#DCEFDD]'
               }`}
             >
               <PlusCircle className="w-4 h-4" />
@@ -522,7 +522,7 @@ export function ClientDashboardLayout() {
             className={`flex items-center gap-2.5 px-3 py-3 rounded-lg transition-all duration-200 mt-1 ${
               isActive('/client/post')
                 ? 'bg-[#0B0F0C] text-white'
-                : 'bg-orange-50 text-orange-600 border border-orange-100 hover:bg-orange-100'
+                : 'bg-[#EAF5EA] text-[#14861F] border border-[#C9E6CC] hover:bg-[#DCEFDD]'
             }`}
           >
             <PlusCircle className="w-4 h-4" />
