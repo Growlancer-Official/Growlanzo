@@ -424,7 +424,8 @@ export function OnboardingPage() {
         }
 
         // 🆕 Sync country from onboarding to profiles.country (used by ranking, search, matching)
-        if (freelancerForm.location) {
+        // "Remote" is a work mode, not a country — never store it in profiles.country.
+        if (freelancerForm.location && freelancerForm.location !== 'Remote') {
           const { error: countryErr } = await supabase.rpc('update_user_country', {
             p_user_id: user.id,
             p_country: freelancerForm.location,
@@ -467,7 +468,8 @@ export function OnboardingPage() {
         }
 
         // 🆕 Sync country from onboarding to profiles.country (used by ranking, search, matching)
-        if (clientForm.location) {
+        // "Remote" is a work mode, not a country — never store it in profiles.country.
+        if (clientForm.location && clientForm.location !== 'Remote') {
           const { error: countryErr } = await supabase.rpc('update_user_country', {
             p_user_id: user.id,
             p_country: clientForm.location,
