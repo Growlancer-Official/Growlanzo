@@ -112,6 +112,7 @@ const DisputeResolutionPage = lazy(() => import('@pages/dashboard/DisputeResolut
 const SkillCertificationsPage = lazy(() => import('@pages/dashboard/SkillCertificationsPage').then(m => ({ default: m.SkillCertificationsPage })));
 const SkillTestPage = lazy(() => import('@pages/dashboard/SkillTestPage').then(m => ({ default: m.SkillTestPage })));
 const TimeTrackingPage = lazy(() => import('@pages/dashboard/TimeTrackingPage').then(m => ({ default: m.TimeTrackingPage })));
+const TimeInvestedPage = lazy(() => import('@pages/TimeInvestedPage').then(m => ({ default: m.TimeInvestedPage })));
 const ContestsDashboardPage = lazy(() => import('@pages/dashboard/ContestsDashboardPage').then(m => ({ default: m.ContestsDashboardPage })));
 const CoursesPage = lazy(() => import('@pages/dashboard/CoursesPage').then(m => ({ default: m.CoursesPage })));
 const CourseDetailPage = lazy(() => import('@pages/dashboard/CourseDetailPage').then(m => ({ default: m.CourseDetailPage })));
@@ -383,6 +384,7 @@ function App() {
                   element={CERTIFICATES_ENABLED ? <SkillTestPage /> : <FeatureUnavailablePage />}
                 />
                 <Route path="time-tracking" element={<TimeTrackingPage />} />
+                <Route path="time-invested" element={<TimeInvestedPage />} />
                 <Route
                   path="contests"
                   element={CONTESTS_ENABLED ? <ContestsDashboardPage /> : <FeatureUnavailablePage />}
@@ -435,6 +437,7 @@ function App() {
                     the free AI assistant. */}
                 <Route path="premium" element={<ProSubscriptionPage />} />
                 <Route path="analytics" element={<ClientAnalyticsPage />} />
+                <Route path="time-invested" element={<TimeInvestedPage />} />
                 <Route path="ai-subscription" element={<Navigate to="/client/ai-assistant" replace />} />
                 <Route path="ai-assistant" element={<ClientAIAssistantPage />} />
                 <Route path="find-talent" element={<ClientFreelancerSearchPage />} />

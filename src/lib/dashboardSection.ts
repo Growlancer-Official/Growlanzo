@@ -52,6 +52,7 @@ export const DASHBOARD_SECTION_TITLES: Record<string, string> = {
   '/client/team-projects/create': 'Post a Team Project',
   '/client/ai-assistant': 'AI Assistant',
   '/client/analytics': 'Analytics',
+  '/client/time-invested': 'Time Invested',
   '/client/premium': 'Premium',
   '/client/find-talent': 'Find Talent',
   '/client/reviews': 'Reviews',
@@ -86,6 +87,7 @@ export const DASHBOARD_SECTION_TITLES: Record<string, string> = {
   '/dashboard/certifications': 'Certifications',
   '/dashboard/certifications/:testId': 'Skill Test',
   '/dashboard/time-tracking': 'Time Tracking',
+  '/dashboard/time-invested': 'Time Invested',
   '/dashboard/contests': 'Contests',
   '/dashboard/help-center': 'Help Center',
 };

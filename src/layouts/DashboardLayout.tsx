@@ -31,6 +31,7 @@ import {
   LifeBuoy,
   ShieldCheck,
   Clock,
+  Hourglass,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -45,6 +46,7 @@ import { isDeferredRoute } from '../lib/featureFlags';
 import { useProStatus } from '../hooks/useProStatus';
 import { getSellerLevelInfo, type SellerLevel } from '../lib/sellerLevels';
 import { BrandLogo } from '../components/BrandLogo';
+import { useTrackGrowlanzoTime } from '../hooks/useTrackGrowlanzoTime';
 
 // ─── Sidebar Link Groups with Section Headers ───────────────────────────
 interface SidebarLink {
@@ -70,6 +72,7 @@ const sidebarGroups: SidebarGroup[] = [
       { id: 'contracts', path: '/dashboard/contracts', icon: Handshake, label: 'Contracts' },
       { id: 'workspace', path: '/dashboard/workspace', icon: Laptop, label: 'Workspace' },
       { id: 'time-tracking', path: '/dashboard/time-tracking', icon: Clock, label: 'Time Tracking' },
+      { id: 'time-invested', path: '/dashboard/time-invested', icon: Hourglass, label: 'Time Invested' },
     ],
   },
   {
@@ -126,6 +129,8 @@ export function DashboardLayout() {
   const navigate = useNavigate();
   const { logout, user, updateUser } = useAuth();
   const currentPath = location.pathname;
+  // Records active dashboard time for the shared Time Invested page.
+  useTrackGrowlanzoTime(user?.id, currentPath);
   // Header section name — resolved from the real route, never a hardcoded guess.
   // Searching only the sidebar groups (the old behaviour) labelled every
   // non-sidebar route "Workspace": Create Service, Skill Test, Verification,

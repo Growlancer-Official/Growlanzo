@@ -61,6 +61,7 @@ export const ROUTES = {
     TICKETS: '/dashboard/tickets',
     CERTIFICATIONS: '/dashboard/certifications',
     TIME_TRACKING: '/dashboard/time-tracking',
+    TIME_INVESTED: '/dashboard/time-invested',
   },
   
   // Client Dashboard Routes
@@ -90,6 +91,7 @@ export const ROUTES = {
     TEAM_PROJECTS: '/client/team-projects',
     TEAM_PROJECTS_CREATE: '/client/team-projects/create',
     TEAM_PROJECT_DETAIL: '/client/team-projects/:teamProjectId',
+    TIME_INVESTED: '/client/time-invested',
   },
   
   // Admin Dashboard Routes
