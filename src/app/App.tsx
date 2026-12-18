@@ -270,27 +270,28 @@ function App() {
                   path="contests/:contestId"
                   element={CONTESTS_ENABLED ? <ContestDetailPage /> : <FeatureUnavailablePage />}
                 />
+                {/* Certificate verification is deferred for early access: the
+                    public route it called returned applicant PII, and the product
+                    no longer issues certificates in this release. Kept inside
+                    MainLayout so the honest unavailable page still carries the
+                    header, footer and a way back. */}
+                <Route
+                  path="certificate/:code"
+                  element={CERTIFICATES_ENABLED ? <CertificateVerifyPage /> : <FeatureUnavailablePage />}
+                />
+                <Route
+                  path="certificate"
+                  element={CERTIFICATES_ENABLED ? <CertificateVerifyPage /> : <FeatureUnavailablePage />}
+                />
+                <Route
+                  path="verify-certificate/:code"
+                  element={CERTIFICATES_ENABLED ? <CertificateVerifyPage /> : <FeatureUnavailablePage />}
+                />
+                <Route
+                  path="verify-certificate"
+                  element={CERTIFICATES_ENABLED ? <CertificateVerifyPage /> : <FeatureUnavailablePage />}
+                />
               </Route>
-
-              {/* Certificate verification is deferred for early access: the
-                  public route it called returned applicant PII, and the product
-                  no longer issues certificates in this release. */}
-              <Route
-                path="certificate/:code"
-                element={CERTIFICATES_ENABLED ? <CertificateVerifyPage /> : <FeatureUnavailablePage />}
-              />
-              <Route
-                path="certificate"
-                element={CERTIFICATES_ENABLED ? <CertificateVerifyPage /> : <FeatureUnavailablePage />}
-              />
-              <Route
-                path="verify-certificate/:code"
-                element={CERTIFICATES_ENABLED ? <CertificateVerifyPage /> : <FeatureUnavailablePage />}
-              />
-              <Route
-                path="verify-certificate"
-                element={CERTIFICATES_ENABLED ? <CertificateVerifyPage /> : <FeatureUnavailablePage />}
-              />
 
               {/* Auth Email Action Routes */}
               <Route path="auth/callback" element={<AuthCallbackPage />} />

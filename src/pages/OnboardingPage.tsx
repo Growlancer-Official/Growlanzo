@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Navigate } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -603,6 +604,13 @@ export function OnboardingPage() {
   };
 
   const canProceed = isFormValid();
+
+  // Industry standard: a user who already finished onboarding never sees the
+  // onboarding wizard again from a bookmark or shared link — they go straight
+  // to their dashboard. (ProtectedRoute already enforces the reverse gate.)
+  if (user?.onboardingCompleted === true) {
+    return <Navigate to={getDashboardRoute(user.role === 'client' ? 'client' : 'freelancer')} replace />;
+  }
 
   return (
     <div className="min-h-screen  bg-[#EAF5EA]/30 flex flex-col">
