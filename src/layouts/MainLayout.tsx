@@ -1,5 +1,5 @@
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, LayoutDashboard, AlertTriangle, ChevronDown, CircleDollarSign, HelpCircle, Info, LayoutGrid, Loader2, LogIn, Mail, Package, Trophy, UserPlus, Users, Zap } from 'lucide-react';
+import { Menu, X, LayoutDashboard, AlertTriangle, CircleDollarSign, HelpCircle, Info, LayoutGrid, Loader2, LogIn, Mail, Package, Trophy, UserPlus, Users, Zap } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { ROUTES } from '../routes';
 import { useAuth } from '../context/AuthContext';
@@ -13,7 +13,6 @@ import { BrandLogo } from '../components/BrandLogo';
 
 export function MainLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
   const [signupRole, setSignupRole] = useState<'freelancer' | 'client' | undefined>(undefined);
@@ -51,22 +50,6 @@ export function MainLayout() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [mobileMenuOpen]);
-
-  // Close the "More" dropdown on outside click / Escape.
-  useEffect(() => {
-    if (!moreOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMoreOpen(false); };
-    const onClick = (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      if (!t.closest('[data-more-menu]')) setMoreOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('mousedown', onClick);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.removeEventListener('mousedown', onClick);
-    };
-  }, [moreOpen]);
 
   // Check URL params to open modal on page load
   useEffect(() => {
@@ -182,30 +165,6 @@ export function MainLayout() {
               <Link to={ROUTES.PRICING} className="px-2.5 py-1.5 rounded-md hover:text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors font-medium whitespace-nowrap shrink-0">Pricing</Link>
               <Link to={ROUTES.ABOUT} className="px-2.5 py-1.5 rounded-md hover:text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors font-medium whitespace-nowrap shrink-0">About</Link>
               <Link to={ROUTES.CONTACT} className="px-2.5 py-1.5 rounded-md hover:text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors font-medium whitespace-nowrap shrink-0">Contact</Link>
-
-              {/* More — keeps the bar compact while exposing the secondary
-                  pages (Philosophy, Safety, Guidelines, Status). */}
-              <div className="relative shrink-0" data-more-menu>
-                <button
-                  onClick={() => setMoreOpen((v) => !v)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors font-medium whitespace-nowrap"
-                  aria-expanded={moreOpen}
-                  aria-haspopup="menu"
-                >
-                  More <ChevronDown className={`w-3.5 h-3.5 transition-transform ${moreOpen ? 'rotate-180' : ''}`} />
-                </button>
-                {moreOpen && (
-                  <div className="absolute right-0 top-full mt-1.5 w-44 rounded-xl border border-[#E6E3DB] bg-white py-1.5 z-50">
-                    <Link to={ROUTES.FEATURES} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-[#0B0F0C] hover:text-[#0B0F0C] hover:bg-[#F7F6F2]">Features</Link>
-                    {isFeatureEnabled('contests') && <Link to={ROUTES.CONTESTS} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-[#0B0F0C] hover:text-[#0B0F0C] hover:bg-[#F7F6F2]">Contests</Link>}
-                    <Link to={ROUTES.HELP_CENTER} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-[#0B0F0C] hover:text-[#0B0F0C] hover:bg-[#F7F6F2]">Help</Link>
-                    <Link to={ROUTES.PHILOSOPHY} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-[#0B0F0C] hover:text-[#0B0F0C] hover:bg-[#F7F6F2]">Philosophy</Link>
-                    <Link to={ROUTES.SAFETY} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-[#0B0F0C] hover:text-[#0B0F0C] hover:bg-[#F7F6F2]">Safety & trust</Link>
-                    <Link to={ROUTES.GUIDELINES} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-[#0B0F0C] hover:text-[#0B0F0C] hover:bg-[#F7F6F2]">Guidelines</Link>
-                    <Link to={ROUTES.STATUS} onClick={() => setMoreOpen(false)} className="block px-3.5 py-2 text-[13px] font-medium text-[#0B0F0C] hover:text-[#0B0F0C] hover:bg-[#F7F6F2]">Status</Link>
-                  </div>
-                )}
-              </div>
             </nav>
 
             {/* Right actions */}
