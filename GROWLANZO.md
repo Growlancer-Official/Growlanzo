@@ -4441,24 +4441,24 @@ drift reconciliation of **2026-08-03**. Do NOT move them back without understand
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **850 files** across 12 groups.
+Total tracked structure: **855 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
-| Pages | 103 |
+| Pages | 104 |
 | Layouts | 4 |
 | Components | 61 |
-| Context & hooks | 11 |
-| Client libraries & services | 77 |
+| Context & hooks | 12 |
+| Client libraries & services | 78 |
 | Edge functions | 39 |
 | Edge shared modules | 13 |
-| Database migrations | 381 |
+| Database migrations | 382 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 100 |
+| Test suite | 101 |
 | Operational scripts | 51 |
 | CI / deploy workflows | 4 |
 
-## Pages (103)
+## Pages (104)
 
 Every route renders one of these. Page files are lazy-loaded from `src/app/App.tsx` unless noted there.
 
@@ -4563,6 +4563,7 @@ Every route renders one of these. Page files are lazy-loaded from `src/app/App.t
 - `src/pages/ServicesCatalogPage.tsx`
 - `src/pages/StatusPage.tsx`
 - `src/pages/TermsPage.tsx`
+- `src/pages/TimeInvestedPage.tsx`
 - `src/pages/UnsubscribePage.tsx`
 - `src/pages/WaitlistPage.tsx`
 
@@ -4641,7 +4642,7 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/TipNote.tsx`
 - `src/components/Toast.tsx`
 
-## Context & hooks (11)
+## Context & hooks (12)
 
 Cross-page state (auth, theme, currency) and reusable data hooks.
 
@@ -4656,8 +4657,9 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/hooks/useIndustries.ts`
 - `src/hooks/useProStatus.ts`
 - `src/hooks/useReferralsData.ts`
+- `src/hooks/useTrackGrowlanzoTime.ts`
 
-## Client libraries & services (77)
+## Client libraries & services (78)
 
 All data access, business rules and formatting live here — pages call services, not Supabase directly (with few explicit exceptions).
 
@@ -4694,6 +4696,7 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/featureFlags.ts`
 - `src/lib/fileUpload.ts`
 - `src/lib/growCoins.ts`
+- `src/lib/growlanzoTime.ts`
 - `src/lib/gst.ts`
 - `src/lib/internshipService.ts`
 - `src/lib/inviteService.ts`
@@ -4801,7 +4804,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/paypalGate.ts`
 - `supabase/functions/_shared/site.ts`
 
-## Database migrations (381)
+## Database migrations (382)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -5186,6 +5189,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271231000000_lockdown_public_execute_grants.sql`
 - `supabase/migrations/20271232000000_expand_email_automation.sql`
 - `supabase/migrations/20271233000000_revoke_public_execute_on_trigger_functions.sql`
+- `supabase/migrations/20271234000000_platform_time_invested.sql`
 
 ## Archived migrations (not applied) (6)
 
@@ -5198,7 +5202,7 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (100)
+## Test suite (101)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
@@ -5299,6 +5303,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/surfaceAuditAuthorizationGuard.test.ts`
 - `src/test/teamProjects.test.ts`
 - `src/test/themeProvider.test.tsx`
+- `src/test/timeInvested.test.ts`
 - `src/test/truthfulPlanClaims.test.ts`
 - `src/test/typographyFonts.test.ts`
 - `src/test/waitlistPage.test.tsx`

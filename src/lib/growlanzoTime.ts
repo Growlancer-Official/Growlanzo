@@ -44,7 +44,7 @@ export function activityForPath(pathname: string): TimeActivityKey {
 
   // Projects, proposals, invites, matches, finding work
   if (
-    /^\/(dashboard\/(feed|invites|proposals|projects|services|portfolio)|client\/(post|projects|matches|invites|proposals|find-talent|team-projects))(\/|$)/.test(path)
+    /^\/(dashboard\/(feed|invites|proposals|projects)|client\/(post|projects|matches|invites|proposals|find-talent|team-projects))(\/|$)/.test(path)
   ) {
     return 'work';
   }
@@ -54,9 +54,9 @@ export function activityForPath(pathname: string): TimeActivityKey {
     return 'delivery';
   }
 
-  // Learning, certifications, contests, profile
+  // Learning, certifications, contests, services, portfolio, profile
   if (
-    /^\/(dashboard\/(courses|certifications|contests|profile)|client\/(contests))(\/|$)/.test(path)
+    /^\/(dashboard\/(courses|certifications|contests|services|portfolio|profile)|client\/(contests))(\/|$)/.test(path)
   ) {
     return 'learning';
   }

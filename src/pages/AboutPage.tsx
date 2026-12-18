@@ -248,13 +248,13 @@ export function AboutPage() {
                   <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-[1.1] text-white">
                     MOHAMMAD MIRAN KHAN
                   </h2>
-                  <p className="text-base sm:text-lg font-bold text-transparent bg-clip-text  from-[#24BA35] ">
+                  <p className="text-base sm:text-lg font-bold text-[#24BA35]">
                     Founder &amp; CEO Of Growlanzo
                   </p>
                 </div>
 
                 {/* Divider */}
-                <div className="w-12 h-0.5  bg-[#24BA35]/60 to-transparent mx-auto lg:mx-0" />
+                <div className="w-12 h-0.5 bg-[#24BA35]/60 mx-auto lg:mx-0" />
 
                 {/* Bio */}
                 <div className="space-y-3 max-w-xl">

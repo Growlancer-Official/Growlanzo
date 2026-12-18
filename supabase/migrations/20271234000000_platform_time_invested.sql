@@ -89,3 +89,16 @@ $$;
 
 REVOKE ALL ON FUNCTION public.log_time_invested(text, integer) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.log_time_invested(text, integer) TO authenticated;
+
+-- Live updates on the Time Invested page.
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_publication_tables
+    WHERE pubname = 'supabase_realtime'
+      AND schemaname = 'public'
+      AND tablename = 'platform_time_logs'
+  ) THEN
+    ALTER PUBLICATION supabase_realtime ADD TABLE public.platform_time_logs;
+  END IF;
+END $$;
