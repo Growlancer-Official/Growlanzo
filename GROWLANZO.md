@@ -2409,7 +2409,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Verified: typecheck 0, eslint 0, targeted tests 23/23, build 0.
 
 ### (41) 2026-12-15 · About page live escrow total back, real time for anon + ₹0 shown
-- Backend: new migration `20271230000000_public_live_metrics_realtime.sql` adds the aggregate-only single-row table `public.platform_live_metrics` (escrow total, reviews, satisfaction, countries, members), refreshed by statement triggers on `escrow`, `reviews` and `profiles`. RLS: public SELECT only (anon + authenticated), no public writes; the table is added to the `supabase_realtime` publication so anon visitors get the live signal that RLS-protected `escrow` rows cannot give them.
+- Backend: new migration `20261215085843_public_live_metrics_realtime.sql` adds the aggregate-only single-row table `public.platform_live_metrics` (escrow total, reviews, satisfaction, countries, members), refreshed by statement triggers on `escrow`, `reviews` and `profiles`. RLS: public SELECT only (anon + authenticated), no public writes; the table is added to the `supabase_realtime` publication so anon visitors get the live signal that RLS-protected `escrow` rows cannot give them.
 - Frontend: `useAboutPageMetrics` restores the emerald escrow stat card — `totalEscrowInr` is shown as `₹0` when it is really zero (never hidden, never a dash for a real 0), and the hook now subscribes to `platform_live_metrics` changes so escrow/satisfaction/members/countries refresh within seconds (60s poll + per-cycle terminal refresh stay). About terminal prints the live escrow amount plus satisfaction again; stats grid is 4 cards on `lg:grid-cols-4`.
 - Verified: see check run in this session (typecheck, eslint, sql lexer + public metrics tests, docs map, build).
 
@@ -4994,6 +4994,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20261215000000_close_anon_pii_and_admin_users.sql`
 - `supabase/migrations/20261215000001_drop_open_public_write_policies.sql`
 - `supabase/migrations/20261215000002_comprehensive_disposable_blocklist.sql`
+- `supabase/migrations/20261215085843_public_live_metrics_realtime.sql`
 - `supabase/migrations/20261216000000_prevent_duplicate_contracts.sql`
 - `supabase/migrations/20261216000001_freelancer_experience_decimal.sql`
 - `supabase/migrations/20261216000003_browser_marker_email_check.sql`
@@ -5184,7 +5185,6 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271228000200_revoke_anon_on_trigger_functions.sql`
 - `supabase/migrations/20271228000300_monthly_pro_limits.sql`
 - `supabase/migrations/20271229000000_add_categories_to_147.sql`
-- `supabase/migrations/20271230000000_public_live_metrics_realtime.sql`
 - `supabase/migrations/20271231000000_lockdown_public_execute_grants.sql`
 - `supabase/migrations/20271232000000_expand_email_automation.sql`
 - `supabase/migrations/20271233000000_revoke_public_execute_on_trigger_functions.sql`
