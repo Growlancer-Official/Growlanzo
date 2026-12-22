@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Growlanzo pre-seed pitch deck PDF (16:9, 16 slides)."""
+"""Build the Growlanzo pre-seed pitch deck PDF (16:9, 17 slides)."""
 from __future__ import annotations
 
 import io
@@ -21,7 +21,7 @@ ASSETS = ROOT / "assets"
 PRODUCT = ASSETS / "product"
 OUT = ROOT / "Growlanzo-Pitch-Deck-2026.pdf"
 W, H = 960, 540
-TOTAL = 16
+TOTAL = 17
 
 # ---------- palette ----------
 INK = HexColor("#0A130E")
@@ -325,6 +325,10 @@ def slide_cover(c, n):
          "Growlanzo earns one flat 5% only when the freelancer gets paid.",
          size=12.2, leading=18.5, color=HexColor("#D7E2DB"))
 
+    pill(c, 54, 136, 132, 22, "COMPANY INCORPORATED", fill=HexColor("#1A3326"), color=LIME, size=7.2, stroke=LINE_DARK)
+    pill(c, 194, 136, 168, 22, "WEBSITE LIVE · LAUNCH-READY", fill=HexColor("#1A3326"), color=LIME, size=7.2, stroke=LINE_DARK)
+    pill(c, 370, 136, 150, 22, "AI MATCHING · TEAM PROJECTS", fill=HexColor("#1A3326"), color=LIME, size=7.2, stroke=LINE_DARK)
+
     # bottom proof points
     stats = [("₹0", "client platform fee"), ("5%", "flat, only on payout"), ("100%", "merit-based ranking")]
     x = 54
@@ -386,9 +390,9 @@ def slide_founder(c, n):
     x, w = 342, 570
     txt(c, x, 386, "COMPANY OVERVIEW", "Jakarta-Bold", 8.0, GREEN)
     h = para(c, x, 380, w,
-             "Growlanzo is an India-first, AI-assisted freelancing marketplace. It joins "
-             "<b>talent discovery, contracts, collaboration, escrow payments and reputation</b> "
-             "into one workflow — so clients hire on fit and freelancers get paid on proof.",
+             "Growlanzo is an India-first, AI-assisted freelancing marketplace, incorporated in India as "
+             "Growlanzo Private Limited. It joins <b>talent discovery, contracts, collaboration, escrow "
+             "payments and reputation</b> into one workflow — so clients hire on fit and freelancers get paid on proof.",
              size=11.2, leading=16.6, color=INK)
     y = 380 - h - 12
 
@@ -424,10 +428,10 @@ def slide_founder(c, n):
     # company snapshot tiles
     ty = 82
     tiles = [
-        ("LIVE", "Product online at growlanzo.com"),
-        ("145", "Live categories for hire"),
-        ("39", "Secure server functions"),
-        ("40", "Public routes shipped"),
+        ("INC", "Incorporated in India"),
+        ("LIVE", "Online at growlanzo.com"),
+        ("READY", "Built and launch-ready"),
+        ("1,000+", "Automated tests passing"),
     ]
     tw = 132
     gap = 14
@@ -548,7 +552,7 @@ def slide_solution(c, n):
         ("01", "Post a brief", "Set scope and a fixed budget in ₹."),
         ("02", "AI shortlist", "Ranked on fit, with a reason on every match."),
         ("03", "Fund escrow", "Money is locked before work begins."),
-        ("04", "Work together", "Chat, files, tasks and milestones in one thread."),
+        ("04", "Work together", "Solo or team project: chat, files, tasks and milestones."),
         ("05", "Approve & pay", "5% is withheld at release. The rest goes to the wallet."),
     ]
     sw = (864 - 4 * 12) / 5
@@ -573,9 +577,9 @@ def slide_solution(c, n):
     fx, fw = 592, 320
     txt(c, fx, 270, "WHAT EVERY MEMBER GETS", "Jakarta-Bold", 8.0, GREEN)
     feats = [
-        ("AI matching + AI assistant", "Write better briefs, find better fits, move faster."),
+        ("AI matching + AI assistant", "Ranked shortlist with reasons. Design goal: up to 10× faster hiring."),
         ("Escrow on every contract", "Released on approval or after the 24-hour review window."),
-        ("Real-time workspace", "Chat, asset locker, Kanban tasks and milestones."),
+        ("Workspace + team projects", "Chat, asset locker, Kanban tasks and milestones — one contract per role."),
         ("Wallet + GST-ready invoices", "INR-native payouts and a clean record for every project."),
         ("Free growth tools", "3-tier packages, 6 skill tracks, contests and referrals."),
     ]
@@ -601,7 +605,7 @@ def slide_client(c, n):
     blocks = [
         ("Merit is the only ranking", "Skills, category, budget, experience and availability decide the order. No paid placement. Ever."),
         ("A reason on every match", "Clients see why each freelancer fits before they invite — not just a list of names."),
-        ("Less noise, faster decisions", "A shortlist of best-fit people replaces forty copy-paste proposals."),
+        ("Up to 10× faster hiring", "Design goal: a ranked shortlist replaces manual screening of dozens of proposals. Measured times will be published after paid launch."),
     ]
     y = 366
     for i, (title, desc) in enumerate(blocks):
@@ -674,13 +678,14 @@ def slide_comparison(c, n):
     col_w = [188, 312, 364]
     top = 388
     header_h = 38
-    row_h = 37.5
+    row_h = 33.5
     rows = [
         ("Freelancer fee", "Fiverr 20%; Upwork 0–15%", "Flat 5%, only when paid"),
         ("Client platform fee", "Fiverr ~5.5%+; Upwork 5% (Basic)", "₹0 — pay the agreed budget"),
         ("Payment safety", "Varies by platform and contract", "Escrow before work; 24h review"),
         ("Ranking", "Paid boosts can affect visibility", "100% merit-based. Never bought."),
         ("Workspace", "Chat plus separate third-party tools", "Chat, files, tasks, milestones in one"),
+        ("Team projects", "Usually one freelancer per contract", "Many roles, one contract and escrow each"),
         ("Money flow", "USD-first; FX and payout loss", "INR-native; GST-ready invoices"),
         ("Support", "Tickets and email queues", "In-app AI support that reads your account"),
     ]
@@ -709,10 +714,10 @@ def slide_comparison(c, n):
         c.setFillColor(MINT if i % 2 == 0 else HexColor("#E1F0DF"))
         c.rect(col_x[2], ry, col_w[2], row_h, fill=1, stroke=0)
         c.restoreState()
-        txt(c, col_x[0] + 14, ry + 14.5, label, "Jakarta-Bold", 9.0, INK)
-        txt(c, col_x[1] + 14, ry + 14.5, global_txt, "Jakarta", 8.8, SOFT)
-        check(c, col_x[2] + 20, ry + 18.7, 6.6, GREEN, WHITE)
-        txt(c, col_x[2] + 34, ry + 14.5, ours, "Jakarta-Bold", 9.0, FOREST)
+        txt(c, col_x[0] + 14, ry + 13, label, "Jakarta-Bold", 9.0, INK)
+        txt(c, col_x[1] + 14, ry + 13, global_txt, "Jakarta", 8.8, SOFT)
+        check(c, col_x[2] + 20, ry + 17.2, 6.6, GREEN, WHITE)
+        txt(c, col_x[2] + 34, ry + 13, ours, "Jakarta-Bold", 9.0, FOREST)
         c.saveState()
         c.setStrokeColor(LINE)
         c.setLineWidth(0.55)
@@ -740,11 +745,11 @@ def slide_uniqueness(c, n):
          "Escrow, server-side money rules and a flat 5% withheld only at release. The client pays the agreed amount. Always.",
          "₹0 client fee · 5% on payout"),
         ("02", "AI works inside the workflow",
-         "Matching, writing and support read the member's live account state. Support resolves issues in chat, in any language.",
+         "Matching, writing and support read the member's live account state. Design goal: up to 10× faster hiring than manual screening.",
          "AI matching + AI support in-app"),
         ("03", "One place to hire, work and get paid",
-         "The contract page is the workspace: chat, asset locker, Kanban tasks, milestones, escrow and invoice in one thread.",
-         "0 handoffs to other tools"),
+         "The contract page is the workspace: chat, asset locker, Kanban tasks, milestones, escrow and invoice. Team projects give each role its own contract and escrow.",
+         "0 handoffs · team projects"),
         ("04", "Built for India's next digital workforce",
          "INR-native payments, GST-ready invoices, 145 live categories, team projects and free skill courses to close the skill gap.",
          "INR-first · 6 skill tracks"),
@@ -783,7 +788,7 @@ def slide_business(c, n):
     round_rect(c, x, 286, w, 102, 16, fill=CARD_DARK)
     txt(c, x + 20, 349, "5%", "Jakarta-XB", 34, LIME)
     txt(c, x + 90, 351, "flat commission", "Jakarta-Bold", 12.0, WHITE)
-    para(c, x + 90, 341, w - 108, "On GMV, withheld from the freelancer payout when escrow releases. Clients pay ₹0 in platform fees.",
+    para(c, x + 90, 341, w - 108, "On GMV, withheld from the freelancer payout at release. Clients pay ₹0. Team projects: 5% per role.",
          size=8.4, leading=11.7, color=HexColor("#C1D0C7"))
     txt(c, x + 20, 302, "OUR CORE REVENUE LINE", "Jakarta-Bold", 7.2, HexColor("#8FA598"))
 
@@ -845,17 +850,17 @@ def slide_business(c, n):
 
 
 def slide_growing(c, n):
-    header(c, n, "Why Growlanzo Is Growing", "Live, tested, and built to grow.")
+    header(c, n, "Why Growlanzo Is Growing", "Live, tested, launch-ready — and built to grow.")
 
     x, w = 48, 470
     txt(c, x, 386, "WHAT IS ALREADY LIVE", "Jakarta-Bold", 8.0, GREEN)
     items = [
-        "A live product at <b>www.growlanzo.com</b> with 40 public routes and 145 categories.",
-        "39 secure server functions and <b>1,000+ automated tests</b> protecting the money paths.",
+        "Company incorporated. Website live at <b>www.growlanzo.com</b>, launch-ready.",
+        "39 server functions, <b>1,000+ automated tests</b>, 103-check security audit passed.",
         "Escrow, milestones, wallet, invoices, disputes and a full operator console.",
-        "AI matching, AI assistant and in-app AI support that reads live account state.",
-        "Real-time workspace: chat, files, Kanban tasks, milestones and escrow in one page.",
-        "Free skill courses (6 tracks), contests, referrals and multi-role team projects.",
+        "AI matching with reasons, in-app AI support, and team projects per role.",
+        "Zoho Mail inboxes + Brevo email — 36/36 test emails delivered.",
+        "Workspace: chat, files, Kanban tasks and milestones; 6 free skill tracks.",
     ]
     iy = 364
     for it in items:
@@ -863,12 +868,14 @@ def slide_growing(c, n):
         h = para(c, x + 24, iy + 3, w - 24, it, size=9.6, leading=13.5, color=INK)
         iy -= max(h, 13.5) + 10.5
 
-    # honest stage strip
-    round_rect(c, x, 58, w, 48, 11, fill=MINT_2, stroke=HexColor("#D6E9D1"), sw=1)
-    txt(c, x + 14, 88, "CURRENT STAGE", "Jakarta-Bold", 7.2, GREEN)
-    para(c, x + 14, 80, w - 28,
-         "Invite-only beta. Paid rails, payouts, KYC and legal are the next gate — this round funds that launch.",
-         size=8.2, leading=11.4, color=INK)
+    # honest stage box
+    round_rect(c, x, 86, w, 90, 11, fill=MINT_2, stroke=HexColor("#D6E9D1"), sw=1)
+    txt(c, x + 14, 156, "CURRENT STAGE · INCORPORATED & LAUNCH-READY", "Jakarta-Bold", 7.2, GREEN)
+    para(c, x + 14, 146, w - 28,
+         "Growlanzo Private Limited is incorporated. The website is live and the code gates are green. "
+         "Before public paid launch, four owner-side items remain: live RazorpayX payout keys, one real "
+         "end-to-end test payment, production KYC, and the Brevo SPF DNS record. This round funds them.",
+         size=8.2, leading=11.6, color=INK)
 
     # right tailwinds
     rx, rw = 548, 364
@@ -1012,8 +1019,8 @@ def slide_ask(c, n):
     c.line(x, 288, 444, 288)
     c.restoreState()
     bullets = [
-        ("Launch the paid rails", "Payments, payouts, invoices and KYC in the first 60 days."),
-        ("Build a dense supply base", "1,000 verified freelancers in three core categories."),
+        ("Launch the paid rails", "Payments, payouts, invoices and production KYC in the first 60 days."),
+        ("Build supply and demand", "1,000 verified freelancers, Zoho Mail + Brevo email, referrals and communities."),
         ("Prove repeatable demand", "300 paid contracts and ₹45L GMV in the first 12 months."),
     ]
     by = 268
@@ -1029,7 +1036,7 @@ def slide_ask(c, n):
     round_rect(c, 520, 78, 392, 326, 18, fill=CARD_DARK, stroke=LINE_DARK, sw=1)
     txt(c, 540, 382, "USE OF FUNDS", "Jakarta-Bold", 7.8, LIME)
     donut = [
-        ("Supply & growth", 30, LIME, "₹3.00L"),
+        ("Marketing & growth", 30, LIME, "₹3.00L"),
         ("Technology & AI", 25, GREEN_BRIGHT, "₹2.50L"),
         ("Trust & compliance", 15, SAGE, "₹1.50L"),
         ("Team & operations", 15, TEAL, "₹1.50L"),
@@ -1072,19 +1079,73 @@ def slide_ask(c, n):
         txt(c, lx + 16, ly - 13, f"{pct}%  ·  {amt}", "Jakarta-Med", 7.6, HexColor("#AFC2B6"))
         ly -= 41
 
-    txt(c, 48, 72, "Targets are plans, not guarantees. Allocation is the planned use of proceeds.", "Jakarta", 6.8, HexColor("#8FA598"))
+    txt(c, 48, 72, "Targets are plans, not guarantees. Allocation is the planned use of proceeds. Next slide: the full path from marketing to payout.", "Jakarta", 6.8, HexColor("#8FA598"))
     footer(c, n, dark=True)
+
+
+def slide_money_map(c, n):
+    header(c, n, "Marketing to Payout", "From first email to final payout: every rupee has a job.")
+
+    # --- marketing engine ---
+    txt(c, 48, 394, "THE MARKETING ENGINE  ·  ₹3,00,000  ·  30% OF ROUND", "Jakarta-Bold", 8.0, GREEN)
+    txt(c, 912, 394, "How clients and freelancers find us, trust us and come back.", "Jakarta-Med", 8.4, SOFT, "right")
+    mk = [
+        ("₹30,000", "Email & reach tools", "Zoho Mail team inboxes + Brevo sending, campaigns and delivery tracking. Domain email setup included."),
+        ("₹1,00,000", "Content & launch campaigns", "Category pages, proof stories, founder content and launch campaigns in 3 core categories."),
+        ("₹1,20,000", "Campus & city communities", "Ambassador programmes in 10 tier-2 talent cities; college and freelancer meetups."),
+        ("₹50,000", "Referrals & contests", "Rewards only for real users who complete a paid contract — not for empty sign-ups."),
+    ]
+    mw = (864 - 3 * 12) / 4
+    for i, (amt, title, desc) in enumerate(mk):
+        mx = 48 + i * (mw + 12)
+        round_rect(c, mx, 298, mw, 86, 12, fill=WHITE, stroke=LINE, sw=1)
+        c.saveState()
+        c.setFillColor(GREEN_BRIGHT)
+        c.roundRect(mx, 298, 4, 86, 2, fill=1, stroke=0)
+        c.restoreState()
+        txt(c, mx + 14, 363, amt, "Jakarta-XB", 14.2, GREEN)
+        txt(c, mx + 14, 345, title, "Jakarta-Bold", 9.0, INK)
+        para(c, mx + 14, 337, mw - 26, desc, size=7.5, leading=10.2, color=SOFT)
+
+    # --- pipeline from sign-up to payout ---
+    txt(c, 48, 278, "FROM SIGN-UP TO PAYOUT  ·  WHICH BUCKET PAYS FOR EACH STEP", "Jakarta-Bold", 8.0, GREEN)
+    stages = [
+        ("01", "REACH", "Clients and freelancers arrive through Brevo email, content, communities and referrals.", "Tracked: verified sign-ups by source", "Marketing & growth"),
+        ("02", "JOIN & VERIFY", "Sign-up, KYC checks, welcome and onboarding email. Support starts in-app.", "Tracked: KYC pass rate, first reply time", "Trust & compliance"),
+        ("03", "MATCH", "AI shortlist with a reason on every match. Team projects split the work by role.", "Tracked: time to shortlist, invites accepted", "Technology & AI"),
+        ("04", "WORK & ESCROW", "Client funds escrow. Chat, files, tasks and milestones sit in one workspace.", "Tracked: escrow funded, on-time milestones", "Technology & AI"),
+        ("05", "RELEASE & PAYOUT", "5% commission at release. 95% reaches the freelancer in INR; withdrawal at ~2% at cost.", "Tracked: release time, email delivery rate", "Working capital"),
+    ]
+    sw_ = (864 - 4 * 10) / 5
+    sy, sh = 94, 172
+    for i, (num, name, desc, metric, bucket) in enumerate(stages):
+        sx = 48 + i * (sw_ + 10)
+        last = i == 4
+        round_rect(c, sx, sy, sw_, sh, 13, fill=CARD_DARK if last else WHITE, stroke=CARD_DARK if last else LINE, sw=1)
+        txt(c, sx + 14, sy + sh - 27, num, "Jakarta-XB", 14.5, LIME if last else GREEN)
+        txt(c, sx + 38, sy + sh - 27, name, "Jakarta-Bold", 8.4, WHITE if last else INK)
+        para(c, sx + 14, sy + sh - 38, sw_ - 26, desc, size=8.1, leading=11.3, color=HexColor("#C2D1C7") if last else SOFT)
+        round_rect(c, sx + 14, sy + 46, sw_ - 28, 0.6, 0, fill=LINE_DARK if last else LINE, alpha=0.9)
+        para(c, sx + 14, sy + 72, sw_ - 26, metric, size=7.2, leading=9.8, color=HexColor("#8FA598") if last else MUTED)
+        txt(c, sx + 14, sy + 34, "PAID FROM", "Jakarta-Bold", 6.2, HexColor("#8FA598") if last else MUTED)
+        txt(c, sx + 14, sy + 18, bucket, "Jakarta-Bold", 7.8, LIME if last else FOREST)
+        if i < 4:
+            arrow(c, sx + sw_ + 0.5, sy + sh / 2, sx + sw_ + 9.5, sy + sh / 2, GREEN, 1.1, 3.5)
+
+    round_rect(c, 48, 54, 864, 28, 9, fill=INK)
+    txt(c, 62, 63.5, "Every rupee has a job. Unspent working capital rolls forward. Spend is reviewed monthly against this plan.", "Jakarta-Semi", 8.0, WHITE)
+    txt(c, 898, 63.5, "Planned allocation, not a guarantee", "Jakarta-Med", 7.4, LIME, "right")
 
 
 def slide_funds(c, n):
     header(c, n, "Use of Funds", "Where every rupee goes.")
 
     rows = [
-        ("Supply & growth", "Freelancer onboarding, campus and city communities, referral rewards, category launch content.",
-         "1,000 verified freelancers in 3 core categories", "₹3,00,000", "30%", LIME),
-        ("Technology & AI", "Matching quality, AI support, mobile experience, analytics, cloud and monitoring.",
-         "Faster matching. Leaner operations.", "₹2,50,000", "25%", GREEN_BRIGHT),
-        ("Trust & compliance", "Live payments and payouts, KYC production, legal documents and an independent security review.",
+        ("Marketing & growth", "Email tools (Zoho Mail + Brevo), content and launch campaigns, campus and city communities, referral rewards.",
+         "1,000 verified freelancers and steady client demand", "₹3,00,000", "30%", LIME),
+        ("Technology & AI", "Matching quality, team projects, AI support, mobile experience, analytics, cloud and monitoring.",
+         "Faster matching and leaner operations", "₹2,50,000", "25%", GREEN_BRIGHT),
+        ("Trust & compliance", "Live payments and payouts, production KYC, one real end-to-end payment test, legal documents, independent security review.",
          "Paid launch live with escrow protected", "₹1,50,000", "15%", SAGE),
         ("Team & operations", "Part-time growth and support associates; contract design and development help.",
          "Always-on onboarding and fast support", "₹1,50,000", "15%", TEAL),
@@ -1094,6 +1155,7 @@ def slide_funds(c, n):
     top = 390
     rh = 58
     for i, (title, desc, outcome, amount, pct, color) in enumerate(rows):
+        # description is capped at two lines; keep copy short for clean rows
         y = top - i * rh
         round_rect(c, 48, y - rh + 6, 864, rh - 6, 0, fill=WHITE if i % 2 == 0 else HexColor("#F6F9F4"))
         c.saveState()
@@ -1134,7 +1196,7 @@ def slide_closing(c, n):
     txt(c, 48, 385, "It needs a fairer", "Jakarta-XB", 32, WHITE)
     txt(c, 48, 346, "place to work.", "Jakarta-XB", 32, LIME)
     para(c, 48, 316, 520,
-         "Growlanzo is live, founder-led and ready for paid growth. We are raising "
+         "Growlanzo is incorporated, live and launch-ready. We are raising "
          "<b>₹10 lakh</b> to make every contract safer, faster and more valuable.",
          size=11.2, leading=16.5, color=HexColor("#C8D7CD"))
 
@@ -1174,7 +1236,7 @@ def slide_closing(c, n):
 SLIDES = [
     slide_cover, slide_founder, slide_problem, slide_market, slide_solution, slide_client,
     slide_freelancer, slide_comparison, slide_uniqueness, slide_business, slide_growing,
-    slide_scaling, slide_roadmap, slide_ask, slide_funds, slide_closing,
+    slide_scaling, slide_roadmap, slide_ask, slide_money_map, slide_funds, slide_closing,
 ]
 
 
