@@ -33,7 +33,8 @@ const CARD_WIDTH = 1200;
 const CARD_HEIGHT = 630;
 // The official inverse lockup (white name, green G / "ZO", tagline) for the
 // dark card. The square mark is only a last-resort fallback.
-const LOGO_SOURCES = ['/growlanzo-full-inverse.png', '/growlanzo-wordmark-inverse.png', '/growlanzo-icon-512.png'];
+const LOGO_SOURCES = ['/growlanzo-full-inverse.png?v=16', '/growlanzo-wordmark-inverse.png?v=16', '/growlanzo-icon-512.png'];
+
 
 function resolvedLink(ctx: ReferralShareContext): string {
   const code = formatReferralCode(ctx.code);
