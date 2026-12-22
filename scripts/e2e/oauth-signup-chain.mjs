@@ -134,7 +134,7 @@ async function appFetchProfile(jwt, userId) {
 }
 
 const runId = crypto.randomBytes(4).toString('hex');
-const email = `oauth-chain.${runId}@growlancer-test.com`;
+const email = `oauth-chain.${runId}@growlanzo-test.com`;
 const password = crypto.randomBytes(18).toString('base64url');
 const displayName = `OAuth Chain ${runId}`;
 

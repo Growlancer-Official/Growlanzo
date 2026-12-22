@@ -52,7 +52,7 @@ BEGIN
   LIMIT 1;
 
   IF FOUND THEN
-    RAISE EXCEPTION 'This document is already verified on another account. Each identity document can only be verified on one Growlancer account. Contact support if you believe this is a mistake.';
+    RAISE EXCEPTION 'This document is already verified on another account. Each identity document can only be verified on one growlanzo account. Contact support if you believe this is a mistake.';
   END IF;
 
   RETURN NEW;

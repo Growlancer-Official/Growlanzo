@@ -503,7 +503,7 @@ async function auditOne(browser, route, device, storageState) {
     // only after hydration still means a light flash on a dark screen.
     await context.addInitScript((theme) => {
       try {
-        window.localStorage.setItem('growlancer-theme', theme);
+        window.localStorage.setItem('growlanzo-theme', theme);
         document.addEventListener('DOMContentLoaded', () => {
           window.__themeAtDomReady = document.documentElement.classList.contains('dark');
         });
@@ -601,7 +601,7 @@ async function auditOne(browser, route, device, storageState) {
         colorScheme: document.documentElement.style.colorScheme,
         stored: (() => {
           try {
-            return window.localStorage.getItem('growlancer-theme');
+            return window.localStorage.getItem('growlanzo-theme');
           } catch (err) {
             return `unreadable: ${err && err.message}`;
           }

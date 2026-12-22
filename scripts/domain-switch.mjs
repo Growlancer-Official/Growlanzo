@@ -38,7 +38,7 @@ const resolve4 = promisify(dns.resolve4);
 const resolveCname = promisify(dns.resolveCname);
 
 const PROJECT_REF = 'zttwsjehcgaicziqyxpq';
-const OLD_ORIGIN = 'https://growlancer.vercel.app'; // must keep working throughout
+const OLD_ORIGIN = 'https://growlanzo.vercel.app'; // must keep working throughout
 const APP_NAME_HINT = 'Growlanzo';
 
 const [, , rawDomain, mode = '--check'] = process.argv;
@@ -132,7 +132,7 @@ async function check() {
   record('www reaches the app', wwwOk, wwwRes.error ? wwwRes.error : `HTTP ${wwwRes.status} → ${wwwRes.finalUrl}`);
 
   // 6. the old origin should keep serving (alias, never cut it off early).
-  //    The original Vercel origin (growlancer.vercel.app) may have been retired
+  //    The original Vercel origin (growlanzo.vercel.app) may have been retired
   //    or renamed, so a non-200 here is a WARNING, not a blocker — the new
   //    domain is what matters for the auth email links.
   const old = await get(OLD_ORIGIN + '/');

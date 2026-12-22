@@ -21,7 +21,7 @@ export interface LogoutNotice {
   at: number;
 }
 
-const KEY = 'growlancer_logout_notice';
+const KEY = 'growlanzo_logout_notice';
 
 /**
  * How long the notice stays believable. Long enough to survive the redirect

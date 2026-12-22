@@ -199,7 +199,7 @@ export function AuthCallbackPage() {
               (searchParams.get('provider') as OAuthProvider | null) ||
               (hashParams.get('provider') as OAuthProvider | null) ||
               (readOAuthAttempt()?.provider as OAuthProvider | undefined) ||
-              (localStorage.getItem('growlancer_oauth_provider') as OAuthProvider | null);
+              (localStorage.getItem('growlanzo_oauth_provider') as OAuthProvider | null);
             const attempted =
               attemptedRaw === 'github' || attemptedRaw === 'linkedin_oidc' ? attemptedRaw : null;
             devLog('[AuthCallback] duplicate email — account already exists', {
@@ -223,7 +223,7 @@ export function AuthCallbackPage() {
               searchParams.get('provider') ||
               hashParams.get('provider') ||
               readOAuthAttempt()?.provider ||
-              localStorage.getItem('growlancer_oauth_provider');
+              localStorage.getItem('growlanzo_oauth_provider');
             const failure = describeOAuthFailure({
               provider: providerId,
               error,
@@ -432,7 +432,7 @@ export function AuthCallbackPage() {
         // returns email_confirmed_at once Supabase has actually confirmed it.
         // OAuth providers (github/linkedin) auto-confirm the email at account
         // creation, so the gate only applies to email/password signups.
-        const storedOAuthProvider = localStorage.getItem('growlancer_oauth_provider') || '';
+        const storedOAuthProvider = localStorage.getItem('growlanzo_oauth_provider') || '';
         const authProvider = (authUser?.app_metadata?.provider as string | undefined) || storedOAuthProvider;
         const isProviderOAuth =
           authProvider === 'github' || authProvider === 'linkedin_oidc';
@@ -564,7 +564,7 @@ export function AuthCallbackPage() {
           // redirect can. Without it, an account whose identities were ever
           // auto-linked was blocked from its OWN provider forever.
           const attemptedProviderRaw = (readOAuthAttempt()?.provider ??
-            localStorage.getItem('growlancer_oauth_provider')) as OAuthProvider | null;
+            localStorage.getItem('growlanzo_oauth_provider')) as OAuthProvider | null;
           const usedProviderHint = isSupportedOAuthProvider(attemptedProviderRaw)
             ? attemptedProviderRaw
             : null;
@@ -654,12 +654,12 @@ export function AuthCallbackPage() {
         // people who still have onboarding to do — see the fast path at the end.
 
         // 🆕 Read saved role from localStorage (preserved during OAuth signup)
-        const savedRole = localStorage.getItem('growlancer_oauth_role');
+        const savedRole = localStorage.getItem('growlanzo_oauth_role');
         const oauthRole = (savedRole === 'freelancer' || savedRole === 'client') ? savedRole : 'freelancer';
         if (savedRole) {
-          localStorage.removeItem('growlancer_oauth_role');
+          localStorage.removeItem('growlanzo_oauth_role');
         }
-        localStorage.removeItem('growlancer_oauth_provider');
+        localStorage.removeItem('growlanzo_oauth_provider');
         // The provider round-trip completed — drop the unanswered-sign-in
         // breadcrumb so no return notice can fire after a success.
         clearOAuthAttempt();
@@ -693,7 +693,7 @@ export function AuthCallbackPage() {
             !oauthEmail || /@users\.noreply\.github\.com$/i.test(oauthEmail);
           if (hiddenEmail) {
             const attemptedRaw =
-              (localStorage.getItem('growlancer_oauth_provider') as OAuthProvider | null) ||
+              (localStorage.getItem('growlanzo_oauth_provider') as OAuthProvider | null) ||
               ((authProvider as OAuthProvider | undefined) ?? null);
             const attempted: OAuthProvider =
               attemptedRaw === 'linkedin_oidc' ? 'linkedin_oidc' : 'github';
@@ -811,7 +811,7 @@ export function AuthCallbackPage() {
             Number.isFinite(createdAtMs) && Date.now() - createdAtMs < SIGNUP_EMAIL_WINDOW_MS;
           // One send per account, ever — a reload, a retry or a second tab must
           // not turn a signup into three welcome emails.
-          const sentKey = `growlancer_welcome_sent_${authUser.id}`;
+          const sentKey = `growlanzo_welcome_sent_${authUser.id}`;
           if (isNewAccount && !localStorage.getItem(sentKey)) {
             localStorage.setItem(sentKey, '1');
             const name =

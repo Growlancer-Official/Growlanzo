@@ -1,5 +1,5 @@
 -- ────────────────────────────────────────────────────────────────────────────
--- GROWLANCER — Close PII data leak + admin_users public write hole
+-- growlanzo — Close PII data leak + admin_users public write hole
 -- Date: 2026-12-15
 --
 -- Fix 1: `profiles` — anon (kisi bhi bina-login visitor ko) email + phone

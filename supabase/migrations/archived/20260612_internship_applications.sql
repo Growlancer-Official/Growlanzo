@@ -1,4 +1,4 @@
--- Growlancer Internship Applications
+-- growlanzo Internship Applications
 -- Stores applications submitted through the internships page
 -- Run this migration to create the backing table
 

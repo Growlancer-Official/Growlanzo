@@ -5,7 +5,7 @@
 -- POLICY (founder instruction, 21 Oct 2026 — §2 of the MVP master prompt):
 --   * The client pays ONLY the agreed project/service amount. No platform
 --     commission is added at checkout.
---   * Growlancer's 5 % is deducted from the freelancer's eligible gross when
+--   * growlanzo's 5 % is deducted from the freelancer's eligible gross when
 --     the earnings are actually RELEASED (earned), never at funding time.
 --   * Freelancer net = released gross − 5 %. Tips are part of the released
 --     pool today, so they are commissionable; that treatment is flagged for
@@ -52,7 +52,7 @@ REVOKE ALL ON FUNCTION public.platform_commission(NUMERIC) FROM PUBLIC, anon, au
 GRANT EXECUTE ON FUNCTION public.platform_commission(NUMERIC) TO service_role;
 
 COMMENT ON FUNCTION public.platform_commission(NUMERIC) IS
-  'Growlancer commission: 5% of the released freelancer gross. Never added to the client checkout.';
+  'growlanzo commission: 5% of the released freelancer gross. Never added to the client checkout.';
 
 -- ────────────────────────────────────────────────────────────────────────────
 -- 1) _release_escrow_internal — mechanics only, NO end-user auth check.

@@ -1,7 +1,7 @@
 -- ═══════════════════════════════════════════════════════════════════
 -- Category-first matching: add categories column to freelancer_profiles
 --
--- Growlancer runs on 145 top-level categories. Freelancers select the
+-- growlanzo runs on 145 top-level categories. Freelancers select the
 -- categories they work in, and AI matching scores on category overlap
 -- (skills remain free-text, self-added by freelancers/clients).
 -- ═══════════════════════════════════════════════════════════════════

@@ -1,5 +1,5 @@
 -- 20261028000000_fund_escrow_from_wallet.sql
--- Fund escrow from the client's Growlancer wallet (added via wallet top-up).
+-- Fund escrow from the client's growlanzo wallet (added via wallet top-up).
 --
 -- Runs the ENTIRE financial operation in ONE SECURITY DEFINER transaction:
 --   ownership check → amount recompute (contract / milestones, server-side) →

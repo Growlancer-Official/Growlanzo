@@ -2,7 +2,7 @@
 // → logout), driven in a real browser against a real backend session.
 //
 //   node scripts/e2e/auth-lifecycle.mjs --base=http://127.0.0.1:4174
-//   node scripts/e2e/auth-lifecycle.mjs --base=https://growlancer.vercel.app --role=client
+//   node scripts/e2e/auth-lifecycle.mjs --base=https://growlanzo.vercel.app --role=client
 //
 // WHY THIS EXISTS (and how it differs from its neighbours):
 //   auth-flows.mjs        → the LOGGED-OUT surface (redirects, provider buttons)
@@ -499,7 +499,7 @@ async function runStaleSession(browser) {
 async function runOnboardingGate(browser) {
   console.log('\n─── onboarding gate (throwaway account) ───');
   const runId = crypto.randomBytes(4).toString('hex');
-  const email = `auth-lifecycle.${runId}@growlancer-test.com`;
+  const email = `auth-lifecycle.${runId}@growlanzo-test.com`;
   const password = crypto.randomBytes(18).toString('base64url');
   const svc = { Authorization: `Bearer ${SERVICE_KEY}`, apikey: SERVICE_KEY, 'Content-Type': 'application/json' };
   let userId = null;

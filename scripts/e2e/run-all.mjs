@@ -135,7 +135,7 @@ async function leftoverAudit() {
     return out;
   };
   const users = await listAuthUsers();
-  const disposable = users.filter((u) => /^(sweep|scale)\./i.test(u.email || '') && (u.email || '').endsWith('@growlancer-test.com'));
+  const disposable = users.filter((u) => /^(sweep|scale)\./i.test(u.email || '') && (u.email || '').endsWith('@growlanzo-test.com'));
   const projects = await get('/rest/v1/projects?select=id,title&title=like.TEST E2E*');
   const contracts = await get('/rest/v1/contracts?select=id&status=eq.pending_freelancer&created_at=gte.' + encodeURIComponent(new Date(Date.now() - 3600e3).toISOString()));
   const wallets = await get('/rest/v1/wallets?select=user_id&balance=gt.0&updated_at=gte.' + encodeURIComponent(new Date(Date.now() - 3600e3).toISOString()));

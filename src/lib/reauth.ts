@@ -18,7 +18,7 @@
 import { supabase } from './supabase';
 
 export const REAUTH_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
-export const REAUTH_KEY = 'growlancer_reauth_verified_at';
+export const REAUTH_KEY = 'growlanzo_reauth_verified_at';
 export const OTP_ATTEMPT_LIMIT = 5;
 export const OTP_RESEND_COOLDOWN_S = 30;
 

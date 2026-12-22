@@ -61,8 +61,8 @@ BEGIN
   -- ═══ PORTFOLIO ITEMS (using correct column names) ═══
   INSERT INTO portfolio_items (user_id, title, description, project_url, technologies_used, created_at)
   VALUES
-    ('3baa9544-29db-4c17-8b81-812a61921d5c', 'E-Commerce SaaS Platform', 'Built a complete multi-vendor e-commerce platform with real-time inventory, payment processing, and admin dashboard.', 'https://demo.growlancer.com/ecommerce', ARRAY['React', 'Node.js', 'PostgreSQL', 'Stripe'], now()),
-    ('3baa9544-29db-4c17-8b81-812a61921d5c', 'Healthcare Analytics Dashboard', 'Real-time healthcare analytics platform for hospital management. Tracks patient flow and treatment outcomes.', 'https://demo.growlancer.com/healthcare', ARRAY['React', 'D3.js', 'Python', 'FastAPI'], now()),
+    ('3baa9544-29db-4c17-8b81-812a61921d5c', 'E-Commerce SaaS Platform', 'Built a complete multi-vendor e-commerce platform with real-time inventory, payment processing, and admin dashboard.', 'https://demo.growlanzo.com/ecommerce', ARRAY['React', 'Node.js', 'PostgreSQL', 'Stripe'], now()),
+    ('3baa9544-29db-4c17-8b81-812a61921d5c', 'Healthcare Analytics Dashboard', 'Real-time healthcare analytics platform for hospital management. Tracks patient flow and treatment outcomes.', 'https://demo.growlanzo.com/healthcare', ARRAY['React', 'D3.js', 'Python', 'FastAPI'], now()),
     ('e3048ee4-703d-48a0-831d-b74cb166c53e', 'Fintech Mobile App Redesign', 'Redesigned a banking mobile app used by 500K+ users. Improved task completion rate by 35%.', 'https://dribbble.com/shots/fintech', ARRAY['Figma', 'Prototyping', 'User Research'], now())
   ON CONFLICT DO NOTHING;
 

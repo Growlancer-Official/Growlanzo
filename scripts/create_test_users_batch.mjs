@@ -25,7 +25,7 @@
 import { readFileSync } from 'fs';
 
 // ── CONFIG ──────────────────────────────────────────────────────────────────
-const TEST_EMAIL_DOMAIN = 'growlancer-test.com';
+const TEST_EMAIL_DOMAIN = 'growlanzo-test.com';
 const TEST_PASSWORD = 'Test@1234';
 
 // Same alphabet as src/lib/referralCode.ts. Seeding with `p_referral_code: null`

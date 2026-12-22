@@ -142,7 +142,7 @@ export function AIChatSupport({
   // KEY ISOLATION: AI Assistant and AI Support are DIFFERENT chats and must
   // never share history. The key includes both the role (freelancer/client)
   // and the mode (assistant vs support) so the two never cross-contaminate.
-  const CHAT_STORAGE_KEY = useCallback((uid: string) => `growlancer_ai_chat_v2_${context}_${chatMode}_${uid}`, [context, chatMode]);
+  const CHAT_STORAGE_KEY = useCallback((uid: string) => `growlanzo_ai_chat_v2_${context}_${chatMode}_${uid}`, [context, chatMode]);
 
   useEffect(() => {
     if (!user) return;

@@ -42,7 +42,7 @@ const LOGIN = readSource('src/components/LoginModal.tsx');
 const EMAIL_SERVICE = readSource('src/lib/emailNotificationService.ts');
 const EMAIL_FUNCTION = readSource('supabase/functions/email-notifications/index.ts');
 
-const KEY = 'growlancer_logout_notice';
+const KEY = 'growlanzo_logout_notice';
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -172,7 +172,7 @@ describe('a new account hears about it in real time', () => {
     expect(CALLBACK).toContain('const SIGNUP_EMAIL_WINDOW_MS = 5 * 60 * 1000');
     expect(CALLBACK).toMatch(/Date\.now\(\) - createdAtMs < SIGNUP_EMAIL_WINDOW_MS/);
     // …and a reload / second tab must not duplicate the send.
-    expect(CALLBACK).toMatch(/const sentKey = `growlancer_welcome_sent_\$\{authUser\.id\}`/);
+    expect(CALLBACK).toMatch(/const sentKey = `growlanzo_welcome_sent_\$\{authUser\.id\}`/);
     expect(CALLBACK).toMatch(/!localStorage\.getItem\(sentKey\)/);
   });
 

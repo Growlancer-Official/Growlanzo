@@ -1,4 +1,4 @@
--- Growlancer Internship Applications - Add new fields for enhanced application form
+-- growlanzo Internship Applications - Add new fields for enhanced application form
 -- This migration adds columns needed by the Career/Jobs page application form
 
 ALTER TABLE public.internship_applications

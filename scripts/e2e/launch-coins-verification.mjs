@@ -36,7 +36,7 @@ if (!URL || !ANON || !SERVICE) {
   process.exit(1);
 }
 
-const DOMAIN = 'growlancer-test.com';
+const DOMAIN = 'growlanzo-test.com';
 const PW = 'Test@1234';
 const KEEP = process.argv.includes('--keep');
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -180,7 +180,7 @@ async function runContract({ client, freelancer, amount, title }) {
   console.log(`Target: ${URL}\n`);
 
   // Clean leftovers from interrupted runs.
-  const stale = (await listAuthUsers()).filter((u) => /^launch\..*@growlancer-test\.com$/i.test(u.email || ''));
+  const stale = (await listAuthUsers()).filter((u) => /^launch\..*@growlanzo-test\.com$/i.test(u.email || ''));
   for (const u of stale) {
     await adminRpc('delete_user_all_data', { p_user_id: u.id });
   }
@@ -344,7 +344,7 @@ async function runContract({ client, freelancer, amount, title }) {
         if (r.status < 300) break;
       }
     }
-    const left = (await listAuthUsers()).filter((x) => /^launch\..*@growlancer-test\.com$/i.test(x.email || ''));
+    const left = (await listAuthUsers()).filter((x) => /^launch\..*@growlanzo-test\.com$/i.test(x.email || ''));
     check('all launch probe accounts removed', left.length === 0, left.map((x) => x.email));
   } else {
     console.log('\n--keep: disposable accounts left in place for manual UI review.');

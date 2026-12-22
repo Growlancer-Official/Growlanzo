@@ -11,7 +11,7 @@
 # ============================================================================
 set -euo pipefail
 
-PROJECT_REF="zttwsjehcgaicziqyxpq"   # Growlancer production project
+PROJECT_REF="zttwsjehcgaicziqyxpq"   # growlanzo production project
 
 echo "==> [1/2] Applying pending migrations to production..."
 supabase db push --linked

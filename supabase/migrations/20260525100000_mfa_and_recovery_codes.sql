@@ -1,4 +1,4 @@
--- Growlancer Two-Factor Authentication (2FA) System
+-- growlanzo Two-Factor Authentication (2FA) System
 -- Extends Supabase Auth MFA with recovery codes and user settings
 
 -- 26. USER_MFA_SETTINGS

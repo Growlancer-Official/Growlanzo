@@ -122,7 +122,7 @@ if (!ANON_KEY) {
     } else if (enabled) {
       const bogus = providerUrl.replace(
         encodeURIComponent(`${SUPABASE_URL}/auth/v1/callback`),
-        encodeURIComponent('https://growlancer-probe.invalid/callback')
+        encodeURIComponent('https://growlanzo-probe.invalid/callback')
       );
       if (bogus === providerUrl) {
         console.log('  3. SKIPPED  — could not build the negative-control URL');

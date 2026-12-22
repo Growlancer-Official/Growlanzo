@@ -36,7 +36,7 @@
 -- 4. `cancel_funded_contest` — the only funded exit: refunds the whole escrow
 --    to the client, rejects the open entries and cancels the contest.
 -- 5. `site_origin()` — one DB-side origin for generated links. Contest
---    certificates were written with `https://growlancer.vercel.app/...`, which
+--    certificates were written with `https://growlanzo.vercel.app/...`, which
 --    now 404s on production (the custom domain serves the app). It reads the
 --    `app.site_url` database setting when the domain moves again.
 -- 6. Backfill the legacy certificate URLs and close the last public bucket.
@@ -597,7 +597,7 @@ COMMENT ON FUNCTION public.cancel_funded_contest(uuid) IS
 UPDATE public.skill_certifications
    SET certificate_url = public.site_origin() || '/verify-certificate/' || verification_code
  WHERE verification_code IS NOT NULL
-   AND certificate_url ~ '^https://growlancer\.vercel\.app/verify-certificate/';
+   AND certificate_url ~ '^https://growlanzo\.vercel\.app/verify-certificate/';
 
 -- Certificate PDFs are private documents. The admin uploader now stores the
 -- storage path and renders/sends a short-lived signed URL (see admin-data).

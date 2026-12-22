@@ -5,7 +5,7 @@
 --   1. get_public_platform_metrics() now returns a 'memberCount' that counts
 --      only living profiles that still have an auth.user row (i.e. can still
 --      sign in). This excludes the two pre-existing ghost profiles
---      (pemin@growlancer.com, piveme@growlancer.com) whose auth.users row is
+--      (pemin@growlanzo.com, piveme@growlanzo.com) whose auth.users row is
 --      gone but whose profiles/profiles_private rows still exist, and it
 --      excludes any future orphan too — so the homepage/About member card is
 --      never inflated by an orphan again.

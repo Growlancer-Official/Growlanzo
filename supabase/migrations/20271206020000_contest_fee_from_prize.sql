@@ -184,7 +184,7 @@ BEGIN
         (v_sub.freelancer_id, v_contest.title, 'expert', 100, 100, v_code, NULL, NOW(),
          'achievement', 'active',
          jsonb_build_object('contest_id', p_contest_id, 'submission_id', v_sub.id, 'place', 1, 'prize', v_amount, 'gross_prize', v_gross, 'platform_fee', v_fee, 'contest_title', v_contest.title),
-         v_recipient, '', 'https://growlancer.vercel.app/verify-certificate/' || v_code);
+         v_recipient, '', 'https://growlanzo.vercel.app/verify-certificate/' || v_code);
       v_codes := v_codes || jsonb_build_object('submission_id', v_sub.id, 'place', 1, 'code', v_code);
     EXCEPTION WHEN OTHERS THEN NULL; END;
   END IF;
@@ -233,7 +233,7 @@ BEGIN
           (v_sub.freelancer_id, v_contest.title, 'advanced', 100, 100, v_code, NULL, NOW(),
            'achievement', 'active',
            jsonb_build_object('contest_id', p_contest_id, 'submission_id', v_sub.id, 'place', 2, 'prize', v_amount, 'gross_prize', v_gross, 'platform_fee', v_fee, 'contest_title', v_contest.title),
-           v_recipient, '', 'https://growlancer.vercel.app/verify-certificate/' || v_code);
+           v_recipient, '', 'https://growlanzo.vercel.app/verify-certificate/' || v_code);
         v_codes := v_codes || jsonb_build_object('submission_id', v_sub.id, 'place', 2, 'code', v_code);
       EXCEPTION WHEN OTHERS THEN NULL; END;
     END IF;
@@ -283,7 +283,7 @@ BEGIN
           (v_sub.freelancer_id, v_contest.title, 'intermediate', 100, 100, v_code, NULL, NOW(),
            'achievement', 'active',
            jsonb_build_object('contest_id', p_contest_id, 'submission_id', v_sub.id, 'place', 3, 'prize', v_amount, 'gross_prize', v_gross, 'platform_fee', v_fee, 'contest_title', v_contest.title),
-           v_recipient, '', 'https://growlancer.vercel.app/verify-certificate/' || v_code);
+           v_recipient, '', 'https://growlanzo.vercel.app/verify-certificate/' || v_code);
         v_codes := v_codes || jsonb_build_object('submission_id', v_sub.id, 'place', 3, 'code', v_code);
       EXCEPTION WHEN OTHERS THEN NULL; END;
     END IF;

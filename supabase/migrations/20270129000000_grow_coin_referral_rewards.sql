@@ -544,7 +544,7 @@ BEGIN
   INSERT INTO public.notifications (user_id, type, title, message, action_url, metadata)
   VALUES (
     p_user_id, 'system', 'You earned 20 Grow Coins',
-    'Your first project on Growlancer is complete. 20 Grow Coins (worth Rs 20) were added to your balance.',
+    'Your first project on growlanzo is complete. 20 Grow Coins (worth Rs 20) were added to your balance.',
     '/referrals',
     jsonb_build_object('coins', v_bonus, 'milestone', 'first_project')
   );
@@ -1112,7 +1112,7 @@ AS $$
   )
   SELECT
     r.rnk AS rank,
-    COALESCE(NULLIF(trim(p.name), ''), 'Growlancer member') AS display_name,
+    COALESCE(NULLIF(trim(p.name), ''), 'growlanzo member') AS display_name,
     p.avatar AS avatar,
     r.referrals,
     (auth.uid() IS NOT NULL AND auth.uid() = r.user_id) AS is_self

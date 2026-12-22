@@ -2,7 +2,7 @@
 -- 20261216000003_browser_marker_email_check.sql
 -- =============================================================================
 -- Lets the client validate that the email recorded in the same-browser marker
--- (growlancer_browser_account_v1) STILL has a real account. If the user deleted
+-- (growlanzo_browser_account_v1) STILL has a real account. If the user deleted
 -- that account, the client clears the stale marker and stops showing the
 -- "Account already exists on this browser" banner for unrelated signups.
 --

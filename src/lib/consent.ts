@@ -50,13 +50,13 @@ export interface ConsentPreferences {
  */
 export const CONSENT_VERSION = 2;
 
-export const CONSENT_STORAGE_KEY = 'growlancer_consent';
+export const CONSENT_STORAGE_KEY = 'growlanzo_consent';
 
 /** Fired on the window when the visitor asks to reopen the preferences panel. */
-export const CONSENT_OPEN_EVENT = 'growlancer:open-cookie-preferences';
+export const CONSENT_OPEN_EVENT = 'growlanzo:open-cookie-preferences';
 
 /** Fired on the window when a choice is saved or cleared (same tab). */
-export const CONSENT_CHANGED_EVENT = 'growlancer:consent-changed';
+export const CONSENT_CHANGED_EVENT = 'growlanzo:consent-changed';
 
 function storageAvailable(): boolean {
   try {

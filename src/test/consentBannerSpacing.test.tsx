@@ -80,7 +80,7 @@ describe('CookieConsent reserves space for full-height sidebars', () => {
   it('reserves nothing when consent was already stored', async () => {
     // Shape mirrors writeConsent(): the two real categories plus the version.
     localStorage.setItem(
-      'growlancer_consent',
+      'growlanzo_consent',
       JSON.stringify({
         necessary: true,
         analytics: true,

@@ -6,7 +6,7 @@
 -- sends nothing. The real user is left waiting for a confirmation email
 -- that never arrives. This RPC lets the signup form catch the duplicate
 -- BEFORE calling auth.signup() and show the friendly
--- "This email is already used professionally on Growlancer" message.
+-- "This email is already used professionally on growlanzo" message.
 --
 -- Security notes:
 --   • SECURITY DEFINER + locked search_path (auth.users is not readable by

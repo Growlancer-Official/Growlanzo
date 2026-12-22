@@ -6,7 +6,7 @@
 // ────────────────────────────────────────────────────────────────────────────
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const COMMUNITY = process.argv[2] || '/tmp/growlancer/disposable.txt';
+const COMMUNITY = process.argv[2] || '/tmp/growlanzo/disposable.txt';
 const CLIENT_LIST = 'src/lib/disposableEmails.ts';
 const OUT = 'supabase/migrations/20261215000002_comprehensive_disposable_blocklist.sql';
 

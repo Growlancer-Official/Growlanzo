@@ -32,8 +32,8 @@ END $$;
 DO $cron$
 BEGIN
   -- Hourly: minute 5 (staggered from the :00 cron jobs)
-  IF NOT EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'growlancer-milestone-auto-release') THEN
-    PERFORM cron.schedule('growlancer-milestone-auto-release', '5 * * * *',
+  IF NOT EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'growlanzo-milestone-auto-release') THEN
+    PERFORM cron.schedule('growlanzo-milestone-auto-release', '5 * * * *',
       $job$SELECT public.process_milestone_auto_release();$job$);
   END IF;
 END $cron$;

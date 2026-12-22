@@ -31,17 +31,17 @@ const REDIRECT_URLS = [
   // The live Vercel origin, kept so a link opened on a *.vercel.app host still
   // lands on a permitted redirect. The custom-domain entries (apex + www) are
   // DERIVED from APP_URL below — never add a domain literal here.
-  'https://growlancer.vercel.app',
-  'https://growlancer.vercel.app/auth/callback',
-  'https://growlancer.vercel.app/auth/email-confirm',
-  'https://growlancer.vercel.app/auth/callback*',
-  'https://growlancer.vercel.app/auth/email-confirm*',
+  'https://growlanzo.vercel.app',
+  'https://growlanzo.vercel.app/auth/callback',
+  'https://growlanzo.vercel.app/auth/email-confirm',
+  'https://growlanzo.vercel.app/auth/callback*',
+  'https://growlanzo.vercel.app/auth/email-confirm*',
   // Preview deployments
-  'https://growlancer-mrkhan154212s-projects.vercel.app',
-  'https://growlancer-mrkhan154212s-projects.vercel.app/auth/callback',
-  'https://growlancer-mrkhan154212s-projects.vercel.app/auth/email-confirm',
-  'https://growlancer-mrkhan154212s-projects.vercel.app/auth/callback*',
-  'https://growlancer-mrkhan154212s-projects.vercel.app/auth/email-confirm*',
+  'https://growlanzo-mrkhan154212s-projects.vercel.app',
+  'https://growlanzo-mrkhan154212s-projects.vercel.app/auth/callback',
+  'https://growlanzo-mrkhan154212s-projects.vercel.app/auth/email-confirm',
+  'https://growlanzo-mrkhan154212s-projects.vercel.app/auth/callback*',
+  'https://growlanzo-mrkhan154212s-projects.vercel.app/auth/email-confirm*',
   // Local dev
   'http://localhost:5173',
   'http://localhost:5173/auth/callback',

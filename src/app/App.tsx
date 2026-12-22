@@ -198,7 +198,7 @@ function App() {
     let raf2 = 0;
     const raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => {
-        (window as unknown as { __growlancerBootReady?: () => void }).__growlancerBootReady?.();
+        (window as unknown as { __growlanzoBootReady?: () => void }).__growlanzoBootReady?.();
       });
     });
     return () => {

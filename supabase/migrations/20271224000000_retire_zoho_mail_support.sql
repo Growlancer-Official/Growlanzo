@@ -11,8 +11,8 @@ DO $$
 BEGIN
   IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
     BEGIN
-      PERFORM cron.unschedule('growlancer-support-email-poll');
-      RAISE NOTICE 'retire_zoho_mail_support: unscheduled growlancer-support-email-poll';
+      PERFORM cron.unschedule('growlanzo-support-email-poll');
+      RAISE NOTICE 'retire_zoho_mail_support: unscheduled growlanzo-support-email-poll';
     EXCEPTION WHEN OTHERS THEN
       RAISE NOTICE 'retire_zoho_mail_support: poll job already absent (%)', SQLERRM;
     END;

@@ -6,7 +6,7 @@
  *   - payment redirect URLs (PayPal return_url / cancel_url)
  *   - AI gateway attribution headers (OpenRouter HTTP-Referer)
  *
- * Switching the production domain (e.g. growlancer.vercel.app -> growlanzo.com)
+ * Switching the production domain (e.g. growlanzo.vercel.app -> growlanzo.com)
  * is then a SECRET change, not a code change:
  *
  *   npx supabase secrets set APP_URL=https://growlanzo.com --project-ref <ref>

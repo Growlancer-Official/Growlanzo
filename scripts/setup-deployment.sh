@@ -28,11 +28,11 @@ echo ""
 echo -e "${YELLOW}[1/6] Git Configuration${NC}"
 
 REMOTE_URL=$(git remote get-url origin 2>/dev/null || echo "")
-if [[ "$REMOTE_URL" == *"Growlancer-Official/Growlancer"* ]]; then
+if [[ "$REMOTE_URL" == *"growlanzo-Official/growlanzo"* ]]; then
   echo -e "  ${GREEN}✓${NC} GitHub remote configured: $REMOTE_URL"
 else
   echo -e "  ${RED}✗${NC} GitHub remote not configured or wrong URL"
-  echo "    Run: git remote add origin https://github.com/Growlancer-Official/Growlancer.git"
+  echo "    Run: git remote add origin https://github.com/growlanzo-Official/growlanzo.git"
   exit 1
 fi
 
@@ -133,7 +133,7 @@ echo ""
 echo -e "${YELLOW}[5/6] GitHub Actions Secrets${NC}"
 
 if command -v gh &> /dev/null && gh auth status &> /dev/null; then
-  echo "  Checking required secrets for Growlancer-Official/Growlancer..."
+  echo "  Checking required secrets for growlanzo-Official/growlanzo..."
 
   SECRETS_REQUIRED=(
     "SUPABASE_PROJECT_REF"
@@ -150,7 +150,7 @@ if command -v gh &> /dev/null && gh auth status &> /dev/null; then
   done
 else
   echo -e "  ${YELLOW}!${NC} Cannot verify secrets (GitHub CLI not available)"
-  echo "    Verify manually at: https://github.com/Growlancer-Official/Growlancer/settings/secrets/actions"
+  echo "    Verify manually at: https://github.com/growlanzo-Official/growlanzo/settings/secrets/actions"
 fi
 echo ""
 
@@ -227,7 +227,7 @@ echo "     gh secret set SUPABASE_ACCESS_TOKEN --body 'YOUR_TOKEN'"
 echo "     gh secret set SUPABASE_DB_PASSWORD --body 'YOUR_DB_PASSWORD'"
 echo ""
 echo "  4. Set Vercel env vars (via dashboard):"
-echo "     https://vercel.com/growlancer-official/growlancer/settings/environment-variables"
+echo "     https://vercel.com/growlanzo-official/growlanzo/settings/environment-variables"
 echo "     Required: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_RAZORPAY_CONFIG_ID"
 echo ""
 echo "  5. Set Supabase edge function secrets:"

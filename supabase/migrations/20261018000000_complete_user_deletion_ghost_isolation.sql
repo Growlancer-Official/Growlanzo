@@ -482,7 +482,7 @@ DECLARE
   r     RECORD;
 BEGIN
   IF EXISTS (SELECT 1 FROM auth.users WHERE id = v_new)
-     AND EXISTS (SELECT 1 FROM public.profiles WHERE id = v_old AND email = 'admin@growlancer.com')
+     AND EXISTS (SELECT 1 FROM public.profiles WHERE id = v_old AND email = 'admin@growlanzo.com')
      AND NOT EXISTS (SELECT 1 FROM public.profiles WHERE id = v_new) THEN
 
     -- The target profile (v_new) does not exist yet, so rows referencing the
@@ -519,7 +519,7 @@ BEGIN
 
     -- Move the profile to the correct id (no referencing rows remain)
     UPDATE public.profiles
-       SET id = v_new, name = 'Growlancer Admin', role = 'admin'
+       SET id = v_new, name = 'growlanzo Admin', role = 'admin'
      WHERE id = v_old;
 
     -- Restore the wallet row (auto-created for normal signups; deleted above)

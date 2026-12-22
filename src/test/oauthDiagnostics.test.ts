@@ -52,18 +52,18 @@ describe('pending sign-in breadcrumb', () => {
   it('expires so an old attempt never greets someone days later', () => {
     const now = 2_000_000_000;
     window.localStorage.setItem(
-      'growlancer_oauth_pending',
+      'growlanzo_oauth_pending',
       JSON.stringify({ provider: 'github', startedAt: now - OAUTH_ATTEMPT_MAX_AGE_MS - 1 })
     );
     expect(readOAuthAttempt(now)).toBeNull();
     // …and it is cleaned up rather than lingering.
-    expect(window.localStorage.getItem('growlancer_oauth_pending')).toBeNull();
+    expect(window.localStorage.getItem('growlanzo_oauth_pending')).toBeNull();
   });
 
   it('drops an unreadable record instead of guessing', () => {
-    window.localStorage.setItem('growlancer_oauth_pending', '{not json');
+    window.localStorage.setItem('growlanzo_oauth_pending', '{not json');
     expect(readOAuthAttempt()).toBeNull();
-    window.localStorage.setItem('growlancer_oauth_pending', JSON.stringify({ provider: 42 }));
+    window.localStorage.setItem('growlanzo_oauth_pending', JSON.stringify({ provider: 42 }));
     expect(readOAuthAttempt()).toBeNull();
   });
 

@@ -23,17 +23,17 @@ describe('getCorsHeaders allowlist', () => {
       'https://www.growlanzo.com',
       // Former brand domain — accepted until its DNS redirects, so a browser
       // still sitting on the old origin keeps working through the cutover.
-      'https://growlancer.com',
-      'https://www.growlancer.com',
-      'https://growlancer.vercel.app',
+      'https://growlanzo.com',
+      'https://www.growlanzo.com',
+      'https://growlanzo.vercel.app',
       // The alias the site actually serves on today. A live CORS failure on
       // this origin left every admin-data section spinning in production.
       'https://growlanzo.vercel.app',
-      'https://growlancer-mrkhan154212s-projects.vercel.app',
+      'https://growlanzo-mrkhan154212s-projects.vercel.app',
       // Vercel preview deployment of this project (project-hash-team)
-      'https://growlancer-abc123def-mrkhan154212s-projects.vercel.app',
+      'https://growlanzo-abc123def-mrkhan154212s-projects.vercel.app',
       // Vercel branch alias of this project (project-git-branch-team)
-      'https://growlancer-git-main-mrkhan154212s-projects.vercel.app',
+      'https://growlanzo-git-main-mrkhan154212s-projects.vercel.app',
       // Same project after the rename — new slug, same team suffix
       'https://growlanzo-abc123def-mrkhan154212s-projects.vercel.app',
       // Loopback dev / E2E on ANY port — not just the default 5173
@@ -49,15 +49,15 @@ describe('getCorsHeaders allowlist', () => {
     it.each([
       'https://evil.com',
       // Lookalike: a third-party Vercel project that merely names itself
-      // growlancer-*. The team-slug suffix is required for exactly this case.
-      'https://growlancer-evil.vercel.app',
-      'https://growlancer-abc123-other-team.vercel.app',
+      // growlanzo-*. The team-slug suffix is required for exactly this case.
+      'https://growlanzo-evil.vercel.app',
+      'https://growlanzo-abc123-other-team.vercel.app',
       // The renamed slug must not widen the pattern to other teams either
       'https://growlanzo-abc123-other-team.vercel.app',
       'https://growlanzo.vercel.app.evil.com',
       // Suffix / prefix tricks must not slip past the anchored pattern
-      'https://growlancer-abc123-mrkhan154212s-projects.vercel.app.evil.com',
-      'https://evil.com/https://growlancer-abc123-mrkhan154212s-projects.vercel.app',
+      'https://growlanzo-abc123-mrkhan154212s-projects.vercel.app.evil.com',
+      'https://evil.com/https://growlanzo-abc123-mrkhan154212s-projects.vercel.app',
       'http://localhost.evil.com:5173',
       'http://127.0.0.1.evil.com:5173',
       // Non-loopback host that merely looks local

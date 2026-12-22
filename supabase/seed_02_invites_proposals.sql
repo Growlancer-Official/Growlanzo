@@ -46,7 +46,7 @@ BEGIN
     INSERT INTO notifications (user_id, type, title, message, read, created_at) VALUES
       (v_client_id, 'proposal', 'New Proposal Received', 'Demo Freelancer has submitted a proposal for Mobile App Development.', false, NOW() - INTERVAL '2 days'),
       (v_client_id, 'contract', 'Contract Active', 'Contract for E-commerce Dashboard Redesign is now active.', false, NOW() - INTERVAL '14 days'),
-      (v_client_id, 'system', 'Welcome to Growlancer', 'Welcome! Post your first project to find top freelance talent.', true, NOW() - INTERVAL '30 days');
+      (v_client_id, 'system', 'Welcome to growlanzo', 'Welcome! Post your first project to find top freelance talent.', true, NOW() - INTERVAL '30 days');
   END IF;
 
   -- Referral stats

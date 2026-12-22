@@ -1,5 +1,5 @@
 -- ====================================================================
--- GROWLANCER — ADD MISSING DATABASE TABLES & COLUMNS
+-- growlanzo — ADD MISSING DATABASE TABLES & COLUMNS
 -- Date: 2026-09-09
 --
 -- Fixes 5 frontend-backend integration gaps:

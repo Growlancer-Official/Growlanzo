@@ -39,9 +39,9 @@ if (!SUPABASE_URL || !SERVICE_KEY) {
 const H = { Authorization: `Bearer ${SERVICE_KEY}`, apikey: SERVICE_KEY, 'Content-Type': 'application/json' };
 
 const ACCOUNTS = [
-  { role: 'freelancer', email: 'e2e.freelancer@growlancer-test.com' },
-  { role: 'client', email: 'e2e.client@growlancer-test.com' },
-  { role: 'admin', email: 'e2e.admin@growlancer-test.com' },
+  { role: 'freelancer', email: 'e2e.freelancer@growlanzo-test.com' },
+  { role: 'client', email: 'e2e.client@growlanzo-test.com' },
+  { role: 'admin', email: 'e2e.admin@growlanzo-test.com' },
 ];
 
 /** Look up an auth user id by email. Returns null when the account is absent. */

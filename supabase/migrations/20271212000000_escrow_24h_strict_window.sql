@@ -412,12 +412,12 @@ GRANT EXECUTE ON FUNCTION public.auto_release_contract(UUID) TO service_role;
 -- ────────────────────────────────────────────────────────────────────────────
 DO $cron$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'growlancer-milestone-auto-release') THEN
-    PERFORM cron.schedule('growlancer-milestone-auto-release', '*/5 * * * *',
+  IF NOT EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'growlanzo-milestone-auto-release') THEN
+    PERFORM cron.schedule('growlanzo-milestone-auto-release', '*/5 * * * *',
       $job$SELECT public.process_milestone_auto_release();$job$);
   ELSE
     PERFORM cron.alter_job(
-      (SELECT jobid FROM cron.job WHERE jobname = 'growlancer-milestone-auto-release'),
+      (SELECT jobid FROM cron.job WHERE jobname = 'growlanzo-milestone-auto-release'),
       schedule := '*/5 * * * *'
     );
   END IF;
@@ -446,7 +446,7 @@ BEGIN
     RAISE EXCEPTION 'set_auto_release_hours still allows a custom window';
   END IF;
 
-  SELECT schedule INTO v_sched FROM cron.job WHERE jobname = 'growlancer-milestone-auto-release';
+  SELECT schedule INTO v_sched FROM cron.job WHERE jobname = 'growlanzo-milestone-auto-release';
   IF v_sched IS DISTINCT FROM '*/5 * * * *' THEN
     RAISE EXCEPTION 'milestone auto-release cron is not running every 5 minutes (got %)', v_sched;
   END IF;

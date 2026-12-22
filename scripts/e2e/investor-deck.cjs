@@ -46,9 +46,9 @@ const ANON = (process.env.VITE_SUPABASE_ANON_KEY || ENV.VITE_SUPABASE_ANON_KEY |
 const { sessionFor, newPage, bootAuthed } = J._internals;
 const OUT = path.resolve(__dirname, '..', '..', 'investor-pitch-deck', 'screenshots');
 const VIEWPORT = { width: 1600, height: 900 }; // exactly 16:9
-const CLIENT = 'j2.c001@growlancer-test.com';
-const FREELANCER = 'j2.f001@growlancer-test.com';
-const TEAM_CLIENT = 'j2.c002@growlancer-test.com';
+const CLIENT = 'j2.c001@growlanzo-test.com';
+const FREELANCER = 'j2.f001@growlanzo-test.com';
+const TEAM_CLIENT = 'j2.c002@growlanzo-test.com';
 
 function state() {
   try {
@@ -283,7 +283,7 @@ async function deckData() {
     ['AWS', 'Docker'],
   ];
   for (let i = 1; i <= 12; i++) {
-    const seat = idOf(`j2.t${String(i).padStart(3, '0')}@growlancer-test.com`);
+    const seat = idOf(`j2.t${String(i).padStart(3, '0')}@growlanzo-test.com`);
     if (!seat) continue;
     await J._internals.admin(`/rest/v1/freelancer_profiles?user_id=eq.${seat}`, {
       method: 'PATCH',
@@ -349,19 +349,19 @@ async function deckData() {
 // screenshots read like a real marketplace, not like a test fixture.
 async function presentable() {
   const names = {
-    'j2.c001@growlancer-test.com': 'Nova Retail Studio',
-    'j2.c002@growlancer-test.com': 'Zenith Interiors Co.',
-    'j2.c003@growlancer-test.com': 'Bluewave Logistics',
-    'j2.f001@growlancer-test.com': 'Aarav Mehta',
-    'j2.r001@growlancer-test.com': 'Ishita Rao',
-    'j2.r002@growlancer-test.com': 'Kabir Shah',
+    'j2.c001@growlanzo-test.com': 'Nova Retail Studio',
+    'j2.c002@growlanzo-test.com': 'Zenith Interiors Co.',
+    'j2.c003@growlanzo-test.com': 'Bluewave Logistics',
+    'j2.f001@growlanzo-test.com': 'Aarav Mehta',
+    'j2.r001@growlanzo-test.com': 'Ishita Rao',
+    'j2.r002@growlanzo-test.com': 'Kabir Shah',
   };
   const seats = [
     'Priya Sharma', 'Rohan Verma', 'Ananya Iyer', 'Aditya Nair', 'Meera Joshi', 'Karan Malhotra',
     'Sneha Kulkarni', 'Vikram Desai', 'Tara Menon', 'Arjun Kapoor', 'Nikhil Bose', 'Riya Sen',
   ];
   seats.forEach((name, i) => {
-    names[`j2.t${String(i + 1).padStart(3, '0')}@growlancer-test.com`] = name;
+    names[`j2.t${String(i + 1).padStart(3, '0')}@growlanzo-test.com`] = name;
   });
 
   const users = J._internals.adminRows

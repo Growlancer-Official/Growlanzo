@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
  * the AI gateway attribution header must come from ONE place:
  * `supabase/functions/_shared/site.ts`, which reads the `APP_URL` secret.
  *
- * Why this matters: switching to the custom domain (growlancer.vercel.app ->
+ * Why this matters: switching to the custom domain (growlanzo.vercel.app ->
  * growlanzo.com) must be a SECRET change, not a hunt through 12 functions.
  * Before this guard the origin was hardcoded in 12 files, the two crons sent
  * users to `growlanzo.com` while everyone else sent them to the Vercel origin,
@@ -34,7 +34,7 @@ const EDGE_FUNCTIONS = 'supabase/functions';
 const RESOLVER = `${EDGE_FUNCTIONS}/_shared/site.ts`;
 
 /**
- * Files that may legitimately contain a literal growlancer/growlanzo origin.
+ * Files that may legitimately contain a literal growlanzo origin.
  *  - `_shared/cors.ts` is a *multi*-domain allow-list by design: the Vercel
  *    origin, the apex and www all have to be accepted at once while the custom
  *    domain rolls out. That list is not "the site URL" and must not be reduced
@@ -45,10 +45,9 @@ const ALLOWED_HARDCODED = new Set([`${EDGE_FUNCTIONS}/_shared/cors.ts`, RESOLVER
 
 /**
  * A site URL — deliberately NOT matching an email address (mailto:, admin@…).
- * Covers both the Growlanzo domain and the legacy growlancer one: a hardcoded
- * origin is a bug whichever brand it carries.
+ * A hardcoded origin is a bug wherever it appears.
  */
-const SITE_URL_RE = /https:\/\/(?:www\.)?growl(?:ancer|anzo)\.(?:com|vercel\.app)/;
+const SITE_URL_RE = /https:\/\/(?:www\.)?growlanzo\.(?:com|vercel\.app)/;
 const APP_URL_ENV_RE = /Deno\.env\.get\(\s*'APP_URL'\s*\)/;
 
 /** Every .ts file under supabase/functions, keyed by repo-relative path. */
@@ -178,7 +177,7 @@ describe('site-URL single source of truth (source level)', () => {
 describe('the scan itself (negative + positive controls)', () => {
   it('flags a hardcoded site URL', () => {
     const planted = {
-      'x/index.ts': `const APP_URL = 'https://growlancer.vercel.app';`,
+      'x/index.ts': `const APP_URL = 'https://growlanzo.vercel.app';`,
       'y/index.ts': `<a href="https://www.growlanzo.com/contact">Contact</a>`,
     };
     expect(findHardcodedSiteUrls(planted)).toEqual(['x/index.ts', 'y/index.ts']);
@@ -187,7 +186,7 @@ describe('the scan itself (negative + positive controls)', () => {
   it('does NOT flag the allow-listed files', () => {
     const allowListed = {
       [`${EDGE_FUNCTIONS}/_shared/cors.ts`]: `'https://growlanzo.com',`,
-      [RESOLVER]: `export const FALLBACK_SITE_URL = 'https://growlancer.vercel.app';`,
+      [RESOLVER]: `export const FALLBACK_SITE_URL = 'https://growlanzo.vercel.app';`,
     };
     expect(findHardcodedSiteUrls(allowListed)).toEqual([]);
   });

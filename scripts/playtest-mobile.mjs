@@ -26,8 +26,8 @@ const urlMatch = envText.match(/^VITE_SUPABASE_URL\s*=\s*"?([^"\r\n]+)"?/m);
 if (!urlMatch) throw new Error('VITE_SUPABASE_URL not found in .env.local');
 const APP_URL = `http://localhost:5173`; // local dev server
 
-const FREELANCER = { email: 'playtest.freelancer@qa.growlancer.dev', pass: 'Test@1234' };
-const CLIENT = { email: 'qaclient1788624483@qa.growlancer.dev', pass: 'Test@1234' };
+const FREELANCER = { email: 'playtest.freelancer@qa.growlanzo.dev', pass: 'Test@1234' };
+const CLIENT = { email: 'qaclient1788624483@qa.growlanzo.dev', pass: 'Test@1234' };
 
 const DEVICES = [
   { name: 'iphone12', viewport: { width: 390, height: 844 }, ...devices['iPhone 12'] },

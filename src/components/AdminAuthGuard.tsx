@@ -11,7 +11,7 @@ interface AdminSession {
 
 // ── localStorage helpers ─────────────────────────────────────────────────────
 
-const ADMIN_SESSION_KEY = 'growlancer_admin_session';
+const ADMIN_SESSION_KEY = 'growlanzo_admin_session';
 
 function saveAdminSession(admin: AdminSession): void {
   try {

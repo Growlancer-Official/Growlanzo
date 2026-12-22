@@ -10,7 +10,7 @@
 // stable, non-identifying signals (UA, language, timezone, screen, platform).
 // ────────────────────────────────────────────────────────────────────────────
 
-const BROWSER_ACCOUNT_KEY = 'growlancer_browser_account_v1';
+const BROWSER_ACCOUNT_KEY = 'growlanzo_browser_account_v1';
 
 interface BrowserAccountRecord {
   /** Stable hash of the browser signals (same machine/browser profile) */

@@ -15,7 +15,7 @@ WHERE id = '22b783ec-f852-4a94-88a3-b2115955bdc4';
 UPDATE public.profiles
 SET onboarding_completed = true
 WHERE onboarding_completed = false
-  AND email LIKE '%@growlancer.test';
+  AND email LIKE '%@growlanzo.test';
 -- Step 4: Clean up remaining duplicates across ALL emails
 DELETE FROM public.profiles a
 USING public.profiles b

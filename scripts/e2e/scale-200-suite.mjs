@@ -38,7 +38,7 @@ if (!URL || !ANON || !SERVICE) {
   process.exit(1);
 }
 
-const DOMAIN = 'growlancer-test.com';
+const DOMAIN = 'growlanzo-test.com';
 const PW = 'Test@1234';
 const PREFIX = 's300';
 const FREELANCERS = 100;

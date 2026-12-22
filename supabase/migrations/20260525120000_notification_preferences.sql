@@ -1,4 +1,4 @@
--- Growlancer Notification Preferences System
+-- growlanzo Notification Preferences System
 -- Stores per-user notification channel preferences
 -- Supports email, in-app, and push notification delivery channels
 

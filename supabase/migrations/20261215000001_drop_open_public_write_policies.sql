@@ -1,5 +1,5 @@
 -- ────────────────────────────────────────────────────────────────────────────
--- GROWLANCER — Drop open PUBLIC write policies (audit check 9 findings)
+-- growlanzo — Drop open PUBLIC write policies (audit check 9 findings)
 -- Date: 2026-12-15
 --
 -- 1. razorpay_transactions."Edge function can insert razorpay transactions"

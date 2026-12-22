@@ -16,8 +16,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const APP_URL = 'http://localhost:5173';
 
-const FREELANCER = { email: 'playtest.freelancer@qa.growlancer.dev', pass: 'Test@1234' };
-const CLIENT = { email: 'qaclient1788624483@qa.growlancer.dev', pass: 'Test@1234' };
+const FREELANCER = { email: 'playtest.freelancer@qa.growlanzo.dev', pass: 'Test@1234' };
+const CLIENT = { email: 'qaclient1788624483@qa.growlanzo.dev', pass: 'Test@1234' };
 
 const PUBLIC = [
   '/', '/how-it-works', '/features', '/categories', '/pricing', '/about',

@@ -1,4 +1,4 @@
--- Growlancer Workspace Tasks & Shared Notes Tables
+-- growlanzo Workspace Tasks & Shared Notes Tables
 -- These replace the non-existent contract_shared_tasks and contract_shared_notes
 -- that the frontend was referencing via "as any" casts.
 -- Run this migration to create the actual backing tables.

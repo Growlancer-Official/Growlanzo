@@ -46,7 +46,7 @@ const ThemeContext = createContext<ThemeContextValue>(LIGHT_ONLY);
 function clearStoredPreference() {
   if (typeof window === 'undefined') return;
   try {
-    localStorage.removeItem('growlancer-theme');
+    localStorage.removeItem('growlanzo-theme');
   } catch {
     // Storage blocked (private mode) — nothing to clean up.
   }

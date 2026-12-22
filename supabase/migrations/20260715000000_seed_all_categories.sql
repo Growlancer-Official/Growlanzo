@@ -1,6 +1,6 @@
 -- ============================================================================
 -- SEED ALL MAJOR + MINOR CATEGORIES
--- Adds comprehensive categories and subcategories for the Growlancer platform
+-- Adds comprehensive categories and subcategories for the growlanzo platform
 -- ============================================================================
 
 -- First, add new MAJOR categories (beyond the existing 11)

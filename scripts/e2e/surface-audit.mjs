@@ -235,7 +235,7 @@ async function signIn(email, password) {
 }
 
 async function makeAccount(tag, role) {
-  const email = `surface.${tag}.${Date.now()}@growlancer-test.com`;
+  const email = `surface.${tag}.${Date.now()}@growlanzo-test.com`;
   const password = strongPassword();
   const id = await adminCreateUser(email, password);
   const token = await signIn(email, password);

@@ -30,7 +30,7 @@ CREATE INDEX IF NOT EXISTS idx_support_email_processed_at
 -- ─── 2. pg_cron schedule: poll every 2 minutes ───────────────────────────────
 DO $$
 DECLARE
-  v_jobname text := 'growlancer-support-email-poll';
+  v_jobname text := 'growlanzo-support-email-poll';
   v_secret text;
 BEGIN
   -- The polling function accepts CRON_SECRET (env), SUPPORT_INBOUND_SECRET (env),

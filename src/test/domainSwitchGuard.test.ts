@@ -53,7 +53,7 @@ describe('domain-switch fails closed', () => {
     expect(switcher).toContain('apex.body.includes');
     // the old origin must keep serving throughout the switch
     expect(switcher).toContain('old origin still serves');
-    expect(switcher).toContain('growlancer.vercel.app');
+    expect(switcher).toContain('growlanzo.vercel.app');
   });
 
   it('exits non-zero when the domain does not resolve at all', () => {

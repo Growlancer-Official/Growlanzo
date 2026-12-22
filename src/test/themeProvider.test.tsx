@@ -76,24 +76,24 @@ describe('ThemeProvider (light only)', () => {
   });
 
   it('deletes the retired theme preference instead of reading it', async () => {
-    localStorage.setItem('growlancer-theme', 'dark');
+    localStorage.setItem('growlanzo-theme', 'dark');
     render(
       <ThemeProvider>
         <Probe />
       </ThemeProvider>,
     );
-    await waitFor(() => expect(localStorage.getItem('growlancer-theme')).toBeNull());
+    await waitFor(() => expect(localStorage.getItem('growlanzo-theme')).toBeNull());
     expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 
   it('renders identical markup for every visitor (no hydration mismatch)', () => {
-    localStorage.setItem('growlancer-theme', 'dark');
+    localStorage.setItem('growlanzo-theme', 'dark');
     const first = renderToString(
       <ThemeProvider>
         <Probe />
       </ThemeProvider>,
     );
-    localStorage.setItem('growlancer-theme', 'light');
+    localStorage.setItem('growlanzo-theme', 'light');
     const second = renderToString(
       <ThemeProvider>
         <Probe />

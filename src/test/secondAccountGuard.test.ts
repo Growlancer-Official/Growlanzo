@@ -7,7 +7,7 @@ import {
   detectSecondAccount,
 } from '../lib/secondAccountGuard';
 
-const BROWSER_ACCOUNT_KEY = 'growlancer_browser_account_v1';
+const BROWSER_ACCOUNT_KEY = 'growlanzo_browser_account_v1';
 
 function recordAccount(email: string, fingerprint = getBrowserFingerprint(), provider?: string) {
   localStorage.setItem(

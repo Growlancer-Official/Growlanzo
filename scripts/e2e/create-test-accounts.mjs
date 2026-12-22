@@ -9,7 +9,7 @@
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY — from the environment first (CI),
 //   falling back to .env.local for local runs.
 // Optional for --rotate (GitHub CLI must be authed):
-//   GH_REPO (or it will use Growlancer-Official/Growlancer)
+//   GH_REPO (or it will use growlanzo-Official/growlanzo)
 //
 // Secrets land in `.env.e2e` (gitignored) and, with --rotate, as GitHub
 // Actions secrets: E2E_FREELANCER_EMAIL/_PASSWORD, E2E_CLIENT_EMAIL/_PASSWORD,
@@ -22,7 +22,7 @@ import { execSync } from 'node:child_process';
 const ROOT = process.cwd();
 const ENV_LOCAL = path.join(ROOT, '.env.local');
 const ENV_E2E = path.join(ROOT, '.env.e2e');
-const REPO = process.env.GH_REPO || 'Growlancer-Official/Growlancer';
+const REPO = process.env.GH_REPO || 'growlanzo-Official/growlanzo';
 
 function readEnvKey(file, key) {
   if (!fs.existsSync(file)) return null;
@@ -42,9 +42,9 @@ if (!SUPABASE_URL || !SERVICE_KEY) {
 const H = { Authorization: `Bearer ${SERVICE_KEY}`, apikey: SERVICE_KEY, 'Content-Type': 'application/json' };
 
 const ACCOUNTS = [
-  { role: 'freelancer', email: 'e2e.freelancer@growlancer-test.com', name: 'E2E Freelancer' },
-  { role: 'client', email: 'e2e.client@growlancer-test.com', name: 'E2E Client' },
-  { role: 'admin', email: 'e2e.admin@growlancer-test.com', name: 'E2E Admin' },
+  { role: 'freelancer', email: 'e2e.freelancer@growlanzo-test.com', name: 'E2E Freelancer' },
+  { role: 'client', email: 'e2e.client@growlanzo-test.com', name: 'E2E Client' },
+  { role: 'admin', email: 'e2e.admin@growlanzo-test.com', name: 'E2E Admin' },
 ];
 
 function strongPassword() {

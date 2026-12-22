@@ -46,9 +46,9 @@ const env = loadEnv();
 const SUPABASE_URL = (env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
 const ANON_KEY = env.VITE_SUPABASE_ANON_KEY || '';
 
-const TEST_EMAIL = 'freelancer-1.test@growlancer-test.com';
+const TEST_EMAIL = 'freelancer-1.test@growlanzo-test.com';
 const TEST_PASSWORD = 'Test@1234';
-const CLIENT_EMAIL = 'client-1.test@growlancer-test.com';
+const CLIENT_EMAIL = 'client-1.test@growlanzo-test.com';
 
 const results = [];
 let passed = 0;

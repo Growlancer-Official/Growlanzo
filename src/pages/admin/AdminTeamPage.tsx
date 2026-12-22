@@ -226,9 +226,9 @@ export function AdminTeamPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin2@growlancer.com"
+                placeholder="admin2@growlanzo.com"
                 autoComplete="off"
-                className="w-full px-4 py-2.5 bg-slate-800/60 rounded-xl border border-white/5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" aria-label="admin2@growlancer.com" />
+                className="w-full px-4 py-2.5 bg-slate-800/60 rounded-xl border border-white/5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" aria-label="admin2@growlanzo.com" />
             </div>
             <div>
               <label htmlFor="admin-team-password" className="block text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">

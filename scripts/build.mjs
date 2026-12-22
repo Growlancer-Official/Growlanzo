@@ -114,7 +114,7 @@ const THEME_FOUC_GUARD = `<!-- __theme_guard_marker__ -->
     root.classList.remove('dark');
     root.style.colorScheme = 'light';
     try {
-      localStorage.removeItem('growlancer-theme');
+      localStorage.removeItem('growlanzo-theme');
     } catch (e) {
       // Storage blocked (private mode) — nothing to clean up.
     }
@@ -136,7 +136,7 @@ const THEME_FOUC_GUARD = `<!-- __theme_guard_marker__ -->
  *
  * Clearing #root makes vike-react take its `createRoot` path (it hydrates only
  * when #root is non-empty) and the overlay covers the gap until App.tsx calls
- * `window.__growlancerBootReady`.
+ * `window.__growlanzoBootReady`.
  */
 const BOOT_SPLASH_HTML = `<!-- __boot_splash_marker__ -->
 <style>
@@ -191,7 +191,7 @@ const BOOT_SPLASH_HTML = `<!-- __boot_splash_marker__ -->
         if (div.parentNode) div.parentNode.removeChild(div);
       }, 350);
     };
-    window.__growlancerBootReady = hide;
+    window.__growlanzoBootReady = hide;
     // Safety net: never trap the user behind the overlay if boot fails.
     window.setTimeout(hide, 15000);
   })();

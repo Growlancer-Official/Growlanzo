@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════
--- GROWLANCER — TWO-STEP VERIFICATION (email → PAN-only) + CLIENT BUSINESS
+-- growlanzo — TWO-STEP VERIFICATION (email → PAN-only) + CLIENT BUSINESS
 --
 -- 1. PAN rows no longer need a scanned image — the kyc-submit engine verifies
 --    the PAN number server-side. Document images become optional (kept only

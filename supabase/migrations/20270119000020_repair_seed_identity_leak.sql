@@ -7,7 +7,7 @@
 --   and returns the first page of users, so the script's `users[0]` was a real
 --   person. The seed therefore took its "account already exists" branch and ran
 --   `PUT /auth/v1/admin/users/<real user id>` (password reset) and
---   `create_user_profile(<real user id>, 'e2e.admin@growlancer-test.com',
+--   `create_user_profile(<real user id>, 'e2e.admin@growlanzo-test.com',
 --   'E2E Admin', 'admin')` against that account instead of creating the test
 --   account. No E2E account was ever created, which is why the authenticated
 --   audit's login step got 400 for all three roles and the teardown reported
@@ -18,7 +18,7 @@
 --   profiles.name              'E2E Admin'
 --   profiles.name_changed_at   2026-09-25T09:57:52.862802Z (= one second into the
 --                              seed step of that CI run)
---   profiles_private.email     'e2e.admin@growlancer-test.com'
+--   profiles_private.email     'e2e.admin@growlanzo-test.com'
 --   auth.users.updated_at      2026-09-25 (the seed's password write)
 --   auth.users.raw_user_meta_data carries no `name`, so the app's own signup
 --                              rule (user_metadata.name → email local part)
@@ -49,7 +49,7 @@ BEGIN
   SELECT array_agg(pp.id) INTO v_ids
     FROM public.profiles_private pp
     JOIN auth.users u ON u.id = pp.id
-   WHERE lower(pp.email) LIKE 'e2e.%@growlancer-test.com'
+   WHERE lower(pp.email) LIKE 'e2e.%@growlanzo-test.com'
      AND lower(u.email) <> lower(pp.email);
 
   IF v_ids IS NULL THEN
@@ -94,7 +94,7 @@ BEGIN
   SELECT count(*) INTO v_leaks
     FROM public.profiles_private pp
     JOIN auth.users u ON u.id = pp.id
-   WHERE lower(pp.email) LIKE 'e2e.%@growlancer-test.com'
+   WHERE lower(pp.email) LIKE 'e2e.%@growlanzo-test.com'
      AND lower(u.email) <> lower(pp.email);
   IF v_leaks <> 0 THEN
     RAISE EXCEPTION 'seed identity leak: % profile(s) still carry a seeded address on a different auth identity', v_leaks;
@@ -104,7 +104,7 @@ BEGIN
     FROM public.profiles p
     JOIN auth.users u ON u.id = p.id
    WHERE p.name IN ('E2E Freelancer', 'E2E Client', 'E2E Admin')
-     AND lower(u.email) NOT LIKE 'e2e.%@growlancer-test.com';
+     AND lower(u.email) NOT LIKE 'e2e.%@growlanzo-test.com';
   IF v_leaks <> 0 THEN
     RAISE EXCEPTION 'seed identity leak: % real profile(s) still carry a seeded name', v_leaks;
   END IF;

@@ -44,7 +44,7 @@ const supabaseClient: SupabaseClient<Database> = createClient<Database>(supabase
   },
   global: {
     headers: {
-      'X-Client-Info': 'growlancer-web',
+      'X-Client-Info': 'growlanzo-web',
       'X-App-Version': import.meta.env.VITE_APP_VERSION || 'dev',
     },
     fetch: (...args) => {

@@ -1,4 +1,4 @@
--- Applied via Supabase MCP (project Growlancer).
+-- Applied via Supabase MCP (project growlanzo).
 -- Security: SECURITY DEFINER RPCs must not rely on PUBLIC execute for anonymous clients.
 -- Realtime: PayPal order row changes for in-app subscriptions (see src/lib/paypal.ts).
 

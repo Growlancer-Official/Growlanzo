@@ -155,7 +155,7 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
                     setResuming(false);
                     /* Explicit account switch: drop the stored session first,
                        then reload so the provider buttons appear for real. */
-                    window.localStorage.removeItem('growlancer_oauth_role');
+                    window.localStorage.removeItem('growlanzo_oauth_role');
                     await supabase.auth.signOut().catch(() => {});
                     clearSupabaseAuthStorage();
                     window.location.replace('/?modal=login');
@@ -189,7 +189,7 @@ export function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginModalProp
                 setError(null);
                 // A returning user keeps their existing role — clear any role left
                 // behind by an unfinished signup so it cannot override it.
-                localStorage.removeItem('growlancer_oauth_role');
+                localStorage.removeItem('growlanzo_oauth_role');
                 return signInWithOAuth(provider);
               }}
               onError={setError}

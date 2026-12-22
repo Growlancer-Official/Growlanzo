@@ -8,7 +8,7 @@
 -- dispute escalation, contest closing and rate-limit cleanup.
 --
 -- Deliberately NOT included: `cleanup-orphaned-data`, `subscription-billing-daily`,
--- `growlancer-milestone-auto-release`, `growlancer-security-drift` and
+-- `growlanzo-milestone-auto-release`, `growlanzo-security-drift` and
 -- `cleanup-verification-rate-limits` — those already have a `cron.schedule`
 -- statement in this repository and are left to their existing migrations.
 --
@@ -37,11 +37,11 @@ $assert$;
 DO $do$
 DECLARE
   v_jobs CONSTANT jsonb := '[
-    {"name": "growlancer-stale-withdrawal-recovery", "schedule": "*/15 * * * *", "command": "SELECT public.process_stale_withdrawals();"},
-    {"name": "growlancer-process-pending-refunds",   "schedule": "*/2 * * * *",  "command": "SELECT public.process_pending_refunds();"},
-    {"name": "growlancer-process-due-deletions",     "schedule": "0 4 * * *",    "command": "SELECT public.process_due_deletions();"},
-    {"name": "growlancer-no-response-auto-dispute",  "schedule": "0 6 * * *",    "command": "SELECT public.process_no_response_disputes();"},
-    {"name": "growlancer-close-contests",            "schedule": "0 * * * *",    "command": "SELECT public.close_expired_contests()"},
+    {"name": "growlanzo-stale-withdrawal-recovery", "schedule": "*/15 * * * *", "command": "SELECT public.process_stale_withdrawals();"},
+    {"name": "growlanzo-process-pending-refunds",   "schedule": "*/2 * * * *",  "command": "SELECT public.process_pending_refunds();"},
+    {"name": "growlanzo-process-due-deletions",     "schedule": "0 4 * * *",    "command": "SELECT public.process_due_deletions();"},
+    {"name": "growlanzo-no-response-auto-dispute",  "schedule": "0 6 * * *",    "command": "SELECT public.process_no_response_disputes();"},
+    {"name": "growlanzo-close-contests",            "schedule": "0 * * * *",    "command": "SELECT public.close_expired_contests()"},
     {"name": "cleanup-rate-limits",                  "schedule": "0 3 * * *",    "command": "SELECT cleanup_expired_rate_limits();"}
   ]'::jsonb;
   v_job jsonb;

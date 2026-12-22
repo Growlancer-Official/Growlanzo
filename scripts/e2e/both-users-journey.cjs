@@ -43,7 +43,7 @@ const ANON = clean(process.env.VITE_SUPABASE_ANON_KEY || FILE_ENV.VITE_SUPABASE_
 const SERVICE = clean(process.env.SUPABASE_SERVICE_ROLE_KEY || FILE_ENV.SUPABASE_SERVICE_ROLE_KEY);
 const BASE = (process.env.E2E_BASE_URL || 'https://www.growlanzo.com').replace(/\/+$/, '');
 const PW = 'Test@1234';
-const DOMAIN = 'growlancer-test.com';
+const DOMAIN = 'growlanzo-test.com';
 const PREFIX = 'j2';
 const STATE_FILE = path.join(ROOT, 'artifacts', 'e2e-live', 'state.json');
 const REPORT_FILE = path.join(ROOT, 'artifacts', 'e2e-live', 'report.json');
@@ -1632,7 +1632,7 @@ async function adminSurfaces(browser) {
       if (route === '/admin/users') userPage = f;
       record(N, `admin ${name} page renders with real data`, f.mainLen > 250 && !/Authenticating\.\.\./.test(f.body), { url: f.url, h1: f.h1, len: f.mainLen });
     }
-    record(N, 'the admin users page shows the live account list', !!userPage && /@growlancer-test\.com|growlancer\.com/i.test(userPage.body), { len: userPage?.mainLen ?? 0 });
+    record(N, 'the admin users page shows the live account list', !!userPage && /@growlanzo-test\.com|growlanzo\.com/i.test(userPage.body), { len: userPage?.mainLen ?? 0 });
 
     await boot(c.page, '/admin');
     const gotLogin = await c.page.getByPlaceholder(/your admin email/i).waitFor({ timeout: 20000 }).then(() => true).catch(() => false);

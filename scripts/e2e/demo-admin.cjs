@@ -101,7 +101,7 @@ async function findAuthUser() {
   // the bypass flag inside a SECURITY DEFINER function for service_role.
   const priv = await rest(`profiles_private?select=id,email,is_admin&id=eq.${id}`);
   if (!priv.length || priv[0].is_admin !== true) {
-    const owner = (await rest('profiles_private?select=id,email&is_admin=eq.true')).find((r) => r.email === 'admin@growlancer.com');
+    const owner = (await rest('profiles_private?select=id,email&is_admin=eq.true')).find((r) => r.email === 'admin@growlanzo.com');
     if (!owner) throw new Error('no owner admin row to attribute the grant to');
     const r = await fetch(`${URL}/rest/v1/rpc/admin_grant_sub_admin`, {
       method: 'POST',

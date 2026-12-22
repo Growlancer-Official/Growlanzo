@@ -54,7 +54,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     if (typeof window === 'undefined') return I18N_CONFIG.defaultLocale;
     // Try to restore saved locale
     try {
-      const saved = localStorage.getItem('growlancer-locale');
+      const saved = localStorage.getItem('growlanzo-locale');
       if (saved === 'en' || saved === 'hi') return saved;
     } catch (e) {
       // localStorage unavailable (private browsing) — fall through to default locale
@@ -95,7 +95,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const setLocale = useCallback((newLocale: SupportedLocale) => {
     setLocaleState(newLocale);
     try {
-      localStorage.setItem('growlancer-locale', newLocale);
+      localStorage.setItem('growlanzo-locale', newLocale);
     } catch (e) {
       // localStorage write failed — locale still works for this session
       console.warn('[i18n] Could not persist locale:', e);

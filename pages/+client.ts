@@ -73,7 +73,7 @@ if (typeof window !== 'undefined') {
             Sentry.init({
               dsn: SENTRY_DSN,
               environment: 'production',
-              release: `growlancer@${(import.meta.env.VITE_APP_VERSION as string) || '1.0.0'}`,
+              release: `growlanzo@${(import.meta.env.VITE_APP_VERSION as string) || '1.0.0'}`,
               integrations: [
                 Sentry.browserTracingIntegration(),
                 Sentry.replayIntegration({ maskAllText: true, blockAllMedia: true }),

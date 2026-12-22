@@ -10,8 +10,8 @@ DELETE FROM public.projects WHERE id = 'e2e00000-0000-0000-0000-000000000002';
 -- 2. Test parties (synthetic UUIDs + profiles to satisfy FK)
 INSERT INTO public.profiles (id, email, role, name, is_admin, verification_status)
 VALUES
-  ('e2e00000-0000-0000-0000-000000000003', 'e2e-client@growlancer.test', 'client', 'E2E Client', false, 'unverified'),
-  ('e2e00000-0000-0000-0000-000000000004', 'e2e-freelancer@growlancer.test', 'freelancer', 'E2E Freelancer', false, 'unverified');
+  ('e2e00000-0000-0000-0000-000000000003', 'e2e-client@growlanzo.test', 'client', 'E2E Client', false, 'unverified'),
+  ('e2e00000-0000-0000-0000-000000000004', 'e2e-freelancer@growlanzo.test', 'freelancer', 'E2E Freelancer', false, 'unverified');
 
 INSERT INTO public.projects (id, client_id, title, description, budget_min, budget_max, status, created_at, updated_at)
 VALUES (

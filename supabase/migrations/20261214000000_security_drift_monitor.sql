@@ -247,8 +247,8 @@ $$;
 -- 3. Hourly pg_cron schedule (minute 15, staggered)
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'growlancer-security-drift') THEN
-    PERFORM cron.schedule('growlancer-security-drift', '15 * * * *',
+  IF NOT EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'growlanzo-security-drift') THEN
+    PERFORM cron.schedule('growlanzo-security-drift', '15 * * * *',
       $job$SELECT public.check_security_drift();$job$);
   END IF;
 END $$;

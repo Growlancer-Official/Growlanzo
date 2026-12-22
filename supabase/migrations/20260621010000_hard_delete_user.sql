@@ -1,5 +1,5 @@
 -- ============================================================
--- GROWLANCER: Complete Account Hard-Delete System
+-- growlanzo: Complete Account Hard-Delete System
 -- Run in Supabase SQL Editor
 -- ============================================================
 

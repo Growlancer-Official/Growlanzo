@@ -17,7 +17,7 @@ DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 DROP FUNCTION IF EXISTS auto_confirm_email;
 -- 3. Ensure SITE_URL is set for proper email redirect links
 -- NOTE: Also add these URLs in Supabase Dashboard → Authentication → Settings:
---   - Redirect URLs: https://growlancer.vercel.app/auth/callback, https://growlancer.vercel.app/login
+--   - Redirect URLs: https://growlanzo.vercel.app/auth/callback, https://growlanzo.vercel.app/login
 
 -- 4. Refresh schema cache
 NOTIFY pgrst, 'reload schema';

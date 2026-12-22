@@ -65,7 +65,7 @@ describe('contest money guard (P0)', () => {
   it('generates certificate links from one DB origin, and repairs the old ones', () => {
     expect(sql).toContain('CREATE OR REPLACE FUNCTION public.site_origin()');
     expect(sql).toContain("public.site_origin() || '/verify-certificate/' || v_code");
-    expect(sql).toContain('growlancer\\.vercel\\.app/verify-certificate/');
+    expect(sql).toContain('growlanzo\\.vercel\\.app/verify-certificate/');
   });
 
   it('closes the last public document bucket', () => {

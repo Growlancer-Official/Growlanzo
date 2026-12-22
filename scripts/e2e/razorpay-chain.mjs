@@ -142,7 +142,7 @@ async function signIn(email, password) {
 }
 
 async function makeAccount(tag, role) {
-  const email = `chain.${tag}.${Date.now()}@growlancer-test.com`;
+  const email = `chain.${tag}.${Date.now()}@growlanzo-test.com`;
   const password = process.env.E2E_CHAIN_PASSWORD || strongPassword();
   const id = await adminCreateUser(email, password);
   if (!id) throw new Error(`could not create auth user ${tag}`);

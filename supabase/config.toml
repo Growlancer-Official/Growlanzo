@@ -2,7 +2,7 @@
 # https://supabase.com/docs/guides/local-development/cli/config
 # A string used to distinguish different Supabase projects on the same host. Defaults to the
 # working directory name when running `supabase init`.
-project_id = "GROWLANCER"
+project_id = "growlanzo"
 
 [api]
 enabled = true
@@ -260,7 +260,7 @@ otp_length = 6
 otp_expiry = 3600
 
 # SMTP is configured via the Supabase Dashboard (Authentication → Email).
-# Growlancer uses Supabase's built-in sender (Custom SMTP OFF) so no external
+# growlanzo uses Supabase's built-in sender (Custom SMTP OFF) so no external
 # SMTP credentials are stored here.
 
 # Uncomment to customize email template

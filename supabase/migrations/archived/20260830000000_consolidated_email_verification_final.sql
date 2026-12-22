@@ -4,7 +4,7 @@
 -- This file replaces 6 back-and-forth migrations (20260812–20260817)
 -- and represents the final intended state.
 --
--- DEPENDENCY: A custom-domain sender email (e.g., notifications@growlancer.com)
+-- DEPENDENCY: A custom-domain sender email (e.g., notifications@growlanzo.com)
 -- must be verified in Brevo (add SPF/DKIM/DMARC DNS records) and set as
 -- BREVO_FROM_EMAIL in all edge functions + Supabase Auth SMTP admin_email.
 -- Without this, the current gmail.com fallback sender will continue to

@@ -119,7 +119,7 @@ describe('the callback enforces the lock before anything else happens', () => {
     // The provider that actually authenticated comes from the breadcrumb, NOT
     // from identity.last_sign_in_at (which GoTrue never updates per sign-in).
     expect(CALLBACK).toContain("readOAuthAttempt()?.provider ??");
-    expect(CALLBACK).toContain("localStorage.getItem('growlancer_oauth_provider')");
+    expect(CALLBACK).toContain("localStorage.getItem('growlanzo_oauth_provider')");
     // An empty identity list must be re-read from /user, never trusted as
     // "one identity" (that would fail open on the exact case this fixes).
     expect(CALLBACK).toContain("signInIdentities = fullUser?.user?.identities ?? []");

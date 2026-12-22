@@ -79,8 +79,8 @@ function routesFor(role) {
 function roster() {
   const users = [];
   for (let i = 1; i <= 10; i++) {
-    users.push({ role: 'freelancer', index: i, email: `freelancer-${i}.test@growlancer-test.com` });
-    users.push({ role: 'client', index: i, email: `client-${i}.test@growlancer-test.com` });
+    users.push({ role: 'freelancer', index: i, email: `freelancer-${i}.test@growlanzo-test.com` });
+    users.push({ role: 'client', index: i, email: `client-${i}.test@growlanzo-test.com` });
   }
   return users;
 }

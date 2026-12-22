@@ -20,7 +20,7 @@ import { recordBrowserAccount, clearBrowserAccount } from '../lib/browserIdentit
 // all other tabs are notified in real-time and sync their state.
 // This is more explicit than relying solely on localStorage events.
 // ═══════════════════════════════════════════════════════════════════
-const AUTH_BROADCAST_CHANNEL = 'growlancer_auth_sync';
+const AUTH_BROADCAST_CHANNEL = 'growlanzo_auth_sync';
 
 type AuthBroadcastMessage =
   | { type: 'AUTH_SIGNED_IN'; userId: string }
@@ -102,7 +102,7 @@ function isOAuthProviderUser(authUser: SupabaseUser): boolean {
 
 /**
  * Resolves the role for an OAuth (GitHub/LinkedIn) user: the role saved in
- * localStorage during the signup modal (growlancer_oauth_role) →
+ * localStorage during the signup modal (growlanzo_oauth_role) →
  * user_metadata.role → roleHint → 'freelancer'.
  *
  * Does NOT consume the localStorage value — callers remove it only AFTER a
@@ -111,7 +111,7 @@ function isOAuthProviderUser(authUser: SupabaseUser): boolean {
  */
 function resolveOAuthRole(authUser: SupabaseUser, roleHint?: UserRole): UserRole {
   const meta = authUser.user_metadata || {};
-  const savedOAuthRole = localStorage.getItem('growlancer_oauth_role');
+  const savedOAuthRole = localStorage.getItem('growlanzo_oauth_role');
   if (savedOAuthRole === 'freelancer' || savedOAuthRole === 'client') {
     return savedOAuthRole;
   }
@@ -228,7 +228,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (authUser: SupabaseUser, roleHint?: UserRole) => {
       // 🛡️ OAuth callback page guard — AuthCallbackPage OWNS profile creation, role
       // handling, country gate and redirect on /auth/callback. If AuthContext races
-      // ahead and signs out (profile fetch fails) or consumes growlancer_oauth_role
+      // ahead and signs out (profile fetch fails) or consumes growlanzo_oauth_role
       // here, the fresh OAuth session is destroyed → user bounces back to login
       // instead of onboarding (the 'GitHub/LinkedIn login works but goes back' bug).
       const isOAuthCallbackPage =
@@ -269,10 +269,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         
         // 🆕 Check for saved referral code from localStorage (preserved during OAuth)
         let oauthRefCode: string | undefined;
-        const savedRef = localStorage.getItem('growlancer_oauth_ref');
+        const savedRef = localStorage.getItem('growlanzo_oauth_ref');
         if (savedRef) {
           oauthRefCode = savedRef;
-          localStorage.removeItem('growlancer_oauth_ref');
+          localStorage.removeItem('growlanzo_oauth_ref');
         }
         
         const refCode = createReferralCode('FR');
@@ -286,7 +286,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (profile) {
           // 🆕 Role consumed — only after a successful creation, so a failed
           // creation + retry (safety net below) still sees the saved role.
-          localStorage.removeItem('growlancer_oauth_role');
+          localStorage.removeItem('growlanzo_oauth_role');
         }
 
         // 🆕 Process referral if this OAuth signup came from a referral link
@@ -345,7 +345,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             profile = await createUserProfile(authUser.id, authUser.email || '', oauthName, oauthRole);
             if (profile) {
               // 🆕 Role consumed — only after a successful creation
-              localStorage.removeItem('growlancer_oauth_role');
+              localStorage.removeItem('growlanzo_oauth_role');
               setUser(profile);
               return profile;
             }
@@ -377,7 +377,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // 'User already referred' if a duplicate is detected. A per-user flag
       // prevents re-querying on every page load once recorded.
       try {
-        const pendingRefRaw = localStorage.getItem('growlancer_pending_ref');
+        const pendingRefRaw = localStorage.getItem('growlanzo_pending_ref');
         const metaReferredBy =
           typeof authUser.user_metadata?.referred_by === 'string' &&
           authUser.user_metadata.referred_by
@@ -387,7 +387,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           ? (JSON.parse(pendingRefRaw) as { code?: string }).code
           : metaReferredBy;
 
-        if (refCode && !localStorage.getItem(`growlancer_ref_done_${authUser.id}`)) {
+        if (refCode && !localStorage.getItem(`growlanzo_ref_done_${authUser.id}`)) {
           const { data: refData, error: refError } = await supabase.rpc('process_referral', {
             p_referral_code: refCode,
             p_new_user_id: authUser.id,
@@ -399,12 +399,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           } else if ((refData as any)?.success !== true) {
             // Definitive server answer (already referred / invalid code) — mark done
             devWarn('[Auth] Deferred referral not recorded:', (refData as any)?.error);
-            localStorage.setItem(`growlancer_ref_done_${authUser.id}`, '1');
+            localStorage.setItem(`growlanzo_ref_done_${authUser.id}`, '1');
           } else {
             devLog('[Auth] Deferred referral processed for code:', refCode);
-            localStorage.setItem(`growlancer_ref_done_${authUser.id}`, '1');
+            localStorage.setItem(`growlanzo_ref_done_${authUser.id}`, '1');
           }
-          localStorage.removeItem('growlancer_pending_ref');
+          localStorage.removeItem('growlanzo_pending_ref');
         }
       } catch (refErr) {
         devWarn('[Auth] Deferred referral processing error:', refErr);
@@ -934,16 +934,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // 🆕 Preserve referral code from URL before OAuth redirect
       const refParam = new URLSearchParams(window.location.search).get('ref');
       if (refParam) {
-        localStorage.setItem('growlancer_oauth_ref', refParam);
+        localStorage.setItem('growlanzo_oauth_ref', refParam);
       }
 
       // 🆕 Save selected role to localStorage so AuthCallbackPage can read it on return
       if (role) {
-        localStorage.setItem('growlancer_oauth_role', role);
+        localStorage.setItem('growlanzo_oauth_role', role);
       }
       // Preserve the provider across the external redirect. On mobile browsers
       // the callback can render before Supabase has restored app_metadata.
-      localStorage.setItem('growlancer_oauth_provider', provider);
+      localStorage.setItem('growlanzo_oauth_provider', provider);
 
       // 🛡️ Breadcrumb for the UNANSWERED case. If the browser comes back from
       // the provider without a session (the provider never redirected us —

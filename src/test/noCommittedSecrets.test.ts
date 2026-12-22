@@ -39,7 +39,7 @@ const CREDENTIAL_WORD_RE = /(secret|password|token|api[_-]?key|service[_-]?role)
 // the point — state why the value cannot be a live credential.
 const ASSIGNMENT_ALLOWLIST: Record<string, string> = {
   'scripts/e2e/twenty-user-journey.cjs:PASSWORD':
-    'fixed password of disposable @growlancer-test.com QA accounts; not a provider credential',
+    'fixed password of disposable @growlanzo-test.com QA accounts; not a provider credential',
 };
 
 // Values that are obviously not secrets: placeholders, template refs, route
@@ -55,7 +55,7 @@ function looksLikeSecretValue(value: string): boolean {
   if (!/[0-9]/.test(value)) return false; // prose / single words
   if (PLACEHOLDER_RE.test(value)) return false;
   if (/^[._=-]+$/.test(value)) return false; // punctuation runs (banner comments)
-  // Dotted/kebab slugs (`growlancer.browser-account.v1`) are storage keys and
+  // Dotted/kebab slugs (`growlanzo.browser-account.v1`) are storage keys and
   // identifiers, not credentials: every segment is lowercase alphanumeric.
   if (/^[a-z0-9]+(?:[.\-_][a-z0-9]+)+$/.test(value)) return false;
   return true;

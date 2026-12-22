@@ -276,8 +276,8 @@ export function AdminWithdrawalsPage() {
                 type="text"
                 value={upiId}
                 onChange={e => setUpiId(e.target.value)}
-                placeholder="e.g. growlancer@upi"
-                className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600" aria-label="e.g. growlancer@upi" />
+                placeholder="e.g. growlanzo@upi"
+                className="w-full px-3 py-2.5 bg-slate-800/50 border border-white/5 rounded-xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-600" aria-label="e.g. growlanzo@upi" />
             </div>
           )}
 

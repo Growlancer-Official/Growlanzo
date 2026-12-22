@@ -1,4 +1,4 @@
--- Growlancer Account Deletion Workflow
+-- growlanzo Account Deletion Workflow
 -- Run this in Supabase SQL Editor after the main schema
 
 -- 25. USER_DELETION_REQUESTS

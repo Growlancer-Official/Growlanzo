@@ -1,4 +1,4 @@
--- Growlancer Notification Enhancements
+-- growlanzo Notification Enhancements
 -- Adds: archived column, metadata column, push_tokens table, archive/restore RPCs, category filtering
 -- Phase 5: Notification Center Enhancement
 

@@ -411,7 +411,7 @@ BEGIN
     v_probe,
     'authenticated',
     'authenticated',
-    'signup-trigger-probe@growlancer-test.com',
+    'signup-trigger-probe@growlanzo-test.com',
     now(),
     jsonb_build_object('provider', 'email', 'providers', jsonb_build_array('email')),
     jsonb_build_object('name', 'Signup Trigger Probe'),

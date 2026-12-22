@@ -155,7 +155,7 @@ async function signIn(email, password) {
 
 /** One throwaway account: auth row, session, and its own profile row. */
 async function makeAccount(tag, role) {
-  const email = `e2e.ai.${tag}.${Date.now()}@growlancer-test.com`;
+  const email = `e2e.ai.${tag}.${Date.now()}@growlanzo-test.com`;
   const password = strongPassword();
   const id = await adminCreateUser(email, password);
   const token = await signIn(email, password);

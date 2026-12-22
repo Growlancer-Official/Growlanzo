@@ -103,7 +103,7 @@ describe('the only way in is GitHub or LinkedIn', () => {
   it("login must not override an existing user's saved role", () => {
     // A returning user's role lives in their profile; a stale localStorage
     // role from an unfinished signup must be cleared before the redirect.
-    expect(LOGIN).toContain("localStorage.removeItem('growlancer_oauth_role')");
+    expect(LOGIN).toContain("localStorage.removeItem('growlanzo_oauth_role')");
   });
 });
 

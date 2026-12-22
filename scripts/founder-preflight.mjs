@@ -367,7 +367,7 @@ function domainReadiness() {
 
   const corsOk =
     read('supabase/functions/_shared/cors.ts').includes("'https://growlanzo.com'") &&
-    read('supabase/functions/_shared/cors.ts').includes("'https://growlancer-mrkhan154212s-projects.vercel.app'");
+    read('supabase/functions/_shared/cors.ts').includes("'https://growlanzo-mrkhan154212s-projects.vercel.app'");
   corsOk ? ok('CORS allow-list covers apex + www') : bad('CORS allow-list is missing the .com origins');
 
   const sitemapOk = read('public/sitemap.xml').includes('<loc>https://www.growlanzo.com/</loc>');
@@ -384,8 +384,9 @@ function domainReadiness() {
     : bad('supabase/config.toml is missing the .com auth redirects');
 
   const pusher = read('scripts/push_redirect_urls.mjs');
-  // The custom-domain redirect entries are DERIVED from APP_URL (no hard-coded      // `growlancer.vercel.app` literal left — a literal list silently missed every other
-  // domain when the switch target changed).
+  // The custom-domain redirect entries are DERIVED from APP_URL (no hard-coded
+  // `growlanzo.vercel.app` literal left — a literal list silently missed every
+  // other domain when the switch target changed).
   pusher.includes('new URL(SITE_URL).host') && pusher.includes('UNIQUE_REDIRECT_URLS')
     ? ok('scripts/push_redirect_urls.mjs derives the custom-domain redirects from APP_URL')
     : bad('scripts/push_redirect_urls.mjs no longer derives redirects from APP_URL');

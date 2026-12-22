@@ -16,7 +16,7 @@ import { featureDisabledResponse, isFeatureEnabled } from '../_shared/features.t
 const ADMIN_EMAIL = 'growlanzo.own@gmail.com'
 const APP_URL = SITE_URL
 
-const GITHUB_URL = 'https://github.com/Mrkhan154212/Growlancer'
+const GITHUB_URL = 'https://github.com/Mrkhan154212/growlanzo'
 
 // ─── HTML Escape Helper ─────────────────────────────────────────────────
 function escapeHtml(str: string): string {

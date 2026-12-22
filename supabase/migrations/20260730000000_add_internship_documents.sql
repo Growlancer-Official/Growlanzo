@@ -1,4 +1,4 @@
--- Growlancer Internship Documents
+-- growlanzo Internship Documents
 -- Adds columns for storing document URLs (Offer Letter, NDA, Internship Letter)
 -- Admin manually uploads these PDFs when selecting an intern
 

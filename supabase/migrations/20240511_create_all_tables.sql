@@ -1,4 +1,4 @@
--- Growlancer Database Schema
+-- growlanzo Database Schema
 -- Run this in Supabase SQL Editor
 
 -- Enable UUID extension

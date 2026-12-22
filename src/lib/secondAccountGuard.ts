@@ -91,7 +91,7 @@ export function detectSecondAccount(
  * not a permanent exemption from the guard. Ten minutes covers even a slow
  * provider login without leaving a standing licence to create extra accounts.
  */
-export const SECOND_ACCOUNT_APPROVED_KEY = 'growlancer_second_account_approved';
+export const SECOND_ACCOUNT_APPROVED_KEY = 'growlanzo_second_account_approved';
 const APPROVAL_TTL_MS = 10 * 60 * 1000;
 
 export function approveSecondAccount(): void {

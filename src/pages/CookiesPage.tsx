@@ -13,9 +13,9 @@ export function CookiesPage() {
       icon: Lock,
       title: 'Strictly necessary — always on',
       description:
-        'Required for the platform to function. These keep you signed in, protect your session, remember your cookie choice and carry a sign-in or referral code through a redirect. They cannot be switched off, because GitHub/LinkedIn sign-in cannot work without them. Some keys keep the internal prefix growlancer_ from an earlier codebase name; they belong to Growlanzo and hold only the items listed here.',
+        'Required for the platform to function. These keep you signed in, protect your session, remember your cookie choice and carry a sign-in or referral code through a redirect. They cannot be switched off, because GitHub/LinkedIn sign-in cannot work without them. They hold only the items listed here.',
       examples:
-        'sb-<project>-auth-token (Supabase session in localStorage), growlancer_consent (this choice), growlancer_oauth_provider / growlancer_oauth_role / growlancer_oauth_pending (sign-in round-trip), growlancer_pending_ref / growlancer_ref_done_<id> (referral code round-trip)',
+        'sb-<project>-auth-token (Supabase session in localStorage), growlanzo_consent (this choice), growlanzo_oauth_provider / growlanzo_oauth_role / growlanzo_oauth_pending (sign-in round-trip), growlanzo_pending_ref / growlanzo_ref_done_<id> (referral code round-trip)',
     },
     {
       icon: BarChart3,
@@ -122,7 +122,7 @@ export function CookiesPage() {
               treated as agreement. Analytics is optional, starts switched off, and is only ever
               turned on deliberately in the preferences panel. Your choice is stored on your device
               under{' '}
-              <code className="rounded bg-[#F7F6F2] px-1 py-0.5 text-xs">growlancer_consent</code>{' '}
+              <code className="rounded bg-[#F7F6F2] px-1 py-0.5 text-xs">growlanzo_consent</code>{' '}
               so we do not ask again, and reopening the preferences panel shows exactly what you
               chose and when. Withdrawing analytics consent stops new measurements immediately; it
               does not delete aggregate counts already recorded.

@@ -35,7 +35,7 @@ function sanitizeInput(input: string): string {
   }
 
   let cleaned = input
-    .replace(/^(system|assistant|user|admin|growlancer|AI)\s*:\s*/gi, '')
+    .replace(/^(system|assistant|user|admin|growlanzo|AI)\s*:\s*/gi, '')
     .replace(/```[\s\S]*?```/g, '[code block removed]')
     .replace(/<script[\s\S]*?<\/script>/gi, '[script removed]')
     .replace(/\$\{[^}]*\}/g, '[template removed]');

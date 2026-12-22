@@ -1,5 +1,5 @@
 -- 20261029000000_add_wallet_topup_order_type.sql
--- Allow wallet_topup orders (client adds funds to their Growlancer wallet).
+-- Allow wallet_topup orders (client adds funds to their growlanzo wallet).
 -- The razorpay edge function already accepts wallet_topup; the DB CHECK
 -- constraint was never extended, so every top-up insert failed with
 -- "violates check constraint razorpay_orders_order_type_check".

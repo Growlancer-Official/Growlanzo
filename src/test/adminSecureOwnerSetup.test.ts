@@ -104,7 +104,7 @@ describe('admin console authorization is server-side only', () => {
   });
 
   it('the login page has no shared or demo credentials', () => {
-    expect(LOGIN).not.toMatch(/@growlanzo\.com|@growlancer\.com/);
+    expect(LOGIN).not.toMatch(/@growlanzo\.com|@growlanzo\.com/);
     expect(LOGIN).not.toMatch(/Demo@|Admin@123|password\s*=\s*['"][^'"]+['"]/i);
     expect(LOGIN).toContain('signInWithPassword');
   });

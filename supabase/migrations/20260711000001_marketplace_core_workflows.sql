@@ -1,4 +1,4 @@
--- Growlancer marketplace core workflows: deterministic matching, fair distribution,
+-- growlanzo marketplace core workflows: deterministic matching, fair distribution,
 -- invite/proposal-to-contract automation, collaboration, escrow, referrals, and cleanup.
 
 create extension if not exists pgcrypto;

@@ -1,5 +1,5 @@
 -- ====================================================================
--- GROWLANCER — COMPREHENSIVE BACKEND FIXES
+-- growlanzo — COMPREHENSIVE BACKEND FIXES
 -- Date: 2026-09-08
 --
 -- Fixes the following 10 issues found during backend audit:

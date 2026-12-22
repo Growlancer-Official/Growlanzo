@@ -15,8 +15,8 @@ DELETE FROM public.projects WHERE id IN ('e2e00000-0000-0000-0000-000000000002',
 -- Parties
 INSERT INTO public.profiles (id, email, role, name, is_admin, verification_status)
 VALUES
-  ('e2e00000-0000-0000-0000-000000000003', 'e2e-client@growlancer.test', 'client', 'E2E Client', false, 'unverified'),
-  ('e2e00000-0000-0000-0000-000000000004', 'e2e-freelancer@growlancer.test', 'freelancer', 'E2E Freelancer', false, 'unverified')
+  ('e2e00000-0000-0000-0000-000000000003', 'e2e-client@growlanzo.test', 'client', 'E2E Client', false, 'unverified'),
+  ('e2e00000-0000-0000-0000-000000000004', 'e2e-freelancer@growlanzo.test', 'freelancer', 'E2E Freelancer', false, 'unverified')
 ON CONFLICT (id) DO NOTHING;
 
 -- ── SCENARIO 1+2: milestone-less contract with delivered files ────────────

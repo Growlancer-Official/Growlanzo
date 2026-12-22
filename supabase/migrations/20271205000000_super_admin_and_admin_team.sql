@@ -337,7 +337,7 @@ UPDATE public.profiles_private pp
    SET is_super_admin = true, updated_at = now()
   FROM auth.users u
  WHERE u.id = pp.id
-   AND lower(u.email) = lower('admin@growlancer.com')
+   AND lower(u.email) = lower('admin@growlanzo.com')
    AND pp.is_admin = true
    AND pp.is_super_admin = false;
 

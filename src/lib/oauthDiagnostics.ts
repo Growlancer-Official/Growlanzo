@@ -45,7 +45,7 @@ export interface OAuthAttempt {
   role?: string;
 }
 
-const PENDING_KEY = 'growlancer_oauth_pending';
+const PENDING_KEY = 'growlanzo_oauth_pending';
 
 /**
  * How long an unanswered attempt stays actionable. Long enough to survive a

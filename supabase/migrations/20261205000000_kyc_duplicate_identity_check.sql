@@ -43,7 +43,7 @@ BEGIN
     LIMIT 1;
 
     IF FOUND THEN
-      RAISE EXCEPTION 'This document is already in use on another account. Each identity document can only be verified on one Growlancer account. Contact support if you believe this is a mistake.';
+      RAISE EXCEPTION 'This document is already in use on another account. Each identity document can only be verified on one growlanzo account. Contact support if you believe this is a mistake.';
     END IF;
   END IF;
 
@@ -59,7 +59,7 @@ BEGIN
     LIMIT 1;
 
     IF FOUND THEN
-      RAISE EXCEPTION 'This identity (name and date of birth) is already verified on another account. One identity can only be verified on one Growlancer account. Contact support if you believe this is a mistake.';
+      RAISE EXCEPTION 'This identity (name and date of birth) is already verified on another account. One identity can only be verified on one growlanzo account. Contact support if you believe this is a mistake.';
     END IF;
   END IF;
 

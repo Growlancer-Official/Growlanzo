@@ -40,7 +40,7 @@ if (!URL || !ANON || !SERVICE) {
   process.exit(1);
 }
 
-const DOMAIN = 'growlancer-test.com';
+const DOMAIN = 'growlanzo-test.com';
 const PW = 'Test@1234';
 const KEEP = process.argv.includes('--keep');
 const REFERRAL_ALPHABET = '23456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -178,7 +178,7 @@ const coins = async (userId, reason) =>
   // Deterministic emails: remove leftovers from an interrupted earlier run
   // first. A stale referral row would answer "already referred" and poison
   // every assertion below, which is a harness-isolation bug, not a product one.
-  const stale = (await listAuthUsers()).filter((u) => /^scale\..*@growlancer-test\.com$/i.test(u.email || ''));
+  const stale = (await listAuthUsers()).filter((u) => /^scale\..*@growlanzo-test\.com$/i.test(u.email || ''));
   for (const u of stale) {
     await admin('/rest/v1/rpc/delete_user_all_data', { method: 'POST', body: { p_user_id: u.id } });
   }

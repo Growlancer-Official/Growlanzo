@@ -54,7 +54,7 @@ if (!URL || !ANON || !SERVICE) {
   process.exit(1);
 }
 
-const DOMAIN = 'growlancer-test.com';
+const DOMAIN = 'growlanzo-test.com';
 const PREFIX = 'criteria';
 const PW = 'Test@1234';
 const KEEP = process.argv.includes('--keep');

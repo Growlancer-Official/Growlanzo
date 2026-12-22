@@ -50,7 +50,7 @@ const env = { ...loadEnvFile('.env.local'), ...loadEnvFile('.env') };
 const SUPABASE_URL = (env.VITE_SUPABASE_URL || env.SUPABASE_URL || '').replace(/\/+$/, '');
 const ANON_KEY = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY;
 
-const TEST_DOMAIN = 'growlancer-test.com';
+const TEST_DOMAIN = 'growlanzo-test.com';
 const TEST_PASSWORD = 'Test@1234';
 
 // Test accounts

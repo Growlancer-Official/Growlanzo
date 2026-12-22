@@ -113,7 +113,7 @@ let freelancerPassword = process.env.E2E_FREELANCER_PASSWORD;
 const tempUserIds = [];
 
 async function createTempAccount(role) {
-  const email = `e2e.hireflow.${role}.${RUN_ID}@growlancer-test.com`;
+  const email = `e2e.hireflow.${role}.${RUN_ID}@growlanzo-test.com`;
   const password = `Hf-${RUN_ID}-${Math.random().toString(36).slice(2, 10)}!A9`;
   const res = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {
     method: 'POST',
