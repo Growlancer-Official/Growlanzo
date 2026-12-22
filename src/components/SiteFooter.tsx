@@ -23,7 +23,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
             <Link to="/" className="inline-flex items-center gap-3 group">
               <BrandLogo
                 variant="wordmark"
-                theme="footer"
+                theme="inverse"
                 className="h-6 sm:h-7 w-auto group-hover:opacity-90 transition-opacity duration-300"
               />
             </Link>
