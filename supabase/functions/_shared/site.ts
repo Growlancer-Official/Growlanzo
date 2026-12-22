@@ -25,10 +25,20 @@ const RAW_APP_URL = (Deno.env.get('APP_URL') ?? '').trim();
  * ever lost, this keeps links working rather than pointing at a domain that
  * may not resolve yet.
  */
-export const FALLBACK_SITE_URL = 'https://growlanzo.com';
+export const FALLBACK_SITE_URL = 'https://www.growlanzo.com';
+
+/**
+ * The apex growlanzo.com 308-redirects to www.growlanzo.com. Normalise it here
+ * so every email image and link uses the live host directly — mail clients do
+ * not always follow redirects for remote images, and the logo would not load.
+ */
+function canonicalOrigin(raw: string): string {
+  const trimmed = raw.replace(/\/+$/, '');
+  return trimmed.replace(/^https?:\/\/growlanzo\.com(?=$|\/)/i, 'https://www.growlanzo.com');
+}
 
 /** Absolute site origin, no trailing slash. */
-export const SITE_URL: string = (RAW_APP_URL || FALLBACK_SITE_URL).replace(/\/+$/, '');
+export const SITE_URL: string = canonicalOrigin(RAW_APP_URL || FALLBACK_SITE_URL);
 
 if (!RAW_APP_URL) {
   console.warn(

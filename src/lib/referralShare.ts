@@ -8,8 +8,9 @@ import { buildReferralLink, formatReferralCode } from './referralCode';
  *     "Hey! 👋", no marketing shout. It states what Growlanzo is, shows the
  *     code, and gives one link.
  *   • Every share carries the Growlanzo brand: platform links preview with
- *     /og-image.png, and native shares attach a generated 1200×630 invite card
- *     (the same canvas layout, so the card is always on-brand and current).
+ *     /og-image-v2.png, and native shares attach a generated 1200×630 invite card
+ *     that draws the official logo lockup (name + tagline), so the card is
+ *     always on-brand and current.
  *   • Sharing never silently does nothing. If the browser cannot share files,
  *     the message is copied AND the card is downloaded so the sender can attach
  *     it — and the caller can say exactly that.
@@ -30,8 +31,9 @@ export type ReferralShareResult = 'shared' | 'copied' | 'downloaded' | 'cancelle
 const SITE_URL = 'https://www.growlanzo.com';
 const CARD_WIDTH = 1200;
 const CARD_HEIGHT = 630;
-// The Growlanzo mark, square — it lands inside the white tile the card draws.
-const LOGO_SOURCES = ['/UpdatedLogo.png'];
+// The official inverse lockup (white name, green G / "ZO", tagline) for the
+// dark card. The square mark is only a last-resort fallback.
+const LOGO_SOURCES = ['/growlanzo-full-inverse.png', '/growlanzo-wordmark-inverse.png', '/growlanzo-icon-512.png'];
 
 function resolvedLink(ctx: ReferralShareContext): string {
   const code = formatReferralCode(ctx.code);
@@ -205,49 +207,34 @@ export async function createReferralInviteCard(ctx: ReferralShareContext): Promi
   ctx2d.fillStyle = glow;
   ctx2d.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
 
-  // Brand mark: the shipped logo inside a white tile (readable on any artwork).
+  // Brand lockup: the shipped artwork itself (white name, green G / "ZO",
+  // tagline), so the card is pixel-identical to the site logo on dark chrome.
   const logo = await loadBrandLogo();
-  const tileSize = 96;
-  const tileX = 72;
-  const tileY = 56;
-  roundedRect(ctx2d, tileX, tileY, tileSize, tileSize, 24);
-  ctx2d.fillStyle = '#FFFFFF';
-  ctx2d.fill();
-
   if (logo) {
-    const inset = 12;
-    const box = tileSize - inset * 2;
-    const scale = Math.min(box / logo.width, box / logo.height);
+    const boxWidth = 380;
+    const boxHeight = 140;
+    const scale = Math.min(boxWidth / logo.width, boxHeight / logo.height);
     const drawWidth = logo.width * scale;
     const drawHeight = logo.height * scale;
-    ctx2d.save();
-    roundedRect(ctx2d, tileX + inset, tileY + inset, box, box, 16);
-    ctx2d.clip();
-    ctx2d.drawImage(
-      logo,
-      tileX + (tileSize - drawWidth) / 2,
-      tileY + (tileSize - drawHeight) / 2,
-      drawWidth,
-      drawHeight
-    );
-    ctx2d.restore();
+    ctx2d.drawImage(logo, 72, 52, drawWidth, drawHeight);
   } else {
+    roundedRect(ctx2d, 72, 56, 96, 96, 24);
+    ctx2d.fillStyle = '#FFFFFF';
+    ctx2d.fill();
     ctx2d.fillStyle = '#14861F';
     ctx2d.font = 'bold 56px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
     ctx2d.textAlign = 'center';
     ctx2d.textBaseline = 'middle';
-    ctx2d.fillText('G', tileX + tileSize / 2, tileY + tileSize / 2 + 2);
+    ctx2d.fillText('G', 120, 106);
     ctx2d.textAlign = 'left';
     ctx2d.textBaseline = 'alphabetic';
+    ctx2d.fillStyle = '#FFFFFF';
+    ctx2d.font = 'bold 38px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+    ctx2d.fillText('Growlanzo', 196, 108);
+    ctx2d.fillStyle = 'rgba(167, 243, 208, 0.85)';
+    ctx2d.font = '20px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+    ctx2d.fillText('AI-powered freelancing marketplace', 196, 140);
   }
-
-  ctx2d.fillStyle = '#FFFFFF';
-  ctx2d.font = 'bold 38px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-  ctx2d.fillText('Growlanzo', 196, 108);
-
-  ctx2d.fillStyle = 'rgba(167, 243, 208, 0.85)';
-  ctx2d.font = '20px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-  ctx2d.fillText('AI-powered freelancing marketplace', 196, 140);
 
   // Divider
   ctx2d.strokeStyle = 'rgba(255, 255, 255, 0.08)';

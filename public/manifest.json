@@ -13,7 +13,7 @@
   "categories": ["business", "productivity", "freelancing"],
   "icons": [
     {
-      "src": "/UpdatedLogo.webp",
+      "src": "/growlanzo-favicon-32.webp",
       "sizes": "32x32",
       "type": "image/webp",
       "purpose": "any"
@@ -25,7 +25,7 @@
       "purpose": "any"
     },
     {
-      "src": "/UpdatedLogo.png",
+      "src": "/growlanzo-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
@@ -42,7 +42,7 @@
       "url": "/dashboard",
       "icons": [
         {
-          "src": "/UpdatedLogo.png",
+          "src": "/growlanzo-icon-512.png",
           "sizes": "512x512",
           "type": "image/png"
         }
@@ -55,7 +55,7 @@
       "url": "/dashboard/feed",
       "icons": [
         {
-          "src": "/UpdatedLogo.png",
+          "src": "/growlanzo-icon-512.png",
           "sizes": "512x512",
           "type": "image/png"
         }
@@ -68,7 +68,7 @@
       "url": "/dashboard/notifications",
       "icons": [
         {
-          "src": "/UpdatedLogo.png",
+          "src": "/growlanzo-icon-512.png",
           "sizes": "512x512",
           "type": "image/png"
         }
@@ -81,7 +81,7 @@
       "url": "/dashboard/wallet",
       "icons": [
         {
-          "src": "/UpdatedLogo.png",
+          "src": "/growlanzo-icon-512.png",
           "sizes": "512x512",
           "type": "image/png"
         }

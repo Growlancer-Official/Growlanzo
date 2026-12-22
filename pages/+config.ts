@@ -9,7 +9,7 @@ export default {
   // overrides the per-URL values from pages/+title.ts and +description.ts, which
   // is exactly how every prerendered page ended up advertising itself as the
   // homepage. Only the social image stays global.
-  image: 'https://www.growlanzo.com/og-image.png',
+  image: 'https://www.growlanzo.com/og-image-v2.png',
   // ⚠️ vike-react only understands 'responsive' | number here — any other
   // string makes getViewportTag() return an EMPTY string, which silently
   // dropped the <meta name="viewport"> tag from every rendered page. Without
@@ -17,7 +17,7 @@ export default {
   // whole site out (the entire mobile UI rendered as a shrunken desktop).
   // 'responsive' emits: width=device-width,initial-scale=1
   viewport: 'responsive',
-  favicon: '/UpdatedLogo.png',
+  favicon: '/growlanzo-icon-512.png',
 
   // ─── Render mode ─────────────────────────────────────────
   // SSR enabled globally. Protected/dashboard routes handle auth

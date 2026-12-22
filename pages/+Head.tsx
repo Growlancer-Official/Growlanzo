@@ -15,13 +15,14 @@ export default function Head() {
 
   return (
     <>
-      {/* ── Favicon + app icon — the final Growlanzo "G" (public/UpdatedLogo.*,
-           public/apple-touch-icon.png). `?v=` busts the cached copy some
-           returning visitors still hold, so a rebrand actually reaches them. ── */}
-      <link rel="icon" type="image/webp" sizes="32x32" href="/UpdatedLogo.webp?v=7" />
-      <link rel="icon" type="image/png" sizes="64x64" href="/favicon-growlanzo.png?v=7" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=7" />
-      <link rel="shortcut icon" href="/UpdatedLogo.png?v=7" />
+      {/* ── Favicon + app icon — the final Growlanzo "G" (public/growlanzo-icon-*,
+           public/growlanzo-favicon-32.webp, public/growlanzo-apple-touch-icon.png).
+           `?v=` busts the cached copy some returning visitors still hold, so a
+           rebrand actually reaches them. ── */}
+      <link rel="icon" type="image/webp" sizes="32x32" href="/growlanzo-favicon-32.webp?v=8" />
+      <link rel="icon" type="image/png" sizes="64x64" href="/favicon-growlanzo.png?v=8" />
+      <link rel="apple-touch-icon" sizes="180x180" href="/growlanzo-apple-touch-icon.png?v=8" />
+      <link rel="shortcut icon" href="/growlanzo-icon-512.png?v=8" />
 
       {/* ── Mobile viewport — CRITICAL: without this, phones fall back to the
           980px desktop layout viewport and the whole site renders zoomed-out
@@ -46,17 +47,20 @@ export default function Head() {
 
       {/* ── Open Graph / Facebook ── */}
       <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Growlanzo" />
       <meta property="og:url" content={canonical} />
-      <meta property="og:image" content="https://www.growlanzo.com/og-image.png" />
+      <meta property="og:image" content="https://www.growlanzo.com/og-image-v2.png" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Growlanzo — Freelance work. Grown together. AI-powered freelancing marketplace." />
 
       {/* ── Twitter ── */}
       <meta property="twitter:card" content="summary_large_image" />
       <meta property="twitter:url" content={canonical} />
       <meta property="twitter:title" content={meta.title} />
       <meta property="twitter:description" content={meta.description} />
-      <meta property="twitter:image" content="https://www.growlanzo.com/og-image.png" />
+      <meta property="twitter:image" content="https://www.growlanzo.com/og-image-v2.png" />
+      <meta property="twitter:image:alt" content="Growlanzo — AI-powered freelancing marketplace" />
 
       {/* ── Canonical ── */}
       <link rel="canonical" href={canonical} />

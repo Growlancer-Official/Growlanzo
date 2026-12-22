@@ -99,24 +99,33 @@ afterEach(() => {
 });
 
 describe('shared site-URL resolver', () => {
-  it('uses the APP_URL secret and strips a trailing slash', async () => {
+  it('uses the APP_URL secret, strips a trailing slash and normalises the apex to www', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const site = await loadResolver({ APP_URL: 'https://growlanzo.com/' });
 
-    expect(site.SITE_URL).toBe('https://growlanzo.com');
+    // The apex 308-redirects to www, and mail clients do not always follow a
+    // redirect for a remote image — so emails must use the live host directly.
+    expect(site.SITE_URL).toBe('https://www.growlanzo.com');
     expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('keeps a www APP_URL unchanged', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const site = await loadResolver({ APP_URL: 'https://www.growlanzo.com/' });
+
+    expect(site.SITE_URL).toBe('https://www.growlanzo.com');
   });
 
   it('builds absolute URLs for relative paths', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const site = await loadResolver({ APP_URL: 'https://growlanzo.com' });
 
-    expect(site.siteUrl('')).toBe('https://growlanzo.com');
+    expect(site.siteUrl('')).toBe('https://www.growlanzo.com');
     expect(site.siteUrl('/dashboard/subscription')).toBe(
-      'https://growlanzo.com/dashboard/subscription',
+      'https://www.growlanzo.com/dashboard/subscription',
     );
     // A missing leading slash must not produce `https://hostpath`.
-    expect(site.siteUrl('payment/success')).toBe('https://growlanzo.com/payment/success');
+    expect(site.siteUrl('payment/success')).toBe('https://www.growlanzo.com/payment/success');
   });
 
   it('falls back to the exported origin AND warns loudly when APP_URL is unset', async () => {

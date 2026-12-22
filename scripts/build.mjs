@@ -546,8 +546,8 @@ function generateFallbackIndexHtml() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Growlanzo — AI-Powered Freelancing Marketplace</title>
     <meta name="description" content="Growlanzo is the AI-powered freelancing marketplace. Hire top freelancers or get hired for high-quality work.">
-    <link rel="icon" href="/UpdatedLogo.webp?v=7" type="image/webp">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" type="image/png">
+    <link rel="icon" href="/growlanzo-favicon-32.webp?v=8" type="image/webp">
+    <link rel="apple-touch-icon" href="/growlanzo-apple-touch-icon.png?v=8" type="image/png">
     <meta name="theme-color" content="#24ba35">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Growlanzo — AI-Powered Freelancing Marketplace">
