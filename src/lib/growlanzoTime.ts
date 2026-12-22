@@ -6,7 +6,7 @@
  * Only the benefit labels differ, because the two roles gain different things.
  *
  * Activity keys must match the CHECK constraint in
- * supabase/migrations/20271234000000_platform_time_invested.sql.
+ * supabase/migrations/20271239000000_platform_time_invested.sql.
  */
 
 export type TimeActivityKey = 'work' | 'delivery' | 'learning' | 'money' | 'support' | 'other';

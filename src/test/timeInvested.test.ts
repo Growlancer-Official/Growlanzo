@@ -54,7 +54,7 @@ describe('Time Invested formatting and milestones', () => {
 });
 
 describe('Time Invested backend is private and server-clamped', () => {
-  const sql = read('supabase/migrations/20271234000000_platform_time_invested.sql');
+  const sql = read('supabase/migrations/20271239000000_platform_time_invested.sql');
 
   it('enables RLS with own-row read/delete policies only', () => {
     expect(sql).toContain('ALTER TABLE public.platform_time_logs ENABLE ROW LEVEL SECURITY;');

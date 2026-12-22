@@ -2395,7 +2395,7 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
 - Verified: typecheck 0, eslint 0, build 0.
 
 ### (38) 2026-12-15 · Categories: 2 new rows (145 → 147) + grid always full
-- Added `Content Strategy` and `Podcast Production` to `FALLBACK_CATEGORIES` and `CATEGORY_META`, plus migration `20271229000000_add_categories_to_147.sql` (idempotent insert + display_order fix).
+- Added `Content Strategy` and `Podcast Production` to `FALLBACK_CATEGORIES` and `CATEGORY_META`, plus migration `20271236000000_add_categories_to_147.sql` (idempotent insert + display_order fix).
 - Homepage preview now shows 12 cards (`maxInitial={12}`) on a `2/3/4/6`-column grid, so every row is full at all breakpoints (no blank cells).
 - Verified: typecheck 0, eslint 0, build 0.
 
@@ -5184,12 +5184,12 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271228000100_free_writes_monthly.sql`
 - `supabase/migrations/20271228000200_revoke_anon_on_trigger_functions.sql`
 - `supabase/migrations/20271228000300_monthly_pro_limits.sql`
-- `supabase/migrations/20271229000000_add_categories_to_147.sql`
 - `supabase/migrations/20271231000000_lockdown_public_execute_grants.sql`
-- `supabase/migrations/20271232000000_expand_email_automation.sql`
-- `supabase/migrations/20271233000000_revoke_public_execute_on_trigger_functions.sql`
-- `supabase/migrations/20271234000000_platform_time_invested.sql`
 - `supabase/migrations/20271235000000_country_metric_real_countries_only.sql`
+- `supabase/migrations/20271236000000_add_categories_to_147.sql`
+- `supabase/migrations/20271237000000_expand_email_automation.sql`
+- `supabase/migrations/20271238000000_revoke_public_execute_on_trigger_functions.sql`
+- `supabase/migrations/20271239000000_platform_time_invested.sql`
 
 ## Archived migrations (not applied) (6)
 
