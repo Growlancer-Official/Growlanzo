@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { supabase, realtimeChannels, tables } from '../lib/supabase';
 import { notifyProjectCompleted } from '../lib/workflowService';
 import { formatBudgetRange } from '../utils/date';
+import { formatStatusLabel } from '../lib/contractStatuses';
 import { PageSkeleton } from '../components/PageSkeleton';
 import { InfoTip } from '../components/InfoTip';
 import { AlertTriangle, Briefcase, CheckCircle, CheckCircle2, Clock, IndianRupee, Edit3, Eye, FolderKanban, MoreVertical, Plus, RefreshCw, X } from 'lucide-react';
@@ -388,7 +389,7 @@ export function ClientProjectsPage() {
                         project.status
                       )}`}
                     >
-                      {project.status}
+                      {formatStatusLabel(project.status)}
                     </span>
                   </div>
                   <p className="text-[#0B0F0C] text-sm line-clamp-4">{project.description}</p>

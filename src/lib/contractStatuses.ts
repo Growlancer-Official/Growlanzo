@@ -16,3 +16,12 @@ export const isActiveContract = (status: string | null | undefined) =>
 /** Returns true when the status belongs to the pre-work (Pending) bucket. */
 export const isPendingContract = (status: string | null | undefined) =>
   PENDING_STATUSES.includes(status || '');
+
+/** Turn a raw database status (e.g. "in_progress") into readable text ("In Progress"). */
+export const formatStatusLabel = (status: string | null | undefined): string => {
+  const raw = (status || '').trim();
+  if (!raw) return '';
+  return raw
+    .replace(/[_-]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+};

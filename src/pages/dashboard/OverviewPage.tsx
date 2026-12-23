@@ -421,7 +421,7 @@ export function OverviewPage() {
         {
           label: 'Active Contracts',
           value: stats.activeContracts,
-          change: stats.activeContracts > 0 ? 'Live from workspace' : 'Apply or accept invites',
+          change: stats.activeContracts > 0 ? 'Live from workspace' : 'No active contracts yet',
           changeType: stats.activeContracts > 0 ? 'positive' : 'neutral',
         },
         {

@@ -17,6 +17,7 @@ import {
 import { notificationService } from '../lib/notifications';
 import { formatBudgetRange, safeFormatDate, safeNumber } from '../utils/date';
 import { clientProfileCompletion, type ProfileCompletion } from '../lib/profileCompletion';
+import { formatStatusLabel } from '../lib/contractStatuses';
 
 interface ClientStats {
   activeProjects: number;
@@ -111,8 +112,9 @@ export default function ClientDashboard() {
         }),
       );
 
+      // Open projects and ongoing work both count as active for the client.
       const activeProjects = Array.isArray(projectsData)
-        ? projectsData.filter((p: any) => p.status === 'open').length
+        ? projectsData.filter((p: any) => ['open', 'in_progress', 'active'].includes(p.status)).length
         : 0;
       const activeContracts = Array.isArray(contractsData)
         ? contractsData.filter((c: any) => c.status === 'active' || c.status === 'pending').length
@@ -377,7 +379,7 @@ export default function ClientDashboard() {
                       (project.status === 'in_progress' || project.status === 'active') ? 'bg-blue-100 text-blue-700' :
                       'bg-[#F7F6F2] text-[#0B0F0C]'
                     }`}>
-                      {project.status}
+                      {formatStatusLabel(project.status)}
                     </span>
                   </div>
                   <p className="text-xs text-[#6A716B] line-clamp-2 mb-1.5">{project.description}</p>
@@ -411,7 +413,7 @@ export default function ClientDashboard() {
           <div className="flex items-center justify-between mb-3">
             <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[#0B0F0C]">
               <Handshake className="w-3.5 h-3.5 text-[#14861F]" />
-              Active Contracts
+              Recent Contracts
             </h3>
             <Link to="/client/contracts" className="text-[#14861F] font-medium text-xs hover:underline">
               View All →
@@ -436,7 +438,7 @@ export default function ClientDashboard() {
                       contract.status === 'completed' ? 'bg-blue-100 text-blue-700' :
                       'bg-[#F7F6F2] text-[#0B0F0C]'
                     }`}>
-                      {contract.status}
+                      {formatStatusLabel(contract.status)}
                     </span>
                   </div>
                   <p className="text-xs text-[#6A716B] mb-1.5">

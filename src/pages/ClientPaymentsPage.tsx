@@ -13,6 +13,7 @@ import { InfoTip } from '../components/InfoTip';
 import { PageSkeleton } from '../components/PageSkeleton';
 import { RazorpayCheckout } from '../components/RazorpayCheckout';
 import { downloadInvoicePdf } from '../lib/invoiceDownload';
+import { formatStatusLabel } from '../lib/contractStatuses';
 
 interface Transaction {
   id: string;
@@ -1144,7 +1145,7 @@ export function ClientPaymentsPage() {
                           transaction.status
                         )}`}
                       >
-                        {transaction.status}
+                        {formatStatusLabel(transaction.status)}
                       </span>
                     </td>
                     <td className="px-3 py-4 text-right">
@@ -1196,7 +1197,7 @@ export function ClientPaymentsPage() {
                   <div className="text-right">
                     <p className="font-bold text-[#0B0F0C]">{formatInvoiceAmount(inv.total)}</p>
                     <span className={`text-xs px-2 py-0.5 rounded-full font-bold uppercase ${inv.status === 'paid' ? 'bg-[#EAF5EA] text-[#14861F]' : inv.status === 'refunded' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700'}`}>
-                      {inv.status}
+                      {formatStatusLabel(inv.status)}
                     </span>
                   </div>
                   <button

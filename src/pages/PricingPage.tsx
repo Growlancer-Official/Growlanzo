@@ -88,7 +88,7 @@ export function PricingPage() {
           </div>
 
           <TipNote tone="protection" className="mt-8 max-w-3xl mx-auto text-left">
-            <strong>How the platform fee works:</strong> the 5% commission is deducted from the freelancer’s payout
+            <strong>How the platform fee works:</strong> the 5% commission is deducted from the freelancer’s payout{' '}
             <em>only</em> when a payment succeeds — never upfront. Your money is held in
             Growlanzo Escrow until the work is delivered and approved, and it is auto-released to
             the freelancer only after that approval (or after the review window passes). Refunds on
@@ -449,7 +449,7 @@ export function PricingPage() {
                 getting paid carries one flat 5% commission — and includes <strong>10 free AI writings
                 every month</strong> (titles, descriptions and cover messages). The optional{' '}
                 <strong>Premium plan ({formatCurrency(199)}/month, flat)</strong> raises AI writing to{' '}
-                <strong>1,000 generations per month</strong> and raises AI assistant messages to
+                <strong>1,000 generations per month</strong> and raises AI assistant messages to{' '}
                 <strong>1,000 per month</strong>. Every allowance resets monthly. It is{' '}
                 <strong>not</strong> a commission, never touches your earnings, and never affects
                 your ranking, visibility or matching.
@@ -488,7 +488,7 @@ export function PricingPage() {
             <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
               <h3 className="font-bold text-[#0B0F0C] mb-1">Is the Premium plan worth it for me?</h3>
               <p className="text-sm text-[#6A716B]">
-                Free gives you 10 AI assistant messages a month and 10 AI writings a month.
+                Free gives you 10 AI assistant messages a month and 10 AI writings a month.{' '}
                 {formatCurrency(199)}/month buys the gaps: 1,000 assistant messages a month, 1,000 AI
                 writings a month, advanced analytics (Free only has the simple dashboard), priority support and the
                 PRO badge. Every allowance resets monthly. If you never reach the Free caps in a month, Free is enough — pay only when

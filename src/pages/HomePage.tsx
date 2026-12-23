@@ -290,7 +290,7 @@ function ProductWindowSection() {
                 {[
                   ['Held in escrow', '₹28,000', 'Milestone 02 funded'],
                   ['Released so far', '₹12,000', 'Milestone 01 · 12 Feb'],
-                  ['Next auto-release', '24 hours', 'After approval'],
+                  ['Next auto-release', '24 hours', 'After delivery'],
                 ].map(([k, v, n]) => (
                   <div key={k} className="rounded-lg border border-[#E6E3DB] bg-white p-3">
                     <div className="text-[11px] text-[#6A716B]">{k}</div>
@@ -318,7 +318,7 @@ function ProductWindowSection() {
                 ))}
               </div>
               <div className="mt-3 text-[11.5px] text-[#6A716B]">
-                Funds release 24 hours after approval, or automatically if no dispute is raised.
+                Funds release on your approval, or automatically 24 hours after delivery.
               </div>
             </div>
 

@@ -990,10 +990,12 @@ export function ProjectFeedPage() {
                       <Wallet className="w-3.5 h-3.5" />
                       {formatBudgetRange(match.project?.budget_min, match.project?.budget_max)}
                     </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
-                      Due {match.project?.deadline && new Date(match.project.deadline).toLocaleDateString()}
-                    </span>
+                    {match.project?.deadline && Number.isFinite(new Date(match.project.deadline).getTime()) && (
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5" />
+                        Due {new Date(match.project.deadline).toLocaleDateString()}
+                      </span>
+                    )}
                     <span className="flex items-center gap-1">
                       <Briefcase className="w-4 h-4" />
                       {match.project?.experience_level || 'Any'}

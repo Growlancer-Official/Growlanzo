@@ -1071,7 +1071,7 @@ export function WorkspacePage() {
               <AlertTriangle className="w-4 h-4 text-red-600" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
-              <span className="font-bold text-[#0B0F0C]">Client offers outside payment? Report them.</span>
+              <span className="font-bold text-[#0B0F0C]">Client offers outside payment? Report them.</span>{' '}
               Freelancers who accept off-platform payments also risk{' '}
               <span className="font-bold text-red-600">suspension or permanent ban</span>. Report it from this workspace.
             </p>

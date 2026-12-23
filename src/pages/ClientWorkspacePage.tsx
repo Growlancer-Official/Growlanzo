@@ -1039,7 +1039,7 @@ export function ClientWorkspacePage() {
               <AlertTriangle className="w-4 h-4 text-red-600" />
             </div>
             <p className="text-xs text-[#0B0F0C] leading-relaxed">
-              <span className="font-bold text-[#0B0F0C]">Freelancer asks for outside payment? Report them.</span>
+              <span className="font-bold text-[#0B0F0C]">Freelancer asks for outside payment? Report them.</span>{' '}
               Freelancers requesting off-platform payments can be{' '}
               <span className="font-bold text-red-600">suspended or permanently banned</span>. Your money stays protected.
             </p>

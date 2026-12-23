@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { supabase, realtimeChannels } from '../lib/supabase';
 import { formatCurrency } from '../lib/currency';
-import { ACTIVE_STATUSES, PENDING_STATUSES } from '../lib/contractStatuses';
+import { ACTIVE_STATUSES, PENDING_STATUSES, formatStatusLabel } from '../lib/contractStatuses';
 import { AlertCircle, Calendar, Clock, FileText, Handshake, IndianRupee, Laptop, User, Users,  } from 'lucide-react';
 import { InfoTip } from '../components/InfoTip';
 import { ProBadge } from '../components/ProBadge';
@@ -286,7 +286,7 @@ export function ClientContractsPage() {
                       contract.status
                     )}`}
                   >
-                    {contract.status}
+                    {formatStatusLabel(contract.status)}
                   </span>
                 </div>
 
