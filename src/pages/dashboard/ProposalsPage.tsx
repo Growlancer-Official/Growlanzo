@@ -25,7 +25,7 @@ export function ProposalsPage() {
   const [error, setError] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
-  const [activeTab, setActiveTab] = useState<'pending' | 'accepted' | 'hired' | 'rejected'>('pending');
+  const [activeTab, setActiveTab] = useState<'pending' | 'shortlisted' | 'hired' | 'closed'>('pending');
   const [withdrawingProposal, setWithdrawingProposal] = useState<string | null>(null);
   const [withdrawConfirm, setWithdrawConfirm] = useState<string | null>(null);
   const pageSize = 20;
@@ -135,12 +135,15 @@ export function ProposalsPage() {
     }
   };
 
-  const filteredProposals = proposals.filter((p) => p.status === activeTab);
+  const filteredProposals = proposals.filter((p) => {
+    if (activeTab === 'closed') return p.status === 'rejected' || p.status === 'withdrawn';
+    return p.status === activeTab;
+  });
 
   const pendingCount = proposals.filter((p) => p.status === 'pending').length;
-  const acceptedCount = proposals.filter((p) => p.status === 'accepted').length;
-  const hiredCount = proposals.filter((p) => p.status === 'hired').length;
-  const rejectedCount = proposals.filter((p) => p.status === 'rejected').length;
+  const shortlistedCount = proposals.filter((p) => p.status === 'shortlisted').length;
+  const hiredCount = proposals.filter((p) => p.status === 'hired' || p.status === 'accepted').length;
+  const closedCount = proposals.filter((p) => p.status === 'rejected' || p.status === 'withdrawn').length;
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -148,16 +151,17 @@ export function ProposalsPage() {
         return (
           <span className="flex items-center gap-1 px-3 py-1 bg-orange-100 text-orange-700 text-sm font-medium rounded-full">
             <Clock className="w-3.5 h-3.5" />
-            Pending Review
+            Sent
+          </span>
+        );
+      case 'shortlisted':
+        return (
+          <span className="flex items-center gap-1 px-3 py-1 bg-amber-100 text-amber-700 text-sm font-medium rounded-full">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            Shortlisted
           </span>
         );
       case 'accepted':
-        return (
-          <span className="flex items-center gap-1 px-3 py-1 bg-[#EAF5EA] text-[#14861F] text-sm font-medium rounded-full">
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            Accepted
-          </span>
-        );
       case 'hired':
         return (
           <span className="flex items-center gap-1 px-3 py-1 bg-[#0B0F0C] text-white text-sm font-medium rounded-full">
@@ -166,10 +170,11 @@ export function ProposalsPage() {
           </span>
         );
       case 'rejected':
+      case 'withdrawn':
         return (
           <span className="flex items-center gap-1 px-3 py-1 bg-red-100 text-red-700 text-sm font-medium rounded-full">
             <XCircle className="w-3.5 h-3.5" />
-            Not Selected
+            {status === 'withdrawn' ? 'Withdrawn' : 'Not Selected'}
           </span>
         );
       default:
@@ -234,7 +239,7 @@ export function ProposalsPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xl font-bold text-[#0B0F0C]">{pendingCount}</p>
-              <p className="text-sm text-[#6A716B]">Pending Review</p>
+              <p className="text-sm text-[#6A716B]">Sent</p>
             </div>
             <div className="w-10 h-10 bg-[#F7F6F2] rounded-xl flex items-center justify-center">
               <Clock className="w-4 h-4 text-[#14861F]" />
@@ -244,8 +249,8 @@ export function ProposalsPage() {
         <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xl font-bold text-[#14861F]">{acceptedCount}</p>
-              <p className="text-sm text-[#6A716B]">Accepted</p>
+              <p className="text-xl font-bold text-[#14861F]">{shortlistedCount}</p>
+              <p className="text-sm text-[#6A716B]">Shortlisted</p>
             </div>
             <div className="w-10 h-10 bg-[#EAF5EA] rounded-xl flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
@@ -255,8 +260,8 @@ export function ProposalsPage() {
         <div className="bg-white rounded-xl p-3 border border-[#E6E3DB]">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xl font-bold text-[#0B0F0C]">{rejectedCount}</p>
-              <p className="text-sm text-[#6A716B]">Not Selected</p>
+              <p className="text-xl font-bold text-[#0B0F0C]">{hiredCount}</p>
+              <p className="text-sm text-[#6A716B]">Hired</p>
             </div>
             <div className="w-10 h-10 bg-[#F7F6F2] rounded-xl flex items-center justify-center">
               <XCircle className="w-4 h-4 text-[#6A716B]" />
@@ -265,80 +270,32 @@ export function ProposalsPage() {
         </div>
       </div>
 
-      {/* Tabs */}
+      {/* Tabs: Sent → Shortlisted → Hired → Closed */}
       <div className="flex items-center gap-3 border-b border-[#E6E3DB] overflow-x-auto">
-        <button
-          onClick={() => setActiveTab('pending')}
-          className={`px-4 py-3 text-sm font-medium transition-colors relative ${
-            activeTab === 'pending'
-              ? 'text-[#14861F]'
-              : 'text-[#6A716B] hover:text-[#0B0F0C]'
-          }`}
-        >
-          Pending Review
-          {pendingCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-orange-500 text-white text-xs rounded-full">
-              {pendingCount}
-            </span>
-          )}
-          {activeTab === 'pending' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
-          )}
-        </button>
-        <button
-          onClick={() => setActiveTab('accepted')}
-          className={`px-4 py-3 text-sm font-medium transition-colors relative ${
-            activeTab === 'accepted'
-              ? 'text-[#14861F]'
-              : 'text-[#6A716B] hover:text-[#0B0F0C]'
-          }`}
-        >
-          Accepted
-          {acceptedCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs rounded-full">
-              {acceptedCount}
-            </span>
-          )}
-          {activeTab === 'accepted' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
-          )}
-        </button>
-        <button
-          onClick={() => setActiveTab('hired')}
-          className={`px-4 py-3 text-sm font-medium transition-colors relative ${
-            activeTab === 'hired'
-              ? 'text-[#14861F]'
-              : 'text-[#6A716B] hover:text-[#0B0F0C]'
-          }`}
-        >
-          Hired
-          {hiredCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-[#EAF5EA] text-[#14861F] text-xs rounded-full">
-              {hiredCount}
-            </span>
-          )}
-          {activeTab === 'hired' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
-          )}
-        </button>
-        <button
-          onClick={() => setActiveTab('rejected')}
-          className={`px-4 py-3 text-sm font-medium transition-colors relative ${
-            activeTab === 'rejected'
-              ? 'text-[#14861F]'
-              : 'text-[#6A716B] hover:text-[#0B0F0C]'
-          }`}
-        >
-          Not Selected
-          {rejectedCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 bg-[#F7F6F2] text-[#0B0F0C] text-xs rounded-full">
-              {rejectedCount}
-            </span>
-          )}
-          {activeTab === 'rejected' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
-          )}
-        </button>
+        {([
+          { key: 'pending', label: 'Sent', count: pendingCount, style: 'bg-orange-500 text-white' },
+          { key: 'shortlisted', label: 'Shortlisted', count: shortlistedCount, style: 'bg-amber-100 text-amber-700' },
+          { key: 'hired', label: 'Hired', count: hiredCount, style: 'bg-[#EAF5EA] text-[#14861F]' },
+          { key: 'closed', label: 'Closed', count: closedCount, style: 'bg-[#F7F6F2] text-[#0B0F0C]' },
+        ] as const).map((tab) => (
+          <button
+            key={tab.key}
+            onClick={() => setActiveTab(tab.key)}
+            className={`px-4 py-3 text-sm font-medium transition-colors relative ${
+              activeTab === tab.key
+                ? 'text-[#14861F]'
+                : 'text-[#6A716B] hover:text-[#0B0F0C]'
+            }`}
+          >
+            {tab.label}
+            {tab.count > 0 && (
+              <span className={`ml-2 px-2 py-0.5 text-xs rounded-full ${tab.style}`}>{tab.count}</span>
+            )}
+            {activeTab === tab.key && (
+              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#14861F]"></span>
+            )}
+          </button>
+        ))}
       </div>
 
       {/* Proposals List */}
@@ -432,7 +389,7 @@ export function ProposalsPage() {
 
                   {/* Actions */}
                   <div className="flex flex-col gap-3 flex-shrink-0">
-                    {proposal.status === 'pending' && (
+                    {(proposal.status === 'pending' || proposal.status === 'shortlisted') && (
                       <>
                         <button
                           onClick={() => setWithdrawConfirm(proposal.id)}
@@ -447,11 +404,11 @@ export function ProposalsPage() {
                           Withdraw
                         </button>
                         <p className="text-xs text-[#6A716B] text-center">
-                          Client is reviewing
+                          {proposal.status === 'shortlisted' ? 'Client shortlisted you' : 'Client is reviewing'}
                         </p>
                       </>
                     )}
-                    {proposal.status === 'accepted' && (
+                    {(proposal.status === 'accepted' || proposal.status === 'hired') && (
                       <Link
                         to="/dashboard/contracts"
                         className="px-3 py-3 bg-[#0B0F0C] text-white font-semibold rounded-xl hover:bg-[#202722] transition-colors flex items-center justify-center gap-3"
@@ -460,9 +417,11 @@ export function ProposalsPage() {
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                     )}
-                    {proposal.status === 'rejected' && (
+                    {(proposal.status === 'rejected' || proposal.status === 'withdrawn') && (
                       <div className="text-center">
-                        <p className="text-sm text-[#6A716B] mb-2">Client chose another freelancer</p>
+                        <p className="text-sm text-[#6A716B] mb-2">
+                          {proposal.status === 'withdrawn' ? 'You withdrew this proposal' : 'Client chose another freelancer'}
+                        </p>
                         <Link
                           to="/dashboard/feed"
                           className="text-sm text-[#14861F] hover:text-[#14861F] font-medium"
@@ -500,21 +459,21 @@ export function ProposalsPage() {
           </div>
           <h3 className="font-display text-xl font-bold text-[#0B0F0C] mb-2">
             {activeTab === 'pending'
-              ? 'No pending proposals'
-              : activeTab === 'accepted'
-              ? 'No accepted proposals yet'
+              ? 'No sent proposals'
+              : activeTab === 'shortlisted'
+              ? 'No shortlisted proposals yet'
               : activeTab === 'hired'
               ? 'No hired proposals yet'
-              : 'No rejected proposals'}
+              : 'No closed proposals'}
           </h3>
           <p className="text-[#6A716B] max-w-md mx-auto mb-3">
             {activeTab === 'pending'
               ? 'You have no proposals waiting for client review. Browse projects and submit proposals.'
-              : activeTab === 'accepted'
-              ? 'Accepted proposals become contracts. Keep submitting quality proposals!'
+              : activeTab === 'shortlisted'
+              ? 'When a client shortlists your proposal, it moves here.'
               : activeTab === 'hired'
-              ? 'Hired proposals are awaiting contract creation.'
-              : 'Don\'t be discouraged. Review your approach and try again.'}
+              ? 'Hired proposals become contracts. Open your workspace to start work.'
+              : 'Closed proposals were not selected or were withdrawn by you.'}
           </p>
           <Link
             to="/dashboard/feed"

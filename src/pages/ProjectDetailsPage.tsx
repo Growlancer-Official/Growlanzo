@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   Briefcase,
   Building2,
   CheckCircle,
@@ -17,6 +18,7 @@ import {
   ExternalLink,
   RefreshCw,
   Send,
+  ShieldCheck,
   Tag,
   Trash2,
   User,
@@ -26,6 +28,13 @@ import { ROUTES } from '../routes';
 import { useToast } from '../components/Toast';
 import { TipNote } from '../components/TipNote';
 import { notifyProjectCompleted } from '../lib/workflowService';
+import {
+  getClientNextStep,
+  getFreelancerNextStep,
+  isOngoingProject,
+  projectStepIndex,
+  proposalStageLabel,
+} from '../lib/projectVisibility';
 
 interface ProjectDetails {
   id: string;
@@ -42,6 +51,7 @@ interface ProjectDetails {
   experience_level: string;
   visibility: string;
   created_at: string;
+  updated_at: string;
   proposals_count?: number;
   client?: {
     id: string;
@@ -66,6 +76,12 @@ export function ProjectDetailsPage() {
   const [showCompleteModal, setShowCompleteModal] = useState(false);
   const toast = useToast();
   const [showReopenModal, setShowReopenModal] = useState(false);
+  const [myRelation, setMyRelation] = useState<{
+    applied: boolean;
+    proposalStatus: string | null;
+    contractId: string | null;
+    contractStatus: string | null;
+  }>({ applied: false, proposalStatus: null, contractId: null, contractStatus: null });
 
   const fetchProject = useCallback(async () => {
     if (!projectId) { setLoading(false); return; }
@@ -93,11 +109,48 @@ export function ProjectDetailsPage() {
     if (error || !data) {
       setError('Unable to load this project. It may have been removed.');
       setProject(null);
+      setMyRelation({ applied: false, proposalStatus: null, contractId: null, contractStatus: null });
     } else {
+      // Owner sees a real proposal count for the "Next step" card.
+      if (user && data.client_id === user.id) {
+        const { count } = await supabase
+          .from('proposals')
+          .select('id', { count: 'exact', head: true })
+          .eq('project_id', projectId);
+        (data as any).proposals_count = count ?? 0;
+      }
       setProject(data as unknown as ProjectDetails);
+
+      // Freelancer relation: has this freelancer applied or been hired?
+      if (user && data.client_id !== user.id) {
+        const [{ data: proposalRow }, { data: contractRow }] = await Promise.all([
+          supabase
+            .from('proposals')
+            .select('id, status')
+            .eq('project_id', projectId)
+            .eq('freelancer_id', user.id)
+            .limit(1)
+            .maybeSingle(),
+          supabase
+            .from('contracts')
+            .select('id, status')
+            .eq('project_id', projectId)
+            .eq('freelancer_id', user.id)
+            .limit(1)
+            .maybeSingle(),
+        ]);
+        setMyRelation({
+          applied: !!proposalRow,
+          proposalStatus: proposalRow?.status ?? null,
+          contractId: contractRow?.id ?? null,
+          contractStatus: contractRow?.status ?? null,
+        });
+      } else {
+        setMyRelation({ applied: false, proposalStatus: null, contractId: null, contractStatus: null });
+      }
     }
     setLoading(false);
-  }, [projectId]);
+  }, [projectId, user]);
 
   useEffect(() => {
     void fetchProject();
@@ -264,6 +317,17 @@ export function ProjectDetailsPage() {
   }
 
   const badge = getStatusBadge(project.status);
+  const currentStep = projectStepIndex(project.status);
+  const timelineSteps = [
+    { key: 'open', label: 'Posted', date: project.created_at, reached: currentStep >= 0 },
+    { key: 'progress', label: 'In progress', date: isOngoingProject(project.status) ? project.updated_at : null, reached: currentStep >= 1 },
+    { key: 'done', label: 'Completed', date: project.status === 'completed' ? project.updated_at : null, reached: currentStep >= 2 },
+  ];
+  const nextStep = isOwner
+    ? getClientNextStep(project)
+    : isFreelancer
+      ? getFreelancerNextStep(project, myRelation)
+      : null;
 
   return (
     <main className="min-h-screen bg-cream px-4 py-6">
@@ -362,14 +426,38 @@ export function ProjectDetailsPage() {
                 </button>
               )}
               {project.status === 'completed' && (
-                <span className="inline-flex items-center gap-3 px-5 py-2.5 bg-[#F7F6F2] text-[#6A716B] font-medium rounded-xl">
-                  <CheckCircle2 className="w-4 h-4" />
-                  Project Complete
-                </span>
+                <>
+                  <span className="inline-flex items-center gap-3 px-5 py-2.5 bg-[#F7F6F2] text-[#6A716B] font-medium rounded-xl">
+                    <CheckCircle2 className="w-4 h-4" />
+                    Project Complete
+                  </span>
+                  <Link
+                    to={`/client/post?from=${project.id}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#14861F] text-white font-medium rounded-xl hover:bg-[#106b19] transition-all"
+                  >
+                    Post similar project
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </>
               )}
             </div>
           )}
         </div>
+
+        {/* Status timeline with dates */}
+        {project.status !== 'cancelled' && (
+          <div className="mb-3 rounded-xl border border-[#E6E3DB] bg-white px-4 py-3">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+              {timelineSteps.map((step) => (
+                <div key={step.key} className="flex items-center gap-2">
+                  <span className={`w-2.5 h-2.5 rounded-full ${step.reached ? 'bg-[#24BA35]' : 'bg-[#E6E3DB]'}`} />
+                  <span className={step.reached ? 'font-semibold text-[#0B0F0C]' : 'text-[#6A716B]'}>{step.label}</span>
+                  {step.date && <span className="text-xs text-[#6A716B]">· {new Date(step.date).toLocaleDateString()}</span>}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="grid gap-3 lg:grid-cols-[1.4fr_0.6fr]">
           <section className="space-y-4">
@@ -397,10 +485,35 @@ export function ProjectDetailsPage() {
             </div>
 
             <div className="rounded-xl border border-[#E6E3DB] bg-white p-4 ">
-              <h2 className="text-xl font-semibold text-[#0B0F0C] mb-2">Proposals</h2>
-              <p className="text-[#6A716B]">
-                This project has <span className="font-semibold text-[#0B0F0C]">{project.proposals_count ?? 0}</span> proposals so far.
-              </p>
+              <h2 className="text-xl font-semibold text-[#0B0F0C] mb-2">
+                {project.status === 'completed' ? 'Completed work' : 'Proposals'}
+              </h2>
+              {isOwner ? (
+                <p className="text-[#6A716B]">
+                  This project has <span className="font-semibold text-[#0B0F0C]">{project.proposals_count ?? 0}</span> proposals so far.
+                </p>
+              ) : project.status === 'completed' ? (
+                <div className="space-y-1 text-[#6A716B]">
+                  <p className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#14861F]" />
+                    Payment was released through Growlanzo escrow.
+                  </p>
+                  <p>
+                    Completed on {new Date(project.updated_at).toLocaleDateString()}. This page is public proof of work delivered on Growlanzo.
+                  </p>
+                </div>
+              ) : myRelation.applied ? (
+                <p className="text-[#6A716B]">
+                  Your proposal status:{' '}
+                  <span className="font-semibold text-[#0B0F0C]">{proposalStageLabel(myRelation.proposalStatus)}</span>.{' '}
+                  <Link to="/dashboard/proposals" className="text-[#14861F] font-medium hover:underline">
+                    Track it here
+                  </Link>
+                  .
+                </p>
+              ) : (
+                <p className="text-[#6A716B]">Proposals are visible to the project owner only.</p>
+              )}
             </div>
           </section>
 
@@ -448,6 +561,20 @@ export function ProjectDetailsPage() {
 
             {/* Actions Card */}
             <div className="rounded-xl border border-[#E6E3DB] bg-white p-3 ">
+              {nextStep && (
+                <div className="mb-3 rounded-xl bg-[#EAF5EA] border border-[#C9E6CC] p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#14861F] mb-1">Next step</p>
+                  <p className="font-semibold text-[#0B0F0C]">{nextStep.title}</p>
+                  <p className="text-sm text-[#6A716B] mt-0.5">{nextStep.detail}</p>
+                  <Link
+                    to={nextStep.to}
+                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14861F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#106b19] transition-colors"
+                  >
+                    {nextStep.action}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              )}
               {!user && (
                 <>
                   <h3 className="text-lg font-semibold text-[#0B0F0C] mb-3">Next steps</h3>
@@ -462,7 +589,7 @@ export function ProjectDetailsPage() {
                   </div>
                 </>
               )}
-              {isFreelancer && project.status === 'open' && (
+              {isFreelancer && project.status === 'open' && !myRelation.applied && !myRelation.contractId && (
                 <>
                   <h3 className="text-lg font-semibold text-[#0B0F0C] mb-3">Interested in this project?</h3>
                   <Link
@@ -473,6 +600,23 @@ export function ProjectDetailsPage() {
                     Apply Now
                   </Link>
                 </>
+              )}
+              {isFreelancer && project.status === 'open' && myRelation.applied && !myRelation.contractId && (
+                <Link
+                  to="/dashboard/proposals"
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-xl border border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3 text-sm font-semibold text-[#0B0F0C] hover:bg-[#EAF5EA] transition-colors"
+                >
+                  Track My Proposal
+                </Link>
+              )}
+              {myRelation.contractId && (
+                <Link
+                  to={`/dashboard/workspace?contract=${myRelation.contractId}`}
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#0B0F0C] px-4 py-3 text-sm font-semibold text-white hover:bg-[#202722] transition-colors"
+                >
+                  <Briefcase className="w-4 h-4" />
+                  Open Workspace
+                </Link>
               )}
               {isOwner && (
                 <>

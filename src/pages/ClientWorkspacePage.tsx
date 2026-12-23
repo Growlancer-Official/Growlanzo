@@ -1742,6 +1742,14 @@ export function ClientWorkspacePage() {
               </button>
             </div>
             <div className="p-3 space-y-4">
+              <div className="rounded-xl bg-[#F7F6F2] border border-[#E6E3DB] p-3 text-xs text-[#6A716B]">
+                <p className="font-semibold text-[#0B0F0C] mb-1">How a dispute works</p>
+                <ol className="list-decimal pl-4 space-y-0.5">
+                  <li>You raise the dispute with a reason and details.</li>
+                  <li>Escrow freezes. Work files stay locked for both sides.</li>
+                  <li>Admin reviews the evidence and decides: refund or release.</li>
+                </ol>
+              </div>
               <div>
                 <label className="block text-sm font-medium text-[#0B0F0C] mb-1">
                   Reason <span className="text-red-500">*</span>

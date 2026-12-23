@@ -19,7 +19,7 @@ interface Proposal {
   proposed_rate?: number;
   cover_letter: string;
   estimated_duration: string;
-  status: 'pending' | 'accepted' | 'rejected' | 'withdrawn';
+  status: 'pending' | 'shortlisted' | 'accepted' | 'hired' | 'rejected' | 'withdrawn';
   created_at: string;
   project?: {
     id: string;
@@ -52,11 +52,13 @@ function ProposalMenu({
   status,
   onAccept,
   onReject,
+  onShortlist,
 }: {
   freelancerId: string;
   status: string;
   onAccept: () => void;
   onReject: () => void;
+  onShortlist: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -100,9 +102,18 @@ function ProposalMenu({
             </>
           )}
 
-          {status === 'pending' && (
+          {(status === 'pending' || status === 'shortlisted') && (
             <>
               <div className="h-px bg-[#F7F6F2] my-1.5 mx-3" />
+              {status === 'pending' && (
+                <button
+                  onClick={() => { setOpen(false); onShortlist(); }}
+                  className="w-full flex items-center gap-1.5 px-4 py-2.5 text-sm text-[#0B0F0C] hover:bg-[#F7F6F2] transition-colors"
+                >
+                  <Star className="w-4 h-4 text-amber-500" />
+                  <span>Shortlist</span>
+                </button>
+              )}
               <button
                 onClick={() => { setOpen(false); onAccept(); }}
                 className="w-full flex items-center gap-1.5 px-4 py-2.5 text-sm text-[#14861F] hover:bg-[#EAF5EA] transition-colors"
@@ -130,7 +141,7 @@ export function ClientProposalsPage() {
   const toast = useToast();
   const navigate = useNavigate();
   const [proposals, setProposals] = useState<Proposal[]>([]);
-  const [filter, setFilter] = useState<'all' | 'pending' | 'accepted' | 'rejected'>('all');
+  const [filter, setFilter] = useState<'all' | 'pending' | 'shortlisted' | 'rejected'>('all');
   const [loading, setLoading] = useState(true);
   const [actionId, setActionId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -230,6 +241,8 @@ export function ClientProposalsPage() {
     switch (status) {
       case 'pending':
         return 'bg-yellow-100 text-yellow-700';
+      case 'shortlisted':
+        return 'bg-amber-100 text-amber-700';
       case 'accepted':
       case 'hired':
         return 'bg-[#EAF5EA] text-[#14861F]';
@@ -276,6 +289,21 @@ export function ClientProposalsPage() {
     setActionId(null);
   };
 
+  const handleShortlist = async (proposalId: string) => {
+    setActionId(proposalId);
+    setActionError(null);
+    const { error } = await supabase
+      .from('proposals')
+      .update({ status: 'shortlisted', updated_at: new Date().toISOString() })
+      .eq('id', proposalId);
+    if (error) {
+      setActionError('Could not shortlist this proposal. Please try again.');
+    } else {
+      await fetchProposals();
+    }
+    setActionId(null);
+  };
+
   if (loading) {
     return <PageSkeleton />;
   }
@@ -307,17 +335,22 @@ export function ClientProposalsPage() {
 
       {/* Filter Tabs */}
       <div className="flex gap-3 border-b border-[#E6E3DB]">
-        {(['all', 'pending', 'accepted', 'rejected'] as const).map((f) => (
+        {([
+          { key: 'all', label: 'All' },
+          { key: 'pending', label: 'Sent' },
+          { key: 'shortlisted', label: 'Shortlisted' },
+          { key: 'rejected', label: 'Not selected' },
+        ] as const).map((tab) => (
           <button
-            key={f}
-            onClick={() => setFilter(f)}
+            key={tab.key}
+            onClick={() => setFilter(tab.key)}
             className={`px-4 py-2 font-medium transition-colors ${
-              filter === f
+              filter === tab.key
                 ? 'text-[#14861F] border-b-2 border-[#14861F]'
                 : 'text-[#6A716B] hover:text-[#0B0F0C]'
             }`}
           >
-            {f.charAt(0).toUpperCase() + f.slice(1)}
+            {tab.label}
           </button>
         ))}
       </div>
@@ -419,13 +452,21 @@ export function ClientProposalsPage() {
                       proposal.status
                     )}`}
                   >
-                    {proposal.status}
+                    {{
+                      pending: 'Sent',
+                      shortlisted: 'Shortlisted',
+                      accepted: 'Accepted',
+                      hired: 'Hired',
+                      rejected: 'Not selected',
+                      withdrawn: 'Withdrawn',
+                    }[proposal.status] || proposal.status}
                   </span>
                   <ProposalMenu
                     freelancerId={proposal.freelancer_id}
                     status={proposal.status}
                     onAccept={() => handleAccept(proposal)}
                     onReject={() => handleReject(proposal.id)}
+                    onShortlist={() => handleShortlist(proposal.id)}
                   />
                 </div>
               </div>
@@ -467,8 +508,19 @@ export function ClientProposalsPage() {
                 </div>
               </div>
 
-              {proposal.status === 'pending' && (
-                <div className="flex gap-3">
+              {(proposal.status === 'pending' || proposal.status === 'shortlisted') && (
+                <div className="flex flex-wrap gap-3">
+                  {proposal.status === 'pending' && (
+                    <button
+                      type="button"
+                      disabled={actionId === proposal.id}
+                      onClick={() => handleShortlist(proposal.id)}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] text-sm font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
+                    >
+                      <Star className="w-4 h-4 text-amber-500" />
+                      Shortlist
+                    </button>
+                  )}
                   <button
                     type="button"
                     disabled={actionId === proposal.id}

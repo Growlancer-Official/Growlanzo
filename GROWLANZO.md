@@ -4441,7 +4441,7 @@ drift reconciliation of **2026-08-03**. Do NOT move them back without understand
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **855 files** across 12 groups.
+Total tracked structure: **859 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -4449,13 +4449,13 @@ Total tracked structure: **855 files** across 12 groups.
 | Layouts | 4 |
 | Components | 61 |
 | Context & hooks | 12 |
-| Client libraries & services | 78 |
+| Client libraries & services | 79 |
 | Edge functions | 39 |
 | Edge shared modules | 13 |
-| Database migrations | 383 |
+| Database migrations | 384 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 101 |
-| Operational scripts | 51 |
+| Test suite | 102 |
+| Operational scripts | 52 |
 | CI / deploy workflows | 4 |
 
 ## Pages (103)
@@ -4658,7 +4658,7 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/hooks/useReferralsData.ts`
 - `src/hooks/useTrackGrowlanzoTime.ts`
 
-## Client libraries & services (78)
+## Client libraries & services (79)
 
 All data access, business rules and formatting live here — pages call services, not Supabase directly (with few explicit exceptions).
 
@@ -4714,6 +4714,7 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/portfolio.ts`
 - `src/lib/portfolioImageUpload.ts`
 - `src/lib/profileCompletion.ts`
+- `src/lib/projectVisibility.ts`
 - `src/lib/ratingDisplay.ts`
 - `src/lib/razorpay.ts`
 - `src/lib/reauth.ts`
@@ -4803,7 +4804,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/paypalGate.ts`
 - `supabase/functions/_shared/site.ts`
 
-## Database migrations (383)
+## Database migrations (384)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -5190,6 +5191,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271237000000_expand_email_automation.sql`
 - `supabase/migrations/20271238000000_revoke_public_execute_on_trigger_functions.sql`
 - `supabase/migrations/20271239000000_platform_time_invested.sql`
+- `supabase/migrations/20271240000000_public_completed_projects_and_shortlist.sql`
 
 ## Archived migrations (not applied) (6)
 
@@ -5202,7 +5204,7 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (101)
+## Test suite (102)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
@@ -5271,6 +5273,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/profileSavePayload.test.ts`
 - `src/test/profilesPrivatePrivilegeGuard.test.ts`
 - `src/test/projectMap.test.ts`
+- `src/test/projectVisibility.test.ts`
 - `src/test/providerMismatchAndIdleTimeout.test.ts`
 - `src/test/publicMetricsHonesty.test.ts`
 - `src/test/ratingDisplay.test.ts`
@@ -5308,7 +5311,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/typographyFonts.test.ts`
 - `src/test/waitlistPage.test.tsx`
 
-## Operational scripts (51)
+## Operational scripts (52)
 
 Build, preflight, security audit and the E2E harnesses. Nothing here is imported by the app.
 
@@ -5342,6 +5345,7 @@ Build, preflight, security audit and the E2E harnesses. Nothing here is imported
 - `scripts/e2e/pentest-privileges.mjs`
 - `scripts/e2e/probe-login-error.mjs`
 - `scripts/e2e/probe.mjs`
+- `scripts/e2e/project-visibility-live.mjs`
 - `scripts/e2e/razorpay-chain.mjs`
 - `scripts/e2e/razorpay-webhook-rehearsal.mjs`
 - `scripts/e2e/referral-criteria-team-ai.mjs`

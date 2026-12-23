@@ -955,6 +955,15 @@ export function ContractsPage() {
               This will create a dispute case that needs resolution.
             </p>
 
+            <div className="mb-3 rounded-lg bg-[#F7F6F2] border border-[#E6E3DB] p-3 text-xs text-[#6A716B]">
+              <p className="font-semibold text-[#0B0F0C] mb-1">How a dispute works</p>
+              <ol className="list-decimal pl-4 space-y-0.5">
+                <li>You raise the dispute with a reason and details.</li>
+                <li>Escrow freezes. Work files stay locked for both sides.</li>
+                <li>Admin reviews the evidence and decides: refund or release.</li>
+              </ol>
+            </div>
+
             <div className="mb-2">
               <label className="block text-sm font-medium text-[#0B0F0C] mb-2">
                 Reason for Dispute

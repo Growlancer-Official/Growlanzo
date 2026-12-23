@@ -88,6 +88,38 @@ export function ClientPostProjectPage() {
     fetchProject();
   }, [editProjectId, user?.id, categories]);
 
+  // "Post similar project": prefill from a completed project (?from=<id>).
+  const fromProjectId = searchParams.get('from');
+  useEffect(() => {
+    if (editProjectId || !fromProjectId) return;
+    const loadTemplate = async () => {
+      const { data } = await supabase
+        .from('projects')
+        .select('*')
+        .eq('id', fromProjectId)
+        .maybeSingle();
+      if (!data) return;
+      const templateSkills: string[] = data.skills_required || [];
+      setFormData((prev) => ({
+        ...prev,
+        title: data.title || '',
+        description: data.description || '',
+        budget: (data.budget_max ?? data.budget_min)?.toString() || '',
+        skills_required: templateSkills,
+        category: data.category || '',
+        industry: (data as any).industry || '',
+        experience_level: (data.experience_level as 'entry' | 'intermediate' | 'expert') || 'intermediate',
+        visibility: 'public',
+      }));
+      if (data.category) {
+        const cat = categories.find((c) => c.name === data.category);
+        if (cat) setSelectedCategoryIds([cat.id]);
+      }
+      setSkillNames(templateSkills);
+    };
+    void loadTemplate();
+  }, [editProjectId, fromProjectId, categories]);
+
   // Sync selected category into formData.category string (also clears on deselect)
   useEffect(() => {
     if (selectedCategoryIds.length > 0) {

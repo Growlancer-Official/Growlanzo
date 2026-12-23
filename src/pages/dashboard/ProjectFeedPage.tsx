@@ -13,6 +13,7 @@ import { useAIWriterUsage } from '../../hooks/useAIWriterUsage';
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { notifyProposalSubmitted } from '../../lib/workflowService';
+import { isFeedProject } from '../../lib/projectVisibility';
 import type { Tables } from '../../types/supabase';
 
 interface AIMatchRow {
@@ -286,6 +287,16 @@ export function ProjectFeedPage() {
   // project_id → { contractId, status }: projects with existing work must show
   // the working state (Contract Active / Completed) instead of "Apply Now".
   const [contractInfoMap, setContractInfoMap] = useState<Map<string, { contractId: string; status: string }>>(new Map());
+  const [completedProjects, setCompletedProjects] = useState<Array<{
+    id: string;
+    title: string;
+    category: string;
+    budget_min: number;
+    budget_max: number;
+    skills_required: string[] | null;
+    updated_at: string | null;
+    client?: { name?: string; rating?: number | null; total_reviews?: number | null } | null;
+  }>>([]);
   const toast = useToast();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -425,10 +436,11 @@ export function ProjectFeedPage() {
         // NOTE: sub-scores are 0-100 on both generation paths now, so a
         // match_score threshold alone is the correct gate (no skill_score>=50
         // filter — that silently hid every match when skills didn't overlap).
-        const realMatches = rawMatches.filter(m => 
-          !declinedProjects.has(m.project_id) && 
+        const realMatches = rawMatches.filter(m =>
+          !declinedProjects.has(m.project_id) &&
           (m.match_score ?? 0) >= 40 &&
-          !!m.project // project embed can be null when RLS hides it — drop those rows
+          !!m.project && // project embed can be null when RLS hides it — drop those rows
+          isFeedProject(m.project.status) // ongoing/completed projects stay off the public feed
         );
 
         // ── Open-projects fallback (browse-all — the feed is NEVER empty) ──
@@ -450,6 +462,20 @@ export function ProjectFeedPage() {
           .eq('status', 'open')
           .order('created_at', { ascending: false })
           .limit(50);
+
+        // Completed public projects: shown as read-only proof for trust.
+        const { data: completedData } = await supabase
+          .from('projects')
+          .select('id, title, category, budget_min, budget_max, skills_required, updated_at, client:profiles!projects_client_id_fkey(name, rating, total_reviews, deleted_at)')
+          .eq('status', 'completed')
+          .eq('visibility', 'public')
+          .order('updated_at', { ascending: false })
+          .limit(6);
+        const completedClean = ((completedData as any[]) || []).filter((pr: any) => {
+          const cp = pr.client;
+          return !(cp && (cp.deleted_at || !cp.name));
+        });
+        setCompletedProjects(completedClean);
 
         const clientOk = (pr: any) => {
           const clientProf = pr.client;
@@ -666,6 +692,17 @@ export function ProjectFeedPage() {
         { event: 'INSERT', schema: 'public', table: 'projects' },
         (payload) => {
           if (payload.new && (payload.new as any).status === 'open') {
+            void fetchData();
+          }
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'projects' },
+        (payload) => {
+          const before = (payload.old as any)?.status;
+          const after = (payload.new as any)?.status;
+          if (before !== after && (after === 'open' || after === 'completed' || before === 'open')) {
             void fetchData();
           }
         }
@@ -1129,6 +1166,37 @@ export function ProjectFeedPage() {
             </button>
           )}
         </div>
+      )}
+
+      {/* Completed projects — public proof for trust */}
+      {completedProjects.length > 0 && (
+        <section className="pt-2">
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            <CheckCircle2 className="w-4 h-4 text-[#14861F]" />
+            <h2 className="font-display text-base font-bold text-[#0B0F0C]">Completed projects</h2>
+            <span className="text-xs text-[#6A716B]">Public proof — real work finished on Growlanzo</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {completedProjects.map((project) => (
+              <Link
+                key={project.id}
+                to={`/projects/${project.id}`}
+                className="bg-white rounded-xl p-3 border border-[#E6E3DB] hover:border-[#24BA35] transition-colors block"
+              >
+                <div className="flex items-start justify-between gap-2 mb-1">
+                  <h3 className="font-display text-sm font-bold text-[#0B0F0C]">{project.title}</h3>
+                  <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-[#EAF5EA] text-[#14861F] shrink-0">Completed</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#6A716B]">
+                  <span>{project.category}</span>
+                  {project.budget_max ? <span>· {formatBudgetRange(project.budget_min, project.budget_max)}</span> : null}
+                  {project.client?.name ? <span>· {project.client.name}</span> : null}
+                  {project.updated_at ? <span>· {new Date(project.updated_at).toLocaleDateString()}</span> : null}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
 
       {/* Proposal Modal */}
