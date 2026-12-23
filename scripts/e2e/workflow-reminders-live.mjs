@@ -211,13 +211,38 @@ async function main() {
 
   const { data: outboxRows } = await admin
     .from('email_outbox')
-    .select('idempotency_key, event')
+    .select('id, idempotency_key, event')
     .in('idempotency_key', reminderKeys);
   check('email outbox rows are queued for reminders', (outboxRows || []).length === 3);
   check(
-    'reminder emails use the milestone_update template event',
-    (outboxRows || []).every((r) => r.event === 'milestone_update')
+    'each reminder queues its own dedicated email event',
+    (outboxRows || []).some((r) => r.event === 'escrow_funding_reminder') &&
+      (outboxRows || []).some((r) => r.event === 'milestone_due_reminder') &&
+      (outboxRows || []).some((r) => r.event === 'review_window_reminder')
   );
+
+  // The deployed email-outbox worker must accept all three new events.
+  const { data: cronSetting } = await admin.from('cron_settings').select('value').eq('key', 'cron_secret').maybeSingle();
+  const cronSecret = cronSetting?.value ? String(cronSetting.value) : '';
+  check('cron secret is available for the worker check', !!cronSecret);
+  for (const row of outboxRows || []) {
+    const res = await fetch(`${URL}/functions/v1/email-outbox`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cronSecret}` },
+      body: JSON.stringify({ outbox_id: row.id }),
+    });
+    const body = await res.json().catch(() => ({}));
+    const { data: fresh } = await admin
+      .from('email_outbox')
+      .select('status, last_error')
+      .eq('id', row.id)
+      .maybeSingle();
+    const handled =
+      res.status === 200 &&
+      !String(fresh?.last_error || '').includes('Unhandled event') &&
+      (body.event === row.event || body.duplicate === true);
+    check(`email-outbox handles ${row.event}`, handled, `status=${res.status} body=${JSON.stringify(body).slice(0, 180)}`);
+  }
 
   // Second run must not duplicate.
   const { data: secondRun, error: runErr2 } = await admin.rpc('send_workflow_reminders');

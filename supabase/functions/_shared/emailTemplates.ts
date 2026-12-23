@@ -99,6 +99,7 @@ const CATEGORY_RULES: Array<[RegExp, string]> = [
   [/^(support_ticket_ack|support_reply|support_resolved)$/, 'Support'],
   [/^(verification_approved|verification_rejected)$/, 'Verification'],
   [/^(review_request|review_received)$/, 'Reviews'],
+  [/^(escrow_funding_reminder|milestone_due_reminder|review_window_reminder)$/, 'Reminders'],
   [/^(payment_success|payment_failed|refund_confirmed|payout_update|escrow_funded|withdrawal_completed|withdrawal_failed|milestone_released)$/, 'Payments'],
   [/^(project_|proposal_|milestone_|new_project_opportunity)/, 'Projects'],
 ];
@@ -695,6 +696,69 @@ export const EMAIL_EVENTS = {
     ],
     cta: () => ({ label: 'View Contract', path: '/dashboard/contracts' }),
     tone: 'success',
+  } as EmailEventDefinition,
+
+  // ── Workflow reminders (sender: info) ────────────────────────────────────
+  escrow_funding_reminder: {
+    sender: 'info',
+    id: 'escrow-funding-reminder',
+    label: 'Escrow funding reminder',
+    essential: true,
+    subject: (d) => `Reminder: fund escrow to start "${val(d, 'project_title')}"`,
+    heading: 'Fund escrow to start work',
+    intro: (d) =>
+      `Hi ${firstName(d)}, the contract for "${val(d, 'project_title')}" is still waiting for escrow funding. Your freelancer can start work as soon as escrow is funded.`,
+    rows: (d) => [
+      ['Project', val(d, 'project_title')],
+      ['Contract amount', d.amount !== undefined ? currency(d, 'amount') : val(d, 'amount')],
+      ['Status', 'Waiting for escrow funding'],
+    ],
+    cta: (d) => ({ label: 'Fund Escrow', path: `/client/workspace/${val(d, 'contract_id')}` }),
+    footnote:
+      'Growlanzo holds the money in escrow until you approve the work. Fund only inside the workspace — never pay outside the platform.',
+    tone: 'warning',
+  } as EmailEventDefinition,
+
+  milestone_due_reminder: {
+    sender: 'info',
+    id: 'milestone-due-reminder',
+    label: 'Milestone due-date reminder',
+    essential: true,
+    subject: (d) => `Reminder: "${val(d, 'milestone_title')}" is past its due date`,
+    heading: 'Milestone past its due date',
+    intro: (d) =>
+      `Hi ${firstName(d)}, milestone "${val(d, 'milestone_title')}" for "${val(d, 'project_title')}" is past its due date. Deliver it or update your client in the workspace.`,
+    rows: (d) => [
+      ['Project', val(d, 'project_title')],
+      ['Milestone', val(d, 'milestone_title')],
+      ['Due date', val(d, 'due_date')],
+      ['Amount', d.amount !== undefined ? currency(d, 'amount') : val(d, 'amount')],
+    ],
+    cta: (d) => ({ label: 'Open Workspace', path: `/dashboard/workspace?contract=${val(d, 'contract_id')}` }),
+    footnote:
+      'Late work can affect your rating. If you need more time, tell your client in the workspace before the date passes.',
+    tone: 'warning',
+  } as EmailEventDefinition,
+
+  review_window_reminder: {
+    sender: 'info',
+    id: 'review-window-reminder',
+    label: 'Review-window reminder',
+    essential: true,
+    subject: (d) => `Reminder: review "${val(d, 'milestone_title')}" before the window closes`,
+    heading: 'Review window ends soon',
+    intro: (d) =>
+      `Hi ${firstName(d)}, "${val(d, 'milestone_title')}" for "${val(d, 'project_title')}" was delivered. The 24-hour review window ends soon. Approve the work or raise a dispute before time runs out.`,
+    rows: (d) => [
+      ['Project', val(d, 'project_title')],
+      ['Milestone', val(d, 'milestone_title')],
+      ['Review window ends', val(d, 'window_ends')],
+      ['Amount', d.amount !== undefined ? currency(d, 'amount') : val(d, 'amount')],
+    ],
+    cta: (d) => ({ label: 'Review Delivery', path: `/client/workspace/${val(d, 'contract_id')}` }),
+    footnote:
+      'If nobody responds, escrow releases to the freelancer automatically when the 24-hour window ends.',
+    tone: 'warning',
   } as EmailEventDefinition,
 
   review_request: {

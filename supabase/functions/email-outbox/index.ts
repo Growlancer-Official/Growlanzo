@@ -14,6 +14,8 @@
 //   dispute_resolved    → both parties
 //   milestone_released  → the freelancer whose milestone paid out
 //   project_completed   → the hired freelancer
+//   escrow_funding_reminder / milestone_due_reminder / review_window_reminder
+//                       → workflow reminders (cron already wrote the in-app row)
 //
 // Recipients are resolved from the database, never from the request body, and
 // only pg_cron holds the secret. A row is marked sent/failed/skipped so a
@@ -39,6 +41,9 @@ const HANDLED: Record<string, { notifType: string }> = {
   milestone_update: { notifType: 'milestone' },
   milestone_released: { notifType: 'milestone' },
   project_completed: { notifType: 'contract' },
+  escrow_funding_reminder: { notifType: 'reminder' },
+  milestone_due_reminder: { notifType: 'reminder' },
+  review_window_reminder: { notifType: 'reminder' },
 }
 
 const json = (body: unknown, status = 200) =>
@@ -173,6 +178,31 @@ Deno.serve(async (req) => {
       contract_id: payload.contract_id,
       amount: payload.amount,
     })
+  } else if (row.event === 'escrow_funding_reminder') {
+    Object.assign(data, {
+      project_id: payload.project_id,
+      project_title: payload.project_title,
+      contract_id: payload.contract_id,
+      amount: payload.amount,
+    })
+  } else if (row.event === 'milestone_due_reminder') {
+    Object.assign(data, {
+      project_id: payload.project_id,
+      project_title: payload.project_title,
+      contract_id: payload.contract_id,
+      milestone_title: payload.milestone_title,
+      due_date: payload.due_date,
+      amount: payload.amount,
+    })
+  } else if (row.event === 'review_window_reminder') {
+    Object.assign(data, {
+      project_id: payload.project_id,
+      project_title: payload.project_title,
+      contract_id: payload.contract_id,
+      milestone_title: payload.milestone_title,
+      window_ends: payload.window_ends,
+      amount: payload.amount,
+    })
   } else if (row.event === 'milestone_update') {
     Object.assign(data, {
       project_id: payload.project_id,
@@ -242,8 +272,9 @@ Deno.serve(async (req) => {
     .eq('id', row.id)
 
   // In-app mirror, so the bell matches the inbox. Its failure must never
-  // change the email result.
-  if (outcome.ok) {
+  // change the email result. Workflow reminders already wrote their own
+  // in-app notification in the cron function, so skip the mirror for them.
+  if (outcome.ok && !row.event.endsWith('_reminder')) {
     const title =
       row.event === 'project_created' ? 'Project published'
       : row.event === 'project_invitation' ? 'You have a project invitation'
