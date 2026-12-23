@@ -120,6 +120,33 @@ export interface EscrowBalance {
 
 export const milestoneService = {
   /**
+   * Milestones are changed through a security-definer RPC: `contracts` has no
+   * client-side UPDATE policy, so a direct `.update({ milestones })` silently
+   * updated 0 rows and the template button looked like it did nothing.
+   */
+  async mutateMilestones(
+    contractId: string,
+    action: 'add' | 'update' | 'remove',
+    options: { index?: number; milestone?: Partial<MilestoneItem> } = {}
+  ): Promise<{ success: boolean; error?: string }> {
+    try {
+      const { error } = await (supabase.rpc as unknown as (
+        fn: string,
+        args: Record<string, unknown>
+      ) => Promise<{ error: { message?: string } | null }>)('mutate_contract_milestones', {
+        p_contract_id: contractId,
+        p_action: action,
+        p_index: options.index ?? null,
+        p_milestone: options.milestone ?? null,
+      });
+      if (error) throw error;
+      return { success: true };
+    } catch (err) {
+      return { success: false, error: err instanceof Error ? err.message : 'Failed to update milestones' };
+    }
+  },
+
+  /**
    * Fetch parsed milestones for a given contract.
    */
   async getMilestones(contractId: string): Promise<{ success: boolean; milestones: MilestoneItem[]; error?: string }> {
@@ -146,34 +173,7 @@ export const milestoneService = {
     milestoneIndex: number,
     updates: Partial<MilestoneItem>
   ): Promise<{ success: boolean; error?: string }> {
-    try {
-      // Fetch current milestones
-      const { data: contract, error: fetchError } = await supabase
-        .from('contracts')
-        .select('milestones')
-        .eq('id', contractId)
-        .single();
-
-      if (fetchError) throw fetchError;
-
-      const milestones = parseMilestones(contract?.milestones);
-      if (milestoneIndex < 0 || milestoneIndex >= milestones.length) {
-        throw new Error('Milestone index out of bounds');
-      }
-
-      // Apply updates
-      milestones[milestoneIndex] = { ...milestones[milestoneIndex], ...updates };
-
-      const { error: updateError } = await supabase
-        .from('contracts')
-        .update({ milestones: milestones as any })
-        .eq('id', contractId);
-
-      if (updateError) throw updateError;
-      return { success: true };
-    } catch (err) {
-      return { success: false, error: err instanceof Error ? err.message : 'Failed to update milestone' };
-    }
+    return this.mutateMilestones(contractId, 'update', { index: milestoneIndex, milestone: updates });
   },
 
   /**
@@ -183,28 +183,7 @@ export const milestoneService = {
     contractId: string,
     milestone: MilestoneItem
   ): Promise<{ success: boolean; error?: string }> {
-    try {
-      const { data: contract, error: fetchError } = await supabase
-        .from('contracts')
-        .select('milestones')
-        .eq('id', contractId)
-        .single();
-
-      if (fetchError) throw fetchError;
-
-      const milestones = parseMilestones(contract?.milestones);
-      milestones.push({ status: 'pending', ...milestone });
-
-      const { error: updateError } = await supabase
-        .from('contracts')
-        .update({ milestones: milestones as any })
-        .eq('id', contractId);
-
-      if (updateError) throw updateError;
-      return { success: true };
-    } catch (err) {
-      return { success: false, error: err instanceof Error ? err.message : 'Failed to add milestone' };
-    }
+    return this.mutateMilestones(contractId, 'add', { milestone: { status: 'pending', ...milestone } });
   },
 
   /**
@@ -214,32 +193,7 @@ export const milestoneService = {
     contractId: string,
     milestoneIndex: number
   ): Promise<{ success: boolean; error?: string }> {
-    try {
-      const { data: contract, error: fetchError } = await supabase
-        .from('contracts')
-        .select('milestones')
-        .eq('id', contractId)
-        .single();
-
-      if (fetchError) throw fetchError;
-
-      const milestones = parseMilestones(contract?.milestones);
-      if (milestoneIndex < 0 || milestoneIndex >= milestones.length) {
-        throw new Error('Milestone index out of bounds');
-      }
-
-      milestones.splice(milestoneIndex, 1);
-
-      const { error: updateError } = await supabase
-        .from('contracts')
-        .update({ milestones: milestones as any })
-        .eq('id', contractId);
-
-      if (updateError) throw updateError;
-      return { success: true };
-    } catch (err) {
-      return { success: false, error: err instanceof Error ? err.message : 'Failed to remove milestone' };
-    }
+    return this.mutateMilestones(contractId, 'remove', { index: milestoneIndex });
   },
 
   /**

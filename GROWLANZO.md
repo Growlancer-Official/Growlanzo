@@ -4441,7 +4441,7 @@ drift reconciliation of **2026-08-03**. Do NOT move them back without understand
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **865 files** across 12 groups.
+Total tracked structure: **866 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -4452,7 +4452,7 @@ Total tracked structure: **865 files** across 12 groups.
 | Client libraries & services | 79 |
 | Edge functions | 39 |
 | Edge shared modules | 13 |
-| Database migrations | 386 |
+| Database migrations | 387 |
 | Archived migrations (not applied) | 6 |
 | Test suite | 104 |
 | Operational scripts | 53 |
@@ -4805,7 +4805,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/paypalGate.ts`
 - `supabase/functions/_shared/site.ts`
 
-## Database migrations (386)
+## Database migrations (387)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -5195,6 +5195,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271240000000_public_completed_projects_and_shortlist.sql`
 - `supabase/migrations/20271241000000_workflow_reminders.sql`
 - `supabase/migrations/20271242000000_dedicated_reminder_emails.sql`
+- `supabase/migrations/20271243000000_contract_milestone_rpc_and_hire_status.sql`
 
 ## Archived migrations (not applied) (6)
 

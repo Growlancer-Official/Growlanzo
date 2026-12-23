@@ -144,6 +144,7 @@ export function ClientProposalsPage() {
   const [filter, setFilter] = useState<'all' | 'pending' | 'shortlisted' | 'rejected'>('all');
   const [loading, setLoading] = useState(true);
   const [actionId, setActionId] = useState<string | null>(null);
+  const [shortlistingId, setShortlistingId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -290,7 +291,8 @@ export function ClientProposalsPage() {
   };
 
   const handleShortlist = async (proposalId: string) => {
-    setActionId(proposalId);
+    if (actionId || shortlistingId) return;
+    setShortlistingId(proposalId);
     setActionError(null);
     const { error } = await supabase
       .from('proposals')
@@ -301,7 +303,7 @@ export function ClientProposalsPage() {
     } else {
       await fetchProposals();
     }
-    setActionId(null);
+    setShortlistingId(null);
   };
 
   if (loading) {
@@ -513,17 +515,17 @@ export function ClientProposalsPage() {
                   {proposal.status === 'pending' && (
                     <button
                       type="button"
-                      disabled={actionId === proposal.id}
+                      disabled={actionId === proposal.id || shortlistingId === proposal.id}
                       onClick={() => handleShortlist(proposal.id)}
                       className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#E6E3DB] text-[#0B0F0C] text-sm font-medium rounded-xl hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
                     >
                       <Star className="w-4 h-4 text-amber-500" />
-                      Shortlist
+                      {shortlistingId === proposal.id ? 'Shortlisting…' : 'Shortlist'}
                     </button>
                   )}
                   <button
                     type="button"
-                    disabled={actionId === proposal.id}
+                    disabled={actionId === proposal.id || shortlistingId === proposal.id}
                     onClick={() => handleAccept(proposal)}
                     className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0B0F0C] text-white text-sm font-medium rounded-xl hover:bg-[#202722] transition-colors disabled:opacity-50"
                   >
@@ -532,7 +534,7 @@ export function ClientProposalsPage() {
                   </button>
                   <button
                     type="button"
-                    disabled={actionId === proposal.id}
+                    disabled={actionId === proposal.id || shortlistingId === proposal.id}
                     onClick={() => handleReject(proposal.id)}
                     className="flex items-center gap-3 px-4 py-2 text-[#0B0F0C] font-medium rounded-lg hover:bg-[#F7F6F2] transition-colors disabled:opacity-50"
                   >

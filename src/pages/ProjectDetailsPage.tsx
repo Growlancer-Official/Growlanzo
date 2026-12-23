@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { supabase, realtimeChannels } from '../lib/supabase';
+import { supabase, realtimeChannels, dbFunctions } from '../lib/supabase';
 import { formatBudgetRange } from '../utils/date';
 import { isValidUuid } from '../utils/validation';
 import { useAuth } from '../context/AuthContext';
@@ -192,6 +192,47 @@ export function ProjectDetailsPage() {
   const handleCompleteProject = async () => {
     if (!projectId || !user) return;
     setCompleting(true);
+
+    // A contract owns the money path. Releasing the funded escrow marks the
+    // contract completed (a DB trigger then marks the project completed), so
+    // never flip the project to completed while escrow is unfunded or stuck.
+    const { data: contracts, error: contractError } = await supabase
+      .from('contracts')
+      .select('id, status, escrow_funded')
+      .eq('project_id', projectId)
+      .in('status', ['pending', 'active'])
+      .order('created_at', { ascending: false })
+      .limit(1);
+
+    if (contractError) {
+      toast.error('Error', 'Could not check this project contract. Please try again.');
+      setCompleting(false);
+      return;
+    }
+
+    const contract = contracts?.[0];
+    if (contract) {
+      if (!contract.escrow_funded) {
+        setShowCompleteModal(false);
+        toast.error('Escrow not funded', 'Fund escrow and deliver the work in the workspace before completing this project.');
+        setCompleting(false);
+        return;
+      }
+      const { error: releaseError } = await dbFunctions.releaseEscrow(contract.id, user.id);
+      if (releaseError) {
+        toast.error('Error', 'Could not release escrow. Release payment from the workspace and try again.');
+        setCompleting(false);
+        return;
+      }
+      setShowCompleteModal(false);
+      // The freelancer gets the completion email + review request (server-side
+      // recipient, idempotent per project).
+      void notifyProjectCompleted(projectId);
+      void fetchProject();
+      setCompleting(false);
+      return;
+    }
+
     const { error } = await supabase
       .from('projects')
       .update({ status: 'completed', updated_at: new Date().toISOString() })
@@ -199,8 +240,6 @@ export function ProjectDetailsPage() {
       .eq('client_id', user.id);
     if (!error) {
       setShowCompleteModal(false);
-      // The freelancer gets the completion email + review request (server-side
-      // recipient, idempotent per project).
       void notifyProjectCompleted(projectId);
       void fetchProject();
     } else {
@@ -683,7 +722,8 @@ export function ProjectDetailsPage() {
             </div>
             <h3 className="text-xl font-bold text-[#0B0F0C] text-center mb-2">Complete Project</h3>
             <p className="text-sm text-[#6A716B] text-center mb-3">
-              This will mark the project as completed. Escrow funds will be released to the freelancer.
+              This marks the project as completed and shows it publicly as read-only proof.
+              If escrow is funded, the full amount is released to the freelancer.
               This action cannot be undone.
             </p>
             <div className="flex gap-3">
