@@ -366,7 +366,9 @@ export function ProposalsPage() {
                       <div className="p-3 bg-[#F7F6F2] rounded-xl">
                         <p className="text-xs text-[#6A716B] mb-1">Duration</p>
                         <p className="text-xl font-bold text-[#0B0F0C]">
-                          {proposal.estimated_duration} days
+                          {proposal.estimated_duration
+                            ? `${proposal.estimated_duration} day${Number(proposal.estimated_duration) === 1 ? '' : 's'}`
+                            : 'Not set'}
                         </p>
                       </div>
                       <div className="p-3 bg-[#F7F6F2] rounded-xl">

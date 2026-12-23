@@ -435,15 +435,20 @@ export function ClientProposalsPage() {
                       </div>
                       <div className="flex items-center gap-1">
                         <IndianRupee className="w-4 h-4" />
-                        <span>
-                          From {formatCurrency((() => {
-                            const fp = Array.isArray(proposal.freelancer?.freelancer_profiles) 
-                              ? proposal.freelancer.freelancer_profiles[0] 
-                              : proposal.freelancer?.freelancer_profiles;
-                            return fp?.hourly_rate || 0;
-                          })())}
-                          <span className="text-xs text-[#6A716B]"> / project</span>
-                        </span>
+                        {(() => {
+                          const fp = Array.isArray(proposal.freelancer?.freelancer_profiles)
+                            ? proposal.freelancer.freelancer_profiles[0]
+                            : proposal.freelancer?.freelancer_profiles;
+                          const rate = Number(fp?.hourly_rate || 0);
+                          return rate > 0 ? (
+                            <span>
+                              From {formatCurrency(rate)}
+                              <span className="text-xs text-[#6A716B]"> / project</span>
+                            </span>
+                          ) : (
+                            <span className="text-[#6A716B]">Rate on request</span>
+                          );
+                        })()}
                       </div>
                     </div>
                   </div>
@@ -502,7 +507,14 @@ export function ClientProposalsPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <Clock className="w-4 h-4" />
-                  <span>{proposal.estimated_duration}</span>
+                  <span>
+                    {(() => {
+                      const raw = String(proposal.estimated_duration ?? '').trim();
+                      const n = Number(raw);
+                      if (raw && Number.isFinite(n) && n > 0) return `${n} day${n === 1 ? '' : 's'}`;
+                      return raw || 'Duration not set';
+                    })()}
+                  </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Clock className="w-4 h-4" />

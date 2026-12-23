@@ -543,7 +543,7 @@ export function PublicFreelancerProfilePage() {
                 {profile.hourly_rate && (
                   <span className="flex items-center gap-1 font-medium text-white/90">
                     <IndianRupee className="w-4 h-4" />
-                    From {profile.hourly_rate} / project
+                    From {formatCurrency(Number(profile.hourly_rate))} / project
                   </span>
                 )}
                 {availabilityLabel && (
