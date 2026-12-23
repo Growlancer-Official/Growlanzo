@@ -26,6 +26,24 @@ type ContractLike = {
 
 const COMPLETED_STATUSES = new Set(['completed', 'approved', 'released', 'paid', 'done']);
 
+/**
+ * Ready-made 30 / 40 / 30 milestone split for a contract amount.
+ * Kickoff 30%, midpoint delivery 40%, final delivery 30% (rounded to rupees,
+ * remainder goes to the last milestone so the sum always equals the amount).
+ */
+export function buildDefaultMilestones(amount: number): MilestoneItem[] {
+  const total = Math.max(0, Math.round(Number(amount) || 0));
+  if (total <= 0) return [];
+  const kickoff = Math.round(total * 0.3);
+  const midpoint = Math.round(total * 0.4);
+  const final = total - kickoff - midpoint;
+  return [
+    { title: 'Kickoff', description: 'Plan, scope and first draft.', amount: kickoff, status: 'pending' },
+    { title: 'Midpoint delivery', description: 'Half of the work delivered for review.', amount: midpoint, status: 'pending' },
+    { title: 'Final delivery', description: 'Final files handed over and approved.', amount: final, status: 'pending' },
+  ];
+}
+
 export function parseMilestones(raw: unknown): MilestoneItem[] {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw as MilestoneItem[];

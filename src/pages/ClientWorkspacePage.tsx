@@ -11,9 +11,12 @@ import { safeFormatDate, safeFormatTime } from '../utils/date'
 import { EscrowPayPalPayment } from '../components/EscrowPayPalPayment'
 import { AutoReleaseCountdown } from '../components/AutoReleaseCountdown'
 import {
+  buildDefaultMilestones,
   getMilestoneProgress,
+  milestoneService,
   MilestoneItem,
 } from '../lib/contractMilestones'
+import { ContractHandover } from '../components/ContractHandover'
 import {
   AlertCircle,
   AlertTriangle,
@@ -745,6 +748,30 @@ export function ClientWorkspacePage() {
     ? (() => { try { return JSON.parse((selectedContract as any).milestones) } catch { return [] } })()
     : []
   const needsFunding = selectedContract && !selectedContract.escrow_funded && selectedContract.status !== 'completed'
+  const [applyingTemplate, setApplyingTemplate] = useState(false)
+  const [templateError, setTemplateError] = useState<string | null>(null)
+
+  const handleUseMilestoneTemplate = async () => {
+    if (!selectedContract || applyingTemplate) return
+    setApplyingTemplate(true)
+    setTemplateError(null)
+    try {
+      const template = buildDefaultMilestones(Number(selectedContract.amount) || 0)
+      if (template.length === 0) {
+        setTemplateError('This contract has no amount to split.')
+        return
+      }
+      for (const milestone of template) {
+        const res = await milestoneService.addMilestone(selectedContract.id, milestone)
+        if (!res.success) throw new Error(res.error || 'Could not save milestone')
+      }
+      await refreshContract(selectedContract.id)
+    } catch (err) {
+      setTemplateError(err instanceof Error ? err.message : 'Could not add the milestone template.')
+    } finally {
+      setApplyingTemplate(false)
+    }
+  }
 
   if (loading) {
     return (
@@ -942,6 +969,16 @@ export function ClientWorkspacePage() {
           </select>
         )}
       </div>
+
+      {/* Completed contract handover: files, invoice and payment in one place */}
+      {selectedContract?.status === 'completed' && (
+        <ContractHandover
+          contractId={selectedContract.id}
+          role="client"
+          amount={Number(selectedContract.amount) || 0}
+          projectId={selectedContract.project_id}
+        />
+      )}
 
       {/* Platform Policy — protect both sides (full-width) */}
       <div className="rounded-xl overflow-hidden border border-blue-200">
@@ -1397,6 +1434,22 @@ export function ClientWorkspacePage() {
                           <p className="text-sm text-[#6A716B]">
                             Full contract escrow — no milestones.
                           </p>
+                          {!selectedContract.escrow_funded && selectedContract.status !== 'completed' && (
+                            <div className="mt-2 space-y-1">
+                              <button
+                                onClick={() => void handleUseMilestoneTemplate()}
+                                disabled={applyingTemplate}
+                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B0F0C] text-white text-sm font-semibold hover:bg-[#202722] disabled:opacity-50 transition-colors"
+                              >
+                                {applyingTemplate ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
+                                {applyingTemplate ? 'Adding milestones…' : 'Use 30 / 40 / 30 template'}
+                              </button>
+                              <p className="text-xs text-[#6A716B]">
+                                Kickoff 30% · Midpoint delivery 40% · Final delivery 30%
+                              </p>
+                              {templateError && <p className="text-xs text-red-600">{templateError}</p>}
+                            </div>
+                          )}
                           {(selectedContract as any).delivered_at ? (
                             <AutoReleaseCountdown
                               className="mt-3"

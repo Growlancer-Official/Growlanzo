@@ -4441,21 +4441,21 @@ drift reconciliation of **2026-08-03**. Do NOT move them back without understand
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **859 files** across 12 groups.
+Total tracked structure: **863 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
 | Pages | 103 |
 | Layouts | 4 |
-| Components | 61 |
+| Components | 62 |
 | Context & hooks | 12 |
 | Client libraries & services | 79 |
 | Edge functions | 39 |
 | Edge shared modules | 13 |
-| Database migrations | 384 |
+| Database migrations | 385 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 102 |
-| Operational scripts | 52 |
+| Test suite | 103 |
+| Operational scripts | 53 |
 | CI / deploy workflows | 4 |
 
 ## Pages (103)
@@ -4575,7 +4575,7 @@ The four shells: public, freelancer dashboard, client dashboard, admin console.
 - `src/layouts/DashboardLayout.tsx`
 - `src/layouts/MainLayout.tsx`
 
-## Components (61)
+## Components (62)
 
 Shared UI. Feature-specific components live next to their page instead.
 
@@ -4592,6 +4592,7 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/ChatInfo.tsx`
 - `src/components/ConfirmModal.tsx`
 - `src/components/ConsentGatedAnalytics.tsx`
+- `src/components/ContractHandover.tsx`
 - `src/components/CookieConsent.tsx`
 - `src/components/CountrySelect.tsx`
 - `src/components/CustomProjectRewardCard.tsx`
@@ -4804,7 +4805,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/paypalGate.ts`
 - `supabase/functions/_shared/site.ts`
 
-## Database migrations (384)
+## Database migrations (385)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -5192,6 +5193,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271238000000_revoke_public_execute_on_trigger_functions.sql`
 - `supabase/migrations/20271239000000_platform_time_invested.sql`
 - `supabase/migrations/20271240000000_public_completed_projects_and_shortlist.sql`
+- `supabase/migrations/20271241000000_workflow_reminders.sql`
 
 ## Archived migrations (not applied) (6)
 
@@ -5204,7 +5206,7 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (102)
+## Test suite (103)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
@@ -5261,6 +5263,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/kycLightVerification.test.ts`
 - `src/test/launchSurfaceFixes.test.ts`
 - `src/test/loaderNeverHangs.test.ts`
+- `src/test/milestoneTemplate.test.ts`
 - `src/test/mobileMenuEscape.test.tsx`
 - `src/test/mvpScopeGuard.test.ts`
 - `src/test/noCommittedSecrets.test.ts`
@@ -5311,7 +5314,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/typographyFonts.test.ts`
 - `src/test/waitlistPage.test.tsx`
 
-## Operational scripts (52)
+## Operational scripts (53)
 
 Build, preflight, security audit and the E2E harnesses. Nothing here is imported by the app.
 
@@ -5360,6 +5363,7 @@ Build, preflight, security audit and the E2E harnesses. Nothing here is imported
 - `scripts/e2e/smoke-critical-flows.mjs`
 - `scripts/e2e/surface-audit.mjs`
 - `scripts/e2e/with-env.mjs`
+- `scripts/e2e/workflow-reminders-live.mjs`
 - `scripts/founder-preflight.mjs`
 - `scripts/gen-disposable-blocklist.mjs`
 - `scripts/live_signup_test.mjs`

@@ -44,6 +44,7 @@ import { normalizeEscrow } from '../../lib/contractMilestones';
 import { InfoTip } from '../../components/InfoTip';
 import { ReviewModal } from '../../components/ReviewModal';
 import { AutoReleaseCountdown } from '../../components/AutoReleaseCountdown';
+import { ContractHandover } from '../../components/ContractHandover';
 import type { Tables } from '../../types/supabase';
 
 type ContractWithDetails = Tables<'contracts'> & {
@@ -991,6 +992,17 @@ export function WorkspacePage() {
           </select>
         )}
       </div>
+
+      {/* Completed contract handover: files, invoice and payment in one place */}
+      {selectedContract?.status === 'completed' && (
+        <ContractHandover
+          contractId={selectedContract.id}
+          role="freelancer"
+          amount={Number(selectedContract.amount) || 0}
+          netAmount={Number((selectedContract as any).freelancer_amount) || undefined}
+          projectId={selectedContract.project_id}
+        />
+      )}
 
       {/* Platform Policy — protect both sides (full-width, client-consistent design) */}
       <div className="rounded-xl overflow-hidden border border-blue-200">
