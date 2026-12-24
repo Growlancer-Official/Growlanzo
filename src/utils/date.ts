@@ -20,6 +20,31 @@ export function safeFormatDate(
 }
 
 /**
+ * Format a calendar date (a DB `date` column such as a contract start/end date).
+ * Date-only values are read as calendar dates, not as UTC midnight, so a
+ * `2026-12-24` value can never show as the previous day in western time zones.
+ */
+export function formatDateOnly(
+  value: string | Date | number | null | undefined,
+  options?: Intl.DateTimeFormatOptions
+): string {
+  if (value === null || value === undefined || value === '') return '';
+  if (typeof value === 'string') {
+    const match = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T00:00:00(?:\.0+)?Z?$)/);
+    if (match) {
+      const d = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+      if (isNaN(d.getTime())) return '';
+      try {
+        return d.toLocaleDateString('en-US', options);
+      } catch {
+        return '';
+      }
+    }
+  }
+  return safeFormatDate(value, options);
+}
+
+/**
  * Format a date+time safely — returns '' on invalid input (never throws).
  */
 export function safeFormatDateTime(

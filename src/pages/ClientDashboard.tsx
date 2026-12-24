@@ -124,8 +124,14 @@ export default function ClientDashboard() {
             .filter((c: any) => c.status === 'completed')
             .reduce((sum: number, c: any) => sum + Number(c.amount), 0)
         : 0;
+      // A cancelled or declined contract is not a hire — never count it.
       const freelancersHired = Array.isArray(contractsData)
-        ? new Set(contractsData.map((c: any) => c.freelancer_id)).size
+        ? new Set(
+            contractsData
+              .filter((c: any) => c.status !== 'cancelled' && c.status !== 'declined')
+              .map((c: any) => c.freelancer_id)
+              .filter(Boolean),
+          ).size
         : 0;
 
       const pendingProposals = await proposalsService.countPendingForClient(user.id);

@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { safeFormatDate, safeFormatTime, safeFormatDateTime } from '../../utils/date';
+import { safeFormatDate, safeFormatTime, safeFormatDateTime, formatDateOnly } from '../../utils/date';
 import { formatCurrency as libFormatCurrency, currencySymbol } from '../../lib/currency';
 import {
   AlertCircle,
@@ -1598,7 +1598,7 @@ export function WorkspacePage() {
                       <p className="text-xs text-orange-600 mb-1">Target End Date</p>
                       <p className="text-base font-bold text-orange-800">
                         {selectedContract.end_date 
-                          ? safeFormatDate(selectedContract.end_date, { month: 'short', day: 'numeric', year: 'numeric' })
+                          ? formatDateOnly(selectedContract.end_date, { month: 'short', day: 'numeric', year: 'numeric' })
                           : 'Not Set'}
                       </p>
                     </div>
@@ -1717,7 +1717,7 @@ export function WorkspacePage() {
                                 {milestone.due_date && (
                                   <span className="flex items-center gap-1 text-[#6A716B]">
                                     <Calendar className="w-4 h-4" />
-                                    Due {safeFormatDate(milestone.due_date)}
+                                    Due {formatDateOnly(milestone.due_date)}
                                   </span>
                                 )}
                               </div>

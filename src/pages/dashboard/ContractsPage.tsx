@@ -8,7 +8,7 @@ import { useAuth } from '../../context/AuthContext';
 import { supabase, realtimeChannels } from '../../lib/supabase';
 import type { Tables } from '../../types/supabase';
 import { milestoneService, getMilestoneProgress } from '../../lib/contractMilestones';
-import { safeFormatDate } from '../../utils/date';
+import { safeFormatDate, formatDateOnly } from '../../utils/date';
 import type { MilestoneItem } from '../../lib/contractMilestones';
 import { ACTIVE_STATUSES, PENDING_STATUSES } from '../../lib/contractStatuses';
 
@@ -647,12 +647,12 @@ export function ContractsPage() {
                       </span>
                       <span className="flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
-                        Started {safeFormatDate(contract.start_date) || '—'}
+                        Started {formatDateOnly(contract.start_date) || '—'}
                       </span>
                       {contract.end_date && (
                         <span className="flex items-center gap-1">
                           <Clock className="w-4 h-4" />
-                          Ends {safeFormatDate(contract.end_date)}
+                          Ends {formatDateOnly(contract.end_date)}
                         </span>
                       )}
                     </div>

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { supabase, realtimeChannels } from '../lib/supabase';
 import { formatCurrency } from '../lib/currency';
+import { formatDateOnly } from '../utils/date';
 import { ACTIVE_STATUSES, PENDING_STATUSES, formatStatusLabel } from '../lib/contractStatuses';
 import { AlertCircle, Calendar, Clock, FileText, Handshake, IndianRupee, Laptop, User, Users,  } from 'lucide-react';
 import { InfoTip } from '../components/InfoTip';
@@ -300,13 +301,13 @@ export function ClientContractsPage() {
                   {contract.start_date && (
                     <div className="flex items-center gap-3 text-[#0B0F0C]">
                       <Calendar className="w-4 h-4" />
-                      <span>Started: {new Date(contract.start_date).toLocaleDateString()}</span>
+                      <span>Started: {formatDateOnly(contract.start_date) || '—'}</span>
                     </div>
                   )}
                   {contract.end_date && (
                     <div className="flex items-center gap-3 text-[#0B0F0C]">
                       <Clock className="w-4 h-4" />
-                      <span>Ends: {new Date(contract.end_date).toLocaleDateString()}</span>
+                      <span>Ends: {formatDateOnly(contract.end_date) || '—'}</span>
                     </div>
                   )}
                   {escrow && (
