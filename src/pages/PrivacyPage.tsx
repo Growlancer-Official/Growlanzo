@@ -225,7 +225,7 @@ const privacySections: Section[] = [
       content: (
         <>
           <p className="text-[#6A716B] leading-relaxed mb-2">
-            Growlanzo is operated by <strong>Growlanzo Private Limited (Upcoming)</strong>, India. If you have questions, comments, or seek to file an appeal regarding the processing of data in a disputed contract workspace, please contact our designated Data Protection Officer (DPO): <strong>Mohammad Miran Khan (Founder &amp; CEO &amp; DPO)</strong> at <a href="mailto:support@growlanzo.com" className="text-[#14861F] font-medium hover:underline">support@growlanzo.com</a>. We acknowledge privacy requests within 24 hours and aim to resolve them within 15 days.
+            Growlanzo is operated by <strong>Growlanzo Private Limited</strong>, a private limited company incorporated in India. If you have questions, comments, or seek to file an appeal regarding the processing of data in a disputed contract workspace, please contact our designated Data Protection Officer (DPO): <strong>Mohammad Miran Khan (Founder &amp; CEO &amp; DPO)</strong> at <a href="mailto:support@growlanzo.com" className="text-[#14861F] font-medium hover:underline">support@growlanzo.com</a>. We acknowledge privacy requests within 24 hours and aim to resolve them within 15 days.
           </p>
           <div className="bg-[#0B0F0C] rounded-xl p-3 text-white flex flex-col sm:flex-row items-center justify-between gap-3 mt-6">
             <div>

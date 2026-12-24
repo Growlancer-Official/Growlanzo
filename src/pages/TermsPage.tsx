@@ -19,7 +19,7 @@ const termsSections: Section[] = [
     content: (
         <>
           <p className="text-[#6A716B] leading-relaxed mb-2">
-            Welcome to Growlanzo ("Platform", "we", "us", or "our"). Growlanzo is the brand name; the platform is operated by Growlanzo Private Limited (Upcoming), India. These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you", "User", "Client", or "Freelancer") and Growlanzo Private Limited (Upcoming), concerning your access to and use of our website, applications, and services.
+            Welcome to Growlanzo ("Platform", "we", "us", or "our"). Growlanzo is the brand name; the platform is operated by Growlanzo Private Limited, a private limited company incorporated in India. These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you", "User", "Client", or "Freelancer") and Growlanzo Private Limited, concerning your access to and use of our website, applications, and services.
           </p>
           <p className="text-[#6A716B] leading-relaxed mb-2">
             By accessing the Platform, creating an account, or clicking "Accept", you acknowledge that you have read, understood, and agree to be bound by all of these Terms. If you do not agree with all of these terms, you are expressly prohibited from using the Platform and must discontinue use immediately.
@@ -346,7 +346,7 @@ const termsSections: Section[] = [
             These Terms of Service shall be governed by and construed in accordance with the laws of India, without regard to conflict of law principles.
           </p>
           <p className="text-[#6A716B] leading-relaxed mb-2">
-            Growlanzo is operated by <strong>Growlanzo Private Limited (Upcoming)</strong>, India, founded by <strong>Mohammad Miran Khan (Founder &amp; CEO)</strong>, who also serves as the grievance officer. For legal notices, grievances, or complaints, contact <a href="mailto:support@growlanzo.com" className="text-[#14861F] font-medium hover:underline">support@growlanzo.com</a>. We acknowledge grievances within 24 hours and aim to resolve them within 15 days, in line with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.
+            Growlanzo is operated by <strong>Growlanzo Private Limited</strong>, a private limited company incorporated in India, founded by <strong>Mohammad Miran Khan (Founder &amp; CEO)</strong>, who also serves as the grievance officer. For legal notices, grievances, or complaints, contact <a href="mailto:support@growlanzo.com" className="text-[#14861F] font-medium hover:underline">support@growlanzo.com</a>. We acknowledge grievances within 24 hours and aim to resolve them within 15 days, in line with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.
           </p>
           <p className="text-[#6A716B] leading-relaxed mb-2">
             If any provision of these Terms is deemed invalid or unenforceable, that specific clause shall be severed, and the remaining provisions shall continue in full force and effect.

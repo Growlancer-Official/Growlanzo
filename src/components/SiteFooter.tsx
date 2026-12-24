@@ -122,7 +122,7 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
             <div className="text-center lg:text-left">
               <div className="text-sm text-[#FCFBF9]/55">
                 &copy; {new Date().getFullYear()}{' '}
-                <span className="font-semibold text-[#FCFBF9]/85">Growlanzo Private Limited (Upcoming)</span>.
+                <span className="font-semibold text-[#FCFBF9]/85">Growlanzo Private Limited</span>.
                 Growlanzo is our brand name. All rights reserved.
               </div>
               <div className="mt-2 max-w-2xl text-xs leading-relaxed text-[#FCFBF9]/40">
