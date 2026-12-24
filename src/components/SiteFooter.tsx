@@ -126,7 +126,8 @@ export function SiteFooter({ onOpenSignup }: SiteFooterProps) {
                 Growlanzo is our brand name. All rights reserved.
               </div>
               <div className="mt-2 max-w-2xl text-xs leading-relaxed text-[#FCFBF9]/40">
-                Operated from India · Support runs inside the app — every account can open a saved
+                Registered office: Chalis Mohalla, Jama Masjid Road, Jamner, Dist. Jalgaon, Maharashtra
+                424206, India · Operated remotely from India · Support runs inside the app — every account can open a saved
                 ticket from its dashboard. The assistant replies in seconds, 24/7, and a human
                 follow-up lands on the same ticket.
               </div>
