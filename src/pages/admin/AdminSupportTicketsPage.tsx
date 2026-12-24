@@ -544,6 +544,7 @@ export function AdminSupportTicketsPage() {
                             <span className="text-[10px] font-bold flex items-center gap-1" style={{ color: msg.is_internal ? '#f59e0b' : '#94a3b8' }}>
                               {msg.is_internal ? (<><Lock className="w-3 h-3" /> Internal note</>)
                                 : msg.sender_type === 'assistant' ? (<><Headphones className="w-3 h-3" /> AI Support</>)
+                                : msg.sender_type === 'support' ? (<><Headphones className="w-3 h-3" /> Support</>)
                                 : msg.user_id === selectedTicket.user_id ? (<><User className="w-3 h-3" /> User</>)
                                 : (<><Headphones className="w-3 h-3" /> Support</>)}
                             </span>

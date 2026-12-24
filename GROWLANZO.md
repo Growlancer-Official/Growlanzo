@@ -1884,6 +1884,8 @@ SPA navigation from the sidebar works. Needs deeper instrumentation next run.
   support@growlanzo.com") must point at
   `.../functions/v1/support-email-inbound?secret=<same value>`.
 
+- **Human support workflow by ticket ID (2026-12-24):** every new ticket and every user reply alerts the owner inbox (`growlanzo.own@gmail.com`) with the unique ticket ID (`GRW-YYMM-XXXXXX`). `supabase/functions/support-desk` handles a ticket from that ID alone: `action: lookup` returns the ticket, user, wallet, payout methods, conversation, events and notifications; `action: reply` saves a public `support` reply and can resolve/close it with a written resolution note, emailing the user through the support sender. The AI reply email now uses the reply id as its idempotency key, so every new AI reply sends its own email (previously only the first reply per ticket did). The admin desk labels `sender_type = support` messages as Support. Live test 2026-12-24 on test user `growlanzo.own+supporttest@gmail.com` / ticket `GRW-2612-F64DD0`: ticket created via user RLS insert, ack + AI reply + owner alerts (new ticket, new reply) delivered by Brevo, reply and resolved emails logged `sent`.
+
 - 2026-12-10 auto-AI first line: new website tickets invoke `ai-ticket-responder`
   immediately after creation; inbound email calls the same responder with the
   injected service-role key after a new email or a reply. The responder now
@@ -2560,6 +2562,7 @@ Still undocumented here: `brevo-webhook`, `email-admin`, `exa-search`,
 | 32 | ~~`verify-document`~~ **REMOVED (Beta)** | Was: AI vision check + OCR of an ID document before KYC submission. Full KYC is deferred (`KYC_VERIFICATION_ENABLED = false`); the handler was unused by the app and is deleted so no document image can reach an AI gateway. | — | — | — | — | — | Historical rows in `identity_verifications` are retained read-only; `supabase/migrations/20270405000000_defer_full_kyc_beta.sql` closes the submission surface. |
 | 33 | `withdrawal` | Freelancer payout: RazorpayX `/v1/payouts` (PayPal path hard-blocked), history | User JWT; fund account resolved server-side (`:239-259`) | true | RazorpayX, PayPal (blocked), Brevo | 10/hour | rate limit + wallet hold; no client-supplied idempotency key | **yes** | Config-like provider errors → **queue** (`pending`, funds held); real errors → rollback; raw provider text returned |
 | 34 | `support-email-inbound` | Zoho outgoing-webhook intake: appends a reply to the ticket named in the subject, or opens a ticket for a registered sender and sends the branded acknowledgement | Server-to-server; `x-support-inbound-secret` header **or** `?secret=` (constant-time compare, `:57-62`) | **false** | Brevo, `ai-ticket-responder` | none (secret-gated) | `message_id` dedup against `support_ticket_events.detail->>message_id` (`:249`) | no | Unset `SUPPORT_INBOUND_SECRET` → 503 and nothing written; unknown senders are ignored, never ticketed |
+| 35b | `support-desk` | Internal human desk: lookup a ticket + user + conversation by its ticket ID (`GRW-YYMM-XXXXXX`); send a public human reply; resolve/close with a written resolution note and email the user | Server-to-server; `x-desk-secret` equals the service-role key (constant-time compare) | **false** | Brevo (`emailService`) | none (secret-gated) | Resolution requires a note of 10+ characters; resolved/closed tickets refuse new replies | no | Unset service key → 503 and nothing written; reply text is never copied into email, only the resolution note is |
 | 35 | *(removed 2026-12-11)* | `support-email-poll` was deleted with the Zoho Mail path. Support is in-app: `ai-assistant` in `support` mode holds the whole conversation, and a saved ticket is the only fallback. Migration `20271224000000_retire_zoho_mail_support.sql` unschedules the pg_cron job and drops `support_email_processed`. Outbound support mail (Brevo) is unchanged. | — | — | — | — | — | — | No mailbox credential may reappear: support must never require the user to leave the app |
 
 ---
@@ -4441,7 +4444,7 @@ drift reconciliation of **2026-08-03**. Do NOT move them back without understand
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **868 files** across 12 groups.
+Total tracked structure: **870 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -4450,11 +4453,11 @@ Total tracked structure: **868 files** across 12 groups.
 | Components | 62 |
 | Context & hooks | 12 |
 | Client libraries & services | 79 |
-| Edge functions | 39 |
+| Edge functions | 40 |
 | Edge shared modules | 13 |
 | Database migrations | 389 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 104 |
+| Test suite | 105 |
 | Operational scripts | 53 |
 | CI / deploy workflows | 4 |
 
@@ -4743,7 +4746,7 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/withdrawal.ts`
 - `src/lib/workflowService.ts`
 
-## Edge functions (39)
+## Edge functions (40)
 
 One directory per deployed function; `_shared` is imported, never deployed on its own.
 
@@ -4783,6 +4786,7 @@ One directory per deployed function; `_shared` is imported, never deployed on it
 - `supabase/functions/security-alert-notify/index.ts`
 - `supabase/functions/submit-report/index.ts`
 - `supabase/functions/subscription-billing-cron/index.ts`
+- `supabase/functions/support-desk/index.ts`
 - `supabase/functions/support-email-inbound/index.ts`
 - `supabase/functions/twofa-management/index.ts`
 - `supabase/functions/withdrawal/index.ts`
@@ -5210,7 +5214,7 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (104)
+## Test suite (105)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
@@ -5310,6 +5314,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/sqlMigrationSyntax.test.ts`
 - `src/test/staticShellIntegrity.test.ts`
 - `src/test/subscriptionHelpers.test.ts`
+- `src/test/supportDesk.test.ts`
 - `src/test/supportSla.test.ts`
 - `src/test/surfaceAuditAuthorizationGuard.test.ts`
 - `src/test/teamProjects.test.ts`

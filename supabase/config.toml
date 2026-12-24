@@ -479,6 +479,13 @@ verify_jwt = false
 [functions.support-email-inbound]
 verify_jwt = false
 
+# Internal human support desk (server-to-server). No user session exists on this
+# path: it authenticates with x-desk-secret against the service-role key
+# (constant-time compare, fail-closed) and refuses every request when the key
+# is unset. Never called from the browser (no CORS).
+[functions.support-desk]
+verify_jwt = false
+
 # Admin email console — called from the browser with the admin's JWT; the
 # function re-verifies profiles_private.is_admin server-side.
 [functions.email-admin]

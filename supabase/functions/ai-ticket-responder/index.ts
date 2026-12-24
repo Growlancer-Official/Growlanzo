@@ -420,8 +420,12 @@ Deno.serve(async (req: Request) => {
 
     // Tell the user by email that support replied. Best effort: the reply is
     // already saved, and a mail failure never changes the success answer.
+    // The idempotency key includes this reply's id, so every new AI reply sends
+    // its own email while a retry of the same reply cannot send twice.
     try {
       if (requesterEmail) {
+        const replyRef = (ticket as { ticket_ref?: string }).ticket_ref ?? ticket.id.slice(0, 8).toUpperCase();
+        const replyId = (savedReply as { id?: unknown })?.id;
         await sendTransactionalEmail({
           event: 'support_reply',
           to: requesterEmail,
@@ -429,11 +433,12 @@ Deno.serve(async (req: Request) => {
           recipientUserId: ticket.user_id,
           data: {
             name: requesterName,
-            ticket_id: (ticket as { ticket_ref?: string }).ticket_ref ?? ticket.id.slice(0, 8).toUpperCase(),
+            ticket_id: replyRef,
             subject: ticket.subject,
             status: 'in_progress',
           },
-          metadata: { reference: (ticket as { ticket_ref?: string }).ticket_ref ?? ticket.id, source: 'ai_first_reply' },
+          idempotencyKey: `support_reply:${replyRef}:${replyId ? String(replyId) : Date.now()}`,
+          metadata: { reference: (ticket as { ticket_ref?: string }).ticket_ref ?? ticket.id, source: 'ai_reply' },
         })
       }
     } catch (mailError) {
