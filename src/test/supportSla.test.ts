@@ -139,6 +139,11 @@ describe('support email intake', () => {
     expect(fn).toContain("event: 'support_ticket_ack'");
     expect(fn).toContain("ignored: 'unknown_sender'");
   });
+
+  it('answers Zoho\'s save handshake (empty payload) with 200 and writes nothing', () => {
+    expect(fn).toContain("ignored: 'incomplete_payload'");
+    expect(fn).toContain('webhook verification or empty email');
+  });
 });
 
 describe('support email templates', () => {

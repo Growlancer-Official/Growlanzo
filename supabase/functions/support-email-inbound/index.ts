@@ -112,11 +112,12 @@ Deno.serve(async (req: Request) => {
     ''
   ).toUpperCase()
 
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fromEmail)) {
-    return json({ error: 'A valid from_email is required' }, 400, corsHeaders)
-  }
-  if (!message) {
-    return json({ error: 'A non-empty message is required' }, 400, corsHeaders)
+  // Zoho Mail saves an outgoing webhook only when this endpoint answers 200 to
+  // its first (verification) POST, which carries no real email yet. An empty or
+  // incomplete payload is acknowledged and ignored (nothing is written).
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fromEmail) || !message) {
+    console.warn('[support-email-inbound] incomplete payload ignored (webhook verification or empty email)')
+    return json({ success: true, ignored: 'incomplete_payload' }, 200, corsHeaders)
   }
 
   const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
