@@ -1,7 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { AI_API_KEY, callAI, type AIMessage } from '../_shared/ai.ts';
 import { getCorsHeaders } from '../_shared/cors.ts'
-import { sendPriorityTicketAlert } from '../_shared/internalAlerts.ts'
+import { sendPriorityTicketAlert, sendSupportTicketAlert } from '../_shared/internalAlerts.ts'
 import { sendTransactionalEmail } from '../_shared/emailService.ts'
 
 // ─── OpenRouter AI — OpenAI-compatible endpoint ─────────────────────────────
@@ -316,9 +316,66 @@ Deno.serve(async (req: Request) => {
       content: message.message,
     }));
     // First reply = the ticket was just opened. The internal alert is sent once
-    // per ticket, not on every follow-up.
+    // per ticket, and again only when the user adds a new reply.
     const isFirstReply = history.length === 0;
+    const lastMessage = (storedMessages || []).slice(-1)[0] as { message?: string; sender_type?: string } | undefined;
+    const isNewUserMessage = !isFirstReply && lastMessage?.sender_type === 'user';
     const { data: proFlag } = await privileged.rpc('user_has_active_pro', { p_user_id: ticket.user_id });
+
+    // Who opened the ticket — used for the internal alert and the reply email.
+    const { data: requesterProfile } = await privileged
+      .from('profiles')
+      .select('name')
+      .eq('id', ticket.user_id)
+      .maybeSingle();
+    let requesterEmail = user?.email ?? '';
+    if (!requesterEmail) {
+      const { data: priv } = await privileged
+        .from('profiles_private')
+        .select('email')
+        .eq('id', ticket.user_id)
+        .maybeSingle();
+      requesterEmail = String(priv?.email ?? '');
+    }
+    const requesterName = requesterProfile?.name || requesterEmail || 'User';
+
+    // Internal ops alert: every new ticket and every new user reply reaches the
+    // private inbox with its unique ticket ID, so the issue can be picked up
+    // and answered from the desk. Pro tickets keep their own priority alert.
+    if (isFirstReply || isNewUserMessage) {
+      try {
+        if (proFlag === true && isFirstReply) {
+          await sendPriorityTicketAlert({
+            ticketId: ticket.id,
+            subject: ticket.subject,
+            description: ticket.description,
+            category: ticket.category,
+            priority: ticket.priority,
+            userRole: ticket.user_role,
+            userEmail: requesterEmail || null,
+            plan: 'Pro',
+          });
+        } else {
+          await sendSupportTicketAlert({
+            ticketId: ticket.id,
+            ticketRef: (ticket as { ticket_ref?: string }).ticket_ref ?? ticket.id.slice(0, 8).toUpperCase(),
+            subject: ticket.subject,
+            message: isNewUserMessage ? String(lastMessage?.message ?? ticket.description) : ticket.description,
+            event: isFirstReply ? 'new_ticket' : 'new_reply',
+            category: ticket.category,
+            priority: ticket.priority,
+            userRole: ticket.user_role,
+            userName: requesterName,
+            userEmail: requesterEmail || null,
+            plan: proFlag === true ? 'Premium' : 'Free',
+          });
+        }
+      } catch (alertError) {
+        // Best effort: a failed alert must never cost the user their reply.
+        console.error('AI Ticket: priority alert failed:', alertError instanceof Error ? alertError.message : 'unknown error');
+      }
+    }
+
     const diagnostics = await gatherDiagnostics(privileged, ticket);
     try {
       await privileged.from('support_ai_actions').insert({
@@ -361,55 +418,17 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    // ── Priority support = the team is alerted by email, behind the scenes ──
-    // Pro tickets reach the private ops inbox the moment they are opened. The
-    // address and the alert itself are internal: nothing about it is returned
-    // to the caller, and the user keeps the whole conversation in the app.
-    if (proFlag === true && isFirstReply) {
-      try {
-        await sendPriorityTicketAlert({
-          ticketId: ticket.id,
-          subject: ticket.subject,
-          description: ticket.description,
-          category: ticket.category,
-          priority: ticket.priority,
-          userRole: ticket.user_role,
-          userEmail: user?.email ?? null,
-          plan: 'Pro',
-        });
-      } catch (alertError) {
-        // Best effort: a failed alert must never cost the user their reply.
-        console.error('AI Ticket: priority alert failed:', alertError instanceof Error ? alertError.message : 'unknown error');
-      }
-    }
-
     // Tell the user by email that support replied. Best effort: the reply is
     // already saved, and a mail failure never changes the success answer.
-    // The internal path resolves the address from the profile because a service
-    // call has no auth user.
     try {
-      const { data: profile } = await privileged
-        .from('profiles')
-        .select('name')
-        .eq('id', ticket.user_id)
-        .maybeSingle();
-      let recipientEmail = user?.email ?? ''
-      if (!recipientEmail) {
-        const { data: priv } = await privileged
-          .from('profiles_private')
-          .select('email')
-          .eq('id', ticket.user_id)
-          .maybeSingle();
-        recipientEmail = String(priv?.email ?? '')
-      }
-      if (recipientEmail) {
+      if (requesterEmail) {
         await sendTransactionalEmail({
           event: 'support_reply',
-          to: recipientEmail,
-          recipientName: profile?.name || recipientEmail,
+          to: requesterEmail,
+          recipientName: requesterName,
           recipientUserId: ticket.user_id,
           data: {
-            name: profile?.name || recipientEmail,
+            name: requesterName,
             ticket_id: (ticket as { ticket_ref?: string }).ticket_ref ?? ticket.id.slice(0, 8).toUpperCase(),
             subject: ticket.subject,
             status: 'in_progress',

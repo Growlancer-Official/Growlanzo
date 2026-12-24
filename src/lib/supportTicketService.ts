@@ -1,5 +1,4 @@
 import { supabase, uniqueChannelName } from './supabase';
-import { sendAdminNotification } from './emailNotificationService';
 
 export type TicketCategory =
   | 'general'
@@ -155,23 +154,10 @@ const ticketService = {
     const ticket = data as unknown as SupportTicket;
     const { name } = await currentEmailAndName();
 
-    // Internal ops alert + acknowledgement email with the ticket ID. Both are
-    // best effort: a mail failure must never cost the user their ticket.
-    void sendAdminNotification({
-      subject: `New Support Ticket ${ticket.ticket_ref ?? ''}: ${params.subject.substring(0, 80)}`,
-      message: `A new support ticket has been created by ${params.userRole}: ${params.description.substring(0, 200)}`,
-      requester_name: name || params.userId,
-      requester_email: email,
-      details: {
-        ticket_ref: ticket.ticket_ref,
-        ticket_id: ticket.id,
-        category: params.category || 'general',
-        priority: ticket.priority,
-        created_at: new Date().toISOString(),
-        user_role: params.userRole,
-      },
-    });
-
+    // The acknowledgement email carries the unique ticket ID. It is best
+    // effort: a mail failure must never cost the user their ticket. The owner
+    // ops alert is sent server-side by ai-ticket-responder (a user session
+    // cannot call the admin-only notification action).
     if (email) {
       void supabase.functions.invoke('email-notifications', {
         method: 'POST',
@@ -311,19 +297,6 @@ const ticketService = {
       .from('support_tickets' as any)
       .update({ updated_at: new Date().toISOString() })
       .eq('id', params.ticketId);
-
-    const { email, name } = await currentEmailAndName();
-    void sendAdminNotification({
-      subject: `New reply on Support Ticket #${params.ticketId.substring(0, 8)}`,
-      message: `A new message was added to a support ticket.\n\n${params.message.substring(0, 300)}`,
-      requester_name: name || params.userId,
-      requester_email: email,
-      details: {
-        ticket_id: params.ticketId,
-        message_length: params.message.length,
-        replied_at: new Date().toISOString(),
-      },
-    });
 
     return { success: true, message: data as unknown as TicketMessage };
   },
