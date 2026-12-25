@@ -246,3 +246,35 @@ describe('published support copy', () => {
     });
   }
 });
+
+describe('Zoho Mail polling fallback', () => {
+  const poller = readFileSync(resolve(__dirname, '../../supabase/functions/support-email-poll/index.ts'), 'utf8');
+  const config = readFileSync(resolve(__dirname, '../../supabase/config.toml'), 'utf8');
+  const migration = readFileSync(resolve(__dirname, '../../supabase/migrations/20271246000000_support_email_poll.sql'), 'utf8');
+
+  it('feeds unseen Zoho emails into the same inbound webhook path', () => {
+    expect(poller).toContain('/functions/v1/support-email-inbound');
+    expect(poller).toContain("'x-support-inbound-secret': expectedInbound");
+    expect(poller).toContain('support_email_processed');
+    expect(poller).toContain('Do not mark processed: a retry can still save this email');
+  });
+
+  it('skips our own outbound addresses and never echoes the refresh token', () => {
+    expect(poller).toContain('OWN_SENDERS');
+    expect(poller).toContain('zoho_error: tokenError');
+    expect(poller).not.toMatch(/console\.(log|error)\([^)]*refreshToken/);
+  });
+
+  it('fails closed without SUPPORT_INBOUND_SECRET', () => {
+    expect(poller).toContain("if (!expectedInbound)");
+    expect(poller).toContain('refusing every request');
+  });
+
+  it('is public to pg_cron and schedules a 2-minute poll job', () => {
+    expect(config).toMatch(/\[functions\.support-email-poll\]\s+verify_jwt = false/);
+    expect(migration).toContain('CREATE TABLE IF NOT EXISTS public.support_email_processed');
+    expect(migration).toContain("v_jobname text := 'growlanzo-support-email-poll'");
+    expect(migration).toContain("'*/2 * * * *'");
+    expect(migration).toContain('/functions/v1/support-email-poll');
+  });
+});

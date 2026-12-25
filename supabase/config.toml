@@ -479,6 +479,13 @@ verify_jwt = false
 [functions.support-email-inbound]
 verify_jwt = false
 
+# Zoho Mail polling for the support inbox (Free-plan fallback when forwarding
+# is unavailable). pg_cron calls it every 2 minutes; it authenticates with
+# CRON_SECRET / SUPPORT_INBOUND_SECRET / cron_settings.cron_secret and
+# re-verifies SUPPORT_INBOUND_SECRET before posting to support-email-inbound.
+[functions.support-email-poll]
+verify_jwt = false
+
 # Internal human support desk (server-to-server). No user session exists on this
 # path: it authenticates with x-desk-secret against the service-role key
 # (constant-time compare, fail-closed) and refuses every request when the key
