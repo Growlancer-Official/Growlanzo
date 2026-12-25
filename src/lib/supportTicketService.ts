@@ -48,6 +48,8 @@ export interface SupportTicket {
   escalation_reason: string | null;
   resolution_note: string | null;
   user_confirmed: boolean;
+  /** Prebuilt ticket waiting for the member's email from the website link. */
+  email_draft?: boolean;
   created_at: string;
   updated_at: string;
   resolved_at: string | null;
@@ -175,6 +177,54 @@ const ticketService = {
     }
 
     return { success: true, ticket };
+  },
+
+  /**
+   * Prebuild a ticket for the website "Email support" link. The ticket carries
+   * its GRW ref in the mail subject so the inbound webhook joins the email to
+   * it. Reuses a recent open draft instead of creating a duplicate on every
+   * click. No ack email and no SLA clocks until the email actually arrives.
+   */
+  async createEmailDraft(params: {
+    userId: string;
+    userRole: 'freelancer' | 'client';
+    subject?: string;
+  }): Promise<{ success: boolean; ticket?: SupportTicket; error?: string }> {
+    const since = new Date(Date.now() - 24 * 3_600_000).toISOString();
+    const { data: existing } = await supabase
+      .from('support_tickets' as any)
+      .select('*')
+      .eq('user_id', params.userId)
+      .eq('email_draft', true)
+      .eq('status', 'open')
+      .gte('created_at', since)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (existing) return { success: true, ticket: existing as unknown as SupportTicket };
+
+    const { data, error } = await supabase
+      .from('support_tickets' as any)
+      .insert({
+        user_id: params.userId,
+        user_role: params.userRole,
+        subject: (params.subject ?? 'Support request from Growlanzo').slice(0, 160),
+        description: 'Ticket is ready. Send your email to support@growlanzo.com and keep the ticket ID in the subject. Your email joins this ticket and Growlanzo AI Support replies here.',
+        category: 'general',
+        priority: 'normal',
+        status: 'open',
+        email_draft: true,
+      })
+      .select()
+      .single();
+
+    if (error) {
+      if (error.message?.includes('permission denied') || error.message?.includes('violates row-level security')) {
+        return { success: false, error: 'You do not have permission to prepare a ticket. Please make sure you are logged in.' };
+      }
+      return { success: false, error: error.message };
+    }
+    return { success: true, ticket: data as unknown as SupportTicket };
   },
 
   async getUserTickets(userId: string): Promise<{ success: boolean; tickets: (SupportTicket & { message_count: number })[]; error?: string }> {

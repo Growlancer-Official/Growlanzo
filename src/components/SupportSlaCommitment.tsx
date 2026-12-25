@@ -1,5 +1,6 @@
 import { CheckCircle2, Clock, Mail, RefreshCw, ShieldCheck } from 'lucide-react';
 import { ACK_TARGET_HOURS, RESOLUTION_TARGET_HOURS } from '../lib/supportSla';
+import { supportMailto } from '../lib/supportEmail';
 
 /**
  * The published support commitment. Shown in the Help Centre, the ticket page
@@ -66,7 +67,7 @@ export function SupportSlaCommitment({ compact = false }: { compact?: boolean })
       </div>
       <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-[#6A716B]">
         <Mail className="w-3.5 h-3.5" />
-        Email support: <a className="font-semibold text-[#14861F] hover:underline" href="mailto:support@growlanzo.com">support@growlanzo.com</a>
+        Email support: <a className="font-semibold text-[#14861F] hover:underline" href={supportMailto({ page: 'Support commitment' })}>support@growlanzo.com</a>
       </p>
     </section>
   );

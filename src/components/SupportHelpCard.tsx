@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Headphones, Mail, ShieldCheck } from 'lucide-react';
 import { ACK_TARGET_HOURS, RESOLUTION_TARGET_HOURS } from '../lib/supportSla';
+import { supportMailto } from '../lib/supportEmail';
+import { useEmailSupport } from '../hooks/useEmailSupport';
 
 /** Compact support entry point for account settings screens. */
 export function SupportHelpCard({ role }: { role: 'freelancer' | 'client' }) {
   const base = role === 'client' ? '/client' : '/dashboard';
+  const { openEmailSupport, preparing: emailPreparing, error: emailError } = useEmailSupport(role);
   return (
     <section aria-labelledby="settings-support" className="rounded-xl border border-[#E6E3DB] bg-white p-4 ">
       <div className="flex items-start gap-3">
@@ -23,10 +26,16 @@ export function SupportHelpCard({ role }: { role: 'freelancer' | 'client' }) {
             <Link to={`${base}/help-center`} className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6E3DB] px-3 py-1.5 text-xs font-semibold text-[#0B0F0C] hover:bg-[#F7F6F2]">
               <Clock className="w-3.5 h-3.5" /> Help Centre <ArrowRight className="w-3 h-3" />
             </Link>
-            <a href="mailto:support@growlanzo.com" className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6E3DB] px-3 py-1.5 text-xs font-semibold text-[#0B0F0C] hover:bg-[#F7F6F2]">
-              <Mail className="w-3.5 h-3.5" /> Email support
+            <a
+              href={supportMailto({ page: 'Account settings' })}
+              onClick={(event) => void openEmailSupport(event)}
+              aria-busy={emailPreparing}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6E3DB] px-3 py-1.5 text-xs font-semibold text-[#0B0F0C] hover:bg-[#F7F6F2]"
+            >
+              <Mail className="w-3.5 h-3.5" /> {emailPreparing ? 'Preparing ticket…' : 'Email support'}
             </a>
           </div>
+          {emailError && <p role="alert" className="mt-2 text-xs text-amber-800">{emailError}</p>}
         </div>
       </div>
     </section>

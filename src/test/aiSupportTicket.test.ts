@@ -173,8 +173,10 @@ describe('SupportTicketsPage conversation flow', () => {
   });
 
   it('keeps human follow-up inside the same saved ticket, plus the official support address only', () => {
-    // External support is the founder-approved support@growlanzo.com identity.
-    expect(page).toContain('mailto:support@growlanzo.com');
+    // External support is the founder-approved support@growlanzo.com identity,
+    // opened through the shared prebuilt-ticket mail link.
+    expect(page).toContain('openEmailSupport');
+    expect(read('src/lib/supportEmail.ts')).toContain('mailto:${SUPPORT_EMAIL}');
     expect(page).not.toMatch(/growlanzo\.own@gmail\.com|security@|partnership@/i);
     expect(page).toMatch(/the human team follows up in this same ticket/i);
     // No channel is claimed that does not exist.

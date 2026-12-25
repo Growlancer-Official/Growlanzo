@@ -266,7 +266,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: ticket, error: ticketError } = await db
     .from('support_tickets')
-    .select('id,user_id,ticket_ref,status,contact_email,subject')
+    .select('id,user_id,ticket_ref,status,contact_email,subject,email_draft')
     .eq('ticket_ref', ticketRef)
     .maybeSingle()
 
@@ -290,6 +290,25 @@ Deno.serve(async (req: Request) => {
   if (fromEmail !== registered && fromEmail !== onTicket) {
     console.warn('[support-email-inbound] sender does not match the ticket owner')
     return json({ error: 'Ticket not found' }, 404, corsHeaders)
+  }
+
+  // A prebuilt draft from the website mail link becomes a live ticket now.
+  // The 1-hour acknowledgement and 24-hour resolution clocks start here.
+  if (ticket.email_draft) {
+    const nowMs = Date.now()
+    const { error: activateError } = await db
+      .from('support_tickets')
+      .update({
+        email_draft: false,
+        ack_due_at: new Date(nowMs + 3_600_000).toISOString(),
+        resolution_due_at: new Date(nowMs + 24 * 3_600_000).toISOString(),
+        updated_at: new Date(nowMs).toISOString(),
+      })
+      .eq('id', ticket.id)
+    if (activateError) {
+      console.error('[support-email-inbound] draft activation failed:', activateError.message)
+      return json({ error: 'Could not open the ticket' }, 500, corsHeaders)
+    }
   }
 
   // Idempotency: a retried webhook must not duplicate the conversation.

@@ -16,6 +16,8 @@ import {
   type TicketAttachment, type TicketEvent,
 } from '../../lib/supportTicketService';
 import { acknowledgementSla, resolutionSla, type SlaStatus } from '../../lib/supportSla';
+import { supportMailto } from '../../lib/supportEmail';
+import { useEmailSupport } from '../../hooks/useEmailSupport';
 
 const PRIORITIES: { value: TicketPriority; label: string; color: string }[] = [
   { value: 'low', label: 'Low', color: 'bg-[#F7F6F2] text-[#0B0F0C]' },
@@ -56,6 +58,7 @@ function SlaChip({ sla }: { sla: SlaStatus }) {
 export default function SupportTicketsPage() {
   const { user } = useAuth();
   const { isPro } = useProStatus();
+  const { openEmailSupport, preparing: emailPreparing, error: emailError, fallbackMailto } = useEmailSupport();
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -350,10 +353,16 @@ export default function SupportTicketsPage() {
               <Link to={isFreelancer ? '/dashboard/ai-assistant' : '/client/ai-assistant'} className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#0B0F0C] text-white font-semibold text-xs rounded-lg hover:bg-[#202722] transition-all">
                 <Bot className="w-3.5 h-3.5" /> Ask the AI assistant
               </Link>
-              <a href="mailto:support@growlanzo.com" className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E6E3DB] text-[#0B0F0C] font-medium text-xs rounded-lg hover:bg-[#F7F6F2] transition-colors">
-                <MessageSquare className="w-3.5 h-3.5" /> support@growlanzo.com
+              <a
+                href={fallbackMailto}
+                onClick={(event) => void openEmailSupport(event)}
+                aria-busy={emailPreparing}
+                className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E6E3DB] text-[#0B0F0C] font-medium text-xs rounded-lg hover:bg-[#F7F6F2] transition-colors"
+              >
+                <MessageSquare className="w-3.5 h-3.5" /> {emailPreparing ? 'Preparing ticket…' : 'support@growlanzo.com'}
               </a>
             </div>
+            {emailError && <p role="alert" className="mt-2 text-xs text-amber-800">{emailError}</p>}
           </div>
         </div>
       </div>
@@ -510,7 +519,10 @@ export default function SupportTicketsPage() {
       ) : (
         <div className="space-y-3">
           {tickets.map((ticket) => {
-            const status = STATUS_CONFIG[ticket.status] || STATUS_CONFIG.open;
+            const isDraft = Boolean(ticket.email_draft);
+            const status = isDraft
+              ? { label: 'Email draft', color: 'bg-amber-100 text-amber-800' }
+              : (STATUS_CONFIG[ticket.status] || STATUS_CONFIG.open);
             const isExpanded = expandedId === ticket.id;
             const ackSla = acknowledgementSla(ticket);
             const resSla = resolutionSla(ticket);
@@ -537,7 +549,7 @@ export default function SupportTicketsPage() {
                         <span>{SUPPORT_CATEGORIES.find(c => c.value === ticket.category)?.label || ticket.category}</span>
                         <span>{new Date(ticket.created_at).toLocaleDateString()}</span>
                       </div>
-                      {!isClosed && (
+                      {!isClosed && !isDraft && (
                         <div className="flex flex-wrap gap-1.5 mt-1.5">
                           <SlaChip sla={ackSla} />
                           <SlaChip sla={resSla} />
@@ -550,6 +562,22 @@ export default function SupportTicketsPage() {
 
                 {isExpanded && (
                   <div className="px-4 pb-4 border-t border-[#E6E3DB] pt-3 space-y-3">
+                    {isDraft && (
+                      <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 space-y-1.5">
+                        <p className="text-sm font-semibold text-[#0B0F0C]">This ticket is ready for your email</p>
+                        <p className="text-xs text-[#6A716B]">
+                          Send your email to <span className="font-semibold text-[#0B0F0C]">support@growlanzo.com</span> and keep{' '}
+                          <span className="font-mono font-semibold text-[#0B0F0C]">{ticket.ticket_ref}</span> in the subject.
+                          Your email joins this ticket, then Growlanzo AI Support replies. The 1-hour acknowledgement and 24-hour target start when your email arrives.
+                        </p>
+                        <a
+                          href={supportMailto({ ticketRef: ticket.ticket_ref, subject: ticket.subject, page: 'Support Tickets' })}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#14861F] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#202722]"
+                        >
+                          <Send className="w-3.5 h-3.5" /> Open email app
+                        </a>
+                      </div>
+                    )}
                     <div className="rounded-xl border border-[#E6E3DB] p-3 sm:p-4 bg-[#F7F6F2]">
                       <p className="text-xs font-semibold text-[#6A716B] mb-1">Your issue</p>
                       <p className="text-sm text-[#0B0F0C] whitespace-pre-wrap break-words">{ticket.description}</p>
@@ -615,7 +643,16 @@ export default function SupportTicketsPage() {
                             {threadSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                             {threadSending ? 'Sending…' : 'Send to support'}
                           </button>
-                          {ticket.status !== 'resolved' && ticket.status !== 'closed' && (confirmResolveId === ticket.id ? (
+                          {ticket.status !== 'resolved' && ticket.status !== 'closed' && !isDraft && (
+                            <a
+                              href={supportMailto({ ticketRef: ticket.ticket_ref, subject: ticket.subject, page: 'Support Tickets' })}
+                              className="inline-flex items-center gap-2 rounded-xl border border-[#E6E3DB] px-3 py-2 text-xs font-semibold text-[#0B0F0C] hover:bg-white"
+                              title="Opens your email app with this ticket ID in the subject"
+                            >
+                              <MessageSquare className="w-3.5 h-3.5" /> Email this ticket
+                            </a>
+                          )}
+                          {ticket.status !== 'resolved' && ticket.status !== 'closed' && !isDraft && (confirmResolveId === ticket.id ? (
                             <span className="inline-flex items-center gap-1.5">
                               <button type="button" onClick={() => void handleResolve(ticket)} className="inline-flex items-center gap-1 rounded-xl bg-[#0B0F0C] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0B0F0C]">
                                 <CheckCircle2 className="w-3.5 h-3.5" /> Yes, it is fixed

@@ -5,6 +5,8 @@ import { AIChatSupport } from '../../components/AIChatSupport';
 import { SupportReviewPanel } from '../../components/SupportReviewPanel';
 import { useAuth } from '../../context/AuthContext';
 import { supportReviewService } from '../../lib/supportReviewService';
+import { supportMailto } from '../../lib/supportEmail';
+import { useEmailSupport } from '../../hooks/useEmailSupport';
 
 /**
  * Support Center — the only support screen a member starts from.
@@ -17,6 +19,7 @@ export default function SupportCenterPage() {
   const { user } = useAuth();
   const isClient = user?.role === 'client';
   const role: 'client' | 'freelancer' = isClient ? 'client' : 'freelancer';
+  const { openEmailSupport, preparing: emailPreparing, error: emailError } = useEmailSupport(role);
 
   const sessionIdRef = useRef<string | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -90,13 +93,16 @@ export default function SupportCenterPage() {
               <Headphones className="h-4 w-4" /> Open a saved ticket
             </Link>
             <a
-              href="mailto:support@growlanzo.com?subject=Support%20request%20from%20Growlanzo"
+              href={supportMailto({ page: 'Support Center' })}
+              onClick={(event) => void openEmailSupport(event)}
+              aria-busy={emailPreparing}
               className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#E6E3DB] bg-white px-4 py-2 text-xs font-medium text-[#0B0F0C] transition-colors hover:bg-[#F7F6F2]"
             >
-              Or email support@growlanzo.com
+              {emailPreparing ? 'Preparing your ticket…' : 'Or email support@growlanzo.com'}
             </a>
+            {emailError && <p role="alert" className="mt-2 text-[11px] text-amber-800">{emailError}</p>}
             <p className="mt-2 text-[11px] text-[#6A716B]">
-              The conversation and your rating stay in the app. Never send a password, OTP or card number.
+              Your email opens with a ready ticket ID in the subject, so the reply joins your ticket. Never send a password, OTP or card number.
             </p>
           </section>
         </div>

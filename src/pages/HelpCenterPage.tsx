@@ -6,6 +6,8 @@ import { BrandLogo } from '../components/BrandLogo';
 import { SupportSlaCommitment } from '../components/SupportSlaCommitment';
 import { SUPPORT_CATEGORIES } from '../lib/supportTicketService';
 import { useAuth } from '../context/AuthContext';
+import { supportMailto } from '../lib/supportEmail';
+import { useEmailSupport } from '../hooks/useEmailSupport';
 
 interface FAQ {
   category: string;
@@ -98,6 +100,7 @@ const faqs: FAQ[] = [
 
 export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = {}) {
   const { user } = useAuth();
+  const { openEmailSupport, preparing: emailPreparing, error: emailError } = useEmailSupport();
   // The primary path is the in-app AI Support Center. The saved-request flow
   // stays reachable for a member the AI could not fix (extra support).
   const supportPath = user?.role === 'client' ? '/client/support' : user ? '/dashboard/support' : '/?modal=login';
@@ -213,11 +216,17 @@ export function HelpCenterPage({ dashboard = false }: { dashboard?: boolean } = 
           ))}
         </div>
         <div className={`mt-4 grid grid-cols-1 sm:grid-cols-2 ${whatsappNumber ? 'lg:grid-cols-3' : ''} gap-2.5`}>
-          <a href="mailto:support@growlanzo.com" className="flex items-start gap-2.5 rounded-xl border border-[#E6E3DB] p-3 hover:border-[#E6E3DB]">
+          <a
+            href={supportMailto({ page: 'Help Centre' })}
+            onClick={(event) => void openEmailSupport(event)}
+            aria-busy={emailPreparing}
+            className="flex items-start gap-2.5 rounded-xl border border-[#E6E3DB] p-3 hover:border-[#E6E3DB]"
+          >
             <Mail className="w-4 h-4 text-[#14861F] mt-0.5" />
             <span>
-              <span className="block text-sm font-semibold text-[#0B0F0C]">Email support</span>
-              <span className="block text-xs text-[#6A716B]">support@growlanzo.com — works even if you cannot log in.</span>
+              <span className="block text-sm font-semibold text-[#0B0F0C]">{emailPreparing ? 'Preparing your ticket…' : 'Email support'}</span>
+              <span className="block text-xs text-[#6A716B]">support@growlanzo.com — opens with a ready ticket ID when you are signed in, and works even if you cannot log in.</span>
+              {emailError && <span role="alert" className="block text-xs text-amber-800">{emailError}</span>}
             </span>
           </a>
           <a href="mailto:security@growlanzo.com" className="flex items-start gap-2.5 rounded-xl border border-[#E6E3DB] p-3 hover:border-[#E6E3DB]">

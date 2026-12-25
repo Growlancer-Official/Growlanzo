@@ -4444,20 +4444,20 @@ drift reconciliation of **2026-08-03**. Do NOT move them back without understand
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **873 files** across 12 groups.
+Total tracked structure: **877 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
 | Pages | 103 |
 | Layouts | 4 |
 | Components | 62 |
-| Context & hooks | 12 |
-| Client libraries & services | 79 |
+| Context & hooks | 13 |
+| Client libraries & services | 80 |
 | Edge functions | 41 |
 | Edge shared modules | 13 |
-| Database migrations | 390 |
+| Database migrations | 391 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 106 |
+| Test suite | 107 |
 | Operational scripts | 53 |
 | CI / deploy workflows | 4 |
 
@@ -4645,7 +4645,7 @@ Shared UI. Feature-specific components live next to their page instead.
 - `src/components/TipNote.tsx`
 - `src/components/Toast.tsx`
 
-## Context & hooks (12)
+## Context & hooks (13)
 
 Cross-page state (auth, theme, currency) and reusable data hooks.
 
@@ -4656,13 +4656,14 @@ Cross-page state (auth, theme, currency) and reusable data hooks.
 - `src/hooks/useAIWriterUsage.ts`
 - `src/hooks/useCategories.ts`
 - `src/hooks/useCountries.ts`
+- `src/hooks/useEmailSupport.ts`
 - `src/hooks/useGrowCoinBalance.ts`
 - `src/hooks/useIndustries.ts`
 - `src/hooks/useProStatus.ts`
 - `src/hooks/useReferralsData.ts`
 - `src/hooks/useTrackGrowlanzoTime.ts`
 
-## Client libraries & services (79)
+## Client libraries & services (80)
 
 All data access, business rules and formatting live here — pages call services, not Supabase directly (with few explicit exceptions).
 
@@ -4736,6 +4737,7 @@ All data access, business rules and formatting live here — pages call services
 - `src/lib/skillCertifications.ts`
 - `src/lib/subscriptionHelpers.ts`
 - `src/lib/supabase.ts`
+- `src/lib/supportEmail.ts`
 - `src/lib/supportReviewService.ts`
 - `src/lib/supportSla.ts`
 - `src/lib/supportTicketService.ts`
@@ -4810,7 +4812,7 @@ The runtime contract every function imports: CORS, site URL, auth, rate limits, 
 - `supabase/functions/_shared/paypalGate.ts`
 - `supabase/functions/_shared/site.ts`
 
-## Database migrations (390)
+## Database migrations (391)
 
 Ordered by filename timestamp. Applied by `supabase db push --include-all` in Backend Deploy; never by hand in the dashboard.
 
@@ -5204,6 +5206,7 @@ Ordered by filename timestamp. Applied by `supabase db push --include-all` in Ba
 - `supabase/migrations/20271244000000_contract_dates_on_completion.sql`
 - `supabase/migrations/20271245000000_fix_anon_reachable_money_rpcs.sql`
 - `supabase/migrations/20271246000000_support_email_poll.sql`
+- `supabase/migrations/20271247000000_support_email_drafts.sql`
 
 ## Archived migrations (not applied) (6)
 
@@ -5216,7 +5219,7 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (106)
+## Test suite (107)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
@@ -5318,6 +5321,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/staticShellIntegrity.test.ts`
 - `src/test/subscriptionHelpers.test.ts`
 - `src/test/supportDesk.test.ts`
+- `src/test/supportEmailDraft.test.ts`
 - `src/test/supportSla.test.ts`
 - `src/test/surfaceAuditAuthorizationGuard.test.ts`
 - `src/test/teamProjects.test.ts`
