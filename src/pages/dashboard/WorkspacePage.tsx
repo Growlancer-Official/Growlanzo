@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { safeFormatDate, safeFormatTime, safeFormatDateTime, formatDateOnly } from '../../utils/date';
+import { safeFormatTime, safeFormatDateTime, formatDateOnly } from '../../utils/date';
 import { formatCurrency as libFormatCurrency, currencySymbol } from '../../lib/currency';
 import {
   AlertCircle,

@@ -244,7 +244,7 @@ Deno.serve(async (req: Request) => {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${serviceKey}`,
-          apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+          apikey: serviceKey,
         },
         body: JSON.stringify({ ticket_id: created.id }),
       })
@@ -353,7 +353,7 @@ Deno.serve(async (req: Request) => {
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${serviceKey}`,
-        apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+        apikey: serviceKey,
       },
       body: JSON.stringify({ ticket_id: ticket.id }),
     })

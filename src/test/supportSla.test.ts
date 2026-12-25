@@ -217,6 +217,17 @@ describe('automatic AI first response', () => {
     expect(inbound).toContain('AI reply failed');
   });
 
+  it('calls the AI desk with the service key as both bearer and apikey', () => {
+    const calls = inbound.split('ai-ticket-responder').slice(1);
+    expect(calls.length).toBeGreaterThanOrEqual(2);
+    for (const call of calls) {
+      const block = call.slice(0, 320);
+      expect(block).toContain('Authorization: `Bearer ${serviceKey}`');
+      expect(block).toContain('apikey: serviceKey');
+      expect(block).not.toContain('SUPABASE_ANON_KEY');
+    }
+  });
+
   it('does not promise a human on the first reply', () => {
     const email = readFileSync(resolve(__dirname, '../../supabase/functions/email-notifications/index.ts'), 'utf8');
     expect(email).toContain('Growlanzo AI Support reads your request');
