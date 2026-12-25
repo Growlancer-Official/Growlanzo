@@ -4444,7 +4444,7 @@ drift reconciliation of **2026-08-03**. Do NOT move them back without understand
 > `src/test/projectMap.test.ts` fails when this file is stale, so a new page,
 > function, migration or test cannot land without refreshing the map.
 
-Total tracked structure: **870 files** across 12 groups.
+Total tracked structure: **871 files** across 12 groups.
 
 | Group | Files |
 | --- | ---: |
@@ -4457,7 +4457,7 @@ Total tracked structure: **870 files** across 12 groups.
 | Edge shared modules | 13 |
 | Database migrations | 389 |
 | Archived migrations (not applied) | 6 |
-| Test suite | 105 |
+| Test suite | 106 |
 | Operational scripts | 53 |
 | CI / deploy workflows | 4 |
 
@@ -5214,7 +5214,7 @@ Kept for history only. `db push` reads the top level of `supabase/migrations`, s
 - `supabase/migrations/archived/20260806000000_restore_auto_confirm_trigger.sql`
 - `supabase/migrations/archived/20260830000000_consolidated_email_verification_final.sql`
 
-## Test suite (105)
+## Test suite (106)
 
 Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invariants have guard tests here.
 
@@ -5287,6 +5287,7 @@ Vitest, jsdom, single worker (see `vitest.config.ts`). Security and money invari
 - `src/test/projectVisibility.test.ts`
 - `src/test/providerMismatchAndIdleTimeout.test.ts`
 - `src/test/publicMetricsHonesty.test.ts`
+- `src/test/quickAuditFollowups.test.ts`
 - `src/test/ratingDisplay.test.ts`
 - `src/test/realtimeAiQuotaPriority.test.ts`
 - `src/test/referralCapsAndCustomProject.test.ts`

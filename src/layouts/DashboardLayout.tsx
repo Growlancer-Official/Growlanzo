@@ -36,6 +36,7 @@ import type { LucideIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { supabase, realtimeChannels } from '../lib/supabase';
 import { notificationService } from '../lib/notifications';
+import { formatBadgeCount } from '../utils/badge';
 import { NotificationsPanel } from '../components/NotificationsPanel';
 import { NotificationToastBridge } from '../components/NotificationToastBridge';
 import { ProBadge } from '../components/ProBadge';
@@ -469,7 +470,7 @@ export function DashboardLayout() {
                     )}
                     {badgeCount && (
                       <span className={`ml-auto text-white text-[10px] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center font-bold ${link.id === 'notifications' ? 'bg-[#14861F]' : 'bg-[#0B0F0C]'}`}>
-                        {badgeCount}
+                        {formatBadgeCount(badgeCount)}
                       </span>
                     )}
                   </Link>
@@ -595,7 +596,7 @@ export function DashboardLayout() {
                     )}
                     {badgeCount && (
                       <span className={`ml-auto text-white text-[10px] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center font-bold ${link.id === 'notifications' ? 'bg-[#14861F]' : 'bg-[#0B0F0C]'}`}>
-                        {badgeCount}
+                        {formatBadgeCount(badgeCount)}
                       </span>
                     )}
                   </Link>

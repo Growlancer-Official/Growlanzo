@@ -228,6 +228,35 @@ Deno.serve(async (req) => {
     })
   }
 
+  // Dispute-opened in-app notification. The browser may already have emailed
+  // the other party (so the outbox email is a duplicate), and the email result
+  // must not decide whether the bell gets a row. Insert it once per outbox row
+  // and link it to the real dispute with the right role-based URL.
+  const mirrorDisputeOpened = async () => {
+    if (row.event !== 'dispute_opened') return;
+    const { data: already } = await admin
+      .from('notifications')
+      .select('id')
+      .eq('user_id', row.recipient_id)
+      .eq('type', 'dispute')
+      .contains('metadata', { outbox_id: row.id })
+      .maybeSingle();
+    if (already) return;
+    const role = String(payload.role ?? pub?.role ?? 'freelancer');
+    const reason = String(payload.reason ?? '').trim();
+    const { error: notifError } = await admin.from('notifications').insert({
+      user_id: row.recipient_id,
+      type: meta.notifType,
+      title: 'A dispute was opened',
+      message: reason
+        ? `Reason: ${reason} — see the details in your dashboard.`
+        : 'A dispute was opened on your contract — see the details in your dashboard.',
+      action_url: role === 'client' ? '/client/contracts' : '/dashboard/contracts',
+      metadata: { event: row.event, outbox_id: row.id, dispute_id: payload.dispute_id },
+    });
+    if (notifError) console.error('[email-outbox] dispute in-app notification failed:', notifError.message);
+  };
+
   // The app may have already sent this one from the browser. Same event, same
   // recipient, same reference inside 24h means it is a duplicate.
   const referenceKeys = ['proposal_id', 'review_id', 'dispute_id', 'milestone_id', 'project_id'] as const
@@ -248,6 +277,7 @@ Deno.serve(async (req) => {
       await admin.from('email_outbox')
         .update({ status: 'skipped', last_error: 'Already emailed by the app', sent_at: new Date().toISOString() })
         .eq('id', row.id)
+      if (row.event === 'dispute_opened') await mirrorDisputeOpened();
       return json({ ok: true, status: 'skipped', duplicate: true })
     }
   }
@@ -274,7 +304,11 @@ Deno.serve(async (req) => {
   // In-app mirror, so the bell matches the inbox. Its failure must never
   // change the email result. Workflow reminders already wrote their own
   // in-app notification in the cron function, so skip the mirror for them.
-  if (outcome.ok && !row.event.endsWith('_reminder')) {
+  // A resolved dispute already gets its in-app rows from admin_decide_dispute
+  // (_refund_notify), so mirroring the email again would create duplicates.
+  if (row.event === 'dispute_opened') {
+    await mirrorDisputeOpened();
+  } else if (outcome.ok && !row.event.endsWith('_reminder') && row.event !== 'dispute_resolved') {
     const title =
       row.event === 'project_created' ? 'Project published'
       : row.event === 'project_invitation' ? 'You have a project invitation'
@@ -286,8 +320,6 @@ Deno.serve(async (req) => {
       : row.event === 'project_started' ? 'Project started'
       : row.event === 'review_request' ? 'Leave a review'
       : row.event === 'review_received' ? 'New review received'
-      : row.event === 'dispute_opened' ? 'A dispute was opened'
-      : row.event === 'dispute_resolved' ? 'Your dispute was resolved'
       : row.event === 'milestone_update' ? 'Milestone update'
       : row.event === 'milestone_released' ? 'Milestone payment released'
       : 'Project completed'
