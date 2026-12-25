@@ -129,8 +129,8 @@ describe('support email intake', () => {
   });
 
   it('accepts the Zoho Mail webhook payload and the URL secret', () => {
-    expect(fn).toContain('body.fromAddress');
-    expect(fn).toContain('body.messageId');
+    expect(fn).toContain("'fromAddress'");
+    expect(fn).toContain("'messageId'");
     expect(fn).toContain("searchParams.get('secret')");
   });
 
@@ -143,6 +143,19 @@ describe('support email intake', () => {
   it('answers Zoho\'s save handshake (empty payload) with 200 and writes nothing', () => {
     expect(fn).toContain("ignored: 'incomplete_payload'");
     expect(fn).toContain('webhook verification or empty email');
+  });
+
+  it('accepts Zapier and Make email payload fields and form-encoded posts', () => {
+    // key normalisation: From / from / headers.from, Body Plain / body_plain, Message-ID / message_id
+    expect(fn).toContain("key.toLowerCase().replace(/[\\s_-]+/g, '')");
+    expect(fn).toContain('fieldMap(body.headers)');
+    expect(fn).toContain('fieldMap(body.body)');
+    expect(fn).toContain("'body_plain'");
+    expect(fn).toContain("'body_html'");
+    expect(fn).toContain("'Message-ID'");
+    expect(fn).toContain('application/x-www-form-urlencoded');
+    // email wrappers used by webhook services
+    expect(fn).toContain('payload.email, payload.payload');
   });
 });
 

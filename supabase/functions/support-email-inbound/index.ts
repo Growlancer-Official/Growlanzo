@@ -5,12 +5,15 @@
 // SUPPORT_INBOUND_SECRET is unset every request is refused, so the endpoint can
 // never become an open write path.
 //
-// Request (POST, JSON):
+// Request (POST, JSON or form-encoded):
 //   Simple: { ticket_ref: "GRW-2612-ABC123", from_email: "user@example.com",
 //             message: "plain text", message_id?: "<zoho-message-id>" }
 //   Zoho Mail outgoing webhook: the native payload (fromAddress, subject,
 //   summary/html, messageId) is accepted as-is. A new email with no ticket ID
 //   opens a ticket for the registered sender and emails the acknowledgement.
+//   Zapier (Email by Zapier / Webhooks) and Make (Mailhook / Email / HTTP)
+//   payloads are also accepted: from, subject, body_plain, body_html,
+//   message_id, nested headers/body objects and form-encoded fields.
 //
 // Auth: x-support-inbound-secret header, or ?secret= in the webhook URL for
 // services that cannot send custom headers (Zoho does not expose a header
@@ -68,16 +71,63 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'Support intake is temporarily unavailable' }, 503, corsHeaders)
   }
 
+  // Accept JSON (Zoho, Zapier, Make) and form-encoded POSTs (Webhooks by
+  // Zapier "Form" payload type).
+  const rawBody = await req.text().catch(() => '')
+  const contentType = (req.headers.get('content-type') ?? '').toLowerCase()
   let payload: Record<string, unknown>
   try {
-    payload = (await req.json()) as Record<string, unknown>
+    if (contentType.includes('application/x-www-form-urlencoded')) {
+      payload = Object.fromEntries(new URLSearchParams(rawBody)) as Record<string, unknown>
+    } else {
+      const parsed: unknown = rawBody ? JSON.parse(rawBody) : {}
+      payload = (parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+        ? parsed
+        : { data: parsed }) as Record<string, unknown>
+    }
   } catch {
-    return json({ error: 'Invalid JSON body' }, 400, corsHeaders)
+    return json({ error: 'Invalid request body' }, 400, corsHeaders)
   }
-  // Some webhook services wrap the email in a `data` object.
-  const body = (payload.data && typeof payload.data === 'object'
-    ? payload.data
-    : payload) as Record<string, unknown>
+
+  const asObject = (value: unknown): Record<string, unknown> =>
+    value && typeof value === 'object' && !Array.isArray(value)
+      ? (value as Record<string, unknown>)
+      : {};
+  // Some webhook services wrap the email in `data`, `email` or `payload`.
+  const wrapped = [payload.data, payload.email, payload.payload]
+    .map(asObject)
+    .find((item) => Object.keys(item).length > 0);
+  const body = wrapped ?? payload;
+
+  // Field names differ between services (Zoho: fromAddress, Message-ID;
+  // Zapier: from, body_plain; Make: headers.from, body.text). Compare keys
+  // without case, spaces, underscores or hyphens so every shape resolves.
+  const normalizeKey = (key: string) => key.toLowerCase().replace(/[\s_-]+/g, '')
+  const fieldMap = (value: unknown): Map<string, unknown> => {
+    const map = new Map<string, unknown>()
+    for (const [key, val] of Object.entries(asObject(value))) map.set(normalizeKey(key), val)
+    return map
+  }
+  const maps = [
+    fieldMap(body),
+    fieldMap(body.headers),
+    fieldMap(body.body),
+    fieldMap(body.email),
+    fieldMap(payload),
+  ]
+  const pickField = (...names: string[]): string => {
+    for (const name of names) {
+      const key = normalizeKey(name)
+      for (const map of maps) {
+        const value = map.get(key)
+        if (value !== undefined && value !== null && typeof value !== 'object') {
+          const text = String(value).trim()
+          if (text) return text
+        }
+      }
+    }
+    return ''
+  }
 
   const pickEmail = (value: unknown): string => {
     const match = String(value ?? '').match(/[^@\s<>"']+@[^@\s<>"']+\.[^@\s<>"']+/)
@@ -99,14 +149,16 @@ Deno.serve(async (req: Request) => {
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 
-  const subject = String(body.subject ?? '').trim().slice(0, 200)
-  const fromEmail = pickEmail(body.from_email ?? body.fromAddress ?? body.from_address ?? body.from)
-  const message = String(
-    body.message ?? body.summary ?? body.text ?? body.body ?? stripHtml(body.html),
-  ).trim().slice(0, MAX_MESSAGE)
-  const messageId = String(body.message_id ?? body.messageId ?? body.messageID ?? '').trim().slice(0, 200)
+  const subject = pickField('subject', 'subject_line').slice(0, 200)
+  const fromEmail = pickEmail(
+    pickField('from_email', 'fromAddress', 'from', 'sender', 'reply_to'),
+  )
+  const plainBody = pickField('message', 'summary', 'text', 'body_plain', 'plain', 'body_text')
+  const htmlBody = pickField('html', 'body_html', 'html_body')
+  const message = (plainBody || stripHtml(htmlBody)).trim().slice(0, MAX_MESSAGE)
+  const messageId = pickField('message_id', 'Message-ID', 'messageId').slice(0, 200)
   const ticketRef = (
-    String(body.ticket_ref ?? '').trim().match(TICKET_REF_RE)?.[0] ??
+    pickField('ticket_ref', 'ticketRef').match(TICKET_REF_RE)?.[0] ??
     subject.match(TICKET_REF_RE)?.[0] ??
     message.match(TICKET_REF_RE)?.[0] ??
     ''
